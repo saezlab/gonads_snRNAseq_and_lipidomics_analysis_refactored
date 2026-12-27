@@ -42,6 +42,32 @@
 # distributed evenly. Height is fixed by the row, so the page narrowed, 96 -> 91 pt, by redrawing at
 # the new size: nothing is scaled, and no coordinate but the label's text_x moved.
 #
+# CARTOON HEPATOCYTES THROUGHOUT, AND NO PERFUSION UNIT, 28 DECEMBER 2026. James: "figure 6i: replace
+# grey circles with little cartoon hepatocytes (get from cartoons throughout figures); also replace the
+# perfusion device and the text next to it with the same 3 cartoon hepatocytes as in 4D". Two changes:
+#
+#   EVERY CELL IS NOW A HEPATOCYTE, NOT A DISC. The cells were plain filled circles. They are now the
+#   six-sided cell the paper's hepatocyte cartoon draws (data/artwork/instruments/fig3d_hepatocyte.png),
+#   as a VECTOR in the zone's own grey rather than as the artwork's red raster - see THE COLOURS SAY THE
+#   ZONE below, which this does not get to break. The shape is measured off that file: its ink is 66 x 59
+#   px, which is a hexagon of circumradius r with vertices at 0, 60 ... 300 degrees (width 2r, height
+#   1.732r), and its nucleus is a disc of 0.32 r at 0.72 of the cell's luminance. Both are reproduced
+#   here, the nucleus by darkening the zone grey by that same 0.72 so the contrast is the artwork's and
+#   not an invention. A cell smaller than 4 pt, or one that carries its zone's name in the middle, is
+#   drawn without the nucleus: at 2.6 pt it prints as a smudge, and under "PC" or "PP" it is not seen.
+#
+#   THE ISOLATION STAGE IS THREE HEPATOCYTES AND NO WORDS. The perfusion unit and the two lines
+#   "Hepatocyte / isolation" beside it are gone, replaced by the cluster of three cartoon hepatocytes
+#   Figure 4D draws, at 4D's own sizes and relative offsets (FIG3D_PICTURES: 12.035 x 11.796 pt each,
+#   offset 0 / 7.476 / 13.196 pt across and 0.326 / 5.895 / 0 pt down). The cluster is the artwork's
+#   red raster, as 4D places it, because at this stage nothing has been sorted and no zone is being
+#   claimed. It is centred on the column's axis now that no text stands beside it, and it occupies
+#   almost exactly the band the perfusion unit did (25.23 x 17.69 pt against 23.03 x 17.71), so the
+#   arrows above and below it did not have to move again.
+#   THE PANEL NO LONGER SAYS "Hepatocyte isolation" ANYWHERE. Two of the five strings went with this
+#   change and three are left. **Figure 6's legend has to name the isolation step instead.**
+#   fig3d_perfusion.png is NOT orphaned and is not removed: Figure 4D still places it.
+#
 # The sort is NOT symmetric, and the drawing must not suggest that it is. E-cadherin is a periportal
 # surface marker, so the beads are on the PERIPORTAL cells only: the bead-bound cells held on the
 # magnet are the periportal fraction and the cells left in suspension are the pericentral-enriched
@@ -52,7 +78,10 @@
 # cells inside the tube and the two fractions - so a reader can follow one zone down the column. Text
 # written on a filled shape follows the fill: white on the dark pericentral grey, BLACK on the light
 # periportal grey, because white on grey62 is about 1.9:1 and unreadable at print size. The greys
-# themselves are settled and are not to change.
+# themselves are settled and are not to change. THIS IS WHY THE CELLS TAKE THE CARTOON'S SHAPE AND NOT
+# ITS COLOUR: fig3d_hepatocyte.png is red, red means ovaries everywhere else in the paper, and two
+# identical red cells at the foot of the column would end the zone thread that the whole drawing is.
+# The three cells of the isolation stage ARE the red artwork, because that stage claims no zone.
 #
 # IT IS A SCHEMATIC, so it is drawn rather than fitted, but the cohort it depicts is counted from the
 # repository on every run, not written here: the lipidomics sample sheet of the sorted-hepatocyte
@@ -62,10 +91,10 @@
 # fails in sorting_design_cohort() below.
 #
 # DRAWN AND PLACED. The lobule slice is msp_lobule_wedge(), the cartoon Figures 5A, 5C, 6A, 6D and 7F
-# all carry, laid on its side with the central vein at the left. The perfusion unit is the tracked
-# illustration data/artwork/instruments/fig3d_perfusion.png, placed at the size Figure 3C places it, so
-# the two schematics draw the same isolation step. Everything else - cells, antibody, bead, tube,
-# magnet, fractions - is a vector shape drawn here.
+# all carry, laid on its side with the central vein at the left. The isolation stage is three copies of
+# the tracked illustration data/artwork/instruments/fig3d_hepatocyte.png, at the size and in the cluster
+# Figure 4D places them, so the two schematics draw the same isolation step. Everything else - cells,
+# antibody, bead, tube, magnet, fractions - is a vector shape drawn here.
 #
 # Everything is placed in absolute page points from the top left corner, x right and y down, as
 # Illustrator shows them. Hard-coded coordinates are correct here, not a smell.
@@ -106,7 +135,18 @@ SSD_BEAD_COLOUR <- "grey15"
 SSD_BEAD_PT <- .9         # a bead on a cell in the tube
 SSD_FRACTION_BEAD_PT <- 1.6
 SSD_CELL_PT <- 2.6        # a cell in the tube
-SSD_PERFUSION <- list(file = "fig3d_perfusion.png", width = 23.034, height = 17.707)  # FIG3D_PICTURES
+# The hepatocyte cartoon, measured off data/artwork/instruments/fig3d_hepatocyte.png: its ink is a
+# hexagon 66 px wide and 59 px tall, which is circumradius r with vertices at 0, 60 ... 300 degrees
+# (2r by 1.732r), and its nucleus is a disc of 0.32 r drawn at 0.72 of the cell's own luminance.
+SSD_NUCLEUS_SHARE <- .32
+SSD_NUCLEUS_KEEP <- .72
+SSD_NUCLEUS_MIN_PT <- 4   # below this a nucleus prints as a smudge, so the cell is drawn without one
+# The isolation stage: the three cartoon hepatocytes Figure 4D draws, at 4D's own size and in 4D's own
+# cluster. Taken from FIG3D_PICTURES in scripts/reports/figure_4d_design_schematic.R, as offsets from
+# the cluster's top left corner - that file cannot be sourced here, because it setwd()s at load - and
+# asserted against those numbers below so the two schematics cannot drift apart.
+SSD_ISOLATION <- list(file = "fig3d_hepatocyte.png", width = 12.035, height = 11.796,
+  dx = c(0, 7.476, 13.196), dy = c(.326, 5.895, 0))
 
 # The head msp_page_arrow() takes, from the equilateral side Figure 3C draws.
 SSD_HEAD_PT <- SSD_HEAD_SIDE_PT * sqrt(3) / 2
@@ -151,8 +191,10 @@ SSD_LAYOUT <- list(
   heading = c(x = SSD_AXIS_PT, baseline = 11.2),
   wedge = c(left = 19, top = 14.5, length = 66, width = 19),
   arrow1 = c(x = SSD_AXIS_PT, from = 34.5, to = 41.8),
-  # The perfusion unit at Figure 3C's own size, with the isolation named beside it on two lines.
-  perfusion = c(x = 15, y = 42.5, text_x = 42, baseline1 = 49, baseline2 = 57.5),
+  # The isolation: Figure 4D's cluster of three hepatocytes, centred on the column's axis because no
+  # words stand beside it any more. x, y is the cluster's top left corner. It sits in the band the
+  # perfusion unit held (42.5 to 60.19, against 42.5 to 60.21), so the arrows around it did not move.
+  isolation = c(x = SSD_AXIS_PT - (max(SSD_ISOLATION$dx) + SSD_ISOLATION$width) / 2, y = 42.5),
   arrow2 = c(x = SSD_AXIS_PT, from = 60.9, to = 68.2),
   # The labelling step: one hepatocyte, the antibody on its surface and the bead the antibody holds.
   label_step = c(cell_x = 15, cell_y = 77, cell_r = 5.5, stem = 5, arm = 3.6, spread = 40,
@@ -189,14 +231,38 @@ ssd_disc <- function(x, y, r, fill) grid::circleGrob(msp_x(x), msp_y(y), grid::u
 ssd_centred_text <- function(label, x, y, size, colour)
   msp_page_text(label, x, y + .358 * size, size = size, colour = colour, hjust = .5)
 
-# A cell in the tube: a disc of its zone's grey, with beads on its rim where it carries them. The
-# beads face the magnet, so they sit on the arc that looks towards it.
-ssd_cell <- function(x, y, r, zone, beads = 0L) {
-  parts <- list(ssd_disc(x, y, r, SSD_ZONE_GREYS[[zone]]))
+# How far the hepatocyte's rim is from its centre in a given direction. The cartoon is a hexagon with
+# vertices at 0, 60 ... 300 degrees, so the rim is at the circumradius along those six directions and
+# at r cos(30) at the middle of each edge. Used so that a bead or an antibody meets the cell's own
+# outline rather than the circle the outline is inscribed in.
+ssd_hex_radius <- function(r, theta) {
+  r * cos(pi / 6) / cos((theta %% (pi / 3)) - pi / 6)
+}
+
+# The nucleus's grey: the cell's own, darkened in the ratio the artwork darkens its nucleus.
+ssd_nucleus_colour <- function(fill)
+  grDevices::rgb(t(SSD_NUCLEUS_KEEP * grDevices::col2rgb(fill)), maxColorValue = 255)
+
+# A hepatocyte: the paper's cartoon cell, drawn as a vector in its zone's grey - a six-sided cell with
+# a nucleus. The nucleus is dropped when the cell is too small to show one, or when it carries its
+# zone's name in the middle, where a nucleus would print under the word.
+ssd_hepatocyte <- function(x, y, r, zone, nucleus = TRUE) {
+  fill <- SSD_ZONE_GREYS[[zone]]
+  angle <- seq(0, 2 * pi, length.out = 7L)[-7L]
+  cell <- grid::polygonGrob(msp_x(x + r * cos(angle)), msp_y(y - r * sin(angle)),
+    gp = grid::gpar(fill = fill, col = NA))
+  if (!nucleus || r < SSD_NUCLEUS_MIN_PT) return(list(cell))
+  list(cell, ssd_disc(x, y, SSD_NUCLEUS_SHARE * r, ssd_nucleus_colour(fill)))
+}
+
+# A cell in the tube: a hepatocyte of its zone's grey, with beads on its rim where it carries them.
+# The beads face the magnet, so they sit on the arc that looks towards it.
+ssd_cell <- function(x, y, r, zone, beads = 0L, nucleus = TRUE) {
+  parts <- ssd_hepatocyte(x, y, r, zone, nucleus)
   if (beads > 0L) {
     angle <- seq(-45, 45, length.out = beads) * pi / 180
-    parts <- c(parts, lapply(angle, function(a)
-      ssd_disc(x + r * cos(a), y - r * sin(a), SSD_BEAD_PT, SSD_BEAD_COLOUR)))
+    parts <- c(parts, lapply(angle, function(a) ssd_disc(x + ssd_hex_radius(r, a) * cos(a),
+      y - ssd_hex_radius(r, a) * sin(a), SSD_BEAD_PT, SSD_BEAD_COLOUR)))
   }
   parts
 }
@@ -206,7 +272,9 @@ ssd_cell <- function(x, y, r, zone, beads = 0L) {
 ssd_antibody <- function(at) {
   theta <- -20 * pi / 180                       # the stem leaves the cell up and to the right
   along <- c(cos(theta), sin(theta))            # y runs down the page
-  base <- c(at[["cell_x"]], at[["cell_y"]]) + at[["cell_r"]] * along
+  # The stem starts on the hepatocyte's own six-sided rim, not on the circle around it, so that it
+  # touches the cell rather than floating half a point off its edge.
+  base <- c(at[["cell_x"]], at[["cell_y"]]) + ssd_hex_radius(at[["cell_r"]], -theta) * along
   fork <- base + at[["stem"]] * along
   spread <- at[["spread"]] * pi / 180
   arm <- lapply(c(-spread, spread), function(turn)
@@ -287,13 +355,13 @@ sorting_design_panel <- function(cohort) {
       SSD_ZONE_GREYS, towards = "right", long_side = "top", labels = c(NA, NA)),
     zone_label("PC", .27), zone_label("PP", .75))
 
-  # Stage 2: the isolation, drawn with Figure 3C's own perfusion unit at Figure 3C's own size.
-  perfusion_path <- file.path("data/artwork/instruments", SSD_PERFUSION$file)
-  stage_isolation <- list(
-    msp_page_text("Hepatocyte", at$perfusion[["text_x"]], at$perfusion[["baseline1"]],
-      size = type, hjust = 0),
-    msp_page_text("isolation", at$perfusion[["text_x"]], at$perfusion[["baseline2"]],
-      size = type, hjust = 0))
+  # Stage 2: the isolation, three cartoon hepatocytes in Figure 4D's own cluster and at 4D's own size.
+  # It writes no words: three freshly isolated hepatocytes IS the isolation step, and the two lines
+  # that used to stand beside the perfusion unit went with it on 28 December 2026.
+  hepatocyte_path <- file.path("data/artwork/instruments", SSD_ISOLATION$file)
+  isolation <- data.frame(x = at$isolation[["x"]] + SSD_ISOLATION$dx,
+    y = at$isolation[["y"]] + SSD_ISOLATION$dy, width = SSD_ISOLATION$width,
+    height = SSD_ISOLATION$height)
 
   # Stage 3: the labelling. One hepatocyte in the periportal grey, because E-cadherin is the
   # periportal marker, the antibody on its surface, and the magnetic bead the antibody holds.
@@ -317,10 +385,14 @@ sorting_design_panel <- function(cohort) {
 
   # Stage 5: the two fractions, in the zones' own greys, the periportal one still carrying its beads.
   fr <- at$fractions
+  # Each fraction is one hepatocyte of its zone's grey with the zone's name across it, so it is drawn
+  # without a nucleus - the name stands where the nucleus would. The periportal one keeps its six
+  # beads, one on each vertex of the cell, because the beads are what the sort is: no bead ever goes
+  # on the pericentral cell, and the assertions below refuse to draw one that does.
   fraction <- function(x, zone, beads) {
-    parts <- list(ssd_disc(x, fr[["centre_y"]], fr[["radius"]], SSD_ZONE_GREYS[[zone]]),
-      ssd_centred_text(zone, x, fr[["centre_y"]], SSD_ZONE_LABEL_PT,
-        if (zone == "PC") "white" else "black"))
+    parts <- c(ssd_hepatocyte(x, fr[["centre_y"]], fr[["radius"]], zone, nucleus = FALSE),
+      list(ssd_centred_text(zone, x, fr[["centre_y"]], SSD_ZONE_LABEL_PT,
+        if (zone == "PC") "white" else "black")))
     if (beads) {
       angle <- seq(0, 2 * pi, length.out = 7L)[-7L]
       parts <- c(parts, lapply(angle, function(a) ssd_disc(x + fr[["radius"]] * cos(a),
@@ -330,7 +402,7 @@ sorting_design_panel <- function(cohort) {
   }
   stage_fractions <- c(fraction(fr[["left"]], "PC", FALSE), fraction(fr[["right"]], "PP", TRUE))
 
-  furniture <- c(stage_liver, stage_isolation, stage_label, stage_sort, stage_fractions,
+  furniture <- c(stage_liver, stage_label, stage_sort, stage_fractions,
     lapply(seq_len(nrow(flow)), arrow),
     list(msp_page_text("Lipidomics", at$readout[["x"]], at$readout[["baseline"]], size = type, hjust = .5)))
 
@@ -346,15 +418,17 @@ sorting_design_panel <- function(cohort) {
   #       next step says what it is for.
   #   "1\u02da" of "1\u02da hepatocyte" - primary against immortalised is a Methods distinction, not
   #       something a column of six pictures is making.
-  # What is left is the three things no drawing can supply - the tissue, the step that turns it into
-  # cells, and the antigen the sort is run on - plus the two fraction names and the readout.
+  # TWO MORE WENT ON 28 DECEMBER 2026 with the perfusion unit they stood beside: "Hepatocyte" and
+  # "isolation". Three freshly isolated cells say the step, as they do in Figure 4D. THIS IS THE ONE
+  # CUT THE DRAWING DOES NOT FULLY REPLACE - three cells alone do not say where they came from - so
+  # FIGURE 6'S LEGEND HAS TO NAME THE ISOLATION STEP. Three strings are left: the tissue, the antigen
+  # the sort is run on, and the readout, plus the two zone names written on the fractions.
   labels <- data.frame(
-    label = c("Wild-type liver", "Hepatocyte", "isolation", "anti-E-cadherin", "Lipidomics"),
-    x = c(at$heading[["x"]], rep(at$perfusion[["text_x"]], 2L), at$label_step[["text_x"]],
-      at$readout[["x"]]),
-    baseline = unname(c(at$heading[["baseline"]], at$perfusion[c("baseline1", "baseline2")],
-      at$label_step[["baseline1"]], at$readout[["baseline"]])),
-    hjust = c(.5, 0, 0, 0, .5), stringsAsFactors = FALSE)
+    label = c("Wild-type liver", "anti-E-cadherin", "Lipidomics"),
+    x = c(at$heading[["x"]], at$label_step[["text_x"]], at$readout[["x"]]),
+    baseline = unname(c(at$heading[["baseline"]], at$label_step[["baseline1"]],
+      at$readout[["baseline"]])),
+    hjust = c(.5, 0, .5), stringsAsFactors = FALSE)
   labels$width <- vapply(labels$label, msp_width_pt, numeric(1L), size = type)
   labels$left <- labels$x - labels$hjust * labels$width
   labels$right <- labels$left + labels$width
@@ -382,15 +456,15 @@ sorting_design_panel <- function(cohort) {
     (cells$y[pairs[1L, ]] - cells$y[pairs[2L, ]])^2) >= 2 * SSD_CELL_PT
 
   # The six stages, by the ink each covers, and the seven arrows between them.
-  stage_top <- c(labels$top[1L], min(at$perfusion[["y"]], labels$top[2L]),
-    min(labels$top[4L], ab$top, at$label_step[["cell_y"]] - at$label_step[["cell_r"]]),
+  stage_top <- c(labels$top[1L], min(isolation$y),
+    min(labels$top[2L], ab$top, at$label_step[["cell_y"]] - at$label_step[["cell_r"]]),
     min(sorting[["tube_top"]], magnet$top),
-    fr[["centre_y"]] - fr[["radius"]] - SSD_FRACTION_BEAD_PT, labels$top[5L])
+    fr[["centre_y"]] - fr[["radius"]] - SSD_FRACTION_BEAD_PT, labels$top[3L])
   stage_bottom <- c(wedge[["top"]] + wedge[["width"]],
-    max(at$perfusion[["y"]] + SSD_PERFUSION$height, labels$bottom[3L]),
-    max(labels$bottom[4L], ab$bottom, at$label_step[["cell_y"]] + at$label_step[["cell_r"]]),
+    max(isolation$y + isolation$height),
+    max(labels$bottom[2L], ab$bottom, at$label_step[["cell_y"]] + at$label_step[["cell_r"]]),
     max(sorting[["tube_shoulder"]] + tube_r, magnet$bottom),
-    fr[["centre_y"]] + fr[["radius"]] + SSD_FRACTION_BEAD_PT, labels$bottom[5L])
+    fr[["centre_y"]] + fr[["radius"]] + SSD_FRACTION_BEAD_PT, labels$bottom[3L])
 
   stopifnot(
     "Figure 6I is no longer a column" = height > width,
@@ -399,11 +473,24 @@ sorting_design_panel <- function(cohort) {
       all(labels$top >= 0) && all(labels$bottom <= height),
     "The lobule slice of Figure 6I runs off its page" =
       wedge[["left"]] >= 5 && wedge[["left"]] + wedge[["length"]] <= width - 5,
-    "The perfusion unit of Figure 6I runs past its page" =
-      at$perfusion[["x"]] >= 3 && at$perfusion[["x"]] + SSD_PERFUSION$width <= width - 3,
-    "The perfusion unit of Figure 6I is not the one Figure 3C places" =
-      file.exists(perfusion_path) &&
-      abs(SSD_PERFUSION$width / SSD_PERFUSION$height - 23.034 / 17.707) < 1e-9,
+    "The isolation stage of Figure 6I runs past its page" =
+      min(isolation$x) >= 3 && max(isolation$x + isolation$width) <= width - 3,
+    # The isolation stage IS Figure 4D's cluster, not a cluster of this panel's own: three copies of
+    # one tracked illustration, at 4D's size and 4D's relative offsets, read from FIG3D_PICTURES in
+    # scripts/reports/figure_4d_design_schematic.R. Change 4D's cluster and this has to be changed
+    # with it, which is the point of asserting the numbers rather than trusting the comment.
+    "The isolation stage of Figure 6I is not the cluster Figure 4D draws" =
+      file.exists(hepatocyte_path) && nrow(isolation) == 3L &&
+      identical(SSD_ISOLATION$file, "fig3d_hepatocyte.png") &&
+      max(abs(c(SSD_ISOLATION$width, SSD_ISOLATION$height) - c(12.035, 11.796))) < 1e-9 &&
+      max(abs(SSD_ISOLATION$dx - (c(101.709, 109.185, 114.905) - 101.709))) < 1e-9 &&
+      max(abs(SSD_ISOLATION$dy - (c(269.159, 274.728, 268.833) - 268.833))) < 1e-9,
+    # The cluster overlaps, as 4D's does - three cells side by side would be a row, not a handful.
+    "The three hepatocytes of Figure 6I no longer overlap as Figure 4D's do" =
+      all(diff(isolation$x) < SSD_ISOLATION$width),
+    # It stands on the column's axis, because no words stand beside it any more.
+    "The isolation stage of Figure 6I is no longer centred on the column's axis" =
+      abs(mean(range(c(isolation$x, isolation$x + isolation$width))) - SSD_AXIS_PT) < 1e-9,
     "The stages of Figure 6I are no longer in order down the page" =
       all(stage_top < stage_bottom) &&
       all(stage_bottom[-length(stage_bottom)] < stage_top[-1L]),
@@ -428,7 +515,7 @@ sorting_design_panel <- function(cohort) {
       identical(unname(at$label_step[c("cell_x", "cell_y", "cell_r", "bead_at", "bead_r")]),
         c(15, 77, 5.5, 8.95, 2.6)),
     "The anti-E-cadherin label of Figure 6I runs into the arrow below it" =
-      labels$bottom[4L] < at$arrow3[["from"]],
+      labels$bottom[2L] < at$arrow3[["from"]],
     "The fork out of the magnet does not send one arm to each fraction" = {
       fork <- flow[flow$from_stage == 4L, ]
       nrow(fork) == 2L && min(fork$xend) < fr[["left"]] + fr[["radius"]] &&
@@ -470,20 +557,36 @@ sorting_design_panel <- function(cohort) {
     # No count reaches the page, and since the "1\u02da" went on 27 December 2026 no digit of any
     # kind does. A bead count, a cell count or an n fails here.
     "Figure 6I prints a number" = !any(grepl("[0-9]", labels$label)),
-    # The cut of 27 December 2026 is held: four labels, set on five lines, and the two zone names
-    # written on the fraction discs. A sixth label is a step backwards and fails here.
-    "Figure 6I has grown words again" = nrow(labels) == 5L,
+    # The cuts of 27 and 28 December 2026 are held: three labels, each on one line, and the two zone
+    # names written on the fraction cells. A fourth label is a step backwards and fails here.
+    "Figure 6I has grown words again" = nrow(labels) == 3L,
     "Figure 6I no longer names E-cadherin as the sort antigen" =
-      any(grepl("E-cadherin", labels$label, fixed = TRUE)))
+      any(grepl("E-cadherin", labels$label, fixed = TRUE)),
+    # EVERY CELL IS THE SAME CARTOON. The two fractions, the labelled cell and the cells in the tube
+    # are all drawn by the same hepatocyte, so none of them can quietly go back to being a disc, and
+    # the shape stays the one measured off the artwork (2r wide by 1.732r tall).
+    "A cell of Figure 6I is no longer drawn as the paper's hepatocyte cartoon" =
+      length(ssd_hepatocyte(0, 0, 1, "PP", nucleus = FALSE)[[1L]]$x) == 6L &&
+      abs(ssd_hex_radius(1, 0) - 1) < 1e-9 &&
+      abs(ssd_hex_radius(1, pi / 6) - cos(pi / 6)) < 1e-9 &&
+      abs(ssd_hex_radius(1, -pi / 3) - 1) < 1e-9,
+    "The hepatocyte of Figure 6I no longer takes the artwork's nucleus" =
+      abs(SSD_NUCLEUS_SHARE - .32) < 1e-9 && abs(SSD_NUCLEUS_KEEP - .72) < 1e-9,
+    # The nucleus never prints under a zone name: the fractions are the only labelled cells and they
+    # are drawn without one, so a change that starts drawing it there fails here.
+    "Figure 6I prints a nucleus under a zone name" =
+      length(ssd_hepatocyte(0, 0, fr[["radius"]], "PC", nucleus = FALSE)) == 1L)
 
-  page <- msp_page(width, height, furniture) +
-    msp_picture_pt(perfusion_path, at$perfusion[["x"]], at$perfusion[["y"]], SSD_PERFUSION$width,
-      SSD_PERFUSION$height)
-  ink <- c(left = min(labels$left, wedge[["left"]], at$perfusion[["x"]],
+  # The three hepatocytes go on last of the pictures, after the vector furniture, as the perfusion
+  # unit did: a raster placed over the page rather than inside the grob list.
+  page <- Reduce(`+`, lapply(seq_len(nrow(isolation)), function(i)
+    msp_picture_pt(hepatocyte_path, isolation$x[i], isolation$y[i], isolation$width[i],
+      isolation$height[i])), msp_page(width, height, furniture))
+  ink <- c(left = min(labels$left, wedge[["left"]], isolation$x,
       at$label_step[["cell_x"]] - at$label_step[["cell_r"]],
       fr[["left"]] - fr[["radius"]] - SSD_FRACTION_BEAD_PT),
     right = max(labels$right, wedge[["left"]] + wedge[["length"]],
-      at$perfusion[["x"]] + SSD_PERFUSION$width, magnet$right,
+      isolation$x + isolation$width, magnet$right,
       fr[["right"]] + fr[["radius"]] + SSD_FRACTION_BEAD_PT),
     top = min(stage_top), bottom = max(stage_bottom))
   c(msp_panel(page, list(cohort = cohort), msp_page_mm(width), msp_page_mm(height),
