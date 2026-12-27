@@ -165,20 +165,21 @@ sorted_maldi_concordance <- function(path, tables = SORTED_MALDI_TABLES) {
   list(species = species, ions = ions, expt2_ions = m2, summary = summary, zonation = zonation)
 }
 
-# S22E names, placed by hand: ten names of up to half the panel's width sit around seven points in one corner,
+# S22E names, placed by hand for the male-minus-female layout: ten names of up to half the panel's width sit
+# around the seven ions in the upper right and the three in the lower left,
 # and at 7 pt ggrepel leaves two pairs overprinted at any padding. x, y: left end and middle of the name;
 # from_x, from_y: where its leader starts. The points themselves are never moved; the panel stops if the set changes.
 SORTED_MALDI_LABELS <- utils::read.csv(text = "label,x,y,from_x,from_y
-PI(18:0_18:2),.30,.535,.42,.565
-PI(16:0_18:2),-.22,.46,.21,.45
-SM(18:1;O2/16:0),.33,.40,.32,.40
-CL(18:1_18:2_18:2_20:3),-.67,.30,-.36,.27
-PE(20:0_22:6),-.73,-.145,NA,NA
-PE(17:0_22:6),.23,-.06,.22,-.065
-PE(16:1_22:6),.23,-.165,.22,-.17
-PE(18:0_22:6),.23,-.25,.22,-.25
-PE(20:1_22:6),-.25,-.315,-.26,-.30
-SM(18:1;O2/22:0),-.65,-.39,-.36,-.36")
+SM(18:1;O2/22:0),-.66,.33,-.09,.325
+PE(18:0_22:6),-.56,.27,-.09,.265
+PE(20:1_22:6),-.56,.21,-.09,.205
+PE(20:0_22:6),-.56,.15,-.09,.145
+PE(16:1_22:6),-.56,.09,-.09,.085
+PE(17:0_22:6),-.56,.03,-.09,.025
+CL(18:1_18:2_18:2_20:3),-.90,-.03,-.09,-.035
+PI(16:0_18:2),-.92,-.30,-.47,-.32
+SM(18:1;O2/16:0),-1.00,-.50,-.45,-.47
+PI(18:0_18:2),-.92,-.69,-.47,-.68")
 
 sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
   result <- sorted_maldi_concordance(path, tables)
@@ -189,6 +190,13 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
   ions$group <- factor(ifelse(ions$concordant, "concordant", ifelse(ions$discordant, "discordant", "other")),
     levels = c("other", "discordant", "concordant"))
   ions <- ions[order(ions$group), ]
+  # Both axes are drawn male minus female, the convention of Figure 6I and Figure 7I, so that the
+  # sorted-fraction result reads the same way in the main figures and in this supplement. The saved
+  # contrast is female minus male, so both axes are negated here. Negating BOTH leaves the Spearman
+  # correlation and the sign-agreement counts unchanged, which is why the printed statistics are not
+  # recomputed; negating one alone would silently invert the rho this panel prints.
+  ions$sorted_interaction <- -ions$sorted_interaction
+  ions$maldi_interaction <- -ions$maldi_interaction
   labelled <- ions[ions$concordant, ]
   labelled$label <- sub(";O2$", "", labelled$species)
   if (!setequal(labelled$label, SORTED_MALDI_LABELS$label))
@@ -210,8 +218,8 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
     ggplot2::scale_size_manual(values = c(other = .9, discordant = 1.1, concordant = 1.3), guide = "none") +
     ggplot2::scale_shape_manual(values = c(other = 16, discordant = 1, concordant = 16), guide = "none") +
     ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.22, .05))) +
-    ggplot2::labs(x = msp_axis_title("Sorted hepatocytes", "female \u2212 male, log2 PC / PP", second_line = TRUE),
-      y = msp_axis_title("MALDI-MSI", "female \u2212 male, log2 PC / PP", second_line = TRUE)) +
+    ggplot2::labs(x = msp_axis_title("Sorted hepatocytes", "male \u2212 female, log2 PC / PP", second_line = TRUE),
+      y = msp_axis_title("MALDI-MSI", "male \u2212 female, log2 PC / PP", second_line = TRUE)) +
     msp_theme(7) + msp_markdown_titles()
   message(sprintf("S22E: %d matched ions (%d primary); rho %.2f (p %.2g); %d of %d sorted p < %.1f replicate in Experiment 4",
     all$n_ions, sum(ions$tier == "primary"), all$spearman_rho, all$spearman_p, all$n_both_same_sign,
