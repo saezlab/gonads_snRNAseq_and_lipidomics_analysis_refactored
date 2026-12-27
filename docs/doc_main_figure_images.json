@@ -11,9 +11,9 @@
         2524,
         3147
       ],
-      "png_sha256": "af6adc6365eae9ad8a66745b956030b57ce20eee5d783827a5f9560e819471cf",
-      "pushed_at": "2026-12-27T21:04:07+01:00",
-      "pushed_revision": "AIABs58jPKTaI85DQBogBB2vczvbPfDEJookeestKaZ51tjyOmNScFpXqHZzwi6QRAJ2rsgFWfZ_90tYDA8puNvbQHElrMmc_IPaZfpljIpx",
+      "png_sha256": "ddb43ab0e491c56225764833ca3e1b92dd0234bc793535bfdf583ab759903d0b",
+      "pushed_at": "2026-12-27T22:08:51+01:00",
+      "pushed_revision": "AIABs5_fKQj3bnTcZwWXBFU0unSj9ei8oQwYH9ASOjDovw9MAO2svnXv3ruLQEmc3yN-naU9Rc5vj5yJOsSwJ4lJ1kkRfhj1vFQiRWQGt5q9",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/cgmw9w38ea9alqomrmkce/FCGL_Fig1.png?rlkey=dc91nggaibpatd9x0i2laxy5h&raw=1",
       "width_pt": 451.2755
@@ -35,17 +35,17 @@
       "width_pt": 451.2756
     },
     "3": {
-      "height_pt": 360.32,
+      "height_pt": 342.39,
       "legend": "Figure 3: Gonadal sex bias falls on individual lipid enzymes that set acyl chain length",
-      "objectId": "kix.m37mm8vehrml",
+      "objectId": "kix.rlmf1ee8pk2a",
       "png": "FCGL_Fig3.png",
       "png_px": [
         2441,
-        1949
+        1852
       ],
-      "png_sha256": "d0047243f95a0ae7435dc02113cb1a0a5cc4aec6476ec6587a42438c400020ef",
-      "pushed_at": "2026-12-27T20:18:24+01:00",
-      "pushed_revision": "AIABs5-MtFUQkkYprGp6J-Fi6HZG_JeR5uzLn-fhKYJk-dREwr48WGz94YyCL8eAk0aXTi5SGq8Q4H-f8OuN_CZm9-ZHcCXYB6-4FvxEp1uk",
+      "png_sha256": "26b700809b3c7ec0fd0966d8441d66d9e949cd6b9ae8b34de5351fcc84202d5f",
+      "pushed_at": "2026-12-27T22:08:52+01:00",
+      "pushed_revision": "AIABs5_fKQj3bnTcZwWXBFU0unSj9ei8oQwYH9ASOjDovw9MAO2svnXv3ruLQEmc3yN-naU9Rc5vj5yJOsSwJ4lJ1kkRfhj1vFQiRWQGt5q9",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/6veq4oqf6oq0ahhw7g7kh/FCGL_Fig3.png?rlkey=vmbhi8xssxsuz8pjtc4t23uwi&raw=1",
       "width_pt": 451.2755
@@ -99,20 +99,20 @@
       "width_pt": 451.2756
     },
     "7": {
-      "height_pt": 590.94,
+      "height_pt": 567.73,
       "legend": "Figure 7: Chronic Western diet remodels lipids and gene expression in a sex-specific manne",
-      "objectId": "kix.dhay6y4j1vfk",
+      "objectId": "kix.7njwppn627i0",
       "png": "FCGL_Fig7.png",
       "png_px": [
         2488,
-        3258
+        3130
       ],
-      "png_sha256": "2aa7d6fb67b6a7a9f215e3bd3214e89b16368753bee1541f770ba94d15a23f20",
-      "pushed_at": "2026-12-27T17:02:25+01:00",
-      "pushed_revision": "AIABs5-Y53wxioNdd4I2ai4oCbsmOdRNUBSsZtbarzb5hJA9ErXAYNQ5Nua510Z29FGPeMGjENWC8RUQSeYwML0nP0mY-JP2XlRTtzuyyuHU",
+      "png_sha256": "7eb9f0f44d2dac263fb48dff77e1a4358aecc70be8d0abb3c88f0b43dec1636b",
+      "pushed_at": "2026-12-27T22:08:52+01:00",
+      "pushed_revision": "AIABs5_fKQj3bnTcZwWXBFU0unSj9ei8oQwYH9ASOjDovw9MAO2svnXv3ruLQEmc3yN-naU9Rc5vj5yJOsSwJ4lJ1kkRfhj1vFQiRWQGt5q9",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/22rquhlj7rrlxbq95ievt/FCGL_Fig7.png?rlkey=ldornb8i2sq6zrp3iwyjauivc&raw=1",
-      "width_pt": 451.2789
+      "width_pt": 451.2788
     }
   }
 }
