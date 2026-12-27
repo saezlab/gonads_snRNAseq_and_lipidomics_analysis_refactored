@@ -230,7 +230,7 @@ gls_fcg <- function(data, paths, draws = 4999L, seed = 1L) {
 gls_colours <- function() stats::setNames(unname(ZONATION_GONAD_COLORS[c("OPC", "OPP", "TPC", "TPP")]), gls_blocks$context)
 gls_number <- function(x) gsub("-", "−", formatC(x, format = "g", digits = 2, flag = "#"), fixed = TRUE)
 
-gls_panel_s25e <- function(result) {
+gls_panel_s19d <- function(result) {
   d <- result$agreement[result$agreement$block != "Mean of the four", ]
   d$y <- rev(seq_len(nrow(d))); d$colour <- unname(gls_colours()[match(d$block, gls_blocks$label)])
   d$text <- sprintf("italic(q) == '%s'", gls_number(d$q))
@@ -474,7 +474,12 @@ gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = G
     ggplot2::coord_fixed(xlim = c(0, width), ylim = c(0, height), expand = FALSE, clip = "off") + ggplot2::theme_void()
 }
 
-gls_panel_s25f <- function(fcg) {
+# SD filled and WD open, the convention of Figure 7 and of Figures S18A, S18B and S19C: taken from
+# msp_diet_fill() rather than written out again here, so the supplement cannot drift from Figure 7.
+# (This function and gls_panel_s19d() were named for Figures S25F and S25E until 27 December 2026;
+# those letters went stale in the 26-to-19 consolidation and the panels have been S19E and S19D
+# since. Nothing they draw changed with the rename.)
+gls_panel_s19e <- function(fcg) {
   d <- fcg; name <- unique(d$comparison)
   d$y <- 3 - match(d$comparison, name) + 1 + ifelse(d$diet == "SD", .18, -.18)
   d$text <- sprintf("italic(p) == '%s'", gls_number(d$p))
@@ -482,7 +487,7 @@ gls_panel_s25f <- function(fcg) {
     ggplot2::geom_rect(ggplot2::aes(xmin = null_low, xmax = null_high, ymin = y - .13, ymax = y + .13), fill = "grey86") +
     ggplot2::geom_point(ggplot2::aes(fill = diet), shape = 21, size = 1.9, stroke = .4) +
     ggplot2::geom_text(ggplot2::aes(x = 1.12, label = text), parse = TRUE, hjust = 0, size = 6.5, size.unit = "pt", family = manuscript_panel_font) +
-    ggplot2::scale_fill_manual(values = c(SD = "black", WD = "white"), name = NULL) +
+    ggplot2::scale_fill_manual(values = c(SD = msp_diet_fill("SD"), WD = msp_diet_fill("WD")), name = NULL) +
     ggplot2::scale_x_continuous(limits = c(-1.02, 1.75), breaks = c(-1, -.5, 0, .5, 1), labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = 3:1, labels = sub(", ", ",\n", name), limits = c(.5, 3.5), expand = c(0, 0)) +
     # As in S19D: the axis line stops at the last tick and the p labels sit beside it, not over it.
@@ -514,8 +519,8 @@ gls_run <- function(args = commandArgs(TRUE)) {
   draw(gls_panel_classes(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])),
     "Figure7L", msp_page_mm(GLS_CLASSES_PAGE[["width"]]), msp_page_mm(GLS_CLASSES_PAGE[["height"]]))
   draw(gls_panel_links(links$shown), "Figure7M", GLS_LINKS_PAGE[["width"]], GLS_LINKS_PAGE[["height"]])
-  draw(gls_panel_s25e(main), "FigureS19D", 60, 46)
-  draw(gls_panel_s25f(tables$agreement_with_fcg), "FigureS19E", 90, 60)
+  draw(gls_panel_s19d(main), "FigureS19D", 60, 46)
+  draw(gls_panel_s19e(tables$agreement_with_fcg), "FigureS19E", 90, 60)
   # analysis_current() and analysis_path() resolve to absolute paths; record them relative to the repository root
   utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256"))), file.path(output, "input_sha256.csv"), row.names = FALSE)

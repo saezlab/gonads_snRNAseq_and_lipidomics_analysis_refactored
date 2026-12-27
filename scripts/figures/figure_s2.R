@@ -560,7 +560,7 @@ tab_s1j <- bind_rows(
          "log2(%M / %F) of % of class, Fig. 5B-F (digitised)"),
   mk_s1j(soa_cls_s1j, fcg_soa_cls_s1j, "Soares 2017", "class", "log2FC Testes/Ovaries of class total (limma)",
          "-log2(1 + F/M fold change), Fig. 5A (digitised)"),
-  mk_s1j(sur_sp_s1j, fcg_sp_s1j, "Surma 2021", "species", "log2FC Testes/Ovaries of sum-composition total (limma)",
+  mk_s1j(sur_sp_s1j, fcg_sp_s1j, "Surma 2021", "species", "log2FC Testes/Ovaries of species total (limma)",
          "log2 M/F of mol%, lm(~ sex + diet + genetics), Suppl. Data 1"),
   mk_s1j(sur_cls_s1j, fcg_cls_s1j, "Surma 2021", "class", "log2FC Testes/Ovaries of class total (limma)",
          "log2 M/F of class mol%, lm(~ sex + diet + genetics), Suppl. Data 1")
