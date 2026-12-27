@@ -328,7 +328,7 @@ assay_lipid_treatment_panel <- function(fit) {
     ggplot2::geom_point(ggplot2::aes(colour = direction), size = .5, alpha = .7) +
     msp_labels(labels, ggplot2::aes(label = gene_name), size = 6.6, italic = TRUE) +
     ggplot2::scale_colour_manual(values = c(colours, Other = "grey77"), guide = "none") +
-    # Plain text with a true minus, as msp_volcano() and Figure 7F set it: a plotmath subscript prints at
+    # Plain text with a true minus, as msp_volcano() and Figure 7E set it: a plotmath subscript prints at
     # 0.7 em (the "2" and "10" of an 8 pt title at 5.6 pt, under the 7 pt floor) and Illustrator opens the
     # whole expression as loose pieces. The first submission wrote this axis "-log10(p)" in figure_s1.R.
     ggplot2::labs(x = "log2FC, C22:0 ceramide vs vehicle", y = "\u2212log10(p)") +

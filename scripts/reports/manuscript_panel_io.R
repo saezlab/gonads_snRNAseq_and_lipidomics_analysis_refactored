@@ -10,9 +10,8 @@ manuscript_panel_pdf <- function(filename, width, height, bg) {
   }
 }
 
-# Panels are exported as PDF only. Figure 5D was also written as SVG until 21 December 2026, when James
-# asked for that to stop; the list is kept (empty) for any future SVG panel. Keep it in step with SVG_PANELS
-# in scripts/maintenance/repository_paths.py.
+# Panels are exported as PDF only; the list is kept (empty) for any future SVG panel. Keep it in step with
+# SVG_PANELS in scripts/maintenance/repository_paths.py.
 manuscript_svg_panels <- character(0)
 
 # R devices write each line of a label as its own text object. Join consecutive lines that share a position and
@@ -40,8 +39,8 @@ manuscript_panel_merge_svg_labels <- function(file) {
 }
 
 # A panel that must keep its dashed reference line under the data, against the rule below. The only
-# one in the paper is Figure 1D, whose zero line separates the two gonadal sexes: the version James
-# approved into FCGL_Fig1.ai draws it under the cloud, so the species nearest zero stay visible.
+# one in the paper is Figure 1D, whose zero line separates the two gonadal sexes: it is
+# drawn under the cloud, so the species nearest zero stay visible.
 # Mark the finished plot with this and msp_reference_lines_on_top() leaves the line where it is;
 # the type and axis rules, and the band rule, still apply. Remove the call to put 1D back under the
 # paper-wide rule - it changes 466 of the panel's 644,000 pixels, all in the zero line.
@@ -51,7 +50,7 @@ msp_reference_lines_under <- function(plot) {
 }
 
 # Dashed reference lines (thresholds, zero lines, identity lines drawn with geom_hline, geom_vline or geom_abline)
-# go on top of the data so that dense points do not hide them (James, 18 December 2026). Solid lines and dashed
+# go on top of the data so that dense points do not hide them. Solid lines and dashed
 # lines that encode data (segments, paths, network edges) keep their place. Applied to every subplot of a
 # patchwork. Called by manuscript_panel_graphics(); producers with their own save call it directly.
 msp_reference_lines_on_top <- function(plot, type_rules = TRUE) {
@@ -69,7 +68,7 @@ msp_reference_lines_on_top <- function(plot, type_rules = TRUE) {
       !identical(as.character(lt), "blank") && !identical(as.character(lt), "0")
   }
   # Confidence bands (geom_smooth with its band, geom_ribbon) go just above the last point layer so that dense
-  # points do not hide them (James, 18 December 2026); labels and segments drawn after the points stay on top.
+  # points do not hide them; labels and segments drawn after the points stay on top.
   band <- vapply(plot$layers, function(layer)
     inherits(layer$geom, "GeomRibbon") || (inherits(layer$stat, "StatSmooth") && !isFALSE(layer$stat_params$se)),
     logical(1))
@@ -89,7 +88,7 @@ msp_reference_lines_on_top <- function(plot, type_rules = TRUE) {
   plot
 }
 
-# Paper-wide type and axis rules (James, 21 December 2026, "all plots"): every text element 7-9 pt at the
+# Paper-wide type and axis rules: every text element 7-9 pt at the
 # printed size, and axis lines and ticks 0.2 pt. Panels are placed at 100% in Illustrator, so the panel's own
 # point sizes are the printed ones. Applied at save time to every ggplot (and every subplot of a patchwork), so
 # each producer's own theme choices stay as they are inside these bounds:
@@ -271,20 +270,25 @@ msp_box_format <- function(colours, italic = FALSE) {
       panel.spacing.x = grid::unit(1.5, "mm")))
 }
 
-msp_box_bracket <- function(facet, p_label, y, drop, size = 7) {
+# p_label is plotmath, or the ggtext markdown of msp_p_markdown() with markdown = TRUE.
+msp_box_bracket <- function(facet, p_label, y, drop, size = 7, markdown = FALSE) {
   path <- data.frame(facet = rep(facet, each = 4L), x = rep(c(1, 1, 2, 2), length(facet)), y = rep(y + c(-drop, 0, 0, -drop), length(facet)))
+  labels <- data.frame(facet = facet, x = 1.5, y = y, label = p_label)
   list(ggplot2::geom_path(data = path, ggplot2::aes(x, y, group = facet), inherit.aes = FALSE, linewidth = .2),
-    ggplot2::geom_text(data = data.frame(facet = facet, x = 1.5, y = y, label = p_label), ggplot2::aes(x, y, label = label), parse = TRUE,
+    if (markdown) ggtext::geom_richtext(data = labels, ggplot2::aes(x, y, label = label), inherit.aes = FALSE, fill = NA,
+      label.colour = NA, label.padding = grid::unit(c(0, 0, 1.6, 0), "pt"), label.margin = grid::unit(0, "pt"),
+      family = manuscript_panel_font, size = size / ggplot2::.pt, vjust = 0)   # geom_richtext takes mm
+    else ggplot2::geom_text(data = labels, ggplot2::aes(x, y, label = label), parse = TRUE,
       inherit.aes = FALSE, family = manuscript_panel_font, size = size, size.unit = "pt", vjust = -.35))
 }
 
 # P values as in the first-submission panels: italic p, two significant figures, and the whole value
-# on one baseline, at one size. Until 24 December 2026 anything below 0.001 was written
-# "1.1 %*% 10^-6", and R plotmath draws an exponent at 0.7 em: at the 6.2-7 pt these labels are given
+# on one baseline, at one size. Values below 0.001 are not written as "1.1 %*% 10^-6" here:
+# R plotmath draws an exponent at 0.7 em: at the 6.2-7 pt these labels are given
 # that put the exponent on the page at 4.9 pt, under the MSP_TEXT_PT floor, and it is a superscript,
 # which Illustrator opens as loose pieces. The first submission writes such values plainly - Figure 5A
 # prints "p = 1.1e-06" (cohort_panels_fcg.R builds it with the same formatC), and the 18 December
-# style pass replaced Figure 7F's plotmath y title with a plain "-log10(BH q)" for the same reason.
+# style pass replaced Figure 7E's plotmath y title with a plain "-log10(BH q)" for the same reason.
 # So the exponent is written inline here too. Still plotmath, for the italic p; draw with parse = TRUE.
 msp_p_plotmath <- function(p) {
   vapply(p, function(x) {
@@ -294,10 +298,19 @@ msp_p_plotmath <- function(p) {
   }, "")
 }
 
+# The same values as ggtext markdown, with a power of ten below 0.001: "p = 0.0010", "p = 4.1 x 10^-8" with the exponent
+# raised. Draw with ggtext::geom_richtext().
+msp_p_markdown <- function(p) vapply(p, function(x) {
+  stopifnot(is.finite(x), x > 0)
+  if (x >= .001) return(paste("*p* =", formatC(signif(x, 2), digits = 2, format = "fg", flag = "#")))
+  parts <- strsplit(formatC(x, digits = 1, format = "e"), "e", fixed = TRUE)[[1L]]
+  sprintf("*p* = %s \u00d7 10<sup>\u2212%d</sup>", parts[1L], abs(as.integer(parts[2L])))
+}, "")
+
 # Facet strips as plain centred text, without the theme_classic box. strip.clip is turned off with the
 # box: ggplot2 clips strip text to the strip's own viewport, which is only as wide as its panel, so a
 # title one character wider than its panel loses that character - S23B and S21C each lost the closing
-# bracket of "Zonation, female (log2 PC / PP)" into the box rule (24 December 2026). A strip with no box
+# bracket of "Zonation, female (log2 PC / PP)" into the box rule. A strip with no box
 # has nothing to clip to, and the overhang falls in the gap between panels.
 msp_plain_strips <- function(size = 7, face = "plain") {
   ggplot2::theme(strip.background = ggplot2::element_blank(), strip.clip = "off",
@@ -350,8 +363,7 @@ msp_ellipse <- function(nodes, x_radius, y_radius) {
   corners
 }
 
-# Furniture around a plot: lobule wedges, headings, brackets and connecting arrows. These were drawn by hand in
-# Illustrator until 23 December 2026, when James asked for every panel to be a link to this repository. They are
+# Furniture around a plot: lobule wedges, headings, brackets and connecting arrows. They are
 # grid grobs, laid out like the artwork they replace: in points (1/72 inch) from the top left corner of the page,
 # x to the right and y down, as Illustrator shows them. Text drawn here is not reached by msp_type_rules(), so it is
 # given at 7-9 pt; the exceptions, all taken over from the artwork, are the 12 pt headings of 4C and 4D and the 5 pt
@@ -399,7 +411,7 @@ msp_page_sex <- function(sex, x, y, colour = "black", line = .5) {
 }
 
 # The outline of a slice of the liver lobule, as plain coordinates rather than as grobs on a page, so that a panel
-# drawn in data units of its own can carry the same cartoon the pages carry (Figure 7L names its four columns with
+# drawn in data units of its own can carry the same cartoon the pages carry (Figure 7M names its four columns with
 # it). Arguments as in msp_lobule_wedge() below, which draws its zones from this. One row per vertex, x to the right
 # and y DOWNWARDS from the corner x, y, as the page coordinates of msp_y() run; zone names the piece, periportal
 # first, because with both zones the periportal one is the whole slice and the pericentral one is painted over it.
@@ -542,17 +554,26 @@ msp_diet_fill <- function(diet, colour = "black") ifelse(as.character(diet) == "
 msp_diet_points <- function() ggplot2::geom_point(ggplot2::aes(fill = I(msp_diet_fill(diet))),
   position = ggplot2::position_jitter(width = .08, height = 0, seed = 1L), shape = 21, colour = "black", size = .8, stroke = .4)
 
-# The key itself, SD over WD, as one annotation inside the plot. x, y: centre of the upper circle in points from the
-# top left corner of the plot rectangle. line = TRUE sets each circle on a sample of its line, solid for SD and
-# dashed for WD. facet: a one-row data frame naming the facet that carries the key, or NULL without facets.
+# The key itself, SD and then WD on one line, in bold type. line = TRUE sets each circle on a sample of its line, solid for
+# SD and dashed for WD. Returns its width in points and draw(x, y): the grobs, with x the left end of the key and y the
+# centre of its circles, in points from the top left corner of the page or of the plot rectangle.
+msp_diet_key_row <- function(labels = c("SD", "WD"), size = 7, radius = 2.2, gap = 7, line = FALSE) {
+  reach <- if (line) 7 else radius
+  words <- vapply(labels, msp_width_pt, 0, size = size, face = "bold")
+  start <- c(0, 2 * reach + 2.6 + words[1L] + gap)
+  one <- function(i, x, y) grid::grobTree(
+    if (line) grid::linesGrob(msp_x(x + c(0, 2 * reach)), msp_y(c(y, y)),
+      gp = grid::gpar(col = "grey45", lwd = msp_lwd(.64), lty = c("solid", "22")[i], lineend = "butt")),
+    grid::circleGrob(msp_x(x + reach), msp_y(y), grid::unit(radius, "bigpts"),
+      gp = grid::gpar(col = "black", fill = c("black", "white")[i], lwd = msp_lwd(radius / 3.2))),
+    msp_page_text(labels[i], x + 2 * reach + 2.6, y + .358 * size, size, face = "bold"))
+  list(width = start[2L] + 2 * reach + 2.6 + words[2L], draw = function(x, y) lapply(1:2, function(i) one(i, x + start[i], y)))
+}
+
+# That row as an annotation inside a plot. facet: a one-row data frame naming the facet that carries the key, or NULL
+# without facets.
 msp_diet_key <- function(x, y, line = FALSE, facet = NULL) {
-  reach <- if (line) 7 else 1.9
-  row <- function(label, down, fill, lty) grid::grobTree(
-    if (line) grid::linesGrob(msp_x(x + c(-reach, reach)), msp_y(y + c(down, down)),
-      gp = grid::gpar(col = "grey45", lwd = msp_lwd(.64), lty = lty, lineend = "butt")),
-    grid::circleGrob(msp_x(x), msp_y(y + down), grid::unit(1.75, "bigpts"), gp = grid::gpar(col = "black", fill = fill, lwd = msp_lwd(.55))),
-    msp_page_text(label, x + reach + 2.6, y + down + .358 * 7, 7))
-  key <- grid::grobTree(row("SD", 0, "black", "solid"), row("WD", 8.6, "white", "22"))
+  key <- do.call(grid::grobTree, msp_diet_key_row(line = line)$draw(x, y))
   if (is.null(facet)) return(ggplot2::annotation_custom(key))
   ggplot2::layer(data = facet, stat = "identity", position = "identity", geom = ggplot2::GeomCustomAnn, inherit.aes = FALSE,
     params = list(grob = key, xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf))

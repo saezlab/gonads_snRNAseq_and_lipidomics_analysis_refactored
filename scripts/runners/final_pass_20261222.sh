@@ -87,10 +87,10 @@ case "$1" in
   cf453) for s in wf14 wf15 wf16; do go $s; done; go fig6lay fig6pan
     pr wf14 $R6/cf453_models; pr wf15 $R6/cf453_direct_diet; pr wf16 $R6/cf453_rewiring; pr fig6lay $R6/cf453_layouts; pr fig6pan $R6/cf453_manuscript_panels
     cp $X/rerun_wf16_$T/tables/edges.csv $R6/cf453_rewiring/source_data/cf453_rewiring_edges.csv
-    # Figures 7G, S25C and S25D read the promoted Workflow 15 table
+    # Figures 7F, 7H to 7K, S25C and S25D read the promoted Workflow 15 table
     go fig6sbd
     pr fig6sbd $R6/cf453_sex_bias_by_diet
-    cp $X/rerun_fig6sbd_$T/panels/Figure7G.pdf $FP/Figure7/; cp $X/rerun_fig6sbd_$T/panels/FigureS25[CD].pdf $FP/FigureS25/
+    cp $X/rerun_fig6sbd_$T/panels/Figure7[FHIJK].pdf $FP/Figure7/; cp $X/rerun_fig6sbd_$T/panels/FigureS25[CD].pdf $FP/FigureS25/
     go fig6rev ;;   # reads the promoted Workflow 14-16 tables
   cf453_promote) # after a failed fig6rev: promotion and the steps behind it, no refit
     pr wf14 $R6/cf453_models; pr wf15 $R6/cf453_direct_diet; pr wf16 $R6/cf453_rewiring; pr fig6lay $R6/cf453_layouts; pr fig6pan $R6/cf453_manuscript_panels

@@ -1,4 +1,4 @@
-# Manuscript Figure 7F and 7K from saved CF453 results.
+# Manuscript Figure 7E and 7M from saved CF453 results.
 # Figure numbers here refer to the manuscript, and upstream CSV names retain Workflow 16 numbering.
 
 cf453_manuscript_lipid_contrasts <- function(tests) {

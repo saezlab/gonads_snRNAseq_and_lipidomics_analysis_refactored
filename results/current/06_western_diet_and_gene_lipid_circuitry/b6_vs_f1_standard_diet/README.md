@@ -41,8 +41,8 @@ independence assumption fails and it returns a p value far too small.
 | `tables/agreement_rt.csv` | The same question over the RT-confirmed subset only: 191 of 264 (72.35 %, p = 0.127), and 394 of 667 (59.07 %, p = 0.147) over all shared. A name match alone can pair two different compounds; this is the conservative read |
 | `tables/opposite.csv` | The **88** CF453 sex-biased lipids that go the other way in B6, one row each, 32 of them significant in B6 as well. Listed so the disagreements can be read rather than summarised away |
 | `tables/opposite_classes.csv` | Those 88 counted by lipid class (25 classes) against the class's share of the tested set: 28.39 % opposite overall, 10.32 % opposite and B6-significant |
-| `tables/gap.csv` | The Figure 7G quantity — half the gap between the FCG male-biased and FCG female-biased lipids (389 of them in the shared set) — averaged over the mice of each cohort and arm |
-| `tables/gap_sex.csv` | The sex difference of that gap, which is what Figure 7G plots: B6 standard diet **0.770** (t test p = 1.6 × 10⁻⁶), CF453 standard diet **0.482** (p = 2.2 × 10⁻⁴), CF453 Western diet **0.751** (p = 4.9 × 10⁻¹⁰) |
+| `tables/gap.csv` | The Figure 7F quantity — half the gap between the FCG male-biased and FCG female-biased lipids (389 of them in the shared set) — averaged over the mice of each cohort and arm |
+| `tables/gap_sex.csv` | The sex difference of that gap, which is what Figure 7F plots: B6 standard diet **0.770** (t test p = 1.6 × 10⁻⁶), CF453 standard diet **0.482** (p = 2.2 × 10⁻⁴), CF453 Western diet **0.751** (p = 4.9 × 10⁻¹⁰) |
 | `tables/gap_per_mouse.csv` | The same gap for each of the 40 mice, the per-animal values behind `gap.csv` and `gap_sex.csv` |
 | `tables/classes.csv` | Mean male-minus-female effect of each of the 18 lipid classes with at least five species in the shared set, in all three arms; 13 of 18 agree in direction between B6 and CF453 standard diet |
 | `tables/effects.csv` | Every one of the 812 shared lipids: B6 effect, p and q, the CF453 standard- and Western-diet effects and q, each cohort's Workflow 50 annotation status and the harmonised class |

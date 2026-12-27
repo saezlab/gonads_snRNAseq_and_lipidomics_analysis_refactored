@@ -13,7 +13,7 @@
 # on the page - the n belongs in the legend, as it does in Figures 3C and 5G - but a delivery that is no
 # longer ten mice in two fractions, balanced between the sexes, fails in sorting_design_cohort() below.
 #
-# The lobule slice is msp_lobule_wedge(), the cartoon Figures 5A, 5C, 6A, 6D and 7G all carry, laid on
+# The lobule slice is msp_lobule_wedge(), the cartoon Figures 5A, 5C, 6A, 6D and 7F all carry, laid on
 # its side with the central vein at the left. Its two zones keep the greys that named the zones of the
 # chain-length panel of this row until 27 December 2026, when that panel took the four sex x zonation
 # colours and no longer needed a zone-only pair; the two fractions below the arrow carry the same two

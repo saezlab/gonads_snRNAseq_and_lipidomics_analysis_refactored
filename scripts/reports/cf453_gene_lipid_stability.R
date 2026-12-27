@@ -2,7 +2,7 @@
 #
 # Uses the fixed sex-polarised zonation gene sets of Workflow 16 (35 genes in four sex-by-zone blocks), the 966 (1,129 before deduplication)
 # lipids and the diet cohort (7 mice per sex and diet). Correlations are Pearson r across the seven mice of one sex on
-# one diet. Draws Figure 7K (change per lipid class, saved Workflow 16 estimates), 7L (stable and diet-sensitive
+# one diet. Draws Figure 7L (change per lipid class, saved Workflow 16 estimates), 7M (stable and diet-sensitive
 # links), S25E (agreement between diets) and S25F (agreement with the FCG cohort).
 #
 # Agreement: correlation, over all gene-lipid pairs of a block, between r on SD and r on WD. Null: the lipid profiles of
@@ -82,7 +82,7 @@ gls_agreement <- function(data, draws = 4999L, transform = identity, strong = c(
   set.seed(seed)
   null <- rows <- counts <- list()
   # The pericentral and periportal blocks of one sex are the same seven mice carrying the same lipid
-  # profiles, so one reassignment is drawn per sex and used in both of its blocks (25 December 2026).
+  # profiles, so one reassignment is drawn per sex and used in both of its blocks.
   # Drawing them separately would let a mouse take two different places at once, which makes the pooled
   # null too variable and the pooled p value too small. Enumerating all 5,040 x 5,040 pairings gives
   # 0.0951 for the 71 stable links and 0.0032 for the mean agreement; these draws reproduce both.
@@ -236,7 +236,7 @@ gls_panel_s25e <- function(result) {
   d$text <- sprintf("italic(q) == '%s'", gls_number(d$q))
   names <- sprintf("<span style='color:%s'>%s</span>", d$colour, c("Female PC", "Female PP", "Male PC", "Male PP")[match(d$block, gls_blocks$label)])
   # The permutation range is a thin pale band under the point, named on the panel. As a thick bar it read as a bar plot
-  # without its replicates, and with end caps as the confidence interval of the point (24 December 2026). There is no
+  # without its replicates, and with end caps as the confidence interval of the point. There is no
   # value per mouse to draw: each point is one correlation over all gene-lipid pairs.
   chance <- data.frame(agreement = .012, y = d$y[d$block == "Female pericentral"] - .5)
   ggplot2::ggplot(d, ggplot2::aes(agreement, y)) +
@@ -260,27 +260,26 @@ gls_panel_s25e <- function(result) {
 # triangle above the number, up for higher on WD (no second pair of colours). The triangles
 # are polygons, not characters, so Illustrator opens them as shapes. Cells that round to 0 carry the number alone,
 # in the place the number keeps in every other cell, so the four rows of numbers read straight across.
-gls_7k_cap <- 15
+gls_classes_cap <- 15
 # Half width and height are in the data units of the plot; `up` turns the point upwards.
 gls_triangle <- function(x, y, up, id, ink, half, tall) data.frame(id = rep(id, each = 3L), ink = rep(ink, each = 3L),
   x = rep(x, each = 3L) + rep(c(-half, half, 0), length(x)),
   y = rep(y, each = 3L) + rep(ifelse(up, 1, -1), each = 3L) * rep(c(-tall, -tall, tall) / 2, length(x)))
 # The class name is set vertically, as Figure 6C sets the same list of classes, and carries no species count:
-# both free the horizontal room the panel needs beside Figures 7I and 7J. Figure S25D, which draws the same
+# both keep the panel low. Figure S25D, which draws the same
 # 18 classes of the same cohort, still names a class with its species count.
 # width and height are the panel's page in points. Everything outside the plot rectangle - the class names
-# below it, the colour bar and key beside it, and the 1 mm margins - is fixed by this theme at gls_7k_frame
+# below it, the colour bar and key beside it, and the 1 mm margins - is fixed by this theme at gls_classes_frame
 # points, so one cell of the grid is the rest of the page divided by the grid.
-gls_7k_frame <- c(54.7, 29.9)
+gls_classes_frame <- c(54.7, 29.9)
 # Cells of the grid that the row-label strip takes, left of the first column. The labels are set right-aligned
-# 0.2 cells clear of the grid, so they have gls_7k_strip - 0.2 cells; narrower columns need more of them to hold
+# 0.2 cells clear of the grid, so they have gls_classes_strip - 0.2 cells; narrower columns need more of them to hold
 # the same 17.2 pt label, which is why the strip is counted in cells here and asserted in points below.
-gls_7k_strip <- 1.9
-# The page Figure 7K occupies, drawn so that its content is as tall as that of 7I and 7J beside it. The grid takes
-# whatever is left of the page after the fixed gls_7k_frame furniture, and the assertions below say a cell still
-# holds its number and its triangle.
-GLS_7K_PAGE <- c(width = 293, height = 115)
-gls_panel_7k <- function(classes, class_order, width = GLS_7K_PAGE[["width"]], height = GLS_7K_PAGE[["height"]]) {
+gls_classes_strip <- .9
+# The page Figure 7L occupies: the full width of the figure. The grid takes whatever is left of the page after the fixed
+# gls_classes_frame furniture, and the assertions below say a cell still holds its number and its triangle.
+GLS_CLASSES_PAGE <- c(width = 581, height = 92)
+gls_panel_classes <- function(classes, class_order, width = GLS_CLASSES_PAGE[["width"]], height = GLS_CLASSES_PAGE[["height"]]) {
   order <- unique(class_order$lipid_class)
   order <- order[order %in% classes$lipid_class[classes$n_lipids >= lipid_class_min_species]]
   d <- classes[classes$lipid_class %in% order, ]
@@ -288,27 +287,27 @@ gls_panel_7k <- function(classes, class_order, width = GLS_7K_PAGE[["width"]], h
   d$shade <- abs(d$delta_percentage_points)
   d$value <- round(d$delta_percentage_points)
   # White or black type, whichever has the higher contrast (WCAG) on the cell's own grey.
-  grey <- grDevices::col2rgb(scales::seq_gradient_pal("white", "black")(pmin(d$shade / gls_7k_cap, 1)))[1L, ] / 255
+  grey <- grDevices::col2rgb(scales::seq_gradient_pal("white", "black")(pmin(d$shade / gls_classes_cap, 1)))[1L, ] / 255
   luminance <- ifelse(grey <= .04045, grey / 12.92, ((grey + .055) / 1.055)^2.4)
   d$ink <- ifelse(1.05 / (luminance + .05) > (luminance + .05) / .05, "white", "black")
   # Points of one cell of the grid, to draw triangles of a fixed size in data units.
-  cell <- c((width - gls_7k_frame[1L]) / (length(order) + gls_7k_strip), (height - gls_7k_frame[2L]) / 4)
+  cell <- c((width - gls_classes_frame[1L]) / (length(order) + gls_classes_strip), (height - gls_classes_frame[2L]) / 4)
   half <- 2; tall <- 3.8; digits <- 3.9 * nchar(abs(d$value))
   # The triangle sits above the number rather than beside it, both centred on the column, so a cell has to hold
   # only the wider of the two and the grid is as narrow as its widest number. The stack is the triangle, 1.6 pt of
   # air and the 5.01 pt cap height of 7 pt Arial digits, centred on the cell: these are its halves in points.
   rise <- (tall + 1.6 + 5.01) / 2 - tall / 2; drop <- (tall + 1.6 + 5.01) / 2 - 5.01 / 2
-  # The row labels are set right-aligned on x = .3, gls_7k_strip - 0.2 cells from the left edge of the plot;
+  # The row labels are set right-aligned on x = .3, gls_classes_strip - 0.2 cells from the left edge of the plot;
   # "♀ PC" is 16.9 pt at 7 pt Arial. 1.4 pt of white is left either side of the widest number in its cell.
-  stopifnot("A number of Figure 7K is wider than its cell" = max(digits) + 2.8 < cell[1L],
-    "The triangle and number of Figure 7K are taller than their cell" = tall + 1.6 + 5.01 < cell[2L],
-    "A row label of Figure 7K is wider than the strip beside the grid" = (gls_7k_strip - .2) * cell[1L] > 17.2)
+  stopifnot("A number of Figure 7L is wider than its cell" = max(digits) + 2.8 < cell[1L],
+    "The triangle and number of Figure 7L are taller than their cell" = tall + 1.6 + 5.01 < cell[2L],
+    "A row label of Figure 7L is wider than the strip beside the grid" = (gls_classes_strip - .2) * cell[1L] > 17.2)
   d$label_y <- d$y - drop / cell[2L]
   triangle <- function(...) gls_triangle(..., half = half / cell[1L], tall = tall / cell[2L])
   moved <- d[d$value != 0, ]
   marks <- triangle(moved$x, moved$y + rise / cell[2L], moved$value > 0, seq_len(nrow(moved)), moved$ink)
   points_up <- tapply(marks$y, marks$id, function(y) y[3L] > y[1L])
-  stopifnot("A triangle of Figure 7K points against the sign of its change" = all(points_up == (moved$delta_percentage_points > 0)))
+  stopifnot("A triangle of Figure 7L points against the sign of its change" = all(points_up == (moved$delta_percentage_points > 0)))
   # The key sits beside the grid, under the colour bar: the vertical class names fill the strip below it.
   # 7.4 pt clear of the grid and 3.4 pt of air before the words, in points rather than cells, so the key keeps
   # its distance from the grid whatever the column width is.
@@ -323,11 +322,11 @@ gls_panel_7k <- function(classes, class_order, width = GLS_7K_PAGE[["width"]], h
     ggplot2::geom_polygon(data = key, ggplot2::aes(x, y, group = id), fill = "black") +
     text(data = data.frame(x = key_x + 3.4 / cell[1L], y = key_y, label = c("WD higher", "WD lower")), ggplot2::aes(label = label), hjust = 0) +
     text(data = rows, ggplot2::aes(.3, y, label = label), colour = rows$colour, hjust = 1) +
-    ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, gls_7k_cap), oob = scales::squish, breaks = c(0, 5, 10, 15),
-      labels = c("0", "5", "10", if (max(d$shade) > gls_7k_cap) "≥ 15" else "15"), name = "|WD − SD|\n(% points)") +
+    ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, gls_classes_cap), oob = scales::squish, breaks = c(0, 5, 10, 15),
+      labels = c("0", "5", "10", if (max(d$shade) > gls_classes_cap) "≥ 15" else "15"), name = "|WD − SD|\n(% points)") +
     ggplot2::scale_x_continuous(breaks = seq_along(order), labels = order, expand = c(0, 0)) +
     ggplot2::scale_y_continuous(expand = c(0, 0), breaks = NULL) +
-    ggplot2::coord_cartesian(xlim = c(.5 - gls_7k_strip, length(order) + .5), ylim = c(.5, 4.5), clip = "off") +
+    ggplot2::coord_cartesian(xlim = c(.5 - gls_classes_strip, length(order) + .5), ylim = c(.5, 4.5), clip = "off") +
     ggplot2::labs(x = NULL, y = NULL) +
     ggplot2::guides(fill = ggplot2::guide_colourbar(display = "gradient", barwidth = grid::unit(2.2, "mm"), barheight = grid::unit(10.6, "mm"))) +
     ggplot2::theme_minimal(base_size = 7, base_family = manuscript_panel_font) +
@@ -341,19 +340,19 @@ gls_panel_7k <- function(classes, class_order, width = GLS_7K_PAGE[["width"]], h
       legend.box.spacing = grid::unit(2.4, "mm"), plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"))
 }
 
-# The page Figure 7L occupies, in millimetres: 581 x 164 pt.
-GLS_7L_PAGE <- c(width = 205, height = msp_page_mm(164))
+# The page Figure 7M occupies, in millimetres: 581 x 164 pt.
+GLS_LINKS_PAGE <- c(width = 205, height = msp_page_mm(164))
 # Units are millimetres. Each block's content is 49.2 mm wide; the rest of the width is split into three equal gaps.
 # The lipid names start 14.9 mm into their block. A gene label too long to leave a visible line before that moves
 # the names of its own network to the right, and a block whose longest name would then reach its SD cell is wider.
-# The sign of r is a drawn triangle beside its size - beside, not above it as in 7K, because a block is two columns
+# The sign of r is a drawn triangle beside its size - beside, not above it as in 7L, because a block is two columns
 # of wide cells rather than eighteen narrow ones - and here up is a positive r and down a negative one.
 # Neither the triangle nor the solid-against-dashed line carries a key on the panel: both are defined in the legend,
 # and the line only repeats, for the stronger of a pair's two correlations, the sign its tiles already give.
 # Each column is named by a lobule slice over it rather than in words; see the wedge block below.
 # Every network is centred on its gene: the gene is level with the middle of its links, whatever their number, on a
 # grid gls_max_links rows tall. The SD and WD headings stand directly over the first cell of their own network.
-gls_panel_7l <- function(shown, width = GLS_7L_PAGE[["width"]], height = GLS_7L_PAGE[["height"]]) {
+gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = GLS_LINKS_PAGE[["height"]]) {
   content <- 49.2; step <- 4.15; colours <- gls_colours()
   sd <- 40.7; wd <- 46.35;  # cells are 5.55 mm: a triangle and ".78" at 7 pt are 4.9 mm wide
   # label_end is where a gene label ends in its block: .8 mm in, its italic name, and geom_label's two margins.
@@ -368,7 +367,7 @@ gls_panel_7l <- function(shown, width = GLS_7L_PAGE[["width"]], height = GLS_7L_
   networks$name_at <- ifelse(networks$least > 14.9,
     pmin(networks$label_end + 4.5, room + extra[networks$context] - networks$name_width), 14.9)
   gap <- (width - 4 * content - sum(extra)) / 3
-  stopifnot("The blocks of Figure 7L stand too close together" = gap >= .9)
+  stopifnot("The blocks of Figure 7M stand too close together" = gap >= .9)
   lefts <- stats::setNames(cumsum(c(0, (content + extra + gap)[-4L])), gls_blocks$context)
   tops <- c(stable = height - 12, sensitive = height - 12 - gls_max_links * step - 6)
   d <- do.call(rbind, lapply(split(shown, list(shown$context, shown$kind), drop = TRUE), function(e) {
@@ -384,14 +383,14 @@ gls_panel_7l <- function(shown, width = GLS_7L_PAGE[["width"]], height = GLS_7L_
     e$name_width <- network$name_width
     e
   }))
-  stopifnot("A network of Figure 7L has more links than its grid has rows" = all(table(d$context, d$kind) <= gls_max_links))
+  stopifnot("A network of Figure 7M has more links than its grid has rows" = all(table(d$context, d$kind) <= gls_max_links))
   d$colour <- unname(colours[d$context])
   strong <- ifelse(abs(d$r_SD) > abs(d$r_WD), d$r_SD, d$r_WD)
   d$direction <- ifelse(strong > 0, "positive", "negative")
   hubs <- unique(d[c("context", "kind", "gene", "left", "hub", "colour")])
   cells <- rbind(data.frame(x = d$sd, y = d$y, r = d$r_SD), data.frame(x = d$wd, y = d$y, r = d$r_WD))
   # A line is solid for a positive and dashed for a negative r: the printed signs must say the same.
-  stopifnot("A line of Figure 7L disagrees with the sign of its r" = all((d$direction == "negative") == (strong < 0)),
+  stopifnot("A line of Figure 7M disagrees with the sign of its r" = all((d$direction == "negative") == (strong < 0)),
     all(d$kind != "stable" | d$r_SD * d$r_WD > 0))
   # A cell that rounds to .00 carries the number alone.
   cells$text <- sub("0.", ".", sprintf("%.2f", abs(cells$r)), fixed = TRUE)
@@ -401,9 +400,9 @@ gls_panel_7l <- function(shown, width = GLS_7L_PAGE[["width"]], height = GLS_7L_
   cells$text_x <- cells$x + ifelse(abs(round(cells$r, 2)) > 0, half + space / 2, 0)
   marks <- gls_triangle(signed$x - (digits + space) / 2, signed$y, signed$r > 0, seq_len(nrow(signed)), signed$ink, half, tall)
   points_up <- tapply(marks$y, marks$id, function(y) y[3L] > y[1L])
-  stopifnot("A triangle of Figure 7L points against the sign of its r" = all(points_up == (signed$r > 0)),
-    "The triangle and number of Figure 7L are wider than their cell" = 2 * half + space + digits < 5.55,
-    "A lipid name of Figure 7L runs into its SD cell" = all(d$name_at + d$name_width < d$sd - 5.55 / 2 - .5))
+  stopifnot("A triangle of Figure 7M points against the sign of its r" = all(points_up == (signed$r > 0)),
+    "The triangle and number of Figure 7M are wider than their cell" = 2 * half + space + digits < 5.55,
+    "A lipid name of Figure 7M runs into its SD cell" = all(d$name_at + d$name_width < d$sd - 5.55 / 2 - .5))
   heads <- unique(d[c("left", "sd", "wd", "kind", "first")]); heads$y <- tops[heads$kind] + 3.9
   heads$label <- ifelse(heads$kind == "stable", "Same on both diets", "Different between diets")
   # The two row headings are written once, over the leftmost block, because all four blocks of a row share it. The
@@ -421,10 +420,10 @@ gls_panel_7l <- function(shown, width = GLS_7L_PAGE[["width"]], height = GLS_7L_
   # the names did. The slice ends 1.3 mm above the panel's top edge, which is 5.1 pt of the gap to the row above.
   wedge <- c(length = 13.7, width = 3.6, base = height - 5.4)
   centres <- unname(lefts) + (content + extra) / 2
-  stopifnot("A lobule slice of Figure 7L runs outside the column it names" =
+  stopifnot("A lobule slice of Figure 7M runs outside the column it names" =
       all(centres - wedge[["length"]] / 2 >= unname(lefts) & centres + wedge[["length"]] / 2 <= unname(lefts) + content + extra),
-    "A lobule slice of Figure 7L runs into the row heading under it" = wedge[["base"]] > max(heads$y) + 1.3,
-    "A lobule slice of Figure 7L runs off the top of the page" = wedge[["base"]] + wedge[["width"]] <= height)
+    "A lobule slice of Figure 7M runs into the row heading under it" = wedge[["base"]] > max(heads$y) + 1.3,
+    "A lobule slice of Figure 7M runs off the top of the page" = wedge[["base"]] + wedge[["width"]] <= height)
   wedges <- do.call(rbind, lapply(seq_len(nrow(gls_blocks)), function(b) {
     fill <- c(PC = "#BBBBBB", PP = "#BBBBBB")
     fill[[if (gls_blocks$zone[b] == "Pericentral") "PC" else "PP"]] <- unname(colours[gls_blocks$context[b]])
@@ -437,9 +436,9 @@ gls_panel_7l <- function(shown, width = GLS_7L_PAGE[["width"]], height = GLS_7L_
     data.frame(x = piece$x, y = wedge[["base"]] - piece$y, zone = piece$zone, fill = unname(fill[piece$zone]),
       part = 2L * b - as.integer(piece$zone == "PP"))
   }))
-  stopifnot("A lobule slice of Figure 7L would paint its periportal zone over its pericentral one" =
+  stopifnot("A lobule slice of Figure 7M would paint its periportal zone over its pericentral one" =
       all(wedges$part[wedges$zone == "PP"] %% 2L == 1L),
-    "A lobule slice of Figure 7L is not two-toned" =
+    "A lobule slice of Figure 7M is not two-toned" =
       all(tapply(wedges$fill, wedges$part, function(f) length(unique(f))) == 1L) &&
       length(unique(wedges$fill)) == 5L)
   text <- function(...) ggplot2::geom_text(..., size.unit = "pt", family = manuscript_panel_font)
@@ -496,17 +495,15 @@ gls_run <- function(args = commandArgs(TRUE)) {
   for (name in names(tables)) utils::write.csv(tables[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
   for (name in setdiff(names(tables), c("stable_links", "agreement_sensitivity"))) { cat("\n", name, "\n", sep = ""); print(tables[[name]], row.names = FALSE, digits = 3) }
   draw <- function(plot, name, width, height) manuscript_panel_graphics(plot, file.path(output, "panels", name), width, height)
-  # The middle row of Figure 7 carries the chain axis and Cers6 beside this panel; GLS_7K_PAGE says what is
-  # left for it and why. Its ink right edge lands on 593.003 pt, the edge the figure's right-hand panels share.
-  draw(gls_panel_7k(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])),
-    "Figure7K", msp_page_mm(GLS_7K_PAGE[["width"]]), msp_page_mm(GLS_7K_PAGE[["height"]]))
-  draw(gls_panel_7l(links$shown), "Figure7L", GLS_7L_PAGE[["width"]], GLS_7L_PAGE[["height"]])
+  draw(gls_panel_classes(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])),
+    "Figure7L", msp_page_mm(GLS_CLASSES_PAGE[["width"]]), msp_page_mm(GLS_CLASSES_PAGE[["height"]]))
+  draw(gls_panel_links(links$shown), "Figure7M", GLS_LINKS_PAGE[["width"]], GLS_LINKS_PAGE[["height"]])
   draw(gls_panel_s25e(main), "FigureS25E", 60, 46)
   draw(gls_panel_s25f(tables$agreement_with_fcg), "FigureS25F", 90, 60)
   # analysis_current() and analysis_path() resolve to absolute paths; record them relative to the repository root
   utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256"))), file.path(output, "input_sha256.csv"), row.names = FALSE)
-  message("Wrote Figures 7K, 7L, S25E and S25F with their tables to ", output)
+  message("Wrote Figures 7L, 7M, S25E and S25F with their tables to ", output)
 }
 
 if (sys.nframe() == 0L) gls_run()

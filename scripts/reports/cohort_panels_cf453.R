@@ -1,5 +1,4 @@
-# CF453 per-animal QC (Figure S25A) and the phenotype plots in Figure 7B, 7C and 7E. Figure 7D (liver images and
-# histology) is artwork; its H&E tiles are written by cf453_histology_tiles.py.
+# CF453 per-animal QC (Figure S25A) and the phenotype plots: body weight (7B), pathology score (7C) and liver weight (S18B).
 cf453_quality_data <- function(cells, hepatocytes, phenotype, lipids) {
   msp_require(cells, c("sample", "cell_type", "sex", "diet"))
   msp_require(hepatocytes, c("sample_name", "cf453_id", "nCount_RNA", "nFeature_RNA", "zonation_type_score"))
@@ -59,8 +58,7 @@ cf453_quality_panel <- function(per_mouse) {
     ggplot2::geom_point(position = ggplot2::position_jitter(width = .15, height = 0, seed = 1), size = .9) +
     ggplot2::facet_wrap(~metric, ncol = 4, scales = "free_y") +
     ggplot2::scale_colour_manual(values = colors, guide = "none") +
-    # Sex above diet. On one line the four labels left a 1.3 pt gap in a 17.6 pt slot, so the panel
-    # read "F SD F WDM SDM WD" (24 December 2026). Two lines keep the 6.4 pt tick size and the page.
+    # Sex above diet: on one line the four labels run together.
     ggplot2::scale_x_discrete(labels = c(female_sd = "F\nSD", female_wd = "F\nWD", male_sd = "M\nSD", male_wd = "M\nWD")) +
     ggplot2::scale_y_continuous(labels = scales::label_comma()) +
     ggplot2::labs(x = NULL, y = NULL) + msp_theme() +
@@ -68,7 +66,7 @@ cf453_quality_panel <- function(per_mouse) {
   msp_panel(plot, list(points = points, per_mouse = per_mouse), 148, 99)
 }
 
-# Figure 7B, 7C and 7E (phenotype plots): composite pathology score, body weight and liver weight per mouse. The
+# Figures 7B, 7C and S18B: body weight, composite pathology score and liver weight per mouse. The
 # statistics are the diet x sex interaction of a linear model and two-sided Wilcoxon WD-versus-SD tests
 # within each sex.
 cf453_phenotype_stats <- function(per_mouse, metrics) {
@@ -97,18 +95,15 @@ cf453_phenotype_metrics <- c(pathology_score = "Pathology score", body_weight = 
 # Two significant figures throughout (0.0020, not 0.002); below 0.001 in plain exponent notation.
 cf453_p_text <- function(p) {
   if (p >= .001) return(formatC(signif(p, 2), digits = 2, format = "fg", flag = "#"))
-  # Written out rather than as "9.6 × 10^-4": the caller turned the exponent into a plotmath
-  # superscript, which R draws at 0.7 em - 4.9 pt against this title's 7 pt - and which Illustrator
-  # opens as loose pieces, the same objection the subscript below answers. The first submission
-  # writes these values plainly ("p = 1.01e-06", "p = 1.53e-12"), as msp_p_plotmath() now does.
   formatC(p, digits = 2, format = "g")
 }
 
-# One phenotype per panel (6B body weight, 6C liver weight, 6E pathology score) in the Figure 4E/4I box
-# format: Female and Male facets, SD versus WD boxes filled with the sex colour, black points (filled on SD, open on WD) and the
-# within-sex Wilcoxon WD-versus-SD p. The diet x sex interaction p of lm(y ~ diet * sex) is not printed (James,
-# 24 December 2026); it stays in the *_stats.csv source table of each panel, as p_diet_sex_interaction.
-cf453_phenotype_panel <- function(per_mouse, metric) {
+# One phenotype per panel in the Figure 4E/4I box format: Female and Male facets, SD versus WD boxes filled with the sex
+# colour, black points (filled on SD, open on WD) and the within-sex Wilcoxon WD-versus-SD p. The diet x sex interaction p
+# of lm(y ~ diet * sex) is in the *_stats.csv source table of each panel, as p_diet_sex_interaction. page is in points.
+CF453_PHENOTYPE_PAGE <- c(width = 107, height = 124)       # 7B and 7C, two of the five panels of a row
+CF453_LIVER_WEIGHT_PAGE <- c(width = 124, height = 124)    # S18B
+cf453_phenotype_panel <- function(per_mouse, metric, page = CF453_PHENOTYPE_PAGE) {
   stats <- cf453_phenotype_stats(per_mouse, cf453_phenotype_metrics)
   stats <- stats[stats$metric == metric, ]
   keep <- !is.na(per_mouse[[metric]])
@@ -127,24 +122,8 @@ cf453_phenotype_panel <- function(per_mouse, metric) {
     msp_diet_points() +
     msp_box_bracket(tests$facet, tests$label, y = top * 1.12, drop = top * .04) +
     ggplot2::coord_cartesian(ylim = c(0, top * 1.28), clip = "off") +
-    ggplot2::labs(x = NULL, y = cf453_phenotype_metrics[[metric]]) + msp_theme() + msp_box_format(colours) +
-    # 6E sits directly over 6F in the right-hand column, and the two plot rectangles have to agree at
-    # both ends. Their left rules were put on 510.50 pt on 25 December 2026 by widening 6F's own left
-    # margin; the right ends were left 1.586 pt apart, 6E's at 602.109 pt and 6F's at 600.523 pt
-    # (measured off the panel PDFs' content streams and mapped onto the 612 x 792 pt artboard).
-    # 6F cannot take that 1.586 pt: rendered with the margin given back, its PI(17:0_20:3) label
-    # reaches 119.04 pt on a 119 pt page and is cut. 6E can give it instead, because narrowing a plot
-    # only adds white. So the right margin is msp_theme's 2 mm plus 1.5847 pt (= 2.559045 mm), which
-    # puts 6E's right rule on 600.523 pt and makes the two plot rectangles the same width, 90.027 pt.
-    # 6B and 6C are drawn by this same function and move with it: they keep their own right ends
-    # level with each other (233.005 pt) and gain 1.586 pt of air before 6D. Every page is
-    # 124 x 122 pt, short enough to leave the figure's row spacing between 7B and 7C and between 7E and 7F.
-    # 6C's left rule stays 1.945 pt right of 6B's and 6E's: its "2.5" tick labels are that much wider
-    # than their "40", and the only ways to close it would either misalign the three axis titles or
-    # leave the three plot rectangles different widths. Equal rectangles win; see the Figure 6 type
-    # and layout report of 25 December 2026.
-    ggplot2::theme(plot.margin = ggplot2::margin(2, 2.559045, 2, 2, "mm"))
-  msp_panel(plot, list(points = points, stats = stats), 44, msp_page_mm(122))
+    ggplot2::labs(x = NULL, y = cf453_phenotype_metrics[[metric]]) + msp_theme() + msp_box_format(colours)
+  msp_panel(plot, list(points = points, stats = stats), msp_page_mm(page[["width"]]), msp_page_mm(page[["height"]]))
 }
 
 # The tracked Mouse_phenotypes.csv is the "Mouse_phenotypes" sheet of the handoff workbook
@@ -164,10 +143,10 @@ cf453_cohort_panels <- function(input, panels, overrides = character()) {
     cohort_csv(model))
   rendered <- list(S25A = function() cf453_quality_panel(per_mouse),
     `7B` = function() cf453_phenotype_panel(per_mouse, "body_weight"),
-    `7C` = function() cf453_phenotype_panel(per_mouse, "liver_weight"),
-    `7E` = function() cf453_phenotype_panel(per_mouse, "pathology_score"))
+    `7C` = function() cf453_phenotype_panel(per_mouse, "pathology_score"),
+    S18B = function() cf453_phenotype_panel(per_mouse, "liver_weight", CF453_LIVER_WEIGHT_PAGE))
   list(panels = lapply(rendered[panels], function(render) render()), tables = list(), provenance = provenance,
     title = "CF453 per-animal quality control", section = "06_western_diet_and_gene_lipid_circuitry",
     description = c("S25A pairs nucleus QC and recorded phenotypes with the frozen Workflow 14 lipid intake metrics.",
-      "6B, 6C and 6E plot the composite pathology score, body weight and liver weight per mouse; the diet x sex interaction p is in their stats tables."))
+      "7B, 7C and S18B plot body weight, the composite pathology score and liver weight per mouse; the diet x sex interaction p is in their stats tables."))
 }

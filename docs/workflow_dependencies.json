@@ -2503,7 +2503,7 @@
           "mode": "full or saved --plot-only"
         },
         {
-          "name": "Figures 7G, 7I, 7J, S25C and S25D with their tables",
+          "name": "Figures 7F, 7H to 7K, S25C and S25D with their tables",
           "paths": [
             "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/"
           ],
@@ -2627,7 +2627,7 @@
           "mode": "full or --plot-only"
         },
         {
-          "name": "Figures 7K, 7L, S25E and S25F with their tables",
+          "name": "Figures 7L, 7M, S25E and S25F with their tables",
           "paths": [
             "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/"
           ],
@@ -3426,7 +3426,7 @@
           "mode": "gdx"
         },
         {
-          "name": "CF453 S25A animal-level QC and the Figure 7B, 7C and 7E phenotype plots (body weight, liver weight, pathology score)",
+          "name": "CF453 S25A animal-level QC and the Figure 7B, 7C and S18B phenotype plots (body weight, pathology score, liver weight)",
           "paths": [
             "<cohort-output>/06_western_diet_and_gene_lipid_circuitry/"
           ],
@@ -4762,7 +4762,7 @@
           "registry_keys": [],
           "producer": "6BE_revised",
           "mode": "all",
-          "role": "Figure 7H retained selections.",
+          "role": "Figure 7G retained selections.",
           "availability_note": "Public tracked/nonignored files with the required software environment."
         },
         {
@@ -4784,7 +4784,7 @@
           "registry_keys": [],
           "producer": "16",
           "mode": "all",
-          "role": "Figure 7K class bootstrap intervals.",
+          "role": "Figure 7L class bootstrap intervals.",
           "availability_note": "Public tracked/nonignored files with the required software environment."
         },
         {
@@ -5375,7 +5375,7 @@
     },
     {
       "id": "6A_layouts",
-      "name": "Figure 7H saved-anchor visual alternatives",
+      "name": "Figure 7G saved-anchor visual alternatives",
       "entrypoints": [
         "scripts/reports/cf453_figure6a_layouts.R"
       ],
@@ -5445,7 +5445,7 @@
     },
     {
       "id": "6BE_manuscript",
-      "name": "Trajectory view of the Figure 7L diet-sensitive links and the November Figure 7F A4 layout",
+      "name": "Trajectory view of the Figure 7M diet-sensitive links and the November Figure 7E A4 layout",
       "entrypoints": [
         "scripts/reports/cf453_manuscript_panels.R"
       ],
@@ -5494,8 +5494,8 @@
       ],
       "notes": [
         "Workflow17 passes both --lipids and --edges from its own run.",
-        "Figure 7F carries over the fixed Figure 6A t thresholds. The trajectory view preserves every saved pair and its fixed x coordinate.",
-        "The trajectory view was the manuscript Figure 6K until 16 December 2026 and is exported as panels/Trajectories6K. The A4 t-statistic layout is a November alternative; the manuscript Figure 7F is the interaction volcano from 6BE_revised. The Workflow 16 source filenames retain their original labels."
+        "Figure 7E carries over the fixed Figure 6A t thresholds. The trajectory view preserves every saved pair and its fixed x coordinate.",
+        "The trajectory view is exported as panels/Trajectories6K. The A4 t-statistic layout is a November alternative; the manuscript Figure 7E is the interaction volcano from 6BE_revised. The Workflow 16 source filenames retain their original labels."
       ],
       "evidence": [
         "scripts/reports/cf453_manuscript_panels.R",
@@ -5505,12 +5505,12 @@
     },
     {
       "id": "6BE_revised",
-      "name": "Revised manuscript Figure 7F and 7H, with reference views of 6J and 6K",
+      "name": "Revised manuscript Figure 7E and 7G, with reference views of 6J and 6K",
       "entrypoints": [
         "scripts/reports/cf453_revised_figure6.R"
       ],
       "plan": "docs/workflow_plans/16_cf453_diet_rewiring_figure6.md",
-      "purpose": "Render the December whole-liver lipid interaction, anchor trajectories and class heatmap panels from saved tables, plus a network view of the Figure 7L pairs for reference.",
+      "purpose": "Render the December whole-liver lipid interaction, anchor trajectories and class heatmap panels from saved tables, plus a network view of the Figure 7M pairs for reference.",
       "status": "Plot-only entry for the revised Results section on chronic Western diet",
       "inputs": [
         {
@@ -5575,7 +5575,7 @@
         }
       ],
       "notes": [
-        "Adapted from the Figure 7B–E sections (now 6F, 6H, 6J and 6K) of James's figure_6.R. Figure 7A, 7D and the PP–PC schematics are assembly assets.",
+        "Draws Figures 7E and 7G. Figures 7A and 7D have their own scripts.",
         "The class heatmap order is the sole FCG presentation dependency. All plotted estimates are from the standalone diet cohort.",
         "The two within-diet correlations per edge contribute to the pooled BH family. Their change and the illustrative edge classes remain exploratory."
       ],
@@ -9280,7 +9280,7 @@
         }
       ],
       "notes": [
-        "Reported in the reviewer letter only (James, 20 December 2026), as a volunteered negative in the Reviewer 1 point 9 response. No manuscript text rests on it. Figure 7K is association-enrichment, not abundance; the lipid-class comparison is read accordingly."
+        "Reported in the reviewer letter only, as a volunteered negative in the Reviewer 1 point 9 response. No manuscript text rests on it. Figure 7L is association-enrichment, not abundance; the lipid-class comparison is read accordingly."
       ],
       "evidence": [
         "results/revision_controls/task14_human_fig6/SECTION.md",

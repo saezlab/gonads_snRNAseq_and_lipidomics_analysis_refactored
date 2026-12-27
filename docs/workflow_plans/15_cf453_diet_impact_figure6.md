@@ -101,9 +101,9 @@ Lines connect SD/WD group means; they never imply the same animals changed diet.
 D. One whole-liver lipid plot: female WD-SD versus male WD-SD, identity line
 and direct diet x sex FDR highlighting. Labels rank by interaction q/p/ID.
 
-Revised manuscript Figure 7F takes the `sex_diet` effect and BH q directly
+Revised manuscript Figure 7E takes the `sex_diet` effect and BH q directly
 from `tables/lipid_results.csv` and displays them as a volcano plot. The
-[Figure 7F and 7H render contract](16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-7)
+[Figure 7E and 7G render contract](16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-7)
 defines the saved-table handoff.
 
 Figure S25B uses the two within-sex WD-versus-SD estimates and the FCG lipid
@@ -228,7 +228,7 @@ triglycerides (p = 0.004).
 **Text only (drawn as the right half of 6G until 24 December 2026).** Lipids with a sex difference at q ≤ 0.05 (contrasts `sex_SD` and `sex_WD`): 372 on SD (179 higher in males) and
 554 on WD (361 higher in males), 258 on both.
 
-**S25D** (6H until 16 December). Mean male-minus-female difference of all lipids in each class, for the 20 classes of Figure 7K. The change is
+**S25D** (6H until 16 December). Mean male-minus-female difference of all lipids in each class, for the 20 classes of Figure 7L. The change is
 significant in eight classes (BH q ≤ 0.05: TG, PI, PE, LPE, DG, LPC, PS, Cer), always towards higher levels in males. CE moves
 the other way (q = 0.052).
 
@@ -285,12 +285,12 @@ fixed here: `input_sha256.csv` recorded the two `analysis_current()` / `analysis
 absolute paths, so the promoted manifest carried the checkout's location; it now goes through
 `analysis_portable_manifest()`.
 
-## Figures 7I and 7J
+## Figures 7H to 7K
 
 Written by `scripts/reports/cf453_sex_bias_by_diet.R` together with the panels above; tables in
 `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/`.
 
-**7I.** The N-acyl chain axis of Figures 4H and S12C on each diet. Chain-resolved sphingolipids are
+**7H.** The N-acyl chain axis of Figures 4H and S12C on each diet. Chain-resolved sphingolipids are
 those of `scripts/core/n_acyl_chain.R`, the rule of Figure S12C; the eight chain lengths carried by at
 least three species hold 91 species. The curve is the median limma t of the species of a chain length
 in the Workflow 15 contrasts `sex_SD` and `sex_WD` (male minus female). The standard-diet curve has to
@@ -317,7 +317,7 @@ C16, C25 and C26 carry a star in the panel (q ≤ 0.05). The C16 ceramides (7 sp
 +0.01 on WD, p = 3.4 × 10−4) and the C16 sphingomyelins (4 species; −0.57, −0.36, p = 0.030) are also
 tested on their own and are not part of the BH family.
 
-**7J.** *Cers6* in the Workflow 14 gene model (`scripts/core/cf453_standalone.R::cf6_models`):
+**7I and 7J.** *Cers6* and *Scd1* in the Workflow 14 gene model (`scripts/core/cf453_standalone.R::cf6_models`):
 natural-log normalised expression of the pericentral and the periportal profile of each mouse, one
 mean for each sex x diet x zone cell, mouse as a block, empirical Bayes with trend and robust. The
 contrasts are averaged over the two zones, so that the difference between the two sex contrasts is
@@ -337,7 +337,23 @@ q of the four simple effects: BH over the 18,680 modelled genes, each contrast o
 diet x sex contrast: that of Table S33, whose family is the three primary Workflow 15 contrasts of
 every gene. `tables/enzymes.csv` also holds the same contrasts inside each zone, with the Workflow 14
 families, and for *Sgms1*, *Scd1*, *Elovl6* and *Elovl1*. *Scd1* does not differ between the sexes
-on SD (+0.02, p = 0.82) and is higher in males on WD (+0.80, q = 2.5 × 10−8).
+on SD (+0.02, p = 0.82) and is higher in males on WD (+0.80, q = 2.5 × 10−8). It rises on WD in both sexes (p = 4.1 × 10−8 in
+females, 2.4 × 10−19 in males). `tables/enzyme_cpm.csv` gives the same genes in counts per million of the whole-hepatocyte
+pseudobulk: *Scd1* 30 on SD and 154 on WD in females, 31 and 472 in males.
+
+**7K.** The *Scd1* lipid set of Figure 3F in this cohort: chain-resolved TG and DG carrying a 16:1 or 18:1 chain (183 species), beside
+the other chain-resolved TG and DG (96). The chain rule is `ekd_chains()` of `scripts/core/validation_enzyme_kd.R`, the one of the
+knockdown test. Each lipid is measured from its mean over all the standard-diet animals and the species of a set are averaged in each
+mouse. Intervals and test are those of S25D.
+
+| Set | Male minus female, SD | WD | Change | p |
+| --- | ---: | ---: | ---: | ---: |
+| With 16:1 or 18:1 | +0.10 (−0.18 to 0.38) | +0.64 (0.46 to 0.83) | +0.54 | 0.0069 |
+| Without | −0.23 (−0.59 to 0.17) | +0.60 (0.45 to 0.74) | +0.83 | 0.0011 |
+| Difference between the sets | +0.33 | +0.04 | −0.29 | 0.034 |
+
+The rise on WD in both sexes is confined to the species that carry 16:1 or 18:1. The change of the sex difference is not: it is at least as
+large in the other species.
 
 **Limits.**
 

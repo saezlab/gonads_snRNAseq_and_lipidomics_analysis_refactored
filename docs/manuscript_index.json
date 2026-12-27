@@ -7,7 +7,7 @@
     "4": "ABCDEFGHIJKL",
     "5": "ABCDEFGHIJ",
     "6": "ABCDEFGHIJ",
-    "7": "ABCDEFGHIJKL",
+    "7": "ABCDEFGHIJKLM",
     "S1": "ABCDEFGHI",
     "S2": "ABCD",
     "S3": "AB",
@@ -1131,7 +1131,7 @@
         "data/cohorts/cf453/reprocessed/nuclei.csv.gz",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_study_design/groups.csv"
       ],
-      "note": "cf453_study_design_panel.R draws the whole panel. The UMAP is the real embedding of the 345,861 reprocessed nuclei, rendered by sdp_umap_raster() from the same two files as Figure S26A; it replaced the hand-drawn icon on 2026-12-20. Hepatocytes carry the panel's own sex colours (female red, male blue) and every other nucleus is grey, including the 2,847 hepatocyte-labelled nuclei of res-0.03 cluster 7, the far-right island. Liver size follows the mean liver weight and droplet number the mean macrovesicular steatosis score. The model metadata trace the independent diet cohort. James, 24 December 2026: \"please add a label at the top of 6A, analogous to the Four Core Genotypes in 1A, 'Western diet'\". The page grew from 81 x 170 pt to 81 x 179 pt to hold it, so the link had to be moved up by 9.1 pt in Illustrator, and the open and filled circles that stood beside the SD and WD column heads moved to Figure 6G the same day (\"move the closed/open circle key to 6G where it is needed\"). On 25 December 2026 the heading became the whole comparison and the column heads went: James, \"6A: Write Standard diet (SD) vs. Western Diet (SD), with the Standard and Western in bold\" -- the second (SD) a slip of the keyboard for (WD), which is what is drawn -- and \"you can delete the SD and WD already there, and move the new text up a bit to create a gap\". The two diets are now named in the heading alone, left to right as the columns stand. It is set on two lines, broken after \"vs.\", centred on the grid as the one-word heading was, with only Standard and Western bold. ggplot2 takes one fontface per layer, so each line is cut into a bold run and a plain run, measured in real Arial widths and placed in absolute page points; the script asserts that neither line runs off the page or into the grid. The size is 7 pt rather than Figure 1A's 9 pt because a line centred on the grid can be no wider than 74.2 pt -- the grid's centre (x 20.5) sits 1.5 units right of the page's (19) -- and the longer line measures 91.0 pt at 9 pt, 80.9 pt at 8 pt and 70.8 pt at 7 pt. Figure 1A keeps its \"Four Core Genotypes\" at 9 pt flush left, so the two headings now differ in size as well as in alignment. The band the deleted column heads occupied is what makes room for the second line. The block first sat centred in that band, with 2.0 pt of air above it and 2.0 pt between it and the boxes; it was raised 1.2 pt the same evening (James: \"6a looks good but can you pls slightly move the heading up\"), which opens the gap over the boxes to 3.2 pt and leaves 0.8 pt above the upper line's ascenders inside the drawing and 1.4 pt to the edge of the page, the drawing being 177.75 pt of the 179 pt page. Neither line moves sideways and the leading is unchanged. The page stays 81 x 179 pt, the link does not move, and every pixel from the top of the grid down is unchanged."
+      "note": "cf453_study_design_panel.R draws the whole panel in points, on a page of 82 x 124 pt. Liver length follows the cube root of the mean liver weight and droplet number the mean macrovesicular steatosis score. The UMAP is the embedding of the 345,861 reprocessed nuclei, rendered by sdp_umap_raster() from the two files of Figure S26A: hepatocytes in the sex colours, every other nucleus and the 2,847 hepatocyte-labelled nuclei of res-0.03 cluster 7 in grey. The filled (SD) and open (WD) circles in the column headers are those of the other panels."
     },
     {
       "refs": [
@@ -1149,68 +1149,14 @@
       "assets": [
         "scripts/reports/cohort_panels_cf453.R",
         "data/cohorts/cf453/Mouse_phenotypes.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6B_points.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6B_stats.csv"
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure7B_points.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure7B_stats.csv"
       ],
-      "note": "Workflow 19 (--cohort=cf453 --panels=6B) plots body weight per mouse in the Figure 4E/5I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p. The diet x sex interaction p of lm(y ~ diet * sex) is in the stats table, not on the panel (9.6e-4)."
+      "note": "Workflow 19 (--cohort=cf453 --panels=7B) plots body weight per mouse in the Figure 4E/5I box format (Female and Male facets, SD vs WD; points filled on SD and open on WD) with the within-sex Wilcoxon p. The diet x sex interaction p of lm(y ~ diet * sex) is in the stats table, not on the panel (9.6e-4)."
     },
     {
       "refs": [
         "Fig7C"
-      ],
-      "sections": [
-        "06"
-      ],
-      "title": "Liver weight",
-      "state": "output",
-      "producer": "19",
-      "workflows": [
-        "14"
-      ],
-      "assets": [
-        "scripts/reports/cohort_panels_cf453.R",
-        "data/cohorts/cf453/Mouse_phenotypes.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6C_points.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6C_stats.csv"
-      ],
-      "note": "Workflow 19 (--cohort=cf453 --panels=6C) plots liver weight per mouse in the Figure 4E/5I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p. The diet x sex interaction p of lm(y ~ diet * sex) is in the stats table, not on the panel (0.019). One female WD liver weight is missing (n = 6)."
-    },
-    {
-      "refs": [
-        "Fig7D"
-      ],
-      "sections": [
-        "06"
-      ],
-      "title": "Representative livers, H&E and Sirius Red per sex and diet",
-      "state": "output",
-      "workflows": [
-        "14"
-      ],
-      "assets": [
-        "scripts/reports/figure_7d_histology_panel.R",
-        "scripts/reports/cf453_histology_tiles.py",
-        "data/cohorts/cf453/histology/cf453_histology_panel.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/crops.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_Live_F-SD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_Live_F-WD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_Live_M-SD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_Live_M-WD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_F-SD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_F-WD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_M-SD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_M-WD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_F-SD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_F-WD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_M-SD.png",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_SiriusRed_M-WD.png"
-      ],
-      "note": "The twelve tiles (whole liver on 5 mm grid paper, H&E and Sirius Red per group) that cf453_histology_tiles.py cuts unchanged from the tracked histology panel, placed by scripts/reports/figure_7d_histology_panel.R since 25 December 2026; until then the same fields were placed by hand. Each tile is checked against its SHA-256 in crops.csv, and the layout is the artwork's: tiles of 58 pt on a 60.54 pt pitch, the whole-liver photographs turned by 180 degrees. The 100 um scale bars are the ones burned into the tiles. The page is transparent, 201 x 254 pt, with its top left corner at 259, 10 on the artboard. The artwork held the whole-liver photographs at a higher resolution than the tracked panel, which gives about 770 pixels per inch at the printed size. Histopathology scored blind by Tanja Poth (CMCP).",
-      "producer": "19"
-    },
-    {
-      "refs": [
-        "Fig7E"
       ],
       "sections": [
         "06"
@@ -1224,14 +1170,39 @@
       "assets": [
         "scripts/reports/cohort_panels_cf453.R",
         "data/cohorts/cf453/Mouse_phenotypes.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6E_points.csv",
-        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure6E_stats.csv"
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure7C_points.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure7C_stats.csv"
       ],
-      "note": "Workflow 19 (--cohort=cf453 --panels=6E) plots composite liver pathology score per mouse in the Figure 4E/5I box format (Female and Male facets, SD vs WD) with the within-sex Wilcoxon p. The diet x sex interaction p of lm(y ~ diet * sex) is in the stats table, not on the panel (6.8e-4)."
+      "note": "Workflow 19 (--cohort=cf453 --panels=7C) plots the composite liver pathology score per mouse in the format of Figure 7B, with the within-sex Wilcoxon p. The diet x sex interaction p of lm(y ~ diet * sex) is in the stats table, not on the panel (6.8e-4). Histopathology scored blind by Tanja Poth (CMCP)."
     },
     {
       "refs": [
-        "Fig7F"
+        "Fig7D"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "Representative H&E sections per sex and diet",
+      "state": "output",
+      "workflows": [
+        "14"
+      ],
+      "assets": [
+        "scripts/reports/figure_7d_histology_panel.R",
+        "scripts/reports/cf453_histology_tiles.py",
+        "data/cohorts/cf453/histology/cf453_histology_panel.png",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/crops.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_F-SD.png",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_F-WD.png",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_M-SD.png",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/Figure6D_HE_M-WD.png"
+      ],
+      "note": "The four H&E tiles that cf453_histology_tiles.py cuts unchanged from the tracked histology panel, females over males and SD beside WD, placed by scripts/reports/figure_7d_histology_panel.R. Each tile is checked against its SHA-256 in crops.csv. The 100 um scale bars are the ones burned into the tiles. The whole-liver photographs and the Sirius Red fields of the same groups are Figure S18C, drawn by the same script. Histopathology scored blind by Tanja Poth (CMCP).",
+      "producer": "19"
+    },
+    {
+      "refs": [
+        "Fig7E"
       ],
       "sections": [
         "06"
@@ -1245,12 +1216,12 @@
       "assets": [
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
       ],
-      "note": "The revised renderer plots the Workflow 15 sex_diet log2 effect and BH q, with direction and labels derived from the saved interaction family. The y axis title is the single plain line \"Lipid significance\" (James, 24 December 2026: \"why not a single line Y axis title, as is but without the species\", then \"can the complicated -log10BHq be replaced with something simpler\"). It names lipids, which was the point of changing it, and one line gives the plot area back the width a second would cost. It is NOT an abundance: the axis is still -log10 of the BH-adjusted q of the diet x sex interaction, the breaks are -log10 values and the dashed line is -log10(0.05), so the figure legend has to state the statistic that the axis title no longer spells out. It stays plain, without the bold keyword of Figures 1-5, and plain text rather than plotmath, because Illustrator opens plotmath subscripts as loose pieces; being one line it needs no markdown, and only the two-line x title keeps its element_markdown. The six species labels print at 7 pt (the 6 pt asked for on 24 December never reached the page, because the panel writer raises all type to 7 pt; the script says 7 since 25 December), and the three on the left were re-placed so each sits in the white space between the y axis and the point cloud rather than against the axis rule (James, 24 December 2026: \"please make the red/blue lipid labels slightly smaller so they arent so crowded and are nicely contained within the white space between the axes and the cloud of points\"). 7 pt is the floor this paper prints; fewer labels, not smaller ones, is the next move. The labelled six stay the three smallest BH q a side and are not chosen for their length: the long SM(38:1;O2(FA 18:0)) was kept because its nearest shorter neighbour, PC(16:0_20:4), is a weaker result (BH q 0.0019 against 0.0014, effect -0.68 against -1.62 log2), so swapping it would flatter the panel. The page is unchanged at 119 x 130 pt.",
+      "note": "The renderer plots the Workflow 15 sex_diet log2 effect and BH q, with direction and labels derived from the saved interaction family. The y axis title \"Lipid significance\" stands for -log10 of the BH-adjusted q of the diet x sex interaction and is not an abundance; the dashed line is -log10(0.05). The six names are the three smallest q on each side, placed by hand.",
       "producer": "6BE_revised"
     },
     {
       "refs": [
-        "Fig7G"
+        "Fig7F"
       ],
       "sections": [
         "06"
@@ -1271,11 +1242,11 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/sex_biased_lipids.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/interaction_patterns.csv"
       ],
-      "note": "cf453_sex_bias_by_diet.R measures the FCG gonadal sex-biased genes and lipids in CF453, male-biased and female-biased features separately, with bootstrap intervals. The p value is the diet x sex interaction of half the gap between the two. Since 27 December 2026 the panel draws a level for each sex rather than the difference between them (James: \"does it make sense to show something other than male - female? a way that preserves absolute differences?\"). Every feature is measured from its own mean over all the standard-diet animals of both sexes - TMM log2 CPM for the genes, log2 abundance for the lipids - and the four sex x diet means of each feature set are drawn as two segments, the female end to the male end on each diet. The length of a segment is still the male-minus-female difference, so the test and the printed p values are untouched; what is new is where the segment sits, which says whether the gap moved because the males moved, because the females did, or because both did. Subtracting one number per feature cannot change a difference between two groups of animals, and the script asserts on every run that the levels give back exactly the differences main.csv tests; with seven mice a sex on each diet the standard-diet centring is exact, so the two sexes sit symmetrically about zero there and everything beyond the gap is in the Western-diet levels. The levels are in levels_by_sex.csv, from the same mice, the same feature sets and the same bootstrap as main.csv. Reading the drawn values: in the pericentral genes the FCG female-biased set closes because the females came down, from 0.273 to 0.120, while the males stayed at -0.273 and -0.213; in the lipids the FCG male-biased set opens with both sexes moving apart, the males from 0.212 to 0.581 and the females from -0.212 to -0.425. Since 24 December 2026 the gene plot is drawn twice, once for each zone (James: \"6G is nice but is it possible to show the gene panel twice for PC and PP, with appropriate 4x reds/blues? this figure should be all about zonation\"), in the four colours of 6H and 6J (ZONATION_GONAD_COLORS: dark red and dark blue pericentral, light red and light blue periportal). The zone measurements come from the zonation pseudobulk transport, which carries one periportal and one pericentral profile for each of the same 28 mice on the same gene roster as the hepatocyte profiles; the feature set, the detection rule, the TMM normalisation, the bootstrap and the diet x sex test are redone inside each zone and nothing is carried over from the pooled fit. 4,087 genes pass the detection rule pericentrally and 4,082 periportally, of the 4,103 FCG sex-biased genes on the CF453 roster. Half the gap falls from 0.441 to 0.304 log2 pericentrally (p = 0.040) and from 0.455 to 0.305 periportally (p = 0.022). The lipids are measured in whole liver and cannot be split by zone, so the third column keeps the plain gonadal red and blue and its cartoon is the whole slice; its 427 lipids still widen from 0.477 to 0.743 (p = 0.0045). The whole-hepatocyte gene row (4,097 genes, 0.450 to 0.304, p = 0.030) stays in main.csv, where the text quotes it, but is no longer drawn. The \"Male-biased\" / \"Female-biased\" key was dropped from the leftmost panel on 24 December 2026 (James: \"6G: drop the male biased and female biased. dont bold the gene/lipid numbers at the top. and put them below the pericentral/periportal/whole liver\"), so the red and blue are explained by the figure legend alone, as they are in 6H and 6J, and the legend must name all four. What they mean changed with the measure on 27 December 2026: they were the direction of the FCG bias, and they are now the animal's sex, red female and blue male. Each column keeps its own pair of shades, so the zonation reading survives. Note that Figure 7I, directly below, still colours its points by the sign of a male-minus-female value, the convention it shares with Figures 4H and S12C; the two readings agree in direction but the legend has to state both. Which pair of segments in a column is the FCG male-biased set and which the female-biased one is read off the data - blue above red in the first, red above blue in the second - and belongs in the legend too. The x axis gave up its SD and WD tick labels in the same pass, because a column now holds four positions and the open-and-filled key below names the diets once for the panel and for 7I. The columns carried three header lines until 27 December 2026 — the zone, the feature count and the p value — and the first two were deleted (James: \"you can delete the first two lines of text above each column, then shift the panel down 10%, then put the wedge cartoons in the space above\"). A grey cartoon of the part of the lobule the column counts now stands over each one in their place (James: \"from left to right i want, in the style of the grey 5C x axis cartoon: 1) PC dark grey 2) PP light grey 3) PC dark grey and PP light grey fused together to signify a whole lobule\"): the pericentral wedge in #666666, the periportal ring in #BBBBBB, and the two fused into a whole slice. All three are pieces of one slice of msp_lobule_wedge() geometry, 48 pt long by 12.912 pt deep, which is the 55.24 x 14.86 pt shape Figure 5C sets under its own x axis at 0.869 of its size, with 5C's boundary and short side; so the third cartoon really is the first two fused, and the first two are the sizes they are because that is how much of a lobule each zone is. The cartoons carry no sex, no colour of their own and no name: a first version in the four sex x zonation colours, with \"F PC\" and \"M PC\" written inside two stacked halves, was replaced on the same day. Each is centred on the ink it actually draws, over the facet panel ggplot2 reports for its column - a zone alone does not reach both ends of the slice - and the script asserts that each fits inside its column and that the row of them sits in the middle of the band above the plot. The zone names and the feature counts are no longer printed anywhere on the panel: the counts stay in main.csv and the figure legend has to say that the first two columns count genes and the third counts lipids. The open-for-SD, filled-for-WD key moved here from Figure 6A on 24 December 2026 (James: \"move the closed/open circle key to 6G where it is needed ... below the bottom x axes with a nice little gap in between the axis titles and the key\"), and with the colour key gone to the legend it is the only thing on the page that says what an open circle means. It is a shape key rather than a colour one, so it is drawn as two black circles and two words under the axes, with no box and no title, as Figure S25D already sets its own; the diet is mapped only to raise the guide, both values are shape 21, and the points keep the identity fill they had. The panel is 216 x 143 pt at 8.8488, 271.49 since 27 December 2026, in place of 232 x 130 pt at 13.039, 299.5314; the left edge went out so that its ink sits on 14.4108 pt, the left boundary Figures 7A, 7I and 7L share, and the top was set so that its ink sits on 279.958 pt, which leaves the G/H row as much white above it as below. The plotted rectangle is 85.341 pt tall, up from the 75.552 pt it had: the 29.879 pt band of cartoons is paid for by the 16.879 pt the two deleted header lines took and by the 13 pt the plot came down, and the 9.79 pt the SD and WD tick labels held under the x axis went back into the plot. The 16 pt of width it lost went to Figure 7H (James: \"7G slightly narrower, 7H wider\"), which is redrawn 17 pt wider and moved left so that the right edge Figure 7's panels share does not move; the gutter between the two is 13.867 pt. Letter G stays on the 294.2823 pt baseline, level with H: it labels the cartoons and the plot together. sex_biased_lipids.csv counts Workflow 15 lipids with a sex difference at q <= 0.05 on each diet; the text quotes it, and the plot of it was dropped on 24 December 2026. Only the feature set is gonadal: it is chosen by gonadal sex bias in the FCG cohort. The differences measured on each diet are CF453 male-minus-female (recorded-sex) differences, and CF453 is an F1 hybrid cohort (M. m. castaneus x C57BL/6J), not Four Core Genotypes, so they cannot be attributed to gonads rather than sex chromosomes."
+      "note": "cf453_sex_bias_by_diet.R measures the FCG gonadal sex-biased genes and lipids in CF453, male-biased and female-biased features separately, with bootstrap intervals. Every feature is measured from its own mean over all the standard-diet animals of both sexes (TMM log2 CPM for the genes, log2 abundance for the lipids), and the female and the male mean of each feature set on each diet are joined into a segment, whose length is the male-minus-female difference. The printed p is the diet x sex interaction of half the gap between the male-biased and the female-biased set. The genes are measured once in the pericentral (PC) and once in the periportal (PP) zone, each with its own feature set, bootstrap and test; the lipids are whole liver (PC+PP). The headings Genes and Lipids and the zone cartoons name the columns, the x axis the direction of the bias in FCG, and the key under the plot the diets. Colour is the animals' sex, in the shades of the zone. CF453 animals are not Four Core Genotypes mice, so its sex differences cannot be attributed to gonads rather than sex chromosomes."
     },
     {
       "refs": [
-        "Fig7H"
+        "Fig7G"
       ],
       "sections": [
         "06"
@@ -1294,12 +1265,12 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/tables/anchor_persistence_summary.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_cf453_diet_gene_interactions.csv"
       ],
-      "note": "The source filename retains Workflow 16's original panel letter. One column per tracked gene (35), females above and males below (each row carries its sex symbol, 9 pt in the sex colour, in its top left corner since 25 December 2026), SD open and WD filled; every gene is drawn at full strength, and the ten with a direct diet × sex × zone interaction from Workflow 15 are named in bold and carry a black asterisk in the gap between the two panels; the other 25 are named in regular italic. The pale half-strength reds and blues that used to mark the other 25 were dropped on 24 December 2026 (James: \"because we are already using shades of red and blue the transparency is confusing. all 100% opacity please. to distinguish the significance shifts, please put a black significance star along the middle gap between the two y axes\"): with red and blue already spending themselves on sex and their light and dark shades on zone, a third strength of the same hues read as a fourth variable. The asterisk is black, so it cannot be mistaken for any of the four classes, and it is anchored to the foot of the upper panel with vjust rather than to a y value, so it keeps its place in the gap whatever height the panels take; the gap was opened from 1.5 to 2.2 mm to hold it. The star is 9 pt and bold, not the 7 pt of the class labels (James, 24 December 2026), because it now carries significance on its own; its ink clears both panels inside the 2.2 mm gap. The panel narrowed from 400 x 158 pt to 340 x 158 pt on 24 December 2026, giving 6G beside it the 60 pt its third panel needed; the 35 gene columns stay legible at 7 pt. The threeway_q of the anchor table is the diet_sex_zone q of the shared primary_direct_diet BH family (three interaction contrasts × 18,680 genes = 56,040 tests), copied gene for gene from cf453_direct_diet/tables/overview.csv, which is the same family Table S33 publishes; 10 of the 35 unique genes reach q ≤ 0.05 there.",
+      "note": "The source filename retains Workflow 16's original panel letter. One column per tracked gene (35), females above and males below, each row marked with its sex symbol, SD filled and WD open. The ten genes with a direct diet x sex x zone interaction from Workflow 15 are named in bold and carry a black asterisk in the gap between the two rows; the other 25 are named in regular italic. The column headings give the sex and zone a gene was selected in. Retention (33 of 40 selections) is in anchor_persistence_summary.csv.",
       "producer": "6BE_revised"
     },
     {
       "refs": [
-        "Fig7I"
+        "Fig7H"
       ],
       "sections": [
         "06"
@@ -1319,11 +1290,11 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/chain_axis_vs_fcg.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/cf453_sex_effect_by_nacyl_chain.csv"
       ],
-      "note": "Median limma t (male minus female) of the chain-resolved sphingolipids of each N-acyl chain length on standard and on Western diet; the standard-diet curve is that of Figure S12C, saved by Workflow 07. Stars: diet x sex interaction of the mean of the species per mouse at BH q <= 0.05 over the eight chain lengths (C16, C25, C26; seven mice per sex and diet). C16 (12 species): −0.60 log2 on SD and −0.23 on WD (p = 0.0014, q = 0.011). C22 (18 species): +1.01 and +1.28 (p = 0.11). Open points and a dashed curve are the standard diet, filled points and a solid curve the Western diet, the convention Figure 7G sets in the row above; the panel carries no key of its own. Since 27 December 2026 it carries no in-panel text either: the bold \"C16\" and \"C22\" beside those two chain lengths were deleted (James: \"drop the C16 and C22 labels from the points\"), so the figure legend is now the only place either is named. The stars moved in the same pass from a row along the top of the panel to their own pair of points, 0.66 of a chain-length unit (3.37 pt) below the lower of the two, and from 9 pt plain to 11 pt bold. A star marks a chain length and not a single point: it says that the sex difference at that chain length differs between the diets, which is a statement about the pair standing one above the other at that x. All three starred chain lengths lie below zero, so below the pair is also clear of the dashed zero line. The type is msp_theme() rather than msp_theme(7) from the same day, which puts the ticks at 6.4 pt instead of 5.6 and matches Figure 6J, which is drawn against the same chain axis."
+      "note": "Median limma t (male minus female) of the chain-resolved sphingolipids of each N-acyl chain length on standard and on Western diet; the standard-diet curve is that of Figure S12C, saved by Workflow 07. Stars: diet x sex interaction of the mean of the species per mouse at BH q <= 0.05 over the eight chain lengths (C16, C25, C26; seven mice per sex and diet). C16 (12 species): −0.60 log2 on SD and −0.23 on WD (p = 0.0014, q = 0.011). C22 (18 species): +1.01 and +1.28 (p = 0.11). Filled points and a solid curve are the standard diet, open points and a dashed curve the Western diet."
     },
     {
       "refs": [
-        "Fig7J"
+        "Fig7I"
       ],
       "sections": [
         "06"
@@ -1340,11 +1311,56 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/enzyme_expression.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_cf453_diet_gene_interactions.csv"
       ],
-      "note": "One point per mouse: the mean of its pericentral and its periportal hepatocyte profile (natural log of normalised expression; seven mice per sex and diet). Contrasts of the Workflow 14 gene model averaged over the two zones: male minus female −0.67 on SD and −0.27 on WD; Western minus standard diet +0.29 in males (p = 0.0010, q = 0.028 over the modelled genes) and −0.11 in females (p = 0.19). The diet x sex contrast is that of Table S33 (p = 0.0013, q = 0.086)."
+      "note": "Workflow 14 gene model on the pericentral and the periportal profile of each mouse, natural log of normalized expression. Points: the mean of the two zone profiles of each mouse, filled on SD and open on WD. Printed p: the diet effect within each sex, averaged over the zones (females 0.19, males 0.0010, q = 0.028). Sex difference (male minus female) −0.67 on SD (q = 2.1e-8) and −0.27 on WD (q = 0.035). The diet x sex contrast is that of Table S33 (p = 0.0013, q = 0.086)."
+    },
+    {
+      "refs": [
+        "Fig7J"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "Scd1 expression by sex and diet",
+      "state": "output",
+      "producer": "15",
+      "workflows": [
+        "14"
+      ],
+      "assets": [
+        "scripts/reports/cf453_sex_bias_by_diet.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/enzymes.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/enzyme_expression.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_cf453_diet_gene_interactions.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/enzyme_cpm.csv"
+      ],
+      "note": "The same model, points and format as Figure 7I. Printed p: the diet effect within each sex (females 4.1e-8, males 2.4e-19). Sex difference (male minus female) +0.02 on SD (p = 0.82) and +0.80 on WD (q = 2.5e-8). Mean counts per million of the whole-hepatocyte pseudobulk, SD and WD: 30 and 154 in females, 31 and 472 in males (enzyme_cpm.csv)."
     },
     {
       "refs": [
         "Fig7K"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "Glycerolipids with and without a 16:1 or 18:1 chain by sex and diet",
+      "state": "output",
+      "producer": "15",
+      "workflows": [
+        "07",
+        "14"
+      ],
+      "assets": [
+        "scripts/reports/cf453_sex_bias_by_diet.R",
+        "scripts/core/validation_enzyme_kd.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/scd1_lipid_sets.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/scd1_lipid_set_tests.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/scd1_lipid_set_members.csv"
+      ],
+      "note": "The Scd1 lipid set of Figure 3F in CF453: chain-resolved TG and DG carrying a 16:1 or 18:1 chain (183 species) beside the other chain-resolved TG and DG (96), by the chain rule of ekd_chains(). One point per mouse: the mean over the set of log2 abundance, each lipid measured from its mean over all the standard-diet animals. Printed p: diet x sex term of lm(y ~ sex * diet) (0.0069 and 0.0011). Male minus female 0.10 on SD and 0.64 on WD with 16:1 or 18:1, −0.23 and 0.60 without. The rise on WD in both sexes is confined to the species carrying 16:1 or 18:1; the change of the sex difference is not."
+    },
+    {
+      "refs": [
+        "Fig7L"
       ],
       "sections": [
         "06"
@@ -1363,12 +1379,12 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/tables/class_summary.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv"
       ],
-      "note": "The heatmap shows Workflow 16 estimates in the Figure 1 class order with FAHFA in the LPG position. Workflow 03 contributes display order only. Every bootstrap interval includes zero. Shading is the size of the change, capped at 15 percentage points (three cells exceed it, largest 20.0); a drawn triangle gives the direction. The class names are set vertically, as Figure 6C sets the same list, and carry no species count: Figure S25D still names a class with its species count, and both free the horizontal room the panel needs beside Figures 7I and 7J. The panel went from 266 x 130 to 299 x 125 pt on 27 December 2026 and was redrawn at that page, not scaled: it took 33 pt of the white space of its row (James: \"make 7J-K a bit wider to reduce the white space between 7I+J and J+K\") and gave up 5 pt of height so that its drawn content is as tall as 7I's and 7J's (James: \"make 7K slightly shorter so its the same height as 7I-J\"). The grid takes whatever the page leaves after its fixed furniture, so the cells are wider and the rows shorter, and the script still asserts that a cell holds its number and its triangle.",
+      "note": "Shares of the lipid classes among the gene-lipid pairs of each sex and zone, WD minus SD in percentage points, for the 18 Figure 1 classes with at least five species (scripts/core/lipid_classes.R; FAHFA species are in FA). The grey ramp gives the size of the change and is capped at 15 points (three tiles exceed it, the largest 20.0); the triangle gives its direction. Saved Workflow 16 estimates; every bootstrap interval includes zero.",
       "producer": "16"
     },
     {
       "refs": [
-        "Fig7L"
+        "Fig7M"
       ],
       "sections": [
         "06"
@@ -1390,7 +1406,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/fig6_validated_genes/validated_gene_edges.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/fig6_validated_genes/rewiring_summary.csv"
       ],
-      "note": "Stable links have an uncorrected p <= 0.05 on both diets in the same direction; the gene with the most in each sex and zone is shown. Diet-sensitive links are the saved Workflow 16 examples. No single correlation passes BH q <= 0.05. Workflow 6BE_manuscript draws the diet-sensitive links as trajectories against the lipid response.",
+      "note": "Example links of cf453_gene_lipid_stability.R, at most five for each network: the same on both diets (uncorrected p <= 0.05 on both diets in the same direction) above, different between diets below. Each tile gives |r| on SD and on WD with a triangle for the sign, shaded by |r|; lines are solid for a positive and dashed for a negative association. No single correlation passes BH q <= 0.05, and the 71 stable links over all four blocks are not above chance (48 expected, p = 0.073). Exploratory.",
       "producer": "16"
     },
     {
@@ -4128,7 +4144,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/overview.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/primary_contrasts.csv"
       ],
-      "note": "The three primary interaction contrasts of the Workflow 15 CF453 fit for all 18,680 eligible genes, re-exported verbatim from cf453_direct_diet/tables/overview.csv by scripts/reports/cf453_diet_gene_interaction_table.py; nothing is refitted and no digit is reformatted. Positive sex is male minus female, positive zone is periportal minus pericentral, diet is Western minus standard. diet_sex = (DS_PC + DS_PP)/2, the diet x sex interaction averaged over zones, positive meaning the Western-minus-standard change is more positive in males than in females; diet_zone = (DZ_female + DZ_male)/2; diet_sex_zone = DS_PP - DS_PC = DZ_male - DZ_female. The script checks those definitions against the saved eight-cell weight matrix in primary_contrasts.csv and fails if they drift. One Benjamini-Hochberg family pools all 18,680 genes x these three contrasts (56,040 tests): 148 genes reach q <= 0.05 for diet_sex (90 positive, 58 negative), 332 for diet_zone and 133 for diet_sex_zone. Effects are natural-log normalized expression differences, not log2 fold changes (Workflow 15 plan, line 129), so the column is named effect_natural_log. This table establishes interactions, never inductions: the saved fit holds no within-sex Western-diet-versus-standard-diet gene contrast, and no such gene contrast exists anywhere in results/current (Workflow 47 plan, section 2, item 1). It supports the Discussion sentence on Scd1, whose diet_sex effect is +0.7796 (SE 0.1396; t = 5.585; p = 9.69e-07; q = 4.21e-04; 95% CI 0.499 to 1.060), the 17th smallest q of the 18,680 genes in that contrast; the paper may say the diet response of Scd1 is more positive in males than in females, not that Scd1 rises in males and not in females. Not yet checked, and worth checking: whether the '10 of the 35 genes showed a direct diet x sex x zone interaction at BH q <= 0.05' quoted for Figure 7H is read from this table's diet_sex_zone column and this BH family, in which case Figure 7H should cite Table S33 as well."
+      "note": "The three primary interaction contrasts of the Workflow 15 CF453 fit for all 18,680 eligible genes, re-exported verbatim from cf453_direct_diet/tables/overview.csv by scripts/reports/cf453_diet_gene_interaction_table.py; nothing is refitted and no digit is reformatted. Positive sex is male minus female, positive zone is periportal minus pericentral, diet is Western minus standard. diet_sex = (DS_PC + DS_PP)/2, the diet x sex interaction averaged over zones, positive meaning the Western-minus-standard change is more positive in males than in females; diet_zone = (DZ_female + DZ_male)/2; diet_sex_zone = DS_PP - DS_PC = DZ_male - DZ_female. The script checks those definitions against the saved eight-cell weight matrix in primary_contrasts.csv and fails if they drift. One Benjamini-Hochberg family pools all 18,680 genes x these three contrasts (56,040 tests): 148 genes reach q <= 0.05 for diet_sex (90 positive, 58 negative), 332 for diet_zone and 133 for diet_sex_zone. Effects are natural-log normalized expression differences, not log2 fold changes (Workflow 15 plan, line 129), so the column is named effect_natural_log. This table establishes interactions, never inductions: the saved fit holds no within-sex Western-diet-versus-standard-diet gene contrast, and no such gene contrast exists anywhere in results/current (Workflow 47 plan, section 2, item 1). It supports the Discussion sentence on Scd1, whose diet_sex effect is +0.7796 (SE 0.1396; t = 5.585; p = 9.69e-07; q = 4.21e-04; 95% CI 0.499 to 1.060), the 17th smallest q of the 18,680 genes in that contrast; the paper may say the diet response of Scd1 is more positive in males than in females, not that Scd1 rises in males and not in females. Not yet checked, and worth checking: whether the '10 of the 35 genes showed a direct diet x sex x zone interaction at BH q <= 0.05' quoted for Figure 7G is read from this table's diet_sex_zone column and this BH family, in which case Figure 7H should cite Table S33 as well."
     },
     {
       "refs": [
@@ -4324,7 +4340,7 @@
         "scripts/reports/spatial_sorting_design_schematic.R",
         "data/metabolomics/sorted_hepatocytes_exp1_20261106/sorted_hepatocytes_exp1_20261106_samples.csv"
       ],
-      "note": "The experiment the last two panels of this row are read against, as a cartoon flowing top to bottom on a transparent 78 x 175 pt page: a wild-type liver, magnetic sorting, the pericentral-enriched and periportal-enriched fraction of each mouse, and the lipidomics they were taken for. The lobule slice is msp_lobule_wedge(), the cartoon Figures 5A, 5C, 6A, 6D and 7G all carry, laid on its side with the central vein at the left; its two zones and the two fractions below the arrow keep the greys that named the zones of 6J until that panel took the four sex × zonation colours on the same day. No number is printed — the n belongs in the legend, as it does in Figures 3C and 5G — but the lipidomics sample sheet is read on every run and the script stops unless the delivery is still two fractions of each mouse, balanced between the gonadal sexes: ten mice, five per sex, twenty fractions. Added on 27 December 2026, when the bottom row went from three panels to four; the chain-length plot it stands before was 6I until that day."
+      "note": "The experiment the last two panels of this row are read against, as a cartoon flowing top to bottom on a transparent 78 x 175 pt page: a wild-type liver, magnetic sorting, the pericentral-enriched and periportal-enriched fraction of each mouse, and the lipidomics they were taken for. The lobule slice is msp_lobule_wedge(), the cartoon Figures 5A, 5C, 6A, 6D and 7F all carry, laid on its side with the central vein at the left; its two zones and the two fractions below the arrow keep the greys that named the zones of 6J until that panel took the four sex × zonation colours on the same day. No number is printed — the n belongs in the legend, as it does in Figures 3C and 5G — but the lipidomics sample sheet is read on every run and the script stops unless the delivery is still two fractions of each mouse, balanced between the gonadal sexes: ten mice, five per sex, twenty fractions. Added on 27 December 2026, when the bottom row went from three panels to four; the chain-length plot it stands before was 6I until that day."
     },
     {
       "refs": [
@@ -4637,7 +4653,7 @@
       "sections": [
         "06"
       ],
-      "role": "Heatmap and paired-dot alternatives to current Figure 7C. The saved files retain the original Figure 7A label."
+      "role": "Heatmap and paired-dot alternatives to Figure 7G. The saved files retain the original Figure 7A label."
     },
     {
       "workflows": [
@@ -4646,7 +4662,7 @@
       "sections": [
         "06"
       ],
-      "role": "Renders the manuscript Figure 7E correlation trajectories, plus a November A4 within-sex t-statistic alternative to Figure 7B that the manuscript does not use."
+      "role": "Renders the correlation trajectories of the diet-sensitive links of Figure 7M, plus an A4 within-sex t-statistic alternative to Figure 7E that the manuscript does not use."
     },
     {
       "workflows": [

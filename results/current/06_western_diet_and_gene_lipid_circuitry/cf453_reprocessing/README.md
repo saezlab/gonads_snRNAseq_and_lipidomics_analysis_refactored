@@ -1,17 +1,17 @@
 # CF453 hepatocytes: tables from the reprocessing
 
-Since 16 December 2026 the manuscript Figures 7G–K, S25A and S25E use hepatocytes selected from the counts by
+Since 16 December 2026 the manuscript Figures 7F, 7G and 7I to 7M, S25A and S25E use hepatocytes selected from the counts by
 `scripts/reports/cf453_reprocessing.R` (the `rebuilt` set). Method, thresholds and limits: [workflow 00d
 plan](../../../../docs/workflow_plans/00d_wdsd_zonation_preprocessing.md), "Independent reprocessing".
 
 | File | Content | Producer |
 | --- | --- | --- |
-| `tables/anchors_all_eligible_rebuilt.csv` | Every eligible gene selection with its effects and retention on the opposite diet; the source of "299 of 357" in the Figure 7H text | `scripts/reports/cf453_anchor_eligibility.R` |
+| `tables/anchors_all_eligible_rebuilt.csv` | Every eligible gene selection with its effects and retention on the opposite diet; the source of "299 of 357" in the Figure 7G text | `scripts/reports/cf453_anchor_eligibility.R` |
 | `tables/umap_embedding_structure.csv` | The numbers behind the Figure S26A subtitle | `scripts/figures/figure_s26.R` |
 | `tables/cluster_filter_rebuilt.csv` | Clusters removed and the rule that removed them; byte-identical to `data/cohorts/cf453/reprocessed/cluster_filter.csv` | `scripts/reports/cf453_reprocessing.R` |
-| `tables/figure6_summary.csv` | Figure 7H, 7J and 7K counts per nucleus set | none |
-| `tables/class_shift_*.csv` | Figure 7J values, in percentage points | none |
-| `tables/network_pairs_*.csv` | The 24 diet-sensitive Figure 7K pairs with their correlations | none |
+| `tables/figure6_summary.csv` | Figure 7G, 7L and 7M counts per nucleus set | none |
+| `tables/class_shift_*.csv` | Figure 7L values, in percentage points | none |
+| `tables/network_pairs_*.csv` | The 24 diet-sensitive Figure 7M pairs with their correlations | none |
 | `tables/hepatocytes_*.csv` | Hepatocyte, zone and pseudobulk counts of each nucleus set | none |
 | `tables/cluster_filter_rerun.csv` | The same filter for the `rerun` nuclei | none |
 | `tables/anchors_all_eligible_rerun.csv` | The same selections for the `rerun` nuclei | none |
@@ -22,7 +22,7 @@ computed on 16 December 2026.
 
 **What can and cannot be recomputed.** `anchors_all_eligible_rebuilt.csv` is reproduced byte for byte from the
 tracked pseudobulk exports: fit the Workflow 14 and 15 models, then run `cf453_anchor_eligibility.R`, which asserts
-the five counts the Figure 7H text quotes. The files marked "none" above were written by a comparison with the
+the five counts the Figure 7G text quotes. The files marked "none" above were written by a comparison with the
 earlier scANVI labels that is no longer in the repository, so no script writes them now. They keep the columns that
 comparison produced — `figure6_summary.csv` has a `published` column, `class_shift_*.csv` a `published` column,
 `network_pairs_*.csv` `published_SD`, `published_WD` and `selected_again`, and `hepatocytes_*.csv` is entirely
@@ -32,10 +32,10 @@ manuscript, the reviewer responses or the cover letter rests on them.
 **The lipid tables predate the 22 December 2026 lipid deduplication.** `class_shift_*`, `network_pairs_*` and the
 class and pair rows of `figure6_summary.csv` were computed on 1,129 lipids, not the current 966. Their `WDSD_####`
 lipid IDs are row numbers of that older table and must not be joined to current IDs. The current class shifts are
-in `../cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv`, the source of Figure 7J.
+in `../cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv`, the source of Figure 7L.
 
 The gene tables do not depend on the lipids: on 24 December 2026 `anchors_all_eligible_rebuilt.csv` was reproduced
-to 1e-15 from the tracked pseudobulks, including the "299 of 357" in the text of Figure 7H.
+to 1e-15 from the tracked pseudobulks, including the "299 of 357" in the text of Figure 7G.
 
 `scripts/workflows/47_human_fig6_support.R` reads four tables from here.
 

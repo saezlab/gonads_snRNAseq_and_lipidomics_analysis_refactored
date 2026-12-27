@@ -42,14 +42,14 @@ steps() { cat <<'EOF'
   anchor    reports/cf453_anchor_persistence.R         -> 06_*/anchor_persistence              (gap)
   valgenes  figures/figure_6.R (validated genes)       -> 06_*/fig6_validated_genes            (gap)
   wf47      47_human_fig6_support.R                    -> revision_controls/task14_human_fig6  (gap)
-  wf19c453  19_manuscript_cohort_panels.R --cohort=cf453 -> 06_* panels S25A, 6B, 6C, 6E       (gap)
+  wf19c453  19_manuscript_cohort_panels.R --cohort=cf453 -> 06_* panels S25A, 7B, 7C, S18B       (gap)
   wf35      35_knockdown_network_cross_scoring.R       -> revision_controls/task01
   wf36      36_shared_transfection_response_lipids.R   -> revision_controls/task02
   wf38      38_target_expression_gate.R                -> revision_controls/task04
   wf48      48_shared_lipid_axis_origin.R              -> revision_controls/task48
   wf07e     07_validation_experiments.R --enzyme-kd-only -> 03_*/enzyme_knockdown
   fig6stab  reports/cf453_gene_lipid_stability.R       -> 06_*/cf453_gene_lipid_stability
-  fig6rev   reports/cf453_revised_figure6.R            -> 06_* Figure 7F/7H
+  fig6rev   reports/cf453_revised_figure6.R            -> 06_* Figure 7E/7G
 EOF
 }
 ALL="wf28 wf32 wf34 c22 anchor valgenes wf47 wf19c453 wf35 wf36 wf38 wf48 wf07e fig6stab fig6rev"

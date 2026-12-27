@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cut the twelve Figure 7D tiles (Live, H&E, Sirius Red per group) from the tracked CF453 histology panel.
+"""Cut the twelve tiles of Figures 7D and S18C (Live, H&E, Sirius Red per group) from the tracked CF453 histology panel.
 
 The panel (data/cohorts/cf453/histology/cf453_histology_panel.png, 600 dpi) is a 3 x 4 grid: rows Live,
 H&E and Sirius Red; columns F-SD, F-WD, M-SD and M-WD. The tiles are found as the non-white runs of the
