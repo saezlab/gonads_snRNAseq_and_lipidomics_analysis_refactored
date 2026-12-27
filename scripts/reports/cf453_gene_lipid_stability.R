@@ -254,8 +254,9 @@ gls_panel_s25e <- function(result) {
 }
 
 # The shade is the size of the change, white to black as in Figure 4A, capped at gls_6j_cap; the direction is a drawn
-# triangle beside the number, up for higher on WD (James, 24 December 2026: no second pair of colours). The triangles
-# are polygons, not characters, so Illustrator opens them as shapes. Cells that round to 0 carry the number alone.
+# triangle above the number, up for higher on WD (no second pair of colours). The triangles
+# are polygons, not characters, so Illustrator opens them as shapes. Cells that round to 0 carry the number alone,
+# in the place the number keeps in every other cell, so the four rows of numbers read straight across.
 gls_7k_cap <- 15
 # Half width and height are in the data units of the plot; `up` turns the point upwards.
 gls_triangle <- function(x, y, up, id, ink, half, tall) data.frame(id = rep(id, each = 3L), ink = rep(ink, each = 3L),
@@ -268,7 +269,11 @@ gls_triangle <- function(x, y, up, id, ink, half, tall) data.frame(id = rep(id, 
 # below it, the colour bar and key beside it, and the 1 mm margins - is fixed by this theme at gls_7k_frame
 # points, so one cell of the grid is the rest of the page divided by the grid.
 gls_7k_frame <- c(54.7, 29.9)
-gls_panel_7k <- function(classes, class_order, width = 318, height = 130) {
+# Cells of the grid that the row-label strip takes, left of the first column. The labels are set right-aligned
+# 0.2 cells clear of the grid, so they have gls_7k_strip - 0.2 cells; narrower columns need more of them to hold
+# the same 17.2 pt label, which is why the strip is counted in cells here and asserted in points below.
+gls_7k_strip <- 1.9
+gls_panel_7k <- function(classes, class_order, width = 266, height = 130) {
   order <- unique(class_order$lipid_class)
   order <- order[order %in% classes$lipid_class[classes$n_lipids >= lipid_class_min_species]]
   d <- classes[classes$lipid_class %in% order, ]
@@ -280,36 +285,42 @@ gls_panel_7k <- function(classes, class_order, width = 318, height = 130) {
   luminance <- ifelse(grey <= .04045, grey / 12.92, ((grey + .055) / 1.055)^2.4)
   d$ink <- ifelse(1.05 / (luminance + .05) > (luminance + .05) / .05, "white", "black")
   # Points of one cell of the grid, to draw triangles of a fixed size in data units.
-  cell <- c((width - gls_7k_frame[1L]) / (length(order) + 1.5), (height - gls_7k_frame[2L]) / 4)
+  cell <- c((width - gls_7k_frame[1L]) / (length(order) + gls_7k_strip), (height - gls_7k_frame[2L]) / 4)
   half <- 2; tall <- 3.8; digits <- 3.9 * nchar(abs(d$value))
-  # The row labels are set right-aligned on x = .3 in a strip that starts at the left edge of the plot, x = -1,
-  # so they have 1.3 cells; "♀ PC" is 16.9 pt at 7 pt Arial.
-  stopifnot("The triangle and number of Figure 7K are wider than their cell" = 2 * half + .5 + max(digits) < cell[1L],
-    "A row label of Figure 7K is wider than the strip beside the grid" = 1.3 * cell[1L] > 17.2)
-  d$label_x <- d$x + ifelse(d$value == 0, 0, (half + .5) / cell[1L])
-  d$mark_x <- d$x - (digits / 2 + .5) / cell[1L]
+  # The triangle sits above the number rather than beside it, both centred on the column, so a cell has to hold
+  # only the wider of the two and the grid is as narrow as its widest number. The stack is the triangle, 1.6 pt of
+  # air and the 5.01 pt cap height of 7 pt Arial digits, centred on the cell: these are its halves in points.
+  rise <- (tall + 1.6 + 5.01) / 2 - tall / 2; drop <- (tall + 1.6 + 5.01) / 2 - 5.01 / 2
+  # The row labels are set right-aligned on x = .3, gls_7k_strip - 0.2 cells from the left edge of the plot;
+  # "♀ PC" is 16.9 pt at 7 pt Arial. 1.4 pt of white is left either side of the widest number in its cell.
+  stopifnot("A number of Figure 7K is wider than its cell" = max(digits) + 2.8 < cell[1L],
+    "The triangle and number of Figure 7K are taller than their cell" = tall + 1.6 + 5.01 < cell[2L],
+    "A row label of Figure 7K is wider than the strip beside the grid" = (gls_7k_strip - .2) * cell[1L] > 17.2)
+  d$label_y <- d$y - drop / cell[2L]
   triangle <- function(...) gls_triangle(..., half = half / cell[1L], tall = tall / cell[2L])
   moved <- d[d$value != 0, ]
-  marks <- triangle(moved$mark_x, moved$y, moved$value > 0, seq_len(nrow(moved)), moved$ink)
+  marks <- triangle(moved$x, moved$y + rise / cell[2L], moved$value > 0, seq_len(nrow(moved)), moved$ink)
   points_up <- tapply(marks$y, marks$id, function(y) y[3L] > y[1L])
   stopifnot("A triangle of Figure 7K points against the sign of its change" = all(points_up == (moved$delta_percentage_points > 0)))
   # The key sits beside the grid, under the colour bar: the vertical class names fill the strip below it.
-  key_x <- length(order) + 1.05; key_y <- c(1.45, .95)
+  # 7.4 pt clear of the grid and 3.4 pt of air before the words, in points rather than cells, so the key keeps
+  # its distance from the grid whatever the column width is.
+  key_x <- length(order) + .5 + 7.4 / cell[1L]; key_y <- c(1.45, .95)
   key <- triangle(rep(key_x, 2L), key_y, c(TRUE, FALSE), 1:2, "black")
   rows <- data.frame(y = 4:1, label = c("♀ PC", "♀ PP", "♂ PC", "♂ PP"), colour = unname(gls_colours()))
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = manuscript_panel_font)
   ggplot2::ggplot(d, ggplot2::aes(x, y)) +
     ggplot2::geom_tile(ggplot2::aes(fill = shade), colour = "black", linewidth = msp_linewidth(.2)) +
-    text(ggplot2::aes(label_x, label = abs(value)), colour = d$ink) +
+    text(ggplot2::aes(y = label_y, label = abs(value)), colour = d$ink) +
     ggplot2::geom_polygon(data = marks, ggplot2::aes(x, y, group = id), fill = marks$ink) +
     ggplot2::geom_polygon(data = key, ggplot2::aes(x, y, group = id), fill = "black") +
-    text(data = data.frame(x = key_x + .25, y = key_y, label = c("WD higher", "WD lower")), ggplot2::aes(label = label), hjust = 0) +
+    text(data = data.frame(x = key_x + 3.4 / cell[1L], y = key_y, label = c("WD higher", "WD lower")), ggplot2::aes(label = label), hjust = 0) +
     text(data = rows, ggplot2::aes(.3, y, label = label), colour = rows$colour, hjust = 1) +
     ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, gls_7k_cap), oob = scales::squish, breaks = c(0, 5, 10, 15),
       labels = c("0", "5", "10", if (max(d$shade) > gls_7k_cap) "≥ 15" else "15"), name = "|WD − SD|\n(% points)") +
     ggplot2::scale_x_continuous(breaks = seq_along(order), labels = order, expand = c(0, 0)) +
     ggplot2::scale_y_continuous(expand = c(0, 0), breaks = NULL) +
-    ggplot2::coord_cartesian(xlim = c(-1, length(order) + .5), ylim = c(.5, 4.5), clip = "off") +
+    ggplot2::coord_cartesian(xlim = c(.5 - gls_7k_strip, length(order) + .5), ylim = c(.5, 4.5), clip = "off") +
     ggplot2::labs(x = NULL, y = NULL) +
     ggplot2::guides(fill = ggplot2::guide_colourbar(display = "gradient", barwidth = grid::unit(2.2, "mm"), barheight = grid::unit(15, "mm"))) +
     ggplot2::theme_minimal(base_size = 7, base_family = manuscript_panel_font) +
@@ -325,7 +336,8 @@ gls_panel_7k <- function(classes, class_order, width = 318, height = 130) {
 
 # Units are millimetres. Each block's content is 49.2 mm wide; the rest of the width is split into three equal gaps.
 # A block with a lipid name over 20 characters is 4.4 mm wider, so the name stops short of the SD cell.
-# The sign of r is a drawn triangle beside its size, as in 7K, but here up is a positive r and down a negative one.
+# The sign of r is a drawn triangle beside its size - beside, not above it as in 7K, because a block is two columns
+# of wide cells rather than eighteen narrow ones - and here up is a positive r and down a negative one.
 # Neither the triangle nor the solid-against-dashed line carries a key on the panel: both are defined in the legend,
 # and the line only repeats, for the stronger of a pair's two correlations, the sign its tiles already give.
 # Each column is named by a lobule slice over it rather than in words; see the wedge block below.
@@ -457,9 +469,9 @@ gls_run <- function(args = commandArgs(TRUE)) {
   for (name in names(tables)) utils::write.csv(tables[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
   for (name in setdiff(names(tables), c("stable_links", "agreement_sensitivity"))) { cat("\n", name, "\n", sep = ""); print(tables[[name]], row.names = FALSE, digits = 3) }
   draw <- function(plot, name, width, height) manuscript_panel_graphics(plot, file.path(output, "panels", name), width, height)
-  # 7K is 318 x 130 pt: the middle row of Figure 7 carries the chain axis and Cers6 beside it.
+  # 7K is 266 x 130 pt: the middle row of Figure 7 carries the chain axis and Cers6 beside it.
   draw(gls_panel_7k(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])),
-    "Figure7K", msp_page_mm(318), msp_page_mm(130))
+    "Figure7K", msp_page_mm(266), msp_page_mm(130))
   draw(gls_panel_7l(links$shown), "Figure7L", 205, 66)
   draw(gls_panel_s25e(main), "FigureS25E", 60, 46)
   draw(gls_panel_s25f(tables$agreement_with_fcg), "FigureS25F", 90, 60)
