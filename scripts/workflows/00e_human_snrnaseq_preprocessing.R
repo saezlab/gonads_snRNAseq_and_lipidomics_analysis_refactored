@@ -156,7 +156,7 @@ S10_MAP <- list(
   sex_in_pp     = list(col = "portaltestes_vs_portalova",      sign =  1),
   interaction   = list(col = "testes_effect_zonation",         sign = -1))
 
-tableS8_file  <- file.path(out_dir, "TableS8.csv")    # Figure 3 network
+tableS8_file  <- file.path(out_dir, "TableS8.csv")    # Figure 4 network
 tableS14_file <- file.path(out_dir, "TableS14.csv")   # Figures 4-5 networks
 
 ## ---- shared helpers ---------------------------------------------------------

@@ -30,7 +30,7 @@
 #    below 1e-6 or the run aborts).
 #
 # 2. Two networks, because the round-2 experiment was designed to follow up BOTH
-#    the Figure 3 network and the Figure 5 network. The split is the design, not
+#    the Figure 4 network and the Figure 6 network. The split is the design, not
 #    a gap: docs/workflow_plans/07_validation_experiments.md records it as
 #    "Global candidates are Cyp2d9/Cyp2b9/Cyp2c38; zonal adaptive candidates are
 #    Sult3a1/Mtmr11 when available."

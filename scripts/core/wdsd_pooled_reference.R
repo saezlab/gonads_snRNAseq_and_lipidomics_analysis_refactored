@@ -102,7 +102,7 @@ wp2_pooled_reference <- function(root = ".") {
       length(unique(displayed$node2)) != 23L ||
       length(unique(displayed$node1)) != 54L ||
       any(as.integer(table(displayed$node1)) != 3L)) {
-    stop("The fixed Figure 3 network must retain 162 species edges and 69 TF edges.")
+    stop("The fixed Figure 4 network (Figure 3 before the 20 Dec 2026 renumber) must retain 162 species edges and 69 TF edges.")
   }
   assert_ids(att$node, "Integrated ATT nodes")
   if (!all(att$type[match(displayed$node1, att$node)] == "lipid") ||
