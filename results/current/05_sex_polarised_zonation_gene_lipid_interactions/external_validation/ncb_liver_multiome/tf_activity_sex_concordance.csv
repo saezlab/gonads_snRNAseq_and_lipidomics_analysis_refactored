@@ -1,6 +1,6 @@
 "comparison","n_tf","spearman_rho","spearman_p","n_strong","n_strong_agree","pct_strong_agree","strong_binomial_p"
 "Figure 3 layer: hepatocyte gonadal TF activity (ours) vs their male-vs-female (both zones)",270,0.554355721995882,3.73523676212717e-23,40,39,97.5,7.45785655453804e-11
-"Figure 3 network TF nodes only (21 drawn in Figure 4B and S14A)",14,0.718681318681319,0.00377957996141229,11,10,90.9090909090909,0.01171875
+"Figure 3 network TF nodes only (21 drawn in Figure 4B and S9A)",14,0.718681318681319,0.00377957996141229,11,10,90.9090909090909,0.01171875
 "Figure 3 layer: Factor 1 TF activity vs their male-vs-female (both zones)",270,0.44790890288085,9.97363688558328e-15,40,39,97.5,7.45785655453804e-11
 "Figure 3 strong TF layer only (|Factor 1 activity| > 2, 51 TFs)",40,0.514446529080675,0.000683697926316667,40,39,97.5,7.45785655453804e-11
 "Figure 5 dataset: gonadal TF activity (both zones) vs theirs",270,0.555075134394467,3.19649975598757e-23,43,42,97.6744186046512,1.00044417195022e-11

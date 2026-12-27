@@ -106,7 +106,7 @@ from `tables/lipid_results.csv` and displays them as a volcano plot. The
 [Figure 7E and 7G render contract](16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-7)
 defines the saved-table handoff.
 
-Figure S25B uses the two within-sex WD-versus-SD estimates and the FCG lipid
+Figure S19A uses the two within-sex WD-versus-SD estimates and the FCG lipid
 reference for the descriptive matched-lipid comparison. See the [saved-panel replay](saved_manuscript_panels.md).
 
 Four panel files in PDF, plus alternative SVG/PNG formats (12 graphic exports),
@@ -207,7 +207,7 @@ tests now give 148 diet-by-sex, 332 diet-by-zone and 133 three-way discoveries (
 The lipid results are unchanged: 267 interactions, with a largest difference of 1e-13 in any estimate. The independent QA
 passes 170 check groups.
 
-## Figures 6G, S25C and S25D (16 December 2026)
+## Figures 6G, S19B and S19C (16 December 2026)
 
 `scripts/reports/cf453_sex_bias_by_diet.R` asks whether sex differences grow or shrink on Western diet, and in which lipid
 classes.
@@ -228,7 +228,7 @@ triglycerides (p = 0.004).
 **Text only (drawn as the right half of 6G until 24 December 2026).** Lipids with a sex difference at q ≤ 0.05 (contrasts `sex_SD` and `sex_WD`): 372 on SD (179 higher in males) and
 554 on WD (361 higher in males), 258 on both.
 
-**S25D** (6H until 16 December). Mean male-minus-female difference of all lipids in each class, for the 20 classes of Figure 7L. The change is
+**S19C** (6H until 16 December). Mean male-minus-female difference of all lipids in each class, for the 20 classes of Figure 7L. The change is
 significant in eight classes (BH q ≤ 0.05: TG, PI, PE, LPE, DG, LPC, PS, Cer), always towards higher levels in males. CE moves
 the other way (q = 0.052).
 
@@ -237,7 +237,7 @@ within sex and diet. Freedman-Lane permutation p values are saved beside the mod
 version of 6G shuffled the diet labels within each sex. That also shuffles the diet effect that both sexes share, which makes
 the test too conservative, so it was replaced.
 
-**S25C.** The Workflow 14 lipid model with body weight added. All 249 interaction effects keep their direction and the median
+**S19B.** The Workflow 14 lipid model with body weight added. All 249 interaction effects keep their direction and the median
 effect keeps 88% of its size, but only 70 of the 249 stay at q ≤ 0.05. Body weight differs by sex and diet and is partly a
 result of the diet, so the adjusted test has less power and is a sensitivity check.
 
@@ -253,7 +253,7 @@ result of the diet, so the adjusted test has less power and is a sensitivity che
 ## Lipid class harmonisation (18 December 2026)
 
 See the Workflow 14 plan. Workflow 15 estimates are unchanged; only the class column of `tables/lipid_results.csv` changed.
-**S25D** now shows the 18 Figure 1 classes with at least five species in CF453 (LPI, 3 species, and LPG, 1, are no longer shown)
+**S19C** now shows the 18 Figure 1 classes with at least five species in CF453 (LPI, 3 species, and LPG, 1, are no longer shown)
 and FA includes the 15 FAHFA species (70 lipids). BH runs over the 18 classes shown. The p values of the classes that stay are
 unchanged. Nine classes now reach q ≤ 0.05: the same eight towards higher levels in males (TG, PI, PE, LPE, DG, LPC, PS, Cer) and
 CE towards higher levels in females (q = 0.046, before 0.052; p = 0.023 in both). FA: p = 0.26 (FA without FAHFA 0.43).
@@ -276,8 +276,8 @@ are byte-identical, as they must be. What changed:
 | 6G lipids, half the gap, SD → WD | 0.484 → 0.736, +52%, p = 0.0066 | 0.477 → 0.743, +56%, p = 0.0045 |
 | 6G female-biased lipids, change | +0.007, p = 0.95 | +0.050, p = 0.67 |
 | 6G right, sex-different lipids | 438 SD / 657 WD / 308 both | 372 SD / 554 WD / 258 both |
-| S25D classes at q ≤ 0.05 | 9 of 18 | 9 of 18, the same nine, same directions |
-| S25C interaction lipids | 267, 75 surviving adjustment | 249, 70 surviving |
+| S19C classes at q ≤ 0.05 | 9 of 18 | 9 of 18, the same nine, same directions |
+| S19B interaction lipids | 267, 75 surviving adjustment | 249, 70 surviving |
 | `tables/body_weight.csv` rows | 1,129 | 966 |
 
 Every conclusion the panels carry is unchanged, and the 6G lipid result is slightly stronger. Also
@@ -290,14 +290,14 @@ absolute paths, so the promoted manifest carried the checkout's location; it now
 Written by `scripts/reports/cf453_sex_bias_by_diet.R` together with the panels above; tables in
 `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/`.
 
-**7H.** The N-acyl chain axis of Figures 4H and S12C on each diet. Chain-resolved sphingolipids are
-those of `scripts/core/n_acyl_chain.R`, the rule of Figure S12C; the eight chain lengths carried by at
+**7H.** The N-acyl chain axis of Figures 4H and S7C on each diet. Chain-resolved sphingolipids are
+those of `scripts/core/n_acyl_chain.R`, the rule of Figure S7C; the eight chain lengths carried by at
 least three species hold 91 species. The curve is the median limma t of the species of a chain length
 in the Workflow 15 contrasts `sex_SD` and `sex_WD` (male minus female). The standard-diet curve has to
-equal the one saved for Figure S12C, which is checked on every run. Both curves follow the FCG curve
+equal the one saved for Figure S7C, which is checked on every run. Both curves follow the FCG curve
 (Spearman rho 0.88 on SD and 0.95 on WD over the eight chain lengths).
 
-The test is that of S25D with the species of a chain length in place of the lipids of a class: the
+The test is that of S19C with the species of a chain length in place of the lipids of a class: the
 mean male-minus-female log2 difference on each diet, bootstrap intervals over mice, and the diet x sex
 term of a linear model on one mean per mouse (seven mice per sex and diet). BH runs over the eight
 chain lengths. Freedman-Lane permutation p values are saved beside the model p values.
@@ -344,7 +344,7 @@ pseudobulk: *Scd1* 30 on SD and 154 on WD in females, 31 and 472 in males.
 **7K.** The *Scd1* lipid set of Figure 3F in this cohort: chain-resolved TG and DG carrying a 16:1 or 18:1 chain (183 species), beside
 the other chain-resolved TG and DG (96). The chain rule is `ekd_chains()` of `scripts/core/validation_enzyme_kd.R`, the one of the
 knockdown test. Each lipid is measured from its mean over all the standard-diet animals and the species of a set are averaged in each
-mouse. Intervals and test are those of S25D.
+mouse. Intervals and test are those of S19C.
 
 | Set | Male minus female, SD | WD | Change | p |
 | --- | ---: | ---: | ---: | ---: |

@@ -14,7 +14,7 @@ producing workflow writes the table when run (see its plan).
 | --- | --- | --- | --- | --- |
 | S1 | FCG lipidomics by gonadal sex | output | Workflow 03 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv` |
 | S2 | Gonadectomy lipidomics | output | Workflow 03 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS2_GDX_lipids.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/gdxhr_t_table.csv` |
-| S3 | FCG lipid effects compared with mouse, human and sorted-cell lipidomes | output | Workflow 19 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3a_published_lipidome_comparison.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3c_sorted_hepatocyte_lipid_sex_bias.csv` S3c is the full sorted-hepatocyte fit behind Figure S3A, 460 Workflow 49 features of which 368 match an FCG lipid; Workflow 19 writes it with `--cohort=assays --panels=S3A` |
+| S3 | FCG lipid effects compared with mouse, human and sorted-cell lipidomes | output | Workflow 19 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3a_published_lipidome_comparison.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3c_sorted_hepatocyte_lipid_sex_bias.csv` S3c is the full sorted-hepatocyte fit behind Figure S1G, 460 Workflow 49 features of which 368 match an FCG lipid; Workflow 19 writes it with `--cohort=assays --panels=S1G` |
 | S4 | Factorial gonad × chromosome results for lipids and genes | output | Workflow 18 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_gonad_chromosome/supplementary_tables/TableS4.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/fcg_gonad_chromosome/supplementary_tables/TableS4_summary.csv` |
 | S5 | XO versus XX female liver lipidomics | output | Workflow 19 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS5.csv` |
 | S6 | FCG sci-RNA-seq | output | Workflow 02 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv` ⚠ old number |
@@ -63,7 +63,7 @@ agrees with the panels: 505/855 = 59.1% (p = 1.3 × 10⁻⁷, ≤50 y) and 485/8
 Fig. 2I (p = 0.39 over 845 shared genes). The 12 December export of the same table read
 508/855 (p = 4.1 × 10⁻⁸) and 484/845; it was made with the same package set
 (`TableS14_session_info.txt`) but before the `voom()` pin, so it is the code and not the
-limma version that moved. Panels 2I, 2J, 2K and S9A–D are pixel-identical to the canonical
+limma version that moved. Panels 2I, 2J, 2K and S6E–G are pixel-identical to the canonical
 ones under either version. The other S14-row files
 are the per-gene human limma and mouse–human tables that the figure scripts read (derived
 from public GEO GSE210077); they are not that export and give 465/806 (≤50 y) with the

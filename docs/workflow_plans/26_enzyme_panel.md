@@ -4,9 +4,9 @@ The manuscript ("Gonadal sex shapes a coordinated gene-lipid programme in
 hepatocytes") and the reviewer letter (major point 5; R1.12) score an a priori
 panel of 97 enzymes that set acyl-chain length and saturation. Workflow 26
 produces [Figure 3B](../../results/current_panels.md#fig3b) and
-[Figure S11B](../../results/current_panels.md#figs11b), and the panel
+[Figure S7B](../../results/current_panels.md#figs7b), and the panel
 component of Table S15; the knockdown component of Table S15 is
-[Workflow 07](07_validation_experiments.md#enzyme-knockdown-lipidomics-figures-s13a-and-s13b)
+[Workflow 07](07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s8c)
 `--enzyme-kd-only`.
 
 Run [Workflow 26](../../scripts/workflows/26_enzyme_panel.R) from the repository root.
@@ -104,11 +104,11 @@ OR 2.84, p = 0.109 on the a priori panel.
 The expanded run is published at
 `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel_expanded/`.
 Figures 3B and 3C and the mediation, chromatin and zonation analyses still read
-the a priori panel; only Figure S11A is drawn from the expanded one.
+the a priori panel; only Figure S7A is drawn from the expanded one.
 
 ## Vulnerabilities and notes for the text
 
-- **Two fits are quoted.** The manuscript's calls and Figure S11B use the voom
+- **Two fits are quoted.** The manuscript's calls and Figure S7B use the voom
   fit. The letter's t-values for named enzymes (Acot3 −10.19, Acot4 −10.94,
   Cers6 −9.61, Elovl1 5.48, Elovl3 8.45, Scd1 2.82, Sgms1 −6.35, Ugcg −5.48) are
   the Workflow 02 scaled-expression fit. On voom these are Acot3 −12.93, Acot4
@@ -139,22 +139,22 @@ Packages include edgeR, limma, digest, jsonlite, ggplot2, ggrepel, svglite, dply
 Outputs: `tables/TableS15_enzyme_panel.csv` (97 rows: both fits, gonadectomy
 effect, mean expression per cell type, highest cell type),
 `tables/enzyme_panel_statistics.csv`, `tables/enzyme_panel_cited_values.csv`,
-`panels/FigureS11{A,B,C}.pdf`, `source_data/FigureS11{A,B,C}.csv`,
+three pages under `panels/` and their tables under `source_data/`,
 `input_provenance.csv` and `session_info.txt`. The 12 December 2026 run is
 published at `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/`.
-The original renders there document the December run. The three pages keep
-their original file names: `FigureS11A` is the grouped plot, which labels nine
-genes; `FigureS11B` labels all 26 FCG-selected genes; `FigureS11C` is the
+The original renders there document the December run.
+`enzyme_sex_bias_by_group` is the grouped plot, which labels nine
+genes; `enzyme_gonadectomy_reversal` labels all 26 FCG-selected genes; `enzyme_hepatocyte_expression` is the
 expression map. Only the last is used for assembly, as the committed
-[Figure S11A](../../results/figure_panels/FigureS11/). That page draws
+[Figure S7A](../../results/figure_panels/FigureS7/). That page draws
 **hepatocyte expression alone**, one tile per gene, and is laid out for the
 number of genes it is given: one row per gene with the name read horizontally,
 and as many columns as the 612 pt supplementary page holds, which makes the
 page as short as it can be. The other four cell types are not drawn, but the
 one comparison the manuscript makes across them is kept — a gene whose mean
 expression is highest in another liver cell type carries an open mark beside
-its tile, and the cell type itself stays in `FigureS11C_highest_cell_type.csv`,
-in the full five-cell-type `FigureS11C.csv` and in Table S15. On the expanded
+its tile, and the cell type itself stays in `enzyme_hepatocyte_expression_highest_cell_type.csv`,
+in the full five-cell-type `enzyme_hepatocyte_expression.csv` and in Table S15. On the expanded
 panel the page is 508 × 460 pt in seven columns, with 176 of the 324 genes
 marked as highest elsewhere. The script stops rather than drop below the 7 pt
 type floor, overflow the page or spill onto a second one. Figures 3B
@@ -164,9 +164,9 @@ workflow's own fit rather than a stored copy
 (see [Figure 3](figure_3_sphingolipid_chain_length.md)). Deterministic jitter
 only affects horizontal display positions.
 
-The source exports also include `FigureS11A_background.csv` (all 13,827 tested
-genes with panel membership and BH calls), `FigureS11A_group_counts.csv`
-and `FigureS11C_highest_cell_type.csv`. The Fisher comparison is 26 hits and
+The source exports also include `enzyme_sex_bias_by_group_background.csv` (all 13,827 tested
+genes with panel membership and BH calls), `enzyme_sex_bias_by_group_counts.csv`
+and `enzyme_hepatocyte_expression_highest_cell_type.csv`. The Fisher comparison is 26 hits and
 63 non-hits versus 3,979 hits and 9,759 non-hits. Eight untested enzymes
 retain missing calls. The catalog links this workflow's enzyme-panel pages to
 TableS15a and Workflow 07's knockdown pages to TableS15b. These identifiers

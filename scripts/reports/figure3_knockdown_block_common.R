@@ -112,7 +112,7 @@ fkb_tests <- function(dir_kd = FKB_KD, model = "primary_blocked") {
 
 # Every arm's per-lipid knockdown t over the classes the figure draws, with one logical column per
 # prespecified set. Table S15 is the fit; the classes drawn are those carrying FKB_MIN_SPECIES
-# species or more, which is the rule the saved Figure S13B point file already follows.
+# species or more, which is the rule the saved enzyme_knockdown_class_survey point file already follows.
 fkb_effects <- function(dir_kd = FKB_KD) {
   s15 <- utils::read.csv(file.path(dir_kd, "tables/TableS15_enzyme_knockdown_lipid_effects.csv"),
                          stringsAsFactors = FALSE)

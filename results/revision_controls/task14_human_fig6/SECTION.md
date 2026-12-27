@@ -248,7 +248,7 @@ one-to-one orthologue level, essentially orthogonal.
   have been a new analysis with its own assumptions, so the human test is on
   whole hepatocytes and asks only whether the anchor genes move at all. The
   zonation *programme* is tested as a gene set (P2), not as a zonation contrast.
-- **Gene–lipid circuitry.** Figures 7L, 7M and S25E are about gene–lipid
+- **Gene–lipid circuitry.** Figures 7L, 7M and S19D are about gene–lipid
   associations. No human sample in either dataset carries both layers, so none of
   the three can be reproduced. Skipped, not proxied.
 - **Sex × steatosis interaction.** Underpowered by design (see the power

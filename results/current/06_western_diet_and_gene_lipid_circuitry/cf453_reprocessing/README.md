@@ -1,13 +1,13 @@
 # CF453 hepatocytes: tables from the reprocessing
 
-Since 16 December 2026 the manuscript Figures 7F, 7G and 7I to 7M, S25A and S25E use hepatocytes selected from the counts by
+Since 16 December 2026 the manuscript Figures 7F, 7G and 7I to 7M, S18A and S19D use hepatocytes selected from the counts by
 `scripts/reports/cf453_reprocessing.R` (the `rebuilt` set). Method, thresholds and limits: [workflow 00d
 plan](../../../../docs/workflow_plans/00d_wdsd_zonation_preprocessing.md), "Independent reprocessing".
 
 | File | Content | Producer |
 | --- | --- | --- |
 | `tables/anchors_all_eligible_rebuilt.csv` | Every eligible gene selection with its effects and retention on the opposite diet; the source of "299 of 357" in the Figure 7G text | `scripts/reports/cf453_anchor_eligibility.R` |
-| `tables/umap_embedding_structure.csv` | The numbers behind the Figure S26A subtitle | `scripts/figures/figure_s26.R` |
+| `tables/umap_embedding_structure.csv` | The numbers behind the Figure S18D subtitle | `scripts/figures/figure_s26.R` |
 | `tables/cluster_filter_rebuilt.csv` | Clusters removed and the rule that removed them; byte-identical to `data/cohorts/cf453/reprocessed/cluster_filter.csv` | `scripts/reports/cf453_reprocessing.R` |
 | `tables/figure6_summary.csv` | Figure 7G, 7L and 7M counts per nucleus set | none |
 | `tables/class_shift_*.csv` | Figure 7L values, in percentage points | none |

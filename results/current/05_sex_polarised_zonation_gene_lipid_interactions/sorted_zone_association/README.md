@@ -4,12 +4,12 @@
 > tables here had been left at their 22 December run and were never redone after
 > the BMP-into-PG repair of 24 December
 > ([docs/corrections/2026-12-24_bmp_merged_into_pg.md](../../../../docs/corrections/2026-12-24_bmp_merged_into_pg.md)),
-> so they disagreed with the Workflow 19 copy that Figure S22D draws,
-> `results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS22D_inferred_zone_*.csv`.
+> so they disagreed with the Workflow 19 copy that Figure S16E draws,
+> `results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS16E_inferred_zone_*.csv`.
 > Re-running `tier4_inferred_vs_sorted_zone_association.py` unchanged reproduces
-> every deterministic quantity of the Figure S22D copy:
+> every deterministic quantity of the Figure S16E copy:
 >
-> | | 22 Dec (superseded) | now, and Figure S22D |
+> | | 22 Dec (superseded) | now, and Figure S16E |
 > | --- | --- | --- |
 > | sorted lipidome | 764 lipids | **774** |
 > | partner lipids matched, of 520 | 287 | **292** |
@@ -19,7 +19,7 @@
 >
 > The permutation p-values still differ between the two copies because the two
 > scripts draw their own permutations: the primary gene-level p is 0.328 here and
-> 0.371 in the Figure S22D summary, and the edge-level p is 0.146 against 0.150.
+> 0.371 in the Figure S16E summary, and the edge-level p is 0.146 against 0.150.
 > Neither is significant and the verdict is the same.
 >
 > **The audit lead that this folder came from a second deduplication
@@ -27,7 +27,7 @@
 > was a second implementation until 22 December 2026; since then its steps 3, 4
 > and 7 read the Workflow 49 feature ledger
 > (`data/metabolomics/sorted_hepatocytes_exp1_20261106/sorted_hepatocytes_exp1_20261106_feature_ledger.csv`) and the
-> Workflow 50 crosswalk, exactly as Figure S22D does. The disagreement was one of
+> Workflow 50 crosswalk, exactly as Figure S16E does. The disagreement was one of
 > vintage, not of method: the files were two days old. Nothing needs retiring; the
 > folder does need re-running whenever the Workflow 49 ledger moves, and the
 > numbers above are the check that it has been.
@@ -40,7 +40,7 @@ Does the zone inferred for a lipid from its Figure 6C partner genes match the
 zone measured in magnetically sorted pericentral/periportal hepatocytes? It does
 not. 34.6% of the 107 sex-polarised zonation genes with matched partner lipids
 have most partners enriched in the gene's own zone, against 40.3% expected by
-chance (permutation p = 0.328; `tier4_summary.csv`, first row). Figure S22D's
+chance (permutation p = 0.328; `tier4_summary.csv`, first row). Figure S16E's
 copy of the same comparison reads 34.58% against 40.18% at p = 0.371. Before the
 25 December re-run these tables read 35.5% against 40.1% at p = 0.47.
 

@@ -1,5 +1,5 @@
 # Workflow 07 --enzyme-kd-only: lipid-structure enzyme knockdowns in primary
-# hepatocytes (CSB334). The pages behind Figures S13A and S13B and the
+# hepatocytes (CSB334). The pages behind Figure S8C and enzyme_knockdown_class_survey and the
 # knockdown component of Table S15.
 # Source scripts/config/plotting_themes.R, scripts/reports/manuscript_panel_io.R
 # and scripts/core/cyp2c38_reference.R (wp1_canonical_lipid) first.
@@ -116,7 +116,7 @@ ekd_merge <- function(paths, samples, expected = EKD_EXPECTED) {
   list(ledger = ledger, x = x, y = log2(x))
 }
 
-#' Chain annotation with the Figure S12A-B rule (scripts/reports/saved_panels_lipids.R):
+#' Chain annotation with the Figure S8A-B rule (scripts/reports/saved_panels_lipids.R):
 #' chains are split on "_" or "/", empty 0:0 positions and O-/P- prefixes and
 #' modifications removed. A sphingolipid is N-acyl resolved when it has exactly two
 #' chains written base/N-acyl; a glycerolipid is resolved with at least two chains
@@ -163,7 +163,7 @@ ekd_fit <- function(y, samples) {
   }))
 }
 
-#' The prespecified chain tests behind the Figure S12 text: two-sided Wilcoxon
+#' The prespecified chain tests behind the Figure S8 text: two-sided Wilcoxon
 #' rank-sum test of the knockdown t of a species set against a reference set.
 #' Each test is also applied to every other siRNA (prespecified = FALSE), so that
 #' a gene-specific effect can be told apart from a shared transfection response:
@@ -212,7 +212,7 @@ ekd_tests <- function(effects, chains) {
   }))))
 }
 
-#' Load the FCG gonadal (testes - ovaries) lipid fit that Figures 1 and S12A-B use.
+#' Load the FCG gonadal (testes - ovaries) lipid fit that Figures 1 and S8A-B use.
 ekd_fcg_reference <- function(path) {
   env <- new.env(parent = emptyenv())
   load(path, envir = env)
@@ -340,12 +340,12 @@ validation_enzyme_kd_run <- function(output, validate_only = FALSE) {
     manuscript_panel_graphics(panel$plot, file.path(output, "panels", name), panel$width, panel$height)
     for (key in names(panel$data)) write(panel$data[[key]], file.path("source_data", paste0(name, "_", key, ".csv")))
   }
-  save(ekd_panel_c(effects, fcg, scores), "FigureS13A")
+  save(ekd_panel_c(effects, fcg, scores), "FigureS8C")
   # The class-by-class survey. scripts/reports/enzyme_knockdown_class_survey.R
-  # typesets it as the manuscript's Figure S13B, from the Table S15 knockdown
+  # typesets it as the manuscript's enzyme_knockdown_class_survey, from the Table S15 knockdown
   # component rather than from the source data this page writes, because that
   # source data carries only the four arms drawn here.
-  save(ekd_panel_d(effects, chains), "FigureS13B")
+  save(ekd_panel_d(effects, chains), "enzyme_knockdown_class_survey")
   write(data.frame(path = unname(paths), bytes = file.size(paths),
     sha256 = vapply(paths, function(p) digest::digest(file = p, algo = "sha256"), character(1L))), "input_provenance.csv")
   writeLines(capture.output(utils::sessionInfo()), file.path(output, "session_info.txt"))

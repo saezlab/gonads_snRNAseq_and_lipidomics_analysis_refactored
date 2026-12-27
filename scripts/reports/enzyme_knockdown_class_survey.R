@@ -1,6 +1,6 @@
-# Figure S13B: the knockdown effect on every measured lipid class, one row per siRNA arm.
+# enzyme_knockdown_class_survey: the knockdown effect on every measured lipid class, one row per siRNA arm.
 #
-#   Rscript scripts/reports/enzyme_knockdown_class_survey.R                 # to results/figure_panels/FigureS13/
+#   Rscript scripts/reports/enzyme_knockdown_class_survey.R                 # to results/figure_panels/_candidates/
 #   Rscript scripts/reports/enzyme_knockdown_class_survey.R --output=DIR    # to a scratch directory
 #
 # WHAT IT SAYS. The breadth behind Figure 3F's specificity claim: each siRNA arm against all 739
@@ -10,7 +10,7 @@
 #
 # WHERE IT CAME FROM. Main Figure 3G until the knockdown read-outs became one grid. Two things
 # changed with the move. It is drawn from Table S15 rather than from the saved
-# FigureS13B_points.csv, which holds four arms and not the Elovl3-ordered one, so the arm reported
+# enzyme_knockdown_class_survey_points.csv, which holds four arms and not the Elovl3-ordered one, so the arm reported
 # as an Elovl1 knockdown - the arm Figures 3D and 3E are built on -
 # is on the page for the first time. And the page is taller than the 148 pt it had in the main
 # figure, so the background cloud is drawn small again and the marked sets large: at one marker
@@ -154,10 +154,10 @@ ekcs_panel <- function(width_pt = 577, height_pt = 300) {
       axis.ticks.length.x = grid::unit(1.2, "pt"),
       panel.spacing.y = grid::unit(2.0, "mm"))
 
-  cat(sprintf("S13B: %d arms x %d classes, %d species, %d markers; %d in a marked set\n",
+  cat(sprintf("enzyme_knockdown_class_survey: %d arms x %d classes, %d species, %d markers; %d in a marked set\n",
     nlevels(effects$reported), length(classes), attr(effects, "species"), nrow(effects),
     nrow(foreground)))
-  cat(sprintf("S13B widest %s %.0f units (%d species), narrowest %s %.0f units (%d species)\n",
+  cat(sprintf("enzyme_knockdown_class_survey widest %s %.0f units (%d species), narrowest %s %.0f units (%d species)\n",
     classes[which.max(width_u)], max(width_u), max(n_class),
     classes[which.min(width_u)], min(width_u), min(n_class)))
   list(plot = plot, width = width_pt, height = height_pt)
@@ -166,9 +166,9 @@ ekcs_panel <- function(width_pt = 577, height_pt = 300) {
 ## ---- run --------------------------------------------------------------------
 
 ekcs_run <- function(args = commandArgs(TRUE)) {
-  output <- fkb_output(args, "results/figure_panels/FigureS13")
+  output <- fkb_output(args, "results/figure_panels/_candidates")
   panel <- ekcs_panel()
-  fkb_save(panel$plot, output, "FigureS13B", panel$width, panel$height)
+  fkb_save(panel$plot, output, "enzyme_knockdown_class_survey", panel$width, panel$height)
   invisible(panel)
 }
 

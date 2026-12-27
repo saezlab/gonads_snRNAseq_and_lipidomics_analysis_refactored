@@ -71,7 +71,7 @@ SAMPLE = [
     ("3", "kix.main3", 451.2756, 531.0, "FCGL_Fig3.png"),
     ("S13", "kix.supp13", 450.8985, 480.87, "FigureS13.png"),
     ("S14", "kix.supp14", 450.9468, 413.81, "FigureS14.png"),
-    ("S19", "kix.supp19", 450.8994, 524.9, "FigureS20.png"),  # the 25 Dec mis-stamp
+    ("S17", "kix.supp17", 450.8994, 524.9, "FigureS18.png"),  # the 25 Dec mis-stamp
 ]
 
 
@@ -82,14 +82,14 @@ class FigureNames(unittest.TestCase):
         self.assertEqual(refresh.chosen(mock.Mock(figure=None)), ["1", "2", "3", "4", "5", "6", "7"])
 
     def test_supplement_has_its_own_words(self):
-        self.assertEqual(len(refresh.chosen(mock.Mock(figure="allsupp"))), 26)
-        self.assertEqual(len(refresh.chosen(mock.Mock(figure="everything"))), 33)
+        self.assertEqual(len(refresh.chosen(mock.Mock(figure="allsupp"))), 19)
+        self.assertEqual(len(refresh.chosen(mock.Mock(figure="everything"))), 26)
 
     def test_lists_ranges_and_case(self):
         self.assertEqual(refresh.chosen(mock.Mock(figure="S4-S9")),
                          ["S4", "S5", "S6", "S7", "S8", "S9"])
         self.assertEqual(refresh.chosen(mock.Mock(figure="s14")), ["S14"])
-        self.assertEqual(refresh.chosen(mock.Mock(figure="S20,3,S20")), ["3", "S20"])
+        self.assertEqual(refresh.chosen(mock.Mock(figure="S18,3,S18")), ["3", "S18"])
 
     def test_nonsense_is_refused(self):
         for bad in ("S99", "0", "8", "fig3", "S9-S4", "3-S9"):
@@ -103,7 +103,7 @@ class FigureNames(unittest.TestCase):
         # top of the Figures folder on 25 December 2026, so DROPBOX_DIR itself is never a source.
         self.assertEqual(refresh.dropbox_dir("3"), f"{refresh.DROPBOX_DIR}/script_png")
         # And a supplementary figure comes out of the same folder: James folded supp_png into
-        # script_png later that day, so all 32 PNGs sit together under names of their own.
+        # script_png later that day, so all PNGs sit together under names of their own.
         self.assertEqual(refresh.dropbox_dir("S14"), f"{refresh.DROPBOX_DIR}/script_png")
 
     def test_the_main_source_is_switchable_and_the_old_top_level_is_refused(self):
@@ -122,7 +122,7 @@ class FigureNames(unittest.TestCase):
 class Locating(unittest.TestCase):
     def test_both_legend_styles_are_found(self):
         located = refresh.locate_figures(document(SAMPLE))
-        self.assertEqual(sorted(located, key=refresh.fig_order), ["3", "S13", "S14", "S19"])
+        self.assertEqual(sorted(located, key=refresh.fig_order), ["3", "S13", "S14", "S17"])
 
     def test_a_reference_in_prose_is_not_a_legend(self):
         doc = document(SAMPLE)
@@ -130,7 +130,7 @@ class Locating(unittest.TestCase):
         content.append(paragraph("plotted as in Figure S1F-H.\n", 9000))
         content.append(paragraph("Figure S13\n", 9100))  # no image above it
         self.assertEqual(sorted(refresh.locate_figures(doc), key=refresh.fig_order),
-                         ["3", "S13", "S14", "S19"])
+                         ["3", "S13", "S14", "S17"])
 
     def test_a_legend_outside_the_known_range_is_reported_not_ignored(self):
         doc = document(SAMPLE)
@@ -206,11 +206,11 @@ class TheAspectRatioRule(unittest.TestCase):
         self.assertNotIn("imageReplaceMethod", json.dumps(insert))
 
     def test_a_wrong_source_stamp_is_caught(self):
-        png = self.png("FigureS19.png", 1700, 1979)
-        result = refresh.assess("S19", self.located["S19"], png, {"figures": {}})
+        png = self.png("FigureS17.png", 1700, 1979)
+        result = refresh.assess("S17", self.located["S17"], png, {"figures": {}})
         self.assertEqual(result["state"], "UNKNOWN")
-        self.assertIn("FigureS20.png", result["detail"])
-        # Found 25 Dec 2026 in the live manuscript: the frame fits S19's artwork,
+        self.assertIn("FigureS18.png", result["detail"])
+        # Found 25 Dec 2026 in the live manuscript: the frame fits S17's artwork,
         # so only the provenance stamp was wrong -- but the tool must still say so.
         self.assertTrue(result["geometry_ok"])
 
@@ -228,7 +228,7 @@ class TheRecords(unittest.TestCase):
     def test_the_supplementary_record_is_one_readable_line_per_figure(self):
         record = {"document": refresh.DOC_ID, "dropbox": refresh.SUPP_DROPBOX_DIR,
                   "figures": {f"S{n}": {"objectId": f"kix.{n}", "png": f"FigureS{n}.png"}
-                              for n in range(1, 27)}}
+                              for n in range(1, 20)}}
         with tempfile.TemporaryDirectory(prefix="refresh_doc_records_") as folder:
             path = Path(folder) / "supp.json"
             with mock.patch.object(refresh, "SUPP_RECORD", path):
@@ -236,17 +236,17 @@ class TheRecords(unittest.TestCase):
                 written = path.read_text()
                 self.assertEqual(json.loads(written), record)
             lines = written.splitlines()
-            self.assertEqual(len(lines), 26 + 6)  # 26 figures, braces and two fields
+            self.assertEqual(len(lines), 19 + 6)  # 19 figures, braces and two fields
             # Figure order, not lexicographic: S9 comes before S10.
             keys = [line.strip().split('"')[1] for line in lines
                     if line.startswith('  "S')]
-            self.assertEqual(keys, [f"S{n}" for n in range(1, 27)])
+            self.assertEqual(keys, [f"S{n}" for n in range(1, 20)])
 
 
 class TheSupplementaryExport(unittest.TestCase):
     def test_the_settings_are_the_ones_measured_from_the_hand_made_exports(self):
         # 1700 px at 200 dpi is the 612 pt page the assembler builds. Changing
-        # either stops the renders matching the 26 PNGs already in Dropbox.
+        # either stops the renders matching the PNGs already in Dropbox.
         self.assertEqual(publish.RENDER_DPI, 200)
         self.assertEqual(publish.RENDERER, "pdftoppm")
         self.assertEqual(612 * publish.RENDER_DPI / 72, 1700)

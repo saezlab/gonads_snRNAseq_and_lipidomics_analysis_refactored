@@ -1,14 +1,14 @@
 # Refreshing the figures in the manuscript Google Doc
 
 `refresh_doc_figures.py` pushes the figure PNGs from Dropbox into the
-manuscript Google Doc, so James does not have to paste them by hand — six main
-figures and twenty-six supplementary ones.
+manuscript Google Doc, so James does not have to paste them by hand — seven main
+figures and nineteen supplementary ones.
 
 It exists to serve one sentence: *"I dropped a revised figure png into that
 folder — push it to the Doc."*
 
 `publish_supp_figure_pngs.py` is the other half, and only the supplementary
-figures have one: it makes those twenty-six PNGs from the repository's own
+figures have one: it makes those nineteen PNGs from the repository's own
 assembled PDFs, so nobody exports them by hand either. See
 [The supplementary chain](#the-supplementary-chain) below.
 
@@ -45,9 +45,9 @@ asked whether the six `.ai` files should still be kept in step.
 
 So `Figures/` now holds two subfolders and nothing else:
 
-- **`script_png/`** — all 32 PNGs the Doc shows: `FCGL_Fig1.png` … `FCGL_Fig6.png`
+- **`script_png/`** — all 26 PNGs the Doc shows: `FCGL_Fig1.png` … `FCGL_Fig7.png`
   from `full_main_figures/`, kept current by the Stop hook via
-  `push_main_figures_dropbox.sh`, and `FigureS1.png` … `FigureS26.png` from
+  `push_main_figures_dropbox.sh`, and `FigureS1.png` … `FigureS19.png` from
   `full_supp_figures/`, written by `publish_supp_figure_pngs.py`. The two sets
   of names cannot collide, and both come out of the repository by script, which
   is what the folder's name says.
@@ -91,10 +91,10 @@ python3 scripts/maintenance/refresh_doc_figures.py verify \
 | --- | --- |
 | `3` | main Figure 3 |
 | `S14` | supplementary Figure S14 |
-| `all` | the six main figures — **unchanged**, so every command already in use still means what it did |
-| `allsupp` | S1–S26 |
-| `everything` | all thirty-two |
-| `S4-S9`, `3,S14,S20` | a range or a list |
+| `all` | the seven main figures — **unchanged**, so every command already in use still means what it did |
+| `allsupp` | S1–S19 |
+| `everything` | all twenty-five |
+| `S4-S9`, `3,S14,S17` | a range or a list |
 
 `check` writes nothing, ever. Re-running is safe: a figure already holding the
 current bytes is skipped.
@@ -102,7 +102,7 @@ current bytes is skipped.
 `check` without `--doc` answers from the record alone and says so plainly
 rather than pretending to have looked.
 
-One `plan --figure allsupp` is one `update_doc` call with up to twenty-six
+One `plan --figure allsupp` is one `update_doc` call with up to nineteen
 requests in it. That is safe even when some of them are `--resize`, because an
 inline image is exactly one character: the delete and the insert cancel out, so
 every later figure's index is still true when its turn comes. `plan` asserts
@@ -214,7 +214,7 @@ repo panels ──▶ FigureSN.pdf  ──▶ script_png/FigureSN.png  ──▶
               assemble_supplementary   publish_supp_figure_pngs refresh_doc_figures
 ```
 
-Both of the supplementary steps used to be done by hand, twenty-six at a time.
+Both of the supplementary steps used to be done by hand.
 Now:
 
 ```sh
@@ -329,9 +329,9 @@ matching the supplementary legend whole is what keeps `plotted as in Figure
 S1F-H.` in the prose from being mistaken for one.
 
 **A renumbering must not pass silently.** The supplement has been renumbered
-three times. `check` reports any `Figure SN` legend in the Doc outside S1–S26,
+three times. `check` reports any `Figure SN` legend in the Doc outside S1–S19,
 and `publish_supp_figure_pngs.py` reads the figures it works on from the folder
-rather than carrying its own count, so a twenty-seventh figure shows up as work
+rather than carrying its own count, so a nineteenth figure shows up as work
 to do instead of being skipped. If the supplement does grow, `SUPP_FIGURES` in
 `refresh_doc_figures.py` is the one line to change.
 
@@ -384,10 +384,10 @@ reports anything else that moved.
 
 ## Records
 
-`docs/doc_main_figure_images.json` keeps the six main figures, one key per
-line, as it always has. The twenty-six supplementary ones are in
+`docs/doc_main_figure_images.json` keeps the main figures, one key per
+line, as it always has. The nineteen supplementary ones are in
 `docs/doc_supp_figure_images.json` instead, and written **one line per
-figure**: in the main record's spread-out form they would be five hundred lines
+figure**: in the main record's spread-out form they would be hundreds of lines
 nobody would read. Both are ordinary JSON and both are the live record — the
 table below is only a snapshot for orientation.
 

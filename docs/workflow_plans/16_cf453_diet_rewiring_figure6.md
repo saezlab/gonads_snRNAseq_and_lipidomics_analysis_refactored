@@ -81,7 +81,7 @@ ledger path to check the saved estimates and reject inconsistent inputs.
 ## Trajectory view of Figure 7M and November A4 layouts
 
 The correlation-by-diet view is exported as `Trajectories6K`.
-Index 7E and 7G under `6BE_revised`, and 7L, 7M, S25E and S25F under workflow 16. Use fresh runs of both renderers. Older network runs
+Index 7E and 7G under `6BE_revised`, and 7L, 7M, S19D and S19E under workflow 16. Use fresh runs of both renderers. Older network runs
 claim Figure7E and predate the relettering. The 7M ledger
 retains the input basename and adds the path required for replay validation.
 
@@ -382,13 +382,13 @@ and bundle check of the November run were removed with the results they describe
 312 genes, 178 on SD and 179 on WD) are retained. The table is `cf453_reprocessing/tables/anchors_all_eligible_rebuilt.csv`,
 computed from the Workflow 14 and 15 models.
 
-## Figures 7L, 7M, S25E and S25F (16 December 2026)
+## Figures 7L, 7M, S19D and S19E (16 December 2026)
 
 `scripts/reports/cf453_gene_lipid_stability.R` asks which sex- and zone-resolved gene-lipid associations are the same on both
 diets and which differ. It keeps the gene sets, lipids and expression values of this workflow and checks its correlations
 against the saved edge table.
 
-**S25E, agreement.** For each sex and zone, the correlations on SD are correlated with those on WD over all gene-lipid pairs.
+**S19D, agreement.** For each sex and zone, the correlations on SD are correlated with those on WD over all gene-lipid pairs.
 The null reassigns whole lipid profiles among the seven WD mice (4,999 draws).
 
 | Sex and zone | Agreement | 95% by chance | p | q |
@@ -410,7 +410,7 @@ The excess is in males (pericentral 32 against 16, p = 0.060; periportal 25 agai
 than by chance (7 against 10, 7 against 12). Diet-sensitive: the saved examples of this workflow, rule unchanged. Both kinds are examples; no
 single correlation passes BH q <= 0.05.
 
-**S25F, FCG cohort.** With the sexes pooled, the Figure 3 network (93 matched links) and the Figure 5 genes (8,119 pairs with
+**S19E, FCG cohort.** With the sexes pooled, the Figure 3 network (93 matched links) and the Figure 5 genes (8,119 pairs with
 FCG |r| >= 0.65) agree with the FCG cohort on both diets (p at most 0.0046). These associations largely reflect sex differences
 that genes and lipids share. Within one sex, the 796 matched Figure 5 links are not reproduced on either diet (p = 0.46 and
 0.098; 51% and 54% in the same direction).
@@ -432,8 +432,8 @@ longer shown in 7L. Edges, gains, losses, networks and 7M are unchanged; two 7M/
 
 ## Re-run on the deduplicated lipidome (22 December 2026)
 
-Workflows 14 to 16 and the 7L, 7M, S25E and S25F tables were re-run on the Workflow 49 CF453 lipids. The section "Figures 7L, 7M, S25E and
-S25F" above gives the re-run values; the dated sections before it keep the numbers of their time. Genes, anchors and retention
+Workflows 14 to 16 and the 7L, 7M, S19D and S19E tables were re-run on the Workflow 49 CF453 lipids. The section "Figures 7L, 7M, S19D and
+S19E" above gives the re-run values; the dated sections before it keep the numbers of their time. Genes, anchors and retention
 (33 of 40) did not change.
 
 | Quantity | Before | After |
@@ -441,9 +441,9 @@ S25F" above gives the re-run values; the dated sections before it keep the numbe
 | Lipids, pairs, within-diet tests | 1,129; 39,515; 79,030 | 966; 33,810; 67,620 |
 | Tests at BH q <= 0.05 | 0 | 0 |
 | Class shifts whose 95% interval includes zero | 108 of 108 | 108 of 108 |
-| S25E agreement, mean of the four | 0.11, p = 0.0022 | 0.10, p = 0.0022 |
-| S25E q, female PC / female PP / male PC / male PP | 0.033 / 0.64 / 0.033 / 0.033 | 0.038 / 0.60 / 0.044 / 0.038 |
+| S19D agreement, mean of the four | 0.11, p = 0.0022 | 0.10, p = 0.0022 |
+| S19D q, female PC / female PP / male PC / male PP | 0.033 / 0.64 / 0.033 / 0.033 | 0.038 / 0.60 / 0.044 / 0.038 |
 | 7M stable links, all | 88, 56 by chance, p = 0.046 | 71, 48 by chance, p = 0.073 |
-| S25F Figure 5 links within one sex, SD / WD | p = 0.49 / 0.076 | p = 0.46 / 0.098 |
+| S19E Figure 5 links within one sex, SD / WD | p = 0.49 / 0.076 | p = 0.46 / 0.098 |
 
 The number of stable links over all four blocks is therefore no longer above chance at p <= 0.05.

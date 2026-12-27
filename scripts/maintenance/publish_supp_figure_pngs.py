@@ -5,8 +5,7 @@ A main figure passes through Illustrator, so a human has to be in that loop. A
 supplementary figure never does: ``assemble_supplementary_figures.py`` builds
 ``results/figure_panels/full_supp_figures/FigureS<n>.pdf`` from the repository's
 own panels, and the only thing standing between that PDF and the manuscript
-Google Doc is a PNG. Until now James made all 26 of those by hand, every round.
-This tool makes them, says which ones Dropbox is missing, and -- only when
+Google Doc is a PNG. This tool makes them, says which ones Dropbox is missing, and -- only when
 asked in so many words -- uploads them.
 
     # 1. what would change (writes nothing to Dropbox, ever)
@@ -224,7 +223,7 @@ def render(numbers: list[int], cache: Path, force: bool = False) -> dict[int, Pa
             return job[0], (done.stderr or done.stdout).strip().splitlines()[-1:] or ["no output"]
         return job[0], ""
 
-    # Each page is an independent pdftoppm process, so the 26 of them are a
+    # Each page is an independent pdftoppm process, so the 19 of them are a
     # wall-clock second in parallel against twenty seconds one after another.
     failures = []
     if stale:

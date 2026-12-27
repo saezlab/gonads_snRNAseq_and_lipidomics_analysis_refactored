@@ -28,7 +28,7 @@ Rscript scripts/workflows/38_target_expression_gate.R \
 
 **Concordance** is the matched-lipid ULM of an arm against its own gene's in vivo
 lipid set, produced by the same repository function that draws Figures 4G and
-S15E (`fig3fg_matched_ulm` in `scripts/core/validation_fig3fg.R`). The
+S9C (`fig3fg_matched_ulm` in `scripts/core/validation_fig3fg.R`). The
 whole-matrix variant that Table S9 reports is computed alongside and written to
 its own columns, so the two statistics are never mixed.
 

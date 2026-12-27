@@ -77,7 +77,7 @@ lipidomic <- load_lipidomic_data(
 # Load metadata
 cat("\nLoading metadata...\n")
 # Primary analyses use only the 43 FCG mice. The five XYT-WT males are reserved for the
-# dedicated XYT versus XYT-WT comparison (Figure S1E), so they are excluded here.
+# dedicated XYT versus XYT-WT comparison (Figure S1F), so they are excluded here.
 metadata <- load_metadata(exclude_wt = TRUE, verbose = TRUE)
 
 # Filter metadata to samples with lipidomic data, and the lipid matrix to those mice

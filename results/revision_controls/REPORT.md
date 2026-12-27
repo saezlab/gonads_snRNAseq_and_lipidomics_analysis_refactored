@@ -287,7 +287,7 @@ decision rule.
 
 Both readouts are tracked and neither is recomputed here: the 554 x 5 round-2
 limma t matrix that Task 1 and Figures 4G/5G use, and the 758 x 5
-five-enzyme matrix (column `t` of Table S15) that Figure S13A-B uses. The
+five-enzyme matrix (column `t` of Table S15) that Figure S8C uses. The
 networks, the tracked decoupleR scores and the tracked chain-test p values are
 the same files Workflow 35 reads.
 
@@ -1411,7 +1411,7 @@ producing code. Its n is the n of the cohort it depicts, counted here from the t
   6 mice — 3 female (cores 01, 03, 05) and 3 male (cores 02, 04, 06) — one tissue-microarray core
   per mouse.** 550,497 MALDI pixels in all, of which 477,404 are tissue pixels assigned to a zone by
   Cyp2f2/Cyp2e1 RNA FISH. Source: `data/maldi_msi/expt4/samples.csv`, `expt4/pixels.csv.gz`.
-- **Experiment 2 (the whole sections behind Figures S22A and S23A, S23C–D): 2 mice — 1 female
+- **Experiment 2 (the whole sections behind S16A–B): 2 mice — 1 female
   (`slide2_sec3_female`) and 1 male (`slide5_sec2_male`)**, one whole section each. 380,950 MALDI
   pixels, 341,698 tissue pixels zoned by FISH. Source: `data/maldi_msi/expt2/sections.csv`,
   `expt2/pixels.csv.gz`.
@@ -1495,7 +1495,7 @@ installed system-wide.
 Three filters, in this order (`pair_roster.csv`):
 
 1. **Mediators** — the a priori 97-enzyme lipid-metabolic panel
-   (`data/RNA/enzyme_panel/enzyme_panel_97_list.csv`, the Figure S11 / Table S15
+   (`data/RNA/enzyme_panel/enzyme_panel_97_list.csv`, the Figure S7 / Table S15
    panel): 97 → **89** expressed in hepatocytes → **64** also among the published
    network's 766 genes.
 2. **Outcomes** — the network's 706 lipid targets: all 706 are in the FCG lipid
@@ -1717,8 +1717,8 @@ per-cohort standard roster and its quality is `internal_standards.csv`.
 | **FCG — Figures 1–5, incl. Figure 1D** | `data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv`, and the cleaned matrix Workflow 03 reads | **0** | — | — |
 | CF453 / WDSD — Figure 5 | `data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv` | 14 | 1,129 | 28 |
 | Cyp2c38 KO in vivo — Figure 3 | `data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv` | 16 | 1,237 | 32 |
-| XX vs XO — Figure S2 | `data/metabolomics/xx_vs_xo_20260619/…_{pos,neg}/Normalized_TIC/` | 18 | 881 | 24 |
-| Sorted hepatocytes Exp1 — S20 | `…/spatial_sorting/20261106_…/{pos,neg}/` | 20 | 914 | 20 |
+| XX vs XO — Figure S1 | `data/metabolomics/xx_vs_xo_20260619/…_{pos,neg}/Normalized_TIC/` | 18 | 881 | 24 |
+| Sorted hepatocytes Exp1 — S16D–F | `…/spatial_sorting/20261106_…/{pos,neg}/` | 20 | 914 | 20 |
 | Enzyme knockdown Exp2 — in vitro | `…/enzyme_knockdown/20261111_…/{pos,neg}/` | 14 | 890 | 24 |
 | Lipid treatment Exp3 — in vitro | `…/lipid_treatment/20261113_…/{pos,neg}/` | 18 | 835 | 28 |
 | GDX vehicle arms | `data/metabolomics/lipidomics_gdxhr.csv` | 3 | 1,138 | 22 |
@@ -1822,7 +1822,7 @@ Primary arm: `IS_global` (one median-of-standards offset per sample **per ion mo
 | Lipid treatment Exp3 | 0.891 | 1.00 | 0 | **no** |
 | Enzyme knockdown Exp2 | 0.941 | 1.00 | 0 | yes |
 | Sorted hepatocytes Exp1 | 0.970 | 1.00 | 0 | yes |
-| XX vs XO (Figure S2) | 0.982 | 1.00 | 0 | yes |
+| XX vs XO (Figure S1) | 0.982 | 1.00 | 0 | yes |
 | GDX vehicle (3 standards) | 0.915 | 1.00 | 0 | yes |
 
 **Three of seven cohorts fail the rule in the primary arm. That is reported as a
@@ -2054,7 +2054,7 @@ Every number below is read from `all_statistics.csv`, `enrichment_tests.csv`,
 
 The manuscript reports a gonadal-sex-biased hepatocyte programme and a
 sex-polarised zonation programme, and everywhere it reaches for mechanism it
-reaches for published whole-liver **AR / ESR1 cistromes** (Figure S7E). The
+reaches for published whole-liver **AR / ESR1 cistromes** (Figure S6D). The
 reviewer is right that this is the weaker of the two available mechanisms: the
 best-characterised driver of mouse liver sex bias is the **sex difference in the
 plasma growth hormone secretion pattern** — pulsatile in males, near-continuous in
@@ -2102,16 +2102,16 @@ assembly.
 | our gene models | GENCODE vM23 | **mm10 (GRCm38)** |
 
 The liftOver chain is a **tracked** repository resource, already used for Figure
-S7E, so nothing was improvised and nothing had to be restricted for want of one.
+S6D, so nothing was improvised and nothing had to be restricted for want of one.
 **70,210 of 70,211 DHS lifted (100.00%)**; the one that did not was dropped, not
 guessed.
 
-## The rule — one rule, taken unchanged from Figure S7E
+## The rule — one rule, taken unchanged from Figure S6D
 
 > A gene carries a site if any peak overlaps its GENCODE vM23 locus (all loci with
 > that `gene_name`) extended by **10 kb** on both sides.
 
-This is deliberately not a new rule. It is the rule Figure S7E uses for AR and
+This is deliberately not a new rule. It is the rule Figure S6D uses for AR and
 ERα, which is what makes the head-to-head below a fair one: same universe, same
 windows, same chain, same test — only the peak set changes. 108,356 unique
 (gene, DHS) pairs over 27,384 symbols.
@@ -2255,11 +2255,11 @@ has no ceiling, agrees with non-overlapping intervals.
 
 **Two things about this table must be said plainly.**
 
-1. **Our AR and ERα recomputation reproduces Figure S7E exactly** — 1,137 of 4,042
+1. **Our AR and ERα recomputation reproduces Figure S6D exactly** — 1,137 of 4,042
    sex-biased genes with an AR site (28.1%), p = 6.7 × 10⁻²⁴; 2,314 (57.2%) with an
    ERα site, p = 3.5 × 10⁻⁵¹ — identical counts and p-values to the note in
    `scripts/figures/figure_s7.R`. The **fold** differs (1.37 here vs 1.27 there,
-   and 1.30 vs 1.23) purely by definition: Figure S7E divides by the rate in *all*
+   and 1.30 vs 1.23) purely by definition: Figure S6D divides by the rate in *all*
    matched genes, this workflow divides by the rate in the *complement*. Both are
    right; they are not the same quantity. Per the house rule, the computation is
    reported and the difference flagged rather than reconciled by assertion.
@@ -2335,7 +2335,7 @@ say that the GH-pulse-responsive fraction is what carries it.
   carry no within-condition replicate error; their intervals come from the spread
   across genes only.
 * A ±10 kb window will miss distal enhancer–promoter pairs. It was kept because
-  Figure S7E uses it.
+  Figure S6D uses it.
 * The zonation specificity control is not clean (ρ = 0.039 for a sex-free zonation
   axis), so part of the zonation association may be a property of zonated loci.
 

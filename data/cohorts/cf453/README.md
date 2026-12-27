@@ -9,14 +9,14 @@ from 6 to 38 weeks of age, n = 7 per sex and diet (28 mice).
 old; that reading was briefly taken as the record on 25 December and it is wrong. The ages the
 rest of the repository derives — 6 weeks at the start, 38 weeks at necropsy — follow from the
 32 weeks here and are correct. The files here feed Workflow 19 `--cohort=cf453` (Figure 7B, 7C and S18B plots and
-S25A) and the histology tiles of Figures 7D and S18C.
+S18A) and the histology tiles of Figures 7D and S18C.
 
 | File | Content |
 | --- | --- |
 | `Mouse_phenotypes.csv` | Per-mouse phenotype table (the `Mouse_phenotypes` sheet of the handoff workbook `Supplementary_file_1.xlsx`): composite pathology score, body weight, absolute liver weight (missing for one female WD mouse) and five of the seventeen histopathological scores. The five are the ones the figures use; they are a subset, so they do not add up to the composite. |
 | `Histopathology_scores.csv` | All seventeen scored items per mouse and the composite, read from the pathologist's scoring sheet `Befund_Cleland_v0840_2023.xlsx` (Tanja Poth, CMCP, 2023). The composite is the row sum, and equals the `Sum of Score` row of that sheet for all 28 mice. `CMCP slide ID` carries the slide numbering (`v0840-02` … `v0840-164`) so the scores can be traced back to the sheet. The five columns shared with `Mouse_phenotypes.csv` agree cell for cell. |
 | `Supplementary_file_1.csv` | The same table as exported earlier; kept because `scripts/figures/figure_s24.R` reads it. |
-| `reprocessed/` | Nuclei behind Figure 6 and S25A since 16 December 2026, from `scripts/reports/cf453_reprocessing.R`: cell type per nucleus (`nuclei.csv.gz`, 345,861), zonation scores of the hepatocytes (`zonation_score_per_nucleus.csv.gz`, 272,037), marker detection, cluster names and removed clusters. |
+| `reprocessed/` | Nuclei behind Figure 6 and S18A since 16 December 2026, from `scripts/reports/cf453_reprocessing.R`: cell type per nucleus (`nuclei.csv.gz`, 345,861), zonation scores of the hepatocytes (`zonation_score_per_nucleus.csv.gz`, 272,037), marker detection, cluster names and removed clusters. |
 | `mt_score_genes.csv` | The gene universe of the mitochondrial score: 28,857 Ensembl IDs. `scripts/reports/cf453_reprocessing.R` draws the score's expression-matched control genes from this pool, so the score is computed over the same gene set as the upstream preprocessing it inherits its QC thresholds from. See "The mitochondrial score gene pool" below for how the pool is defined. |
 | `histology/cf453_histology_panel.png` | Representative liver per group (F-SD, F-WD, M-SD, M-WD): whole liver on 5 mm grid paper, H&E and Sirius Red, 600 dpi. Scale bars, 100 µm. Added 15 December 2026. |
 

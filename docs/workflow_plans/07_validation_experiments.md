@@ -13,7 +13,7 @@ not a maintained direct execution entry.
 | Default/current zonal | `core/zonation_update_fcg.R::zmu_run07()` uses the expanded-marker FCG reference from Workflow 05 and the saved KD effects. It produces the adaptive zonal context results and the prespecified Mtmr11 male-PP panel. | Supply `--output=ROOT`. The entry writes `ROOT/fcg07/` and `ROOT/runtime/`. A completed `fcg07_checkpoint.rds` blocks the wrapper. |
 | `--global-only` | `core/validation_global.R` runs frozen engine sections 1–7 and 10–11 with the matched-lipid F–G plots. Refit original KD data and run global validation and structural consistency. | Requires explicit `--output=FRESH_DIR`. |
 | `--fig3fg-only` | Use the saved knockdown t-table and global MOFA network to score and render F–G. | Requires explicit `--output=FRESH_DIR`. |
-| `--enzyme-kd-only` | `core/validation_enzyme_kd.R` fits the CSB334 lipid-structure enzyme knockdowns and renders the pages behind Figures S13A and S13B and the Table S15 knockdown component. See [below](#enzyme-knockdown-lipidomics-figures-s13a-and-s13b). | Requires explicit `--output=FRESH_DIR`. |
+| `--enzyme-kd-only` | `core/validation_enzyme_kd.R` fits the CSB334 lipid-structure enzyme knockdowns and renders the page behind Figure S8C, a by-class survey and the Table S15 knockdown component. See [below](#enzyme-knockdown-lipidomics-figure-s8c). | Requires explicit `--output=FRESH_DIR`. |
 | `--lipid-treatment-only` | `core/validation_lipid_treatment.R` fits the CSB335 lipid-treatment lipidomics against vehicle and writes Table S31, the applied-species uptake table and the per-arm counts. See [below](#lipid-treatment-lipidomics-table-s31). | Requires explicit `--output=FRESH_DIR`. |
 
 `--validate-only` alone checks the packages, FCG checkpoint, adjacent networks
@@ -32,8 +32,8 @@ Workflow 17 offers a batch run. The independent in-vivo Cyp2c38 experiment is
 Workflow 11, including the former 07b and 07c compatibility phases.
 
 [Workflow 19's assay mode](19_manuscript_cohort_panels.md#local-assay-replay)
-renders the companion RNA-seq measurements in 3E, 5E, S16A–B, S17C, S17A and
-S24C. S17A uses the April and CSB336 blocked fits to classify shared and
+renders the companion RNA-seq measurements in 3E, 5E, S9B, S10C, S10A and
+S17C. S10A uses the April and CSB336 blocked fits to classify shared and
 target-specific responses. Table S20a exports the CSB334 contrasts and
 Table S20b exports the CSB336 contrasts.
 
@@ -95,7 +95,7 @@ Exact current full-network basenames are
 All are in `networks/` next to the selected checkpoint. Old `results/zonation/`
 paths occur only inside the frozen engine and are redirected by the zonal adapter.
 
-## Enzyme-knockdown lipidomics (Figures S13A and S13B)
+## Enzyme-knockdown lipidomics (Figure S8C)
 
 `--enzyme-kd-only` (added 11 December 2026) analyses the CSB334 experiment: primary
 hepatocytes from two pooled wild-type female mice, 24 wells as four consecutive sets of
@@ -108,7 +108,7 @@ cells have been out of the liver. The Methods give the full sequence: about 3 h 
 medium, then an exchange into William's E and more than 14 h overnight, then the
 perturbation, then harvest 48 h later. That is roughly **65 h, about 2.7 days**, which is
 what James means when he says the hepatocytes have been in culture for 2.5 days -- a figure
-he is often asked about, and the reason Figure S24D exists. Recorded here because this plan
+he is often asked about, and the reason Figure S17D exists. Recorded here because this plan
 previously named only the 48 h, so anyone reading it alone would get the shorter number
 (James, 25 December 2026: "i do an overnight step before starting the 48h treatment, hence
 the 2.5 days. its actually slightly more. usually 14h overnight, and before that 3h in
@@ -138,7 +138,7 @@ workflow were re-run and promoted on 24 December 2026; everything below is that 
 run of 11 December 2026 on the pre-repair input. What moved: 758 lipids in every arm instead
 of 744; Table S15 3,790 rows instead of 3,720; lipids at BH < 0.05 per arm 348-579 of 758
 (Cers6 473, Elovl3-labelled 473, Elovl6 464, Scd1 579, Sgms1 348) against 338-567 of 744
-(465, 463, 457, 567, 338); Figure S13A 458 matched lipids instead of 445, Scd1 rho -0.224
+(465, 463, 457, 567, 338); Figure S8C 458 matched lipids instead of 445, Scd1 rho -0.224
 (p = 1.3e-06) and Elovl6 +0.203 (1.2e-05) instead of -0.23 (5.6e-07) and +0.19 (4.6e-05);
 the prespecified tests Cers6 C16:0 -10.72 vs +3.00 (p = 8.8e-07), Sgms1 SM -6.79 vs +0.32
 (1.1e-11) and Scd1 16:1/18:1 p = 3.3e-17 instead of 1.7e-16. No verdict changes, and no
@@ -155,7 +155,7 @@ primary fit. Unlike the April analysis, the values are log2-transformed.
 **Statistics.**
 
 - `prespecified_chain_tests.csv`: two-sided Wilcoxon rank-sum tests of the knockdown t of
-  a species set against a reference set, with chains parsed by the Figure S12A–B rule
+  a species set against a reference set, with chains parsed by the Figure S8A–B rule
   (`saved_panels_lipids.R::msp_lipid_chains`). Cers6: C16:0 N-acyl sphingolipids against
   the other N-acyl-resolved sphingolipids. Sgms1: SM against all other lipids, and the
   C16:0 N-acyl test. Scd1: chain-resolved glycerolipids carrying 16:1 or 18:1 against the
@@ -167,10 +167,10 @@ primary fit. Unlike the April analysis, the values are log2-transformed.
   canonical names. A negative ρ means the knockdown moves the lipidome towards the
   gonadal-female state.
 
-**Panels.** S13A: knockdown t against FCG gonadal t for Cers6, Sgms1, Scd1 and Elovl6, with
+**Panels.** S8C: knockdown t against FCG gonadal t for Cers6, Sgms1, Scd1 and Elovl6, with
 ρ and p; FCG colours mark BH-significant female- and male-biased lipids; FCG t is capped at
-±20 for display. The second page, saved as `FigureS13B` and typeset for the manuscript by
-`scripts/reports/enzyme_knockdown_class_survey.R`:
+±20 for display. The second page, saved as `enzyme_knockdown_class_survey` and typeset by
+`scripts/reports/enzyme_knockdown_class_survey.R`; it is in no figure:
 every species' knockdown t by lipid class (classes with ≥ 5
 species), with the prespecified sets highlighted. The arm labelled Elovl3 (the siRNA as
 ordered) is in the tables but not the panels: Elovl3 is not detected in these cells (Neg2
@@ -209,7 +209,7 @@ and undeduplicated, and are not used.
 `--lipid-treatment-only` (added 12 December 2026) analyses the lipid arm of the CSB335
 experiment: primary hepatocytes treated with Cer(d18:1/16:0), Cer(d18:1/18:0),
 Cer(d18:1/22:0), Cer(d18:1/24:1(15Z)), SM(d18:0/16:0) or LPS(18:0), against vehicle, in 28
-wells as four consecutive sets of the seven conditions. The paired RNA-seq is Figure S14A
+wells as four consecutive sets of the seven conditions. The paired RNA-seq is Figure S11A
 and Table S21 (Workflow 19). Inputs, delivery hashes and the roster are described in
 [`data/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md`](../../data/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md).
 
@@ -249,21 +249,18 @@ annotation (retention time and m/z only, no MS/MS of its own), and its row is ma
 
 Every applied ceramide and the SM rose 5.2- to 39.8-fold (all q < 0.001), while the tentative LPS 18:0* did not rise detectably, the values the
 manuscript quotes with Table S31. Only Cer(d18:1/22:0) broadly remodelled the lipidome,
-mostly downwards and mostly outside the ceramide class (Figure S10H), mirroring its broad
-transcriptional response (Figure S14A).
+mostly downwards and mostly outside the ceramide class, mirroring its broad
+transcriptional response (Figure S11A).
 
-### Chain specificity of the C22:0 response (Figures 4H, S10G–H and S12C)
+### Chain specificity of the C22:0 response (Figures 4H, S11B and S7C)
 
 `scripts/reports/c22_ceramide_chain_specificity.R` (17 December 2026) reads the saved
 tables of this section together with the FCG lipid effect and the CF453 diet results, and
 refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
 
-- **4H** (Figure S15F until 18 December 2026; Figure 3G from 18 to 20 December, then split
-  between S10I (S10J until 25 December 2026) and S12C; Figure 3G again from 24 December, when James asked for the
-  18 December panel back; Figure 4H from the evening of 24 December, when Figure 4E was
-  split into E and F and every later letter moved up one). Over the 138 N-acyl-resolved
+- **4H.** Over the 138 N-acyl-resolved
   sphingolipids of the FCG lipidome
-  (chain rule as `saved_panels_lipids.R::msp_lipid_chains`, the rule behind Figure S15),
+  (chain rule as `saved_panels_lipids.R::msp_lipid_chains`, the rule behind Figure S8A–B),
   C22 is the only N-acyl length with a clear male bias (median gonadal t +4.93, n = 23);
   C20 is marginally positive (+0.44, n = 8) and every other length with n >= 3 is
   female-biased, as `fcg_sex_effect_by_nacyl_chain.csv` and the panel caption both record.
@@ -273,11 +270,10 @@ refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
   on 25 December (James: "3g drop the delivery 5-40x in every arm"); the control it carried
   is now made in the Results from Table S31 alone, and is what keeps those three zeros from
   being read as three failed treatments.
-- **S12C.** The same C22 peak appears in CF453 on both diets; Cer(18:1;O2/22:0) is
+- **S7C.** The same C22 peak appears in CF453 on both diets; Cer(18:1;O2/22:0) is
   male-biased at t = 8.54 (q = 7.4e-08) on standard and t = 5.83 (q = 2.4e-05) on Western
   diet.
-- **No panel** (Figure S10G until 25 December 2026, when James dropped it: "drop"). The
-  loading is specific: each of the four applied ceramides rises only in its own arm
+- **No panel.** The loading is specific: each of the four applied ceramides rises only in its own arm
   (+2.37, +5.31, +4.57 and +2.64 log2; q <= 1.1e-4), and no off-diagonal ceramide effect
   exceeds 0.26 log2 or reaches significance (q >= 0.19). The applied SM is the one
   exception in the matrix: it rises in its own arm (+4.56 log2, q = 3.9e-21) and also
@@ -290,17 +286,16 @@ refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
   delivery-against-response panel was dropped on 20 December 2026; the numbers are still
   computed and asserted on every run, and stay in `delivery_versus_response.csv` and
   Table S31.
-- **S10G** (S10J until 25 December 2026, then S10I until 26 December). Hallmark GSEA of the C22:0 arm: MYC targets, E2F targets, G2M, mTORC1 and the
+- **S11B.** Hallmark GSEA of the C22:0 arm: MYC targets, E2F targets, G2M, mTORC1 and the
   unfolded protein response up; xenobiotic, bile-acid, coagulation, peroxisome and
   fatty-acid metabolism down.
-- **S10H** (added 25 December 2026 as S10K, relettered the same day and again on
-  26 December). The lipid side of the same arm, drawn beside S10G: one
+- **`c22_lipidome_response_by_class`** (in no figure; the values are in Table S31). The lipid
+  side of the same arm: one
   dot per changed species, stacked outward from zero, decreased left and increased right,
   with the lipid classes as rows. 238 of the 700 measured species changed, 224 of them
   downwards, across 18 of the 24 classes; 13 of the 238 are in the ceramide class that was
   applied and 225 are outside it, and the three ceramides that rose are the applied C22:0
-  species and its two backbone variants. The Results had carried those counts as text alone
-  and cited S10G, which draws no lipids. Per-class counts are in
+  species and its two backbone variants. Per-class counts are in
   `c22_lipidome_response_by_class.csv`; all five totals are asserted against
   `lipids_changed_per_treatment.csv` on every run.
 
@@ -308,7 +303,7 @@ refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
 are the run of 21 December 2026, before the BMP/PG repair of the CSB334/CSB335 lipid tables
 on 24 December. Counted from `TableS31_lipid_treatment_lipid_effects.csv` as it now stands,
 the arms give C16-Cer 1, C18-Cer 2, **C22-Cer 238 (14 up, 224 down)**, C24-Cer 27 and SM 8,
-against the 1, 3, 285 (30 up, 255 down), 25 and 10 printed above. Figure S10H draws the C22
+against the 1, 3, 285 (30 up, 255 down), 25 and 10 printed above. `c22_lipidome_response_by_class` draws the C22
 arm's counts from the current table and asserts them against
 `lipids_changed_per_treatment.csv`, so the panel and the saved result cannot drift apart;
 the gene counts, the chain curve and the delivery folds are unchanged either way. The table
@@ -404,7 +399,7 @@ retrospective FCG report driver/Workflow17 audit mode, not to the plain07 wrappe
 
 ## Method and interpretation contracts
 
-[Figure S17D and Table S19](19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
+[Figure S10D and Table S19](19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
 use the saved April global-network on-target ULM scores from this workflow.
 Workflow 19 refits the five RNA-seq rounds and pairs the outcomes with the
 transcript efficiency measurements.

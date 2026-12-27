@@ -246,7 +246,7 @@ ekds_lipids <- function(
 }
 
 # The naming rule. Elovl3 is not expressed in these hepatocytes and the duplex ordered against it
-# depletes Elovl1, so the arm is reported as Elovl1 - here, in Table S15 and in Figure S13.
+# depletes Elovl1, so the arm is reported as Elovl1 - here, in Table S15 and in Figure S8C.
 ekds_elovl <- function(
     path = file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry",
       "in_vitro_validation/enzyme_knockdown/elovl_arm/tables/elovl_arm_depletion.csv")) {

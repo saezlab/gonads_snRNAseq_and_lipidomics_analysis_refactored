@@ -80,7 +80,7 @@ FIG2H_PAGE <- c(7.0106, 587.7192, 109, 163)
 # so a cohort that changed upstream cannot be drawn here as 43 mice.
 fig2h_mouse <- function(nuclei = "data/cohorts/fcg/zonation_score_per_nucleus.csv.gz",
                         atlas = analysis_current(paste0("02_gonadal_sex_and_hepatocyte_gene_expression/",
-                          "fcg_atlas/FigureS5A_per_mouse.csv")),
+                          "fcg_atlas/FigureS3H_per_mouse.csv")),
                         design = analysis_current(paste0("02_gonadal_sex_and_hepatocyte_gene_expression/",
                           "qc/sample_celltype_design.csv"))) {
   z <- utils::read.csv(nuclei, stringsAsFactors = FALSE)
@@ -266,7 +266,7 @@ fig2h_regular_baselines <- function(lines = FIG2H_LINES, centres = FIG2H_BOX_CEN
 }
 
 # A line is a run of pieces, each with its own face, so that the italic gene-free statistic of box 3
-# reads "Per-gene sex t in hepatocytes" with only the t italic, as FCGL_Fig2.ai sets it. Figure S10's
+# reads "Per-gene sex t in hepatocytes" with only the t italic, as FCGL_Fig2.ai sets it. The Pnpla3 design schematic's
 # schematics place a two-face title the same way: measure each piece and butt them together.
 fig2h_labels <- function(numbers) {
   count <- function(x) formatC(as.integer(x), format = "d", big.mark = ",")

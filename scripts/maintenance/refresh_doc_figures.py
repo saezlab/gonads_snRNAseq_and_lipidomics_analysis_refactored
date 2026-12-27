@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 """Refresh the figure images in the manuscript Google Doc from the Dropbox PNGs.
 
-All 32 PNGs sit together in ``.../resubmission/Figures/script_png``:
-``FCGL_Fig1.png`` ... ``FCGL_Fig6.png``, rendered by the Stop hook from
+All 26 PNGs sit together in ``.../resubmission/Figures/script_png``:
+``FCGL_Fig1.png`` ... ``FCGL_Fig7.png``, rendered by the Stop hook from
 ``results/figure_panels/full_main_figures/Figure<N>.pdf``, and
-``FigureS1.png`` ... ``FigureS26.png``, rendered by
+``FigureS1.png`` ... ``FigureS19.png``, rendered by
 ``publish_supp_figure_pngs.py`` from ``full_supp_figures/FigureS<N>.pdf``.
 They were in two folders until 25 December 2026, when James asked for the
 supplementary PNGs to be folded in with the main ones: both sets come out of
 the repository by script, so one folder says so. This tool pushes those PNGs
-into the manuscript Google Doc so he does not have to paste any of the 32 by
+into the manuscript Google Doc so he does not have to paste any of the 26 by
 hand.
 
 Figures are named the way the Doc names them: ``--figure 3`` for a main figure,
-``--figure S14`` for a supplementary one. ``all`` still means the six main
-figures and nothing else; ``allsupp`` means S1-S26 and ``everything`` means
+``--figure S14`` for a supplementary one. ``all`` still means the seven main
+figures and nothing else; ``allsupp`` means S1-S19 and ``everything`` means
 both. A list or a range works anywhere one figure does: ``--figure S4-S9``,
-``--figure 3,S14,S20``.
+``--figure 3,S14,S17``.
 
 WHAT THIS SCRIPT CAN AND CANNOT DO
 ----------------------------------
@@ -105,7 +105,7 @@ FIGURES = (1, 2, 3, 4, 5, 6, 7)
 # from the repository by publish_supp_figure_pngs.py. They had their own
 # supp_png/ folder until 25 December 2026, when James asked for them to be
 # folded in ("in dropbox, fold all the supp_png figures into script_png
-# folder"); the 26 names cannot collide with the six FCGL_Fig<N>.png. The
+# folder"); the 19 names cannot collide with the seven FCGL_Fig<N>.png. The
 # panels/ subfolder was deleted earlier that day, when whole main figures began
 # to be assembled from the repository and the per-panel copies the .ai files
 # linked stopped being part of any chain.
@@ -129,12 +129,12 @@ SUPP_DROPBOX_DIR = f"{DROPBOX_DIR}/script_png"
 MAIN_SOURCES = ("script_png", "graveyard/illustrator_png", "")
 _MAIN_SOURCE = "script_png"
 SUPP_PNG_NAME = "FigureS{n}.png"
-SUPP_FIGURES = tuple(range(1, 27))
+SUPP_FIGURES = tuple(range(1, 20))
 
 ROOT = Path(__file__).resolve().parents[2]
 RECORD = ROOT / "docs" / "doc_main_figure_images.json"
-# Kept apart from the main record, and written one line per figure: 26 entries
-# in the main record's spread-out form would be 500 lines nobody reads.
+# Kept apart from the main record, and written one line per figure: 19 entries
+# in the main record's spread-out form would be hundreds of lines nobody reads.
 SUPP_RECORD = ROOT / "docs" / "doc_supp_figure_images.json"
 
 # Below this relative difference the frame already matches the artwork and
@@ -673,7 +673,7 @@ def cmd_check(args) -> int:
     needs, mismatched = [], []
     cache = Path(args.cache)
     prefetch(figures, cache)
-    # Pad the id to the widest in this run, so "S1" and "S26" line up. With the
+    # Pad the id to the widest in this run, so "S1" and "S19" line up. With the
     # seven main figures the width is 1 and the layout is the one it always was.
     pad = max(len(fig) for fig in figures)
     for fig in figures:
@@ -714,7 +714,7 @@ def cmd_check(args) -> int:
               "a plain swap would CROP these. `plan` refuses them unless you "
               "pass --resize, which re-inserts at the correct height instead.")
     if needs:
-        if len(needs) > 8:  # 26 "Figure Sn"s is a wall, not a list
+        if len(needs) > 8:  # 19 "Figure Sn"s is a wall, not a list
             print(f"Needs a refresh ({len(needs)} of {len(figures)}): {', '.join(needs)}")
         else:
             print(f"Needs a refresh: {', '.join('Figure %s' % f for f in needs)}")
@@ -950,7 +950,7 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     cache_default = str(Path.home() / ".cache" / "fcgl_main_png")
     figure_help = ("3, S14, a list (3,S14), a range (S4-S9), or one of "
-                   "all (the seven main figures), allsupp (S1-S26), everything")
+                   "all (the seven main figures), allsupp (S1-S19), everything")
 
     p = sub.add_parser("check", help="report which Doc figures are stale; writes nothing")
     p.add_argument("--doc", help="read_doc JSON, SUGGESTIONS_INLINE")

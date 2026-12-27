@@ -1,4 +1,4 @@
-# P14 pre-pubertal hepatocytes (Figures S8A–B, Table S9)
+# P14 pre-pubertal hepatocytes (Figures S5A–B, Table S9)
 
 Outputs of the P14 sections of `scripts/figures/figure_s8.R`
 (`gonad_dependent_at_p14/`) and of the P14 zonation feasibility check
@@ -10,13 +10,13 @@ P14, FCG and GDX pseudobulk objects whose SHA-256 are in
 `TableS9_input_sha256.csv`): 3,216 matched gonad-dependent genes, 363 with
 |adult log2FC| ≥ 1 (median 1.52 adult, 0.17 at P14), and interval exclusion
 96.7 / 87.7 / 81.8 / 68.2% across the four adult effect-size bands. Its source
-tables for Figures S8A–B are in `workflow19_source_data/`. The earlier
+tables for Figures S5A–B are in `workflow19_source_data/`. The earlier
 figure-script export remains in `gonad_dependent_at_p14/`; it now agrees with
 Workflow 19 exactly, Xist log2FC = −10.0636714, t = −75.0366, FDR 7.04 × 10⁻⁷ in
 `positive_control_sex_chromosome.csv` and in `TableS9_positive_control.csv`
 alike.
 
-The tables and the canonical S8A–B panels now hold the same fit, and S8A and S8B
+The tables and the canonical S5A–B panels now hold the same fit, and S5A and S5B
 are pixel-identical to this run. The 13 December export (3,220 genes, 364 at
 |adult log2FC| ≥ 1, 96.4 / 87.3 / 81.9 / 68.5%) was made with edgeR 4.10.7 and
 limma 3.68.5, but before `adaptive.span = FALSE` was pinned at every `voom()`

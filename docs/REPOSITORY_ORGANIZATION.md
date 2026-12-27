@@ -81,12 +81,12 @@ derived from the MALDI upload in `DO-0012/maldi_msi` (sources and hashes in the
 `docs/provenance/maldi_msi_import_20261210.csv`.
 
 On 11 December 2026 the CSB334 enzyme-knockdown lipidomics was added to
-[Workflow 07](workflow_plans/07_validation_experiments.md#enzyme-knockdown-lipidomics-figures-s13a-and-s13b)
+[Workflow 07](workflow_plans/07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s8c)
 as `--enzyme-kd-only`. Its inputs in `data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/` are the curated
 MS-DIAL exports of `20261111_Lipidomics_Hepatocytes_Exp2.tar` (CRLF converted to LF); the
 delivered and stored hashes of each file, and of the published results under
 `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/`
-and `results/figure_panels/FigureS13/FigureS13{A,B}.*`, are in
+and of the two panels drawn from them, are in
 `docs/provenance/enzyme_knockdown_import_20261211.csv`.
 
 On 12 December 2026 the CSB335 lipid-treatment lipidomics was added to
@@ -119,7 +119,7 @@ outputs; its run is in `results/current/02_gonadal_sex_and_hepatocyte_gene_expre
 
 Three tracked-output gaps were closed the same day. Table S4 had no tracked file,
 so Workflow 18's tables are now in `results/current/02_…/fcg_gonad_chromosome/`.
-Figure S22D's statistics existed only in the gitignored `results/runs/`, so they are
+Figure S16E's statistics existed only in the gitignored `results/runs/`, so they are
 now in `results/current/04_…/sorted_fractions/` (a byte-identical rerun).
 `lipidomic/gonade_type_ttop.csv` is an older fit (773 significant lipids rather than
 648) kept only as the frozen COSMOS PKN lipid universe; the guide now points to

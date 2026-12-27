@@ -215,7 +215,7 @@ human_agreement_plot <- function(summary, zonal = FALSE) {
     ggplot2::scale_y_continuous(labels = scales::label_percent(), expand = ggplot2::expansion(mult = c(.06, .2))) +
     ggplot2::labs(x = if (zonal) "Mouse contrast" else "Donor age", y = "Mouse-biased genes with\nmatching human direction") +
     msp_theme() + ggplot2::theme(legend.position = "top")
-  # S9A keeps 48 x 62 mm and the zonal S9D 92 x 62 mm: Figure S9 is assembled by the supplementary
+  # human_direction_agreement keeps 48 x 62 mm and the zonal S6G 92 x 62 mm: Figure S6 is assembled by the supplementary
   # packer, which does not scale a panel. Figure 2I used to be this plot with a McNemar bracket on
   # top; it is human_agreement_cloud() below from 27 December 2026 and takes the main-figure slot.
   msp_panel(plot, d, if (zonal) 92 else 48, 62)
@@ -315,7 +315,7 @@ human_agreement_cloud <- function(pairs, summary, age_test) {
     msp_page_mm(HUMAN_PAGE_2I_PT[["width"]]), msp_page_mm(HUMAN_PAGE_2I_PT[["height"]]))
 }
 
-# The Fig. S9B inset: donor age on x, sex type as grey fill.
+# The Fig. S6E inset: donor age on x, sex type as grey fill.
 human_correlation_plot <- function(summary) {
   d <- summary[summary$run != "all_ages" & summary$contrast %in% c("fcg_gonadal", "fcg_chromosomal"), ]
   d$age <- factor(human_age_runs[d$run], levels = unname(human_age_runs[1:2]))
@@ -445,7 +445,7 @@ human_correlation_donor_plot <- function(jackknife, summary) {
     msp_page_mm(HUMAN_PAGE_2J_PT[["height"]]))
 }
 
-human_scatter_plot <- function(pairs, summary, mode = c("2K", "S9B")) {
+human_scatter_plot <- function(pairs, summary, mode = c("2K", "S6E")) {
   mode <- match.arg(mode)
   by_age <- mode == "2K"
   d <- pairs[pairs$run != "all_ages" & pairs$contrast %in% c("fcg_gonadal", "fcg_chromosomal"), ]
@@ -505,10 +505,10 @@ human_zone_composition <- function(cells, roster) {
 }
 
 human_cohort_panels <- function(input, panels, overrides = character()) {
-  need_model <- any(panels != "S9C")
+  need_model <- any(panels != "S6F")
   needed <- if (need_model) c(pseudobulk = "human_rahman_zone_pseudobulk.rds",
     orthologs = "human_rahman_orthologs_resolved.csv") else character()
-  if ("S9C" %in% panels) needed <- c(needed, cells = "human_rahman_cells.csv.gz")
+  if ("S6F" %in% panels) needed <- c(needed, cells = "human_rahman_cells.csv.gz")
   donor_export <- "human_rahman_fitted_donors.csv"
   if (file.exists(file.path(input, donor_export))) needed <- c(needed, donors = donor_export)
   paths <- cohort_paths(input, needed, overrides)
@@ -522,14 +522,14 @@ human_cohort_panels <- function(input, panels, overrides = character()) {
   out <- list(panels = list(), tables = list(), provenance = provenance,
     title = "Human GSE210077 and FCG cross-species comparison",
     section = "02_gonadal_sex_and_hepatocyte_gene_expression",
-    panel_sections = list(S9C = "04_pericentral_and_periportal_hepatocyte_bias",
-      S9D = "04_pericentral_and_periportal_hepatocyte_bias"),
+    panel_sections = list(S6F = "04_pericentral_and_periportal_hepatocyte_bias",
+      S6G = "04_pericentral_and_periportal_hepatocyte_bias"),
     description = c("Donor groups use deposited age bands. Workflows 02 and 05 supply separately labelled mouse contrasts.",
-      "The human models use donor-by-zone counts and donor blocking. S9C uses assigned hepatocyte nuclei."))
-  if ("S9C" %in% panels) {
+      "The human models use donor-by-zone counts and donor blocking. S6F uses assigned hepatocyte nuclei."))
+  if ("S6F" %in% panels) {
     cells <- cohort_csv(paths[["cells"]])
     if (check_handoff) human_check_handoff_counts(roster, cells, from_nuclei = TRUE)
-    out$panels[["S9C"]] <- human_zone_composition(cells, roster)
+    out$panels[["S6F"]] <- human_zone_composition(cells, roster)
   }
   if (need_model) {
     input <- readRDS(paths[["pseudobulk"]])
@@ -567,11 +567,11 @@ human_cohort_panels <- function(input, panels, overrides = character()) {
         "the same matched orthologues as TableS14_concordance_summary.csv. The correlation with",
         "nobody withheld is the `spearman_rho` of that table.")
     }
-    for (p in setdiff(panels, "S9C")) out$panels[[p]] <- switch(p,
+    for (p in setdiff(panels, "S6F")) out$panels[[p]] <- switch(p,
       `2I` = human_agreement_cloud(pairs, summary, age_test),
       `2J` = human_correlation_donor_plot(jackknife, summary),
-      `2K` = human_scatter_plot(pairs, summary, "2K"), S9A = human_agreement_plot(summary),
-      S9B = human_scatter_plot(pairs, summary, "S9B"), S9D = human_agreement_plot(summary, zonal = TRUE))
+      `2K` = human_scatter_plot(pairs, summary, "2K"), human_direction_agreement = human_agreement_plot(summary),
+      S6E = human_scatter_plot(pairs, summary, "S6E"), S6G = human_agreement_plot(summary, zonal = TRUE))
   }
   out
 }

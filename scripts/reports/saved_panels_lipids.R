@@ -8,7 +8,7 @@
 # versions are the canonical ones and this route reproduces them: same page, same layout, same
 # numbers. The page sizes below are figure_1.R's inch sizes written in mm (2.15 x 2.05, 2.45 x 2.65
 # and 2.35 x 6.85 in); keep them, or the links move on the artboard and have to be repositioned.
-# The supplementary panels that share these readers (S1A, S1C) keep their own layouts.
+# The supplementary panels that share these readers (S1A, S1D) keep their own layouts.
 FIG1B_PAGE_MM <- c(54.61, 52.07)   # 2.15 x 2.05 in
 FIG1C_PAGE_MM <- c(62.23, 67.31)   # 2.45 x 2.65 in
 FIG1D_PAGE_MM <- c(59.69, 173.99)  # 2.35 x 6.85 in
@@ -93,7 +93,7 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
     stopifnot(ref$n_lipids == nrow(group), abs(unname(test$estimate) - ref$r) < 1e-12,
       abs(test$p.value / ref$p_value - 1) < 1e-6)
     # Figure 1C clamps the cloud to +/-20 and draws the band right out to the panel edge at
-    # +/-20.5, so the fit does not stop short of the axis; Figure S1C shows the whole range.
+    # +/-20.5, so the fit does not stop short of the axis; Figure S1D shows the whole range.
     bounds <- if (supplementary) range(d$fcgl) else c(-20.5, 20.5)
     x <- data.frame(fcgl = seq(bounds[1L], bounds[2L], length.out = 200L))
     fit <- stats::lm(gdx_t ~ fcgl, data = group)
@@ -186,7 +186,7 @@ msp_lipid_class_strip <- function(io, paths) {
   d$group <- ifelse(d$t > 0, "Testes", "Ovaries")
   # The 20 classes of the Workflow 03 class enrichment (ulm, >= 5 species), read top to bottom by
   # increasing enrichment score: Cer most female-biased, TG most male-biased. 1,048 of the 1,069
-  # species fall in them; Figure S1I carries the nine classes that are too small to be tested.
+  # species fall in them; lipid_classes_below_enrichment_threshold carries the nine classes that are too small to be tested.
   stopifnot(identical(rev(levels(d$lipid_class)), c("Cer", "HexCer", "SM", "ST", "BMP", "LPG", "FA",
     "CL", "PS", "LPC", "PC", "CE", "PG", "DG", "LPI", "PA", "LPE", "PE", "PI", "TG")),
     nrow(d) == 1048L, all(table(d$lipid_class) >= 5L),
@@ -238,7 +238,7 @@ msp_lipid_class_strip <- function(io, paths) {
 # narrows the page by 11 pt in each dimension with every sub-plot, its type and its data region
 # where they were: ggplot's 5.5 pt is 5.4785 PDF pt, so the pair comes to 10.959 pt against the
 # whole 11 pt a cairo page can lose, and a data region ends up at most 0.04 pt smaller than it was
-# (24 December 2026, so that Figure S1 reaches the reader on one page). Any composed panel carries
+# (24 December 2026, so that the figure reaches the reader on one page). Any composed panel carries
 # the same 11 pt; see the list in the commit that added this.
 msp_no_wrapper_margin <- function(plot, keep_mm = 0) {
   plot + patchwork::plot_annotation(theme = ggplot2::theme(
@@ -302,7 +302,7 @@ msp_lipid_structure <- function(io, paths, class, tiles, trim_wrapper = FALSE) {
   if (trim_wrapper) {
     # 87 x 39 mm is 246 x 110 pt against the 257 x 121 pt of 91 x 43, exactly the 11 pt of duplicated
     # wrapper margin, so the two regressions keep the size they are drawn at and the panel keeps the
-    # same 2 mm of clear paper as every other panel in the figure. S2D was held at 91 x 43 while the
+    # same 2 mm of clear paper as every other panel in the figure. S2E was held at 91 x 43 while the
     # Figure S1 work was in flight, so that Figure S2 stayed byte-identical through it; it joined the
     # others on 24 December 2026, once that had landed, and Figure S2 is re-measured in that commit.
     p <- msp_no_wrapper_margin(p)
@@ -334,7 +334,7 @@ msp_lipid_chains <- function(io, paths, length_only) {
     points$group <- ifelse(points$q < .05, ifelse(points$t > 0, "Testes", "Ovaries"), "Other")
     s <- do.call(rbind, lapply(split(points, points$length), function(x) data.frame(length = x$length[1L],
       n = nrow(x), median_t = stats::median(x$t), pct_female = 100 * mean(x$t < 0))))
-    y <- max(points$t) + 4
+    y <- max(points$t) + 7   # both rows of labels clear the highest point
     p <- ggplot2::ggplot(points, ggplot2::aes(length, t)) +
       ggplot2::annotate("rect", xmin = 15.5, xmax = 16.5, ymin = -Inf, ymax = Inf, fill = "#FCE6E6") +
       ggplot2::geom_hline(yintercept = 0, linewidth = .25, colour = "grey45") +
@@ -390,7 +390,7 @@ msp_lipid_chains <- function(io, paths, length_only) {
   msp_panel(p, list(points = points, all_chain_statistics = s, displayed_chain_statistics = show), 96, 139)
 }
 
-# Figure S1I: the classes Figure 1D cannot show. Figure 1D's rows are the Workflow 03 class
+# lipid_classes_below_enrichment_threshold: the classes Figure 1D cannot show. Figure 1D's rows are the Workflow 03 class
 # enrichment, which tests a class only when it holds at least lipid_class_min_species species
 # (5, scripts/core/lipid_classes.R; it is the decoupleR minsize, not a drawing rule, so lowering
 # it would change every class score and the BH correction with them). Nine classes fall below it.
@@ -427,7 +427,7 @@ msp_sparse_lipid_classes <- function(io, paths) {
   d <- d[order(-strongest[d$lipid_class], -d$t), ]
   d$label <- factor(d$label, levels = rev(d$label))
   # Two columns, eleven rows and ten (21 species; 11 + 11 before the 22 December deduplication). One
-  # column of all of them needs about 86 mm of height, and Figure S1 has no page left for that even
+  # column of all of them needs about 86 mm of height, and the figure has no page left for that even
   # after its own panels were cut down (20 December 2026); eleven rows fit a 42 mm row beside them.
   # The split is purely layout: the order is unchanged and reads down the first column, then the second.
   limits <- range(c(0, d$t)) * 1.08   # zero always in view; no empty half when one side is longer
@@ -465,7 +465,7 @@ msp_sparse_lipid_classes <- function(io, paths) {
   # the same 2 mm of clear paper as the rest of the figure and gives back 5.33 pt in each dimension.
   # 138 x 40.4 mm is 391 x 114 pt against the 396 x 119 pt of 140 x 42: 5 pt narrower and shorter, a
   # third of a point less than the margin returns, so the two columns gain that third of a point
-  # rather than losing any (24 December 2026, so that Figure S1 reaches the reader on one page).
+  # rather than losing any (24 December 2026, so that the figure reaches the reader on one page).
   msp_panel(msp_no_wrapper_margin(plot, keep_mm = 1), list(species = d), 138, 40.4)
 }
 
@@ -496,21 +496,21 @@ msp_diet_reference <- function(io, paths) {
     ggplot2::labs(title = sprintf("Top %d diet-responsive: %d male-biased", nrow(selected), sum(selected$fcg_t > 0)), x = "Pooled WD versus SD log2FC", y = "FCG gonadal sex bias (t)",
       subtitle = paste(sprintf("%s (n = %d) · r = %.2f · p = %.2f", summary$group, summary$n, summary$r, summary$p), collapse = "\n")) +
     msp_theme(7.5) + ggplot2::theme(legend.position = "bottom", legend.margin = ggplot2::margin(0, 0, 0, 0))
-  # 78 x 70 mm, so that the whole of Figure S25 fits one page. The source table names every lipid.
+  # 78 x 70 mm, so that the whole of Figure S18 fits one page. The source table names every lipid.
   msp_panel(pts, list(matched = d, correlation = summary), 78, 70)
 }
 
 msp_lipids <- function(panel, io, paths) {
   classes <- stats::setNames(c("SM", "BMP", "PG", "TG", "SM", "BMP", "PG", "TG"),
-    c("1E", "1F", "1G", "1H", "S1F", "S1G", "S1H", "S2D"))
+    c("1E", "1F", "1G", "1H", "S2B", "S2C", "S2D", "S2E"))
   if (panel %in% names(classes)) return(msp_lipid_structure(io, paths, classes[[panel]], startsWith(panel, "1"),
-    trim_wrapper = panel %in% c("S1F", "S1G", "S1H", "S2D")))
+    trim_wrapper = panel %in% c("S2B", "S2C", "S2D", "S2E")))
   if (panel %in% c("1B", "S1A")) return(msp_lipid_pca(io, paths, panel == "S1A"))
-  if (panel %in% c("1C", "S1C")) return(msp_lipid_gdx(io, paths, panel == "S1C"))
+  if (panel %in% c("1C", "S1D")) return(msp_lipid_gdx(io, paths, panel == "S1D"))
   if (panel == "1D") return(msp_lipid_class_strip(io, paths))
-  if (panel == "S1I") return(msp_sparse_lipid_classes(io, paths))
-  if (panel %in% c("S12A", "S12B")) return(msp_lipid_chains(io, paths, panel == "S12B"))
-  if (panel == "S25B") return(msp_diet_reference(io, paths))
+  if (panel == "lipid_classes_below_enrichment_threshold") return(msp_sparse_lipid_classes(io, paths))
+  if (panel %in% c("S8A", "S8B")) return(msp_lipid_chains(io, paths, panel == "S8B"))
+  if (panel == "S19A") return(msp_diet_reference(io, paths))
   result <- switch(panel,
     S1B = msp_volcano(msp_lipid_effects(io, paths, "XY vs XX"), "Lipid log2FC (XY versus XX)",
       ALLOSOME_COLORS, probability = "P.Value", curved = FALSE),
@@ -524,10 +524,10 @@ msp_lipids <- function(panel, io, paths) {
     # Measured over the rendered page: .18 to .26 still collide, .30 and .34 are clean, and from .34
     # with more point clearance upwards a name is pushed off the page, so .30 sits in the middle of
     # the window rather than at its edge. Only this panel passes label_padding, so S1B (which labels
-    # nothing) and S1E (clean as drawn) are untouched.
-    S1D = msp_volcano(msp_lipid_effects(io, paths, "XXT vs XXO"), "Lipid log2FC (XXT versus XXO)",
+    # nothing) and S1F (clean as drawn) are untouched.
+    S1E = msp_volcano(msp_lipid_effects(io, paths, "XXT vs XXO"), "Lipid log2FC (XXT versus XXO)",
       GONADAL_COLORS, labels = 8L, label_padding = .30),
-    S1E = msp_volcano(io$csv(file.path(paths$lipid, "wild_type_validation/FigS1E_XYT_vs_XYT_WT_results.csv")),
+    S1F = msp_volcano(io$csv(file.path(paths$lipid, "wild_type_validation/FigS1E_XYT_vs_XYT_WT_results.csv")),
       "Lipid log2FC (FCG XYT versus WT XYT)", stats::setNames(unname(GONADAL_COLORS), c("WT XYT", "FCG XYT")), labels = 8L))
   msp_panel(result$plot, result$data, if (panel == "S1B") 53 else 76, if (panel == "S1B") 48 else 64)
 }

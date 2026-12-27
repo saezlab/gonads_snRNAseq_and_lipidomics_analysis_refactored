@@ -21,12 +21,12 @@
 # WHAT THE PANEL ASSERTS. It prints no counts, so what is recomputed is the design itself:
 #   the four groups      XXO, XXT, XYO, XYT, read from the lipidomics roster of
 #                        data/Suppl_Table_1_OverviewData.xlsx and from the sci-RNA-seq roster of
-#                        FigureS5A_per_mouse.csv, and required to be the same four in both, so the
+#                        FigureS3H_per_mouse.csv, and required to be the same four in both, so the
 #                        grid cannot name a group that one of the two assays never measured
 #   the two columns      the gonadal types, Ovaries then Testes; the two rows the chromosomal ones
 #   the liver colours    the gonadal type of each cell, through GONADAL_COLORS
 #   the thumbnail        the real embedding of the 419,906 FCG nuclei, every nucleus drawn, coloured
-#                        by cell type as Figure S4F colours it, from data/cohorts/fcg/umap_coordinates.csv.gz
+#                        by cell type as Figure S3F colours it, from data/cohorts/fcg/umap_coordinates.csv.gz
 # The five XYT-WT reference males of the lipidomics roster are not Four Core Genotypes mice and are
 # left out here, as they are from the Workflow 03 contrast.
 #
@@ -35,11 +35,11 @@
 # lived only in a Workflow 00b run. James asked three times for the real embedding ("ok i am sick of
 # asking for the umaps"), so the coordinates of the 43 FCG mice were cut out of that run into
 # data/cohorts/fcg/umap_coordinates.csv.gz - cell, mouse, cell type and the two UMAP axes, the columns
-# Figure S4F plots - and the thumbnail is now that scatter, drawn exactly as Figure 7A draws the
+# Figure S3F plots - and the thumbnail is now that scatter, drawn exactly as Figure 7A draws the
 # chronic Western diet embedding: rendered to a raster here from the tracked coordinates rather than
 # read from a stored image, so the panel stays reproducible from data this repository keeps.
 #
-# Colour is CELLTYPE_COLORS, the five cell-type colours Figure S4F labels, not Figure 7A's one class
+# Colour is CELLTYPE_COLORS, the five cell-type colours Figure S3F labels, not Figure 7A's one class
 # black and the rest grey. Figure 7A is grey because the rest of Figure 6 uses hepatocytes only;
 # Figures 2B and 2C use all five cell types, and at the 40 pt the artwork gives the thumbnail the five
 # clusters are far enough apart that colour alone separates them, with no room for a 7 pt label. In
@@ -52,7 +52,7 @@
 # upside down. annotation_raster() resolves ymin and ymax through scale_y_reverse() itself. Checked
 # numerically rather than by eye, which is what missed it the first time: the drawn thumbnail matches
 # the embedding and not its mirror or its rotation, and fcg_thumbnail() additionally requires each
-# cell type's median coordinates to equal the ones FigureS4F_centres.csv records, so neither axis can
+# cell type's median coordinates to equal the ones FigureS3F_centres.csv records, so neither axis can
 # be swapped or flipped on the way in.
 #
 # GEOMETRY, measured from FCGL_Fig1.ai and FCGL_Fig2.ai (24 December 2026). The artwork is a PDF whose
@@ -148,7 +148,7 @@ FCG_PAGES <- list(
 # XYT-WT reference males of the overview workbook are not Four Core Genotypes mice and are dropped.
 fcg_design <- function(overview = "data/Suppl_Table_1_OverviewData.xlsx",
                        sci = analysis_current(paste0("02_gonadal_sex_and_hepatocyte_gene_expression/",
-                         "fcg_atlas/FigureS5A_per_mouse.csv"))) {
+                         "fcg_atlas/FigureS3H_per_mouse.csv"))) {
   lipid <- load_metadata(overview, verbose = FALSE)
   msp_require(lipid, c("sample", "group", "gonadal_type", "allosome_type"), "sample")
   lipid <- lipid[lipid$group %in% c("XXO", "XXT", "XYO", "XYT"), ]
@@ -188,13 +188,13 @@ fcg_design <- function(overview = "data/Suppl_Table_1_OverviewData.xlsx",
 
 # The sci-RNA-seq thumbnail: every one of the 419,906 nuclei of the 43 FCG mice, at its own place in
 # the embedding, from the tracked coordinates. Three things are required of them, and the third is the
-# one that makes the drawing safe: each cell type's median coordinates have to be the ones Figure S4F
-# records in FigureS4F_centres.csv, so the two axes cannot arrive swapped, shifted or flipped.
+# one that makes the drawing safe: each cell type's median coordinates have to be the ones Figure S3F
+# records in FigureS3F_centres.csv, so the two axes cannot arrive swapped, shifted or flipped.
 FCG_UMAP_CENTRE_TOL <- .01
 
 fcg_thumbnail <- function(path = "data/cohorts/fcg/umap_coordinates.csv.gz",
                           centres = analysis_current(paste0("02_gonadal_sex_and_hepatocyte_gene_expression/",
-                            "fcg_atlas/FigureS4F_centres.csv")),
+                            "fcg_atlas/FigureS3F_centres.csv")),
                           totals = analysis_current(paste0("02_gonadal_sex_and_hepatocyte_gene_expression/",
                             "fcg_atlas/fcg_atlas_nuclei.csv"))) {
   d <- utils::read.csv(path, stringsAsFactors = FALSE)
@@ -213,11 +213,11 @@ fcg_thumbnail <- function(path = "data/cohorts/fcg/umap_coordinates.csv.gz",
       setequal(d$cell_type, names(CELLTYPE_COLORS)),
     "The thumbnail draws every nucleus of the 43 FCG mice" =
       length(fcg_nuclei) == 1L && nrow(d) == fcg_nuclei && !anyNA(d$umap_1) && !anyNA(d$umap_2),
-    "Each cell type holds the nuclei Figure S4F counts" =
+    "Each cell type holds the nuclei Figure S3F counts" =
       identical(here$cell_type, drawn$cell_type) && all(here$n_nuclei == drawn$n_nuclei),
     # The orientation check, in the data rather than in the drawing: a swapped or negated axis moves
     # every centre, and no centre may move at all.
-    "Each cell type sits where Figure S4F puts it" =
+    "Each cell type sits where Figure S3F puts it" =
       max(abs(here$umap_1 - drawn$umap_1), abs(here$umap_2 - drawn$umap_2)) < FCG_UMAP_CENTRE_TOL,
     "Hepatocytes are the largest cluster of the thumbnail" =
       which.max(here$n_nuclei) == match("Hepatocytes", here$cell_type))

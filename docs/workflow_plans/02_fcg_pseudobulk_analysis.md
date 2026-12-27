@@ -8,23 +8,23 @@
 
 The December presentation reads the saved hepatocyte contrasts, GDX and
 proteomics comparisons and pathway scores. It also supplies the whole-hepatocyte
-effects in S19C and S20B. See the [saved-panel replay](saved_manuscript_panels.md).
+effects in S14C and S14F. See the [saved-panel replay](saved_manuscript_panels.md).
 
 [Workflow 18](18_fcg_gonad_chromosome.md) uses the same split scaled-expression
 files and matched hepatocyte metadata for the formal gonad × chromosome test
-in Figure S6A and Table S4.
+in Figure S4A and Table S4.
 
 [Workflow 19](19_manuscript_cohort_panels.md) uses the count-based adult
-FCG/GDX reference for S8A–B and Table S9. It uses the released whole-hepatocyte
-gonad and chromosome t-statistics for Figures 2J–K and S9B. The eight-arm
-replacement analysis for S8C and Table S10 has its own GDX sample handoff.
+FCG/GDX reference for S5A–B and Table S9. It uses the released whole-hepatocyte
+gonad and chromosome t-statistics for Figures 2J–K and S6E. The eight-arm
+replacement analysis for S5C and Table S10 has its own GDX sample handoff.
 
 [Workflow 19's assay mode](19_manuscript_cohort_panels.md#local-assay-replay)
-uses original FCG count libraries for receptor CPM in S5C and Table S8. The
-raw-count FCG and male GDX fits in S7A are shared with the S8A–B adult reference.
+uses original FCG count libraries for receptor CPM in S4C and Table S8. The
+raw-count FCG and male GDX fits in S4D are shared with the S5A–B adult reference.
 The [binding-site replay](19_manuscript_cohort_panels.md#liver-ar-and-erα-binding)
 combines the released hepatocyte contrast with the public liver ChIP peaks for
-Figure S6C and Table S7.
+Figure S4B and Table S7.
 
 The entry runs the complete body under both `source()` and `Rscript`; there is no
 CLI parser, source guard, validate-only mode or output-directory override. Existing

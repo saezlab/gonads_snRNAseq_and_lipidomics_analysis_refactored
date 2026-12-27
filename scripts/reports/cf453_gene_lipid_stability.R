@@ -3,7 +3,7 @@
 # Uses the fixed sex-polarised zonation gene sets of Workflow 16 (35 genes in four sex-by-zone blocks), the 966 (1,129 before deduplication)
 # lipids and the diet cohort (7 mice per sex and diet). Correlations are Pearson r across the seven mice of one sex on
 # one diet. Draws Figure 7L (change per lipid class, saved Workflow 16 estimates), 7M (stable and diet-sensitive
-# links), S25E (agreement between diets) and S25F (agreement with the FCG cohort).
+# links), S19D (agreement between diets) and S19E (agreement with the FCG cohort).
 #
 # Agreement: correlation, over all gene-lipid pairs of a block, between r on SD and r on WD. Null: the lipid profiles of
 # the WD mice are reassigned among the seven WD mice as whole profiles, which keeps the gene-gene and lipid-lipid structure.
@@ -250,7 +250,7 @@ gls_panel_s25e <- function(result) {
     ggplot2::scale_x_continuous(limits = c(-.17, .34), breaks = c(-.1, 0, .1, .2), labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = d$y, labels = names, limits = c(.45, nrow(d) + .55), expand = c(0, 0)) +
     # The x limit runs past the last tick only to carry the q labels, so the axis line stops at the
-    # tick and the labels sit beside it, as Figure S25F does below.
+    # tick and the labels sit beside it, as Figure S19E does below.
     ggplot2::guides(x = ggplot2::guide_axis(cap = "upper")) +
     ggplot2::labs(x = "Agreement between diets<br>(*r* of correlations, SD and WD)", y = NULL) + msp_theme(8) + msp_markdown_titles("x") +
     ggplot2::theme(axis.text.y = ggtext::element_markdown(size = 7), axis.ticks.y = ggplot2::element_blank())
@@ -266,7 +266,7 @@ gls_triangle <- function(x, y, up, id, ink, half, tall) data.frame(id = rep(id, 
   x = rep(x, each = 3L) + rep(c(-half, half, 0), length(x)),
   y = rep(y, each = 3L) + rep(ifelse(up, 1, -1), each = 3L) * rep(c(-tall, -tall, tall) / 2, length(x)))
 # The class name is set vertically, as Figure 6C sets the same list of classes, and carries no species count:
-# both keep the panel low. Figure S25D, which draws the same
+# both keep the panel low. Figure S19C, which draws the same
 # 18 classes of the same cohort, still names a class with its species count.
 # width and height are the panel's page in points. Everything outside the plot rectangle - the class names
 # below it, the colour bar and key beside it, and the 1 mm margins - is fixed by this theme at gls_classes_frame
@@ -469,7 +469,7 @@ gls_panel_s25f <- function(fcg) {
     ggplot2::scale_fill_manual(values = c(SD = "black", WD = "white"), name = NULL) +
     ggplot2::scale_x_continuous(limits = c(-1.02, 1.75), breaks = c(-1, -.5, 0, .5, 1), labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = 3:1, labels = sub(", ", ",\n", name), limits = c(.5, 3.5), expand = c(0, 0)) +
-    # As in S25E: the axis line stops at the last tick and the p labels sit beside it, not over it.
+    # As in S19D: the axis line stops at the last tick and the p labels sit beside it, not over it.
     ggplot2::guides(x = ggplot2::guide_axis(cap = "upper")) +
     ggplot2::labs(x = "**Agreement with the FCG cohort**<br>(*r* of correlations)", y = NULL) + msp_theme(7) + msp_markdown_titles("x") +
     ggplot2::theme(legend.position = "top", legend.margin = ggplot2::margin(0, 0, 0, 0), legend.box.spacing = grid::unit(.5, "mm"), axis.ticks.y = ggplot2::element_blank())
@@ -498,12 +498,12 @@ gls_run <- function(args = commandArgs(TRUE)) {
   draw(gls_panel_classes(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])),
     "Figure7L", msp_page_mm(GLS_CLASSES_PAGE[["width"]]), msp_page_mm(GLS_CLASSES_PAGE[["height"]]))
   draw(gls_panel_links(links$shown), "Figure7M", GLS_LINKS_PAGE[["width"]], GLS_LINKS_PAGE[["height"]])
-  draw(gls_panel_s25e(main), "FigureS25E", 60, 46)
-  draw(gls_panel_s25f(tables$agreement_with_fcg), "FigureS25F", 90, 60)
+  draw(gls_panel_s25e(main), "FigureS19D", 60, 46)
+  draw(gls_panel_s25f(tables$agreement_with_fcg), "FigureS19E", 90, 60)
   # analysis_current() and analysis_path() resolve to absolute paths; record them relative to the repository root
   utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256"))), file.path(output, "input_sha256.csv"), row.names = FALSE)
-  message("Wrote Figures 7L, 7M, S25E and S25F with their tables to ", output)
+  message("Wrote Figures 7L, 7M, S19D and S19E with their tables to ", output)
 }
 
 if (sys.nframe() == 0L) gls_run()

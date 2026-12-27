@@ -1,11 +1,11 @@
-"""One-off preparation for the Xenium image panels (Figures S18C, S18D and S24B).
+"""One-off preparation for the Xenium image panels (Figures S13C, S13D and S17B).
 
 Places the Xenium Explorer exports on the slide of BioImage Archive S-BIAD3448 and writes the two
 small tables the panel script reads. Needs the bundle's
 cell_boundaries.parquet, nucleus_boundaries.parquet and the repository's cell annotation.
 
   export_registration.csv   per export: measured scale bar, slide field, core, sex by Xist
-  s18d_cells.csv.gz         cell outlines and zonal calls in the two S18D fields
+  s13d_cells.csv.gz         cell outlines and zonal calls in the two S13D fields
 
   python -s scripts/core/xenium/xenium_image_panels_prepare.py BUNDLE OUTDIR
 
@@ -66,7 +66,7 @@ reg = pd.DataFrame(rows)
 reg.to_csv(out / "export_registration.csv", index=False)
 print(reg.to_string())
 
-# S18D: outlines and zonal calls. The annotation holds one row per merged binucleated cell; the
+# S13D: outlines and zonal calls. The annotation holds one row per merged binucleated cell; the
 # partner takes the type of the annotated hepatocyte whose nucleus lies within 1 um of its own.
 from scipy.spatial import cKDTree
 calls = pd.read_csv(annotation, index_col="cell_id")["group"]
@@ -98,4 +98,4 @@ for name in ("20260315/fpc_dapi", "20260315/fpp_dapi"):
     print(name, how, pd.Series(kind).value_counts().to_dict())
     keep.append(b.assign(export=name, cell_type=b.cell_id.map(kind)))
 keep = pd.concat(keep)[["export", "cell_id", "cell_type", "vertex_x", "vertex_y"]].round(2)
-keep.to_csv(out / "s18d_cells.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+keep.to_csv(out / "s13d_cells.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})

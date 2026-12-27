@@ -1,6 +1,6 @@
 ### Rxra lowers two phosphatidic acids without touching the Pld1 transcript ###
 #
-# Figure S17E, drafted 25 December 2026. What it is for.
+# Figure S12C, drafted 25 December 2026. What it is for.
 #
 # The COSMOS network draws the route Rxra -> Pld1 -> PA: Rxra raises the Pld1
 # transcript, phospholipase D1 cuts phosphatidylcholine to phosphatidic acid, and
@@ -17,7 +17,7 @@
 #                          Pld1; there is none to see here.
 #
 # So the modelled edge Rxra -> Pld1 is not supported as drawn, and the repository
-# already says so: FigureS15B_edges.csv carries Gene__Rxra -> Gene__Pld1 with
+# already says so: FigureS12A_edges.csv carries Gene__Rxra -> Gene__Pld1 with
 # style "unsupported" and knockdown_supported FALSE. The panel has to make both
 # halves visible at once, because a reader shown only the lipid half would take
 # the chain to be validated. That is why all five arms and both transcripts are
@@ -60,8 +60,7 @@
 # the one colour the panel uses -- a coloured word, not a key. Red and blue are
 # the paper's animal-sex colours and are not used here.
 #
-# The panel was Figure 3M for part of 25 December 2026 and has been Figure S17E since that
-# evening (docs/manuscript_index.json). The default output is the committed panel itself.
+# The default output is the committed panel itself.
 #
 # Run from the repository root:
 #   Rscript scripts/reports/rxra_pa_pld1_panel.R [panel_dir] [table_dir]
@@ -76,7 +75,7 @@ source("scripts/reports/cohort_panel_io.R")       # cohort_csv
 source("scripts/reports/cohort_panels_assay_transcripts.R")  # assay_csb_counts, assay_csb_fit
 
 args <- commandArgs(trailingOnly = TRUE)
-panel_dir <- if (length(args)) args[[1L]] else "results/figure_panels/FigureS17"
+panel_dir <- if (length(args)) args[[1L]] else "results/figure_panels/FigureS12"
 table_dir <- if (length(args) > 1L) args[[2L]] else
   "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/tf_knockdown_csb336"
 dir.create(panel_dir, recursive = TRUE, showWarnings = FALSE)
@@ -88,7 +87,7 @@ SPECIFIC <- file.path(SECTION, "in_vitro_validation/tf_knockdown_csb336/csb336_a
 S20B <- file.path(SECTION, "supplementary_tables",
                   "TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv")
 S20D <- file.path(SECTION, "supplementary_tables", "TableS20d_knockdown_tf_regulon_activity.csv")
-EDGES <- file.path(SECTION, "cosmos_manuscript_panels", "FigureS15B_edges.csv")
+EDGES <- file.path(SECTION, "cosmos_manuscript_panels", "FigureS12A_edges.csv")
 COUNTS <- "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv"
 stopifnot("A tracked input of the Rxra/PA panel is missing" =
             all(file.exists(c(READOUTS, SPECIFIC, S20B, S20D, EDGES, COUNTS))))
@@ -336,7 +335,7 @@ plot <- ggplot2::ggplot(estimates, ggplot2::aes(logFC, as.integer(arm))) +
     plot.margin = ggplot2::margin(1, 1.6, 1, 1, "mm"))
 
 PAGE_PT <- c(560, 84)   # whole points, as cairo_pdf writes the page
-stem <- file.path(panel_dir, "FigureS17E")
+stem <- file.path(panel_dir, "FigureS12C")
 manuscript_panel_graphics(plot, stem, PAGE_PT[1L] * 25.4 / 72, PAGE_PT[2L] * 25.4 / 72)
 
 ## ---- 5. source data and the numbers the legend quotes ----------------------
@@ -373,7 +372,7 @@ lines <- c(
           n_pa_specific, n_pa_specific_rxra,
           value("PA(16:0_18:2)", "Pla2g4a", "logFC_vs_other_kd"), value("PA(16:0_18:2)", "Pla2g4a", "adj.P.Val_vs_other_kd"),
           value("PA(18:1_18:2)", "Pla2g4a", "logFC_vs_other_kd"), value("PA(18:1_18:2)", "Pla2g4a", "adj.P.Val_vs_other_kd")),
-  sprintf("Modelled edge Gene__Rxra -> Gene__Pld1 in FigureS15B_edges.csv: interaction %+d, style \"%s\", knockdown_supported %s.",
+  sprintf("Modelled edge Gene__Rxra -> Gene__Pld1 in FigureS12A_edges.csv: interaction %+d, style \"%s\", knockdown_supported %s.",
           rxra_pld1$interaction, rxra_pld1$style, rxra_pld1$knockdown_supported))
 writeLines(lines, file.path(table_dir, "csb336_rxra_pa_pld1_panel_numbers.txt"))
 cat(lines, sep = "\n")

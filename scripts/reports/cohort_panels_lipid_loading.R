@@ -113,7 +113,7 @@ loading_spread <- function(y, gap) {
 # "pls can you format F exactly as in E" (25 December 2026), which was asked of a box panel drawn
 # beside Figure 4E's box panel; the chart type has changed under it.
 #
-# Per cent rather than Figure S14C's ppm of the same delivery: ppm puts "100,000" under the top
+# Per cent rather than Figure S11C's ppm of the same delivery: ppm puts "100,000" under the top
 # tick, and at 6.4 pt that one label is 22 pt of an 85 pt page, which leaves the two x-axis labels
 # overlapping. The same numbers as per cent read "0.1", "1" and "10" and cost 7.5 pt.
 #

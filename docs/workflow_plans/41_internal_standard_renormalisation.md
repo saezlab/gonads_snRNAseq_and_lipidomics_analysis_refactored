@@ -35,12 +35,12 @@ conclusion for the in vitro and XO cohorts changed completely.
 | FCG, cleaned matrix Workflow 03 actually reads | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | 48 mice x 1,386 lipids | **0** | **cannot be run** |
 | **CF453 / WDSD (Figure 6, sex x diet)** | `data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv` | 1,240 | **14** | yes |
 | **Cyp2c38 KO in vivo (Figure 4)** | `data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv` | 1,319 | **16** | yes |
-| **XX vs XO (Figure S2, karyotype)** | `data/metabolomics/xx_vs_xo_20260619/raw/{pos,neg}/Normalized_TIC/` | 656 / 502 | **8 / 10** | yes |
-| **Sorted hepatocytes Exp1 (zonation, S20)** | `data/metabolomics/sorted_hepatocytes_exp1_20261106/raw/{pos,neg}/` | 662 / 525 | **10 / 10** | yes |
+| **XX vs XO (Figure S1, karyotype)** | `data/metabolomics/xx_vs_xo_20260619/raw/{pos,neg}/Normalized_TIC/` | 656 / 502 | **8 / 10** | yes |
+| **Sorted hepatocytes Exp1 (zonation, S16D–F)** | `data/metabolomics/sorted_hepatocytes_exp1_20261106/raw/{pos,neg}/` | 662 / 525 | **10 / 10** | yes |
 | **Enzyme knockdown Exp2 (in vitro)** | `data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/{pos,neg}/` | 626 / 544 | **8 / 6** | yes, and `RawData` is also supplied |
 | **Lipid treatment Exp3 (in vitro)** | `data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/{pos,neg}/` | 704 / 408 | **9 / 9** | yes, and `RawData` is also supplied |
 | GDX + hormone replacement, merged export | `data/metabolomics/lipidomics_gdxhr.csv` | 1,210 | **3** | yes, underpowered |
-| GDX, the export behind Figure S8D / Table S10b | `data/metabolomics/gdx_hormone_csb177/raw/{neg,pos}/Normalized_TIC/` | 506 / 904 | **0 / 3** | no |
+| GDX, the export behind Figure S5D / Table S10b | `data/metabolomics/gdx_hormone_csb177/raw/{neg,pos}/Normalized_TIC/` | 506 / 904 | **0 / 3** | no |
 | WD cohort | `data/metabolomics/wd/lipidomics_wd.csv` | 1,463 | **0** | cannot be run; the file itself was dropped with the CF459 cohort on 22 December 2026 (commit 0a0cdaf), so the row records what was true when the audit ran |
 | Earlier transfection rounds | `data/metabolomics/lipidomics_{expt2,20250319,20250325,20250423}*.csv` | 457–941 | **0** | cannot be run |
 | Sorted metabolomics Exp1 (not lipidomics) | `data/metabolomics/sorted_hepatocytes_metab_exp1_20261103/raw/` | 105 / 95 | 17 / 17 | out of scope (metabolites, not lipids) |

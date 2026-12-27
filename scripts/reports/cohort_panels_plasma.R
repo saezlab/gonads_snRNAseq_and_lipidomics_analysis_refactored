@@ -1,7 +1,7 @@
-# Figures 1J and S3B, and the Figure 3A chain panel, from the rebuilt human plasma
+# Figures 1J and S2F, and the Figure 3A chain panel, from the rebuilt human plasma
 # lipid comparison.
 # Figure 1 ends at the class panel, 1J; the sphingolipid chain panel this file also draws is
-# Figure 3A. Figure S3B carries both scatters and the bar form of the class panel.
+# Figure 3A. Figure S2F carries both scatters and the bar form of the class panel.
 # Every sex contrast drawn here is labelled "male / female", singular and without "gonadal": sex
 # rather than gender throughout the paper, and the legend carries the gonadal/chromosomal
 # distinction. The menopause columns keep their own wording.
@@ -14,7 +14,7 @@ plasma_scatter_data <- function(matched, contrast, supplementary = FALSE) {
     agree = matched[[paste0("agree_", contrast)]], contrast = contrast)
   points$direction <- ifelse(points$agree & points$fcg_log2FC != 0,
     ifelse(points$fcg_log2FC > 0, "positive", "negative"), "discordant")
-  # Retain the original S3B test for untied ranks and the Figure 1J asymptotic test.
+  # Retain the original S2F test for untied ranks and the Figure 1J asymptotic test.
   use_as89 <- supplementary && !anyDuplicated(points$fcg_log2FC) && !anyDuplicated(points$human_log2FC)
   test <- stats::cor.test(points$fcg_log2FC, points$human_log2FC, method = "spearman", exact = use_as89)
   list(points = points, statistics = data.frame(contrast = contrast, n = nrow(points), rho = unname(test$estimate),
@@ -81,7 +81,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
   # the C22 and C24 bins were dropped the same day: with every species shown the panel reads without
   # them. The bin means and counts stay in the source data, and the assertion below still checks that
   # both highlighted bins are positive, so the claim the legend makes cannot go stale unnoticed.
-  # Figure S3B's copy of the panel changes with it, so the two still match.
+  # The supplementary form of the panel changes with it, so the two still match.
   long <- dplyr::transmute(species, lipid, n_acyl, mouse = fcg_log2FC, sex = human_sex_log2,
       meno = human_meno_log2) |>
     tidyr::pivot_longer(cols = dplyr::all_of(names(contrasts)), names_to = "contrast", values_to = "log2FC") |>
@@ -93,7 +93,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
   band <- chain[chain$highlighted, ]
   stopifnot(nrow(band) == length(contrasts), all(band$log2FC > 0))
   plot <- ggplot2::ggplot(long, ggplot2::aes(n_acyl, log2FC)) +
-    # 23 December 2026, James: "1K make the zero line 0.2 pt as well". S3B's copy keeps its own weight.
+    # The zero line is 0.2 pt; the supplementary form keeps its own weight.
     ggplot2::geom_hline(yintercept = 0, linewidth = if (supplementary) .25 else msp_pt_to_linewidth(MSP_AXIS_PT)) +
     ggplot2::geom_point(ggplot2::aes(colour = ifelse(log2FC > 0, "positive", "negative")), size = 1.1, stroke = 0,
       alpha = .9, position = ggplot2::position_jitter(width = .14, height = 0, seed = 1)) +
@@ -101,7 +101,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(14, 28, 2)) +  # every second bin, now that each point is a species
     ggplot2::scale_y_continuous(n.breaks = 3) +
-    # The same axis is titled the same way in Figures 3F and S12C (20 December 2026). In Figure 3A
+    # The same axis is titled the same way in Figures 3F and S7C (20 December 2026). In Figure 3A
     # the same words are wrapped onto two lines: at the 9 pt title size they run 41 mm on one line,
     # wider than the plotting area, so a single line would reach the page edge.
     ggplot2::labs(x = if (supplementary) "N-acyl chain length (carbons)" else "N-acyl chain length\n(carbons)",
@@ -110,7 +110,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
     # 23 December 2026, James: "i want the font size the same size as the others". Base size 9 puts the
     # axis titles at the 9 pt the rest of Figure 1 uses and the tick labels at 7.2 pt, inside the
     # 21 December type rule's 7-9 pt band, so nothing is lifted by the clamp at save time any more.
-    # Figure S3B's copy of this panel is untouched: every change here is gated on !supplementary.
+    # The supplementary form is untouched: every change here is gated on !supplementary.
     msp_theme(if (supplementary) 7 else 9) +
     ggplot2::theme(strip.background = ggplot2::element_blank(),
       strip.text = ggplot2::element_text(size = if (supplementary) 7 else 7.5, colour = "black", lineheight = .95),
@@ -296,7 +296,7 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # the pre-menopausal side keeps the female red, so the column reads as one sex throughout.
   long$direction[long$contrast == "human_meno_log2" & long$direction == "positive"] <- "post_menopause"
   # The class means are not drawn (James, 20 December 2026, twice). They stay in the panel's source data,
-  # and Figure S3B still draws them as bars with the per-class counts and direction-agreement percentages.
+  # and Figure S2F still draws them as bars with the per-class counts and direction-agreement percentages.
   means <- stats::aggregate(value ~ class + contrast, long, mean)
   n_species <- table(species$class)
 
@@ -436,7 +436,7 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     msp_page_mm(page[["width"]]), msp_page_mm(page[["height"]]))
 }
 
-# Figure S3C: what Figure 1J's ether lumping hides. 23 December 2026, James: keep 1J lumped "for
+# plasma_ether_lipids: what Figure 1J's ether lumping hides. 23 December 2026, James: keep 1J lumped "for
 # consistency with 1D... but that would make a great supp figure".
 #
 # Figure 1D counts ether species inside PC, PE, LPC and LPE, and plasma_ether_lump above puts them
@@ -462,7 +462,7 @@ plasma_ether_panel <- function(matched, palette) {
   # future match could lose one and the panel must not then draw a lone row as a comparison.
   both <- names(which(tapply(species$form, species$headgroup, function(f) length(unique(f))) == 2L))
   dropped <- setdiff(unique(species$headgroup), both)
-  if (length(dropped)) message("Figure S3C: dropped (only one form matched): ", paste(dropped, collapse = ", "), ".")
+  if (length(dropped)) message("plasma_ether_lipids: dropped (only one form matched): ", paste(dropped, collapse = ", "), ".")
   species <- species[species$headgroup %in% both, ]
 
   post <- species$human_meno_log2 > 0
@@ -483,7 +483,7 @@ plasma_ether_panel <- function(matched, palette) {
     factor(species$human_meno_log2 > 0, c(FALSE, TRUE))))
   ether_tests$p_fisher_pooled <- pooled$p.value
   ether_tests$odds_ratio_pooled <- unname(pooled$estimate)
-  message("Figure S3C: ether ", sum(post & species$form == "ether"), " of ", sum(species$form == "ether"),
+  message("plasma_ether_lipids: ether ", sum(post & species$form == "ether"), " of ", sum(species$form == "ether"),
     " higher after menopause against ", sum(post & species$form == "diacyl"), " of ",
     sum(species$form == "diacyl"), " diacyl (pooled Fisher p = ", format(pooled$p.value, digits = 3),
     "); ether species that are both female-biased and higher after menopause: ",
@@ -533,7 +533,7 @@ plasma_ether_panel <- function(matched, palette) {
   msp_panel(plot, list(species = species, ether_tests = ether_tests), 99, 46)
 }
 
-# Figure S3B keeps the class means as bars with the per-class n and direction agreement beside them.
+# Figure S2F keeps the class means as bars with the per-class n and direction agreement beside them.
 plasma_class_panel <- function(matched, palette) {
   classes <- matched |>
     dplyr::group_by(class) |>
@@ -542,7 +542,6 @@ plasma_class_panel <- function(matched, palette) {
       n_agree_sex = sum(agree_sex), n_agree_meno = sum(agree_meno),
       agree_sex_pct = 100 * mean(agree_sex), agree_meno_pct = 100 * mean(agree_meno), .groups = "drop") |>
     dplyr::arrange(mouse_pct)
-  # Matches the sphingolipid block beside it in Figure S3B (James, 20 December 2026).
   contrast_labels <- c(mouse_pct = "Mouse\nliver\nmale / female", sex_pct = "Human\nplasma\nmale / female",
     meno_pct = "Human\nplasma\npost / pre")
   effects <- classes |>
@@ -609,26 +608,25 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
   # post_menopause: a darker shade of the female red, used only in Figure 1J's menopause column
   # (James, 23 December 2026: "post menopause is not the same as male").
   palette <- c(positive = colors[["Testes"]], negative = colors[["Ovaries"]], post_menopause = "#8c1c1c")
-  if ("S3B" %in% panels) classes <- plasma_class_panel(matched, palette)
+  if ("S2F" %in% panels) classes <- plasma_class_panel(matched, palette)
   # 1J is the class panel, the last panel of Figure 1: the bottom row of the figure is the design
   # schematic 1I and this panel. The sphingolipid chain panel that stood beside it is now Figure 3A,
-  # and the C22 result it supports also sits in supplementary Figure S10. Figure S3B still draws both
-  # scatters through plasma_scatter_data()/plasma_scatter_plot(), and keeps the bar form of the
-  # class panel with its agreement text, so no number leaves the paper.
+  # and the C22 result it supports also sits in supplementary Figure S5. Figure S2F draws both scatters
+  # through plasma_scatter_data()/plasma_scatter_plot(), and the bar form of the class panel with its
+  # agreement text.
   if ("1J" %in% panels) result$panels[["1J"]] <- plasma_class_species_panel(matched, palette, paths[["class-order"]])
-  if ("S3C" %in% panels) result$panels[["S3C"]] <- plasma_ether_panel(matched, palette)
-  if ("S3B" %in% panels) {
+  if ("plasma_ether_lipids" %in% panels) result$panels[["plasma_ether_lipids"]] <- plasma_ether_panel(matched, palette)
+  if ("S2F" %in% panels) {
     sex <- plasma_scatter_data(matched, "sex", supplementary = TRUE)
     meno <- plasma_scatter_data(matched, "meno", supplementary = TRUE)
-    sm <- plasma_sphingolipid_panel(matched, palette, supplementary = TRUE)
     scatters <- patchwork::wrap_plots(plasma_scatter_plot(sex, palette, TRUE),
       plasma_scatter_plot(meno, palette, TRUE), ncol = 1)
-    plot <- patchwork::wrap_plots(scatters, sm$plot, classes$plot, nrow = 1, widths = c(46, 42, 92))
+    plot <- patchwork::wrap_plots(scatters, classes$plot, nrow = 1, widths = c(46, 92))
     audit <- cbind(fcg$audit, data.frame(beyene_measures = nrow(human), harmonized_measures = sum(!is.na(human$lipid)),
       matched_beyene_measures = sum(matched$n_beyene), matched_fcg_features = sum(matched$n_fcg_features)))
-    result$panels[["S3B"]] <- msp_panel(plot, c(list(points = rbind(sex$points, meno$points),
-      statistics = rbind(sex$statistics, meno$statistics)), sm$data, classes$data,
-      list(fcg_roster = fcg$roster, match_audit = audit)), 180, 102)
+    result$panels[["S2F"]] <- msp_panel(plot, c(list(points = rbind(sex$points, meno$points),
+      statistics = rbind(sex$statistics, meno$statistics)), classes$data,
+      list(fcg_roster = fcg$roster, match_audit = audit)), 139, 102)
   }
   result
 }

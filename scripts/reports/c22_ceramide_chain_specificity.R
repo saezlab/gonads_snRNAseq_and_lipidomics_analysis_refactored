@@ -1,68 +1,41 @@
-### C22:0 ceramide chain specificity (Figures 4H, S10G, S10H and S12C) ###
+### C22:0 ceramide chain specificity (Figures 4H, S7C and S11B) ###
 #
 # Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
-# experiment (Figure S14A, Tables S21 and S31) shows that of six applied lipids
+# experiment (Figure S11A, Tables S21 and S31) shows that of six applied lipids
 # only Cer(d18:1/22:0) remodels the hepatocyte transcriptome and lipidome. On its
 # own that is an isolated in vitro observation. The analyses here supply the
 # missing premise and the controls that make it a claim about sex-biased lipid
 # signalling:
 #
-#   S12C C22 is the only N-acyl chain length that is male-biased in the FCG liver
+#   S7C C22 is the only N-acyl chain length that is male-biased in the FCG liver
 #        lipidome, and the same male bias appears in an independent wild-type
 #        cohort on standard diet.
 #   3F   Each enzyme removes its own end of the chain axis: Cers6 knockdown
 #        depletes C16 sphingolipids, Elovl1 knockdown depletes C24+, and neither
 #        touches the other's range. The page is drawn by
 #        scripts/reports/sphingolipid_chain_length_panels.R from the tables below.
-#   S10G What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
+#   S11B What the C22:0 response is: MYC/E2F/mTORC1/UPR up against xenobiotic,
 #        bile-acid, coagulation and fatty-acid metabolism down, i.e. loss of the
 #        mature hepatocyte programme.
-#   S10H What it did to the lipidome: 238 of 700 species changed, 224 of them
+#   c22_lipidome_response_by_class (in no figure; the values are in Table S31): what it did to
+#        the lipidome, 238 of 700 species changed, 224 of them
 #        downwards, and 225 of the 238 outside the ceramide class that was applied.
 #
-# Delivery specificity -- each applied ceramide rises in its own arm and nowhere else --
-# was the loading matrix drawn as Figure S10G until 25 December 2026. James dropped that
-# panel ("drop") once Figure 4F took on the delivery of all four applied ceramides in a
-# main figure. The matrix is still computed and written to
-# chain_specificity/tables/applied_species_loading_matrix.csv, and asserted on every run,
-# because the claim it carries now lives in Figure 4F's legend. Panels after it moved up
-# one letter, and up one again when the chain-length panels left Figure S10 for the new
-# Figure 3: the hallmark GSEA now holds S10G and the lipidome panel S10H.
+# Delivery specificity -- each applied ceramide rises in its own arm and nowhere else -- is
+# Figure 4F. The loading matrix behind that statement is computed here, written to
+# chain_specificity/tables/applied_species_loading_matrix.csv and asserted on every run.
 #
-# 24 December 2026: the chain-length result returns to the main figures (James: "pls move
-# G to F, and add the Cer22 data as new G"), as Figure 4G that afternoon and as Figure 4H
-# from the evening, when he split the knockdown and the loading into Figures 4E and 4F
-# ("please split E into E+F and renumber everything accordingly"), and he named the design
-# he wanted: "there should be an older version of Fig3 from a few days ago with the
-# panels I am talking about - you can use that". That is commit d4553ec, 18 December,
-# "Reorganise Figure 3 around the C22 ceramide result", whose Figure 4G is the stacked
-# panel restored below: the FCG sex effect by N-acyl chain length over the chain axis,
-# and under it, on the same axis, the number of genes each applied chain changed. The
-# geometry is recovered from that commit; every value is recomputed from the current
-# saved tables, so the panel carries the post-deduplication numbers and not 18 December's.
-# The panel that held the lower block alone from 20 December, Figure S10H under that day's
-# lettering, is gone: it is that block.
+# Figure 4H stacks the FCG sex effect by N-acyl chain length over the chain axis and, under it on
+# the same axis, the number of genes each applied chain changed. Every value is recomputed from
+# the saved tables.
 #
-# 20 December 2026, and the day is the whole story. These four panels were Figures
-# S17C-E on the morning of the 20th. During the day the chain-length result was given a
-# main figure of its own, the figure was rebuilt four times, and in the evening James
-# reversed the whole thing: "i have decided to not have this new Figure 3 on lipids after
-# all. All the new content can go to the Supp." The main figures went back to six and this
-# material went to a new supplementary figure, S10, which collects the Pnpla3 arm and the
-# chain-length arm in one place. It is numbered S10 because, with the text folded back into
-# the start of the gene-lipid section, that is where it is first cited.
-#
-# What survives from the day, because it is about the panels and not their number:
+# About the panels:
 #   - They are drawn in the main-figure style (msp_theme, manuscript_panel_graphics)
-#     rather than the supplementary one. Nothing they plot changed, so they were left
-#     that way rather than redrawn twice in a day.
-#   - The chain-axis panel shows only the bottom half of the old stacked S17C: its top
-#     half was the FCG chain curve, which is now the grey reference curve of S10's
-#     replication panel, and plotting it twice would be duplication.
+#     rather than the supplementary one.
 #   - The replication panel is drawn on the independent cohort's standard-diet arm alone,
 #     because the Western diet is not introduced until Figure 6 (James: "3C comes way too
-#     early because we dont introduce Western Diet until Fig 6"). It sits in Figure S12C,
-#     beside the acyl-chain decomposition panels.
+#     early because we dont introduce Western Diet until Fig 6"). It sits in Figure S7C,
+#     beside the enzymes that set the chain axis.
 #
 # Not included, deliberately: decoupleR ULM TF activities on the MSigDB GTRD
 # collection. 194 of 409 TFs pass BH in the C22 arm and the top scores are
@@ -80,8 +53,9 @@
 # Run:
 #   Rscript scripts/reports/c22_ceramide_chain_specificity.R
 #
-# Writes panels to results/figure_panels/FigureS10/ (G, I, J, K) and
-# results/figure_panels/FigureS12/ (C), and tables to
+# Writes panels to results/figure_panels/Figure4/ (4H), results/figure_panels/FigureS11/ (S11B),
+# results/figure_panels/FigureS7/ (S7C), the unplaced lipidome panel to
+# results/figure_panels/_candidates/, and tables to
 # results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/.
 
 ## ---- locate this script's own directory ------------------------------------
@@ -106,14 +80,15 @@ out_tab <- repo("results/current/03_gonadal_sex_biased_regulatory_circuitry",
                 "in_vitro_validation/chain_specificity/tables")
 dir.create(out_tab, recursive = TRUE, showWarnings = FALSE)
 panel_main <- repo("results/figure_panels/FigureS10")
-panel_supp <- repo("results/figure_panels/FigureS12")
+panel_supp <- repo("results/figure_panels/FigureS7")
+panel_unplaced <- repo("results/figure_panels/_candidates")
 panel_fig4 <- repo("results/figure_panels/Figure4")
-for (d in c(panel_main, panel_supp, panel_fig4)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
+for (d in c(panel_main, panel_supp, panel_fig4, panel_unplaced)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
 source(repo("scripts/reports/manuscript_panel_io.R"))   # msp_theme, manuscript_panel_graphics
 source(repo("scripts/core/lipid_classes.R"))            # harmonised_lipid_class, lipid_class_min_species
 
 ## Palette: red and blue are reserved for female and male (James, 20 December 2026).
-## One panel here earns them. In S10G the two named arms are the two enzymes that set the
+## One panel here earns them. In S11B the two named arms are the two enzymes that set the
 ## ends of the chain axis, and each carries the sex bias of the end it makes: in FCG
 ## hepatocytes Cers6 is female-biased (gonadal t -9.61) and Elovl1 male-biased (+5.48),
 ## both null on chromosomal sex (+0.71, -0.15; Table S3). So the colour is the enzyme's
@@ -124,12 +99,12 @@ FEMALE    <- "#e54141"
 MALE      <- "#4173d8"
 HIGHLIGHT <- "black"
 GREY      <- "grey75"
-## S10H draws 238 dots under 1 mm across; grey75 disappears at that size, so its unhighlighted
+## c22_lipidome_response_by_class draws 238 dots under 1 mm across; grey75 disappears at that size, so its unhighlighted
 ## classes take a darker grey that still reads as the quiet half of a black-and-grey key.
 GREY_DOT  <- "grey58"
 
 ## N-acyl chain length, by the same rule as the published chain panels
-## (scripts/reports/saved_panels_lipids.R::msp_lipid_chains, Figure S15): a
+## (scripts/reports/saved_panels_lipids.R::msp_lipid_chains, Figure S8A-B): a
 ## sphingolipid is chain-resolved when its inner name splits into exactly two
 ## chains across "_" or "/" and contains "/"; the N-acyl chain is the second,
 ## stripped of ";O"/"(2OH)" suffixes and of an O-/P- prefix. Species given only
@@ -168,7 +143,7 @@ uptake  <- read.csv(file.path(ltx_dir, "applied_species_uptake.csv"))
 cf453 <- read.csv(repo("results/current/06_western_diet_and_gene_lipid_circuitry",
                        "cf453_direct_diet/tables/lipid_results.csv"))
 
-## ---- S12C: the sex-biased chain is the bioactive chain --------------------
+## ---- S7C: the sex-biased chain is the bioactive chain --------------------
 
 sp <- fcg_lip[!is.na(n_acyl_carbons(fcg_lip$ID)), ]
 sp$C <- n_acyl_carbons(sp$ID)
@@ -199,7 +174,7 @@ de$C <- c("C16-Cer" = 16, "C18-Cer" = 18, "C22-Cer" = 22, "C24-Cer" = 24)[de$con
 ## ceramide arms are back in the figure, which is what makes the delivery control visible
 ## inside the panel rather than only in the table: the C18:0 arm reached 39.8-fold over
 ## vehicle, more than C22:0's 23.8-fold, and changed no genes. The three-arm restriction
-## held on after that only in the loading matrix of Figure S10G, and it went with that
+## held on after that only in the loading matrix of Figure S11B, and it went with that
 ## panel on 25 December 2026; no panel or table written here now leaves an arm out.
 FIG3_ARMS <- c("C16-Cer", "C18-Cer", "C22-Cer", "C24-Cer")
 
@@ -216,7 +191,7 @@ x_brk <- seq(16, 26, 2)
 msp_fs <- 7 / ggplot2::.pt                       # 7 pt in-panel labels
 sparse <- function(keep) function(v) ifelse(v %in% keep, sub("-", "\u2212", v), "")
 
-## ---- S12C: the chain axis in vivo, and the same axis in an independent cohort
+## ---- S7C: the chain axis in vivo, and the same axis in an independent cohort
 ##
 ## Grey is the FCG lipidome (gonadal males versus gonadal females); black is CF453,
 ## an independent wild-type cohort of ordinary males and females, standard diet only.
@@ -266,9 +241,9 @@ p_s11c <- ggplot(curves, aes(C, median_t, colour = cohort)) +
   labs(x = "N-acyl chain length (carbons)", y = "Sex effect in vivo (median t)") +
   msp_theme()
 
-manuscript_panel_graphics(p_s11c, file.path(panel_supp, "FigureS12C"), 62, 54)
+manuscript_panel_graphics(p_s11c, file.path(panel_supp, "FigureS7C"), 62, 54)
 
-## ---- S10G: each enzyme removes its own end of the chain axis ---------------
+## ---- S11B: each enzyme removes its own end of the chain axis ---------------
 ##
 ## The double dissociation of Task 24. Cers6 makes C16 ceramide and is female-biased
 ## in vivo; Elovl1 supplies very-long-chain acyl-CoA and is male-biased. Each knockdown
@@ -337,7 +312,7 @@ p_3h <- ggplot(kd_chain, aes(C, median_t)) +
 ## Each applied species against every treatment arm. The diagonal is the lipid that was
 ## applied; everything off it is what that treatment did to the other applied species.
 ##
-## This was Figure S10G until 25 December 2026, when James dropped the panel ("drop"),
+## This was Figure S11B until 25 December 2026, when James dropped the panel ("drop"),
 ## because Figure 4F now draws the delivery of all four applied ceramides in a main
 ## figure and supersedes it. The drawing is gone; the evidence is not. The specificity
 ## claim the panel carried moves into Figure 4F's legend, and this table is what backs
@@ -404,7 +379,7 @@ stopifnot(
 ## wanted the panel leaner, and he did. The control it carried now belongs to the text: the
 ## C18:0 arm reached 39.8-fold over vehicle against C22:0's 23.8-fold and changed no genes,
 ## so the arms that changed nothing were nevertheless loaded. Between 18 and 20 December that
-## control had a panel of its own (S14D, then dropped). The values stay in
+## control had a panel of its own (cyp2d9_knockdown_efficiency, then dropped). The values stay in
 ## delivery_versus_response.csv, in Table S31 and in the run summary below.
 
 applied <- applied[order(applied$C), ]
@@ -489,7 +464,7 @@ lip_n <- aggregate(cbind(changed = ltx_lip$adj.P.Val <= 0.05) ~ treatment, ltx_l
 resp <- merge(de[, c("contrast", "total")], lip_n, by.x = "contrast", by.y = "treatment")
 resp <- merge(resp, uptake[, c("treatment", "fold_change")], by.x = "contrast", by.y = "treatment")
 ## The C24 arm received Cer(d18:1/24:1), not C24:0: see applied_species_uptake.csv
-## and data/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md. Figure S14A and its Table S21
+## and data/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md. Figure S11A and its Table S21
 ## labels call it "C24:0 Cer"; that is wrong and is recorded in docs/corrections/.
 resp$label <- c("C16-Cer" = "C16:0 Cer", "C18-Cer" = "C18:0 Cer", "C22-Cer" = "C22:0 Cer",
                 "C24-Cer" = "C24:1 Cer", "SM" = "SM")[resp$contrast]
@@ -511,10 +486,10 @@ write.csv(resp, file.path(out_tab, "delivery_versus_response.csv"), row.names = 
 ## delivery_versus_response.csv and Table S31, and the Results still make the point from
 ## the table. Nothing is lost but the panel.
 
-## ---- S10G: what the C22:0 response is --------------------------------------
+## ---- S11B: what the C22:0 response is --------------------------------------
 
 if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", quietly = TRUE)) {
-  message("msigdbr/fgsea unavailable: skipping Figure S10G")
+  message("msigdbr/fgsea unavailable: skipping Figure S11B")
 } else {
   set.seed(1)
   c22 <- subset(rna, contrast == "C22-Cer")
@@ -546,16 +521,16 @@ if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", q
     msp_theme() +
     theme(axis.text.y = element_text(size = 6.5))
 
-  manuscript_panel_graphics(p_3l, file.path(panel_main, "FigureS10G"), 78, 62)
+  manuscript_panel_graphics(p_3l, file.path(panel_main, "FigureS11B"), 78, 62)
 }
 
-## ---- S10H: what the C22:0 arm did to the lipidome --------------------------
+## ---- c22_lipidome_response_by_class: what the C22:0 arm did to the lipidome --------------------------
 ##
 ## Added 25 December 2026. The Results have carried this result as three numbers and no
 ## picture: "238 species, of which 224 decreased, most outside the ceramide class". The
-## sentence used to cite Figure S10G, which is the hallmark GSEA of the transcriptional
+## sentence used to cite Figure S11B, which is the hallmark GSEA of the transcriptional
 ## response and draws no lipids at all. This is the panel it wants, and it sits beside
-## S10G because the two are the same arm seen on the two sides: RNA in G, lipids in H.
+## S11B because the two are the same arm seen on the two sides: RNA in G, lipids in H.
 ##
 ## The form follows the claim. All three parts of it are counts, so the panel counts: one
 ## dot per changed species, stacked outward from zero, decreased to the left and increased
@@ -602,19 +577,19 @@ write.csv(by_class, file.path(out_tab, "c22_lipidome_response_by_class.csv"), ro
 drawn <- by_class[by_class$n_changed > 0 | by_class$n_tested >= lipid_class_min_species, ]
 
 stopifnot(
-  "Figure S10H draws a different number of changed lipids than lipids_changed_per_treatment.csv" =
+  "c22_lipidome_response_by_class draws a different number of changed lipids than lipids_changed_per_treatment.csv" =
     sum(drawn$n_changed) == changed_ref$n_sig,
-  "Figure S10H draws a different number of decreased lipids than lipids_changed_per_treatment.csv" =
+  "c22_lipidome_response_by_class draws a different number of decreased lipids than lipids_changed_per_treatment.csv" =
     sum(drawn$n_down) == changed_ref$n_sig_down,
-  "Figure S10H draws a different number of increased lipids than lipids_changed_per_treatment.csv" =
+  "c22_lipidome_response_by_class draws a different number of increased lipids than lipids_changed_per_treatment.csv" =
     sum(drawn$n_up) == changed_ref$n_sig_up,
-  "Figure S10H puts a different number of changed lipids inside the applied class than lipids_changed_per_treatment.csv" =
+  "c22_lipidome_response_by_class puts a different number of changed lipids inside the applied class than lipids_changed_per_treatment.csv" =
     sum(drawn$n_changed[drawn$applied_class]) == changed_ref$n_sig_applied_class,
-  "Figure S10H puts a different number of changed lipids outside the applied class than lipids_changed_per_treatment.csv" =
+  "c22_lipidome_response_by_class puts a different number of changed lipids outside the applied class than lipids_changed_per_treatment.csv" =
     sum(drawn$n_changed[!drawn$applied_class]) == changed_ref$n_sig_other_classes,
   "The harmonised lipid classes disagree with Table S31 about which species are the applied class" =
     identical(c22_lip$applied_class, c22_lip$class == changed_ref$applied_class),
-  "Figure S10H leaves a changed lipid off the panel" = sum(by_class$n_changed) == sum(drawn$n_changed))
+  "c22_lipidome_response_by_class leaves a changed lipid off the panel" = sum(by_class$n_changed) == sum(drawn$n_changed))
 
 ## One dot per changed species, at unit spacing outward from zero.
 dots <- do.call(rbind, lapply(seq_len(nrow(drawn)), function(i) {
@@ -629,8 +604,8 @@ dots$class <- factor(dots$class, levels = rev(drawn$class))
 ## instead of drawing dots outside the axis or under the word that names the applied class.
 K_X <- c(-48, 12)
 stopifnot(
-  "A dot column of Figure S10H is longer than its axis" = max(drawn$n_down) <= 46,
-  "An increased dot column of Figure S10H reaches the word naming the applied class" = max(drawn$n_up) <= 4)
+  "A dot column of c22_lipidome_response_by_class is longer than its axis" = max(drawn$n_down) <= 46,
+  "An increased dot column of c22_lipidome_response_by_class reaches the word naming the applied class" = max(drawn$n_up) <= 4)
 
 p_s10j <- ggplot(dots, aes(x, class)) +
   geom_vline(xintercept = 0, linewidth = 0.3, colour = "grey35") +
@@ -650,7 +625,7 @@ p_s10j <- ggplot(dots, aes(x, class)) +
   labs(x = "Lipid species changed", y = NULL) +
   msp_theme()
 
-manuscript_panel_graphics(p_s10j, file.path(panel_main, "FigureS10H"), 90, 70)
+manuscript_panel_graphics(p_s10j, file.path(panel_unplaced, "c22_lipidome_response_by_class"), 90, 70)
 
 ## ---- numbers quoted in the manuscript text ---------------------------------
 
@@ -669,8 +644,8 @@ summary_lines <- c(
   sprintf("CSB335 lipidome: C22:0 ceramide changed %d lipids (%d up, %d down).",
           sum(c22l$adj.P.Val <= 0.05), sum(c22l$adj.P.Val <= 0.05 & c22l$logFC > 0),
           sum(c22l$adj.P.Val <= 0.05 & c22l$logFC < 0)),
-  ## The three numbers Figure S10H draws, in the order the Results give them.
-  sprintf("CSB335 lipidome by class (Figure S10H): %d of %d species changed in %d of %d classes; %d inside the applied %s class and %d outside it. Classes drawn: %s.",
+  ## The three numbers c22_lipidome_response_by_class draws, in the order the Results give them.
+  sprintf("CSB335 lipidome by class (c22_lipidome_response_by_class): %d of %d species changed in %d of %d classes; %d inside the applied %s class and %d outside it. Classes drawn: %s.",
           sum(by_class$n_changed), sum(by_class$n_tested), sum(by_class$n_changed > 0), nrow(by_class),
           sum(by_class$n_changed[by_class$applied_class]), changed_ref$applied_class,
           sum(by_class$n_changed[!by_class$applied_class]),

@@ -313,7 +313,7 @@ class Dependencies(unittest.TestCase):
     def test_the_reference_is_the_repository_pdf(self):
         self.assertTrue(str(monitor.MAIN_PDFS).endswith("full_main_figures"))
         self.assertTrue(str(monitor.SUPP_PDFS).endswith("full_supp_figures"))
-        self.assertEqual(len(monitor.ALL_FIGURES), 33)
+        self.assertEqual(len(monitor.ALL_FIGURES), 26)
         self.assertEqual(monitor.figure_pdf("3").name, "Figure3.pdf")
         self.assertEqual(monitor.figure_pdf("S14").name, "FigureS14.pdf")
 

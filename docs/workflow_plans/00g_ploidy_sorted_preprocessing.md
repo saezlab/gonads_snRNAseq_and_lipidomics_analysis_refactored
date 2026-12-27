@@ -221,7 +221,7 @@ runs the import alone; `PLOIDY_STAGE=main` resumes from `imported_uncapped.rds`.
 
 ## Downstream use
 
-Figure S19E, drawn by Workflow 29 `--nuclear-ploidy`
+Figure S14D, drawn by Workflow 29 `--nuclear-ploidy`
 ([plan](29_zonation_sex_neutral_markers.md)) from the byte copies of
 `zonation_score_per_nucleus.csv.gz`, `per_mouse_zonation.csv` and
 `glul_counts_per_nucleus.csv.gz` in `data/cohorts/ploidy_sorted/`; copy them again after any

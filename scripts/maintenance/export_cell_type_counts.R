@@ -16,7 +16,7 @@
 #
 # `gdx_zonation` was added on 24 December 2026: the same zone-level profiles for
 # the 22 VEHICLE mice (original alignment), so that the sham-versus-gonadectomy
-# zonation contrasts of Figure S8F can be fitted under rule B (no mouse excluded
+# zonation contrasts of Figure S17E can be fitted under rule B (no mouse excluded
 # for a lost pump; docs/handoffs/2026-12-24_csb177_deposit_scope.md). It is the
 # zone-level sibling of gdx_cell_types, not of gdx_hormone_zonation.
 #

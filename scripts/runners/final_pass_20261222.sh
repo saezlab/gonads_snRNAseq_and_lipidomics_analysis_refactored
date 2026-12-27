@@ -62,7 +62,7 @@ case "$1" in
     tar cf $B/modified_results.tar --ignore-failed-read -T $B/files.txt && echo "$(tar tf $B/modified_results.tar | wc -l) modified files saved" ;;
   core) for s in wf03 wf06 wf08 wf18; do go $s; done
     pr wf18 $R2/fcg_gonad_chromosome
-    cp $X/rerun_wf18_$T/01_*/panels/FigureS2C.pdf $FP/FigureS2/; cp $X/rerun_wf18_$T/02_*/panels/FigureS6A.pdf $FP/FigureS6/ ;;
+    cp $X/rerun_wf18_$T/01_*/panels/FigureS1H.pdf $FP/FigureS1/; cp $X/rerun_wf18_$T/02_*/panels/FigureS4A.pdf $FP/FigureS4/ ;;
   wf05) go wf05; python3 -I scripts/runners/promote_wf05_20261221.py $RR_WF05 || exit 1 ;;
   mofa) # input, the eleven models as jobs of their own, Workflow 04
     go mofa_prep; scripts/runners/mofa_train_20261221.sh $X/mofa_input_$T/MOFA_data.RData $X/mofa_dedup_$T || exit 1
@@ -71,26 +71,26 @@ case "$1" in
     [ "${n:-0}" = 11 ] || { echo "MOFA training not finished in 1 h"; exit 1; }
     cp $X/mofa_dedup_$T/mofa_res_*factor.hdf5 $R3/mofa/RNA/ && go wf04 ;;
   cohorts)
-    direct wf19_gdx $RS scripts/workflows/19_manuscript_cohort_panels.R --cohort=gdx --panels=S8D --input=../misc/data/for_aurelien_20261204/2_gdx_hormone_replacement --output=$X/rerun_wf19_gdx_$T
+    direct wf19_gdx $RS scripts/workflows/19_manuscript_cohort_panels.R --cohort=gdx --panels=S5D --input=../misc/data/for_aurelien_20261204/2_gdx_hormone_replacement --output=$X/rerun_wf19_gdx_$T
     direct wf19_plasma $RS scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma --input=$M/results/runs/beyene_2020 --output=$X/rerun_wf19_plasma_$T
     go wf19xo wf19s3b pnpla3 csb336fit; go csb336pre csb336s16a
-    Q=$X/rerun_wf19_gdx_$T/02_gonadal_sex_and_hepatocyte_gene_expression; prom $Q $R2; cp $Q/panels/FigureS8D.pdf $FP/FigureS8/
-    Q=$X/rerun_wf19_plasma_$T/01_gonadal_sex_and_hepatic_lipid_homeostasis; prom $Q $R1; cp $Q/panels/Figure1[JK].pdf $FP/Figure1/; cp $Q/panels/FigureS3B.pdf $FP/FigureS3/
-    Q=$X/rerun_wf19_xo_$T; cp $Q/01_*/supplementary_tables/TableS5.csv $R1/supplementary_tables/; cp $Q/input_sha256.csv $R1/supplementary_tables/TableS5_input_sha256.csv; cp $Q/01_*/panels/FigureS2B.pdf $FP/FigureS2/
-    cp $X/rerun_wf19_assays_S3A_$T/01_*/panels/FigureS3A.pdf $FP/FigureS3/
-    # Added 22 Dec 2026 (gap B): changed with the Workflow 49 read, not in the first pass. S22C needs
-    # --sorted-rna to render; without it the sorted cohort exports S22D (which reads Tables S13 and
-    # S14, hence after wf05) and S22E, which is what changed.
+    Q=$X/rerun_wf19_gdx_$T/02_gonadal_sex_and_hepatocyte_gene_expression; prom $Q $R2; cp $Q/panels/FigureS5D.pdf $FP/FigureS5/
+    Q=$X/rerun_wf19_plasma_$T/01_gonadal_sex_and_hepatic_lipid_homeostasis; prom $Q $R1; cp $Q/panels/Figure1[JK].pdf $FP/Figure1/; cp $Q/panels/FigureS2F.pdf $FP/FigureS2/
+    Q=$X/rerun_wf19_xo_$T; cp $Q/01_*/supplementary_tables/TableS5.csv $R1/supplementary_tables/; cp $Q/input_sha256.csv $R1/supplementary_tables/TableS5_input_sha256.csv; cp $Q/01_*/panels/FigureS1C.pdf $FP/FigureS1/
+    cp $X/rerun_wf19_assays_S1G_$T/01_*/panels/FigureS1G.pdf $FP/FigureS1/
+    # Added 22 Dec 2026 (gap B): changed with the Workflow 49 read, not in the first pass. S16D needs
+    # --sorted-rna to render; without it the sorted cohort exports S16E (which reads Tables S13 and
+    # S14, hence after wf05) and S16F, which is what changed.
     direct wf19_sorted $RS scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --input=. --output=$X/rerun_wf19_sorted_$T
     Q=$X/rerun_wf19_sorted_$T/04_pericentral_and_periportal_hepatocyte_bias; prom $Q $C/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions
-    cp $Q/panels/FigureS22[DE].pdf $FP/FigureS22/ ;;
+    cp $Q/panels/FigureS16[EF].pdf $FP/FigureS16/ ;;
   cf453) for s in wf14 wf15 wf16; do go $s; done; go fig6lay fig6pan
     pr wf14 $R6/cf453_models; pr wf15 $R6/cf453_direct_diet; pr wf16 $R6/cf453_rewiring; pr fig6lay $R6/cf453_layouts; pr fig6pan $R6/cf453_manuscript_panels
     cp $X/rerun_wf16_$T/tables/edges.csv $R6/cf453_rewiring/source_data/cf453_rewiring_edges.csv
-    # Figures 7F, 7H to 7K, S25C and S25D read the promoted Workflow 15 table
+    # Figures 7F, 7H to 7K, S19B and S19C read the promoted Workflow 15 table
     go fig6sbd
     pr fig6sbd $R6/cf453_sex_bias_by_diet
-    cp $X/rerun_fig6sbd_$T/panels/Figure7[FHIJK].pdf $FP/Figure7/; cp $X/rerun_fig6sbd_$T/panels/FigureS25[CD].pdf $FP/FigureS25/
+    cp $X/rerun_fig6sbd_$T/panels/Figure7[FHIJK].pdf $FP/Figure7/; cp $X/rerun_fig6sbd_$T/panels/FigureS19[BC].pdf $FP/FigureS19/
     go fig6rev ;;   # reads the promoted Workflow 14-16 tables
   cf453_promote) # after a failed fig6rev: promotion and the steps behind it, no refit
     pr wf14 $R6/cf453_models; pr wf15 $R6/cf453_direct_diet; pr wf16 $R6/cf453_rewiring; pr fig6lay $R6/cf453_layouts; pr fig6pan $R6/cf453_manuscript_panels
@@ -106,10 +106,10 @@ case "$1" in
     go wf36 wf39 wf35; pr wf35 $RC/task01_knockdown_cross_scoring; pr wf36 $RC/task02_shared_transfection_response; pr wf39 $RC/task05_within_sex_correlations
     go wf38 wf35b; pr wf38 $RC/task04_target_expression_gate; pr wf35b $RC/task01_knockdown_cross_scoring
     go wf48; pr wf48 $RC/task48_shared_lipid_axis
-    # Figure S17D, last: it reads Tables S13 and S14, the MOFA networks, fig3fg_matched and task04
+    # Figure S10D, last: it reads Tables S13 and S14, the MOFA networks, fig3fg_matched and task04
     direct wf19_sirna $RS scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna --input=. --output=$X/rerun_wf19_sirna_$T
     Q=$X/rerun_wf19_sirna_$T/03_gonadal_sex_biased_regulatory_circuitry; prom $Q $R3
-    cp $Q/panels/FigureS17D.pdf $FP/FigureS17/ ;;
+    cp $Q/panels/FigureS10D.pdf $FP/FigureS10/ ;;
   qa) go fig6stab; pr fig6stab $R6/cf453_gene_lipid_stability
     direct qa15 $RS tests/qa_cf453_diet_impact.R $X/rerun_wf15_$T/diet_analysis.rds $X/rerun_wf15_$T/QA/independent_actual &
     direct qa16 $RS tests/qa_cf453_diet_rewiring.R $X/rerun_wf16_$T/rewiring_analysis.rds $X/rerun_wf16_$T/QA/independent_actual & wait; ok qa15; ok qa16

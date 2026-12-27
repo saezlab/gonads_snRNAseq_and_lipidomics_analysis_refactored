@@ -153,36 +153,36 @@ class ManuscriptIndex(unittest.TestCase):
                              {"revision": "draft", "code_snapshot": latest})
 
     def test_canon_checks_manifest_scope_and_bytes(self):
-        spec = {"figures": {"S6": "C"}, "entries": [{"refs": ["FigS6C"], "producer": "19"}]}
+        spec = {"figures": {"S4": "B"}, "entries": [{"refs": ["FigS4B"], "producer": "19"}]}
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(index, "ROOT", Path(folder)):
             root = Path(folder)
-            asset_dir = root / index.CANON / "FigureS6"
+            asset_dir = root / index.CANON / "FigureS4"
             asset_dir.mkdir(parents=True)
             inventory = {f"{index.CANON}/panel_manifest.csv"}
             with (root / index.CANON / "panel_manifest.csv").open("w", newline="") as stream:
                 writer = csv.writer(stream)
                 writer.writerow(("reference", "format", "file", "sha256"))
                 for fmt in ("pdf",):
-                    relative = f"FigureS6/FigureS6C.{fmt}"
+                    relative = f"FigureS4/FigureS4B.{fmt}"
                     data = fmt.encode()
                     (root / index.CANON / relative).write_bytes(data)
                     inventory.add(f"{index.CANON}/{relative}")
-                    writer.writerow(("FigS6C", fmt, relative, hashlib.sha256(data).hexdigest()))
+                    writer.writerow(("FigS4B", fmt, relative, hashlib.sha256(data).hexdigest()))
             shelf = root / index.CANON / "README.md"
-            row = "| [S6C](../current_panels.md#figs6c) | [PDF](FigureS6/FigureS6C.pdf) | [19](w) |"
+            row = "| [S4B](../current_panels.md#figs4b) | [PDF](FigureS4/FigureS4B.pdf) | [19](w) |"
             shelf.write_text(f"| Panel | Formats | Workflow |\n| --- | --- | --- |\n{row}\n")
             self.assertEqual(index.check_canonical_panels(spec, inventory)["canonical_panel_files"], 1)
             # A row left behind by a panel that has gone must stop the check.
             shelf.write_text(f"| Panel | Formats | Workflow |\n| --- | --- | --- |\n{row}\n"
-                             "| [S6D](../current_panels.md#figs6d) | [PDF](FigureS6/FigureS6D.pdf) | [19](w) |\n")
+                             "| [S4E](../current_panels.md#figs4e) | [PDF](FigureS4/FigureS4E.pdf) | [19](w) |\n")
             with self.assertRaisesRegex(AssertionError, "panel shelf README disagrees"):
                 index.check_canonical_panels(spec, inventory)
             shelf.write_text(f"| Panel | Formats | Workflow |\n| --- | --- | --- |\n{row}\n")
             with self.assertRaisesRegex(AssertionError, "files missing from the manifest"):
                 index.check_canonical_panels(spec, inventory | {f"{index.CANON}/stray.pdf"})
             # A panel deleted with its manifest row must still stop the check.
-            gone = {"figures": {"S6": "CD"},
-                    "entries": [{"refs": ["FigS6C"], "producer": "19"}, {"refs": ["FigS6D"], "producer": "19"}]}
+            gone = {"figures": {"S4": "BE"},
+                    "entries": [{"refs": ["FigS4B"], "producer": "19"}, {"refs": ["FigS4E"], "producer": "19"}]}
             with self.assertRaisesRegex(AssertionError, "no canonical panel file"):
                 index.check_canonical_panels(gone, inventory)
             page = "Figure1/Figure1_connectors.pdf"
@@ -195,7 +195,7 @@ class ManuscriptIndex(unittest.TestCase):
             (root / index.CANON / page).write_bytes(b"other lines")
             with self.assertRaisesRegex(AssertionError, "Connector page checksum changed"):
                 index.check_canonical_panels(spec, inventory | pages)
-            (asset_dir / "FigureS6C.pdf").write_bytes(b"edited")
+            (asset_dir / "FigureS4B.pdf").write_bytes(b"edited")
             with self.assertRaisesRegex(AssertionError, "checksum changed"):
                 index.check_canonical_panels(spec, inventory)
 

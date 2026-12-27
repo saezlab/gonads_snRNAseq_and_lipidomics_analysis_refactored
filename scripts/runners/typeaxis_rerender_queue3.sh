@@ -2,8 +2,8 @@
 # Type-and-axis re-render, queue 3 (task 21 Dec #7): the four cohorts that failed in
 # queues 1-2. None was missing data; each needed the right input path or --KEY=PATH
 # override, all verified with --validate-only on 21 Dec 2026.
-#   atlas     markers file is tracked as data/cohorts/fcg/FigS4H_celltype_markers.csv
-#             (byte-identical to FigS5C_celltype_markers.csv in the 9 Dec export dir).
+#   atlas     markers file is tracked as data/cohorts/fcg/FigS3G_celltype_markers.csv
+#             (byte-identical to FigS4C_celltype_markers.csv in the 9 Dec export dir).
 #   phenotype --input=. cannot find the omics key; give it explicitly.
 #   cf453     the reprocessed/ nuclei and zonation scores are in data/cohorts/cf453,
 #             not in the for_aurelien_20261204 handoff.
@@ -24,10 +24,10 @@ go () {  # name output -- command...
 }
 go wf19_atlas2 results/runs/typeaxis_atlas2_20261221 -- \
   $R $W --cohort=atlas --input=results/runs/fcg_nucleus_exports_20261209 \
-    --markers=data/cohorts/fcg/FigS4H_celltype_markers.csv \
+    --markers=data/cohorts/fcg/FigS3G_celltype_markers.csv \
     --output=results/runs/typeaxis_atlas2_20261221
 go wf19_phenoS17B2 results/runs/typeaxis_phenoS17B2_20261221 -- \
-  $R $W --cohort=phenotype --input=. --panels=S14B \
+  $R $W --cohort=phenotype --input=. --panels=S11D \
     --organ-weights=data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv \
     --omics-key=data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv \
     --output=results/runs/typeaxis_phenoS17B2_20261221

@@ -118,7 +118,7 @@ ROOT = refresh.ROOT
 MAIN_PDFS = ROOT / "results" / "figure_panels" / "full_main_figures"
 SUPP_PDFS = ROOT / "results" / "figure_panels" / "full_supp_figures"
 
-# Every figure the manuscript carries: seven main, twenty-six supplementary.
+# Every figure the manuscript carries: seven main, nineteen supplementary.
 ALL_FIGURES = [str(n) for n in refresh.FIGURES] + [f"S{n}" for n in refresh.SUPP_FIGURES]
 
 # Rendering. 200 dpi on a 612 pt page is 1700 px, which is what the export
@@ -127,7 +127,7 @@ ALL_FIGURES = [str(n) for n in refresh.FIGURES] + [f"S{n}" for n in refresh.SUPP
 RENDER_DPI = 200
 
 # Comparison geometry. 768 px across is enough that 6 pt type survives as
-# something SSIM can see, and small enough that 33 references and 32 Doc images
+# something SSIM can see, and small enough that 26 references and 26 Doc images
 # compare in seconds.
 CANVAS_WIDTH = 768
 TILE = 48

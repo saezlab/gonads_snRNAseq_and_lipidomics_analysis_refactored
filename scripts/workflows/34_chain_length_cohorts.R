@@ -66,7 +66,7 @@ CL_S5 <- file.path(CL_SEC1, "supplementary_tables/TableS5.csv")
 CL_ROSTER <- "data/cohorts/gdx_hormone_replacement/lipidomics_samples_used.csv"
 CL_ENRICH <- file.path(CL_SEC1, "lipidomic/enrichment/lipid_class_enrichment_gonadal.csv")
 # Renamed FigS11AB -> FigS12AB by the supplementary renumbering on 2026-12-18;
-# the panel is S12A/B, as figure_s11.R always was. Accept either name.
+# the panel is S8A/B, as figure_s11.R always was. Accept either name.
 CL_PUBLISHED <- file.path(CL_SEC1, "figure_script_source_data",
                           c("FigS12AB_acyl_chain_sex_bias.csv", "FigS11AB_acyl_chain_sex_bias.csv"))
 

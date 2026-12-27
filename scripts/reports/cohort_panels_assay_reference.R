@@ -227,7 +227,7 @@ assay_sorted_lipid_panel <- function(path, reference) {
   msp_panel(plot, list(points = points, summary = summary, sorted_lipid_effects = effects, roster = roster), 79, 69)
 }
 
-# Table S3c from the Figure S3A fit. The column names and the row order (ascending sorted-hepatocyte
+# Table S3c from the Figure S1G fit. The column names and the row order (ascending sorted-hepatocyte
 # p-value) are those the table has carried since it was first tracked, so that a copy already
 # exported by hand differs from this one in its rows and not in how it reads; `logFC` keeps the
 # explicit name it was given there, because the sign of this column is the whole point of the table.
@@ -335,5 +335,5 @@ assay_growth_hormone_panel <- function(fcg, gdx) {
     ggplot2::scale_y_continuous(breaks = c(0, 50, 100), limits = c(0, 107)) +
     ggplot2::labs(x = "Sex-biased genes", y = "% reversed after\nmale gonadectomy") + msp_theme()
   msp_panel(patchwork::wrap_plots(left, right, widths = c(2.15, 1)),
-    list(points = points, reversal = reversal, matched_genes = matched), 148, 56)
+    list(points = points, reversal = reversal, matched_genes = matched), 135, 56)
 }

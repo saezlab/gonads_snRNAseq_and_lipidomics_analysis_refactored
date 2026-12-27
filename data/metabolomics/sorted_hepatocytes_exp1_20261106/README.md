@@ -21,7 +21,7 @@ spectra are to be deposited at MetaboLights with the other bulk lipidomics. The
 analysis-ready tables built from the delivery, including the Workflow 49 feature
 ledger, are beside this file.
 
-Used by Workflow 19: S3A (`--cohort=assays`, negative-ion lipid raw areas) and
-S22D (`--cohort=sorted`; negative-ion TIC areas for the panel, both ion modes'
+Used by Workflow 19: S1G (`--cohort=assays`, negative-ion lipid raw areas) and
+S16E (`--cohort=sorted`; negative-ion TIC areas for the panel, both ion modes'
 raw areas for the relative fits). The `--sorted-lipids` option still accepts the
 original tar file.

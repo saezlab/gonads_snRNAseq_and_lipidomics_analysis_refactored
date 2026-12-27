@@ -5,13 +5,13 @@ outputs `results/revision_controls/task11_waxman_dhs/`, public input slice
 `data/external/rampersaud_2023/`.
 
 Supporting role: it does not own a manuscript panel. It answers a reviewer point
-about mechanism and is intended as a supplementary control beside Figure S7E.
+about mechanism and is intended as a supplementary control beside Figure S6D.
 
 ## 0. The question
 
 The manuscript reports a gonadal-sex-biased hepatocyte transcriptional programme
 and a sex-polarised zonation programme. Everywhere it reaches for mechanism it
-reaches for published **whole-liver AR / ESR1 cistromes** (Figure S7E). A reviewer
+reaches for published **whole-liver AR / ESR1 cistromes** (Figure S6D). A reviewer
 has pressed on that, correctly: the best-characterised driver of mouse liver sex
 bias is not direct steroid-receptor binding at all. It is the sex-difference in
 the **plasma growth hormone secretion pattern** — pulsatile in males, near-continuous
@@ -94,16 +94,16 @@ assembly.
 * **Our side is mm10 (GRCm38), GENCODE vM23.**
 
 The liftOver chain is a **tracked** repository resource already used for Figure
-S7E, so no liftover is improvised and nothing is restricted for want of one. DHS
+S6D, so no liftover is improvised and nothing is restricted for want of one. DHS
 that fail to lift are dropped and counted, never guessed.
 
-## 3. The annotation rule — one rule, taken unchanged from Figure S7E
+## 3. The annotation rule — one rule, taken unchanged from Figure S6D
 
 > A gene carries a site if **any** peak overlaps its GENCODE vM23 locus
 > (gene start–end, over **all** loci with that `gene_name`) extended by **10 kb**
 > on both sides.
 
-This is deliberately not a new rule. It is the rule Figure S7E uses for AR and
+This is deliberately not a new rule. It is the rule Figure S6D uses for AR and
 ERα. Keeping it identical is what makes the head-to-head in §5.4 a fair one: the
 same universe, the same windows, the same liftOver chain, the same test — only the
 peak set changes.
@@ -115,7 +115,7 @@ fragment overlaps.
 ## 4. Definitions, all fixed here
 
 **Universe.** The 20,123 hepatocyte pseudobulk genes, restricted to those whose
-symbol is a GENCODE vM23 `gene_name` (Figure S7E's "matched" set).
+symbol is a GENCODE vM23 `gene_name` (Figure S6D's "matched" set).
 
 **Our gene sets.**
 * male-biased: `adj.P.Val < 0.05` and `logFC(testes vs ovaries) > 0`
@@ -189,7 +189,7 @@ at least one lifted DHS:
 ### 5.4 H1 Head-to-head with the steroid-receptor cistromes
 
 The same test, same universe, same rule, three peak sets: sex-biased DHS, AR
-sites, ERα sites — the last two read from the tracked Figure S7E table, so the
+sites, ERα sites — the last two read from the tracked Figure S6D table, so the
 comparison cannot drift.
 
 ### 5.5 Z1–Z4 The sex-polarised zonation programme (primary)
@@ -259,7 +259,7 @@ estimate and its interval and says what the analysis cannot establish.
   by itself disprove a GH mechanism.
 * `score_*` come from pooled, single-replicate normalised counts.
 * Peak-to-gene assignment by a ±10 kb window is crude and will miss distal
-  enhancer–promoter pairs; it is kept because Figure S7E uses it.
+  enhancer–promoter pairs; it is kept because Figure S6D uses it.
 * The Z2 test has 173 genes and is low-powered by construction.
 
 ## 9. Everything is reported

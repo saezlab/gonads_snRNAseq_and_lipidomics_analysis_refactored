@@ -9,7 +9,7 @@
 #   droplets  number scales with the mean macrovesicular steatosis score (0 on SD in both sexes)
 # Droplet positions are random and carry no information. The liver and the instrument are the outlines of
 # scripts/reports/study_design_icons.R. The UMAP is the embedding of the 345,861 reprocessed nuclei, drawn here from
-# data/cohorts/cf453/reprocessed/{umap_coordinates.csv.gz, nuclei.csv.gz}, the two files Figure S26A uses.
+# data/cohorts/cf453/reprocessed/{umap_coordinates.csv.gz, nuclei.csv.gz}, the two files Figure S18D uses.
 
 setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1L]))))))
 source("scripts/config/analysis_release.R")
@@ -139,7 +139,7 @@ sdp_plot <- function(g, umap) {
 #
 # The one hepatocyte-labelled cluster held out of the sex colouring is res-0.03 cluster 7 (2,847 nuclei, median
 # UMAP 1 = 12.80), the small island at the far right. It is the cluster that carries low-level immune and endothelial
-# marker detection alongside its hepatocyte markers (Figure S26B: Ptprc .08, Adgre1 .07, Clec4g .16, Reln .17), it sits
+# marker detection alongside its hepatocyte markers (Figure S18E: Ptprc .08, Adgre1 .07, Clec4g .16, Reln .17), it sits
 # apart from both lobes, and it is left grey with the other cell types so the thumbnail shows two blocks of colour and
 # nothing else. Named by cluster rather than by a coordinate box so the rule cannot drift with the embedding.
 sdp_umap_grey <- "#B3B3B3"

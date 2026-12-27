@@ -1,4 +1,4 @@
-# FCG all-nucleus QC, chromosome assignment and cell types (S4A–E, S4F, S4H, S5A).
+# FCG all-nucleus QC, chromosome assignment and cell types (S3A–E, S3F, S3G, S3H).
 # Reads the compact exports written by scripts/workflows/00b_fcg_nucleus_exports.R from the
 # annotated FCG object. Panel rules follow James's figure_s4.R, figure_s5.R and figure_s6.R.
 suppressPackageStartupMessages(source("scripts/core/data_loading.R", local = TRUE))
@@ -45,7 +45,7 @@ atlas_sample_qc <- function(d) {
   as.data.frame(qc[order(qc$group, qc$sample_name), ])
 }
 
-# One box over the 43 per-mouse values, as figure_s4.R draws each of S4A–D.
+# One box over the 43 per-mouse values, as figure_s4.R draws each of S3A–D.
 atlas_qc_panel <- function(qc, metric, title, label, log = FALSE) {
   points <- qc[c("sample_name", "group", "gonadal_type", metric)]
   names(points)[4L] <- "value"
@@ -60,7 +60,7 @@ atlas_qc_panel <- function(qc, metric, title, label, log = FALSE) {
   msp_panel(plot, points, 37, 62)
 }
 
-# S4E: summed Xist and Y-linked counts per mouse confirm the recorded chromosome complement.
+# S3E: summed Xist and Y-linked counts per mouse confirm the recorded chromosome complement.
 atlas_sex_panel <- function(qc, genes_y) {
   xx <- qc$allosome_type == "XX"
   stopifnot(max(qc$chrY_counts[xx]) < min(qc$chrY_counts[!xx]), min(qc$xist_counts[xx]) > max(qc$xist_counts[!xx]))
@@ -97,7 +97,7 @@ atlas_umap_panel <- function(d) {
   msp_panel(plot, list(points = points, centres = as.data.frame(centres)), 69.63, 69.63)
 }
 
-# S4H: the five strongest positive markers per cell type (avg_log2FC > 1, detected in at
+# S3G: the five strongest positive markers per cell type (avg_log2FC > 1, detected in at
 # least half of that cell type's nuclei), with Seurat::DotPlot's per-gene scaling.
 atlas_marker_panel <- function(markers, expression, d) {
   msp_require(markers, c("cluster", "gene", "avg_log2FC", "pct.1", "pct.2", "p_val_adj"))
@@ -136,7 +136,7 @@ atlas_marker_panel <- function(markers, expression, d) {
   msp_panel(plot, list(points = as.data.frame(points), markers = top), 148.26, 52)
 }
 
-# S5A: per-mouse share of each cell type by gonadal and by chromosomal sex; the pooled shares are exported beside it.
+# S3H: per-mouse share of each cell type by gonadal and by chromosomal sex; the pooled shares are exported beside it.
 atlas_composition_panel <- function(d) {
   pooled <- rbind(
     data.frame(axis = "Gonadal sex", grp = d$gonadal_type, cell_type = d$cell_type),
@@ -196,8 +196,8 @@ atlas_immune_summary <- function(nuclei, population) {
 
 atlas_cohort_panels <- function(input, panels, overrides = character()) {
   needed <- c(nuclei = "fcg_all_nuclei.csv.gz", genes = "genes_Y.csv")
-  if ("S4H" %in% panels) {
-    needed <- c(needed, markers = "FigS4H_celltype_markers.csv", expression = "fcg_marker_expression_by_mouse.csv.gz")
+  if ("S3G" %in% panels) {
+    needed <- c(needed, markers = "FigS3G_celltype_markers.csv", expression = "fcg_marker_expression_by_mouse.csv.gz")
   }
   path <- cohort_paths(input, needed, overrides)
   provenance <- analysis_provenance(c(path, atlas_overview))
@@ -213,23 +213,23 @@ atlas_cohort_panels <- function(input, panels, overrides = character()) {
   out <- list(panels = list(), tables = list(fcg_atlas_sample_qc = qc, fcg_atlas_nuclei = nuclei),
     title = "FCG all-nucleus QC, chromosome assignment and cell types", section = atlas_section,
     description = c("All panels use the nuclei of the 43 FCG mice; the five XYT-WT reference males are excluded.",
-      "S4A–D and S4E are per mouse. S4F, S4H and S5A use every nucleus."), provenance = provenance)
-  qc_panels <- list(S4A = c("median_umis", "nUMIs", "Median UMIs per nucleus", "log"),
-    S4B = c("median_genes", "nGenes", "Median genes per nucleus", "log"),
-    S4C = c("median_percent_mt", "% mitochondrial", "Median mitochondrial reads (%)", ""),
-    S4D = c("n_nuclei", "Nuclei per sample", "Number of nuclei", ""))
+      "S3A–D and S3E are per mouse. S3F, S3G and S3H use every nucleus."), provenance = provenance)
+  qc_panels <- list(S3A = c("median_umis", "nUMIs", "Median UMIs per nucleus", "log"),
+    S3B = c("median_genes", "nGenes", "Median genes per nucleus", "log"),
+    S3C = c("median_percent_mt", "% mitochondrial", "Median mitochondrial reads (%)", ""),
+    S3D = c("n_nuclei", "Nuclei per sample", "Number of nuclei", ""))
   for (panel in intersect(names(qc_panels), panels)) {
     rule <- qc_panels[[panel]]
     out$panels[[panel]] <- atlas_qc_panel(qc, rule[1L], rule[2L], rule[3L], log = nzchar(rule[4L]))
   }
-  if ("S4E" %in% panels) out$panels[["S4E"]] <- atlas_sex_panel(qc, genes_y[[1L]])
-  if ("S4F" %in% panels) out$panels[["S4F"]] <- atlas_umap_panel(d)
-  if ("S4H" %in% panels) {
-    out$panels[["S4H"]] <- atlas_marker_panel(cohort_csv(path[["markers"]]), cohort_csv(path[["expression"]]), d)
+  if ("S3E" %in% panels) out$panels[["S3E"]] <- atlas_sex_panel(qc, genes_y[[1L]])
+  if ("S3F" %in% panels) out$panels[["S3F"]] <- atlas_umap_panel(d)
+  if ("S3G" %in% panels) {
+    out$panels[["S3G"]] <- atlas_marker_panel(cohort_csv(path[["markers"]]), cohort_csv(path[["expression"]]), d)
   }
-  if ("S5A" %in% panels) {
+  if ("S3H" %in% panels) {
     panel <- atlas_composition_panel(d)
-    out$panels[["S5A"]] <- panel
+    out$panels[["S3H"]] <- panel
     out$tables[["fcg_atlas_immune_proportion"]] <- rbind(atlas_immune_summary(d, "43 FCG mice"),
       atlas_immune_summary(exported, "43 FCG mice and 5 XYT-WT males, as figure_s6.R counted"))
   }

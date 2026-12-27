@@ -9,7 +9,7 @@ folder holds the individual artwork for manual figure assembly.
 | Revised saved-result panels | `render_saved_manuscript_panels.R` | Renders 47 FCG, Xenium, MOFA, validation, zonation and diet panels with one manifest and traced source CSVs |
 | Revised Figure 7E and 7G | `cf453_revised_figure6.R` | Renders four panels from saved Workflow 15 and 16 tables with an explicit complete Workflow 16 edge ledger |
 | Local assay replay | `cohort_panels_assays.R` and its assay helpers | Workflow 19 `--cohort=assays` renders thirteen panels from original assay files and saves the plotted values, fit tables and panel input map |
-| Published plasma lipid comparison | `cohort_panels_plasma.R` | Workflow 19 `--cohort=plasma` matches the published Beyene plasma contrasts to FCG liver lipidomics and renders 1J, S3B and S3C (S3C is not in the manuscript yet) from Table S3b |
+| Published plasma lipid comparison | `cohort_panels_plasma.R` | Workflow 19 `--cohort=plasma` matches the published Beyene plasma contrasts to FCG liver lipidomics and renders 1J, S2F and `plasma_ether_lipids` (which is in no figure) from Table S3b |
 | Published mouse liver lipid comparison | `cohort_panels_mouse.R`, `digitize_soares_figure5.py` | Workflow 19 `--cohort=mouse` rebuilds Table S3a and S2A from the Soares vector bars, the Surma workbook and the FCG fit |
 | Completed manuscript replays | `index_manuscript_replays.py` | Validates and indexes completed panel files and source tables by manuscript section, with workflow links and output hashes |
 | Current individual figure panels | `refresh_manuscript_catalog.py` | Promotes verified PDF, SVG and PNG files to `results/figure_panels/` and refreshes the local JSON catalog and gap list |
@@ -22,9 +22,9 @@ folder holds the individual artwork for manual figure assembly.
 | Current Figure6 delivery / visual review | `package_cf453_diet_rewiring.py`, `render_cf453_diet_rewiring.py`, `review_cf453_figure6a_layouts.py` | Defaults follow current release components; recorded manifest paths are resolved externally |
 | Optional November manuscript audit | `zonation_update_manuscript_audit.py`, `build_zonation_update_report.py`, `package_zonation_marker_update.py`, `compare_cf453_zonation_update.R` | Explicit Workflow 17 audit mode, using the November draft and historical comparison inputs |
 | November A4 diet layouts | `cf453_manuscript_panels.R` | Within-sex t-statistic scatter and correlation trajectories from the saved Workflow 15 and 16 tables |
-| Figures 7F, 7H to 7K, S25C and S25D | `cf453_sex_bias_by_diet.R` | Sex differences in genes, lipids and lipid classes on each diet, and the interaction with body weight in the model |
+| Figures 7F, 7H to 7K, S19B and S19C | `cf453_sex_bias_by_diet.R` | Sex differences in genes, lipids and lipid classes on each diet, and the interaction with body weight in the model |
 | Figure 6 robustness: a second background | `b6_vs_f1_standard_diet_sex_bias.R` | Whether the CF453 standard-diet lipid sex differences hold in an independent 38-week pure C57BL/6J cohort, by exact permutation of the twelve B6 sex labels; writes `results/current/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/` |
-| Figures 7L, 7M, S25E and S25F | `cf453_gene_lipid_stability.R` | Which sex- and zone-resolved gene-lipid associations are the same on both diets, which differ, and how they compare with the FCG cohort |
+| Figures 7L, 7M, S19D and S19E | `cf453_gene_lipid_stability.R` | Which sex- and zone-resolved gene-lipid associations are the same on both diets, which differ, and how they compare with the FCG cohort |
 | Figure 7A study design | `cf453_study_design_panel.R` | Livers drawn to mean weight and steatosis score, with the two assays |
 | Earlier Figure6 presentations | `package_cf453_figure6.py`, `package_cf453_diet_impact.py` | Require an explicit full Workflow14/15 output directory; these are not the current main Figure6 |
 | Optional historical comparison PDFs | `build_wdsd_wp2_pdf.py`, `build_wp2_report_pdf.py`, `build_wdsd_pooled_followup_pdf.py` | Resolve saved WF12 inputs through historical release keys |

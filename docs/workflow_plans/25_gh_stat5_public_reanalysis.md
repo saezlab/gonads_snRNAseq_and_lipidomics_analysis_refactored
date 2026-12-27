@@ -4,8 +4,8 @@ The reviewer letter (Reviewer 1 point 12, Reviewer 2 points 2 and 6) tests
 whether the gonadal hepatocyte programme is relayed by the growth hormone
 (GH) / STAT5 axis, using three public perturbations of that relay that we did
 not generate. The letter promises the code in this repository. The workflow
-produces the new Figure S7B–E (extending the GH-responsive transcription
-factor panel S7A) and Table S32.
+produces the new Figure S6A–D (extending the GH-responsive transcription
+factor panel S4D) and Table S32.
 
 Run [Workflow 25](../../scripts/workflows/25_gh_stat5_public_reanalysis.R)
 from the repository root.
@@ -100,10 +100,10 @@ GH pulse and STAT5ca not significant (FDR 0.094 and 0.27).
   change, taken from the authors' processed GEO tables. Spearman ρ, direction
   agreement, attenuation and every odds ratio are invariant to the FCG scale, so
   no value in this plan moved; what changed is what the panel and the text call
-  that axis. Figure S7B's x title now reads "FCG hepatocyte difference, testes
+  that axis. Figure S6A's x title now reads "FCG hepatocyte difference, testes
   vs ovaries (SD)" and its y title still reads "Intact liver log2FC". The
   `fcg_abs_logfc_gt1` selection is a **one-standard-deviation** cut on the FCG
-  effect, not a two-fold cut; the manuscript sentence and the Figure S7B legend
+  effect, not a two-fold cut; the manuscript sentence and the Figure S6A legend
   that call it "|log2FC| > 1" need the same correction.
 
 - The letter described 88.9% as agreement "among genes with |log2FC| > 1 in
@@ -111,7 +111,7 @@ GH pulse and STAT5ca not significant (FDR 0.094 and 0.27).
   effect, which is in SD and not in log2 units (see the unit note above). On
   intact-liver |log2FC| > 1, a genuine two-fold cut, the values are 85.3% and
   ρ = 0.714 (n = 402). The accepted letter of 24 December 2026 no longer carries
-  this sentence; the manuscript Results and the Figure S7B legend do.
+  this sentence; the manuscript Results and the Figure S6A legend do.
 - The expression-matched GH-pulse odds ratio depends on the estimator: 1.74 as
   an unweighted geometric mean of decile odds ratios, 1.50 by Mantel–Haenszel.
   Both exceed 1 (Mantel–Haenszel p = 1.0 × 10⁻¹¹). The highest-expression
@@ -152,10 +152,10 @@ selection, n and p), `gh_stat5_cited_values.csv` (cited against reproduced),
 `stat5ca_feminisation.csv`, `gonadal_vs_chromosomal_attenuation.csv`,
 `named_enzymes.csv`, `gh_pulse_library_agreement.csv` and
 `TableS32_gh_stat5_public_reanalysis.csv` (Table S32: the per-gene columns of
-the merged table); panels `panels/FigureS7B`–`J` (PDF; plain renders
+the merged table); panels `panels/FigureS6A`–`J` (PDF; plain renders
 from the tables above: G same axis with Elovl3 and Cers6 circled, H gonadal
 versus chromosomal attenuation, I GH-pulse enrichment by expression decile,
-J STAT5ca feminisation) with their data in `source_data/FigureS7B.csv`–`J.csv`;
+J STAT5ca feminisation) with their data in `source_data/FigureS6A.csv`–`J.csv`;
 plus `input_provenance.csv` and `session_info.txt`. The 12 December 2026 run,
 with the panels added the same evening (tables byte-identical), is published at
 `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/`.

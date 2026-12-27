@@ -133,7 +133,7 @@ cat("  Lipids:", nrow(lipidomic), "features x", ncol(lipidomic), "samples\n")
 cat("  Metadata:", nrow(metadata_lipid), "samples\n")
 cat("  Groups:", paste(unique(metadata_lipid$group), collapse = ", "), "\n\n")
 
-# All 48 lipidomic mice, kept for the wild-type comparison (Figure S1E) below
+# All 48 lipidomic mice, kept for the wild-type comparison (Figure S1F) below
 lipidomic_all <- lipidomic
 metadata_all <- metadata_lipid
 
@@ -289,7 +289,7 @@ dir.create(dirname(table_s1_file), recursive = TRUE, showWarnings = FALSE)
 readr::write_csv(table_s1, table_s1_file, na = "")
 cat("  Saved:", table_s1_file, "\n\n")
 
-# Figure S1E: FCG XYT (11) versus wild-type XY males (XYT-WT, 5). The released table
+# Figure S1F: FCG XYT (11) versus wild-type XY males (XYT-WT, 5). The released table
 # (wild_type_validation/FigS1E_XYT_vs_XYT_WT_results.csv) came from a script that is not
 # in the repository; this is the recipe that reproduces it (scripts/figures/figure_s1.R):
 # limma on log2 lipids of all 48 lipidomic mice, ~0 + group over the five groups,
@@ -893,7 +893,7 @@ if (file.exists("support/linex2_adjacency_matrix_OT.csv")) {
 # from the pre-deduplication Testes-vs-Ovaries fit, so the 34 PDFs it wrote into
 # lipidomic/bubbles_DBC/ carried stale fold changes after Workflow 49. Nothing read them: they
 # are in no panel manifest and no supplementary table, and the manuscript's chain-length vs
-# double-bond panels (1E-1H, S1F-H, S2D) are rendered by
+# double-bond panels (1E-1H, S2B-D, S2E) are rendered by
 # scripts/reports/render_saved_manuscript_panels.R from the deduplicated structural_model
 # results. Removed rather than rebuilt so there is no second structural pipeline; the
 # for_bubbles tables themselves are kept as Aurelien's source data.

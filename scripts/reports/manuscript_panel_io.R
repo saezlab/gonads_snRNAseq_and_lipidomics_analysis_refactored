@@ -1,6 +1,9 @@
 # Shared plotting, validation and graphics devices for manuscript panels.
 manuscript_panel_font <- "Arial"
 
+# Files of a manuscript panel are named by its label; a panel that is in no figure keeps its descriptive name.
+manuscript_panel_stem <- function(panel) ifelse(grepl("^S?[0-9]+[A-Z]$", panel), paste0("Figure", panel), panel)
+
 manuscript_panel_pdf <- function(filename, width, height, bg) {
   if (capabilities("aqua")) {
     grDevices::quartz(type = "pdf", file = filename, width = width, height = height,
@@ -309,7 +312,7 @@ msp_p_markdown <- function(p) vapply(p, function(x) {
 
 # Facet strips as plain centred text, without the theme_classic box. strip.clip is turned off with the
 # box: ggplot2 clips strip text to the strip's own viewport, which is only as wide as its panel, so a
-# title one character wider than its panel loses that character - S23B and S21C each lost the closing
+# title one character wider than its panel loses that character - S15C and S15B each lost the closing
 # bracket of "Zonation, female (log2 PC / PP)" into the box rule. A strip with no box
 # has nothing to clip to, and the overhang falls in the gap between panels.
 msp_plain_strips <- function(size = 7, face = "plain") {
@@ -326,7 +329,7 @@ msp_require <- function(data, columns, key = NULL) {
 # Printed width of a label in points, measured on the device that draws the panel, so that a schematic's
 # layout is checked against the real Arial metrics rather than against an estimate. Every assertion that
 # a label still fits its box goes through this, and a longer name then fails the build instead of running
-# over its neighbour in the artwork. Used by the two design schematics, figure_s10_design_schematics.R
+# over its neighbour in the artwork. Used by the two design schematics, pnpla3_and_lipid_treatment_design_schematics.R
 # and figure_1i_design_schematic.R, which place every element in absolute page points.
 msp_width_pt <- function(label, size, face = "plain") {
   file <- tempfile(fileext = ".pdf")
@@ -345,7 +348,7 @@ msp_panel <- function(plot, data, width, height, bg = "white") {
 
 # The repulsion is seeded (706), so a panel's labels land in the same places on every run. padding is
 # ggrepel's box.padding, the clear space it keeps around each label: a caller raises it for a panel whose
-# labels ggrepel settles on top of each other at the default. See Figure S1D in saved_panels_lipids.R.
+# labels ggrepel settles on top of each other at the default. See Figure S1E in saved_panels_lipids.R.
 msp_labels <- function(data, mapping, size = 6.5, colour = NULL, italic = FALSE, padding = .18) {
   args <- list(data = data, mapping = mapping, family = manuscript_panel_font, size = size / ggplot2::.pt,
     fontface = if (italic) "italic" else "plain", seed = 706, max.overlaps = Inf, max.iter = 6000L,

@@ -19,5 +19,5 @@ Each `raw/<mode>/` folder holds `RawData/RawData_curated_raw.txt`,
 (facility plots, per-contrast statistics) is not needed by any workflow. The raw
 spectra are to be deposited at MetaboLights with the other bulk lipidomics.
 
-Used by Workflow 19 for S22C (negative-ion small molecules). The
+Used by Workflow 19 for S16D (negative-ion small molecules). The
 `--sorted-metabolites` option still accepts the original tar file.

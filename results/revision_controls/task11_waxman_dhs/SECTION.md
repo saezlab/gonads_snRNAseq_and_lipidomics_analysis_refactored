@@ -14,7 +14,7 @@ Every number below is read from `all_statistics.csv`, `enrichment_tests.csv`,
 
 The manuscript reports a gonadal-sex-biased hepatocyte programme and a
 sex-polarised zonation programme, and everywhere it reaches for mechanism it
-reaches for published whole-liver **AR / ESR1 cistromes** (Figure S7E). The
+reaches for published whole-liver **AR / ESR1 cistromes** (Figure S6D). The
 reviewer is right that this is the weaker of the two available mechanisms: the
 best-characterised driver of mouse liver sex bias is the **sex difference in the
 plasma growth hormone secretion pattern** — pulsatile in males, near-continuous in
@@ -62,16 +62,16 @@ assembly.
 | our gene models | GENCODE vM23 | **mm10 (GRCm38)** |
 
 The liftOver chain is a **tracked** repository resource, already used for Figure
-S7E, so nothing was improvised and nothing had to be restricted for want of one.
+S6D, so nothing was improvised and nothing had to be restricted for want of one.
 **70,210 of 70,211 DHS lifted (100.00%)**; the one that did not was dropped, not
 guessed.
 
-## The rule — one rule, taken unchanged from Figure S7E
+## The rule — one rule, taken unchanged from Figure S6D
 
 > A gene carries a site if any peak overlaps its GENCODE vM23 locus (all loci with
 > that `gene_name`) extended by **10 kb** on both sides.
 
-This is deliberately not a new rule. It is the rule Figure S7E uses for AR and
+This is deliberately not a new rule. It is the rule Figure S6D uses for AR and
 ERα, which is what makes the head-to-head below a fair one: same universe, same
 windows, same chain, same test — only the peak set changes. 108,356 unique
 (gene, DHS) pairs over 27,384 symbols.
@@ -215,11 +215,11 @@ has no ceiling, agrees with non-overlapping intervals.
 
 **Two things about this table must be said plainly.**
 
-1. **Our AR and ERα recomputation reproduces Figure S7E exactly** — 1,137 of 4,042
+1. **Our AR and ERα recomputation reproduces Figure S6D exactly** — 1,137 of 4,042
    sex-biased genes with an AR site (28.1%), p = 6.7 × 10⁻²⁴; 2,314 (57.2%) with an
    ERα site, p = 3.5 × 10⁻⁵¹ — identical counts and p-values to the note in
    `scripts/figures/figure_s7.R`. The **fold** differs (1.37 here vs 1.27 there,
-   and 1.30 vs 1.23) purely by definition: Figure S7E divides by the rate in *all*
+   and 1.30 vs 1.23) purely by definition: Figure S6D divides by the rate in *all*
    matched genes, this workflow divides by the rate in the *complement*. Both are
    right; they are not the same quantity. Per the house rule, the computation is
    reported and the difference flagged rather than reconciled by assertion.
@@ -295,7 +295,7 @@ say that the GH-pulse-responsive fraction is what carries it.
   carry no within-condition replicate error; their intervals come from the spread
   across genes only.
 * A ±10 kb window will miss distal enhancer–promoter pairs. It was kept because
-  Figure S7E uses it.
+  Figure S6D uses it.
 * The zonation specificity control is not clean (ρ = 0.039 for a sex-free zonation
   axis), so part of the zonation association may be a property of zonated loci.
 

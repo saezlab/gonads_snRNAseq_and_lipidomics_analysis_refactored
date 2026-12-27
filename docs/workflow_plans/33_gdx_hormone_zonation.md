@@ -1,7 +1,7 @@
 # Workflow 33 · Hormone replacement, sex-biased zonation and the gonadal programme
 
 The hormone replacement arm of the gonadectomy cohort (csb177, 38 mice in eight
-groups) reached the manuscript only as Figure S8C–D and Table S10: whole-hepatocyte
+groups) reached the manuscript only as Figure S5C–D and Table S10: whole-hepatocyte
 genes and whole-liver lipids. Its **zone-resolved** profiles were written by
 [Workflow 00c](00c_gdx_zonation_preprocessing.md) as
 `gdx_zonation_pseudobulks_score_8group.rds` and, until 17 December 2026, were read
@@ -33,7 +33,7 @@ for the other.
   `voom` with `duplicateCorrelation` blocking on mouse (consensus 0.673), iterated
   once. 14,149 genes. Contrasts are differences of (pericentral − periportal)
   between groups, so a gene scores only if its *zonation* differs.
-- **Restoration statistic**, as Figure S8C–D: over the genes with sex-biased
+- **Restoration statistic**, as Figure S5C–D: over the genes with sex-biased
   zonation in the shams (FDR < 0.05), the Spearman ρ between each contrast's t and
   the sham zonation sex t, the percentage moving towards the male pattern, and the
   slope of the contrast logFC on the sham sex logFC (the fraction of the axis
@@ -131,7 +131,7 @@ the zonation restoration above.
   zonation equivalent of 1C and 2D"), then cut them to one: "delete 5I. think about how to make 5G
   and 5H less redundant (same X axis....)", "could we rotate the plots and stack them, such that
   there is a single right axis (FCG) and two bottom axes (GDX and GDX+T)", "and then put them in one
-  panel G". The panel is now **Figure S8F**: two scatters side by side, the FCG sex x zone
+  panel G". The panel is now **Figure S17E**: two scatters side by side, the FCG sex x zone
   interaction as one vertical axis and a zonation axis under each, GDX on the left and GDX + T on
   the right. `hz_side()` prepares one scatter and `hz_scatter()` puts the pair on a page.
 - Four further changes the same evening, after James saw it ("5g definitely going in right
@@ -156,7 +156,7 @@ the zonation restoration above.
   2%. The y title keeps its one line: 128.7 pt against an axis of about 138 pt.
 - The restoration summary that was 5G, then 5I, is **no longer a panel**. Its numbers stay in
   `zonation_restoration.csv` and Table S10c, and the same restoration statistic is drawn for the
-  whole-hepatocyte and lipid arms in Figures S8C-D.
+  whole-hepatocyte and lipid arms in Figures S5C-D.
 - The two sides share the FCG scale, which is one per-gene value from the FCG cohort, but they do
   **not** share a gene set: 153 of the Figure 5 genes are testable in the rule-B vehicle fit and 160
   in the rule-A hormone fit. `hz_fig5()` is therefore run twice, the per-gene tables stay apart
@@ -175,7 +175,7 @@ the zonation restoration above.
 - `hz_fig5`, `hz_amplitude` and `hz_programme` are hormone questions and stay on
   the 38-mouse fit entirely, including their `zon_m_gdx` and `zon_f_gdx` rows,
   which are therefore **not** the `zonation_restoration.csv` numbers. Only that table carries the
-  rule-B values; Figure S8F's left-hand scatter reads its own `hz_fig5()` run on the vehicle fit,
+  rule-B values; Figure S17E's left-hand scatter reads its own `hz_fig5()` run on the vehicle fit,
   published as `fig5_zonation_genes_vehicle.csv`.
 - `HZ_REGRESSION` holds this run's own values, not values the documents cite. If the
   fit changes, update it, this plan and `docs/corrections/` together.
@@ -197,6 +197,6 @@ sham sex-biased genes; the other ten tables are byte-identical to the 17 Decembe
 `fig5_zonation_genes.csv`, `fig5_zonation_genes_vehicle.csv`,
 `hormone_zonation_statistics.csv`, `hormone_zonation_regression_values.csv`,
 `programme_factor1.csv`, `programme_tf_activity.csv`, `programme_tf_scores.csv`;
-plus `panels/Figure6G.pdf`, `panels/FigureS8E.pdf`,
+plus `panels/Figure6G.pdf`, `panels/FigureS5E.pdf`,
 `input_provenance.csv` and `session_info.txt`. The 17 December 2026 run is published
 at `results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/`.

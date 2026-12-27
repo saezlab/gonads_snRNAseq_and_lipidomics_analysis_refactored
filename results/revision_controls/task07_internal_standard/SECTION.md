@@ -24,8 +24,8 @@ per-cohort standard roster and its quality is `internal_standards.csv`.
 | **FCG — Figures 1–5, incl. Figure 1D** | `data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv`, and the cleaned matrix Workflow 03 reads | **0** | — | — |
 | CF453 / WDSD — Figure 6 | `data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv` | 14 | 1,129 | 28 |
 | Cyp2c38 KO in vivo — Figure 3 | `data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv` | 16 | 1,237 | 32 |
-| XX vs XO — Figure S2 | `data/metabolomics/xx_vs_xo_20260619/…_{pos,neg}/Normalized_TIC/` | 18 | 881 | 24 |
-| Sorted hepatocytes Exp1 — S20 | `…/spatial_sorting/20261106_…/{pos,neg}/` | 20 | 914 | 20 |
+| XX vs XO — Figure S1 | `data/metabolomics/xx_vs_xo_20260619/…_{pos,neg}/Normalized_TIC/` | 18 | 881 | 24 |
+| Sorted hepatocytes Exp1 — S16D–F | `…/spatial_sorting/20261106_…/{pos,neg}/` | 20 | 914 | 20 |
 | Enzyme knockdown Exp2 — in vitro | `…/enzyme_knockdown/20261111_…/{pos,neg}/` | 14 | 890 | 24 |
 | Lipid treatment Exp3 — in vitro | `…/lipid_treatment/20261113_…/{pos,neg}/` | 18 | 835 | 28 |
 | GDX vehicle arms | `data/metabolomics/lipidomics_gdxhr.csv` | 3 | 1,138 | 22 |
@@ -129,7 +129,7 @@ Primary arm: `IS_global` (one median-of-standards offset per sample **per ion mo
 | Lipid treatment Exp3 | 0.891 | 1.00 | 0 | **no** |
 | Enzyme knockdown Exp2 | 0.941 | 1.00 | 0 | yes |
 | Sorted hepatocytes Exp1 | 0.970 | 1.00 | 0 | yes |
-| XX vs XO (Figure S2) | 0.982 | 1.00 | 0 | yes |
+| XX vs XO (Figure S1) | 0.982 | 1.00 | 0 | yes |
 | GDX vehicle (3 standards) | 0.915 | 1.00 | 0 | yes |
 
 **Three of seven cohorts fail the rule in the primary arm. That is reported as a

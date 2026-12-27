@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Figures 7F, 7H, 7I, 7J, 7K, S25C and S25D: do sex differences grow or shrink on Western diet, in which lipid classes,
+# Figures 7F, 7H, 7I, 7J, 7K, S19B and S19C: do sex differences grow or shrink on Western diet, in which lipid classes,
 # sphingolipid chain lengths and enzymes of Figure 3, and does body weight explain them?
 #
 # 7F. Genes and lipids that are gonadal sex-biased in the FCG cohort (BH q <= 0.05), measured in CF453: the mean
@@ -13,18 +13,18 @@
 #   periportal zone. Lipids: log2 abundance, whole liver and not zone-resolved. The whole-hepatocyte gene
 #   measurement is in main.csv for the text and is not drawn.
 # Text only. Lipids that differ between the sexes on each diet (Workflow 15 contrasts sex_SD and sex_WD, q <= 0.05).
-# S25D. Mean male-minus-female log2 difference of every lipid in a class, on each diet, for the Figure 1 classes with at
+# S19C. Mean male-minus-female log2 difference of every lipid in a class, on each diet, for the Figure 1 classes with at
 #   least five species in CF453 (scripts/core/lipid_classes.R). All lipids count, not only those with a sex bias in FCG.
 #   BH over the classes shown.
 # Tests: diet x sex term of lm(mean per mouse ~ sex * diet), as for the phenotypes in 7B and 7C. Freedman-Lane
 #   permutation p values (residuals of the additive model) are saved beside them. Shuffling the diet labels themselves
 #   is not valid here: it also shuffles the diet effect that both sexes share, which makes the test too conservative.
 # Intervals: 95% percentile bootstrap over mice within sex and diet.
-# S25C. The Workflow 14 lipid model with body weight added. Body weight is partly a result of the diet, so this is a
+# S19B. The Workflow 14 lipid model with body weight added. Body weight is partly a result of the diet, so this is a
 #   sensitivity check and not a better estimate.
-# 7H. The N-acyl chain axis of Figures 4H and S12C on each diet: median limma t (Workflow 15 contrasts sex_SD and
+# 7H. The N-acyl chain axis of Figures 4H and S7C on each diet: median limma t (Workflow 15 contrasts sex_SD and
 #   sex_WD) of the chain-resolved sphingolipids of each N-acyl chain length (scripts/core/n_acyl_chain.R; lengths with
-#   at least three species). The test is the one of S25D with the species of a chain length in place of the lipids
+#   at least three species). The test is the one of S19C with the species of a chain length in place of the lipids
 #   of a class: mean male-minus-female log2 difference on each diet and its diet x sex term, BH over the chain lengths.
 #   The C16 ceramides and the C16 sphingomyelins are also tested on their own; they are not part of that BH family.
 # 7I, 7J. Cers6 and Scd1 in the Workflow 14 gene model (scripts/core/cf453_standalone.R::cf6_models: natural-log
@@ -149,7 +149,7 @@ sbd_classes <- function(lipid, lipid_class, order, male, western, interaction_q)
 
 # N-acyl chain lengths. sd, wd and interaction are the Workflow 15 contrasts sex_SD, sex_WD and sex_diet in the row
 # order of lipid; all three are male minus female, and sex_diet is sex_WD minus sex_SD. saved is the table behind
-# Figure S12C, which holds the standard-diet curve of this cohort and the FCG curve.
+# Figure S7C, which holds the standard-diet curve of this cohort and the FCG curve.
 sbd_chain_lengths <- function(lipid, sd, wd, interaction, male, western, saved) {
   carbons <- n_acyl_carbons(sd$lipid_label)
   chain <- n_acyl_lengths(carbons)
@@ -159,7 +159,7 @@ sbd_chain_lengths <- function(lipid, sd, wd, interaction, male, western, saved) 
   rownames(axis) <- NULL
   drawn <- saved[saved$cohort == "CF453", ]
   mine <- axis[axis$contrast == "sex_SD", ]
-  stopifnot("The standard-diet chain axis differs from the one saved for Figure S12C" =
+  stopifnot("The standard-diet chain axis differs from the one saved for Figure S7C" =
     identical(as.integer(drawn$C), mine$C) && identical(as.integer(drawn$n), mine$n) &&
     max(abs(drawn$median_t - mine$median_t)) < 1e-8)
   fcg <- saved[saved$cohort == "FCG", ]
@@ -653,7 +653,7 @@ sbd_panel_s19c <- function(result) {
     ggplot2::geom_abline(linetype = "dashed", linewidth = .22, colour = "grey55") +
     ggplot2::geom_point(ggplot2::aes(fill = kept), shape = 21, size = 1.3, stroke = .2) +
     ggplot2::scale_fill_manual(values = c("black", "grey80"), name = NULL) +
-    # Typographic minus, as in 7F and S25D.
+    # Typographic minus, as in 7F and S19C.
     ggplot2::scale_x_continuous(labels = scales::label_number(style_negative = "minus")) +
     ggplot2::scale_y_continuous(labels = scales::label_number(style_negative = "minus")) +
     ggplot2::coord_fixed(xlim = c(-limit, limit), ylim = c(-limit, limit)) +
@@ -663,8 +663,8 @@ sbd_panel_s19c <- function(result) {
       legend.box.spacing = grid::unit(1, "mm"), legend.key.spacing.y = grid::unit(.3, "mm"))
 }
 
-# 7H in the form of Figures 4H and S12C: median t of the species of each N-acyl chain length, red where the species
-# are higher in females and blue where they are higher in males; SD filled and WD open, as in S25D. Stars mark the
+# 7H in the form of Figures 4H and S7C: median t of the species of each N-acyl chain length, red where the species
+# are higher in females and blue where they are higher in males; SD filled and WD open, as in S19C. Stars mark the
 # chain lengths whose mean sex difference changes with diet (diet x sex term, BH q <= 0.05 over the chain lengths).
 # The key stands on one line over the curves and shows the line with the circle. Nothing else is written in the
 # panel: which chain lengths matter is read off the axis and from the stars.
@@ -802,14 +802,14 @@ sbd_run <- function(args = commandArgs(TRUE)) {
   draw(sbd_panel_enzyme(result, "Cers6", SBD_CERS6_PAGE), "Figure7I", SBD_CERS6_PAGE)
   draw(sbd_panel_enzyme(result, "Scd1", SBD_SCD1_PAGE), "Figure7J", SBD_SCD1_PAGE)
   draw(sbd_panel_scd1_lipids(result), "Figure7K", SBD_SCD1_LIPIDS_PAGE)
-  manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS25D"), 101, 46)
-  manuscript_panel_graphics(sbd_panel_s19c(result), file.path(output, "panels/FigureS25C"), 62, 70)
+  manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS19C"), 101, 46)
+  manuscript_panel_graphics(sbd_panel_s19c(result), file.path(output, "panels/FigureS19B"), 62, 70)
   # analysis_current() and analysis_path() resolve to absolute paths; record them relative to the
   # repository root so the promoted manifest does not carry this checkout's location.
   utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256"))),
     file.path(output, "input_sha256.csv"), row.names = FALSE)
-  message("Wrote Figures 7F, 7H, 7I, 7J, 7K, S25C, S25D and their tables to ", output)
+  message("Wrote Figures 7F, 7H, 7I, 7J, 7K, S19B, S19C and their tables to ", output)
   invisible(result)
 }
 

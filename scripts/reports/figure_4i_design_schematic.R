@@ -20,7 +20,7 @@
 # recomputed and asserted on every run, and are kept in the panel's source data; they are simply not
 # drawn, and the legend is where they belong. What was the one
 # thing the panel was missing and the one thing the repository can supply, so each cell now carries its
-# own n, as the sibling panel Figure S10B does.
+# own n, as the sibling panel pnpla3_hetko_design does.
 #
 # GEOMETRY, measured from FCGL_Fig3.ai (24 December 2026). The artwork is a PDF whose page is the
 # artboard, so the Illustrator positions are the page's own and every coordinate below is an artboard
@@ -52,11 +52,11 @@ setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",
 source("scripts/config/plotting_themes.R")
 source("scripts/reports/manuscript_panel_io.R")       # msp_width_pt, manuscript_panel_graphics, msp_require
 source("scripts/reports/saved_panels_networks.R")     # msp_artboard_panel, msp_text_pt, msp_arrow_pt
-# FEMALE, MALE, s10_liver() and s10_rect(). Figure S10B already redraws the paper's liver icon (itself
+# FEMALE, MALE, s10_liver() and s10_rect(). pnpla3_hetko_design already redraws the paper's liver icon (itself
 # copied from sdp_shapes in scripts/reports/cf453_study_design_panel.R, which ends in its own run call
 # and cannot be sourced); that file guards its own run behind sys.nframe(), so it can be sourced and the
 # liver stays in one place rather than being copied a third time.
-source("scripts/reports/figure_s10_design_schematics.R")
+source("scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R")
 
 FIG3I_TITLE_PT <- 9             # "Cyp2c38 hetKO", measured in FCGL_Fig3.ai
 FIG3I_READOUT_PT <- 8           # "lipidomics", "proteomics"

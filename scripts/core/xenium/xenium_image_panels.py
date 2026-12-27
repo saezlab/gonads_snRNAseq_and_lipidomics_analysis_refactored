@@ -1,4 +1,4 @@
-"""Xenium image panels: Figures S18C, S18D and S24B.
+"""Xenium image panels: Figures S13C, S13D and S17B.
 
 Places Xenium Explorer exports; nothing is drawn by hand. All exports show one run
 (BioImage Archive S-BIAD3448, slide 0018188, Region_1).
@@ -13,9 +13,9 @@ Scale: the scale bar Xenium Explorer burned into each export, measured in pixels
 (panel_data/export_registration.csv) and confirmed by registering the export on the bundle.
 Sex: the slide position of the export, with Xist-positive hepatocytes counted in that core.
 Image changes, each applied to every pixel of both compared tiles:
-  S18C  inverted (255 - value), so transcripts are black on white, as in the first submission
-  S18D  none
-  S24B  none
+  S13C  inverted (255 - value), so transcripts are black on white, as in the first submission
+  S13D  none
+  S17B  none
 """
 import sys
 from pathlib import Path
@@ -109,7 +109,7 @@ def lumens(names, field, seeds):
         out[name] = p
         a, b = p[:, 0], p[:, 1]
         area = 0.5 * abs(np.dot(a[:-1], b[1:]) - np.dot(a[1:], b[:-1]))
-        LOG.append({"panel": "S18C", "vessel": name, "centre_x_um": round(a.mean(), 1), "centre_y_um": round(b.mean(), 1),
+        LOG.append({"panel": "S13C", "vessel": name, "centre_x_um": round(a.mean(), 1), "centre_y_um": round(b.mean(), 1),
                     "width_um": round(np.ptp(a), 1), "height_um": round(np.ptp(b), 1), "area_um2": round(area)})
     return out
 
@@ -119,17 +119,17 @@ LOG = []
 
 
 def save(fig, name):
-    folder = OUT / name[:-1]                 # FigureS18C goes to FigureS18/
+    folder = OUT / name[:-1]                 # FigureS13C goes to FigureS13/
     folder.mkdir(parents=True, exist_ok=True)
     fig.savefig(folder / f"{name}.pdf")
     plt.close(fig)
 
 
-# ---- S18C: Cyp2f2 and Cyp2e1 in one field of a female core ------------------------------------
-def s18c():
+# ---- S13C: Cyp2f2 and Cyp2e1 in one field of a female core ------------------------------------
+def s13c():
     field = (9058.0, 1348.0, 340.0, 204.0)
     tiles = {"Cyp2f2": "20260414/female_cyp2f2", "Cyp2e1": "20260414/female_cyp2e1"}
-    veins = lumens(list(tiles.values()), field, {"PT": S18C_PT, "CV": S18C_CV})
+    veins = lumens(list(tiles.values()), field, {"PT": S13C_PT, "CV": S13C_CV})
     w, h, left, gap = 60.0, 36.0, 4.5, 2.0
     fig, tile, text = page(left + w + 0.3, 2 * h + gap + 0.6)
     for i, (gene, name) in enumerate(tiles.items()):
@@ -139,30 +139,31 @@ def s18c():
         for lab, p in veins.items():
             ax.plot(p[:, 0], p[:, 1], color="white", lw=2.8)      # halo, so the dashes read against dense dots
             ax.plot(p[:, 0], p[:, 1], color="black", lw=1.0, ls=(0, (2.6, 1.4)))
-            ax.text(*S18C_LABEL[lab], lab, ha="center", va="center", fontsize=7)
+            ax.text(*S13C_LABEL[lab], lab, ha="center", va="center", fontsize=7)
         ax.add_patch(Rectangle((field[0], field[1] + field[3] - 16), 62, 16, fc="white", ec="none", zorder=2.3))
         for sp in ax.spines.values():
             sp.set_zorder(6)
         scale_bar(ax, field, 50, "black", left=True, mm_per_um=w / field[2])
         text(1.9, y + h / 2, gene, rotation=90, ha="center", va="center", fontsize=8, fontstyle="italic", fontweight="bold")
-    save(fig, "FigureS18C")
+    save(fig, "FigureS13C")
 
 
-S18C_PT, S18C_CV = (9084.0, 1408.0), (9331.0, 1526.0)   # any point inside each lumen
-S18C_LABEL = {"PT": (9089.5, 1377.0), "CV": (9326.5, 1521.5)}
+S13C_PT, S13C_CV = (9084.0, 1408.0), (9331.0, 1526.0)   # any point inside each lumen
+S13C_LABEL = {"PT": (9089.5, 1377.0), "CV": (9326.5, 1521.5)}
 
 
-# ---- S18D: segmentation in a pericentral and a periportal field of the same female core ---------
-def s18d():
-    cells = pd.read_csv(DATA / "s18d_cells.csv.gz")
+# ---- S13D: segmentation in a pericentral and a periportal field of the same female core ---------
+def s13d():
+    cells = pd.read_csv(DATA / "s13d_cells.csv.gz")
     w_um, h_um, w, gap = 240.0, 150.0, 72.0, 5.5
     h = w * h_um / w_um
     fig, tile, text = page(w + 0.6, 2 * h + gap + 9.0)
-    text(0.3, 2.2, "Pericentral hepatocytes", color="#c25a80", fontsize=7, fontweight="bold", va="center")
+    # The panel letter stands in the top left corner, so the first name starts after it.
+    text(5.0, 2.2, "Pericentral hepatocytes", color="#c25a80", fontsize=7, fontweight="bold", va="center")
     text(w + 0.3, 2.2, "Periportal hepatocytes", color="#a67c10", fontsize=7, fontweight="bold", va="center", ha="right")
     for i, (name, title) in enumerate((("20260315/fpc_dapi", "Pericentral region"), ("20260315/fpp_dapi", "Periportal region"))):
         r = REG.loc[name]
-        field = (r.x0_um + S18D_OFFSET[name][0], r.y0_um + S18D_OFFSET[name][1], w_um, h_um)
+        field = (r.x0_um + S13D_OFFSET[name][0], r.y0_um + S13D_OFFSET[name][1], w_um, h_um)
         y = 8.7 + i * (h + gap)
         ax = tile(0.3, y, w, h)
         show(ax, crop(name, *field), *field)
@@ -175,16 +176,16 @@ def s18d():
         text(0.3 + w / 2, y - 1.6, title, ha="center", va="center", fontsize=7)
         c = d.groupby("cell_id").agg(x=("vertex_x", "mean"), y=("vertex_y", "mean"), k=("cell_type", "first"))
         c = c[c.x.between(field[0], field[0] + w_um) & c.y.between(field[1], field[1] + h_um)]
-        LOG.append({"panel": "S18D", "tile": title, "x_um": field[0], "y_um": field[1], "cells": len(c),
+        LOG.append({"panel": "S13D", "tile": title, "x_um": field[0], "y_um": field[1], "cells": len(c),
                     **c.k.value_counts().to_dict()})
-    save(fig, "FigureS18D")
+    save(fig, "FigureS13D")
 
 
-S18D_OFFSET = {"20260315/fpc_dapi": (103.0, 45.0), "20260315/fpp_dapi": (103.0, 45.0)}
+S13D_OFFSET = {"20260315/fpc_dapi": (103.0, 45.0), "20260315/fpp_dapi": (103.0, 45.0)}
 
 
-# ---- S24B: Cyp2f2 and Aox3 density in a male and a female core -----------------------------------
-def s24b():
+# ---- S17B: Cyp2f2 and Aox3 density in a male and a female core -----------------------------------
+def s17b():
     fields = {"male": (2344.0, 1236.0, 1131.0, 1580.0), "female": (8312.0, 1236.0, 1131.0, 1580.0)}
     # transcripts per 10 x 10 um bin at the two ends of the colour scale; see data/Xenium/image_panels/README.md
     genes = {"Cyp2f2": (1, 55), "Aox3": (1, 22)}
@@ -213,7 +214,7 @@ def s24b():
         ax.imshow(np.array(steps, dtype=np.uint8)[::-1, None], aspect="auto", extent=(0, 1, 0, 1))
         for v, s, va in ((0, f"≤{lo}", "center"), (1, f"≥{hi}", "center")):
             ax.text(1.35, v, s, ha="left", va=va, fontsize=7)
-    save(fig, "FigureS24B")
+    save(fig, "FigureS17B")
 
 
 def flat_colours(img):
@@ -227,7 +228,7 @@ def flat_colours(img):
 
 
 OUT.mkdir(parents=True, exist_ok=True)
-for draw in (s18c, s18d, s24b):
+for draw in (s13c, s13d, s17b):
     draw()
 pd.DataFrame(LOG).to_csv(LOG_FILE, index=False)
 print(pd.DataFrame(LOG).to_string())

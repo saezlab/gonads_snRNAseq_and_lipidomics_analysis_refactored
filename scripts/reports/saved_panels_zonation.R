@@ -321,7 +321,7 @@ msp_zonal_boxes <- function(io, paths) {
 }
 
 msp_zonal_heatmap <- function(panel, io, paths) {
-  markers <- panel == "S19C"
+  markers <- panel == "S14C"
   if (markers) {
     def <- io$csv("data/RNA/zonation/current/Zonation_Genes.csv")
     names(def)[1:2] <- c("gene", "set")
@@ -388,5 +388,5 @@ msp_zonation <- function(panel, io, paths) {
   switch(panel,
     `5C` = msp_zone_scatter(panel, io, paths), `6A` = msp_zone_scatter(panel, io, paths),
     `6B` = msp_zone_counts(io, paths), `6C` = msp_zone_classes(io, paths), `6D` = msp_zonal_boxes(io, paths),
-    S19C = msp_zonal_heatmap(panel, io, paths), S20B = msp_zonal_heatmap(panel, io, paths), S24A = msp_zone_threshold(io, paths))
+    S14C = msp_zonal_heatmap(panel, io, paths), S14F = msp_zonal_heatmap(panel, io, paths), S17A = msp_zone_threshold(io, paths))
 }

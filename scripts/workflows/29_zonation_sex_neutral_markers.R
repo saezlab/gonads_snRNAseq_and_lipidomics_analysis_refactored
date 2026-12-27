@@ -31,7 +31,7 @@
 # (2.7 GB, not in the repository). Heavy: ~20 min, ~40 GB RAM, serial batches.
 # See docs/workflow_plans/29_zonation_sex_neutral_markers.md.
 #
-# Second step: --chromosomal-sex (Figure S19D)
+# Second step: --chromosomal-sex (chromosomal_sex_zone_share)
 #   Figure 5A reports the pericentral shift against gonadal sex only. In a Four Core
 #   Genotypes cohort the same composition can be read against chromosomal sex, and until
 #   24 December 2026 no such test was saved anywhere in the repository. This step tests it,
@@ -55,7 +55,7 @@
 #   the effect each contrast could have found at 80% power, and the confidence interval says
 #   what the data exclude. Rerun this step after any rerun of the heavy step above.
 #
-# Third step: --nuclear-ploidy (Figure S19E)
+# Third step: --nuclear-ploidy (Figure S14D)
 #   Figure 5A counts nuclei. Goldfarb et al. 2022 point out that binucleated hepatocytes are
 #   more common in female liver and would be counted twice, so a female excess of pericentral
 #   nuclei could reflect ploidy rather than zonation. That needs 2n nuclei to be the more
@@ -104,7 +104,7 @@ ZN_METRICS <- c(pc_all = "Pericentral fraction of all hepatocyte nuclei",
   pp_all = "Periportal fraction of all hepatocyte nuclei",
   pc_assigned = "Pericentral fraction of assigned nuclei",
   assignable = "Assignable fraction of hepatocyte nuclei")
-# Drawn in Figure S19D: the measure Figure 5A leads with, under the published score and
+# Drawn in chromosomal_sex_zone_share: the measure Figure 5A leads with, under the published score and
 # under the primary sex-neutral score. The rest stay in the table.
 ZN_PANEL_METRIC <- "pc_all"
 ZN_PANEL_SCORES <- c(published30 = "Published markers (Figure 5A)",
@@ -164,7 +164,7 @@ zn_summary <- function(pm, label) {
     p_pc_assigned = w(pm$pc_assigned))
 }
 
-# ---------------------------------------------------------------- chromosomal sex (S19D)
+# ---------------------------------------------------------------- chromosomal sex (chromosomal_sex_zone_share)
 
 # The per-mouse composition with the allosome of each mouse, as the factorial fit needs it.
 zn_allosome <- function(pm) {
@@ -272,7 +272,7 @@ zn_cell_means <- function(pm) {
 # Plain, plotmath-free p for an in-panel bracket, as the repository writes it elsewhere.
 zn_p_label <- function(p) if (p < .001) "p < 0.001" else sprintf("p = %.3f", p)
 
-# Figure S19D. Four Core Genotypes on the x axis, grouped by chromosome so that the two
+# chromosomal_sex_zone_share. Four Core Genotypes on the x axis, grouped by chromosome so that the two
 # contiguous pairs are the gonadal comparison and the two halves are the chromosomal one;
 # every mouse is a point, the bar is the group mean the model compares, and each bracket spans
 # exactly the contrast whose p it carries. Gonadal colour only: position carries chromosome.
@@ -383,19 +383,19 @@ run_zonation_chromosomal_sex <- function(args) {
   w(means, "chromosomal_sex_cell_means.csv")
   w(pm[, c("score", "mouse", "group", "gonadal_type", "allosome_type", "n_nuclei", "n_pc", "n_pp",
     "n_assigned", names(ZN_METRICS))], "chromosomal_sex_per_mouse.csv")
-  # 148 x 54 mm: the width Figure S19's other panels use, and the least height that still reads,
+  # 148 x 54 mm: the width the figure's other panels use, and the least height that still reads,
   # because this panel is the fourth on a page that is already the tallest in the supplement.
-  manuscript_panel_graphics(panel, file.path(staging, "panels", "FigureS19D"), 148, 54)
+  manuscript_panel_graphics(panel, file.path(staging, "panels", "chromosomal_sex_zone_share"), 148, 54)
   paths <- c(ZN_COMPOSITION, ZN_RESCORE, ZN_METADATA)
   utils::write.csv(data.frame(path = paths,
     sha256 = vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),
     file.path(staging, "input_provenance.csv"), row.names = FALSE)
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staging, "session_info.txt"))
   if (file.exists(output) || !file.rename(staging, output)) stop("Could not publish to fresh directory: ", output)
-  message("Wrote the chromosomal-sex composition tests and Figure S19D to ", output)
+  message("Wrote the chromosomal-sex composition tests and chromosomal_sex_zone_share to ", output)
 }
 
-# ---------------------------------------------------------------- nuclear ploidy (S19E)
+# ---------------------------------------------------------------- nuclear ploidy (S14D)
 
 # Per-animal composition from per-nucleus calls, in the columns zn_composition() uses.
 zn_ploidy_composition <- function(mouse, sex, fraction, call) {
@@ -544,7 +544,7 @@ zn_composition_needed <- function(tests) {
   }))
 }
 
-# Figure S19E. Pericentral and periportal share of the zone-assigned nuclei, each animal's 2n and
+# Figure S14D. Pericentral and periportal share of the zone-assigned nuclei, each animal's 2n and
 # 4n nuclei joined by a line. Points are animals, bars the means the paired test compares. The two
 # halves mirror each other because the shares add up to 100%, so they carry the same p.
 zn_ploidy_panel <- function(sorted, tests) {
@@ -570,8 +570,8 @@ zn_ploidy_panel <- function(sorted, tests) {
   key <- data.frame(facet = brackets$facet[1L], label = c("Female", "Male"), y = c(33, 26.5),
     colour = unname(colours[c("female", "male")]))
   # The corner that holds the colour key is empty, and every point is inside the axis.
-  stopifnot("A point of Figure S19E is outside its axis" = min(d$value) > 20 && max(d$value) < 80,
-    "A point of Figure S19E is under the colour key" =
+  stopifnot("A point of Figure S14D is outside its axis" = min(d$value) > 20 && max(d$value) < 80,
+    "A point of Figure S14D is under the colour key" =
       min(d$value[d$facet == "Pericentral" & d$x > 1.5]) > 45)
   ggplot2::ggplot(d, ggplot2::aes(x, value)) +
     ggplot2::geom_hline(yintercept = 50, linetype = "dashed", linewidth = msp_linewidth(.2), colour = "grey60") +
@@ -650,14 +650,14 @@ run_zonation_nuclear_ploidy <- function(args) {
   w(needed, "nuclear_ploidy_composition_needed.csv")
   w(glul, "nuclear_ploidy_glul_per_mouse.csv")
   w(glul_tests, "nuclear_ploidy_glul.csv")
-  # 50 x 54 mm: fills the row that Figure S19D (148 x 54 mm) leaves open, so the page keeps its height.
-  manuscript_panel_graphics(panel, file.path(staging, "panels", "FigureS19E"), 50, 54)
+  # 50 x 54 mm: fills the row that S14C leaves open, so the page keeps its height.
+  manuscript_panel_graphics(panel, file.path(staging, "panels", "FigureS14D"), 50, 54)
   utils::write.csv(data.frame(path = paths,
     sha256 = vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),
     file.path(staging, "input_provenance.csv"), row.names = FALSE)
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staging, "session_info.txt"))
   if (file.exists(output) || !file.rename(staging, output)) stop("Could not publish to fresh directory: ", output)
-  message("Wrote the nuclear ploidy tests and Figure S19E to ", output)
+  message("Wrote the nuclear ploidy tests and Figure S14D to ", output)
 }
 
 run_zonation_sex_neutral <- function(args = commandArgs(TRUE)) {

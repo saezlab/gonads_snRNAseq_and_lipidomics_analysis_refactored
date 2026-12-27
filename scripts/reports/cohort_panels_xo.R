@@ -151,7 +151,7 @@ xo_cohort_panels <- function(input, panels, overrides = character()) {
   panel <- xo_lipid_panel(table, tic)
   message("TIC XO comparison: ", panel$data$summary$n_tested, " tested lipids; ",
     panel$data$summary$n_matched, " matched to the FCG chromosome contrast.")
-  list(panels = list(S2B = panel), tables = list(TableS5 = table[order(table$P.Value), ]),
+  list(panels = list(S1C = panel), tables = list(TableS5 = table[order(table$P.Value), ]),
     provenance = provenance, panel_inputs = data.frame(panel = panels, input = names(paths), path = unname(paths)),
     section = "01_gonadal_sex_and_hepatic_lipid_homeostasis", title = "XO versus XX liver lipidomics",
     description = c("The curated TIC headers give 14 XO and 10 XX sample identities and nine pooled QC injections.",

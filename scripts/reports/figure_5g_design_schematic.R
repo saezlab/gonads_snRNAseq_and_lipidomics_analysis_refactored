@@ -54,10 +54,10 @@ setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",
 source("scripts/config/plotting_themes.R")
 source("scripts/reports/manuscript_panel_io.R")       # msp_width_pt, manuscript_panel_graphics, msp_require
 source("scripts/reports/saved_panels_networks.R")     # msp_artboard_panel, msp_text_pt, msp_line_pt, msp_arrow_pt
-# FEMALE, MALE and s10_circles(). Figure S10's schematics already carry the paper's two sex colours and
+# FEMALE, MALE and s10_circles(). Those schematics already carry the paper's two sex colours and
 # a circle helper of the right weight, and that file guards its own run behind sys.nframe(), so it can be
 # sourced rather than copied.
-source("scripts/reports/figure_s10_design_schematics.R")
+source("scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R")
 
 FIG4G_TEXT_PT <- 7              # every label in the panel, measured in FCGL_Fig4.ai
 FIG4G_RULE_PT <- .4             # slide rule, arrow shaft and section outline, measured in FCGL_Fig4.ai

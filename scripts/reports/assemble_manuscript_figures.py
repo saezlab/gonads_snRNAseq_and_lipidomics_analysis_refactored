@@ -24,12 +24,8 @@ from index_manuscript_replays import INDEX, ROOT, RUNS
 
 
 ROWS = {
-    "S8": ("A", "B", "CD"),
-    "S1": ("AB", "C", "DE", "FG", "H"),
-    "S9": ("A", "B", "CD"),
-    "S24": ("A", "B"),
-    # Reading order (James, 24 Dec 2026); D and E are drawn 122 and 75 mm wide so that they fit side by side.
-    "S22": ("A", "B", "C", "DE"),
+    # A and B, and C and D, are pairs of one width that stand one above the other.
+    "S5": ("AC", "BD", "EFG", "H"),
 }
 MARGIN = 14 * mm
 LETTER_GUTTER = 5.5 * mm
@@ -116,8 +112,8 @@ def place_panels(panels, rows):
 
 def assemble_figure(figure, letters, panels, output):
     rows = ROWS.get(figure, tuple(letters[i:i + 2] for i in range(0, len(letters), 2)))
-    if "".join(rows) != letters:
-        raise ValueError(f"Figure {figure} layout does not follow manuscript order {letters}")
+    if sorted("".join(rows)) != sorted(letters):
+        raise ValueError(f"Figure {figure} layout does not hold the letters {letters}")
     labels_pdf = io.BytesIO()
     labels = canvas.Canvas(labels_pdf, pagesize=A4, invariant=1, initialFontName=LABEL_FONT,
                            initialFontSize=LABEL_SIZE)

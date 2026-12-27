@@ -76,7 +76,7 @@ set membership), `tables/rescore_summary.csv` (one row per marker set),
 `tables/published_score_rebuild_audit.csv`, `input_provenance.csv` and
 `session_info.txt`.
 
-## Second step · chromosomal sex (Figure S19D)
+## Second step · chromosomal sex
 
 Added 25 December 2026. Figure 5A, Table S22 and the rescoring above all test
 the pericentral share against **gonadal** sex. In a Four Core Genotypes cohort
@@ -135,11 +135,11 @@ Outputs, published to
 the estimate, its confidence interval, t, p, the marginal Wilcoxon and the
 effect detectable at 80% power), `tables/chromosomal_sex_cell_means.csv`,
 `tables/chromosomal_sex_per_mouse.csv` (the panel's source data),
-`panels/FigureS19D.pdf` (canonical copy
-`results/figure_panels/FigureS19/FigureS19D.pdf`), `input_provenance.csv` and
+`panels/chromosomal_sex_zone_share.pdf` (in no figure; copy
+`results/figure_panels/_candidates/chromosomal_sex_zone_share.pdf`), `input_provenance.csv` and
 `session_info.txt`.
 
-## Third step · nuclear ploidy (Figure S19E)
+## Third step · nuclear ploidy (Figure S14D)
 
 Added 25 December 2026. Figure 5A counts nuclei. Goldfarb et al. 2022 note that
 binucleated hepatocytes are more common in female liver, so counting nuclei could
@@ -218,6 +218,6 @@ Outputs, published to
 `tables/nuclear_ploidy_per_mouse.csv` (the panel's source data),
 `tables/nuclear_ploidy_tests.csv`, `tables/nuclear_ploidy_by_depth.csv`,
 `tables/nuclear_ploidy_composition_needed.csv`, `tables/nuclear_ploidy_glul.csv` and
-`tables/nuclear_ploidy_glul_per_mouse.csv` (*Glul*-high nuclei), `panels/FigureS19E.pdf` (canonical
-copy `results/figure_panels/FigureS19/FigureS19E.pdf`), `input_provenance.csv` and
+`tables/nuclear_ploidy_glul_per_mouse.csv` (*Glul*-high nuclei), `panels/FigureS14D.pdf` (canonical
+copy `results/figure_panels/FigureS14/FigureS14D.pdf`), `input_provenance.csv` and
 `session_info.txt`.

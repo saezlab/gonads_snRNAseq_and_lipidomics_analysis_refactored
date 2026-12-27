@@ -117,7 +117,7 @@ must be regenerated into a fresh run or restored before saved-result modes.
 The original report and numerical replacement ledger are kept in the local archive. `--report-only` requires `--output` pointing to a complete writable saved run outside the published tree and legacy archive.
 Current source tables exist independently of the optional formal-copy step.
 
-Figure 5A, Figures S18B and S19A, and Table S22 require per-nucleus QC and
+Figure 5A, Figures S13B and S14A, and Table S22 require per-nucleus QC and
 confirmation of the executed retained markers from James. Current diet association panels remain exploratory, with paired RNA
 zones and whole-liver lipid measurements.
 
@@ -176,7 +176,7 @@ replacement notebooks that do not match the supplied cohort.
 
 ### Panel and manuscript tracing
 
-- Figure5A and S4B/C are explicitly deferred to James by the user during this
+- Figure5A and S3B/C are explicitly deferred to James by the user during this
   run. Do not generate these panels or infer nuclei/denominators from expression.
   The report must assign James the nucleus counts/proportions/composition tests
   and their linked manuscript replacements; this does not block the pseudobulk work.
@@ -185,7 +185,7 @@ replacement notebooks that do not match the supplied cohort.
 - Figure6C/D: class association rates and representative network coefficients.
 - Figure6F: refreshed male-PP correlation versus unchanged KD lipid effects;
   verify actual sex-specific n and ULM/Pearson statistics. Figure6E unchanged.
-- S5A and TablesS10/S13/S14/S15 are recomputed where their source is available.
+- S3H and TablesS10/S13/S14/S15 are recomputed where their source is available.
 - Figure7A/B/C and both6A alternatives are regenerated from the revised
   CF453 cache. Panel letters remain current export labels before manual assembly.
 - Independent spatial experiments, whole-hepatocyte DE, MOFA, lipid-only
@@ -259,7 +259,7 @@ Main report outputs are report/zonation_update_report.pdf and.html, the
 additional24 historical pictured-edge coefficients. Panel/source navigation
 uses report/panel_trace.csv and fcg_panel_manifest.csv. Source tablesS10,
 S13,S14,S15 are copied under tables/ with hashes; S11/S12 remain unchanged.
-The November draft deferred Figure 5A and Figures S4B–C composition statements
+The November draft deferred Figure 5A and Figures S3B–C composition statements
 to James, along with the executed retained-marker lists for Methods.
 
 The original production entry validated setup without writing. That approved

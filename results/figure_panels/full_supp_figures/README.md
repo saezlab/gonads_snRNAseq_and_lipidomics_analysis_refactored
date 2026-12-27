@@ -19,32 +19,25 @@ drawn: the manuscript legend carries it.
 
 | Figure | Panels | Manuscript panels | Page (mm) | Scale |
 | --- | --- | --- | --- | --- |
-| [Figure S1](FigureS1.pdf) | ABCDEFGHI | S1 | 216 × 293 | 100% |
-| [Figure S2](FigureS2.pdf) | ABCD | S2 | 216 × 297 | 100% |
-| [Figure S3](FigureS3.pdf) | AB | S3 | 216 × 189 | 100% |
-| [Figure S4](FigureS4.pdf) | ABCDEFGH | S4 | 216 × 272 | 100% |
-| [Figure S5](FigureS5.pdf) | ABC | S5 | 216 × 174 | 100% |
-| [Figure S6](FigureS6.pdf) | ABCDE | S6 | 216 × 273 | 100% |
-| [Figure S7](FigureS7.pdf) | ABCDE | S7 | 216 × 238 | 100% |
-| [Figure S8](FigureS8.pdf) | ABCDEF | S8 | 216 × 310 | 100% |
-| [Figure S9](FigureS9.pdf) | ABCD | S9 | 216 × 208 | 100% |
-| [Figure S10](FigureS10.pdf) | ABCDEFGH | S10 | 216 × 229 | 100% |
-| [Figure S11](FigureS11.pdf) | AB | S11 | 216 × 251 | 100% |
-| [Figure S12](FigureS12.pdf) | ABC | S12 | 216 × 279 | 100% |
-| [Figure S13](FigureS13.pdf) | AB | S13 | 216 × 186 | 100% |
-| [Figure S14](FigureS14.pdf) | ABCDE | S14 | 216 × 269 | 100% |
-| [Figure S15](FigureS15.pdf) | AB | S15 | 216 × 296 | 100% |
-| [Figure S16](FigureS16.pdf) | ABC | S16 | 216 × 258 | 100% |
-| [Figure S17](FigureS17.pdf) | ABCDE | S17 | 216 × 330 | 100% |
-| [Figure S18](FigureS18.pdf) | ABCD | S18 | 216 × 226 | 100% |
-| [Figure S19](FigureS19.pdf) | ABCDE | S19 | 216 × 310 | 100% |
-| [Figure S20](FigureS20.pdf) | AB | S20 | 216 × 72 | 100% |
-| [Figure S21](FigureS21.pdf) | ABC | S21 | 216 × 224 | 100% |
-| [Figure S22](FigureS22.pdf) | ABCDE | S22 | 216 × 285 | 100% |
-| [Figure S23](FigureS23.pdf) | ABCDE | S23 | 216 × 294 | 100% |
-| [Figure S24](FigureS24.pdf) | ABCD | S24 | 216 × 246 | 100% |
-| [Figure S25](FigureS25.pdf) | ABCDEF | S25 | 216 × 302 | 100% |
-| [Figure S26](FigureS26.pdf) | ABCD | S26 | 216 × 239 | 100% |
+| [Figure S1](FigureS1.pdf) | ABCDEFGH | S1 | 216 × 298 | 100% |
+| [Figure S2](FigureS2.pdf) | ABCDEF | S2 | 216 × 302 | 100% |
+| [Figure S3](FigureS3.pdf) | ABCDEFGHI | S3 | 216 × 311 | 100% |
+| [Figure S4](FigureS4.pdf) | ABCDE | S4 | 216 × 276 | 100% |
+| [Figure S5](FigureS5.pdf) | ACBDEFGH | S5 | 216 × 315 | 100% |
+| [Figure S6](FigureS6.pdf) | ABCDEFG | S6 | 216 × 310 | 100% |
+| [Figure S7](FigureS7.pdf) | ABC | S7 | 216 × 251 | 100% |
+| [Figure S8](FigureS8.pdf) | ABC | S8 | 216 × 287 | 100% |
+| [Figure S9](FigureS9.pdf) | ABC | S9 | 216 × 238 | 100% |
+| [Figure S10](FigureS10.pdf) | ABCD | S10 | 216 × 295 | 100% |
+| [Figure S11](FigureS11.pdf) | ABCD | S11 | 216 × 198 | 100% |
+| [Figure S12](FigureS12.pdf) | ABC | S12 | 216 × 283 | 100% |
+| [Figure S13](FigureS13.pdf) | ABCD | S13 | 216 × 226 | 100% |
+| [Figure S14](FigureS14.pdf) | ABCDEF | S14 | 216 × 314 | 100% |
+| [Figure S15](FigureS15.pdf) | ABCD | S15 | 216 × 289 | 100% |
+| [Figure S16](FigureS16.pdf) | ABCDEF | S16 | 216 × 318 | 100% |
+| [Figure S17](FigureS17.pdf) | ABCDE | S17 | 216 × 313 | 100% |
+| [Figure S18](FigureS18.pdf) | ABCDE | S18 | 216 × 274 | 100% |
+| [Figure S19](FigureS19.pdf) | ABCDE | S19 | 216 × 199 | 100% |
 
 ## Placeholders
 

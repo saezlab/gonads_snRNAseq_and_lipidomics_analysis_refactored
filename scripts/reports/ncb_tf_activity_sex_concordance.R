@@ -203,12 +203,12 @@ f1_strong <- names(f1)[abs(f1) > STRONG_CUTOFF]
 f3_att <- read.csv(paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/",
                           "networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv"),
                    check.names = FALSE, stringsAsFactors = FALSE)
-f3_nodes <- f3_att[[1]][f3_att$type == "TF"]   # the 21 TF nodes drawn in Figure 4B and S14A
+f3_nodes <- f3_att[[1]][f3_att$type == "TF"]   # the 21 TF nodes drawn in Figure 4B and S9A
 
 rows <- list(
   concord(oh, tv_$overall, "Figure 3 layer: hepatocyte gonadal TF activity (ours) vs their male-vs-female (both zones)"),
   concord(oh, tv_$overall,
-    sprintf("Figure 3 network TF nodes only (%d drawn in Figure 4B and S14A)", length(f3_nodes)),
+    sprintf("Figure 3 network TF nodes only (%d drawn in Figure 4B and S9A)", length(f3_nodes)),
     f3_nodes),
   concord(of1, tv_$overall, "Figure 3 layer: Factor 1 TF activity vs their male-vs-female (both zones)"),
   concord(of1, tv_$overall,
@@ -291,7 +291,7 @@ enrich <- function(layer, label) {
 }
 enr <- do.call(rbind, c(
   list(enrich(f1_strong, sprintf("Figure 3 strong TF layer (|activity| > %g)", STRONG_CUTOFF)),
-       enrich(f3_nodes, "Figure 3 network TF nodes (Figure 4B, S14A)")),
+       enrich(f3_nodes, "Figure 3 network TF nodes (Figure 4B, S9A)")),
   lapply(names(net_tfs), function(n) enrich(net_tfs[[n]], paste("Figure 5 network:", n))),
   list(enrich(net_union, "Figure 5 networks, union"))))
 write.csv(enr, file.path(out_dir, "figure5_tf_layer_vs_ncb_eregulons.csv"), row.names = FALSE)

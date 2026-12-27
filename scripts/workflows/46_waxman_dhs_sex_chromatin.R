@@ -26,7 +26,7 @@
 # in full before any estimand below was computed or printed, and no threshold was
 # revised afterwards.
 #
-# ONE FIXED ANNOTATION RULE, taken unchanged from Figure S7E (AR / ERalpha
+# ONE FIXED ANNOTATION RULE, taken unchanged from Figure S6D (AR / ERalpha
 # binding), so that the GH/STAT5 chromatin result is directly comparable with the
 # steroid-receptor cistrome result the reviewer is pressing on:
 #   a gene carries a site if any peak overlaps its GENCODE vM23 locus
@@ -59,7 +59,7 @@ STAGE <- opt("stage", "all")
 # objects as enrichment_tests.csv and gene_level_table.csv in the same run, so the
 # published table and the control directory cannot drift apart.
 SUPP <- opt("supptable", beside("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gh_stat5_public_reanalysis/tables", "supplementary_tables"))
-FLANK <- as.integer(opt("flank", "10000"))   # identical to Figure S7E
+FLANK <- as.integer(opt("flank", "10000"))   # identical to Figure S6D
 SEED <- as.integer(opt("seed", "20261219"))
 MAX_PUBLIC_BYTES <- 50000000L
 
@@ -310,7 +310,7 @@ if (identical(STAGE, "inventory")) {
 }
 
 # ========================================== 4. GENE WINDOWS AND DHS ASSIGNMENT
-# Figure S7E rule, unchanged: GENCODE vM23 locus +/- 10 kb, all loci of a symbol.
+# Figure S6D rule, unchanged: GENCODE vM23 locus +/- 10 kb, all loci of a symbol.
 gr_genes <- GRanges(gt$chr, IRanges(pmax(1, gt$start - FLANK), gt$end + FLANK),
                     gene_name = gt$gene_name)
 
@@ -606,9 +606,9 @@ mean_diff_row("Z3 zonation continuous", "zone-by-sex interaction t: genes with a
 # ============================== 11. HEAD-TO-HEAD WITH THE STEROID CISTROMES (H1)
 cat("--- Head-to-head with the AR / ERalpha cistromes on the identical universe and rule.\n")
 s7flag <- function(v) v %in% c(TRUE, "True", "TRUE")
-enr$H_AR <- fisher_row("H1 head-to-head", "sex-biased genes carry an AR site (Fig. S7E rule, recomputed here)",
+enr$H_AR <- fisher_row("H1 head-to-head", "sex-biased genes carry an AR site (Fig. S6D rule, recomputed here)",
                        uni$bias != "none", s7flag(uni$AR_site))
-enr$H_ER <- fisher_row("H1 head-to-head", "sex-biased genes carry an ERalpha site (Fig. S7E rule, recomputed here)",
+enr$H_ER <- fisher_row("H1 head-to-head", "sex-biased genes carry an ERalpha site (Fig. S6D rule, recomputed here)",
                        uni$bias != "none", s7flag(uni$ERa_site))
 enr$H_DHS <- fisher_row("H1 head-to-head", "sex-biased genes carry a sex-biased DHS (same rule, GH/STAT5 chromatin)",
                         uni$bias != "none", uni$dhs_sexbiased)

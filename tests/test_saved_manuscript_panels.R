@@ -9,7 +9,8 @@ io <- msp_readers()
 expected <- unlist(saved_panel_groups, use.names = FALSE)
 linked <- Filter(function(entry) identical(entry$producer, "saved_manuscript_panels"), index$entries)
 stopifnot(length(expected) == 47L, !anyDuplicated(expected),
-  setequal(paste0("Fig", expected), unlist(lapply(linked, `[[`, "refs"))))
+  all(names(saved_unplaced_panels) %in% expected),
+  setequal(paste0("Fig", setdiff(expected, names(saved_unplaced_panels))), unlist(lapply(linked, `[[`, "refs"))))
 
 pca <- msp_lipids("1B", io, paths)$data
 stopifnot(nrow(pca$points) == 43L, sum(pca$points$group == "Ovaries") == 21L,
@@ -31,14 +32,14 @@ groups <- function(data, group, id) {
 }
 roster <- roster[roster$sample %in% colnames(lipids), ]
 lipid_direction <- groups(lipids, roster$group, roster$sample)
-s1d <- msp_lipids("S1D", io, paths)$data$points
+s1d <- msp_lipids("S1E", io, paths)$data$points
 stopifnot(all(abs(s1d$plot_effect - lipid_direction[s1d$ID]) < 1e-10), all(s1d$plot_effect == s1d$logFC))
 
 rna <- load_rna_data(verbose = FALSE)
 metadata <- load_metadata(paths$overview, paths$rna_meta, verbose = FALSE)
 hep <- subset(metadata, cell_type == "Hepatocytes")
 rna_direction <- groups(rna, hep$group, hep$sample)
-s7b <- msp_expression("S6B", io, paths)$data$points
+s7b <- msp_expression("xx_testes_vs_ovaries_hepatocyte_genes", io, paths)$data$points
 stopifnot(all(abs(s7b$plot_effect - rna_direction[s7b$ID]) < 1e-10), all(s7b$plot_effect == s7b$logFC))
 
 # Figures 2B-D are linked where James's artwork was, so their pages keep its size in points. The PC1 axis of 2B and
@@ -59,14 +60,14 @@ four_d <- msp_expression("5D", io, paths)$data$points
 stopifnot(nrow(two_f) == 81L, nrow(four_d) == 81L, setequal(two_f$gene, four_d$gene),
   all(four_d$sex_logfc == -two_f$logfoldchanges[match(four_d$gene, two_f$gene)]))
 
-s12a_panel <- msp_networks("S15A", io, paths)
+s12a_panel <- msp_networks("S9A", io, paths)
 s12a <- s12a_panel$data
 stopifnot(nrow(s12a$nodes) == 98L, sum(s12a$nodes$type == "lipid") == 54L,
   sum(s12a$nodes$type == "TF") == 21L, nrow(s12a$edges) == 231L,
   !anyDuplicated(s12a$nodes[c("x", "y")]), all(is.finite(s12a$nodes$cytoscape_y)),
   all(s12a$edges$opacity[order(abs(s12a$edges$mor))] == sort(s12a$edges$opacity)))
 # James, 24 December 2026: nodes twice as big, none on top of another, TFs with a border and genes without. The
-# ellipses were 14.83 x 8.21 pt. At 368 pt high the panel leaves Figure S15 on one 297 mm sheet above S15B.
+# ellipses were 14.83 x 8.21 pt. At 368 pt high the panel leaves Figure S9 on one 297 mm sheet above S9B and S9C.
 apart <- function(centre, size) abs(outer(centre, centre, `-`)) >= outer(size, size, `+`) / 2
 ellipses <- subset(s12a$nodes, type != "lipid")
 outline <- ifelse(ellipses$type == "TF", .9, 0)
@@ -76,7 +77,7 @@ stopifnot(all(clear[upper.tri(clear)]), identical(floor(c(s12a_panel$width, s12a
   identical(!is.na(s12a$nodes$border), s12a$nodes$type == "TF"))
 
 # Figures 4A-C are linked at 100% where James's artwork was, so their pages keep its size in points. Figure 4B
-# carries the network of S15A with its title and the two connecting arrows, as James's artwork draws it; he asked
+# carries the network of S9A with its title and the two connecting arrows, as James's artwork draws it; he asked
 # on 24 December 2026 to go back to that after a day on the network-only version, so the page is 199 pt wide.
 fig3 <- lapply(c("4A", "4B", "4C"), msp_networks, io = io, paths = paths)
 pages <- vapply(fig3, function(panel) floor(c(panel$width, panel$height) / 25.4 * 72), numeric(2L))
@@ -86,31 +87,31 @@ clear <- apart(network$nodes$x, network$nodes$width) | apart(network$nodes$y, ne
 stopifnot(setequal(network$nodes$node, s12a$nodes$node), nrow(network$edges) == 231L, all(clear[upper.tri(clear)]),
   sum(network$nodes$position == "artwork") == 91L, nrow(fig3[[3L]]$data$edges) == 25L)
 
-for (label in c("4G", "S14E", "4K", "4L", "6F")) {
+for (label in c("4G", "S9C", "4K", "4L", "6F")) {
   panel <- msp_networks(label, io, paths)
   validation <- panel$data
-  n <- switch(label, `4G` = 210L, `S14E` = 210L, `4K` = 755L, `4L` = 755L, `6F` = 325L)
+  n <- switch(label, `4G` = 210L, `S9C` = 210L, `4K` = 755L, `4L` = 755L, `6F` = 325L)
   # 24 December 2026: Figure 4G is the Cyp2c38 knockdown scatter, which reached that letter in two
   # steps the same day -- from 3G to 3F when the Cyp2d9 arm left the figure, and on to 3G again when
   # James split Figure 4E into E and F and everything after it moved up one. The Cyp2d9 scatter is
-  # Figure S14E, and the C22:0 ceramide chain panel is Figure 4H, which is not drawn here.
-  if (label %in% c("4G", "S14E")) stopifnot(all(validation$points$gene == c(`4G` = "Cyp2c38", `S14E` = "Cyp2d9")[[label]]))
+  # Figure S9C, and the C22:0 ceramide chain panel is Figure 4H, which is not drawn here.
+  if (label %in% c("4G", "S9C")) stopifnot(all(validation$points$gene == c(`4G` = "Cyp2c38", `S9C` = "Cyp2d9")[[label]]))
   stopifnot(nrow(validation$points) == n, !anyDuplicated(validation$points$lipid))
   if (label == "6F") stopifnot(validation$ULM$n_KD_background == 554L, all(validation$points$n_animals == 22L))
   # The three Figure 3 scatters are drawn at the 194 x 220 pt they occupy in FCGL_Fig3.ai, so their link is
   # 100% and their 7 and 8 pt are printed points; shrink them back and the type stops matching 3E and 3J
   # beside them. 5F is drawn at the 178 x 186 pt FCGL_Fig5.ai holds it in, for the same reason: at its
-  # old 167 x 175 pt the link was 106.4% and its 7 and 8 pt printed at 7.45 and 8.51 pt. S14E keeps the
+  # old 167 x 175 pt the link was 106.4% and its 7 and 8 pt printed at 7.45 and 8.51 pt. S9C keeps the
   # 167 x 189 pt page it had on 18 December: supplementary figures never go through Illustrator.
   stopifnot(identical(floor(c(panel$width, panel$height) / 25.4 * 72),
-    switch(label, `6F` = c(178, 186), `S14E` = c(167, 189), c(194, 220))))
+    switch(label, `6F` = c(178, 186), `S9C` = c(167, 189), c(194, 220))))
 }
 zone <- msp_zonation("5C", io, paths)$data$counts
 stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP == zone$dual_bias,
   sum(msp_zonation("6B", io, paths)$data$points$n_genes) == 173L,
   nrow(msp_zonation("6C", io, paths)$data$species) == 1048L,
   nrow(msp_zonation("6D", io, paths)$data$pairs) == 24L,
-  msp_zonation("S24A", io, paths)$data$selected$threshold == 4.4)
+  msp_zonation("S17A", io, paths)$data$selected$threshold == 4.4)
 
 # Panels are PDF only; Figure 5D lost its SVG on 21 December 2026.
 local({

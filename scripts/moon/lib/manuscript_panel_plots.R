@@ -1,4 +1,4 @@
-# Layout and visual encoding for revised Figures S15B and S16C.
+# Layout and visual encoding for revised Figures S12A and S12B.
 
 moon_ms_display_nodes <- function(replays, network, lipids, assert_display_set = TRUE) {
   msp_require(lipids, c("ID", "Testes vs Ovaries_tval"), "ID")
@@ -227,7 +227,7 @@ moon_ms_network_plot <- function(nodes, edges) {
 }
 
 moon_ms_grid_plot <- function(grid) {
-  d <- grid[grid$displayed_in_S16C, ]
+  d <- grid[grid$displayed_in_S12B, ]
   d$primary_label <- factor(d$primary, levels = sort(unique(d$primary)))
   d$secondary_label <- factor(d$secondary, levels = sort(unique(d$secondary)))
   d$depth <- paste(d$layers, "layers")

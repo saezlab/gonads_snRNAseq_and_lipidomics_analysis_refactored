@@ -293,7 +293,7 @@ print(table(p14$cell_type, p14$sample_name))
 
 ## Sex assignment from Xist and Y-linked gene expression ##
 #
-# Same basis as the FCG genotyping panel (figure_s4.R, panel S4E): total counts
+# Same basis as the FCG genotyping panel (figure_s4.R, panel S3E): total counts
 # of the chrY genes, excluding Sry (not reliably captured) and Erdr1y (a
 # pseudoautosomal-like multi-mapper), against Xist. One sample is one animal, so
 # the call is made per sample, not per nucleus. Counts are expressed per million

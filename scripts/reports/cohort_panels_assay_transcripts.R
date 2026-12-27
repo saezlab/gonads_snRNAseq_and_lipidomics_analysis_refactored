@@ -121,7 +121,7 @@ assay_csb334_dosage <- function(input, genes = c(Cers6 = "Cers6", Elovl1 = "Elov
   ## so this panel reads sideways: Ctrl and KD are rows, expression runs along
   ## the bottom, and the two genes are stacked rather than side by side. Drawn here rather
   ## than through assay_scaled_box() because that helper draws every other dosage panel in the
-  ## paper (3E, S16B, S17C, S17A, S14A, 5E) and none of those was asked to turn.
+  ## paper (3E, prespecified_knockdown_efficiency, S10C, S10A, S11A, 5E) and none of those was asked to turn.
   colours <- colours[names(genes)]
   p_label <- ifelse(tests$p_value < .001, msp_p_plotmath(tests$p_value),
     sprintf('italic(p) == "%s"', sub("^p = ", "", tests$label)))
@@ -226,7 +226,7 @@ assay_csb_knockdown_panel <- function(fit, efficiency) {
     data.frame(gene = c("Pld1", "Pld1", "Pld2", "Rxra", "Cebpb", "Pla2g4a"),
       knockdown = c("Pld1", "Pld1 + Pld2", "Pld1 + Pld2", "Rxra", "Cebpb", "Pla2g4a"))
   } else {
-    # Pld1 after Rxra and Cebpb left this panel on 25 December 2026 (James: "s17c trim from c"): Figure S17E
+    # Pld1 after Rxra and Cebpb left this panel on 25 December 2026 (James: "s17c trim from c"): Figure S12C
     # draws the same two contrasts of the same fit, with intervals and with the Pld1 siRNA arms beside them.
     data.frame(gene = c("Pld2", "Ptgs2"), knockdown = c("Pld1", "Pla2g4a"))
   }
@@ -266,7 +266,7 @@ assay_csb_knockdown_panel <- function(fit, efficiency) {
     stats$condition <- factor(stats$knockdown, levels = treatment_order)
     # The bars carry the two numbers alone; the subtitle below names them. Repeating "FDR" on every
     # label makes it ~15 mm wide where these bars stand ~11 mm apart, and at the width this panel
-    # has in order to share a row with S17B it then collides with its neighbour. Dropping the word
+    # has in order to share a row with S10B it then collides with its neighbour. Dropping the word
     # costs nothing - the subtitle already says what the second number is - and keeps each statistic
     # whole, which breaking "FDR 0.00022" across lines would not. The tests table below still
     # carries the full fdr_label. sprintf("%+.2f") writes a hyphen-minus; the paper sets a
@@ -290,7 +290,7 @@ assay_csb_knockdown_panel <- function(fit, efficiency) {
     ggplot2::scale_fill_manual(values = colours, guide = "none") + msp_theme() +
     ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(face = "italic"),
       axis.text.x = ggplot2::element_text(angle = 35, hjust = 1), plot.subtitle = ggplot2::element_text(size = 7))
-  # S16B keeps the 150 mm it has always had; S17C stands beside S17B in one row so that Figure S17
+  # prespecified_knockdown_efficiency keeps the 150 mm it has always had; S10C stands beside S10B in one row so that Figure S10
   # reaches the reader on a single page. It was 90 mm wide with seven bars and is 58 mm with the four
   # it has kept, which leaves the bars the width they were. Redrawn at that width, never scaled.
   msp_panel(plot, list(points = points, means = bars, tests = stats), if (efficiency) 150 else 58, 62)

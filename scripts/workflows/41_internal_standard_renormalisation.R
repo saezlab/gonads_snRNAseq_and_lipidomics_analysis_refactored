@@ -625,7 +625,7 @@ tis_run_cohort("GDX vehicle (3 standards)", gd, gd_group,
 
 # ---- 7-10. The facility runs supplied per ion mode.
 txt_cohorts <- list(
-  list(name = "XX vs XO (Figure S2)", root = "data/metabolomics/xx_vs_xo_20260619/raw/%s",
+  list(name = "XX vs XO (Figure S1)", root = "data/metabolomics/xx_vs_xo_20260619/raw/%s",
        file = "Normalized_TIC/Normalized-TIC_curated.txt",
        bmis = "Normalized_BMIS/Normalized-BMIS_curated.txt", raw = NA_character_,
        levels = c("XX", "XO"), contrasts = c(karyotype = "XO - XX")),

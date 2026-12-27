@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Workflow 26: chain-length and saturation enzyme panel (Figures 3B, 3C, S11A and the
+# Workflow 26: chain-length and saturation enzyme panel (Figures 3B, 3C, S7A and the
 # panel component of Table S15).
 #
 # Two panels can be scored, and `--panel` chooses between them. The default,
@@ -232,7 +232,7 @@ ep_statistics <- function(tab, fits, panel_id = "original") {
   do.call(rbind, rows)
 }
 
-# Values the manuscript (Results, Figure S11 legend) and the reviewer letter
+# Values the manuscript (Results, Figure S7 legend) and the reviewer letter
 # (major point 5, R1.12) cite. The run stops if any moves.
 EP_EXPECTED <- list(panel_enzymes = 97, expressed_in_hepatocytes = 89, sex_biased = 26, sex_biased_pct = 29.2,
   background_expressed_genes = 13827, background_sex_biased = 4005, background_sex_biased_pct = 29.0, panel_vs_background_or_conditional = 1.01,
@@ -319,7 +319,7 @@ enzyme_gdx_panel <- function(points, colours) {
   msp_panel(plot, points, 120, 90)
 }
 
-# Figure S11A: mean HEPATOCYTE expression of every hepatocyte-expressed enzyme of the panel. The
+# Figure S7A: mean HEPATOCYTE expression of every hepatocyte-expressed enzyme of the panel. The
 # page is set on its side with respect to the first submission - a gene is a ROW, not a column, so
 # its name is read horizontally - and the run of genes is broken into columns, because at the 7 pt
 # type floor a legible row needs EP_HEAT_PITCH points and the panel now carries several hundred
@@ -342,7 +342,7 @@ EP_HEAT_RIGHT <- 4       # pt of right margin; nothing overhangs the last column
 EP_HEAT_RUN <- 700       # pt of run a column may use, so the page stays a portrait page
 EP_HEAT_PAGE <- 578      # pt of usable width on a 612 pt supplementary page
 
-# The colour key is written as coloured words rather than a legend box, as Figure S11B writes it.
+# The colour key is written as coloured words rather than a legend box, as Figure S7B writes it.
 ep_key_of_words <- function(labels, colours, gap_pt = 14) paste(
   sprintf("<span style='color:%s'>**%s**</span>", colours, labels),
   collapse = sprintf("<span style='font-size:%gpt'> </span>", gap_pt))
@@ -392,7 +392,7 @@ ep_heatmap_columns <- function(group, gene) {
       if (max(packed$column) <= columns) return(packed)
     }
   }
-  stop(sprintf(paste("Figure S11A cannot hold %d genes in %d columns of %d rows: it needs a second",
+  stop(sprintf(paste("Figure S7A cannot hold %d genes in %d columns of %d rows: it needs a second",
     "supplementary page, which is not a decision this script can take."),
     length(gene), EP_HEAT_COLUMNS, rows_max), call. = FALSE)
 }
@@ -415,7 +415,7 @@ enzyme_expression_panel <- function(points, means, colours) {
     as.data.frame(means[genes$gene, , drop = FALSE])) |>
     tidyr::pivot_longer(dplyr::all_of(cell_types), names_to = "cell_type", values_to = "mean_log2_cpm_plus_one") |>
     dplyr::mutate(cell_type = factor(cell_type, levels = cell_types))
-  stopifnot("Figure S11A has no hepatocyte column to draw" = "Hepatocytes" %in% cell_types)
+  stopifnot("Figure S7A has no hepatocyte column to draw" = "Hepatocytes" %in% cell_types)
   values <- as.data.frame(long[long$cell_type == "Hepatocytes", ])
   values$elsewhere <- peak$highest_cell_type[match(values$gene, peak$gene)] != "Hepatocytes"
   colours["not biased"] <- "grey18"
@@ -426,19 +426,19 @@ enzyme_expression_panel <- function(points, means, colours) {
   height_pt <- per_column * EP_HEAT_PITCH + EP_HEAT_TOP + EP_HEAT_BOTTOM
   longest <- msp_width_pt(as.character(genes$gene), 7, "italic")
   stopifnot(
-    "Figure S11A's tallest column of genes no longer fits the page" =
+    "Figure S7A's tallest column of genes no longer fits the page" =
       per_column * EP_HEAT_PITCH <= EP_HEAT_RUN,
-    "A gene name of Figure S11A is wider than the space reserved for it" =
+    "A gene name of Figure S7A is wider than the space reserved for it" =
       longest <= EP_HEAT_LABEL - 4,
-    "A group heading of Figure S11A is wider than the column it heads" =
+    "A group heading of Figure S7A is wider than the column it heads" =
       msp_width_pt(unlist(strsplit(headers$header, "\n", fixed = TRUE)), 7, "bold") <=
         EP_HEAT_LABEL + EP_HEAT_TILE + EP_HEAT_MARK + EP_HEAT_GAP,
-    "Figure S11A is wider than the 612 pt supplementary page" = width_pt <= EP_HEAT_PAGE,
-    "A gene of Figure S11A was dealt into no column, or into two" =
+    "Figure S7A is wider than the 612 pt supplementary page" = width_pt <= EP_HEAT_PAGE,
+    "A gene of Figure S7A was dealt into no column, or into two" =
       nrow(genes) == nrow(points) && !anyDuplicated(genes$gene),
-    "A gene of Figure S11A is drawn more than once" =
+    "A gene of Figure S7A is drawn more than once" =
       nrow(values) == nrow(genes) && !anyDuplicated(values$gene),
-    "A gene of Figure S11A has no highest cell type" = !anyNA(values$elsewhere))
+    "A gene of Figure S7A has no highest cell type" = !anyNA(values$elsewhere))
 
   key <- data.frame(
     label = c("Female-biased", "Male-biased", "BH q \u2265 0.05"),
@@ -491,22 +491,24 @@ ep_panels <- function(tab, fits, stem) {
   points$direction <- ifelse(ex$sex_biased, paste0(ex$direction, "-biased"), "not biased")
   palette <- get_color_palette("gonadal")
   colours <- c("female-biased" = palette[["Ovaries"]], "male-biased" = palette[["Testes"]], "not biased" = "grey68")
-  panels <- list(A = enzyme_gonadal_panel(points, colours), B = enzyme_gdx_panel(points, colours),
-    C = enzyme_expression_panel(points, fits$cell_types, colours))
+  panels <- list(enzyme_sex_bias_by_group = enzyme_gonadal_panel(points, colours),
+    enzyme_gonadectomy_reversal = enzyme_gdx_panel(points, colours),
+    enzyme_hepatocyte_expression = enzyme_expression_panel(points, fits$cell_types, colours))
   for (id in names(panels)) {
     panel <- panels[[id]]
-    manuscript_panel_graphics(panel$plot, paste0(stem, "FigureS11", id), panel$width, panel$height)
+    manuscript_panel_graphics(panel$plot, paste0(stem, id), panel$width, panel$height)
   }
   background <- data.frame(gene = rownames(fits$sex), sex_t = fits$sex$t, sex_FDR = fits$sex$adj.P.Val,
     in_panel = rownames(fits$sex) %in% ex$gene, bh_hit = fits$sex$adj.P.Val < EP_FDR)
-  long <- panels$C$data$heatmap_values
+  long <- panels$enzyme_hepatocyte_expression$data$heatmap_values
   long$group <- names(enzyme_groups)[match(long$group, enzyme_groups)]
   long$value <- long$mean_log2_cpm_plus_one
-  list(A_background = background, A_group_counts = panels$A$data$group_counts,
-    C_highest_cell_type = panels$C$data$highest_cell_type,
-    A = ex[, c("gene", "group", "sex_t", "sex_FDR", "direction")],
-    B = sb[, c("gene", "group", "sex_t", "gdx_t", "gdx_FDR", "direction")],
-    C = long[, c("gene", "group", "cell_type", "value")])
+  list(enzyme_sex_bias_by_group_background = background,
+    enzyme_sex_bias_by_group_counts = panels$enzyme_sex_bias_by_group$data$group_counts,
+    enzyme_hepatocyte_expression_highest_cell_type = panels$enzyme_hepatocyte_expression$data$highest_cell_type,
+    enzyme_sex_bias_by_group = ex[, c("gene", "group", "sex_t", "sex_FDR", "direction")],
+    enzyme_gonadectomy_reversal = sb[, c("gene", "group", "sex_t", "gdx_t", "gdx_FDR", "direction")],
+    enzyme_hepatocyte_expression = long[, c("gene", "group", "cell_type", "value")])
 }
 
 run_enzyme_panel <- function(args = commandArgs(TRUE)) {
@@ -549,7 +551,7 @@ run_enzyme_panel <- function(args = commandArgs(TRUE)) {
   for (d in c("tables", "panels", "source_data")) dir.create(file.path(staging, d), recursive = TRUE)
   on.exit(unlink(staging, recursive = TRUE), add = TRUE)
   src <- ep_panels(tab, fits, file.path(staging, "panels", ""))
-  for (p in names(src)) utils::write.csv(src[[p]], file.path(staging, "source_data", paste0("FigureS11", p, ".csv")), row.names = FALSE, na = "")
+  for (p in names(src)) utils::write.csv(src[[p]], file.path(staging, "source_data", paste0(p, ".csv")), row.names = FALSE, na = "")
   utils::write.csv(tab, file.path(staging, "tables", "TableS15_enzyme_panel.csv"), row.names = FALSE, na = "")
   utils::write.csv(st, file.path(staging, "tables", "enzyme_panel_statistics.csv"), row.names = FALSE, na = "")
   # `check` always scores the ORIGINAL 97-enzyme panel, whichever panel was requested (see the
@@ -565,7 +567,7 @@ run_enzyme_panel <- function(args = commandArgs(TRUE)) {
     file.path(staging, "input_provenance.csv"), row.names = FALSE)
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staging, "session_info.txt"))
   if (file.exists(output) || !file.rename(staging, output)) stop("Could not publish to fresh directory: ", output)
-  message("Wrote the enzyme panels (Figures 3B, 3C and S11A) and the Table S15 enzyme panel to ", output)
+  message("Wrote the enzyme panels (Figures 3B, 3C and S7A) and the Table S15 enzyme panel to ", output)
 }
 
 if (sys.nframe() == 0L) run_enzyme_panel()

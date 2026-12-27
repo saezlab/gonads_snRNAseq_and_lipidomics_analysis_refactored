@@ -1,7 +1,7 @@
 # FCG gonad × chromosome
 
-- Figure S2C: `01_gonadal_sex_and_hepatic_lipid_homeostasis/panels/FigureS2C.pdf` in the run folder, `results/figure_panels/FigureS2/FigureS2C.pdf` in the repository
-- Figure S6A: `02_gonadal_sex_and_hepatocyte_gene_expression/panels/FigureS6A.pdf` in the run folder, `results/figure_panels/FigureS6/FigureS6A.pdf` in the repository
+- Figure S1H: `01_gonadal_sex_and_hepatic_lipid_homeostasis/panels/FigureS1H.pdf` in the run folder, `results/figure_panels/FigureS1/FigureS1H.pdf` in the repository
+- Figure S4A: `02_gonadal_sex_and_hepatocyte_gene_expression/panels/FigureS4A.pdf` in the run folder, `results/figure_panels/FigureS4/FigureS4A.pdf` in the repository
 - [Table S4](supplementary_tables/TableS4.csv), [summary](supplementary_tables/TableS4_summary.csv), [within-chromosome concordance](supplementary_tables/TableS4_within_chromosome_concordance.csv)
 - [Matched mouse roster](samples.csv) and [input file hashes](input_sha256.csv)
 

@@ -1,19 +1,19 @@
 #!/usr/bin/env Rscript
 # Workflow 33: does gonadal hormone replacement restore the sex-biased liver
-# programmes of this paper? (Manuscript Results sections 3 and 5; Figure S8F and
-# Figure S8E.)
+# programmes of this paper? (Manuscript Results sections 3 and 5; Figure S17E and
+# Figure S5E.)
 #
 # The hormone replacement arm of the gonadectomy cohort (csb177, 38 mice in
 # eight groups) was profiled with paired pericentral/periportal pseudobulks per
 # mouse, but until 17 December 2026 nothing downstream read them: workflow 00c
 # wrote gdx_zonation_pseudobulks_score_8group.rds and no analysis consumed it.
-# Figure S8C-D used only the whole-hepatocyte and lipid arms of the same mice.
+# Figure S5C-D used only the whole-hepatocyte and lipid arms of the same mice.
 #
 # This workflow asks three questions of those zone profiles:
 #   1. Which genes carry sex-biased ZONATION in the sham-operated mice, i.e. a
 #      different pericentral-minus-periportal contrast in males and females.
 #   2. Does gonadectomy abolish that sex bias, and do testosterone or estradiol
-#      restore it? Same restoration statistic as Figure S8C-D: Spearman rho
+#      restore it? Same restoration statistic as Figure S5C-D: Spearman rho
 #      between each contrast and the sham sex axis, the percentage of features
 #      moving towards the male pattern, and the slope of the contrast logFC on
 #      the sham sex logFC (the fraction of the sex axis traversed).
@@ -47,7 +47,7 @@ HZ_HEPS_ROLE <- "gdx_hormone_cell_types"
 # Rule B (James, 24 December 2026; docs/handoffs/2026-12-24_csb177_deposit_scope.md):
 # a sham-versus-gonadectomy comparison is between VEHICLE animals, for which no
 # hormone was ever intended, so no mouse is excluded for a lost pump. The two
-# sham-versus-GDX rows, and with them the left-hand scatter of Figure S8F, therefore
+# sham-versus-GDX rows, and with them the left-hand scatter of Figure S17E, therefore
 # come from the 22 vehicle mice, not from the 38-mouse hormone fit; the hormone rows
 # and the right-hand scatter stay on the 38-mouse fit (rule A).
 HZ_VEHICLE_ROLE <- "gdx_zonation"
@@ -97,7 +97,7 @@ HZ_REGRESSION <- list(
   rho_m_gdx = -0.871, rho_m_testo = 0.779, rho_f_testo = 0.606,
   # Figure 5 set = Table S13, 173 genes
   fig5_testable = 160L, fig5_sham_sex_rho = 0.686, fig5_m_testo_rho = 0.594,
-  # Figure S8F, added 24 December 2026 with the rebuilt bottom row.
+  # Figure S17E, added 24 December 2026 with the rebuilt bottom row.
   fig5_vehicle_testable = 153L, fig5_vehicle_m_gdx_rho = -0.542)
 
 hz_fit <- function(role = HZ_ROLE, group_n = HZ_GROUP_N) {
@@ -144,7 +144,7 @@ hz_contrasts <- function(f, contrasts) {
   list(logFC = grab("logFC"), t = grab("t"), FDR = grab("adj.P.Val"))
 }
 
-# The restoration statistic of Figure S8C-D, applied to zonation. `fit` and
+# The restoration statistic of Figure S5C-D, applied to zonation. `fit` and
 # `n_mice` record which model the row came from: rule B (22 vehicle mice) for
 # the two gonadectomy rows, rule A (38 mice) for the four hormone rows. Each row
 # is measured against the sham sex axis of its OWN fit, so no correlation ever
@@ -344,7 +344,7 @@ hz_statistics <- function(f, x, rest, amp, fig5, fv, fig5v) {
     v("fig5_f_testo_rho", f5("zon_f_testo", "rho_with_fcg_interaction"), "imposed by testosterone in gonadectomised females"),
     v("fig5_f_testo_pct", f5("zon_f_testo", "pct_same_direction"), "per cent agreeing in direction"),
     v("fig5_vehicle_testable", f5v("zon_m_gdx", "n_genes"), "rule B: of the Figure 5 genes, those expressed in the vehicle fit"),
-      v("fig5_vehicle_m_gdx_rho", f5v("zon_m_gdx", "rho_with_fcg_interaction"), "Figure S8F left: male gonadectomy reverses the FCG zonation axis (rule B)"),
+      v("fig5_vehicle_m_gdx_rho", f5v("zon_m_gdx", "rho_with_fcg_interaction"), "Figure S17E left: male gonadectomy reverses the FCG zonation axis (rule B)"),
     v("fig5_vehicle_m_gdx_pct", f5v("zon_m_gdx", "pct_same_direction"), "per cent still agreeing in direction"))
 }
 
@@ -391,7 +391,7 @@ run_gdx_hormone_zonation <- function(args = commandArgs(TRUE)) {
     !anyDuplicated(rest$contrast))
   amp <- hz_amplitude(f)
   fig5 <- hz_fig5(x, "hormone_38")
-  # Figure S8F is the zonation equivalent of Figures 1C and 2D, so its y axis is MALE GDX versus sham,
+  # Figure S17E is the zonation equivalent of Figures 1C and 2D, so its y axis is MALE GDX versus sham,
   # and rule B puts that contrast in the vehicle fit. The Figure 5 gene set is therefore scored a
   # second time there; 153 of the 160 are testable in the vehicle fit's own expression filter.
   fig5v <- hz_fig5(xv, "vehicle_22")
@@ -406,7 +406,7 @@ run_gdx_hormone_zonation <- function(args = commandArgs(TRUE)) {
 
   # Table S10c carries both fits, identified by `fit`: the whole 38-mouse
   # hormone fit (rule A) and the 22-vehicle-mouse fit (rule B) the two
-  # sham-versus-GDX rows, and the left-hand scatter of Figure S8F, are read from.
+  # sham-versus-GDX rows, and the left-hand scatter of Figure S17E, are read from.
   flat <- function(z, fit) do.call(rbind, lapply(colnames(z$t), function(k) data.frame(
     fit = fit, contrast = k, gene = rownames(z$t), logFC = z$logFC[, k], t = z$t[, k], adj.P.Val = z$FDR[, k])))
   long <- rbind(flat(x, "hormone_38"), flat(xv, "vehicle_22"))

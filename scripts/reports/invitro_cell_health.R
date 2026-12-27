@@ -1,4 +1,4 @@
-### Cell death and stress in every in vitro experiment (Figure S24D) ###
+### Cell death and stress in every in vitro experiment (Figure S17D) ###
 #
 # Added 25 December 2026. James: "can you please check all our in vitro experiments
 # for an apoptotic/cell death signature, as an additional key supp panel next to the
@@ -7,7 +7,7 @@
 #
 # The manuscript already says of one arm, the C22:0 ceramide of CSB335, that it
 # remodels the transcriptome "without inducing an apoptotic signature". That rests on
-# a single hallmark GSEA (Figure S10G, HALLMARK_APOPTOSIS NES -1.19, BH 0.20). This
+# a single hallmark GSEA (Figure S11B, HALLMARK_APOPTOSIS NES -1.19, BH 0.20). This
 # script asks the same question of every arm of every primary-hepatocyte experiment in
 # the paper, against that experiment's own control, and then asks the absolute question
 # the claim really needs: how do the cultured cells compare with hepatocytes that never
@@ -20,7 +20,7 @@
 #       set blocked, limma-voom, then fgsea on the moderated t statistic. This is the
 #       scoring the repository already uses: msigdbr Mus musculus hallmark collection
 #       "H" and fgsea, exactly as scripts/reports/c22_ceramide_chain_specificity.R
-#       computes chain_specificity/tables/c22_hallmark_gsea.csv for Figure S10G.
+#       computes chain_specificity/tables/c22_hallmark_gsea.csv for Figure S11B.
 #       Hallmark has no necroptosis set, so one Reactome set is added from the same
 #       msigdbr release for that one programme; it is named in the legend.
 #
@@ -59,7 +59,7 @@
 # Run:
 #   Rscript scripts/reports/invitro_cell_health.R
 #
-# Writes results/figure_panels/FigureS24/FigureS24D.pdf and tables to
+# Writes results/figure_panels/FigureS17/FigureS17D.pdf and tables to
 # results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/.
 
 ## ---- locate this script's own directory ------------------------------------
@@ -81,7 +81,7 @@ suppressPackageStartupMessages({
 repo <- function(...) file.path(FCGL_REPO, ...)
 out_tab <- repo("results/current/03_gonadal_sex_biased_regulatory_circuitry",
                 "in_vitro_validation/cell_health/tables")
-panel_dir <- repo("results/figure_panels/FigureS24")
+panel_dir <- repo("results/figure_panels/FigureS17")
 for (d in c(out_tab, panel_dir)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
 source(repo("scripts/reports/manuscript_panel_io.R"))   # msp_theme, manuscript_panel_graphics
 
@@ -215,7 +215,7 @@ score_sets <- function(stats_table, sets) {
 
 ## ---- the gene sets ---------------------------------------------------------
 ##
-## msigdbr's mouse hallmark collection, as Figure S10G uses it, plus the Reactome
+## msigdbr's mouse hallmark collection, as Figure S11B uses it, plus the Reactome
 ## death sets hallmark has no equivalent for. The package version is recorded in the
 ## table so a later run that disagrees can be told apart from a change in the data.
 msigdbr_version <- as.character(utils::packageVersion("msigdbr"))
@@ -364,7 +364,7 @@ write.csv(scores[order(scores$comparison, scores$experiment, scores$arm, scores$
 write.csv(display[order(display$comparison, display$experiment, display$arm, display$programme),
   c("comparison", "experiment", "arm", "control", "programme", "pathway", "size",
     "NES", "pval", "padj", "n_genes_ranked")],
-  file.path(out_tab, "FigureS24D_points.csv"), row.names = FALSE)
+  file.path(out_tab, "FigureS17D_points.csv"), row.names = FALSE)
 
 ## A few single genes, for readers who want the markers rather than the programmes.
 markers <- c("Casp3", "Casp8", "Bax", "Bcl2l11", "Trp53", "Cdkn1a", "Mki67", "Ddit3",
@@ -374,17 +374,17 @@ write.csv(rbind(per_gene, fresh_vs_culture)[rbind(per_gene, fresh_vs_culture)$ge
 
 ## ---- the panel -------------------------------------------------------------
 ##
-## The encoding is Figure S24C's, so the two read as a pair: a dot per cell, greyscale-
+## The encoding is Figure S17C's, so the two read as a pair: a dot per cell, greyscale-
 ## free diverging fill, no axis lines, no ticks. Red and blue are the paper's sex
 ## colours and are not spent here; the scale runs bluish green (programme down) to
 ## orange (programme up), both from the Okabe-Ito set the CSB336 panels already use.
-## A filled centre dot marks BH FDR < 0.05, which is how Figure S14A marks the same
+## A filled centre dot marks BH FDR < 0.05, which is how Figure S11A marks the same
 ## thing. The two contrasts are drawn as two plots rather than two facets of one,
 ## because the fill means a different comparison in each and stacking them in one
 ## matrix would invite a reader to compare a perturbation with a culture effect.
 DOWN <- "#009E73"
 UP <- "#E69F00"
-## The scale saturates at +-2, as Figure S14A's heatmap saturates its log2 fold changes,
+## The scale saturates at +-2, as Figure S11A's heatmap saturates its log2 fold changes,
 ## because 177 of the 180 scores fall inside +-2 and a scale drawn to the largest of them
 ## would wash all 177 out. The three that saturate are written out beside the panel, all
 ## of them positive and all of them already marked significant, so the saturation can
@@ -393,8 +393,8 @@ UP <- "#E69F00"
 LIMIT <- 2
 saturated <- display[abs(display$NES) > LIMIT, ]
 write.csv(saturated[c("comparison", "experiment", "arm", "programme", "NES", "padj")],
-  file.path(out_tab, "FigureS24D_saturated_cells.csv"), row.names = FALSE)
-stopifnot("Too many cells of Figure S24D are off the ends of its colour scale" =
+  file.path(out_tab, "FigureS17D_saturated_cells.csv"), row.names = FALSE)
+stopifnot("Too many cells of Figure S17D are off the ends of its colour scale" =
   nrow(saturated) <= 5L, all(saturated$NES > 0), max(abs(display$NES)) < 3)
 
 cell_matrix <- function(data, strips) {
@@ -449,8 +449,8 @@ bottom <- cell_matrix(absolute_display, strips = FALSE) +
 panel <- patchwork::wrap_plots(top, bottom, ncol = 1, heights = c(33, 3)) +
   patchwork::plot_layout(guides = "collect")
 
-manuscript_panel_graphics(panel, file.path(panel_dir, "FigureS24D"), 92, 138)
-cat("Wrote", file.path(panel_dir, "FigureS24D.pdf"), "\n")
+manuscript_panel_graphics(panel, file.path(panel_dir, "FigureS17D"), 92, 138)
+cat("Wrote", file.path(panel_dir, "FigureS17D.pdf"), "\n")
 
 ## ---- what the panel says, as numbers, for the legend and the Results -------
 summarise <- function(data, pathway) {

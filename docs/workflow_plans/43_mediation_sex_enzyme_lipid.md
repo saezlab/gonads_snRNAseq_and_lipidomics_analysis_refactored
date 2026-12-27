@@ -30,7 +30,7 @@ cohorts pass; neither needs a proxy, an imputation or a simulated pairing.
 | `data/RNA/scaled_RNA_gdxhr_{1,2,3}.csv` | 20,123 genes × samples | GDX hepatocyte pseudobulk scaled expression — the GDX **mediator** |
 | `data/metabolomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv` | 1,129 rows, named through the Workflow 50 crosswalk; the 22 vehicle mice only | GDX lipid intensities — the GDX **outcome**. The Workflow 49 table, replacing the pre-deduplication facility merge `data/metabolomics/lipidomics_gdxhr.csv` (1,211 rows) on 22 December 2026 |
 | `data/RNA/meta_data_df_gdxhr.csv` | 110 rows | GDX `group` (`f-g-v`, `f-s-v`, `m-g-v`, `m-s-v`) per mouse |
-| `data/RNA/enzyme_panel/enzyme_panel_97_list.csv` | 97 rows | the **a priori** lipid-metabolic enzyme panel (Figure S11 / Table S15) with its hepatocyte-expression flag |
+| `data/RNA/enzyme_panel/enzyme_panel_97_list.csv` | 97 rows | the **a priori** lipid-metabolic enzyme panel (Figure S7 / Table S15) with its hepatocyte-expression flag |
 | `results/current/03_.../mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | 540,796 rows = 766 genes × 706 lipids | the published gene–lipid Pearson *r*; used only to pick which pairs are tested |
 
 Linkage facts the script asserts (`stopifnot`) before estimating anything:

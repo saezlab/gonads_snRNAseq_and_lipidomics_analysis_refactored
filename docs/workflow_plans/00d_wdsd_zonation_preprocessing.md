@@ -85,7 +85,7 @@ falls in.
 
 The scANVI route selected the nuclei and named the cell types for the version of Figure 6 used until
 16 December 2026. Its per-nucleus label file is no longer tracked here and nothing in the repository reads it;
-Figure 6, Figure S25A and Figure S26 run entirely on the reprocessing described below.
+Figure 6, Figures S18A, S18D and S18E run entirely on the reprocessing described below.
 
 **What can be reproduced.** From the label file onwards, the nuclei were reproduced exactly. From raw counts, that
 route could not be repeated exactly even while its code was held here: scVI training depends on hardware and
@@ -124,7 +124,7 @@ file cannot be regenerated exactly, whereas this route runs from the counts with
 | Input of Workflows 14 to 16 | Folder |
 | --- | --- |
 | Zone and whole-hepatocyte pseudobulks | `data/RNA/pseudobulk_csv/current_wdsd_zonation/`, `data/RNA/pseudobulk_csv/wdsd_hepatocytes/` |
-| Per-nucleus cell types and zones (Figure S25A) | `data/cohorts/cf453/reprocessed/` |
+| Per-nucleus cell types and zones (Figure S18A) | `data/cohorts/cf453/reprocessed/` |
 
 The final set holds 345,861 nuclei, of which 272,037 are hepatocytes (128,479 pericentral, 112,015 periportal and 31,543
 without a zone).
@@ -150,8 +150,8 @@ upstream preprocessing (`--nuclei=`; that list is not in the repository).
 | | `rebuilt` | `rerun` |
 | --- | ---: | ---: |
 | Hepatocytes | 272,037 | 255,852 |
-| Figure S25E: retained on the opposite diet | 33 of 40 | 33 of 40 |
-| Figure S25E: genes with a direct interaction (q at most 0.05) | the same 10 | the same 10 |
+| Figure S19D: retained on the opposite diet | 33 of 40 | 33 of 40 |
+| Figure S19D: genes with a direct interaction (q at most 0.05) | the same 10 | the same 10 |
 | All eligible selections retained | 299 of 357 (84%) | 288 of 353 (82%) |
 
 **Limits.**

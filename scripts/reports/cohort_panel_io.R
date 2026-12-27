@@ -29,14 +29,14 @@ cohort_publish <- function(result, output) {
   }
   write_panel_sources <- function(panel, section, data) {
     for (label in names(data)) {
-      write_table(file.path(section, "source_data", paste0("Figure", panel, "_", label, ".csv")), data[[label]])
+      write_table(file.path(section, "source_data", paste0(manuscript_panel_stem(panel), "_", label, ".csv")), data[[label]])
     }
   }
   for (panel in names(result$panels)) {
     rendered <- result$panels[[panel]]
     section <- result$panel_sections[[panel]]
     if (is.null(section)) section <- result$section
-    stem <- file.path(section, "panels", paste0("Figure", panel))
+    stem <- file.path(section, "panels", manuscript_panel_stem(panel))
     dir.create(dirname(file.path(staging, stem)), recursive = TRUE, showWarnings = FALSE)
     graphics <- manuscript_panel_graphics(rendered$plot, file.path(staging, stem), rendered$width, rendered$height,
       rendered$bg)

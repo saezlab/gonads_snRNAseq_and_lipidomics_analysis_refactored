@@ -1,6 +1,6 @@
 # Workflow 34 · Acyl chain-length signature across cohorts
 
-Figures 1 and 3 and supplementary panels S12A/B report that the hepatic lipid
+Figures 1 and 3 and supplementary panels S8A/B report that the hepatic lipid
 sex bias is organised by acyl chain, that the signal sits in the sphingolipid
 N-acyl position, and that C22 is the one N-acyl length running male inside an
 otherwise female-biased sphingolipid class. All of that comes from the Four
@@ -58,7 +58,7 @@ Nothing is refitted. All moderated t come from saved limma fits:
   the manuscript calls, and are read from here rather than hard-coded.
 - `results/current/01_.../figure_script_source_data/FigS11AB_acyl_chain_sex_bias.csv`:
   the published FCG chain table, the stage 1 validation target. The panels
-  are now S12A/B; the file keeps its older name, and the workflow accepts either.
+  are now S8A/B; the file keeps its older name, and the workflow accepts either.
 - `results/current/01_.../lipidomic/structural_model/lipid_only_chain_length_effects.csv`:
   the saved FCG within-class carbon coefficients, a second validation target.
 
@@ -124,7 +124,7 @@ FCG "Testes vs Ovaries" orientation; `m_gdx_vs_sham` is `m_g_v - m_s_v`;
 5. **The C22 claim** across N-acyl lengths, and the n per group that 80% power
    would need at the effect size observed, from `d = t * sqrt(1/n1 + 1/n2)`.
 6. **Figures.** Figure 1, per-chain median t by contrast (the analogue of
-   S12A); Figure 2, N-acyl chain length by contrast (the analogue of S12B).
+   S8A); Figure 2, N-acyl chain length by contrast (the analogue of S8B).
    Gonad palette of the plotting config: ovaries red, testes blue.
 
 ## Guards

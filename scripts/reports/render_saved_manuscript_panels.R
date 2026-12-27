@@ -12,10 +12,23 @@ source("scripts/reports/saved_panels_expression.R")
 source("scripts/reports/saved_panels_networks.R")
 source("scripts/reports/saved_panels_zonation.R")
 
-saved_panel_groups <- list(lipids = c("1B", "1C", "1D", "1E", "1F", "1G", "1H", paste0("S1", LETTERS[1:9]),
-  "S2D", "S12A", "S12B", "S25B"), expression = c("2B", "2C", "2D", "2F", "5D", "S4G", "S5B", "S6D", "S6B", "S6E"),
-  networks = c("4A", "4B", "4C", "4G", "4K", "4L", "6F", "S14E", "S15A"),
-  zonation = c("5C", "6A", "6B", "6C", "6D", "S19C", "S20B", "S24A"))
+saved_panel_groups <- list(lipids = c("1B", "1C", "1D", "1E", "1F", "1G", "1H", "S1A", "S1B", "S1D", "S1E", "S1F",
+  "S2B", "S2C", "S2D", "S2E", "S8A", "S8B", "S19A", "lipid_classes_below_enrichment_threshold"),
+  expression = c("2B", "2C", "2D", "2F", "5D", "S3I", "S4E", "cell_type_pseudobulk_pca",
+    "xx_testes_vs_ovaries_hepatocyte_genes", "xenium_panel_gene_selection"),
+  networks = c("4A", "4B", "4C", "4G", "4K", "4L", "6F", "S9C", "S9A"),
+  zonation = c("5C", "6A", "6B", "6C", "6D", "S14C", "S14F", "S17A"))
+
+# Panels that are in no figure have no entry in the manuscript index.
+saved_unplaced_panels <- list(
+  lipid_classes_below_enrichment_threshold = list(sections = list("01"), workflows = list("03"),
+    title = "Lipid classes below the Figure 1D display threshold"),
+  cell_type_pseudobulk_pca = list(sections = list("02"), workflows = list("01"),
+    title = "Pseudobulk PCA across liver cell types"),
+  xx_testes_vs_ovaries_hepatocyte_genes = list(sections = list("02"), workflows = list("02"),
+    title = "XX-testes versus XX-ovaries in hepatocytes"),
+  xenium_panel_gene_selection = list(sections = list("02"), workflows = list("02"),
+    title = "FCG hepatocyte expression of Xenium panel genes"))
 
 saved_panel_usage <- function() {
   paste0("Rscript scripts/reports/render_saved_manuscript_panels.R --output=FRESH_DIR",
@@ -69,20 +82,21 @@ render_saved_manuscript_panels <- function(args = commandArgs(TRUE)) {
 
   for (panel in requested) {
     group <- names(saved_panel_groups)[vapply(saved_panel_groups, function(x) panel %in% x, logical(1L))]
-    entry <- figure_entries[[paste0("Fig", panel)]]
+    entry <- saved_unplaced_panels[[panel]]
+    if (is.null(entry)) entry <- figure_entries[[paste0("Fig", panel)]]
     section <- sections[[entry$sections[[1L]]]]
-    message("Rendering Figure ", panel)
+    message("Rendering ", manuscript_panel_stem(panel))
     render <- get(paste0("msp_", group), mode = "function")
     result <- render(panel, io, paths)
     dir.create(file.path(staging, section, "panels"), recursive = TRUE, showWarnings = FALSE)
     dir.create(file.path(staging, section, "source_data"), recursive = TRUE, showWarnings = FALSE)
-    stem <- file.path(section, "panels", paste0("Figure", panel))
+    stem <- file.path(section, "panels", manuscript_panel_stem(panel))
     files <- file.path(section, "panels", basename(manuscript_panel_graphics(result$plot,
       file.path(staging, stem), result$width, result$height, result$bg)))
     manifest[[panel]] <- data.frame(panel = panel, section = entry$sections[[1L]], title = entry$title,
       upstream_workflows = paste(unlist(entry$workflows), collapse = ", "), format = toupper(tools::file_ext(files)),
       file = files, width_mm = result$width, height_mm = result$height)
-    tables <- file.path(section, "source_data", paste0("Figure", panel, "_", names(result$data), ".csv"))
+    tables <- file.path(section, "source_data", paste0(manuscript_panel_stem(panel), "_", names(result$data), ".csv"))
     for (i in seq_along(tables)) msp_write_csv(result$data[[i]], file.path(staging, tables[[i]]))
     sources[[panel]] <- data.frame(panel = panel, role = names(result$data), path = tables)
     inputs[[panel]] <- data.frame(panel = panel, path = msp_relative_paths(io$panel_paths()))
@@ -97,7 +111,7 @@ render_saved_manuscript_panels <- function(args = commandArgs(TRUE)) {
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staging, "sessionInfo.txt"))
   pdf <- subset(manifest, format == "PDF")
   writeLines(c("# Revised manuscript panels from saved results", "",
-    sprintf("- Figure %s · %s. [PDF](%s)", pdf$panel, pdf$title, pdf$file), "",
+    sprintf("- %s · %s. [PDF](%s)", sub("^Figure", "Figure ", manuscript_panel_stem(pdf$panel)), pdf$title, pdf$file), "",
     "[Panel manifest](panel_manifest.csv) · [Plotted source tables](panel_sources.csv) · [Upstream files by panel](panel_inputs.csv) · [Input SHA256 hashes](input_sha256.csv)"),
     file.path(staging, "README.md"), useBytes = TRUE)
   if (file.exists(output) || !file.rename(staging, output)) stop("Could not publish to fresh destination ", output)

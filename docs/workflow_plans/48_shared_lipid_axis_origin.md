@@ -21,7 +21,7 @@ workflow produces no manuscript panel; it is a revision control, like 35–47.
 | `results/current/01_.../supplementary_tables/TableS1_FCG_lipids_as_run.csv` | in vivo FCG lipid t, including Testes vs Ovaries (repointed 25 December 2026 from the pre-deduplication `lipidomic/tval_full_df.csv`) | yes |
 | `data/RNA/primary_hepatocytes/sirna_duplexes.csv` | the 11 Silencer Select duplexes | yes |
 | `results/revision_controls/sirna_seed_offtarget/seed_match_matrix.csv` | per-gene 3'UTR length and seed match, 11 duplexes | yes (derived, Workflow 45) |
-| `results/current/03_.../knockdown_shared_response/FigureS17A_classifications.csv.gz` | per-gene log2FC and BH FDR, five April arms | yes |
+| `results/current/03_.../knockdown_shared_response/FigureS10A_classifications.csv.gz` | per-gene log2FC and BH FDR, five April arms | yes |
 | `results/current/05_.../supplementary_tables/TableS13_selected_zonation_genes.csv` | the 173 zonation genes and their contexts | yes |
 | `results/current/05_.../fcg05/networks/cormat_*_full_SIF.csv` | the four context networks | yes |
 | `results/current/05_.../fcg07/zonation_network_validation_scores.csv` | tracked decoupleR ULM, for the reproduction check | yes |

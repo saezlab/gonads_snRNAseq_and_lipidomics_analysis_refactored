@@ -1,4 +1,4 @@
-# CF453 per-animal QC (Figure S25A) and the phenotype plots: body weight (7B), pathology score (7C) and liver weight (S18B).
+# CF453 per-animal QC (Figure S18A) and the phenotype plots: body weight (7B), pathology score (7C) and liver weight (S18B).
 cf453_quality_data <- function(cells, hepatocytes, phenotype, lipids) {
   msp_require(cells, c("sample", "cell_type", "sex", "diet"))
   msp_require(hepatocytes, c("sample_name", "cf453_id", "nCount_RNA", "nFeature_RNA", "zonation_type_score"))
@@ -42,8 +42,9 @@ cf453_quality_data <- function(cells, hepatocytes, phenotype, lipids) {
 }
 
 cf453_quality_panel <- function(per_mouse) {
-  labels <- c(body_weight = "Body weight (g)", liver_weight = "Liver weight (g)", liver_body_pct = "Liver / body weight (%)",
-    n_nuclei = "Nuclei per animal", pct_hep = "Hepatocytes\n(% of nuclei)", med_umi = "Median hepatocyte\nUMIs",
+  # Body weight and liver weight are Figures 7B and S18B.
+  labels <- c(liver_body_pct = "Liver / body weight\n(%)",
+    n_nuclei = "Nuclei\nper animal", pct_hep = "Hepatocytes\n(% of nuclei)", med_umi = "Median hepatocyte\nUMIs",
     med_genes = "Median hepatocyte\ngenes", n_pc = "Pericentral\nhepatocytes", n_pp = "Periportal\nhepatocytes",
     total_primary_lipid_intensity = "Total normalised\nlipid intensity",
     median_primary_log2_intensity = "Median log2\nlipid intensity")
@@ -52,18 +53,24 @@ cf453_quality_panel <- function(per_mouse) {
   points$metric <- factor(points$metric, levels = names(labels), labels = unname(labels))
   colors <- get_color_palette("zonation_gonad")
   colors <- stats::setNames(unname(colors[c("OPP", "OPC", "TPP", "TPC")]), levels(per_mouse$group))
+  points$diet <- ifelse(endsWith(as.character(points$group), "_wd"), "WD", "SD")
+  points$colour <- colors[as.character(points$group)]
   plot <- ggplot2::ggplot(points, ggplot2::aes(group, value, colour = group)) +
     ggplot2::stat_summary(fun = stats::median, fun.min = stats::median, fun.max = stats::median, geom = "crossbar",
       width = .55, linewidth = .28, colour = "black") +
-    ggplot2::geom_point(position = ggplot2::position_jitter(width = .15, height = 0, seed = 1), size = .9) +
-    ggplot2::facet_wrap(~metric, ncol = 4, scales = "free_y") +
+    # Filled on SD and open on WD, both 3.3 pt across; the key stands in the free place after the last metric.
+    ggplot2::geom_point(ggplot2::aes(fill = I(msp_diet_fill(diet, colour))),
+      position = ggplot2::position_jitter(width = .15, height = 0, seed = 1), shape = 21, size = 1, stroke = .4) +
+    msp_diet_key(98, 14, facet = data.frame(metric = factor(utils::tail(levels(points$metric), 1L), levels(points$metric)))) +
+    ggplot2::coord_cartesian(clip = "off") +
+    ggplot2::facet_wrap(~metric, ncol = 5, scales = "free_y") +
     ggplot2::scale_colour_manual(values = colors, guide = "none") +
     # Sex above diet: on one line the four labels run together.
     ggplot2::scale_x_discrete(labels = c(female_sd = "F\nSD", female_wd = "F\nWD", male_sd = "M\nSD", male_wd = "M\nWD")) +
-    ggplot2::scale_y_continuous(labels = scales::label_comma()) +
+    ggplot2::scale_y_continuous(labels = scales::label_comma(style_negative = "minus")) +
     ggplot2::labs(x = NULL, y = NULL) + msp_theme() +
     ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(size = 7.4))
-  msp_panel(plot, list(points = points, per_mouse = per_mouse), 148, 99)
+  msp_panel(plot, list(points = points, per_mouse = per_mouse), 160, 68)
 }
 
 # Figures 7B, 7C and S18B: body weight, composite pathology score and liver weight per mouse. The
@@ -141,12 +148,12 @@ cf453_cohort_panels <- function(input, panels, overrides = character()) {
   per_mouse <- cf453_quality_data(cohort_csv(path[["cells"]]), cohort_csv(path[["scores"]]),
     cf453_read_phenotype(path[["phenotype"]]),
     cohort_csv(model))
-  rendered <- list(S25A = function() cf453_quality_panel(per_mouse),
+  rendered <- list(S18A = function() cf453_quality_panel(per_mouse),
     `7B` = function() cf453_phenotype_panel(per_mouse, "body_weight"),
     `7C` = function() cf453_phenotype_panel(per_mouse, "pathology_score"),
     S18B = function() cf453_phenotype_panel(per_mouse, "liver_weight", CF453_LIVER_WEIGHT_PAGE))
   list(panels = lapply(rendered[panels], function(render) render()), tables = list(), provenance = provenance,
     title = "CF453 per-animal quality control", section = "06_western_diet_and_gene_lipid_circuitry",
-    description = c("S25A pairs nucleus QC and recorded phenotypes with the frozen Workflow 14 lipid intake metrics.",
+    description = c("S18A pairs nucleus QC and recorded phenotypes with the frozen Workflow 14 lipid intake metrics.",
       "7B, 7C and S18B plot body weight, the composite pathology score and liver weight per mouse; the diet x sex interaction p is in their stats tables."))
 }

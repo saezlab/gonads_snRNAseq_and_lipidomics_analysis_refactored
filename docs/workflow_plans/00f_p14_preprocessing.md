@@ -34,7 +34,7 @@ Of these, only `p14_pseudobulks.rds` is in the `4_p14/` handoff. Every handoff f
 
 ## Downstream use
 
-Figures S8A-S8B and the statement that the gonad-dependent programme is largely absent before puberty.
+Figures S5A-B and the statement that the gonad-dependent programme is largely absent before puberty.
 
 ## Caveats
 

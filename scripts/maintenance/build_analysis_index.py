@@ -167,9 +167,9 @@ def check_canonical_panels(spec, inventory):
 
 
 CODE_ASSET_SUFFIXES = {".r", ".py", ".sh", ".rmd", ".qmd", ".ipynb"}
-# Figure S7A reads data/RNA/fcg_pseudobulks.rds and data/RNA/gdx_pseudobulks.rds, which the RNA
+# Figure S4D reads data/RNA/fcg_pseudobulks.rds and data/RNA/gdx_pseudobulks.rds, which the RNA
 # transport policy in .gitignore keeps out of the published tree, and writes no table of its own.
-PANELS_WITHOUT_A_DATA_FILE = frozenset({"FigS7A"})
+PANELS_WITHOUT_A_DATA_FILE = frozenset({"FigS4D"})
 
 
 def build_manuscript_index(workflows, current_root, inventory=None):

@@ -384,7 +384,7 @@ msp_cyp_subnetwork <- function(io, paths) {
   # 3B and 3C alike. It marks a class, not a chain: three of the ten lipids here are sphingolipids,
   # which is a minority of the excerpt, and no C22 ceramide edges Cyp2c38 anywhere in the network --
   # its ceramides are 17:0, 18:0, 24:4, 24:5, 26:4 and 26:5. The C22 chain comes from the FCG mice
-  # (Figures 4H and S12C), never from the network.
+  # (Figures 4H and S7C), never from the network.
   sphingo <- grepl("Cer", harmonised_lipid_class(lipid_nodes$node), fixed = TRUE) |
     harmonised_lipid_class(lipid_nodes$node) %in% c("SM", "SPB", "SPBP")
   # The border has to be the panel's sphingolipids and all of them, so a changed network cannot leave
@@ -468,13 +468,13 @@ msp_wrap_species <- function(labels, fits) {
     if (fits[i]) return(labels[i])
     at <- unlist(gregexpr("[_/;(]", labels[i]))
     at <- at[at > 0]
-    stopifnot("A long S15A species name has nowhere to break" = length(at) > 0)
+    stopifnot("A long S9A species name has nowhere to break" = length(at) > 0)
     best <- at[which.min(abs(at - (nchar(labels[i]) - at)))]
     paste(substr(labels[i], 1L, best), substr(labels[i], best + 1L, nchar(labels[i])), sep = "\n")
   }, "")
 }
 
-# Free places for the nodes of one layer of Figure S15A, whose saved positions are closer together than the
+# Free places for the nodes of one layer of Figure S9A, whose saved positions are closer together than the
 # nodes are wide. The layer has fixed rows (`rows`, their heights on the page). The node with the most
 # neighbours too close to it goes first, and each takes the free place nearest its saved position, at least
 # `gap` from every node placed before it. Nothing is random; ties go by name.
@@ -487,7 +487,7 @@ msp_spread_nodes <- function(nodes, rows, gap, left, right) {
     free <- rep(TRUE, nrow(spots))
     for (j in placed) free <- free & (abs(spots$x - nodes$x[j]) >= (nodes$width[i] + nodes$width[j]) / 2 + gap |
       abs(spots$y - nodes$y[j]) >= (nodes$height[i] + nodes$height[j]) / 2 + gap)
-    stopifnot("A node of Figure S15A has nowhere free to go" = any(free))
+    stopifnot("A node of Figure S9A has nowhere free to go" = any(free))
     spots <- spots[free, ]
     nodes[i, c("x", "y")] <- spots[which.min((spots$x - nodes$x[i])^2 + (spots$y - nodes$y[i])^2), ]
     placed <- c(placed, i)
@@ -496,7 +496,7 @@ msp_spread_nodes <- function(nodes, rows, gap, left, right) {
 }
 
 # An edge that runs behind an ellipse it does not belong to reads as an edge of that ellipse. Move the TFs and
-# genes of Figure S15A one at a time, along the rows of their own layer, to the free place that hides the fewest
+# genes of Figure S9A one at a time, along the rows of their own layer, to the free place that hides the fewest
 # edges; `reach` points from the saved position weigh as much as one hidden edge, so the saved arrangement
 # holds. Every move lowers the total, so this ends, and it has no random part.
 msp_uncover_edges <- function(nodes, start, dest, rows, gap, left, right, reach = 25, sweeps = 20L) {
@@ -555,14 +555,14 @@ msp_full_network <- function(io, paths) {
   # deduplicated matrix (98 nodes) has no node outside it, so every node starts from its saved position;
   # the edges are drawn from the released table (22 December 2026).
   stopifnot(!anyNA(loc), !anyDuplicated(edge_key(edges)))
-  message(sprintf("S15A: %d of %d saved nodes; %d edges, %d also in the saved session", nrow(nodes),
+  message(sprintf("S9A: %d of %d saved nodes; %d edges, %d also in the saved session", nrow(nodes),
     nrow(layout$nodes), nrow(edges), sum(edge_key(edges) %in% edge_key(layout$edges))))
   nodes$cytoscape_x <- layout$nodes$cytoscape_x[loc]
   nodes$cytoscape_y <- layout$nodes$cytoscape_y[loc]
   stopifnot(all(is.finite(nodes$cytoscape_x)), all(is.finite(nodes$cytoscape_y)))
   # Everything below is in printed points, y upwards. James, 24 December 2026: nodes twice as big and never on
   # top of each other, wider and with smaller gaps between the three layers if that needs room, and TFs told
-  # from genes by a border. The page is 180 mm wide and stays 368 pt high, because Figure S15 with S15B under
+  # from genes by a border. The page is 180 mm wide and stays 368 pt high, because Figure S9 with S9B and S9C under
   # it is then 839.5 pt, just inside a 297 mm sheet.
   page <- c(width = 510, height = 368)
   # The ellipses are twice as wide and twice as high as the 14.83 x 8.21 pt they were, which is enough to hold
@@ -611,8 +611,8 @@ msp_full_network <- function(io, paths) {
   nodes <- msp_uncover_edges(nodes, start, dest, rows, node_gap, edge, page[["width"]] - edge)
   apart <- function(centre, size) abs(outer(centre, centre, `-`)) >= outer(size, size, `+`) / 2
   clear <- apart(nodes$x, nodes$width) | apart(nodes$y, nodes$height)
-  stopifnot("Two nodes of Figure S15A overlap" = all(clear[upper.tri(clear)]),
-    "A node of Figure S15A runs off the page" = all(nodes$x - nodes$width / 2 >= 0 & nodes$y - nodes$height / 2 >= 0 &
+  stopifnot("Two nodes of Figure S9A overlap" = all(clear[upper.tri(clear)]),
+    "A node of Figure S9A runs off the page" = all(nodes$x - nodes$width / 2 >= 0 & nodes$y - nodes$height / 2 >= 0 &
       nodes$x + nodes$width / 2 <= page[["width"]] & nodes$y + nodes$height / 2 <= page[["height"]]))
   nodes$border <- ifelse(tfs, "black", NA_character_)
   # The supplementary legend encodes strength independently of sign.
@@ -626,9 +626,9 @@ msp_full_network <- function(io, paths) {
   nodes$label[lipids] <- msp_wrap_species(nodes$node[lipids], 72 * msp_label_width_in(nodes$node[lipids]) <= room)
   inside <- ifelse(tfs, tf_border, 0)[!lipids]
   chord <- (ellipse[["width"]] - inside) * sqrt(1 - (.716 * type / (ellipse[["height"]] - inside))^2)
-  stopifnot("An S15A species name is wider than its tile" =
+  stopifnot("An S9A species name is wider than its tile" =
       max(72 * msp_label_width_in(unlist(strsplit(nodes$label[lipids], "\n", fixed = TRUE)))) <= room,
-    "An S15A gene or TF name is wider than its ellipse" =
+    "An S9A gene or TF name is wider than its ellipse" =
       all(72 * msp_label_width_in(nodes$node[!lipids], face = "italic") <= chord))
   p <- ggplot2::ggplot() +
     ggplot2::geom_segment(data = edges, ggplot2::aes(x, y, xend = xend, yend = yend, alpha = opacity),
@@ -647,7 +647,7 @@ msp_full_network <- function(io, paths) {
 }
 
 msp_lipid_validation <- function(panel, io, paths) {
-  if (panel %in% c("4G", "S14E")) {
+  if (panel %in% c("4G", "S9C")) {
     # Workflow 07 labels the knockdown rows by panel letter, and those letters are the data's, not the
     # figure's: F = Cyp2d9, G = Cyp2c38. They have parted company from the figure twice. On 24 December
     # 2026 James moved the Cyp2c38 scatter into Figure 4F and sent the Cyp2d9 scatter to the supplement
@@ -659,7 +659,7 @@ msp_lipid_validation <- function(panel, io, paths) {
     # everything accordingly"); the C22:0 ceramide chain-specificity panel
     # (scripts/reports/c22_ceramide_chain_specificity.R) moved with it, to 3H. The map is kept because
     # everything below keys off the data letter, whatever the figure does next.
-    letter <- c("4G" = "G", "S14E" = "F")[[panel]]
+    letter <- c("4G" = "G", "S9C" = "F")[[panel]]
     data <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_lipids.csv")), panel == letter)
     stats <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_ULM.csv")), panel == letter)
     points <- transform(data, x = pearson_r, t = knockdown_t, plot_t = display_t)
@@ -743,7 +743,7 @@ msp_lipid_validation <- function(panel, io, paths) {
   # Scores to two significant figures on the Figure 3 scatters and on the Cyp2d9 scatter that
   # left Figure 3 for the supplement the same day, so the two Cyp knockdowns stay readable
   # against each other wherever they are printed.
-  two_sf <- fig3 || panel == "S14E"
+  two_sf <- fig3 || panel == "S9C"
   p <- ggplot2::ggplot(points, ggplot2::aes(x, plot_t)) +
     ggplot2::geom_smooth(ggplot2::aes(y = trend_t), method = "lm", formula = y ~ x,
       colour = "grey50", fill = "grey65", alpha = .45, linewidth = .35) +
@@ -783,7 +783,7 @@ msp_lipid_validation <- function(panel, io, paths) {
   # The Cyp2d9 scatter is a supplementary panel from 24 December 2026. Supplementary figures are
   # assembled by script and never placed in Illustrator, so it keeps the 59 x 67 mm page it was
   # drawn at on 18 December rather than the 1.162 x frame the Figure 3 scatters need.
-  if (panel == "S14E") return(msp_panel(p, tables, 59, 67))
+  if (panel == "S9C") return(msp_panel(p, tables, 59, 67))
   if (fig3) msp_panel(p, tables, 59 * 1.162, 67 * 1.162) else msp_panel(p, tables, msp_page_mm(178), msp_page_mm(186))
 }
 
@@ -791,6 +791,6 @@ msp_networks <- function(panel, io, paths) {
   if (panel == "4A") return(msp_mofa_factors(io, paths))
   if (panel == "4B") return(msp_species_network(io, paths))
   if (panel == "4C") return(msp_cyp_subnetwork(io, paths))
-  if (panel == "S15A") return(msp_full_network(io, paths))
+  if (panel == "S9A") return(msp_full_network(io, paths))
   msp_lipid_validation(panel, io, paths)
 }

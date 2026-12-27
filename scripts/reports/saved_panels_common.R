@@ -43,7 +43,7 @@ msp_file_paths <- function(root, sections) {
     rna = section("02", "pseudobulk"),
     xenium = section("02", "xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx"),
     # These ids spent part of 20 December 2026 one higher, while a lipid Figure 3 had a section
-    # of its own. That figure became Supplementary Figure S10 the same evening and the section
+    # of its own. That figure became supplementary the same evening and the section
     # went with it, so the ids are 03-06 again. The folders these entries read never changed.
     mofa = section("03", "mofa"), mofa_tables = section("03", "supplementary_tables"),
     global = section("03", "in_vitro_validation/fig3fg_matched"),
@@ -95,7 +95,7 @@ msp_format_p <- function(x, digits = 2) formatC(x, digits = digits, format = "g"
 # group names are set beside the x title on the page). It changes nothing for any other panel. placement is the
 # table msp_placed_labels() takes, for a panel whose gene names are set where James set them rather than by
 # repulsion; without it the names are repelled as before. label_padding is ggrepel's box.padding, raised
-# only by a panel whose repelled names would otherwise collide (Figure S1D); the default changes nothing.
+# only by a panel whose repelled names would otherwise collide (Figure S1E); the default changes nothing.
 msp_volcano <- function(data, x_title, colours, probability = "adj.P.Val", direction = 1,
                         curved = TRUE, labels = 0L, label_ids = NULL, cap = Inf, rotated = FALSE, italic = FALSE,
                         first_submission = FALSE, placement = NULL, label_padding = .18) {
@@ -123,7 +123,7 @@ msp_volcano <- function(data, x_title, colours, probability = "adj.P.Val", direc
   # Illustrator also opens plotmath as loose pieces rather than one text object. Neither p nor q is set
   # italic here, because neither 6F nor figure_s1.R italicises it and plain text cannot carry one.
   y_title <- if (probability == "P.Value") "\u2212log10(p)" else "\u2212log10(BH q)"
-  # 2B, 2C and S4G keep the wording James set beside the artwork; they are linked into FCGL_Fig2.ai.
+  # 2B, 2C and cell_type_pseudobulk_pca keep the wording James set beside the artwork; they are linked into FCGL_Fig2.ai.
   if (first_submission) y_title <- if (probability == "P.Value") "-log10(p-value)" else "-log10(BH q-value)"
   p <- ggplot2::ggplot(data, ggplot2::aes(plot_effect, plot_logp))
   if (curved) {

@@ -1,4 +1,4 @@
-# Eight-group hormone replacement fits (S8C–D and Table S10).
+# Eight-group hormone replacement fits (S5C–D and Table S10).
 gdx_hormone_group_sizes <- c(f_g_e = 6L, f_g_t = 6L, f_g_v = 5L, f_s_v = 6L,
   m_g_e = 3L, m_g_t = 4L, m_g_v = 4L, m_s_v = 4L)
 gdx_hormone_contrasts <- c(m_gdx_vs_sham = "m_g_v - m_s_v", f_gdx_vs_sham = "f_g_v - f_s_v",
@@ -72,7 +72,7 @@ gdx_hormone_lipids <- function(lipids, roster, vehicle_reference) {
     features = length(check_features), shared_vehicle_columns = length(shared_cols), max_absolute_difference = max_delta))
 }
 
-# S8D from the Workflow 49 compounds of csb177 (22 Dec 2026, task 30 option 1): both ion modes
+# S5D from the Workflow 49 compounds of csb177 (22 Dec 2026, task 30 option 1): both ion modes
 # merged, duplicate and co-eluting same-formula ions folded, internal standards and non-lipids
 # removed; rows keep their Workflow 49 names (the style of Table S5) and harmonised classes.
 GDX_EXPERIMENT <- "gdx_hormone_csb177"
@@ -167,7 +167,7 @@ gdx_restoration_by_class <- function(tab, class, min_lipids = 10L) {
 # with the identical filterByExpr / TMM / voom / eBayes steps as the 38-mouse
 # fit. It is the same fit that supplies every other vehicle-only GDX number in
 # the paper, so this also brings Table S10a into line with Figures 1C, 2D, 4B
-# and S10B rather than creating a third convention.
+# and pnpla3_hetko_design rather than creating a third convention.
 gdx_vehicle_gene_fit <- function(vehicle, role = gdx_vehicle_rna_role) {
   src <- ctc_read(role)
   keep <- src$profiles$cell_type == "Hepatocytes"
@@ -201,6 +201,8 @@ gdx_restoration_panel <- function(d, title) {
         paste(scales::comma(sort(unique(d$n_sex_biased), decreasing = TRUE)), collapse = " / ")),
       caption = "Labels show the fraction shifting toward male bias.") +
     msp_theme() + ggplot2::theme(strip.placement = "outside", strip.background = ggplot2::element_blank(),
+      # The title starts after the panel letter, which stands in the top left corner of the page.
+      plot.title.position = "plot", plot.title = ggplot2::element_text(margin = ggplot2::margin(b = 4, l = 14)),
       plot.caption = ggplot2::element_text(size = 6.4, hjust = 0), plot.caption.position = "plot")
   msp_panel(plot, d, 85, 58)
 }
@@ -209,10 +211,10 @@ gdx_cohort_panels <- function(input, panels, overrides = character()) {
   roster_file <- "gdx_hormone_roster_44mice_pump_status.csv"
   if (!file.exists(file.path(input, roster_file))) roster_file <- "sci_metadata.xlsx"
   needed <- c(metadata = roster_file)
-  if ("S8C" %in% panels) needed <- c(needed, rna = "gdx_pseudobulks_8group.rds")
+  if ("S5C" %in% panels) needed <- c(needed, rna = "gdx_pseudobulks_8group.rds")
   path <- cohort_paths(input, needed, overrides)
   wf49 <- file.path("data/metabolomics", GDX_EXPERIMENT, paste0(GDX_EXPERIMENT, "_lipids.csv"))
-  provenance <- analysis_provenance(c(path, if ("S8D" %in% panels) c(workflow49 = wf49)))
+  provenance <- analysis_provenance(c(path, if ("S5D" %in% panels) c(workflow49 = wf49)))
   metadata <- if (endsWith(tolower(path[["metadata"]]), ".xlsx")) {
     as.data.frame(readxl::read_excel(path[["metadata"]], sheet = "metadata"))
   } else cohort_csv(path[["metadata"]])
@@ -224,7 +226,7 @@ gdx_cohort_panels <- function(input, panels, overrides = character()) {
   out <- list(panels = list(), tables = list(TableS10_mouse_roster = roster), provenance = provenance,
     title = "Hormone replacement after gonadectomy", section = "02_gonadal_sex_and_hepatocyte_gene_expression",
     description = paste("The 38-mouse hormone replacement series supplies the hormone contrasts of",
-      "S8C-D and Table S10; the sham-versus-gonadectomy and sham sex contrasts are fitted on all",
+      "S5C-D and Table S10; the sham-versus-gonadectomy and sham sex contrasts are fitted on all",
       "22 vehicle mice (rule B)."))
   # One row per contrast, each from the fit that rule A or rule B puts it in.
   by_rule <- function(rule_b, rule_a) {
@@ -233,7 +235,7 @@ gdx_cohort_panels <- function(input, panels, overrides = character()) {
     stopifnot(setequal(rows$contrast, names(gdx_hormone_contrasts)) || !"sham_sex" %in% names(rule_a))
     rows
   }
-  if ("S8C" %in% panels) {
+  if ("S5C" %in% panels) {
     x <- followup_hepatocyte_counts(path[["rna"]])
     id <- gsub("-", "_", x$metadata$sample_name)
     i <- match(included$mouse_id, id)
@@ -241,10 +243,10 @@ gdx_cohort_panels <- function(input, panels, overrides = character()) {
       identical(gsub("-", "_", x$metadata$group[i]), included$group))
     fit <- gdx_hormone_fit(x$counts[, i, drop = FALSE], included$group, "gene", fit_name = "hormone_38")
     vfit <- gdx_vehicle_gene_fit(vehicle)
-    out$panels[["S8C"]] <- gdx_restoration_panel(by_rule(vfit$summary, fit$summary), "Hepatocyte genes")
+    out$panels[["S5C"]] <- gdx_restoration_panel(by_rule(vfit$summary, fit$summary), "Hepatocyte genes")
     out$tables[["TableS10a_hormone_replacement_hepatocyte_genes"]] <- by_rule(vfit$table, fit$table)
   }
-  if ("S8D" %in% panels) {
+  if ("S5D" %in% panels) {
     x <- gdx_hormone_lipids_wf49(roster, wf49)
     fit <- gdx_hormone_fit(x$matrix, included$group, "lipid", fit_name = "hormone_38")
     # The lipids of all 22 vehicle mice come from the same acquisition and the
@@ -255,7 +257,7 @@ gdx_cohort_panels <- function(input, panels, overrides = character()) {
       contrasts = gdx_hormone_contrasts[gdx_vehicle_contrast_names], fit_name = "vehicle_22")
     table <- by_rule(vfit$table, fit$table)
     table$class <- unname(x$class[table$lipid])
-    out$panels[["S8D"]] <- gdx_restoration_panel(by_rule(vfit$summary, fit$summary), "Lipids")
+    out$panels[["S5D"]] <- gdx_restoration_panel(by_rule(vfit$summary, fit$summary), "Lipids")
     out$tables[["TableS10b_hormone_replacement_lipids"]] <- table
     # Every restoration rho is measured inside ONE fit: a contrast's t against
     # that same fit's sham_sex t. Rule B gives Table S10b its sham_sex rows from
@@ -277,7 +279,7 @@ gdx_cohort_panels <- function(input, panels, overrides = character()) {
     # either number must say so here rather than silently contradict the paper.
     tg <- by_class[by_class$class == "TG", ]
     tg <- stats::setNames(tg$rho_with_sex, tg$contrast)
-    stopifnot("Figure S8D: the published triglyceride restoration rho has moved" =
+    stopifnot("Figure S5D: the published triglyceride restoration rho has moved" =
       isTRUE(all.equal(unname(tg[c("m_testo_vs_veh", "m_e2_vs_veh")]), c(0.725, 0.681), tolerance = 1e-3)))
     out$tables[["TableS10b_restoration_by_class"]] <- by_class
     out$tables[["TableS10b_input"]] <- rbind(

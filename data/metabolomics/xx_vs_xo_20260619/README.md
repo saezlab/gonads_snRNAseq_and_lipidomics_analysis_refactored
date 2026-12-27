@@ -1,6 +1,6 @@
 # XO and XX female liver lipidomics (curated MS-DIAL tables)
 
-Input of Workflow 19 `--cohort=xo` (Figure S2B, Table S5) and of the XO row of Table S30.
+Input of Workflow 19 `--cohort=xo` (Figure S1C, Table S5) and of the XO row of Table S30.
 
 The facility delivery is under `raw/`; the analysis-ready tables built from it,
 `xx_vs_xo_20260619_lipids.csv` and the per-mode tables, sample key and Workflow 49 feature
@@ -17,7 +17,7 @@ under `raw/<mode>/` and their path inside the archive:
 | `raw/pos/Normalized_{TIC,BMIS}/Normalized-*_curated.txt` | `c1c3ae19…eab2` |
 
 Full hashes of the archives and of each file are in `docs/provenance/offrepo_data_import_20261212.csv`.
-Rebuilding from these files reproduces Table S5 and the Figure S2B panel byte for byte (checked 2026-12-13).
+Rebuilding from these files reproduces Table S5 and the Figure S1C panel byte for byte (checked 2026-12-13).
 The first header row of each table holds the sample class (14 XO, 10 XX, 9 QC).
 
     Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo --output=FRESH_DIRECTORY

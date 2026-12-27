@@ -54,7 +54,7 @@ case "$step" in
   fig6lay) run $R scripts/reports/cf453_figure6a_layouts.R --parent=results/runs/rerun_wf16$T/rewiring_analysis.rds --output=results/runs/rerun_fig6lay$T ;;
   fig6pan) run $R scripts/reports/cf453_manuscript_panels.R --lipids=results/runs/rerun_wf15$T/tables/lipid_results.csv --edges=results/runs/rerun_wf16$T/source_data/Fig6C_network_gain_loss.csv --output=results/runs/rerun_fig6pan$T ;;
   fig6stab) run $R scripts/reports/cf453_gene_lipid_stability.R --output=results/runs/rerun_fig6stab$T ;;
-  # Figures 7F, 7H to 7K, S25C and S25D. Missed by the 21 Dec pass and found by the 22 Dec intake audit
+  # Figures 7F, 7H to 7K, S19B and S19C. Missed by the 21 Dec pass and found by the 22 Dec intake audit
   # (gap D): it reads cf453_direct_diet/tables/lipid_results.csv through analysis_current(), so it
   # follows Workflow 15, but it was never re-run after Workflow 15 was.
   fig6sbd) run $R scripts/reports/cf453_sex_bias_by_diet.R --output=results/runs/rerun_fig6sbd$T ;;
@@ -62,11 +62,11 @@ case "$step" in
   wf33) run $R scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/rerun_wf33$T ;;
   wf34) run $R scripts/workflows/34_chain_length_cohorts.R --output=results/runs/rerun_wf34$T ;;
   wf19xo) run $R scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo --input=. --output=results/runs/rerun_wf19_xo$T ;;
-  wf19s3b) run $R scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays --panels=S3A --input=. --output=results/runs/rerun_wf19_assays_S3A$T ;;
+  wf19s3b) run $R scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays --panels=S1G --input=. --output=results/runs/rerun_wf19_assays_S1G$T ;;
   pnpla3) run $R scripts/reports/pnpla3_ko_lipidomics.R ;;           # writes in place
   csb336fit) run $R scripts/reports/csb336_lipidomics_fit.R ;;        # writes in place
   csb336pre) run $R scripts/reports/csb336_prespecified_readouts.R ;; # writes in place, after csb336fit
-  csb336s16a) run $R scripts/reports/csb336_figure_s17b.R ;;          # writes in place, after csb336fit
+  csb336s16a) run $R scripts/reports/csb336_figure_s10b.R ;;          # writes in place, after csb336fit
   mofa_prep) run $R scripts/runners/mofa_prepare_input.R results/runs/mofa_input$T ;;
   *) echo "unknown step $step"; exit 2 ;;
 esac

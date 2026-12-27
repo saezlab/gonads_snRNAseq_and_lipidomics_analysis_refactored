@@ -1,16 +1,16 @@
 # N-acyl chain length of chain-resolved sphingolipids, and the chain axis built from it.
 #
-# The rule is that of Figures 4H and S12C (scripts/reports/c22_ceramide_chain_specificity.R), which is the
+# The rule is that of Figures 4H and S7C (scripts/reports/c22_ceramide_chain_specificity.R), which is the
 # rule of the acyl-chain panels (scripts/reports/saved_panels_lipids.R::msp_lipid_chains): a sphingolipid is
 # chain-resolved when the name inside its brackets splits into exactly two chains across "_" or "/" and
 # contains "/". The N-acyl chain is the second, stripped of ";O" or "(2OH)" suffixes and of an O- or P-
 # prefix. Species given only as a sum composition carry no N-acyl information and return NA.
 #
-# Every script that sources this file checks its result against a table the Figure 4H and S12C script has
+# Every script that sources this file checks its result against a table the Figure 4H and S7C script has
 # saved, so the two copies of the rule cannot drift apart unnoticed.
 N_ACYL_SPHINGOLIPID_CLASSES <- c("Cer", "HexCer", "Hex2Cer", "Hex3Cer", "SM", "GM3", "SHexCer", "PE-Cer")
 
-# Chain lengths with fewer species than this are not summarised (Figure S12C drops them as well).
+# Chain lengths with fewer species than this are not summarised (Figure S7C drops them as well).
 N_ACYL_MIN_SPECIES <- 3L
 
 n_acyl_carbons <- function(id) {
