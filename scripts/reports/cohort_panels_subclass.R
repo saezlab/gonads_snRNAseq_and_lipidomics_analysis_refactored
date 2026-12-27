@@ -12,6 +12,12 @@
 #        (244 diacyl, 97 ether), not the matched subset, because the mouse claim rests on the whole
 #        lipidome. The two HUMAN columns draw the AusDiab species matched to mouse at lipid species
 #        level (96 diacyl, 52 ether). The two n therefore differ and both are printed.
+#        Every column prints its own share of points above zero, per row (27 December 2026): the
+#        menopause column alone carried the share until then, and the human BETWEEN-SEX column runs
+#        the OPPOSITE way (ether 39/52 higher in men against diacyl 35/96) - drawn, but unreadable
+#        until the number was printed beside it. Each share is over the points that column draws,
+#        so the mouse shares (diacyl 169/244, ether 37/97) are all-features numbers and are not the
+#        matched-subset shares that TableS3b supports.
 #        Right, the same contrast as one number per mouse in six cohorts: the ether-minus-diacyl
 #        score, male minus female, with its 95% interval. The sign replicates in every cohort but
 #        the CSB177 sham mice, which is drawn rather than left out.
@@ -112,12 +118,55 @@ subclass_ether_decomposition <- function(mouse, human_species, palette) {
   row_counts <- data.frame(row = levels_row, mouse_features = mouse_n, human_species = human_n)
   message("Figure S2B rows (mouse features | matched human species): ",
     paste(sprintf("%s %d|%d", levels_row, mouse_n, human_n), collapse = ", "), ".")
-  # The share higher after menopause is the panel's point, so it is printed rather than estimated
-  # off the jitter.
-  share <- data.frame(row = factor(levels_row, levels = levels_row),
-    contrast = factor("human_meno_log2", levels = names(contrasts)),
-    label = sprintf("%.0f%%", 100 * tapply(human_species$human_meno_log2 > 0,
-      human_species$row, mean)[levels_row]))
+  # The share of points above zero is the panel's point in every column, so it is printed rather
+  # than estimated off the jitter. Until 27 December 2026 only the menopause column carried it, and
+  # the fact that the ether/diacyl split runs the OPPOSITE way between the sexes in human plasma was
+  # drawn but unreadable. Each column's share is computed on the points that column actually draws,
+  # so the mouse share is over all 244 diacyl and 97 ether MEASURED FCG features and the two human
+  # shares are over the 96 and 52 matched AusDiab species. The three denominators differ, and a
+  # number quoted in prose must therefore name the column it came from.
+  share <- do.call(rbind, lapply(names(contrasts), function(key) {
+    drawn <- long[long$contrast == key, ]
+    data.frame(row = factor(levels_row, levels = levels_row),
+      contrast = factor(key, levels = names(contrasts)),
+      n = as.integer(table(drawn$row)[levels_row]),
+      fraction = as.vector(tapply(drawn$value > 0, drawn$row, mean)[levels_row]))
+  }))
+  share$label <- sprintf("%.0f%%", 100 * share$fraction)
+  stopifnot("A row of Figure S2B prints a share over no points" = !anyNA(share$fraction),
+    "Figure S2B's shares are no longer computed over the three columns it draws" =
+      nrow(share) == 3L * length(levels_row) &&
+      identical(as.integer(tapply(share$n, share$contrast, sum)[names(contrasts)]),
+        c(341L, 148L, 148L)))
+  share$form <- ifelse(grepl(" O-$", as.character(share$row)), "ether", "diacyl")
+  message("Figure S2B shares above zero, per row (mouse / human sex / menopause): ",
+    paste(vapply(levels_row, function(r) sprintf("%s %s", r,
+      paste(share$label[share$row == r], collapse = "/")), ""), collapse = ", "), ".")
+  # Pooled over the four headgroups, per column and per form. These are the numbers the Results and
+  # the legend quote, so they are pinned here: the mouse column is the all-features count, NOT the
+  # 59/96 and 18/52 of the matched 148-species subset that TableS3b supports.
+  pooled_share <- do.call(rbind, lapply(names(contrasts), function(key) do.call(rbind,
+    lapply(c("diacyl", "ether"), function(f) {
+      part <- share[share$contrast == key & share$form == f, ]
+      data.frame(contrast = key, form = f, higher = as.integer(round(sum(part$fraction * part$n))),
+        n = sum(part$n))
+    }))))
+  message("Figure S2B shares above zero, pooled over the four headgroups: ",
+    paste(sprintf("%s %s %d/%d = %.0f%%", pooled_share$contrast, pooled_share$form,
+      pooled_share$higher, pooled_share$n, 100 * pooled_share$higher / pooled_share$n),
+      collapse = "; "), ".")
+  stopifnot(
+    "Figure S2B's printed shares have moved from the counts the manuscript quotes" =
+      identical(pooled_share$higher, c(169L, 37L, 35L, 39L, 69L, 6L)) &&
+      identical(pooled_share$n, c(244L, 97L, 96L, 52L, 96L, 52L)),
+    # The point of printing all three columns: the human between-sex column runs the other way.
+    "Figure S2B's ether/diacyl split no longer flips between the human sex and the two ovarian-function columns" =
+      with(pooled_share, {
+        rate <- higher / n
+        rate[form == "ether" & contrast == "fcg_log2FC"] < rate[form == "diacyl" & contrast == "fcg_log2FC"] &&
+          rate[form == "ether" & contrast == "human_meno_log2"] < rate[form == "diacyl" & contrast == "human_meno_log2"] &&
+          rate[form == "ether" & contrast == "human_sex_log2"] > rate[form == "diacyl" & contrast == "human_sex_log2"]
+      }))
 
   plot <- ggplot2::ggplot(long, ggplot2::aes(value, row)) +
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32",
@@ -128,15 +177,21 @@ subclass_ether_decomposition <- function(mouse, human_species, palette) {
       hjust = 1.08, vjust = .5, size = 6.4 / ggplot2::.pt, colour = "grey15", family = manuscript_panel_font) +
     ggplot2::facet_grid(~contrast, scales = "free_x", labeller = ggplot2::as_labeller(contrasts)) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
+    # The right-hand expansion is the paper the printed share sits on. It was .30 while only the
+    # menopause column carried a label; with all three labelled the human between-sex column's
+    # rightmost species ran into its own "92%" and "100%", so the gutter is .46 of the range.
     ggplot2::scale_x_continuous(breaks = scales::breaks_extended(n = 4), labels = msp_minus,
-      expand = ggplot2::expansion(mult = c(.10, .30))) +
+      expand = ggplot2::expansion(mult = c(.10, .46))) +
     ggplot2::labs(x = "Log2 ratio", y = NULL) + msp_theme(7) +
     ggplot2::theme(axis.text.y = ggplot2::element_text(size = 6.2),
       strip.background = ggplot2::element_blank(),
       strip.text = ggplot2::element_text(size = 6.4, lineheight = .95),
       panel.spacing.x = grid::unit(1.4, "mm"),
       plot.margin = ggplot2::margin(1.9, .6, 1.9, 2, "mm"))
-  list(plot = plot, counts = row_counts)
+  list(plot = plot, counts = row_counts,
+    shares = data.frame(contrast = as.character(share$contrast), row = as.character(share$row),
+      form = share$form, n = share$n, higher_than_zero = as.integer(round(share$fraction * share$n)),
+      printed = share$label))
 }
 
 # The cohort column: one number per mouse, male minus female, with Welch's interval. A cohort whose
@@ -197,7 +252,8 @@ subclass_panel_s2b <- function(fcg, matched, palette) {
   decomposition <- subclass_ether_decomposition(mouse, human$species, palette)
   plot <- patchwork::wrap_plots(decomposition$plot,
     subclass_ether_cohorts(scores), nrow = 1, widths = c(2.45, 1))
-  msp_panel(plot, list(row_counts = decomposition$counts, mouse_features = mouse, human_species = human$species,
+  msp_panel(plot, list(row_counts = decomposition$counts, shares = decomposition$shares,
+    mouse_features = mouse, human_species = human$species,
     human_tests = human$tests, cohort_scores = scores,
     mouse_levels = do.call(rbind, lapply(names(subclass_cohort_cache$cohorts), function(k)
       cbind(cohort = k, lss_ether_levels(subclass_cohort_cache$cohorts[[k]]))))),
