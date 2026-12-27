@@ -60,12 +60,12 @@ Table S14 is tracked as `02_…/supplementary_tables/TableS14_*.csv` from a Work
 `--cohort=human` run with limma 3.68.5, re-exported on 24 December 2026 so that the table
 agrees with the panels: 505/855 = 59.1% (p = 1.3 × 10⁻⁷, ≤50 y) and 485/845 (>50 y), plus
 `TableS14_age_comparison.csv`, the exact McNemar test between the age groups drawn in
-Fig. 2I (p = 0.39 over 845 shared genes). The 12 December export of the same table read
+Fig. 2J (p = 0.39 over 845 shared genes). The 12 December export of the same table read
 508/855 (p = 4.1 × 10⁻⁸) and 484/845; it was made with the same package set
 (`TableS14_session_info.txt`) but before the `voom()` pin, so it is the code and not the
 limma version that moved. Panels 2I, 2J, 2K and S6E–G are pixel-identical to the canonical
 ones under either version. The other S14-row files
 are the per-gene human limma and mouse–human tables that the figure scripts read (derived
 from public GEO GSE210077); they are not that export and give 465/806 (≤50 y) with the
-Figure 2I rule; see
+Figure 2J rule; see
 [their README](../results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/README.md).

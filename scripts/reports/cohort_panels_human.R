@@ -1,24 +1,29 @@
 # Human GSE210077 donor-by-zone models and mouse comparison (2I–K, S8, Table S14).
 human_age_runs <- c(age_le50 = "≤50 y", age_gt50 = ">50 y", all_ages = "All ages")
 human_handoff_fit_flags <- stats::setNames(paste0("fitted_", names(human_age_runs), "_min20"), names(human_age_runs))
+# The bottom row of Figure 2 was reordered on 27 December 2026 to H, J, I, K, and the letters follow
+# the positions, so the two panels this file draws SWAPPED NAMES: the donor-correlation plot that was
+# 2J is now 2I, and the gene-agreement cloud that was 2I is now 2J. Only the names and the row
+# positions moved; neither page size nor anything drawn on it changed with the renumbering.
 # The pages of the two main-figure panels, 2I and 2J, are the slots FCGL_Fig2.ai gives them rather
-# than round numbers of millimetres. The artwork placed both links above 100% - 2I at 104.171% and
-# 2J at 102.416% - so a 7 pt label printed at 7.29 and 7.17 pt and a 6.4 pt tick at 6.67 and 6.55 pt,
+# than round numbers of millimetres. The artwork placed both links above 100% - the cloud (now 2J) at
+# 104.171% and the correlation plot (now 2I) at 102.416% - so a 7 pt label printed at 7.29 and 7.17 pt
+# and a 6.4 pt tick at 6.67 and 6.55 pt,
 # and nothing in either panel was the size this file sets. James, 25 December 2026: "the key is to
 # have >7pt font and sufficient white space between panels", and, asked whether to redraw at slot
 # size or let the artwork scale, "redraw". Each page is therefore drawn at the slot and placed at
-# 100%, which GROWS the page (2I from 121 x 175 to 126 x 182 pt, 2J from 114 x 175 to 117 x 179)
+# 100%, which GROWS the page (2J from 121 x 175 to 126 x 182 pt, 2I from 114 x 175 to 117 x 179)
 # while the printed panel stays exactly where and how big it was: the type comes down to the size
 # written here and the drawing area gains the difference, so both panels end with more air, not less.
 # Slots from results/figure_panels/main_figure_layout.csv (rows Fig2I and Fig2J), measured from the
-# artwork on 25 December 2026: 126.0472 x 182.2996 pt and 116.7539 x 179.2275 pt. The PDF device cuts
-# a page down to whole points, so each is rounded to the nearest point.
-HUMAN_SLOT_2I_PT <- c(width = 126.0472, height = 182.2996)
-HUMAN_SLOT_2J_PT <- c(width = 116.7539, height = 179.2275)
+# artwork on 25 December 2026: 116.7539 x 179.2275 pt for 2I and 126.0472 x 182.2996 pt for 2J. The
+# PDF device cuts a page down to whole points, so each is rounded to the nearest point.
+HUMAN_SLOT_2I_PT <- c(width = 116.7539, height = 179.2275)
+HUMAN_SLOT_2J_PT <- c(width = 126.0472, height = 182.2996)
 HUMAN_PAGE_2I_PT <- round(HUMAN_SLOT_2I_PT)
 HUMAN_PAGE_2J_PT <- round(HUMAN_SLOT_2J_PT)
 stopifnot("A Figure 2 page has drifted more than half a point from its slot in FCGL_Fig2.ai" =
-  all(abs(c(HUMAN_PAGE_2I_PT - HUMAN_SLOT_2I_PT, HUMAN_PAGE_2J_PT - HUMAN_SLOT_2J_PT)) < .5))
+  all(abs(c(HUMAN_PAGE_2J_PT - HUMAN_SLOT_2J_PT, HUMAN_PAGE_2I_PT - HUMAN_SLOT_2I_PT)) < .5))
 
 human_compare_contrasts <- c(zonation = "portal_vs_Central", sex_overall = "testes_vs_ova",
   zonation_in_f = "portalova_vs_centralova", zonation_in_m = "portaltestes_vs_centraltestes",
@@ -216,7 +221,7 @@ human_agreement_plot <- function(summary, zonal = FALSE) {
     ggplot2::labs(x = if (zonal) "Mouse contrast" else "Donor age", y = "Mouse-biased genes with\nmatching human direction") +
     msp_theme() + ggplot2::theme(legend.position = "top")
   # human_direction_agreement keeps 48 x 62 mm and the zonal S6G 92 x 62 mm: Figure S6 is assembled by the supplementary
-  # packer, which does not scale a panel. Figure 2I used to be this plot with a McNemar bracket on
+  # packer, which does not scale a panel. Figure 2J used to be this plot with a McNemar bracket on
   # top; it is human_agreement_cloud() below from 27 December 2026 and takes the main-figure slot.
   msp_panel(plot, d, if (zonal) 92 else 48, 62)
 }
@@ -247,7 +252,7 @@ human_cloud_offset <- function(y, width = .34, bins = 46L) {
   offset
 }
 
-# Figure 2I, from 27 December 2026 (James: "please show individual genes as a cloud of points").
+# Figure 2J, from 27 December 2026 (James: "please show individual genes as a cloud of points").
 # The panel used to collapse the genes into one percentage per donor-age group; it now draws the
 # genes themselves. One point is one mouse sex-biased gene (|t| > 5.4 in the mouse gonadal
 # contrast), placed at its human sex t-value re-signed by the direction of its mouse bias, so a
@@ -271,9 +276,9 @@ human_agreement_cloud <- function(pairs, summary, age_test) {
     x <- d$matched_human_t[d$age == a]
     c(n = length(x), agree = sum(x > 0))
   }, numeric(2L))
-  stopifnot("Figure 2I no longer draws the genes its percentage counts" =
+  stopifnot("Figure 2J no longer draws the genes its percentage counts" =
     all(counted["n", ] == s$n_mouse_biased) && all(counted["agree", ] == s$n_same_direction),
-    "A gene of Figure 2I sits exactly on the zero line, so the cloud and the count disagree" =
+    "A gene of Figure 2J sits exactly on the zero line, so the cloud and the count disagree" =
       all(d$matched_human_t != 0))
   d$x <- as.integer(d$age) + stats::ave(d$matched_human_t, d$age, FUN = human_cloud_offset)
   s$p_label <- msp_p_plotmath(s$p_binomial)
@@ -282,7 +287,7 @@ human_agreement_cloud <- function(pairs, summary, age_test) {
   # The same clearance the error-bar panel had: a p label is centred on its category and the page
   # gives each category half of the plotting region, so a longer wording fails here rather than
   # running into its neighbour. Measured 24 December 2026: "p = 1.3e-07" prints 35.5 pt at 7 pt.
-  stopifnot("A p label of Figure 2I is too wide for its half-category" =
+  stopifnot("A p label of Figure 2J is too wide for its half-category" =
     max(msp_width_pt(sub("^italic\\(p\\) == \"(.*)\"$", "p = \\1", s$p_label), 7)) < 37.2)
   span <- diff(range(d$matched_human_t))
   top <- max(d$matched_human_t)
@@ -312,7 +317,7 @@ human_agreement_cloud <- function(pairs, summary, age_test) {
     ggplot2::labs(x = "Donor age", y = "**Human** sex bias (t-value)<br>in the mouse direction") +
     msp_theme() + msp_markdown_titles("y")
   msp_panel(plot, list(points = d, agreement = s, age_difference = test),
-    msp_page_mm(HUMAN_PAGE_2I_PT[["width"]]), msp_page_mm(HUMAN_PAGE_2I_PT[["height"]]))
+    msp_page_mm(HUMAN_PAGE_2J_PT[["width"]]), msp_page_mm(HUMAN_PAGE_2J_PT[["height"]]))
 }
 
 # The Fig. S6E inset: donor age on x, sex type as grey fill.
@@ -334,7 +339,7 @@ human_correlation_plot <- function(summary) {
 }
 
 # Spearman rho of one human fit against the two whole-hepatocyte mouse contrasts, the quantity
-# Figure 2J draws. Same genes and same statistic as human_concordance_summary() computes for the
+# Figure 2I draws. Same genes and same statistic as human_concordance_summary() computes for the
 # fcg_gonadal and fcg_chromosomal rows, and the two are asserted equal where they meet.
 human_whole_matrix_rho <- function(fit, orth, whole) {
   columns <- c(fcg_gonadal = "Testes vs Ovaries_tval_Hepatocytes", fcg_chromosomal = "XY vs XX_tval_Hepatocytes")
@@ -348,7 +353,7 @@ human_whole_matrix_rho <- function(fit, orth, whole) {
   }, numeric(1L))
 }
 
-# One correlation per human donor, for Figure 2J. A single Spearman rho over genes has no
+# One correlation per human donor, for Figure 2I. A single Spearman rho over genes has no
 # replicates to draw, and the two quantities that would have given a point per donor without
 # resampling do not carry the comparison: a donor's own rank correlation against the mouse
 # contrast separates the sexes in the right order but at p = 0.41 (<=50 y) and p = 0.75 (>50 y),
@@ -361,7 +366,7 @@ human_donor_jackknife <- function(bundle, roster, fits, orth, whole, summary) {
   out <- lapply(runs, function(run) {
     full <- human_whole_matrix_rho(fits[[run]]$tables[["sex_overall"]], orth, whole)
     published <- summary[summary$run == run & summary$contrast %in% names(full), ]
-    stopifnot("The Figure 2J correlation no longer matches the concordance summary" =
+    stopifnot("The Figure 2I correlation no longer matches the concordance summary" =
       isTRUE(all.equal(unname(full[published$contrast]), published$spearman_rho, tolerance = 1e-10)))
     donors <- sort(unique(fits[[run]]$roster$donor_id))
     do.call(rbind, lapply(donors, function(donor) {
@@ -376,7 +381,7 @@ human_donor_jackknife <- function(bundle, roster, fits, orth, whole, summary) {
   do.call(rbind, out)
 }
 
-# Figure 2J, from 27 December 2026 (James, of the bars this replaces: "please come up with an
+# Figure 2I, from 27 December 2026 (James, of the bars this replaces: "please come up with an
 # alternative way of making this important point that shows individual data points and not bars").
 # Each point is one of the human donors, carrying the correlation the cohort gives when that donor
 # is withheld, and the rule across the panel is the correlation of the whole group. The reading is
@@ -402,9 +407,9 @@ human_correlation_donor_plot <- function(jackknife, summary) {
   middle <- stats::aggregate(spearman_rho ~ comparison + age, d, stats::median)
   value <- function(comparison, age) middle$spearman_rho[middle$comparison == comparison & middle$age == age]
   young <- levels(d$age)[1L]; older <- levels(d$age)[2L]
-  stopifnot("Figure 2J no longer shows the gonadal axis leading the chromosomal one" =
+  stopifnot("Figure 2I no longer shows the gonadal axis leading the chromosomal one" =
     value("Gonadal", young) > value("Chromosomal", young) && value("Gonadal", older) > value("Chromosomal", older),
-    "Figure 2J no longer shows the younger donors leading" = value("Gonadal", young) > value("Gonadal", older))
+    "Figure 2I no longer shows the younger donors leading" = value("Gonadal", young) > value("Gonadal", older))
   dodge <- c(-.185, .185)
   place <- function(x) as.integer(x$comparison) + dodge[as.integer(x$age)]
   d$x <- place(d) + stats::ave(d$spearman_rho, d$comparison, d$age, FUN = function(y) human_cloud_offset(y, .095, 9L))
@@ -423,26 +428,32 @@ human_correlation_donor_plot <- function(jackknife, summary) {
     ggplot2::geom_text(data = key, ggplot2::aes(x, y, label = age, colour = age), hjust = 1,
       family = manuscript_panel_font, size = 7 / ggplot2::.pt, show.legend = FALSE) +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
-    # 2J sits between 2I and 2K in the bottom row of Figure 2. Its width is set by the two sex-type
+    # 2I sits between 2J and 2K in the bottom row of Figure 2. Its width is set by the two sex-type
     # names under the points, not by the points, so the default discrete padding of .6 category
     # widths at each end is cut to .5, which still leaves .1 (about 4 pt) between the outer point
     # and the axis end.
     # Fixed limits, not an expansion of the drawn range: the key words are data on a continuous x
     # scale, and letting them set the range would pull the two categories together under their names.
-    ggplot2::scale_x_continuous(breaks = seq_along(contrasts), labels = unname(contrasts),
+    # James, 27 December 2026: the two tick labels name the sex type in full, each on two lines
+    # ("Gonadal" / "sex", "Chromosomal" / "sex"), and the axis title "Mouse sex type" goes, because
+    # it then only repeats the word already under every tick. The second line costs about 9 pt and
+    # the dropped title gives back about the same, so the plotting area is unchanged and the page
+    # stays at its 117 x 179 pt slot. The word "sex" is narrower than either first line, so the
+    # width guard below still measures the widest line of each label.
+    ggplot2::scale_x_continuous(breaks = seq_along(contrasts), labels = paste0(unname(contrasts), "\nsex"),
       limits = c(.5, 2.5), expand = ggplot2::expansion(add = 0)) +
     ggplot2::scale_y_continuous(labels = msp_minus, expand = ggplot2::expansion(mult = c(.08, .07))) +
-    ggplot2::labs(x = "Mouse sex type", y = "Spearman ρ with human sex t") + msp_theme()
+    ggplot2::labs(x = NULL, y = "Spearman ρ with human sex t") + msp_theme()
   # Measured 24 December 2026 at 40.5 mm (114 pt): the two names are centred 37.9 pt apart and
   # print 22.7 pt ("Gonadal") and 37.3 pt ("Chromosomal") by msp_width_pt at the 6.4 pt tick size,
   # which leaves 2.9 pt between them on the page. They touch once the two widths sum to about
   # 64.9 pt, so a renamed category fails here rather than running into its neighbour. The slot
   # page of 117 pt spreads the two centres a further 1.5 pt apart, so the test is now a little
   # conservative, which is the right direction for a guard.
-  stopifnot("The Figure 2J sex-type names no longer fit side by side" =
+  stopifnot("The Figure 2I sex-type names no longer fit side by side" =
     sum(vapply(unname(contrasts), msp_width_pt, numeric(1), 6.4)) < 63.5)
-  msp_panel(plot, list(points = d, cohort = cohort), msp_page_mm(HUMAN_PAGE_2J_PT[["width"]]),
-    msp_page_mm(HUMAN_PAGE_2J_PT[["height"]]))
+  msp_panel(plot, list(points = d, cohort = cohort), msp_page_mm(HUMAN_PAGE_2I_PT[["width"]]),
+    msp_page_mm(HUMAN_PAGE_2I_PT[["height"]]))
 }
 
 human_scatter_plot <- function(pairs, summary, mode = c("2K", "S6E")) {
@@ -553,13 +564,13 @@ human_cohort_panels <- function(input, panels, overrides = character()) {
     out$tables <- list(TableS14_matched_gene_statistics = pairs, TableS14_concordance_summary = summary,
       TableS14_donor_zone_roster = grouped, TableS14_public_donor_ledger = roster,
       TableS14_fit_audit = do.call(rbind, lapply(fits, `[[`, "audit")), TableS14_age_comparison = age_test)
-    # Only Figure 2J needs the withheld-donor correlations, and they cost one whole donor-by-zone
+    # Only Figure 2I needs the withheld-donor correlations, and they cost one whole donor-by-zone
     # fit per donor, so they are computed when that panel is asked for and not otherwise.
-    if ("2J" %in% panels) {
+    if ("2I" %in% panels) {
       jackknife <- human_donor_jackknife(input, roster, fits, orth, cohort_csv(whole), summary)
       out$tables$TableS14_donor_jackknife_correlations <- jackknife
       out$table_notes$TableS14_donor_jackknife_correlations <- c(
-        "# Withheld-donor correlations (Figure 2J)", "",
+        "# Withheld-donor correlations (Figure 2I)", "",
         "One row per donor and donor-age run. `donor_left_out` names the donor withheld; the whole",
         "donor-by-zone fit of that run is repeated on the remaining `donors_remaining` donors and",
         "`fcg_gonadal` and `fcg_chromosomal` are the Spearman correlations of the resulting human",
@@ -568,8 +579,8 @@ human_cohort_panels <- function(input, panels, overrides = character()) {
         "nobody withheld is the `spearman_rho` of that table.")
     }
     for (p in setdiff(panels, "S6F")) out$panels[[p]] <- switch(p,
-      `2I` = human_agreement_cloud(pairs, summary, age_test),
-      `2J` = human_correlation_donor_plot(jackknife, summary),
+      `2I` = human_correlation_donor_plot(jackknife, summary),
+      `2J` = human_agreement_cloud(pairs, summary, age_test),
       `2K` = human_scatter_plot(pairs, summary, "2K"), human_direction_agreement = human_agreement_plot(summary),
       S6E = human_scatter_plot(pairs, summary, "S6E"), S6G = human_agreement_plot(summary, zonal = TRUE))
   }

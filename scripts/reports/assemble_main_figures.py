@@ -26,7 +26,7 @@ time, and nothing is traced or typed in by eye.
   * every panel is placed at 100%. James, 25 December 2026: "the key is to have >7 pt font and
     sufficient white space between panels" — a link at 94.9% prints 7 pt type at 6.6 pt, so
     scaling at placement is what breaks that rule. Five links were off 100% in the artwork
-    (1J 99.71%, 2I 104.17%, 2J 102.42%, 3F 94.86%, 5G 96.42%); asked whether to redraw them at
+    (1J 99.71%, 2I 102.42%, 2J 104.17%, 3F 94.86%, 5G 96.42%); asked whether to redraw them at
     slot size or let the artwork scale, James said "redraw", and on 25 December each of the five
     scripts was changed to draw its page at the slot. artwork_scale is now 1 for all 66 rows, as
     scale always was, so every panel prints the type size its own script sets.

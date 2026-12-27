@@ -477,9 +477,9 @@ ggsave(fcgl_path("fcgl_paper/figure_panels/Fig2F_Xenium_hepatocyte_sex_DE.pdf"),
 # sex-linked genes removed; mouse sex-biased genes are |t| > 5.4.
 #
 #   2H  cartoon of the comparison (schematic, drawn at assembly)
-#   2I  fraction of mouse sex-biased genes keeping their direction in human
-#   2J  correlation of human sex bias with the mouse gonadal vs chromosomal
+#   2I  correlation of human sex bias with the mouse gonadal vs chromosomal
 #       contrast, in younger and older donors
+#   2J  fraction of mouse sex-biased genes keeping their direction in human
 #   2K  mouse gonadal bias against human sex bias, in younger and older donors
 #
 # NOTE ON THE COHORTS. These are age bands, not menopausal groups: each band
@@ -503,13 +503,13 @@ hdir2 <- "fcgl_paper/human/rahman"  # old-path key; files resolved by fcgl_path(
 # row carries a fixed 139 mm of panel width, so widening 2K to 57 mm takes the
 # space back from the cartoon and the two summary panels.
 W2H_CARTOON <- 18
-W2I <- 45; W2J <- 42; W2K <- 68; H2HUM <- 62
+W2I <- 42; W2J <- 45; W2K <- 68; H2HUM <- 62
 MOUSE_SIG_T2 <- 5.4
 
 runs2 <- c("≤50 y" = "age_le50_min20", ">50 y" = "age_gt50_min20")
 coh_cols <- c(`≤50 y` = "#e54141", `>50 y` = "#7a7a7a")
 
-## ---- 2I: direction agreement in bulk hepatocytes ----
+## ---- 2J: direction agreement in bulk hepatocytes ----
 res2 <- do.call(rbind, lapply(names(runs2), function(r) {
   d <- read.csv(fcgl_path(hdir2, sprintf("human_rahman_mousehuman_sex_overall_%s.csv", runs2[[r]])))
   k <- abs(d$mouse_t) > MOUSE_SIG_T2 & !is.na(d$human_t)
@@ -526,7 +526,7 @@ fmt_p2 <- function(p) {
 res2$plab <- vapply(res2$p, fmt_p2, "")
 res2$cohort <- factor(res2$cohort, levels = names(runs2))
 
-p2i <- ggplot(res2, aes(cohort, 100 * agree)) +
+p2j <- ggplot(res2, aes(cohort, 100 * agree)) +
   geom_hline(yintercept = 50, linetype = "dashed", linewidth = 0.3, colour = "grey50") +
   geom_errorbar(aes(ymin = 100 * lo, ymax = 100 * hi, colour = cohort),
                 width = 0.16, linewidth = 0.4) +
@@ -541,7 +541,7 @@ p2i <- ggplot(res2, aes(cohort, 100 * agree)) +
         axis.title.y = ggtext::element_markdown(size = FCG$annot_small, lineheight = 1.1, halign = 0.5),
         axis.text.x = element_text(size = FCG$annot_small, lineheight = 1.0))
 
-fcgl_save(p2i, "Fig2I_human_direction_agreement.pdf", W2I, H2HUM, dir = panel_dir)
+fcgl_save(p2j, "Fig2J_human_direction_agreement.pdf", W2J, H2HUM, dir = panel_dir)
 
 ## ---- mouse contrasts mapped to human (as the S4C section of figure_s4.R) ----
 # The gonadal mapping is checked against the per-gene file that
@@ -582,7 +582,7 @@ d50 <- pairs2[[1]]
 stopifnot(nrow(chk2) == nrow(d50), setequal(chk2$human, d50$human),
           max(abs(chk2$mouse_t - d50$gonadal[match(chk2$human, d50$human)])) < 1e-8)
 
-## ---- 2J: gonadal vs chromosomal correlation, before and after menopause ----
+## ---- 2I: gonadal vs chromosomal correlation, before and after menopause ----
 rho2 <- do.call(rbind, lapply(names(runs2), function(r) {
   d <- pairs2[[r]]
   data.frame(cohort = r, n = nrow(d), contrast = c("Gonadal", "Chromosomal"),
@@ -593,7 +593,7 @@ print(rho2, digits = 4)
 rho2$cohort <- factor(rho2$cohort, levels = names(runs2))
 rho2$contrast <- factor(rho2$contrast, levels = c("Gonadal", "Chromosomal"))
 
-p2j <- ggplot(rho2, aes(cohort, rho, fill = contrast)) +
+p2i <- ggplot(rho2, aes(cohort, rho, fill = contrast)) +
   geom_hline(yintercept = 0, linewidth = 0.3) +
   geom_col(position = position_dodge(width = 0.72), width = 0.62) +
   geom_text(aes(label = sprintf("%.2f", rho)), position = position_dodge(width = 0.72),
@@ -609,7 +609,7 @@ p2j <- ggplot(rho2, aes(cohort, rho, fill = contrast)) +
         legend.text = element_text(size = FCG$annot_dense),
         legend.margin = margin(0, 0, 0, 0))
 
-fcgl_save(p2j, "Fig2J_human_gonadal_vs_chromosomal.pdf", W2J, H2HUM, dir = panel_dir)
+fcgl_save(p2i, "Fig2I_human_gonadal_vs_chromosomal.pdf", W2I, H2HUM, dir = panel_dir)
 
 ## ---- 2K: mouse gonadal bias vs human sex bias, before and after menopause ----
 sc2 <- do.call(rbind, lapply(names(runs2), function(r) {

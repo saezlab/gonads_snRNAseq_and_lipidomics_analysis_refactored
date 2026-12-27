@@ -16,7 +16,7 @@ in Figure S4A and Table S4.
 
 [Workflow 19](19_manuscript_cohort_panels.md) uses the count-based adult
 FCG/GDX reference for S5A–B and Table S9. It uses the released whole-hepatocyte
-gonad and chromosome t-statistics for Figures 2J–K and S6E. The eight-arm
+gonad and chromosome t-statistics for Figures 2I, 2K and S6E. The eight-arm
 replacement analysis for S5C and Table S10 has its own GDX sample handoff.
 
 [Workflow 19's assay mode](19_manuscript_cohort_panels.md#local-assay-replay)
