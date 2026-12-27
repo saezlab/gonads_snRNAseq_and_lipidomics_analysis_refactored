@@ -324,13 +324,15 @@ experiment_labels <- c(
 
 ## Row labels. The siRNA arms are named for the transcript the duplex was ordered
 ## against and are set in italic; the CSB335 arms are the applied lipid and are not.
-## CSB334's Elovl3 keeps the name as ordered, as every other panel in the paper does,
-## although the duplex depletes Elovl1 (scripts/reports/csb334_elovl_arm_depletion.R).
+## CSB334's duplex ordered against Elovl3 depletes Elovl1, because Elovl3 is not expressed
+## in these hepatocytes, and the arm is reported as the Elovl1 knockdown throughout the
+## paper (scripts/reports/csb334_elovl_arm_depletion.R). The key below stays the condition
+## as it is written in the count matrix; only the printed label is the reported arm.
 arm_labels <- c(
   luc = "*Luc*", cyp2b9 = "*Cyp2b9*", cyp2b13 = "*Cyp2b13*", cyp2c38 = "*Cyp2c38*",
   cyp2d9 = "*Cyp2d9*", sult3a1 = "*Sult3a1*", abcb1a = "*Abcb1a*", cyp2a4 = "*Cyp2a4*",
   mtmr11 = "*Mtmr11*", mindy3 = "*Mindy3*", esco2 = "*Esco2*", kitl = "*Kitl*",
-  Cers6 = "*Cers6*", Elovl3 = "*Elovl3*", Elovl6 = "*Elovl6*", Scd1 = "*Scd1*",
+  Cers6 = "*Cers6*", Elovl3 = "*Elovl1*", Elovl6 = "*Elovl6*", Scd1 = "*Scd1*",
   Sgms1 = "*Sgms1*", Pld1 = "*Pld1*", "Pld1 + Pld2" = "*Pld1* + *Pld2*",
   Rxra = "*Rxra*", Cebpb = "*Cebpb*", Pla2g4a = "*Pla2g4a*",
   "C16-Cer" = "C16:0 Cer", "C18-Cer" = "C18:0 Cer", "C22-Cer" = "C22:0 Cer",

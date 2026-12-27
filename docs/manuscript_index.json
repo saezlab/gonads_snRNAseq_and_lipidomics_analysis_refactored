@@ -2455,7 +2455,7 @@
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv",
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv"
       ],
-      "note": "Workflow 19 refits five rounds of primary-hepatocyte RNA-seq and uses the saved Workflow 07 April lipid outcomes. The 27 Table S19 rows reproduce the handoff; the CSB334 lipid outcomes point to Table S15 and Figures 3G and S8C (lipidomics delivered after the handoff), with the Elovl3-ordered arm reported as an Elovl1 knockdown."
+      "note": "Workflow 19 refits five rounds of primary-hepatocyte RNA-seq and uses the saved Workflow 07 April lipid outcomes. Twenty-six of the 27 Table S19 rows reproduce the handoff. The twenty-seventh is the CSB334 arm ordered against Elovl3: Elovl3 is not expressed in these hepatocytes, the duplex depletes Elovl1, and the arm is the Elovl1 knockdown everywhere in the paper, so the row now reports Elovl1 (97 CPM in the controls, log2 fold change \u22122.00, BH q = 9e\u221216) where the handoff reported Elovl3. Its depletion is checked against scripts/reports/csb334_elovl_arm_depletion.R. The CSB334 lipid outcomes point to Table S15 and Figures 3G and S8C (lipidomics delivered after the handoff)."
     },
     {
       "refs": [

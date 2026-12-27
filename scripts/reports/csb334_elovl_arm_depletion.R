@@ -2,12 +2,14 @@
 # What did the CSB334 siRNA ordered against Elovl3 deplete?
 #
 # Elovl3 is not expressed in cultured primary hepatocytes (Neg2 mean CPM < 0.1,
-# Table S19), so the siRNA ordered against it has no on-target effect. The
+# asserted below and recorded in this script's own elovl_arm_depletion.csv), so the
+# siRNA ordered against it has no on-target effect. The
 # matched RNA-seq shows that it depletes Elovl1 instead, as deeply as the
 # intended knockdowns deplete their targets, and the manuscript (Methods,
 # enzyme-knockdown lipidomics) and reviewer response therefore report this arm
-# as an Elovl1 knockdown. Sample and contrast labels elsewhere in the repository
-# keep the name of the siRNA as ordered ("Elovl3").
+# as an Elovl1 knockdown, and so do Table S19 and Figure S10B, which report this
+# arm's depletion of Elovl1. Sample and contrast labels keep the name of the siRNA
+# as ordered ("Elovl3"), which is what the `sirna` column of Table S19 holds.
 #
 # Statistic quoted in the Methods ("reduced Elovl1 to 25% of control (log2 fold
 # change -1.98, paired p = 1.4 x 10^-5 across the four replicate sets)"):
@@ -35,7 +37,7 @@ stopifnot(length(labels) == 24L, identical(labels[1:6], c("Neg2", "Cers6", "Elov
   TRUE)
 
 cpm <- t(t(counts) / colSums(counts)) * 1e6
-stopifnot(mean(cpm["Elovl3", labels == "Neg2"]) < 0.1)  # Table S19: not expressed
+stopifnot(mean(cpm["Elovl3", labels == "Neg2"]) < 0.1)  # not expressed
 log_cpm1 <- log2(cpm + 1)
 tmm <- edgeR::cpm(edgeR::calcNormFactors(edgeR::DGEList(counts)), log = TRUE, prior.count = 1)
 s20a <- utils::read.csv(S19A)

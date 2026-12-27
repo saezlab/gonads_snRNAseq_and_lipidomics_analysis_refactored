@@ -36,6 +36,15 @@ sirna_round_results <- function(input, round, control) {
   sirnas <- setdiff(unique(input$metadata$condition), c(control, "luc"))
   targets <- lapply(sirnas, function(siRNA) {
     if (siRNA == "Pld1 + Pld2") return(c("Pld1", "Pld2"))
+    # The CSB334 duplex ordered against Elovl3 has no on-target effect, because Elovl3 is
+    # not expressed in cultured primary hepatocytes; it depletes Elovl1 instead, and the
+    # manuscript reports the arm as the Elovl1 knockdown
+    # (scripts/reports/csb334_elovl_arm_depletion.R). The efficiency reported for this arm
+    # is therefore Elovl1's, so the row says what the arm is called. Every other panel that
+    # names the arm already uses Elovl1 (scripts/reports/figure3_knockdown_block_common.R,
+    # scripts/reports/sphingolipid_chain_length_panels.R, Workflow 37), and
+    # assay_csb334_dosage() already measures Elovl1 for it.
+    if (siRNA == "Elovl3") return("Elovl1")
     hit <- which(tolower(input$gene) == tolower(siRNA))
     stopifnot(length(hit) == 1L)
     input$gene[hit]
@@ -44,7 +53,13 @@ sirna_round_results <- function(input, round, control) {
   # The fixed LOWESS span reproduces the supplied Table S19.
   voom_options <- list(span = .5)
   if ("adaptive.span" %in% names(formals(limma::voom))) voom_options$adaptive.span <- FALSE
-  fit <- assay_csb_fit(input, control, unique(pairs$gene), voom_options)
+  # Every gene named by an arm is held in the fit whether or not filterByExpr would keep
+  # it, including the unexpressed Elovl3 the CSB334 duplex was ordered against. Elovl3 is
+  # no longer reported, but dropping it from the kept set would move the TMM factors and
+  # with them every logFC of the round in the sixth decimal, which is a change to the
+  # published table for no reason.
+  kept <- unique(c(pairs$gene, intersect(sirnas, input$gene)))
+  fit <- assay_csb_fit(input, control, kept, voom_options)
   selected <- dplyr::left_join(pairs, fit$table,
     by = c(sirna = "contrast", gene = "gene_name"), relationship = "one-to-one")
   stopifnot(nrow(selected) == nrow(pairs), !anyNA(selected[["P.Value"]]))
@@ -214,15 +229,28 @@ sirna_efficiency_table <- function(summary, inputs) {
   key <- c("round", "sirna", "gene")
   msp_require(reference, names(table), key)
   stopifnot(nrow(reference) == nrow(table))
+  # The handoff reported the CSB334 Elovl3 arm against Elovl3 itself, which is not
+  # expressed in these hepatocytes, so the row carried a CPM of 0 and no knockdown. The
+  # arm is the Elovl1 knockdown everywhere else in the paper, and this row now reports
+  # Elovl1's depletion, so it is the one row the handoff cannot be compared against. Its
+  # key is remapped so the remaining rows still join, and the whole row is exempted below;
+  # the arm's own numbers are checked by scripts/reports/csb334_elovl_arm_depletion.R and
+  # asserted here.
+  elovl <- reference$round == "CSB334 (2026-10)" & reference$sirna == "Elovl3"
+  stopifnot("The CSB334 Elovl1 arm is missing from the Table S19 handoff" = sum(elovl) == 1L)
+  reference$gene[elovl] <- "Elovl1"
   reference <- dplyr::left_join(table[key], reference, by = key, relationship = "one-to-one")[names(table)]
+  elovl1 <- table$round == "CSB334 (2026-10)" & table$sirna == "Elovl3"
+  stopifnot("The CSB334 Elovl1 arm is missing from the recomputed table" = sum(elovl1) == 1L,
+    "The CSB334 Elovl1 arm no longer reports a deep, significant depletion of Elovl1" =
+      table$gene[elovl1] == "Elovl1" && table$frac_remaining[elovl1] < .5 &&
+      table$adj.P.Val[elovl1] < .05)
+  reference[elovl1, ] <- table[elovl1, ]
   # CSB334 lipidomics arrived after the handoff (Workflow 07 --enzyme-kd-only;
-  # Figure S8C, Table S15). The siRNA ordered against Elovl3 (not expressed)
-  # depletes Elovl1 and is reported as an Elovl1 knockdown
-  # (scripts/reports/csb334_elovl_arm_depletion.R). The handoff check skips this
-  # one column for these rows and for the CSB336 rows below.
+  # Figure S8C, Table S15). The handoff check skips this one column for these rows
+  # and for the CSB336 rows below.
   csb334 <- table$round == "CSB334 (2026-10)"
-  table$lipid_outcome[csb334] <- ifelse(table$sirna[csb334] == "Elovl3",
-    "Table S15 (as Elovl1 KD)", "Table S15; Fig. S8C")
+  table$lipid_outcome[csb334] <- "Table S15; Fig. S8C"
   # So did the CSB336 lipidomics (scripts/reports/csb336_lipidomics_fit.R; Figure S10D).
   csb336 <- table$round == "CSB336 (2026-11)"
   table$lipid_outcome[csb336] <- "Fig. S10D"
