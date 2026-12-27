@@ -9,11 +9,11 @@
       "png": "FCGL_Fig1.png",
       "png_px": [
         2524,
-        3148
+        3147
       ],
-      "png_sha256": "80749f7af0356fa178f0411acbbec09eec331fb0761eb6394569f6a4992b2112",
-      "pushed_at": "2026-12-27T11:17:50+01:00",
-      "pushed_revision": "AIABs5-pE3LlEL_FwVqTP9bqonKVBwGQ7ut2wZQ8wwqMCoGJLDGRrMNJVsT5x3Vr6isPeXTxmhYMH2Fb6rXGHGFPT1Oo8UjSU5eJAw_Q6JGy",
+      "png_sha256": "f97e0336af697663b0dbbbcfd934b8b2a2bbc344a415503c51db258de50b2d39",
+      "pushed_at": "2026-12-27T20:18:24+01:00",
+      "pushed_revision": "AIABs5-MtFUQkkYprGp6J-Fi6HZG_JeR5uzLn-fhKYJk-dREwr48WGz94YyCL8eAk0aXTi5SGq8Q4H-f8OuN_CZm9-ZHcCXYB6-4FvxEp1uk",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/cgmw9w38ea9alqomrmkce/FCGL_Fig1.png?rlkey=dc91nggaibpatd9x0i2laxy5h&raw=1",
       "width_pt": 451.2755
@@ -43,9 +43,9 @@
         2441,
         1949
       ],
-      "png_sha256": "d1b2e2c3372db0c04aa9d3d7d092a0d21eafc798cac96978320f95f4ce988d5e",
-      "pushed_at": "2026-12-27T14:55:07+01:00",
-      "pushed_revision": "AIABs5-4uL4LZdkXo-vyDnTlbt1ZYjddC3C8VNsx7sJ6pK1XFudrBx3xIz5t4fUhrBDNTQC04YvUiKdyyDLQJvXdiw6uCufpVZH7nNFZL1v0",
+      "png_sha256": "d0047243f95a0ae7435dc02113cb1a0a5cc4aec6476ec6587a42438c400020ef",
+      "pushed_at": "2026-12-27T20:18:24+01:00",
+      "pushed_revision": "AIABs5-MtFUQkkYprGp6J-Fi6HZG_JeR5uzLn-fhKYJk-dREwr48WGz94YyCL8eAk0aXTi5SGq8Q4H-f8OuN_CZm9-ZHcCXYB6-4FvxEp1uk",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/6veq4oqf6oq0ahhw7g7kh/FCGL_Fig3.png?rlkey=vmbhi8xssxsuz8pjtc4t23uwi&raw=1",
       "width_pt": 451.2755
