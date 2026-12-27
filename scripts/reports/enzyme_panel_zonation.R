@@ -42,8 +42,13 @@ EPZ_ZONE <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/f
 # The interaction t Workflow 05 screens on. Its selection is stricter than this cut, so the cut is
 # used only to check that nothing is ringed which does not clear it, never to decide the ring.
 EPZ_THRESHOLD <- 4.4
-# The drawn square. Wide enough that no enzyme is clamped, which is asserted below.
-EPZ_BOUND <- 27
+# The drawn square, and the frame drawn around it. Both are Figure 6A's: that panel plots the same
+# two axes over every gene, draws them to +/- 15 with the frame .8 wider, and sets any gene beyond
+# the bound on the bound rather than dropping it. The enzyme panel reaches |t| 23.46, so the crop
+# puts a handful of the grey ground on the limit; it is asserted below that no coloured, ringed or
+# named enzyme is ever among them, and the count is printed on every run.
+EPZ_BOUND <- 15
+EPZ_FRAME <- EPZ_BOUND + .8
 EPZ_LAYOUT <- "results/figure_panels/main_figure_layout.csv"
 # The four sex-and-zone classes of Figure 6A-B. The values are HZ_CLASS_COLS in
 # scripts/core/hormone_zonation_panels.R, which draws Figure S8F on the same classes. They are
@@ -83,9 +88,14 @@ epz_square_pt <- function(page) min(page[["width"]] - 22, page[["height"]] - 20)
 # A length in points, expressed in the units of the drawn square.
 epz_units <- function(points, square) points * 2 * EPZ_BOUND / square
 
-# The width of a run of 7 pt Arial, in the square's units. Arial's average advance over the mixed
-# case of a gene name is close to 0.52 em, which is the figure the first submission's panels use.
-epz_text_units <- function(label, square, size = 7) epz_units(.52 * size * nchar(label), square)
+# The width of a gene name as it will be set, in the square's units: the real Arial advance, not an
+# average per character, because a name that measures short runs off the frame instead of failing
+# the clearance test. The lead enzyme is set bold, so it is measured bold.
+epz_text_units <- function(label, square, size = 7) {
+  width <- systemfonts::string_width(label, family = manuscript_panel_font, size = size,
+    italic = TRUE, weight = ifelse(label == EPZ_LEAD, "bold", "normal"))
+  epz_units(width, square)
+}
 
 epz_data <- function() {
   panel <- utils::read.csv(EPZ_ENZYMES, stringsAsFactors = FALSE)
@@ -134,15 +144,34 @@ epz_data <- function() {
       all(stats::na.omit(d$class) %in% names(EPZ_CLASS_COLS)),
     "Figure 6 classifies an enzyme and this page gives it another colour" =
       all(is.na(published) | (!is.na(d$class) & d$class == published)))
+  # Figure 6A's treatment of a gene beyond the bound: it is drawn on the bound, never dropped.
+  # The class above is taken from the unclamped values, so the crop cannot change what is coloured.
+  d$plot_x <- pmax(-EPZ_BOUND, pmin(EPZ_BOUND, d$x))
+  d$plot_y <- pmax(-EPZ_BOUND, pmin(EPZ_BOUND, d$y))
+  d$clamped <- d$plot_x != d$x | d$plot_y != d$y
   d
 }
 
+# One name per colour group, chosen by the panel's own question rather than by hand: the enzyme of
+# that group whose zonation differs most between the two gonadal sexes, |x - y|, which is the
+# distance from the identity line up to a constant factor. The lead enzyme is named on top of them.
+epz_named_genes <- function(d) {
+  exemplar <- vapply(names(EPZ_CLASS_COLS), function(class) {
+    group <- d[which(d$class == class), ]
+    group$gene[which.max(abs(group$x - group$y))]
+  }, "")
+  c(unname(exemplar), EPZ_LEAD)
+}
+
 epz_panel <- function(d, square) {
-  # Every enzyme has to fit inside the drawn square: a larger effect in a future release fails here
-  # rather than being silently clipped at the axis.
-  stopifnot("An enzyme lies outside the drawn square" = max(abs(c(d$x, d$y))) < EPZ_BOUND - .5)
+  # Nothing the panel says may sit on the limit: a coloured, ringed or named enzyme growing past the
+  # bound in a future release fails here rather than being drawn against the frame.
+  stopifnot("A coloured or named enzyme now lies outside the drawn square" =
+    !any(d$clamped & (!is.na(d$class) | d$selected | d$gene %in% epz_named_genes(d))))
   epz_check_palette()
-  colours <- c(EPZ_CLASS_COLS, "zonated in both gonadal sexes or in neither" = "grey68")
+  # The ground's grey is Figure 6A's own #CECECE, so the two panels put the same weight on the genes
+  # neither of them is about.
+  colours <- c(EPZ_CLASS_COLS, "zonated in both gonadal sexes or in neither" = "#CECECE")
   d$category <- ifelse(is.na(d$class), "zonated in both gonadal sexes or in neither", d$class)
   # The enzymes with no class are the ground of the panel and are drawn first, so a grey marker can
   # never sit over a coloured one. The split is asserted rather than left to the row order.
@@ -157,15 +186,19 @@ epz_panel <- function(d, square) {
   stopifnot("The enzyme Figure 3 follows is not drawn on this page" = nrow(lead) == 1L,
     "The lead enzyme is now one Figure 6 selects; its black mark and the ring would collide" =
       !lead$selected)
-  # Three names, placed in the empty ground beside their points and joined by a leader, as the first
-  # submission places names: the enzyme Figure 3 follows, and the two this page rings. The names are
-  # placed by hand, so the page has to be redrawn if Figure 6's selection changes; that is checked
-  # here in both directions against the table as read rather than assumed.
-  named <- data.frame(gene = c("Cers6", "Elovl3", "Serinc5"),
-    label_x = c(9.4, 1.2, -2.8), label_y = c(13.6, -12.4, 7.2), hjust = c(0, 0, 1),
-    ringed = c(FALSE, TRUE, TRUE), stringsAsFactors = FALSE)
-  place <- merge(named, d[c("gene", "x", "y", "category")], by = "gene")
+  # Five names, placed in the empty ground beside their points and joined by a leader, as the first
+  # submission places names: one enzyme for each of the four colour groups, by the rule in
+  # epz_named_genes(), and the enzyme Figure 3 follows. Which genes those are is derived from the
+  # tables; only where their names sit on the page is written here, so a change in the data fails
+  # the assertion below instead of printing a name beside the wrong point.
+  named <- data.frame(gene = c("Abhd12", "Abca3", "Elovl3", "Serinc5", "Cers6"),
+    label_x = c(-8.6, 11.4, .6, -1.8, 6.2), label_y = c(-2.2, 5.4, -11, 6.2, 11.4),
+    hjust = c(1, 1, 0, 1, 1), stringsAsFactors = FALSE)
+  named$ringed <- named$gene %in% d$gene[d$selected]
+  place <- merge(named, d[c("gene", "plot_x", "plot_y", "category")], by = "gene")
   stopifnot("A name this page places is not an enzyme of the panel" = nrow(place) == nrow(named),
+    "The enzymes this page names are no longer the four group exemplars and the lead enzyme" =
+      setequal(named$gene, epz_named_genes(d)),
     "Figure 6 selects an enzyme this page leaves unnamed; place its name" =
       all(d$gene[d$selected] %in% named$gene[named$ringed]),
     "This page rings a name Figure 6 no longer selects; take the ring off it" =
@@ -173,36 +206,47 @@ epz_panel <- function(d, square) {
   # A name has to stand clear of every point over its whole length, not only at its anchor.
   span <- epz_text_units(place$gene, square)
   room <- epz_units(7, square) * .45
+  left <- place$label_x - ifelse(place$hjust == 1, span, 0)
   clear <- vapply(seq_len(nrow(place)), function(i) {
-    left <- place$label_x[i] - if (place$hjust[i] == 1) span[i] else 0
-    !any(d$x > left - .8 & d$x < left + span[i] + .8 & abs(d$y - place$label_y[i]) < room + .8)
+    !any(d$plot_x > left[i] - .8 & d$plot_x < left[i] + span[i] + .8 &
+      abs(d$plot_y - place$label_y[i]) < room + .8)
   }, logical(1L))
-  stopifnot("A gene name of Figure 6G sits on an enzyme" = all(clear))
+  stopifnot("A gene name of Figure 6G sits on an enzyme" = all(clear),
+    "A gene name of Figure 6G runs off the frame" =
+      all(left > -EPZ_FRAME & left + span < EPZ_FRAME & abs(place$label_y) < EPZ_FRAME))
   # No key is written on this page. Figure 6H stands immediately to its right in the same row and
   # draws the same four colours over named sexes and named zones; the position of a coloured marker
   # on these axes says the same thing its colour does, so a second key here would only repeat it.
-  ggplot2::ggplot(d, ggplot2::aes(x, y)) +
+  ggplot2::ggplot(d, ggplot2::aes(plot_x, plot_y)) +
     # The identity line is the panel's question: an enzyme on it is zonated the same way in both
     # gonadal sexes. Dashed, so msp_reference_lines_on_top() carries it above the points.
     ggplot2::geom_abline(slope = 1, intercept = 0, linetype = "dashed", linewidth = .23, colour = "grey36") +
-    ggplot2::geom_point(data = back, ggplot2::aes(colour = category), size = 1.05, stroke = 0) +
-    ggplot2::geom_point(data = front, ggplot2::aes(colour = category), size = 1.25, stroke = 0) +
-    ggplot2::geom_point(data = d[d$selected, ], shape = 21, size = 2.1, stroke = .3,
+    # Point sizes, the ground's grey and the sparse axes are Figure 6A's, so the two scatters of the
+    # same two axes read as one pair. The ring and the lead marker are this page's own and are set
+    # one step above 6A's foreground, which is the largest mark that panel carries.
+    ggplot2::geom_point(data = back, ggplot2::aes(colour = category), size = .7, stroke = 0) +
+    ggplot2::geom_point(data = front, ggplot2::aes(colour = category), size = 1.05, stroke = 0) +
+    ggplot2::geom_point(data = d[d$selected, ], shape = 21, size = 1.9, stroke = .3,
       colour = "black", fill = NA) +
-    ggplot2::geom_point(data = lead, size = 2.3, stroke = 0, colour = "black") +
+    ggplot2::geom_point(data = lead, size = 2.0, stroke = 0, colour = "black") +
     # msp_placed_labels() colours each name from a "category" column of the points, so a name carries
     # the colour of its own marker; the unclassified ones are set in black rather than in the ground's
     # grey, which would be too pale to read. The lead enzyme's name is set bold, as Figure 3 sets it.
     msp_placed_labels(transform(d, category = ifelse(is.na(class), "named", category),
       face = ifelse(d$gene == EPZ_LEAD, "bold.italic", "italic")), named,
-      "gene", "x", "y", c(colours, named = "black"), gap = .4, size = 7, face = "italic") +
+      "gene", "plot_x", "plot_y", c(colours, named = "black"), gap = .4, size = 7, face = "italic") +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
-    ggplot2::scale_x_continuous(breaks = seq(-20, 20, 10), labels = msp_sparse_labels(c(-20, 0, 20))) +
-    ggplot2::scale_y_continuous(breaks = seq(-20, 20, 10), labels = msp_sparse_labels(c(-20, 0, 20))) +
-    ggplot2::coord_fixed(xlim = c(-1, 1) * EPZ_BOUND, ylim = c(-1, 1) * EPZ_BOUND, expand = FALSE) +
+    ggplot2::scale_x_continuous(breaks = c(-1, -.5, 0, .5, 1) * EPZ_BOUND,
+      labels = msp_sparse_labels(c(-EPZ_BOUND, 0, EPZ_BOUND))) +
+    ggplot2::scale_y_continuous(breaks = c(-1, -.5, 0, .5, 1) * EPZ_BOUND,
+      labels = msp_sparse_labels(c(-EPZ_BOUND, 0, EPZ_BOUND))) +
+    ggplot2::coord_fixed(xlim = c(-1, 1) * EPZ_FRAME, ylim = c(-1, 1) * EPZ_FRAME, expand = FALSE) +
     ggplot2::labs(x = msp_axis_title("Female", "zonation bias (t-value)"),
       y = msp_axis_title("Male", "zonation bias (t-value)")) +
-    msp_theme()
+    msp_theme() +
+    # Figure 6A trims the y-axis title's right margin so its gap to the tick labels matches the
+    # x axis's; the same trim is needed here for the same reason.
+    ggplot2::theme(axis.title.y = ggplot2::element_text(margin = ggplot2::margin(r = 1.3)))
 }
 
 epz_write <- function(output) {
@@ -212,9 +256,10 @@ epz_write <- function(output) {
   manuscript_panel_graphics(epz_panel(d, epz_square_pt(page)), file.path(output, "Figure6G"),
     msp_page_mm(page[["width"]]), msp_page_mm(page[["height"]]))
   message(sprintf(paste("%d enzymes; %d zonated at |t| > %.1f in at least one gonadal sex;",
-    "r = %.3f between the two gonadal sexes; largest |t| %.2f; %d selected by Figure 6 (%s)"),
+    "r = %.3f between the two gonadal sexes; largest |t| %.2f, %d drawn on the +/- %d limit;",
+    "%d selected by Figure 6 (%s)"),
     nrow(d), sum(abs(d$x) > EPZ_THRESHOLD | abs(d$y) > EPZ_THRESHOLD), EPZ_THRESHOLD,
-    stats::cor(d$x, d$y), max(abs(c(d$x, d$y))),
+    stats::cor(d$x, d$y), max(abs(c(d$x, d$y))), sum(d$clamped), EPZ_BOUND,
     sum(d$selected), paste(d$gene[d$selected], collapse = ", ")))
   classes <- table(factor(d$class, levels = names(EPZ_CLASS_COLS)))
   message(sprintf("coloured %d of %d: %s; %d grey", sum(classes), nrow(d),

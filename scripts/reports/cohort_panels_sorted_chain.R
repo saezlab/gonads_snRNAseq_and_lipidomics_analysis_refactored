@@ -122,15 +122,22 @@ sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
   d$colour <- unname(palette[paste0(ifelse(d$median_t > 0, "T", "O"), d$zone)])
   line <- c(PC = "grey25", PP = "grey62")
   named <- data.frame(C = c(16, 22), label = c("C16", "C22"),
-    y = c(min(d$median_t[d$C == 16]) - 1.6, max(d$median_t[d$C == 22]) + 1.5))
-  range <- c(-10.5, 9)
-  stopifnot("A value of Figure 6I is outside its axis" = min(d$median_t, named$y) > range[1L] + .5 && max(d$median_t, named$y) < range[2L] - .5)
+    y = c(min(d$median_t[d$C == 16]) - 1.5, max(d$median_t[d$C == 22]) + 1.5))
+  # The enzyme of the panel beside this one, named under the chain length it makes, so that the two
+  # panels are read as one statement: Cers6 is the C16 ceramide synthase, it is lower in gonadal
+  # males in both zones (6H), and the C16 species are lower in males in both zones here.
+  enzyme <- data.frame(C = 16, y = named$y[named$C == 16] - 1.5, label = "Cers6")
+  range <- c(-11.5, 9)
+  stopifnot("A value or label of Figure 6I is outside its axis" =
+    min(d$median_t, named$y, enzyme$y) > range[1L] + .5 && max(d$median_t, named$y) < range[2L] - .5)
   plot <- ggplot2::ggplot(d, ggplot2::aes(C, median_t)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .2, linetype = "dashed") +
     ggplot2::geom_line(ggplot2::aes(group = zone, colour = unname(line[as.character(zone)])), linewidth = .3) +
     ggplot2::geom_point(ggplot2::aes(colour = colour), shape = 16, size = 1.5) +
     ggplot2::geom_text(data = named, ggplot2::aes(C, y, label = label), size = 7, size.unit = "pt", fontface = "bold",
       family = manuscript_panel_font) +
+    ggplot2::geom_text(data = enzyme, ggplot2::aes(C, y, label = label), size = 7, size.unit = "pt",
+      fontface = "bold.italic", family = manuscript_panel_font) +
     ggplot2::annotate("text", x = 26.8, y = c(7.9, 6.2), hjust = 1, size = 7, size.unit = "pt", family = manuscript_panel_font,
       colour = unname(line), label = c("pericentral", "periportal")) +
     ggplot2::scale_colour_identity() +

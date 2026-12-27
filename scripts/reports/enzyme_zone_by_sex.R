@@ -70,38 +70,67 @@ ezs_analysis <- function(paths) {
   list(enzyme_zone_by_sex_contrasts = saved, enzyme_zone_by_sex_expression = expression)
 }
 
-# One facet for each zone, gonadal female against gonadal male, one point per mouse, in the four colours of the
-# zonation panels. The value above each pair is the BH-adjusted p of the saved sex contrast inside that zone.
+# Four columns on one pair of axes, one point per mouse, grouped by gonadal sex with the zone varying
+# inside each group. The boxes are grey and the colour is carried by the column names instead, so the
+# four sex-and-zone classes of Figure 6G are keyed here, in words, for the whole bottom row; both lines
+# of a name take its class colour, because the name as a whole is what the colour stands for.
+# The value over each bracket is the BH-adjusted p of the saved sex contrast inside one zone. Those
+# comparisons run across the grouping (columns 1 and 3, columns 2 and 4), so the two brackets are
+# drawn at different heights.
+EZS_BOX_GREY <- "#CECECE"  # the grey of the unclassified ground of Figure 6G
+EZS_SOURCE_6G <- "scripts/reports/enzyme_panel_zonation.R"
+EZS_COLUMNS <- data.frame(
+  key = c("F PC", "F PP", "M PC", "M PP"), sex = c("female", "female", "male", "male"),
+  zone = c("pericentral", "periportal", "pericentral", "periportal"),
+  class = c("OPC", "OPP", "TPC", "TPP"), stringsAsFactors = FALSE)
+
 ezs_panel <- function(result, gene = "Cers6") {
   d <- result$enzyme_zone_by_sex_expression
   d <- d[d$gene == gene, ]
-  zones <- c(pericentral = "Pericentral", periportal = "Periportal")
-  points <- do.call(rbind, lapply(names(zones), function(zone) data.frame(mouse = d$mouse, sex = d$gonadal_sex,
-    facet = zones[[zone]], value = d[[zone]])))
-  points$facet <- factor(points$facet, levels = unname(zones))
-  points$sex <- factor(points$sex, levels = c("female", "male"))
-  palette <- get_color_palette("zonation_gonad")
-  points$fill <- unname(palette[paste0(ifelse(points$sex == "male", "T", "O"), ifelse(points$facet == "Pericentral", "PC", "PP"))])
+  columns <- EZS_COLUMNS
+  columns$colour <- unname(get_color_palette("zonation_gonad")[columns$class])
+  # This panel keys 6G's four classes, so a colour that no longer appears there fails here.
+  src <- paste(readLines(EZS_SOURCE_6G, warn = FALSE), collapse = "\n")
+  stopifnot("A column colour of Figure 6H is not one Figure 6G draws" =
+    all(vapply(columns$colour, grepl, logical(1L), x = src, fixed = TRUE)))
+  points <- do.call(rbind, lapply(seq_len(nrow(columns)), function(i) {
+    rows <- d[d$gonadal_sex == columns$sex[i], ]
+    data.frame(key = columns$key[i], mouse = rows$mouse, value = rows[[columns$zone[i]]])
+  }))
+  points$key <- factor(points$key, levels = columns$key)
+  stopifnot("A column of Figure 6H does not hold every mouse of its gonadal sex" =
+    all(table(points$key)[columns$key] == table(d$gonadal_sex)[columns$sex]))
   tests <- result$enzyme_zone_by_sex_contrasts
   tests <- tests[tests$gene == gene, ]
   tests <- tests[match(c("sex_pericentral", "sex_periportal"), tests$effect), ]
-  tests$facet <- factor(unname(zones), levels = unname(zones))
-  tests$label <- sprintf('"FDR %s"', formatC(tests$adj.P.Val, digits = 2, format = "g"))
+  # The pericentral contrast joins the two pericentral columns, the periportal the two periportal
+  # ones; the positions are read from the column table so a change of order moves the brackets too.
+  tests$from <- match(paste("F", c("PC", "PP")), columns$key)
+  tests$to <- match(paste("M", c("PC", "PP")), columns$key)
+  tests$label <- sprintf("FDR %s", formatC(tests$adj.P.Val, digits = 2, format = "g"))
   top <- max(points$value); bottom <- min(points$value); span <- top - bottom
-  strips <- stats::setNames(sprintf("**%s**", zones), zones)
-  ggplot2::ggplot(points, ggplot2::aes(sex, value)) +
-    ggplot2::geom_boxplot(ggplot2::aes(fill = fill), width = .55, outlier.shape = NA, linewidth = .2, median.linewidth = .2) +
+  tests$y <- top + c(.10, .28) * span
+  drop <- .04 * span
+  path <- do.call(rbind, lapply(seq_len(nrow(tests)), function(i) data.frame(bracket = i,
+    x = c(tests$from[i], tests$from[i], tests$to[i], tests$to[i]),
+    y = tests$y[i] + c(-drop, 0, 0, -drop))))
+  labels <- stats::setNames(sprintf("<span style='color:%s'>%s<br>%s</span>", columns$colour,
+    sub("^. ", "", columns$key), substr(columns$key, 1L, 1L)), columns$key)
+  ggplot2::ggplot(points, ggplot2::aes(key, value)) +
+    ggplot2::geom_boxplot(fill = EZS_BOX_GREY, colour = "black", width = .55, outlier.shape = NA,
+      linewidth = .2, median.linewidth = .2) +
     ggplot2::geom_point(position = ggplot2::position_jitter(width = .1, height = 0, seed = 1L), shape = 16, size = .9) +
-    msp_box_bracket(tests$facet, tests$label, y = top + .1 * span, drop = .04 * span) +
-    ggplot2::facet_wrap(ggplot2::vars(facet), nrow = 1, strip.position = "bottom", labeller = ggplot2::as_labeller(strips)) +
-    ggplot2::scale_fill_identity() +
+    ggplot2::geom_path(data = path, ggplot2::aes(x, y, group = bracket), inherit.aes = FALSE, linewidth = .2) +
+    ggplot2::geom_text(data = data.frame(x = (tests$from + tests$to) / 2, y = tests$y, label = tests$label),
+      ggplot2::aes(x, y, label = label), inherit.aes = FALSE, family = manuscript_panel_font,
+      size = 7, size.unit = "pt", vjust = -.35) +
+    ggplot2::scale_x_discrete(labels = labels) +
     ggplot2::scale_y_continuous(labels = scales::label_number(style_negative = "minus")) +
-    ggplot2::coord_cartesian(ylim = c(bottom - .05 * span, top + .24 * span), clip = "off") +
+    ggplot2::coord_cartesian(ylim = c(bottom - .05 * span, top + .40 * span), clip = "off") +
     ggplot2::labs(x = NULL, y = sprintf("***%s*** expression<br>(scaled, SD)", gene)) +
     msp_theme() + msp_markdown_titles("y") +
-    ggplot2::theme(strip.background = ggplot2::element_blank(), strip.placement = "outside",
-      strip.text = ggtext::element_markdown(size = 8, margin = ggplot2::margin(.5, 0, 0, 0, "mm")),
-      panel.spacing.x = grid::unit(1.5, "mm"))
+    ggplot2::theme(axis.text.x = ggtext::element_markdown(size = 7, lineheight = 1.05, halign = .5,
+      margin = ggplot2::margin(t = .6, unit = "mm")))
 }
 
 ezs_run <- function(args = commandArgs(TRUE)) {
