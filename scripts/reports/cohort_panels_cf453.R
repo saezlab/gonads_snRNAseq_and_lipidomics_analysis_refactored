@@ -108,7 +108,10 @@ cf453_p_text <- function(p) {
 # One phenotype per panel in the Figure 4E/4I box format: Female and Male facets, SD versus WD boxes filled with the sex
 # colour, black points (filled on SD, open on WD) and the within-sex Wilcoxon WD-versus-SD p. The diet x sex interaction p
 # of lm(y ~ diet * sex) is in the *_stats.csv source table of each panel, as p_diet_sex_interaction. page is in points.
-CF453_PHENOTYPE_PAGE <- c(width = 107, height = 124)       # 7B and 7C, two of the five panels of a row
+# 7B and 7C, two of the five panels of a row. 102 rather than 107 pt wide: 7A and 7D are drawn in absolute page
+# points and cannot give width back, so the 13.4 pt that lifts the ink gaps of row 1 from 21.65 to 25 pt comes
+# from 7B, 7C (5 pt each) and 7E (4 pt). The page is narrower, nothing is scaled, and the type keeps its size.
+CF453_PHENOTYPE_PAGE <- c(width = 102, height = 124)
 CF453_LIVER_WEIGHT_PAGE <- c(width = 124, height = 124)    # S18B
 cf453_phenotype_panel <- function(per_mouse, metric, page = CF453_PHENOTYPE_PAGE) {
   stats <- cf453_phenotype_stats(per_mouse, cf453_phenotype_metrics)

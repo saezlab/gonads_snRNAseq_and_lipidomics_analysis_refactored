@@ -76,7 +76,9 @@ cf6_revised_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(staged, "source_data"))
 
   manifest <- rbind(
-    cf6_revised_export("Figure7E", cf6_revised_plot_b(b), b, "lipids", msp_page_mm(113), msp_page_mm(124), staged),
+    # 7E is 109 rather than 113 pt wide: with 7A and 7D fixed in absolute page points, the 13.4 pt that lifts
+    # row 1's ink gaps from 21.65 to 25 pt comes from 7B, 7C (5 pt each) and 7E (4 pt). Nothing is scaled.
+    cf6_revised_export("Figure7E", cf6_revised_plot_b(b), b, "lipids", msp_page_mm(109), msp_page_mm(124), staged),
     cf6_revised_export("Figure7G", cf6_revised_plot_c(c), c, "anchors", msp_page_mm(354), msp_page_mm(158), staged),
     cf6_revised_export("Heatmap6J_two_blocks", cf6_revised_reference_6j(d), d, c("classes", "class-order"), 118, 70, staged),
     if (with_network) cf6_revised_export("Network6K_reference", cf6_revised_plot_e(e$source), e$source,

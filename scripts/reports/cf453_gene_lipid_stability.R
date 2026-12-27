@@ -284,8 +284,14 @@ GLS_CLASSES_PAGE <- c(width = 581, height = 73.4)
 # The colour bar, in millimetres, and where the two triangles of the key sit below the top of the grid, in points.
 # Both follow the shorter page: the bar and the key together are now deeper than the grid itself and hang into the
 # white beside the class names, which is empty because the names stand under the columns only.
+# The column right of the grid is the most crowded part of the panel, because the page lost 30% of its depth while
+# the furniture in that column did not: the bar is 19.8 pt deep, so four tick labels stood 6.6 pt apart at 7 pt type
+# and the bottom one ran into the key below it. The bar is now labelled at its two ends only - the shade is a key to
+# the sign and size of a change whose exact value is printed in every cell, so the intermediate stops carried nothing
+# the reader could not already read off the grid - and the key sits 3 pt lower, which puts 10.4 pt between "0" and
+# "WD higher". The key still clears the class names, which are the ink at the foot of the page.
 gls_classes_bar_mm <- 7
-gls_classes_key_pt <- c(50, 60.5)
+gls_classes_key_pt <- c(53, 63.5)
 gls_panel_classes <- function(classes, class_order, width = GLS_CLASSES_PAGE[["width"]], height = GLS_CLASSES_PAGE[["height"]]) {
   order <- unique(class_order$lipid_class)
   order <- order[order %in% classes$lipid_class[classes$n_lipids >= lipid_class_min_species]]
@@ -331,8 +337,8 @@ gls_panel_classes <- function(classes, class_order, width = GLS_CLASSES_PAGE[["w
     ggplot2::geom_polygon(data = key, ggplot2::aes(x, y, group = id), fill = "black") +
     text(data = data.frame(x = key_x + 3.4 / cell[1L], y = key_y, label = c("WD higher", "WD lower")), ggplot2::aes(label = label), hjust = 0) +
     text(data = rows, ggplot2::aes(.3, y, label = label), colour = rows$colour, hjust = 1) +
-    ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, gls_classes_cap), oob = scales::squish, breaks = c(0, 5, 10, 15),
-      labels = c("0", "5", "10", if (max(d$shade) > gls_classes_cap) "≥ 15" else "15"), name = "|WD − SD|\n(% points)") +
+    ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, gls_classes_cap), oob = scales::squish, breaks = c(0, gls_classes_cap),
+      labels = c("0", if (max(d$shade) > gls_classes_cap) "≥ 15" else "15"), name = "|WD − SD|\n(% points)") +
     ggplot2::scale_x_continuous(breaks = seq_along(order), labels = order, expand = c(0, 0)) +
     ggplot2::scale_y_continuous(expand = c(0, 0), breaks = NULL) +
     ggplot2::coord_cartesian(xlim = c(.5 - gls_classes_strip, length(order) + .5), ylim = c(.5, 4.5), clip = "off") +
