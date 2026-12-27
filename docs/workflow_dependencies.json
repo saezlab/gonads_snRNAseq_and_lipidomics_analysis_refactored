@@ -1524,14 +1524,14 @@
           "mode": "--lipid-treatment-only explicit fresh output. The published copy is the run of 12 December 2026."
         },
         {
-          "name": "Cell death and stress scoring of every in vitro arm (Figure S17D)",
+          "name": "Cell death and stress scoring of every in vitro arm (Figure S17E)",
           "paths": [
             "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/cell_health_gene_set_scores.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/FigureS17D_points.csv",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/FigureS17D_saturated_cells.csv",
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/FigureS17E_points.csv",
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/FigureS17E_saturated_cells.csv",
             "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/cell_death_marker_genes.csv",
             "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/manuscript_numbers.txt",
-            "results/figure_panels/FigureS17/FigureS17D.pdf"
+            "results/figure_panels/FigureS17/FigureS17E.pdf"
           ],
           "registry_keys": [],
           "mode": "scripts/reports/invitro_cell_health.R, fixed output paths"
@@ -1583,7 +1583,7 @@
         },
         {
           "command": "Rscript scripts/reports/invitro_cell_health.R",
-          "effect": "Fit every primary-hepatocyte experiment against its own control and the three salmon-quantified control arms against freshly isolated hepatocytes, score the hallmark and Reactome death and stress sets, and write Figure S17D."
+          "effect": "Fit every primary-hepatocyte experiment against its own control and the three salmon-quantified control arms against freshly isolated hepatocytes, score the hallmark and Reactome death and stress sets, and write Figure S17E."
         }
       ],
       "notes": [
@@ -1780,7 +1780,7 @@
         "scripts/workflows/10_xenium_analysis.py"
       ],
       "plan": "docs/workflow_plans/10_xenium_analysis.md",
-      "purpose": "Rebuild the Xenium differential-expression workbooks behind Table S25 and Figures 2F and 5D, and write Table S13, from the public BioImage Archive deposit S-BIAD3448; check every sheet against the retained collaborator workbooks. Place the Xenium Explorer exports of Figures 2G, 5E, 5F, S13C, S13D and S17B.",
+      "purpose": "Rebuild the Xenium differential-expression workbooks behind Table S25 and Figures 2F and 5D, and write Table S13, from the public BioImage Archive deposit S-BIAD3448; check every sheet against the retained collaborator workbooks. Place the Xenium Explorer exports of Figures 2G, 5E, 5F, S13C, S13D and S17C.",
       "status": "Executable; verified rerun 9 December 2026",
       "inputs": [
         {
@@ -1899,11 +1899,11 @@
           "mode": "all"
         },
         {
-          "name": "Figures S13C, S13D and S17B",
+          "name": "Figures S13C, S13D and S17C",
           "paths": [
             "results/figure_panels/FigureS13/FigureS13C.pdf",
             "results/figure_panels/FigureS13/FigureS13D.pdf",
-            "results/figure_panels/FigureS17/FigureS17B.pdf",
+            "results/figure_panels/FigureS17/FigureS17C.pdf",
             "data/Xenium/image_panels/panel_data/panel_log.csv"
           ],
           "mode": "image panels; --output=DIR writes them elsewhere"
@@ -1942,7 +1942,7 @@
         },
         {
           "command": "python -s scripts/core/xenium/xenium_image_panels.py",
-          "effect": "Draws Figures S13C, S13D and S17B from the Xenium Explorer exports; seconds, same environment, Arial installed."
+          "effect": "Draws Figures S13C, S13D and S17C from the Xenium Explorer exports; seconds, same environment, Arial installed."
         },
         {
           "command": "python -s scripts/core/xenium/xenium_main_figure_panels.py",
@@ -1957,7 +1957,7 @@
         "The collaborator's sex labels for the two columns of cores were swapped; the workbooks keep the collaborator's sheet names and signs, documented in the plan.",
         "The cell-type annotation is frozen; the Leiden clustering behind it does not reproduce across library versions.",
         "Figures 2G, 5E and 5F are the original Xenium Explorer exports placed by script since 25 December 2026; the vessel outlines are the artwork's, checked against the transcripts (main_figure_check.csv).",
-        "Checked against the transcripts on 24 December 2026: the S13C outlines, the S17B colour-scale numbers and the Aox3 inversion in all ten cores (data/Xenium/image_panels/README.md).",
+        "Checked against the transcripts on 24 December 2026: the S13C outlines, the S17C colour-scale numbers and the Aox3 inversion in all ten cores (data/Xenium/image_panels/README.md).",
         "Supersedes the collaborator's four notebook-style scripts, archived in miscellaneous/older_code/xenium_collaborator_superseded_20261209/."
       ],
       "evidence": [
@@ -3161,7 +3161,7 @@
           ],
           "producer": "02",
           "mode": "human",
-          "role": "Mouse gonadal and chromosome t-statistics for Figures 2J–K and S6E."
+          "role": "Mouse gonadal and chromosome t-statistics for Figures 2I, 2K and S6E."
         },
         {
           "name": "Paired mouse zonation effects",
@@ -3181,7 +3181,7 @@
             "<assay-input>/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb336.tsv"
           ],
           "producer": "external",
-          "mode": "assays 3E, 5E, S9B, S10C, S10A, S11A, S17C and Table S20, plus sirna CSB334/336",
+          "mode": "assays 3E, 5E, S9B, S10C, S10A, S11A, S17D and Table S20, plus sirna CSB334/336",
           "role": "Knockdown, marker expression, blocked shared-response and lipid treatment RNA panels. CSB headers supply the sample IDs and blocked condition order.",
           "availability_note": "Original project assay files. The separate CSB sample sheets are runtime-supplied cross-checks when available."
         },
@@ -3202,7 +3202,7 @@
           ],
           "producer": "external",
           "mode": "phenotype",
-          "role": "53 organ-collection records for Figure S11D.",
+          "role": "53 organ-collection records for Figure S11C.",
           "availability_note": "The table is in the local 8 December handoff. Supply its exports directory."
         },
         {
@@ -3248,7 +3248,7 @@
           ],
           "producer": "07",
           "mode": "sirna",
-          "role": "The saved on-target global-network ULM rows for Figure S10D and Table S19. The filename predates the current supplement numbering."
+          "role": "The saved on-target global-network ULM rows for Figure S10B and Table S19. The filename predates the current supplement numbering."
         },
         {
           "name": "P4562 Cyp2c38 heterozygous KO intensities and weighted limma contrasts",
@@ -3394,7 +3394,7 @@
             "data/RNA/zonation/current/Zonation_Genes.csv"
           ],
           "producer": "curated",
-          "mode": "assays S17C and sorted S16D",
+          "mode": "assays S17D and sorted S16D",
           "role": "Ordered pericentral and periportal markers for the Mtmr11 RNA-seq dot plot and the TFN29 marker-label check."
         },
         {
@@ -3448,7 +3448,7 @@
           "mode": "human"
         },
         {
-          "name": "4E, 4F, 4J, 6E, S1G, S4C, S4D, S9B, S11A, S10A, S10C, S17C and Tables S8, S20 and S21",
+          "name": "4E, 4F, 4J, 6E, S1G, S4C, S4D, S9B, S11A, S10A, S10C, S17D and Tables S8, S20 and S21",
           "paths": [
             "<cohort-output>/section/panels/",
             "<cohort-output>/section/source_data/",
@@ -3509,9 +3509,9 @@
           "mode": "binding"
         },
         {
-          "name": "Figure S11D, points and analysis summaries",
+          "name": "Figure S11C, points and analysis summaries",
           "paths": [
-            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/panels/FigureS11D.pdf",
+            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/panels/FigureS11C.pdf",
             "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/source_data/"
           ],
           "mode": "phenotype"
@@ -3524,9 +3524,9 @@
           "mode": "atlas"
         },
         {
-          "name": "Figure S10D, Table S19 and RNA sample ledger",
+          "name": "Figure S10B, Table S19 and RNA sample ledger",
           "paths": [
-            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/panels/FigureS10D.pdf",
+            "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/panels/FigureS10B.pdf",
             "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/source_data/",
             "<cohort-output>/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv"
           ],
@@ -3585,7 +3585,7 @@
         },
         {
           "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --input=HANDOFF_EXPORTS --output=results/runs/phenotype_panels",
-          "effect": "Replay the organ-collection weights for S11D."
+          "effect": "Replay the organ-collection weights for S11C."
         },
         {
           "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=atlas --input=FCG_NUCLEUS_EXPORTS --output=results/runs/fcg_atlas",
@@ -3593,7 +3593,7 @@
         },
         {
           "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna --input=DECEMBER_8_HANDOFF --output=results/runs/sirna_efficiency",
-          "effect": "Refit the five RNA rounds, match the April ULM outcomes and verify S10D and Table S19."
+          "effect": "Refit the five RNA rounds, match the April ULM outcomes and verify S10B and Table S19."
         },
         {
           "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S16D --input=ORIGINAL_DATASETS --sorted-rna=TFN29_FIT_CSV --output=results/runs/sorting_qc",
@@ -3618,7 +3618,7 @@
         "Table S3b matches on lipid class and sum composition. 3A uses all 58 matched sphingolipid compositions by chain length, across Cer, SM, HexCer, Hex2Cer, Hex3Cer and GM3. S2F shows the subset with one total double bond.",
         "Table S3a uses within-class shares for Soares species and diet- and strain-adjusted mol% effects for Surma.",
         "S1C uses the independent XO minus XX TIC fit and the FCG XY minus XX fit. S14B uses the executed B1 gene universe.",
-        "S10D fixes the voom LOWESS span at 0.5 to reproduce the executed Table S19. S16D uses the executed TFN29 RNA fit."
+        "S10B fixes the voom LOWESS span at 0.5 to reproduce the executed Table S19. S16D uses the executed TFN29 RNA fit."
       ],
       "evidence": [
         "scripts/core/beyene_plasma_lipidomics.R",
@@ -6332,7 +6332,7 @@
             "results/causal_modelling/factor1_current/"
           ],
           "registry_keys": [],
-          "mode": "scripts/runners/moon_current_20261222.sh; since 22 December 2026 this is the fit Figure S12A, Figure S12B and Table S17 show, and the renderer's default when MOON_MS_FIT_ROOT is unset. Aurelien's frozen 138/177-edge expanded fit is the superseded one"
+          "mode": "scripts/runners/moon_current_20261222.sh; since 22 December 2026 this is the fit Figure S12A, Figure S12C and Table S17 show, and the renderer's default when MOON_MS_FIT_ROOT is unset. Aurelien's frozen 138/177-edge expanded fit is the superseded one"
         }
       ],
       "calls": [],
@@ -6377,7 +6377,7 @@
         "scripts/moon/ancillary/render_factor1_manuscript_panels.R"
       ],
       "plan": "docs/workflow_plans/moon_factor1_manuscript_panels.md",
-      "purpose": "Render Figures S12A and S12B and export Table S17 using the frozen expanded MOON TF-to-lipid fits.",
+      "purpose": "Render Figures S12A and S12C and export Table S17 using the frozen expanded MOON TF-to-lipid fits.",
       "status": "Optional manuscript replay with shipped fit states and fixed scores",
       "inputs": [
         {
@@ -6430,7 +6430,7 @@
       ],
       "outputs": [
         {
-          "name": "Figures S12A and S12B in three formats, with signed fitted-path source and annotation tables",
+          "name": "Figures S12A and S12C in three formats, with signed fitted-path source and annotation tables",
           "paths": [
             "<moon-panel-output>/03_gonadal_sex_biased_regulatory_circuitry/{panels,source_data}/"
           ],
@@ -6462,7 +6462,7 @@
       "notes": [
         "Workflow 04 supplies the original Factor 1 basis through the saved completed fits.",
         "The four-layer 0.75/0.75 selection is the node Jaccard reference. Signed route retention is checked by internal ID at each cutoff.",
-        "S12A marks the unscored Cebpb literature extension and the S12C transcript checks. The CSB336 enzyme lipid readouts have arrived and annotate the fitted edges; an edge is drawn only where the fit scores it, never because it was tested."
+        "S12A marks the unscored Cebpb literature extension and the S12B transcript checks. The CSB336 enzyme lipid readouts have arrived and annotate the fitted edges; an edge is drawn only where the fit scores it, never because it was tested."
       ],
       "evidence": [
         "scripts/moon/lib/manuscript_panel_data.R",
@@ -6990,7 +6990,7 @@
           ],
           "producer": "00c",
           "mode": "all",
-          "role": "Paired pericentral/periportal pseudobulks of the 22 vehicle mice, 44 profiles. Supplies the two rule-B sham-versus-gonadectomy rows of Figure S17E and their sham sex axis.",
+          "role": "Paired pericentral/periportal pseudobulks of the 22 vehicle mice, 44 profiles. Supplies the two rule-B sham-versus-gonadectomy rows of Figure S17B and their sham sex axis.",
           "availability_note": "Tracked; exported and round-trip verified by scripts/maintenance/export_cell_type_counts.R. The original alignment of the cohort, as gdx_cell_types."
         },
         {
@@ -7048,7 +7048,7 @@
         {
           "name": "Panels",
           "paths": [
-            "<output>/panels/FigureS17E.pdf",
+            "<output>/panels/FigureS17B.pdf",
             "<output>/panels/FigureS5E.pdf"
           ],
           "mode": "--output (skipped by --no-panels)"

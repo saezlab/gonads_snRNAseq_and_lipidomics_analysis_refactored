@@ -1,4 +1,4 @@
-"""Xenium image panels: Figures S13C, S13D and S17B.
+"""Xenium image panels: Figures S13C, S13D and S17C.
 
 Places Xenium Explorer exports; nothing is drawn by hand. All exports show one run
 (BioImage Archive S-BIAD3448, slide 0018188, Region_1).
@@ -15,7 +15,7 @@ Sex: the slide position of the export, with Xist-positive hepatocytes counted in
 Image changes, each applied to every pixel of both compared tiles:
   S13C  inverted (255 - value), so transcripts are black on white, as in the first submission
   S13D  none
-  S17B  none
+  S17C  none
 """
 import sys
 from pathlib import Path
@@ -184,7 +184,7 @@ def s13d():
 S13D_OFFSET = {"20260315/fpc_dapi": (103.0, 45.0), "20260315/fpp_dapi": (103.0, 45.0)}
 
 
-# ---- S17B: Cyp2f2 and Aox3 density in a male and a female core -----------------------------------
+# ---- S17C: Cyp2f2 and Aox3 density in a male and a female core -----------------------------------
 def s17b():
     fields = {"male": (2344.0, 1236.0, 1131.0, 1580.0), "female": (8312.0, 1236.0, 1131.0, 1580.0)}
     # transcripts per 10 x 10 um bin at the two ends of the colour scale; see data/Xenium/image_panels/README.md
@@ -214,7 +214,7 @@ def s17b():
         ax.imshow(np.array(steps, dtype=np.uint8)[::-1, None], aspect="auto", extent=(0, 1, 0, 1))
         for v, s, va in ((0, f"≤{lo}", "center"), (1, f"≥{hi}", "center")):
             ax.text(1.35, v, s, ha="left", va=va, fontsize=7)
-    save(fig, "FigureS17B")
+    save(fig, "FigureS17C")
 
 
 def flat_colours(img):

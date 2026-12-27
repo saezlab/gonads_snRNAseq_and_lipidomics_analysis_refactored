@@ -332,13 +332,13 @@ org = rd("data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.cs
 oc = Counter((r["Sex"], r["Genotype"]) for r in org)
 labs = Counter((r["Sex"], r["Label"]) for r in org)
 dup = [f"{s}/{l}" for (s, l), n in labs.items() if n > 1]
-# Figure S11D shows the 32 omics mice, selected exactly as in Workflow 19
+# Figure S11C shows the 32 omics mice, selected exactly as in Workflow 19
 # (scripts/reports/cohort_panels_phenotype.R, phenotype_omics_subset): batch-1
 # organ rows 1-32 joined to the CSB327 sample key; row 4 (one of two labelled 19) is
 # label 20; labels 23, 24 and 27 take the key's genotype. The sample sheet of laboratory
 # notebook entry CSB327 settles both: it gives label 20 the weights and time of row 4,
 # and the key's genotype for all 32 mice.
-key = rd("data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv", "CSB327 omics sample key (S11D selection)")
+key = rd("data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv", "CSB327 omics sample key (S11C selection)")
 b1 = org[:len(key)]
 assert len(key) == 32 and len({r["mouse_label"] for r in key}) == 32 and len(org) > 32
 assert not any(r["Label"] in {k["mouse_label"] for k in key} for r in org[32:])
@@ -350,14 +350,14 @@ gflip = sorted(int(l) for r, l in zip(b1, b1_labels) if ("KO" if r["Genotype"] =
 assert all(r["Sex"].upper() == kbl[l]["sex"] for r, l in zip(b1, b1_labels)) and gflip == [23, 24, 27]
 sc = Counter((kbl[l]["sex"], kbl[l]["genotype"]) for l in b1_labels)
 assert [sc[("F", "WT")], sc[("F", "KO")], sc[("M", "WT")], sc[("M", "KO")]] == [8, 8, 7, 9]
-S11D_N = f"females {sc[('F','WT')]} WT, {sc[('F','KO')]} hetKO; males {sc[('M','WT')]} WT, {sc[('M','KO')]} hetKO"
+S11C_N = f"females {sc[('F','WT')]} WT, {sc[('F','KO')]} hetKO; males {sc[('M','WT')]} WT, {sc[('M','KO')]} hetKO"
 C["KO_PHENO"] = dict(ds="Cyp2c38 hetKO omics mice (CSB327 key; batch-1 organ records)", pl="Body and liver weight", unit="mice",
                      n=f"F WT {sc[('F','WT')]}, F hetKO {sc[('F','KO')]}, M WT {sc[('M','WT')]}, M hetKO {sc[('M','KO')]}", total=str(len(b1)),
                      ex=f"Batch-2 records ({len(org) - len(b1)}) not plotted (historical 53-record version: --omics-key=all). "
                         "Organ row 4 is labelled 19 but is label 20 (weights and time of death in the CSB327 sample sheet). "
                         f"Labels {', '.join(map(str, gflip))}: organ-table genotype is wrong; the key, the CSB327 sample sheet and the proteomics agree and are used.",
                      conf=V, ev="data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv; data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv; "
-                        "results/current/03_*/cyp2c38_organ_weights/FigureS11D_collection_records.csv; laboratory notebook entry CSB327 (sample sheet)")
+                        "results/current/03_*/cyp2c38_organ_weights/FigureS11C_collection_records.csv; laboratory notebook entry CSB327 (sample sheet)")
 
 # ---------------------------------------------------------------- knockdowns and treatments
 def kd_cols(path, why):
@@ -493,7 +493,7 @@ NA = dict(ds="Schematic / method illustration", st="-", pl="-", unit="-", n="not
 # The enzyme panel of Figure S7 and Table S15 is counted from the Workflow 26 source data,
 # so a longer panel changes the two descriptions below without an edit here.
 EP = "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/"
-n_enzymes = len(rd(EP + "enzyme_sex_bias_by_group.csv", "Figure S7B: enzymes of the panel expressed in hepatocytes"))
+n_enzymes = len(rd(EP + "enzyme_sex_bias_by_group.csv", "Figure S7A: enzymes of the panel expressed in hepatocytes"))
 n_biased = len(rd(EP + "enzyme_gonadectomy_reversal.csv", "Figure 3B: sex-biased enzymes of the panel"))
 # (figure, panel, short description, cohort keys, legend n as written, index ref)
 PANELS = [
@@ -515,8 +515,8 @@ PANELS = [
  ("2", "F", "Xenium hepatocyte sex DE volcano (cell-level Wilcoxon)", ["XEN"], "no n stated", "Fig2F"),
  ("2", "G", "Representative Xenium images (Cyp2b9, Nipal1, C8a, Slco1a1)", ["XEN"], "representative; n not stated", "Fig2G"),
  ("2", "H", "Schematic: cross-species comparison with human snRNA-seq", ["HUMAN"], "12,421 orthologues", "Fig2H"),
- ("2", "I", "Direction agreement of mouse sex-biased genes in human, by age group; McNemar test between ages", ["FCG_RNA", "HUMAN"], "no donor n in legend; Methods: <=50 9 women/4 men; >50 22 (11/11)", "Fig2I"),
- ("2", "J", "Spearman of human sex bias vs mouse gonadal/chromosomal contrasts, by donor age (<=50 y black, >50 y grey)", ["FCG_RNA", "HUMAN"], "as 2I", "Fig2J"),
+ ("2", "I", "Spearman of human sex bias vs mouse gonadal/chromosomal contrasts, by donor age (<=50 y black, >50 y grey)", ["FCG_RNA", "HUMAN"], "no donor n in legend; Methods: <=50 9 women/4 men; >50 22 (11/11)", "Fig2I"),
+ ("2", "J", "Direction agreement of mouse sex-biased genes in human, by age group; McNemar test between ages", ["FCG_RNA", "HUMAN"], "as 2I", "Fig2J"),
  ("2", "K", "Human vs mouse gonadal contrast scatter by age group", ["FCG_RNA", "HUMAN"], "as 2I", "Fig2K"),
  ("3", "A", "Sphingolipid sex bias by N-acyl chain length, mouse liver vs human plasma", ["FCG_LIP", "PLASMA"], "-", "Fig3A"),
  ("3", "B", f"Male GDX effect on the {n_biased} sex-biased enzymes", ["FCG_RNA", "GDX_RNA_M"], "-", "Fig3B"),
@@ -612,8 +612,8 @@ PANELS = [
  ("S6", "E", "Spearman human vs mouse contrasts incl. chromosomal, <=50", ["FCG_RNA", "HUMAN"], "-", "FigS6E"),
  ("S6", "F", "Human hepatocyte zonation assignment", ["HUMAN"], "-", "FigS6F"),
  ("S6", "G", "Zone-resolved human direction agreement by age", ["FCG_ZON", "HUMAN"], "-", "FigS6G"),
- ("S7", "A", "Enzyme expression across liver cell types", ["FCG_RNA"], "-", "FigS7A"),
- ("S7", "B", f"Gonadal sex bias of {n_enzymes} chain-length/saturation enzymes", ["FCG_RNA"], "-", "FigS7B"),
+ ("S7", "A", f"Gonadal sex bias of {n_enzymes} chain-length/saturation enzymes", ["FCG_RNA"], "-", "FigS7A"),
+ ("S7", "B", "Enzyme expression across liver cell types", ["FCG_RNA"], "-", "FigS7B"),
  ("S7", "C", "Sex bias by sphingolipid N-acyl chain length, FCG and an independent wild-type cohort on standard diet", ["FCG_LIP", "WD"], "-", "FigS7C"),
  ("S8", "A", "Decomposition of lipid sex bias by acyl chain", ["FCG_LIP"], "-", "FigS8A"),
  ("S8", "B", "Sphingolipid N-acyl chain length", ["FCG_LIP"], "-", "FigS8B"),
@@ -622,16 +622,16 @@ PANELS = [
  ("S9", "B", "Hepatocyte identity markers after Ctrl/Cyp2d9/Cyp2c38 siRNA", ["KD_APR_RNA"], "-", "FigS9B"),
  ("S9", "C", "Cyp2d9: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "FigS9C"),
  ("S10", "A", "Shared vs target-specific transcript responses to KD", ["KD_APR2504", "KD_CSB336"], "-", "FigS10A"),
- ("S10", "B", "Lipid response to each COSMOS+ knockdown by lipid class, ion modes merged (803 lipids)", ["KD_CSB336_LIP"], "-", "FigS10B"),
+ ("S10", "B", "KD efficiency and lipid outcomes, all rounds", ["KD_ALL"], "no samples were excluded", "FigS10B"),
  ("S10", "C", "Gene expression checks of the prespecified enzyme designs", ["KD_CSB336"], "-", "FigS10C"),
- ("S10", "D", "KD efficiency and lipid outcomes, all rounds", ["KD_ALL"], "no samples were excluded", "FigS10D"),
+ ("S10", "D", "Lipid response to each COSMOS+ knockdown by lipid class, ion modes merged (803 lipids)", ["KD_CSB336_LIP"], "-", "FigS10D"),
  ("S11", "A", "Gene expression response to lipid treatment", ["LIPTREAT"], "-", "FigS11A"),
  ("S11", "B", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "FigS11B"),
- ("S11", "C", "LPS 18:0* in lipid-treated hepatocytes, vehicle vs LPS(18:0) per replicate set", ["LIPTREAT"], "-", "FigS11C"),
- ("S11", "D", "Liver and body weight, hetKO omics mice (Fig 4I-L)", ["KO_PHENO"], S11D_N, "FigS11D"),
+ ("S11", "C", "Liver and body weight, hetKO omics mice (Fig 4I-L)", ["KO_PHENO"], S11C_N, "FigS11C"),
+ ("S11", "D", "LPS 18:0* in lipid-treated hepatocytes, vehicle vs LPS(18:0) per replicate set", ["LIPTREAT"], "-", "FigS11D"),
  ("S12", "A", "COSMOS+ directed TF-to-lipid network", ["FCG_RNA", "FCG_LIP", "KD_CSB336_LIP", "KD_CSB336"], "-", "FigS12A"),
- ("S12", "B", "COSMOS+ stability across cutoffs/depth", ["FCG_RNA", "FCG_LIP"], "-", "FigS12B"),
- ("S12", "C", "Rxra knockdown: two phosphatidic acids, and the Rxra and Pld1 transcripts, across the five designs", ["KD_CSB336_LIP", "KD_CSB336"], "24 wells; four replicate sets of six arms", "FigS12C"),
+ ("S12", "B", "Rxra knockdown: two phosphatidic acids, and the Rxra and Pld1 transcripts, across the five designs", ["KD_CSB336_LIP", "KD_CSB336"], "24 wells; four replicate sets of six arms", "FigS12B"),
+ ("S12", "C", "COSMOS+ stability across cutoffs/depth", ["FCG_RNA", "FCG_LIP"], "-", "FigS12C"),
  ("S13", "A", "Published zonation markers in assigned zones", ["FCG_ZON"], "-", "FigS13A"),
  ("S13", "B", "UCell zonation score distribution, F vs M", ["FCG_ZON"], "123,726 PC, 114,577 PP, 42,317 not scorable nuclei", "FigS13B"),
  ("S13", "C", "Representative Xenium images, Cyp2f2 / Cyp2e1", ["XEN"], "representative", "FigS13C"),
@@ -653,10 +653,10 @@ PANELS = [
  ("S16", "E", "Sorted-fraction lipidomes: sex x zone of Fig 5J lipids and Fig 6C comparison", ["SORT", "FCG_ZON"], "n = 5 mice per sex", "FigS16E"),
  ("S16", "F", "Sorted fractions vs MALDI-MSI: sex x zone interaction lipid by lipid (126 matched ions)", ["SORT", "MALDI4"], "n = 5 mice per sex (sorted); three mice per sex (MALDI)", "FigS16F"),
  ("S17", "A", "Entropy-optimised interaction threshold", ["FCG_ZON"], "-", "FigS17A"),
- ("S17", "B", "Xenium images, Aox3 sex-inverted zonation", ["XEN"], "representative", "FigS17B"),
- ("S17", "C", "Zonation markers after Mtmr11 siRNA", ["KD_MTMR11"], "-", "FigS17C"),
- ("S17", "D", "Cell death and stress programmes, every in vitro arm and culture vs fresh hepatocytes", ["KD_ALL", "LIPTREAT", "SORT"], "33 arms, 4 wells per arm (2 in the March rounds); fresh reference 5 female mice, 10 libraries", "FigS17D"),
- ("S17", "E", "FCG sex x zone interaction vs zonation after GDX and GDX + T", ["FCG_ZON", "GDX_HR_ZON"], "-", "FigS17E"),
+ ("S17", "B", "FCG sex x zone interaction vs zonation after GDX and GDX + T", ["FCG_ZON", "GDX_HR_ZON"], "-", "FigS17B"),
+ ("S17", "C", "Xenium images, Aox3 sex-inverted zonation", ["XEN"], "representative", "FigS17C"),
+ ("S17", "D", "Zonation markers after Mtmr11 siRNA", ["KD_MTMR11"], "-", "FigS17D"),
+ ("S17", "E", "Cell death and stress programmes, every in vitro arm and culture vs fresh hepatocytes", ["KD_ALL", "LIPTREAT", "SORT"], "33 arms, 4 wells per arm (2 in the March rounds); fresh reference 5 female mice, 10 libraries", "FigS17E"),
  ("S18", "A", "WD cohort QC: liver-to-body weight, sci-RNA-seq and lipid metrics", ["WD"], "one liver weight missing (n = 6 female WD)", "FigS18A"),
  ("S18", "B", "Liver weight by sex and diet", ["WD"], "n = 7 mice per sex and diet; n = 6 for female WD", "FigS18B"),
  ("S18", "C", "Representative whole livers and Sirius Red staining by sex and diet", ["WD"], "representative", "FigS18C"),
@@ -745,11 +745,11 @@ if veh_nopump:
          "Matches the stated rule: hormone-supplementation comparisons exclude every mouse without a pump (38 mice); sham versus gonadectomy among vehicle-treated mice uses all 22, since no hormone was intended for them. Methods state both.", "info")
 disc("Fig 5B", "6 female sham, 6 male sham and 5 male GDX mice", C["FISH"]["n"],
      "n matches. Legend does not mention the no-pump mice or the pump-only sensitivity test.", "low")
-disc("Fig 2F, 2G, 5D-F, S13C, S13D, S17B, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
+disc("Fig 2F, 2G, 5D-F, S13C, S13D, S17C, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
      "Legends give no sample n. Unit = TMA cores, one core per mouse, 10 mice; tests treat cells as replicates.", "medium")
-disc("Fig 3D-F, 4E-H, 6E-F, S8C, S9B, S17C", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
-     "n = 4 are technical wells from one preparation; the biological n is 1 preparation (pooled from 2 mice). Stated in the legends of Fig 4E, 4F, 6E and S8C; the legends of S9B and S17C give no n.", "low")
-disc("Fig S10D / Table S19", "no samples were excluded", C["KD_ALL"]["n"],
+disc("Fig 3D-F, 4E-H, 6E-F, S8C, S9B, S17D", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
+     "n = 4 are technical wells from one preparation; the biological n is 1 preparation (pooled from 2 mice). Stated in the legends of Fig 4E, 4F, 6E and S8C; the legends of S9B and S17D give no n.", "low")
+disc("Fig S10B / Table S19", "no samples were excluded", C["KD_ALL"]["n"],
      "Consistent (no exclusions). n differs between rounds; the panel prints it for every target, the legend does not.", "low")
 disc("Fig 2I-K, S6E-G, Table S14", "donors aged 50 years or younger (9 female, 4 male donors) or older than 50 years (22 donors", C["HUMAN"]["n"],
      "Matches Methods. Figure legends state no donor n.", "low")
@@ -758,7 +758,7 @@ disc("Fig S5C-D / Table S10", "leaving 38 mice (Table S10)", C["GDX_HR"]["n"], "
 disc("Fig S18A", "One liver weight is missing (n = 6 female Western diet)", C["WD"]["n"], "Matches data/cohorts/cf453/Mouse_phenotypes.csv.", "info")
 disc("Fig 1I-K, S2F", "n = 1,920", "men vs women: AusDiab 5,110 men and 5,229 women (10,339); menopause contrast: 1,920 women",
      "Legends state only the menopause n. The AusDiab n of the men-versus-women contrast is in Results, not in the legends.", "low")
-disc("Fig S11D vs 4I", "females, 8 wild-type and 8 hetKO; males, 7 wild-type and 9 hetKO", C["KO_PHENO"]["n"],
+disc("Fig S11C vs 4I", "females, 8 wild-type and 8 hetKO; males, 7 wild-type and 9 hetKO", C["KO_PHENO"]["n"],
      "Matches data. The organ table's label and genotype errors are settled by the CSB327 sample sheet: row 4 is label 20; labels 23, 24 and 27 have the key's genotype.", "info")
 
 # ---------------------------------------------------------------- cohorts, datasets and panels (part a)
@@ -880,7 +880,7 @@ COHORT = {
  "pnpla3": (MOUSE, "Pnpla3 heterozygous knockout cohort (notebook animal lists CSB245 and CSB256)", C["PNPLA3KO"]["st"],
             f"10-11 weeks old; female hetKO {pkc['Female-KO']}, female control {pkc['Female-Ctrl']}, male control {pkc['Male-Ctrl']}", str(len(pk))),
  "csb327": (MOUSE, "Cyp2c38 heterozygous knockout cohort (csb327)", C["KO"]["st"],
-            "Heterozygous knockout (hetKO) and wild-type (WT) littermates; " + S11D_N, str(len(key))),
+            "Heterozygous knockout (hetKO) and wild-type (WT) littermates; " + S11C_N, str(len(key))),
  "cf453": (MOUSE, "Chronic diet cohort (CF453)", C["WD"]["st"],
            f"Standard or Western diet for 32 weeks; {wc['female-sd']} mice per sex and diet", str(len(wd))),
  "m19": (PREP, "Primary hepatocyte preparation, siRNA round 2025-03-19", HEP, "siRNA against Cyp2b9, Cyp2b13, Cyp2c38 and Cyp2d9; Neg2 and luciferase controls; "
@@ -980,19 +980,19 @@ KEY_DS = {
  "HUMAN": ["pub_human"], "PLASMA": ["pub_plasma"], "PUBMOUSE": ["pub_soares", "pub_surma"], "CHIP": ["pub_chip"],
  "GHPUB": ["pub_hao", "pub_connerney", "pub_lau"], "BENMOSHE": ["pub_benmoshe"],
 }
-# Which panels use which dataset of a key that covers several. Figure S10D shows knockdown efficiency for
+# Which panels use which dataset of a key that covers several. Figure S10B shows knockdown efficiency for
 # all five siRNA rounds and a lipid score for the three rounds of 2025; for CSB334 and CSB336 it only
 # points to the panels that show their lipids.
 PICK = {
  "GDX_HR": {"csb177_rna": "S5C", "csb177_lip": "S5D"},
- "SORT": {"tfn29_lip": "S1G 6I 6J S16E S16F", "tfn29_met": "S16D", "tfn29_rna": "S16D S17D"},
+ "SORT": {"tfn29_lip": "S1G 6I 6J S16E S16F", "tfn29_met": "S16D", "tfn29_rna": "S16D S17E"},
  "KO": {"csb327_lip": "4I 4K 4L", "csb327_prot": "4I 4J"},
  "KD_CSB334": {"k334_rna": "3C 3D", "k334_lip": "3C 3E 3F S8C"},
- "LIPTREAT": {"t335_rna": "4D 4H S11B S11A S17D", "t335_lip": "4D 4F S11C"},
+ "LIPTREAT": {"t335_rna": "4D 4H S11B S11A S17E", "t335_lip": "4D 4F S11D"},
  "WD": {"cf453_lip": "7A 7E 7F 7H 7K 7L 7M S7C S18A S19A S19B S19C S19D S19E",
         "cf453_rna": "7A 7F 7G 7I 7J 7L 7M S18A S18D S18E S19D S19E",
         "cf453_pheno": "7A 7B 7C 7D S18A S18B S18C S19B"},
- "KD_ALL": {**{d: "S10D S17D" for d in KD_RNA}, **{d: "S10D" for d in KD_LIP}},
+ "KD_ALL": {**{d: "S10B S17E" for d in KD_RNA}, **{d: "S10B" for d in KD_LIP}},
  "GHPUB": {"pub_hao": "S6A S6B", "pub_connerney": "S6C", "pub_lau": "S6D"},
 }
 assert set(KEY_DS) == set(C), f"Comparison keys without a dataset: {sorted(set(C) - set(KEY_DS))}; unknown keys: {sorted(set(KEY_DS) - set(C))}"

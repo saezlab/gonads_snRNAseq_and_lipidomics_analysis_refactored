@@ -25,7 +25,7 @@ drawn: the manuscript legend carries it.
 | [Figure S4](FigureS4.pdf) | ABCDE | S4 | 216 × 276 | 100% |
 | [Figure S5](FigureS5.pdf) | ACBDEFGH | S5 | 216 × 315 | 100% |
 | [Figure S6](FigureS6.pdf) | ABCDEFG | S6 | 216 × 310 | 100% |
-| [Figure S7](FigureS7.pdf) | ABC | S7 | 216 × 251 | 100% |
+| [Figure S7](FigureS7.pdf) | ABC | S7 | 216 × 309 | 100% |
 | [Figure S8](FigureS8.pdf) | ABC | S8 | 216 × 287 | 100% |
 | [Figure S9](FigureS9.pdf) | ABC | S9 | 216 × 238 | 100% |
 | [Figure S10](FigureS10.pdf) | ABCD | S10 | 216 × 295 | 100% |
@@ -35,7 +35,7 @@ drawn: the manuscript legend carries it.
 | [Figure S14](FigureS14.pdf) | ABCDEF | S14 | 216 × 314 | 100% |
 | [Figure S15](FigureS15.pdf) | ABCD | S15 | 216 × 289 | 100% |
 | [Figure S16](FigureS16.pdf) | ABCDEF | S16 | 216 × 318 | 100% |
-| [Figure S17](FigureS17.pdf) | ABCDE | S17 | 216 × 313 | 100% |
+| [Figure S17](FigureS17.pdf) | ABCDE | S17 | 216 × 311 | 100% |
 | [Figure S18](FigureS18.pdf) | ABCDE | S18 | 216 × 274 | 100% |
 | [Figure S19](FigureS19.pdf) | ABCDE | S19 | 216 × 199 | 100% |
 

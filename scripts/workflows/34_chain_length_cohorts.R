@@ -61,7 +61,7 @@ cl_save <- function(f, plot, ...) if (!CL_VALIDATE) ggsave(cl_figure(f), plot, .
 CL_SEC1 <- "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis"
 CL_SEC2 <- "results/current/02_gonadal_sex_and_hepatocyte_gene_expression"
 CL_FCG_FIT <- file.path(CL_SEC1, "lipidomic/ttop_full_list.RData")
-CL_S10B <- file.path(CL_SEC2, "supplementary_tables/TableS10b_hormone_replacement_lipids.csv")
+CL_S10D <- file.path(CL_SEC2, "supplementary_tables/TableS10b_hormone_replacement_lipids.csv")
 CL_S5 <- file.path(CL_SEC1, "supplementary_tables/TableS5.csv")
 CL_ROSTER <- "data/cohorts/gdx_hormone_replacement/lipidomics_samples_used.csv"
 CL_ENRICH <- file.path(CL_SEC1, "lipidomic/enrichment/lipid_class_enrichment_gonadal.csv")
@@ -93,7 +93,7 @@ cl_check <- function(label, got, want, tol = 0) {
   invisible(TRUE)
 }
 
-cl_required <- c(CL_FCG_FIT, CL_S10B, CL_S5, CL_ROSTER, CL_ENRICH)
+cl_required <- c(CL_FCG_FIT, CL_S10D, CL_S5, CL_ROSTER, CL_ENRICH)
 cl_missing <- cl_required[!file.exists(cl_required)]
 if (length(cl_missing)) stop("Workflow 34 missing input(s): ", paste(cl_missing, collapse = ", "))
 
@@ -146,7 +146,7 @@ cat(sprintf("  VALIDATED: all %d chains reproduce the published table, every col
 
 ## ---- stage 2: per-chain statistics for every contrast ----------------------
 cat("\n== Stage 2: per-chain statistics, all contrasts ==\n")
-cl_s10b <- read.csv(CL_S10B, stringsAsFactors = FALSE)
+cl_s10b <- read.csv(CL_S10D, stringsAsFactors = FALSE)
 cl_s5 <- read.csv(CL_S5, stringsAsFactors = FALSE)
 cl_roster <- read.csv(CL_ROSTER, stringsAsFactors = FALSE)
 cl_gs <- table(cl_roster$group)

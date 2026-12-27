@@ -5,7 +5,7 @@
 > (`results/causal_modelling/factor1_tf_to_lipid_expanded_species/`): 138 edges and
 > 94 nodes at four layers, 177 and 117 at six, with a signed route to all three PA
 > species. The manuscript no longer shows that fit. Since the Workflow 49
-> deduplication, Figure S12A, Figure S12B and Table S17 show the refit on the
+> deduplication, Figure S12A, Figure S12C and Table S17 show the refit on the
 > 1,069-lipid panel, `results/causal_modelling/factor1_current/`: **16 edges and 16
 > nodes at both depths, and two PA species, PA(16:1_18:2) and PA(18:1_18:2)**.
 > PA(16:0_18:2) scores 0.491 against the 0.75 primary cutoff and returns at
@@ -151,7 +151,7 @@ tests. Preserve this as an exploratory sensitivity alongside the manuscript fit.
 
 ## December manuscript replay
 
-[The Figure S12A and S12B and Table S17 entry](moon_factor1_manuscript_panels.md)
+[The Figure S12A and S12C and Table S17 entry](moon_factor1_manuscript_panels.md)
 reuses the two frozen V2 fits and their selected, labelled networks. It checks
 the selected signed edges and all 330 valid cutoff counts and writes the
 Jaccard and signed-route source data for the manuscript.

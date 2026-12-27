@@ -92,7 +92,7 @@ Judgements, none of which breaks the rule:
   10 mice). No file gives animal identifiers that would link them, and no record
   says an animal was used twice.
 - **`MALDI24` and `KD_ALL` are comparisons, not datasets.** Figure S15C matches
-  ions between the two MALDI experiments, and Figures S10D and S17D put all siRNA
+  ions between the two MALDI experiments, and Figures S10B and S17E put all siRNA
   rounds side by side. Each sits under every dataset it uses.
 - **Each in vitro experiment has its own preparation.** The six experiments
   (2025-03-19, 2025-03-25, 2025-04-23, CSB334, CSB335, CSB336) are six cohort
@@ -106,7 +106,7 @@ Judgements, none of which breaks the rule:
 - **Published data.** One row per study. `PUBMOUSE` is two studies (Soares et
   al. 2017; Surma et al. 2021) and `GHPUB` three (Hao and Waxman 2021, Figures
   S6A–B; Connerney et al. 2017, S6C; Lau-Corona et al. 2022, S6D).
-- **Figure S10D.** It shows knockdown efficiency for all five siRNA rounds and a
+- **Figure S10B.** It shows knockdown efficiency for all five siRNA rounds and a
   lipid score for the three rounds of 2025. For CSB334 and CSB336 it only points
   to the panels that show their lipids, so it is not listed under those two
   lipidomics datasets.
@@ -149,7 +149,7 @@ Left empty or unstated in part (a), not filled in:
 | Human snRNA-seq (35 donors) | `data/external/GSE210077/human_rahman_fitted_donors.csv`, `support/human_gse210077_donors.csv` |
 | *Pnpla3* hetKO lipidomics (21) | `data/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv`; ages from the laboratory notebook (below) |
 | Published data (plasma, mouse lipidomes, ChIP-seq, Ben-Moshe, GH/STAT5) | legend, Methods or workflow plan; n not re-derived |
-| Enzyme counts in the descriptions of Figures 3B and S7B | rows of Workflow 26 `enzyme_panel/source_data/enzyme_sex_bias_by_group.csv` and `enzyme_gonadectomy_reversal.csv` |
+| Enzyme counts in the descriptions of Figures 3B and S7A | rows of Workflow 26 `enzyme_panel/source_data/enzyme_sex_bias_by_group.csv` and `enzyme_gonadectomy_reversal.csv` |
 | Part (a): samples of each lipidomics dataset | `data/metabolomics/manifest.csv` and each experiment's `<experiment>_samples.csv` (Workflow 49) |
 | Part (a): sci-RNA-seq libraries of the FCG and csb177 cohorts | `data/cohorts/fcg/sci_metadata.csv`, `data/cohorts/gdx/sci_metadata.csv` |
 | Part (a): sorted-hepatocyte fractions (20 per assay) | the lipidomics sample sheet, the header of the negative-mode metabolomics export and the header of `data/RNA/sorted_hepatocytes/tfn29/salmon.merged.gene_counts_length_scaled.tsv` |

@@ -9,7 +9,7 @@
 #   S5F  Pnpla3's hepatocyte sex bias is GONADAL: higher in gonadal females, raised
 #         by gonadectomy in both sexes, unmoved by testosterone add-back and raised
 #         further by estradiol. Mice are drawn as points (James, 20 December 2026).
-#   cers6_elovl1_sex_bias (in no figure; Figure S7B labels both genes)  The two chain-length enzymes carry their own gonadal sex bias in vivo:
+#   cers6_elovl1_sex_bias (in no figure; Figure S7A labels both genes)  The two chain-length enzymes carry their own gonadal sex bias in vivo:
 #         Cers6 female-biased, Elovl1 male-biased, each in the direction of the end
 #         of the N-acyl axis it makes.
 #   S5H  Pnpla3 is periportal, and its sex bias is concentrated in that zone:

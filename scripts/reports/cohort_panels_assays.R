@@ -29,7 +29,7 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     "cyp2d9_knockdown_efficiency" = "april", "4J" = c("ko-intensities", "ko-limma"), "6E" = "april",
     S1G = c("sorted-lipids", "fcg-lipids"), S4C = "fcg", S4D = c("fcg", "gdx"),
     S9B = "april", prespecified_knockdown_efficiency = "csb336", S10C = "csb336", S10A = c("april", "csb336"),
-    S11A = "csb335", S17C = c("april", "markers"))
+    S11A = "csb335", S17D = c("april", "markers"))
   for (panel in c("prespecified_knockdown_efficiency", "S10C", "S10A", "S11A")) {
     optional <- paste0(intersect(required[[panel]], c("csb334", "csb335", "csb336")), "-metadata")
     required[[panel]] <- c(required[[panel]], intersect(optional, names(paths)))
@@ -70,13 +70,13 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
       TableS21_csb335_lipid_treatments_limma = section_for("TableS21")), title = "Manuscript panels from local assays")
   if ("april" %in% names(paths)) {
     counts <- assay_april_counts(paths[["april"]])
-    # Figure 4E is the Cyp2c38 knockdown alone. The Cyp2d9 knockdown is in Figure S10D and Table S19,
+    # Figure 4E is the Cyp2c38 knockdown alone. The Cyp2d9 knockdown is in Figure S10B and Table S19,
     # and is drawn by itself as cyp2d9_knockdown_efficiency.
     if ("4E" %in% panels) result$panels[["4E"]] <- assay_april_efficiency(counts, "Cyp2c38")
     if ("cyp2d9_knockdown_efficiency" %in% panels) result$panels[["cyp2d9_knockdown_efficiency"]] <- assay_april_efficiency(counts, "Cyp2d9")
     if ("6E" %in% panels) result$panels[["6E"]] <- assay_april_efficiency(counts, "Mtmr11")
     if ("S9B" %in% panels) result$panels[["S9B"]] <- assay_april_markers(counts)
-    if ("S17C" %in% panels) result$panels[["S17C"]] <- assay_april_markers(counts, cohort_csv(paths[["markers"]]))
+    if ("S17D" %in% panels) result$panels[["S17D"]] <- assay_april_markers(counts, cohort_csv(paths[["markers"]]))
     if ("S10A" %in% panels) april_response <- counts
     rm(counts)
   }

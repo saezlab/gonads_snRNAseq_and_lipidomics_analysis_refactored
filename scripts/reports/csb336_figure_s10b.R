@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Figure S10B: the lipid outcome of the five TF/enzyme knockdowns (CSB336, Exp4).
+# Figure S10D: the lipid outcome of the five TF/enzyme knockdowns (CSB336, Exp4).
 #
 # BOTH ION MODES, MERGED AND DEDUPLICATED (21 Dec 2026, evening). The negative half
 # brings the acidic phospholipids - PA, PI, PS, PG - and cardiolipin into the figure.
@@ -63,7 +63,7 @@ plot <- ggplot(summary_tbl, aes(x = median_logFC, y = lipid_class)) +
     stroke = msp_pt_to_linewidth(.2)) +
   scale_size_area(name = "Lipids at FDR < 0.05", max_size = 2.4,
     breaks = c(0, 10, 50, 150)) +
-  # Five facets share 107 mm so that S10B and S10C stand in one row and Figure S10 reaches the
+  # Five facets share 107 mm so that S10D and S10C stand in one row and Figure S10 reaches the
   # reader on a single page. Each facet is then about 17 mm wide, which carries two x labels, not
   # five: the first-submission idiom ticks every 0.5 and writes only the whole numbers.
   scale_x_continuous(breaks = seq(-1.5, .5, .5), labels = msp_sparse_labels(c(-1, 0))) +
@@ -76,9 +76,9 @@ plot <- ggplot(summary_tbl, aes(x = median_logFC, y = lipid_class)) +
     axis.text.y = element_text(face = "plain"))
 
 dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
-files <- manuscript_panel_graphics(plot, file.path(OUT_DIR, "FigureS10B"),
+files <- manuscript_panel_graphics(plot, file.path(OUT_DIR, "FigureS10D"),
   width = 107, height = 68)
-utils::write.csv(summary_tbl, file.path(dirname(FIT), "FigureS10B_source_data.csv"), row.names = FALSE)
+utils::write.csv(summary_tbl, file.path(dirname(FIT), "FigureS10D_source_data.csv"), row.names = FALSE)
 message("wrote ", paste(files, collapse = ", "))
 message(sprintf("%d classes x %d arms; %d of %d merged lipids summarised",
   nlevels(summary_tbl$lipid_class), length(arm_order),

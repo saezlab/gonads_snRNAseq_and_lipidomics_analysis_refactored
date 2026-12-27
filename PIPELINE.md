@@ -56,7 +56,7 @@ flowchart TD
   W02 --> W11
   KO[Independent KO lipid measurements] --> W11
   W04 --> MOON[Optional MOON and PKN extension]
-  MOON --> MS[Figure S12A, S12B and Table S17 replay]
+  MOON --> MS[Figure S12A, S12C and Table S17 replay]
   W03 -->|S12A lipid colour| MS
   FISH[Independent csb177 RNA FISH sections] --> W23[23 whole-section FISH zonation and Figure 5B]
 ```
@@ -229,7 +229,7 @@ Rscript scripts/moon/ancillary/render_factor1_manuscript_panels.R --output=resul
 matched FCG lipid and hepatocyte factorial models for Figures S1H and S4A
 and Table S4. The [MOON replay](docs/workflow_plans/moon_factor1_manuscript_panels.md)
 re-extracts the four- and six-layer expanded Factor 1 states for Figures S12A
-and S12B and Table S17. Both accept `--validate-only` for the numerical
+and S12C and Table S17. Both accept `--validate-only` for the numerical
 checks in memory and write panel and table files to fresh destinations.
 
 ### Nucleus and follow-up cohort handoffs
@@ -260,7 +260,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=atlas \
 ### Local assay panel replay
 
 Workflow 19 also renders 4E, 4F, 4J, 6E, S1G, S4C, S4D, S9B, S11A,
-S10C and S17C, together with Tables S8 and S21. The S10A run adds the blocked
+S10C and S17D, together with Tables S8 and S21. The S10A run adds the blocked
 siRNA response panels and both parts of Table S20. The
 [assay replay plan](docs/workflow_plans/19_manuscript_cohort_panels.md#local-assay-replay)
 lists the project-local inputs, overrides and related workflows.
@@ -271,7 +271,7 @@ P=data/proteomics/cyp2c38ko/data_analysis_results_V1
 APRIL=$S/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv
 
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
-  --panels=4E,4F,4J,6E,S1G,S9B,S10C,S11A,S17C --april=$APRIL \
+  --panels=4E,4F,4J,6E,S1G,S9B,S10C,S11A,S17D --april=$APRIL \
   --csb334=$S/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv \
   --csb335=$S/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv \
   --csb336=$S/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv \
@@ -302,8 +302,8 @@ Rscript scripts/reports/render_saved_manuscript_panels.R --panels=S9A \
 
 ### December phenotype, siRNA and sorting replays
 
-Workflow 19 renders [S11D](docs/workflow_plans/19_manuscript_cohort_panels.md#cyp2c38-organ-weights)
-from the organ-weight table. The [S10D replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
+Workflow 19 renders [S11C](docs/workflow_plans/19_manuscript_cohort_panels.md#cyp2c38-organ-weights)
+from the organ-weight table. The [S10B replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
 refits the five RNA-seq rounds and verifies Table S19 against the handoff.
 The [S16D replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sorted-hepatocyte-source-analyses)
 uses the executed TFN29 RNA fit and refits the paired metabolite source data.
@@ -435,7 +435,7 @@ so `--run 07` does not ask for them.
 Runs of Workflows 07, 24 and 26 record their inputs in `input_provenance.csv`
 (path and SHA-256) and write tables to `tables/`. The indexer accepts that
 layout when a run has no `input_sha256.csv`, and still requires a SHA-256 for
-every input. Workflow 19 supplies only Figure S11D from the phenotype cohort, so
+every input. Workflow 19 supplies only Figure S11C from the phenotype cohort, so
 Workflow 23 alone supplies Figure 5B. Use fresh 6B–D and 6E exports because the previous network replay claimed
 the 6E filename. The example uses the matching local full Workflow 16 ledger.
 Replace the run names with your own fresh directories throughout. For an atlas
@@ -456,7 +456,7 @@ Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output=
 Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --output=results/runs/workflow07_lipid_treatment
 Rscript scripts/workflows/24_maldi_msi.R --output=results/runs/workflow24_maldi_20261213_review
 Rscript scripts/workflows/26_enzyme_panel.R --output=results/runs/workflow26_enzyme_panel_20261213
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --input=. --panels=S11D \
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --input=. --panels=S11C \
   --organ-weights=data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv \
   --omics-key=data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv \
   --output=results/runs/workflow19_s16b_omics_20261213
@@ -496,7 +496,7 @@ python3 scripts/reports/index_manuscript_replays.py \
 ```
 
 The example uses the local December replay names. The index places the MOON
-cutoff and depth comparison (S12B and Table S17) under Methods. The selected
+cutoff and depth comparison (S12C and Table S17) under Methods. The selected
 four-layer Factor 1 network remains the Results reference.
 
 ### Refresh the current figure panels and catalog

@@ -30,12 +30,12 @@ are current: their producers still draw them, from the same data as the figures.
 | `xenium_panel_gene_selection.pdf` | The genes of the Xenium panel among the hepatocyte sex effects. The values are in Table S6. | `scripts/reports/render_saved_manuscript_panels.R` |
 | `human_direction_agreement.pdf` | Share of mouse sex-biased genes with the same direction in human hepatocytes. Figure 2I gives the same shares and p value. | Workflow 19, `--cohort=human` |
 | `pnpla3_hetko_design.pdf` | Design of the *Pnpla3* hetKO lipidomics shown in Figure S5G. | `scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R` |
-| `lipid_treatment_design.pdf` | Design of the lipid treatment of primary hepatocytes shown in Figures 4J and S11A–C. | `scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R` |
-| `cers6_elovl1_sex_bias.pdf` | Sex bias of *Cers6* and *Elovl1* in hepatocytes. Both genes are named in Figure S7B. | `scripts/reports/pnpla3_candidate_panels.R` |
+| `lipid_treatment_design.pdf` | Design of the lipid treatment of primary hepatocytes shown in Figures 4F and S11A, S11B and S11D. | `scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R` |
+| `cers6_elovl1_sex_bias.pdf` | Sex bias of *Cers6* and *Elovl1* in hepatocytes. Both genes are named in Figure S7A. | `scripts/reports/pnpla3_candidate_panels.R` |
 | `c22_lipidome_response_by_class.pdf` | Response of each lipid class to C22:0 ceramide. The values per lipid are in Table S31. | `scripts/reports/c22_ceramide_chain_specificity.R` |
 | `enzyme_knockdown_class_survey.pdf` | Response of eighteen lipid classes to each enzyme knockdown. The values are in Table S15. | `scripts/reports/enzyme_knockdown_class_survey.R` |
-| `cyp2d9_knockdown_efficiency.pdf` | *Cyp2d9* transcript after its knockdown. The values are in Figure S10D and Table S19. | Workflow 19, `--cohort=assays` |
-| `prespecified_knockdown_efficiency.pdf` | Target transcripts of the April 2025 and CSB336 knockdowns. The values are in Figure S10D and Table S19. | Workflow 19, `--cohort=assays` |
+| `cyp2d9_knockdown_efficiency.pdf` | *Cyp2d9* transcript after its knockdown. The values are in Figure S10B and Table S19. | Workflow 19, `--cohort=assays` |
+| `prespecified_knockdown_efficiency.pdf` | Target transcripts of the April 2025 and CSB336 knockdowns. The values are in Figure S10B and Table S19. | Workflow 19, `--cohort=assays` |
 | `chromosomal_sex_zone_share.pdf` | Zonal shares of hepatocyte nuclei by chromosomal sex under each assignment rule. The effect sizes are in Table S22. | Workflow 29, `--chromosomal-sex` |
 | `maldi_zoning_agreement.pdf` | Agreement of the RNA FISH and lipid-only zones of each core. The values are in `maldi_msi/tables/maldi_zoning_agreement_by_zone.csv`. | Workflow 24 |
 | `maldi_whole_section_zones.pdf` | Zones of the two whole sections. The rule is in the Methods and the images are Figure S16A–B. | Workflow 24 |

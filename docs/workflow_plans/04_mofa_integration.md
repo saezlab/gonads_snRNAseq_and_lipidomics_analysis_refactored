@@ -13,7 +13,7 @@ from the released edge and node tables and the full Cytoscape view.
 
 The [December MOON replay](moon_factor1_manuscript_panels.md) uses the
 expanded TF-to-lipid models fitted from the preserved, testes-positive Factor 1
-for Figures S12A and S12B and Table S17.
+for Figures S12A and S12C and Table S17.
 
 The full body runs under `source()` and `Rscript`, with no source guard,
 validate-only or fresh-output option. A normal execution prepares and saves `MOFA_data.RData`

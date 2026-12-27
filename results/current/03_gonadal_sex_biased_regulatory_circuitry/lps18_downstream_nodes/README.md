@@ -51,7 +51,7 @@ validation — the run's own configuration says so in as many words.
 
 **LPS(18:0) was detected.** The facility found it manually in negative mode as the
 tentative annotation `LPS 18:0*`. What is unconfirmed is its *uptake* in the CSB335
-treatment experiment (1.26-fold, q = 0.66, Figure S11C), which is not the same as the lipid
+treatment experiment (1.26-fold, q = 0.66, Figure S11D), which is not the same as the lipid
 being absent. Nothing in this directory depends on the uptake result either way.
 
 ## One number not to confuse with these

@@ -1,6 +1,6 @@
 ### Rxra lowers two phosphatidic acids without touching the Pld1 transcript ###
 #
-# Figure S12C, drafted 25 December 2026. What it is for.
+# Figure S12B, drafted 25 December 2026. What it is for.
 #
 # The COSMOS network draws the route Rxra -> Pld1 -> PA: Rxra raises the Pld1
 # transcript, phospholipase D1 cuts phosphatidylcholine to phosphatidic acid, and
@@ -335,7 +335,7 @@ plot <- ggplot2::ggplot(estimates, ggplot2::aes(logFC, as.integer(arm))) +
     plot.margin = ggplot2::margin(1, 1.6, 1, 1, "mm"))
 
 PAGE_PT <- c(560, 84)   # whole points, as cairo_pdf writes the page
-stem <- file.path(panel_dir, "FigureS12C")
+stem <- file.path(panel_dir, "FigureS12B")
 manuscript_panel_graphics(plot, stem, PAGE_PT[1L] * 25.4 / 72, PAGE_PT[2L] * 25.4 / 72)
 
 ## ---- 5. source data and the numbers the legend quotes ----------------------

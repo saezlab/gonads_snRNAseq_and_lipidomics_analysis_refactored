@@ -1,12 +1,12 @@
-# Factor 1 MOON · Figures S12A and S12B and Table S17
+# Factor 1 MOON · Figures S12A and S12C and Table S17
 
 The Results section **Gonadal sex-biased gene-lipid associations in hepatocytes**
 focuses on the selected four-layer Factor 1 network at 0.75/0.75, linked to
 [Figure S12A](../../results/current_panels.md#figs12a). The cutoff and depth
-comparison supports [Methods](#methods-sensitivity-for-s12b-and-table-s17)
-through [Figure S12B](../../results/current_panels.md#figs12b) and
+comparison supports [Methods](#methods-sensitivity-for-s12c-and-table-s17)
+through [Figure S12C](../../results/current_panels.md#figs12c) and
 [Table S17](../../results/current_panels.md#tables17). This is the repository
-entry for James's `figure_s12.R` (S12A) and `figure_s13.R` (S12B).
+entry for James's `figure_s12.R` (S12A) and `figure_s13.R` (S12C).
 
 ## Upstream handoff
 
@@ -83,7 +83,7 @@ the sign of each displayed lipid's t-statistic against its saved Factor 1 weight
   See the addenda to
   [the display-set correction](../corrections/2026-12-22_moon_display_set_and_lpc_duplicate.md).
 
-## Methods sensitivity for S12B and Table S17
+## Methods sensitivity for S12C and Table S17
 
 Replay all 165 valid primary ≥ secondary combinations at each depth and
 compare edge, node, TF and measured-lipid counts to the saved grids.
@@ -106,7 +106,7 @@ which agree for all 330 pairs. Both selected networks retain the route.
 column `route_retained_all_three_PA`. It was called `signed_route_retained`
 until that date; two readers in one night took `FALSE` on the selected rows to
 mean "the route the paper reports is not retained", when it means "not to all
-three PA species". The definition is unchanged. The Figure S12B caption now
+three PA species". The definition is unchanged. The Figure S12C caption now
 says what its dots mark: "Dots mark a signed route to all three PA species."
 
 
@@ -142,7 +142,7 @@ PA(16:0_18:2) scores 0.491 and returns at primary 0.50. That folder's
 cause is the 24 observations no longer mapped, not duplication as such.
 
 Panels from the refit were promoted on 22 December 2026: `results/figure_panels`
-and `results/current` hold its S12A, S12B and Table S17. The manuscript legends
+and `results/current` hold its S12A, S12C and Table S17. The manuscript legends
 and Results text (which described the three-PA route), the assembled Figure S12
 and the S9A Cytoscape relayout are tracked in `../TASKS.md` under **moon-rerun**.
 
@@ -178,7 +178,7 @@ Validation re-extracts the grid and verifies the selected networks and diagram
 sources in memory. The render publishes to a fresh destination.
 
 - Section 03's `panels/FigureS12A.pdf` and
-  `panels/FigureS12B.pdf`.
+  `panels/FigureS12C.pdf`.
 - `source_data/FigureS12A_{nodes,edges,fitted_paths,source_audit,knockdown_designs}.csv`.
 - `supplementary_tables/TableS17.csv` and `TableS17_node_membership.csv`.
 - `run_manifest.json`, `input_sha256.csv` and `sessionInfo.txt` at the run root.

@@ -87,7 +87,7 @@ See the [Workflow 17 plan](docs/workflow_plans/17_expanded_marker_zonation_updat
 | In-vivo Cyp2c38 validation | `11_cyp2c38_in_vivo_validation.R` | `results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/` |
 | Standalone diet figures | Workflow 14 `--models-only` → 15 `--models-only` → 16 | Section 06 under `results/current/` |
 | FCG gonad × chromosome | [Workflow 18](docs/workflow_plans/18_fcg_gonad_chromosome.md) | Figures S1H and S4A and Table S4 in a fresh run |
-| Factor 1 MOON manuscript replay | [Saved expanded TF-to-lipid fits](docs/workflow_plans/moon_factor1_manuscript_panels.md) | Figures S12A and S12B and Table S17 in a fresh run |
+| Factor 1 MOON manuscript replay | [Saved expanded TF-to-lipid fits](docs/workflow_plans/moon_factor1_manuscript_panels.md) | Figures S12A and S12C and Table S17 in a fresh run |
 | Nucleus QC, follow-up cohorts, local assays and published lipidomics | [Workflow 19](docs/workflow_plans/19_manuscript_cohort_panels.md) | FCG zonation, GDX replacement, CF453 QC, P14, human snRNA-seq and assay panels, plus S2A, 1J–L, S2F and Tables S3a–b from the published lipidomes |
 
 Entries are under `scripts/workflows/`. The [workflow plans](docs/workflow_plans/) describe inputs, contrasts, units, outputs and limitations. Raw sci-RNA-seq preprocessing (00) needs external inputs; Xenium (10) downloads its six input files from BioImage Archive S-BIAD3448. Workflow04 requires MOFA2 and supports `--reuse-models-only` to require the retained model set before any writes. Its default mode can train when caches are missing. Workflows01–04,06 and08 have fixed output paths. Use the parallel replay to run them in a fresh destination. The committed whole-cell CSVs allow downstream analyses to start at 02. Workflow01 re-export requires the local whole-cell FCG/GDX pseudobulks.
@@ -108,8 +108,8 @@ Workflow 19's local assay replay links the original RNA-seq, sorted-cell
 lipidomics and KO proteomics data to the canon panels and supplementary
 tables. [Local assay replay](PIPELINE.md#local-assay-panel-replay)
 
-The December phenotype, siRNA and sorting replays produce Figures S11D,
-S10D and S16D and the current Table S19. Figure 5B, the whole-section RNA FISH
+The December phenotype, siRNA and sorting replays produce Figures S11C,
+S10B and S16D and the current Table S19. Figure 5B, the whole-section RNA FISH
 zonation of sham-operated and gonadectomised livers, is produced by
 [Workflow 23](docs/workflow_plans/23_gdx_rna_fish_zonation.md). The MALDI-MSI
 panels (Figure 5H–J, S15 and S16A–C) and Table S26 are produced by

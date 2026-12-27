@@ -543,7 +543,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_le50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_gt50_min20.csv"
       ],
-      "note": "The fitted roster has 13 donors aged ≤50 and 22 aged >50. The current 05 reference supplies 2I. The whole-hepatocyte 02 reference supplies 2J–K. The workflow plan records the November 2I p-value discrepancy."
+      "note": "The fitted roster has 13 donors aged ≤50 and 22 aged >50. The current 05 reference supplies 2J. The whole-hepatocyte 02 reference supplies 2I and 2K. The workflow plan records the November 2J p-value discrepancy."
     },
     {
       "refs": [
@@ -666,7 +666,7 @@
         "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/chain_axis_replication_fcg_vs_cf453.csv"
       ],
-      "note": "Added 24 December 2026 when James split Figure 3E in two: \"please split E into E+F and renumber everything accordingly\", and redrawn on 25 December 2026 from one species to the whole applied ladder (James: \"3F changed to show abundance of all the Cers and not just one, one trace per lipid species connecting control and +Cer\", then \"sorry i wasnt clear, i meant all the Cers that I treated cells with\"). Four ceramides were applied in the CSB335 primary-hepatocyte treatment - Cer(18:1;O2/16:0), Cer(18:1;O2/18:0), Cer(18:1;O2/22:0) and Cer(18:1;O2/24:1) - so the panel carries four traces, each running from the four vehicle wells to the four wells of that ceramide's own arm, with the line joining the two group means and each trace sitting on a band of its own 95% confidence interval. The 32 wells are summarised by those bands rather than drawn as points, from the evening of 25 December 2026 (James: \"for 3F instead of individual replicates can you pls show error bands behind the traces\"); every well is still read and is still written to the panel's source data, now beside the interval of its group. The band is the t(3) 95% confidence interval of the group mean on the raw percentage scale, so it is centred on the mean the trace is drawn through. Mean +/- SEM and mean +/- SD were drawn at print size first and rejected: the wells agree so closely that the SEM band runs from 0.07 to 0.57 mm half-height on the 34.17 mm axis (0.08 to 0.61 mm as measured at the time, on the 36.3 mm axis of the page before the slot redraw), thinner at four of its eight ends than the 0.25 mm trace that covers it, and SD describes the scatter of four wells rather than how well the mean is pinned down. The confidence band is visible at every end and is the mark the rest of the paper uses for uncertainty; the only contact anywhere is between C16 and C18 at the treated end, whose traces stay 1.67 mm apart. Each band is a flat 30% tint of its trace colour rather than that colour at 30% alpha, so nothing darkens where two bands touch and the PDF carries no transparency group into Illustrator, and all four are laid down before any trace. It therefore says two things where the box pair said one: every rung of the ladder was delivered, and the one that acted was not the one delivered hardest. C18:0 went in at 39.8-fold against C22:0's 23.8-fold (C16:0 5.2-fold, C24:1 6.2-fold) and changed no gene at BH 0.05, where C22:0 changed 1,726. The y axis is abundance as a percentage of the measured lipid signal on a log scale, and from 25 December 2026 its title says both in plain words - \"Cer abundance / % of lipid signal (log scale)\" over two lines, in the manner of the first submission's Figures 1C and 2D (James: \"please change the Y axis of 3F to something understandable - is it log scale? also %? simpler pls\"). It read \"% of TIC\" until then, which is jargon, and nothing on the panel announced that the spacing was logarithmic, so the height a trace climbed could not be read. \"log scale\" rather than \"log10\" because the numbers at the ticks are percentages and not logarithms; \"lipid signal\" rather than \"lipids\" because the intake is TIC-normalised intensity, which is a species' share of the measured signal and only approximately its share of the lipid by amount. Plotting the fold change over vehicle instead - the simplest axis of all, every trace starting at 1 - was drawn and rejected: it collapses the control end of all four traces onto one point, so the error bands exist at one end only and the vehicle's own spread disappears; it lands C16:0 (5.2-fold) on top of C24:1 (6.2-fold) where abundance separates them; and it throws away where each ceramide starts, which is how the panel shows C18:0 climbing furthest from the lowest base. Abundance is what James asked for, so the panel plots the measurement and not a fold change, but it cannot be linear: the vehicle levels run from 0.063% to 0.96% of the TIC and the loaded C22:0 reaches 9.2%, so a linear axis presses all four controls into the bottom tenth of the page, and because it encodes the difference rather than the ratio it inverts the panel's point - C22:0 would have much the steepest trace and C18:0 much the shallowest, where the delivery ran the other way. On a log axis the height a trace climbs is its fold change, so C18:0 is visibly the steepest and the panel can be read without a number on it. Per cent rather than Figure S11C's ppm of the same delivery because \"100,000\" under the top tick is 22 pt of an 85 pt page at 6.4 pt type and leaves the two x-axis labels overlapping, where the same numbers as per cent read \"0.1\", \"1\" and \"10\" and cost 7.5 pt. This supersedes \"pls can you format F exactly as in E\" of the same day, which was asked of a box panel drawn beside Figure 3E's box panel; the chart type has changed under it. Colour is each N-acyl chain's own sex bias in the FCG liver lipidome (James: \"with black axis title and lines blue/red according to sex bias\"), read from the saved chain axis and drawn in the paper's gonadal palette and no other colour: C22:0 blue because its chain is male-biased (median moderated t +4.93 over 23 species), C16:0, C18:0 and C24:1 red because theirs are female-biased (-7.21 over 14, -16.34 over 7, -3.92 over 43). The colour is taken from the sign of that saved median and never from the chain's name, and the panel asserts that exactly one of the four applied chains is male-biased, so a change in the lipidome fails loudly instead of silently recolouring the figure. The single blue trace is the arm that changed 1,726 genes; the steepest red one is C18:0, the most female-biased chain, delivered hardest and inert. The four coloured chain labels are the whole key, in the paper's manner - coloured words, no legend box - and the only text inside the panel; the axis title and the tick labels are black. Nothing is refitted: the values come from the deduplicated Workflow 49 intake of the delivery, the sample sheet, the saved Workflow 07 uptake table and the saved chain axis, and each trace's fold change is checked against the saved blocked limma even though no number is drawn. Together with Figure 4E it says that each perturbation of Figure 4D landed: the knockdown took the transcript down and the applied ceramides went in. Drawn at the size of the slot it occupies since the evening of 25 December 2026: FCGL_Fig3.ai scaled this link to 94.8628% (results/figure_panels/main_figure_layout.csv), which printed its 7 pt type at 6.64 pt and broke James's rule of the same day, \"the key is to have >7pt font and sufficient white space between panels\". The slot is 98 x 119 pt at 94.8628% = 92.9655 x 112.8867 pt, and the page is that to the nearest whole point, 93 x 113 pt (32.81 x 39.87 mm), because cairo_pdf writes a whole number of points; the 0.0345 pt of width and 0.1133 pt of height left over are a fifth of a printer's dot. The panel's printed footprint on the artboard is unchanged, 93 pt against the 92.97 pt the scaled link gave it; what changes is what that footprint is spent on. Type, line weights and the label margin are unchanged on the page, so the panel is set in the same 7 and 8 pt it always was and now prints at those sizes rather than at 6.64 and 7.59 pt - the type gains 5.4% in print and the plot area gives up the same 5.1% to pay for it. Most of the morning's extra width survives: the page is 5.1% narrower than the 34.6 mm it was first drawn at (James: \"can you pls make 3F 15% wider\") and still 9.4% wider than the 30 mm page of 18 December 2026. LOADING_PLOT_HEIGHT_MM, which sizes the gap between the four chain labels in data units, follows the page down from 36.3 to 34.17 mm. The page size changed, so the link has to be re-placed once at 100%."
+      "note": "Added 24 December 2026 when James split Figure 3E in two: \"please split E into E+F and renumber everything accordingly\", and redrawn on 25 December 2026 from one species to the whole applied ladder (James: \"3F changed to show abundance of all the Cers and not just one, one trace per lipid species connecting control and +Cer\", then \"sorry i wasnt clear, i meant all the Cers that I treated cells with\"). Four ceramides were applied in the CSB335 primary-hepatocyte treatment - Cer(18:1;O2/16:0), Cer(18:1;O2/18:0), Cer(18:1;O2/22:0) and Cer(18:1;O2/24:1) - so the panel carries four traces, each running from the four vehicle wells to the four wells of that ceramide's own arm, with the line joining the two group means and each trace sitting on a band of its own 95% confidence interval. The 32 wells are summarised by those bands rather than drawn as points, from the evening of 25 December 2026 (James: \"for 3F instead of individual replicates can you pls show error bands behind the traces\"); every well is still read and is still written to the panel's source data, now beside the interval of its group. The band is the t(3) 95% confidence interval of the group mean on the raw percentage scale, so it is centred on the mean the trace is drawn through. Mean +/- SEM and mean +/- SD were drawn at print size first and rejected: the wells agree so closely that the SEM band runs from 0.07 to 0.57 mm half-height on the 34.17 mm axis (0.08 to 0.61 mm as measured at the time, on the 36.3 mm axis of the page before the slot redraw), thinner at four of its eight ends than the 0.25 mm trace that covers it, and SD describes the scatter of four wells rather than how well the mean is pinned down. The confidence band is visible at every end and is the mark the rest of the paper uses for uncertainty; the only contact anywhere is between C16 and C18 at the treated end, whose traces stay 1.67 mm apart. Each band is a flat 30% tint of its trace colour rather than that colour at 30% alpha, so nothing darkens where two bands touch and the PDF carries no transparency group into Illustrator, and all four are laid down before any trace. It therefore says two things where the box pair said one: every rung of the ladder was delivered, and the one that acted was not the one delivered hardest. C18:0 went in at 39.8-fold against C22:0's 23.8-fold (C16:0 5.2-fold, C24:1 6.2-fold) and changed no gene at BH 0.05, where C22:0 changed 1,726. The y axis is abundance as a percentage of the measured lipid signal on a log scale, and from 25 December 2026 its title says both in plain words - \"Cer abundance / % of lipid signal (log scale)\" over two lines, in the manner of the first submission's Figures 1C and 2D (James: \"please change the Y axis of 3F to something understandable - is it log scale? also %? simpler pls\"). It read \"% of TIC\" until then, which is jargon, and nothing on the panel announced that the spacing was logarithmic, so the height a trace climbed could not be read. \"log scale\" rather than \"log10\" because the numbers at the ticks are percentages and not logarithms; \"lipid signal\" rather than \"lipids\" because the intake is TIC-normalised intensity, which is a species' share of the measured signal and only approximately its share of the lipid by amount. Plotting the fold change over vehicle instead - the simplest axis of all, every trace starting at 1 - was drawn and rejected: it collapses the control end of all four traces onto one point, so the error bands exist at one end only and the vehicle's own spread disappears; it lands C16:0 (5.2-fold) on top of C24:1 (6.2-fold) where abundance separates them; and it throws away where each ceramide starts, which is how the panel shows C18:0 climbing furthest from the lowest base. Abundance is what James asked for, so the panel plots the measurement and not a fold change, but it cannot be linear: the vehicle levels run from 0.063% to 0.96% of the TIC and the loaded C22:0 reaches 9.2%, so a linear axis presses all four controls into the bottom tenth of the page, and because it encodes the difference rather than the ratio it inverts the panel's point - C22:0 would have much the steepest trace and C18:0 much the shallowest, where the delivery ran the other way. On a log axis the height a trace climbs is its fold change, so C18:0 is visibly the steepest and the panel can be read without a number on it. Per cent rather than Figure S11D's ppm of the same delivery because \"100,000\" under the top tick is 22 pt of an 85 pt page at 6.4 pt type and leaves the two x-axis labels overlapping, where the same numbers as per cent read \"0.1\", \"1\" and \"10\" and cost 7.5 pt. This supersedes \"pls can you format F exactly as in E\" of the same day, which was asked of a box panel drawn beside Figure 3E's box panel; the chart type has changed under it. Colour is each N-acyl chain's own sex bias in the FCG liver lipidome (James: \"with black axis title and lines blue/red according to sex bias\"), read from the saved chain axis and drawn in the paper's gonadal palette and no other colour: C22:0 blue because its chain is male-biased (median moderated t +4.93 over 23 species), C16:0, C18:0 and C24:1 red because theirs are female-biased (-7.21 over 14, -16.34 over 7, -3.92 over 43). The colour is taken from the sign of that saved median and never from the chain's name, and the panel asserts that exactly one of the four applied chains is male-biased, so a change in the lipidome fails loudly instead of silently recolouring the figure. The single blue trace is the arm that changed 1,726 genes; the steepest red one is C18:0, the most female-biased chain, delivered hardest and inert. The four coloured chain labels are the whole key, in the paper's manner - coloured words, no legend box - and the only text inside the panel; the axis title and the tick labels are black. Nothing is refitted: the values come from the deduplicated Workflow 49 intake of the delivery, the sample sheet, the saved Workflow 07 uptake table and the saved chain axis, and each trace's fold change is checked against the saved blocked limma even though no number is drawn. Together with Figure 4E it says that each perturbation of Figure 4D landed: the knockdown took the transcript down and the applied ceramides went in. Drawn at the size of the slot it occupies since the evening of 25 December 2026: FCGL_Fig3.ai scaled this link to 94.8628% (results/figure_panels/main_figure_layout.csv), which printed its 7 pt type at 6.64 pt and broke James's rule of the same day, \"the key is to have >7pt font and sufficient white space between panels\". The slot is 98 x 119 pt at 94.8628% = 92.9655 x 112.8867 pt, and the page is that to the nearest whole point, 93 x 113 pt (32.81 x 39.87 mm), because cairo_pdf writes a whole number of points; the 0.0345 pt of width and 0.1133 pt of height left over are a fifth of a printer's dot. The panel's printed footprint on the artboard is unchanged, 93 pt against the 92.97 pt the scaled link gave it; what changes is what that footprint is spent on. Type, line weights and the label margin are unchanged on the page, so the panel is set in the same 7 and 8 pt it always was and now prints at those sizes rather than at 6.64 and 7.59 pt - the type gains 5.4% in print and the plot area gives up the same 5.1% to pay for it. Most of the morning's extra width survives: the page is 5.1% narrower than the 34.6 mm it was first drawn at (James: \"can you pls make 3F 15% wider\") and still 9.4% wider than the 30 mm page of 18 December 2026. LOADING_PLOT_HEIGHT_MM, which sizes the gap between the four chain labels in data units, follows the page down from 36.3 to 34.17 mm. The page size changed, so the link has to be re-placed once at 100%."
     },
     {
       "refs": [
@@ -2070,7 +2070,7 @@
     {
       "refs": [
         "Fig3B",
-        "FigS7B"
+        "FigS7A"
       ],
       "sections": [
         "03",
@@ -2093,7 +2093,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/enzyme_gonadectomy_reversal.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/enzyme_hepatocyte_expression.csv"
       ],
-      "note": "Workflow 26 fits FCG and GDX hepatocytes with limma-voom on the counts-only cell-type exports: 89 of 97 enzymes expressed, 26 sex-biased (29.2%) against 29.0% of expressed genes (OR 1.01), gonadectomy reversal r = -0.86, 53 of 89 highest in hepatocytes. The canonical panels use the verified Table S15 expression fit. The two-sided Fisher test compares 26/89 eligible enzymes with 3,979/13,738 other tested genes. Drawn by scripts/reports/sphingolipid_chain_length_panels.R: the gonadectomy scatter into Figure 3B at 254 x 199 pt, and the substrate-group survey into Figure S7B at 180 x 199 pt, where it stands beside the hepatocyte expression of the same enzyme panel. Figure 3B was widened from 183 to 259 pt that evening, taking the width the design schematic gave up when it was drawn as a column; the values are untouched and the nine names were placed again in the wider page, where only one still needs a leader. The enzyme names are placed by measurement rather than by ggrepel and the placement is asserted to touch no marker and no other name; the fits, the points and the source tables are Workflow 26's and are unchanged.",
+      "note": "Workflow 26 fits FCG and GDX hepatocytes with limma-voom on the counts-only cell-type exports: 89 of 97 enzymes expressed, 26 sex-biased (29.2%) against 29.0% of expressed genes (OR 1.01), gonadectomy reversal r = -0.86, 53 of 89 highest in hepatocytes. The canonical panels use the verified Table S15 expression fit. The two-sided Fisher test compares 26/89 eligible enzymes with 3,979/13,738 other tested genes. Drawn by scripts/reports/sphingolipid_chain_length_panels.R: the gonadectomy scatter into Figure 3B at 254 x 199 pt, and the substrate-group survey into Figure S7A at 180 x 199 pt, where it stands beside the hepatocyte expression of the same enzyme panel. Figure 3B was widened from 183 to 259 pt that evening, taking the width the design schematic gave up when it was drawn as a column; the values are untouched and the nine names were placed again in the wider page, where only one still needs a leader. The enzyme names are placed by measurement rather than by ggrepel and the placement is asserted to touch no marker and no other name; the fits, the points and the source tables are Workflow 26's and are unchanged.",
       "producer": "sphingolipid_chain_length_panels"
     },
     {
@@ -2204,7 +2204,7 @@
     },
     {
       "refs": [
-        "FigS7A"
+        "FigS7B"
       ],
       "sections": [
         "03",
@@ -2389,7 +2389,7 @@
     },
     {
       "refs": [
-        "FigS10B"
+        "FigS10D"
       ],
       "sections": [
         "03"
@@ -2403,8 +2403,8 @@
       "assets": [
         "scripts/reports/csb336_figure_s10b.R",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/tf_knockdown_csb336/csb336_lipid_effects.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/tf_knockdown_csb336/FigureS10B_source_data.csv",
-        "results/figure_panels/FigureS10/FigureS10B.pdf"
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/tf_knockdown_csb336/FigureS10D_source_data.csv",
+        "results/figure_panels/FigureS10/FigureS10D.pdf"
       ],
       "note": "Median log2 change against control and number of lipids at FDR < 0.05 per class and arm, over 803 lipids (scripts/reports/csb336_lipidomics_fit.R). The arms share a large transfection response, so the panel does not show arm-specific effects; csb336_prespecified_readouts.csv holds those tests.",
       "producer": "07"
@@ -2428,11 +2428,11 @@
         "data/RNA/primary_hepatocytes/salmon/coldata_JC_20261113.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv"
       ],
-      "note": "One CSB336 fit supplies the knockdown efficiencies in Figure S10D and Table S19 and the two cross-target contrasts, Pld2 after Pld1 and Ptgs2 after Pla2g4a, and control-normalised expression values. Pld1 after Rxra and after Cebpb is in Figure S12C."
+      "note": "One CSB336 fit supplies the knockdown efficiencies in Figure S10B and Table S19 and the two cross-target contrasts, Pld2 after Pld1 and Ptgs2 after Pla2g4a, and control-normalised expression values. Pld1 after Rxra and after Cebpb is in Figure S12B."
     },
     {
       "refs": [
-        "FigS10D"
+        "FigS10B"
       ],
       "sections": [
         "03"
@@ -2508,7 +2508,7 @@
     },
     {
       "refs": [
-        "FigS11C"
+        "FigS11D"
       ],
       "sections": [
         "03"
@@ -2521,14 +2521,14 @@
       ],
       "assets": [
         "scripts/reports/lps_uptake_panel.R",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/FigureS11C_lps_per_replicate.csv",
-        "results/figure_panels/FigureS11/FigureS11C.pdf"
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/FigureS11D_lps_per_replicate.csv",
+        "results/figure_panels/FigureS11/FigureS11D.pdf"
       ],
       "note": "Drawn from the CSB335 lipid-treatment intensities. The LPS 18:0* annotation is tentative (the facility's asterisk). Higher in the LPS arm in 3 of 4 replicate sets, 1.26-fold, FDR 0.66."
     },
     {
       "refs": [
-        "FigS11D"
+        "FigS11C"
       ],
       "sections": [
         "03"
@@ -2573,7 +2573,7 @@
     },
     {
       "refs": [
-        "FigS12B"
+        "FigS12C"
       ],
       "sections": [
         "03"
@@ -2597,7 +2597,7 @@
     },
     {
       "refs": [
-        "FigS12C"
+        "FigS12B"
       ],
       "sections": [
         "03"
@@ -3037,7 +3037,7 @@
     },
     {
       "refs": [
-        "FigS17B"
+        "FigS17C"
       ],
       "sections": [
         "05",
@@ -3057,7 +3057,7 @@
     },
     {
       "refs": [
-        "FigS17C"
+        "FigS17D"
       ],
       "sections": [
         "05"
@@ -3076,7 +3076,7 @@
     },
     {
       "refs": [
-        "FigS17D"
+        "FigS17E"
       ],
       "sections": [
         "03"
@@ -3098,14 +3098,14 @@
         "data/RNA/primary_hepatocytes/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv",
         "data/RNA/sorted_hepatocytes/tfn29/salmon.merged.gene_counts_length_scaled.tsv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/cell_health_gene_set_scores.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/FigureS17D_points.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/FigureS17E_points.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/cell_death_marker_genes.csv"
       ],
-      "note": "Added 25 December 2026, at James's request: \"can you please check all our in vitro experiments for an apoptotic/cell death signature, as an additional key supp panel next to the zonation markers - i often get asked about how happy the heps are in vitro after 2.5 days.\" It sits beside Figure S17C, the zonation-marker dot plot, and copies its encoding - one dot per cell, no axis lines, no ticks - so the two read as a pair. The manuscript already said of one arm, the C22:0 ceramide of CSB335, that it remodels the transcriptome without inducing an apoptotic signature (Figure S11B); this panel asks the same question of all 33 arms of all six primary-hepatocyte experiments. The upper block is each arm against its own control (Neg2 for the siRNA rounds, vehicle for the lipid treatments), replicate set blocked, limma-voom, then fgsea on the moderated t statistic: the scoring Figure S11B already uses, msigdbr Mus musculus hallmark collection H with fgsea, and one Reactome set for necroptosis, which hallmark has no equivalent for. The full 54-set result for every arm is in cell_health_gene_set_scores.csv, so the five programmes drawn are a display choice and not a search. The lower block is the absolute question James is actually asked: the control wells of the three salmon-quantified experiments against freshly isolated, magnetically sorted hepatocytes (TFN29). That contrast is sound in assay and annotation and in nothing else - the four count matrices come off the same nf-core/rnaseq (star_salmon) pipeline and their gene_id and gene_name columns share one MD5 over the same 56,941 rows, but the animals and the batch differ - so it is read as direction and order of magnitude, never as a calibrated effect size, and only the five female TFN29 donors are used because every cultured well is female. The March and April transfection rounds are deliberately not in the lower block: their matrices come from a different annotation build and a different counting route, and a culture-versus-liver fold change across that join would measure the pipeline as much as the biology. A transcriptome is not a viability assay - it cannot count cells that have already lysed, and it measures no caspase activity, membrane integrity or ATP - so the panel claims the programmes and not the cells. Colour: red and blue are female and male in this paper and this is not a sex contrast, so the diverging scale is Okabe-Ito bluish green to orange; it saturates at +-2, as Figure S11A's heatmap saturates its log2 fold changes, and the three cells of 180 beyond it are written out to FigureS17D_saturated_cells.csv. 92 x 138 mm, first-submission style (msp_theme, Arial, 7 pt throughout, 0.2 pt axes, no boxed strips)."
+      "note": "Added 25 December 2026, at James's request: \"can you please check all our in vitro experiments for an apoptotic/cell death signature, as an additional key supp panel next to the zonation markers - i often get asked about how happy the heps are in vitro after 2.5 days.\" It sits beside Figure S17D, the zonation-marker dot plot, and copies its encoding - one dot per cell, no axis lines, no ticks - so the two read as a pair. The manuscript already said of one arm, the C22:0 ceramide of CSB335, that it remodels the transcriptome without inducing an apoptotic signature (Figure S11B); this panel asks the same question of all 33 arms of all six primary-hepatocyte experiments. The upper block is each arm against its own control (Neg2 for the siRNA rounds, vehicle for the lipid treatments), replicate set blocked, limma-voom, then fgsea on the moderated t statistic: the scoring Figure S11B already uses, msigdbr Mus musculus hallmark collection H with fgsea, and one Reactome set for necroptosis, which hallmark has no equivalent for. The full 54-set result for every arm is in cell_health_gene_set_scores.csv, so the five programmes drawn are a display choice and not a search. The lower block is the absolute question James is actually asked: the control wells of the three salmon-quantified experiments against freshly isolated, magnetically sorted hepatocytes (TFN29). That contrast is sound in assay and annotation and in nothing else - the four count matrices come off the same nf-core/rnaseq (star_salmon) pipeline and their gene_id and gene_name columns share one MD5 over the same 56,941 rows, but the animals and the batch differ - so it is read as direction and order of magnitude, never as a calibrated effect size, and only the five female TFN29 donors are used because every cultured well is female. The March and April transfection rounds are deliberately not in the lower block: their matrices come from a different annotation build and a different counting route, and a culture-versus-liver fold change across that join would measure the pipeline as much as the biology. A transcriptome is not a viability assay - it cannot count cells that have already lysed, and it measures no caspase activity, membrane integrity or ATP - so the panel claims the programmes and not the cells. Colour: red and blue are female and male in this paper and this is not a sex contrast, so the diverging scale is Okabe-Ito bluish green to orange; it saturates at +-2, as Figure S11A's heatmap saturates its log2 fold changes, and the three cells of 180 beyond it are written out to FigureS17E_saturated_cells.csv. 92 x 138 mm, first-submission style (msp_theme, Arial, 7 pt throughout, 0.2 pt axes, no boxed strips)."
     },
     {
       "refs": [
-        "FigS17E"
+        "FigS17B"
       ],
       "sections": [
         "05"
@@ -3490,7 +3490,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_fit_audit.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_age_comparison.csv"
       ],
-      "note": "Tracked Table S14 comes from Workflow 19 --cohort=human with limma 3.68.5, re-exported on 24 December 2026 from the current code: 505/855 (59.1%, p = 1.3e-7, ≤50 y) and 485/845 (>50 y), the values the canonical panel prints. TableS14_age_comparison.csv holds the exact McNemar test between age groups shown in Fig. 2I (845 genes mouse-biased in both runs; 185 agree only in ≤50 y, 168 only in >50 y; p = 0.39). The 12 December export of the same table read 508/855 (p = 4.1e-8), 484/845 and p = 0.29; it used the same package set but predates the voom adaptive.span pin of d5b2dae9, so the code and not the limma version moved it. The public metadata roster has 36 eligible donors. The fitted roster has 35 after Liver-9 failed nucleus QC. The donor ledger and matched t-statistics trace both mouse reference analyses."
+      "note": "Tracked Table S14 comes from Workflow 19 --cohort=human with limma 3.68.5, re-exported on 24 December 2026 from the current code: 505/855 (59.1%, p = 1.3e-7, ≤50 y) and 485/845 (>50 y), the values the canonical panel prints. TableS14_age_comparison.csv holds the exact McNemar test between age groups shown in Fig. 2J (845 genes mouse-biased in both runs; 185 agree only in ≤50 y, 168 only in >50 y; p = 0.39). The 12 December export of the same table read 508/855 (p = 4.1e-8), 484/845 and p = 0.29; it used the same package set but predates the voom adaptive.span pin of d5b2dae9, so the code and not the limma version moved it. The public metadata roster has 36 eligible donors. The fitted roster has 35 after Liver-9 failed nucleus QC. The donor ledger and matched t-statistics trace both mouse reference analyses."
     },
     {
       "refs": [
@@ -3522,8 +3522,8 @@
           "replay_file": "TableS15_enzyme_panel",
           "panels": [
             "Fig3B",
-            "FigS7A",
-            "FigS7B"
+            "FigS7B",
+            "FigS7A"
           ]
         },
         "TableS15b": {
@@ -3589,7 +3589,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS17_node_membership.csv"
       ],
-      "note": "Methods source table for S12B. Covers all 330 valid pairs and provides the node membership, Jaccard and signed route status in route_retained_all_three_PA (called signed_route_retained before 24 December 2026; the definition is unchanged, and FALSE means \"not to all three PA species\", not \"route absent\"). TableS17.csv is the 22 December 2026 render of the deduplicated refit (cosmosR b2ed195): the signed route to all three PA species is retained in 18 pairs and in neither network at 0.75/0.75; those two networks have the same 16 nodes (Jaccard 1)."
+      "note": "Methods source table for S12C. Covers all 330 valid pairs and provides the node membership, Jaccard and signed route status in route_retained_all_three_PA (called signed_route_retained before 24 December 2026; the definition is unchanged, and FALSE means \"not to all three PA species\", not \"route absent\"). TableS17.csv is the 22 December 2026 render of the deduplicated refit (cosmosR b2ed195): the signed route to all three PA species is retained in 18 pairs and in neither network at 0.75/0.75; those two networks have the same 16 nodes (Jaccard 1)."
     },
     {
       "refs": [
@@ -3892,7 +3892,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/lipids_changed_per_treatment.csv"
       ],
-      "note": "Workflow 07 --lipid-treatment-only fits the CSB335 lipid-treatment lipidomics (28 wells, four replicate sets; 700 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block, each arm against vehicle. The five ceramide and sphingomyelin applied species rise 5.2- to 39.8-fold (all q < 0.001); LPS(18:0) is carried only as the tentative negative-mode annotation LPS 18:0* (no MS/MS, low signal), rises 1.26-fold (q = 0.66) and no lipid changes in that arm (lowest q = 0.41), so uptake is not confirmed (Figure S11C). The paired RNA is Table S21."
+      "note": "Workflow 07 --lipid-treatment-only fits the CSB335 lipid-treatment lipidomics (28 wells, four replicate sets; 700 lipids after the FCG merge rules) with limma on log2 TIC and the replicate-set block, each arm against vehicle. The five ceramide and sphingomyelin applied species rise 5.2- to 39.8-fold (all q < 0.001); LPS(18:0) is carried only as the tentative negative-mode annotation LPS 18:0* (no MS/MS, low signal), rises 1.26-fold (q = 0.66) and no lipid changes in that arm (lowest q = 0.41), so uptake is not confirmed (Figure S11D). The paired RNA is Table S21."
     },
     {
       "refs": [
@@ -4282,7 +4282,7 @@
         "04",
         "05"
       ],
-      "role": "Xenium tables rebuilt from the public BioImage Archive deposit S-BIAD3448 and checked against the retained assay exports. The tissue images (Figures 2G, 5E, 5F, S13C, S13D, S17B) are Xenium Explorer exports placed by script."
+      "role": "Xenium tables rebuilt from the public BioImage Archive deposit S-BIAD3448 and checked against the retained assay exports. The tissue images (Figures 2G, 5E, 5F, S13C, S13D, S17C) are Xenium Explorer exports placed by script."
     },
     {
       "workflows": [
@@ -4621,32 +4621,32 @@
       "05b": "e49c061b8cf9041219bda85e72dbdb1f70d266b7e2475b62667da115d953be9a",
       "05c": "1739cea32c99cd68c158f5e6ed0d9963ca49fdb10d3309c9a61a4ddb30471229",
       "06": "688028fd9d479d95b2c49adf11f4fbac05550ae226c974676e970f5e566e51b0",
-      "07": "e09a7aed248c2f7856a72dc9723d344f3e2f2ee428142ae55535a985ea922c6a",
+      "07": "9fe9d5859b81947a5c260b0782873e778610ff60443b657bc7122f4564639de9",
       "07b": "c96eabaefa031c618da64de1bf9595439f47c6e2f493361aeaf8069656427d51",
       "07c": "138aa1aea86b405e9eaeac474ee40978e10d36f3d0f22ce98fc02596539c85c2",
       "08": "0c41fb7939bdee1b4085183bf14aff984a7c8ec99272e15276ebfbe439bf9237",
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
-      "10": "53961cbb70fb59be844951fe3dd1e043c3407dc3fdb8d753e48756c14e15ee00",
+      "10": "3df74b86549429fe6a91e71196494dc7f292fec875ee17c6301314f2d23493ce",
       "11": "10393292c3fc4edb932b2b3e90e6857f38d50d222a4fa9ea9e3067fd934dc6ae",
       "12": "5311c38479bf24ee5e26246da4b8b48b900e13e635337a2b53338cba6040d65b",
       "14": "56909e01997fca175909de46b6d7c80567fde53efac046827407f00fbebfe18d",
-      "15": "4b5e67ced5faf331674cb6dfcab241add7fc722fd52d0c19e2d68bcd68011a5e",
-      "16": "b99508bd4a1a79c87103bfcd9d7dcd61436e0c1f1e3881d5f2ba07ed7b0cb73d",
+      "15": "394dd4fe6acc5d71569c8cdae4ced9219caa917403c83d3ac833f3e7a90b322c",
+      "16": "199f38dd48f9f498a6e21c53d864f89f1df7ed52fec93e3c5a9dbe770c8b0918",
       "17": "9c39fea7b54e4c442ef0ed4ce0bada779e0450514d8837dd38abc5f698c3aee1",
       "18": "f55eb3e3982b3b5513e7b4aaad9c8ccb651ad3228e3443ece3e01e73129529b7",
-      "19": "d832420b1fdee2fc221d45331e133368bce3fd1dcc60c175b9d0e894c5152482",
+      "19": "42577a96aa136a3f9ac7040de0f0da51367eff2c8cdb92f3202853e24abc303c",
       "23": "2b16a5142e2897e7e9ebb1b9b0f35014c538ce8dbd7ea89e4226e6f226e9b735",
       "24": "8a91e7b42036629502cf320c64f1aeda38e731daeb4af15e0f1fbe7b0841e8b0",
       "25": "3232628295c3ee76d5d3d802e4ad6c7859c21879c3ae78c14e37d407e26ab708",
-      "26": "627576f3e11547271b162407fc4421852412f11afdf2fcf40db2a36a5e47914e",
+      "26": "91231ab08706cd9c28bad54efa7b68e6e73af29c06114734835418289ee195f2",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "4252085c5818b0675482b7bcfc11f0451a1d17bb4ffd7f85ab182b100992b2a3",
       "29": "fb563c05eefa2e1c99e5bfff6f8d54f79c349c4eb4e11fcd8ecbd1604ba19d1d",
-      "30": "bc2971e7665700aada57ab470afdae3c1e26751af8c7ae824983bd07d3ea073b",
+      "30": "1ba927bff09a2cbef260ed2df0e7bcbd9da006adb256dbc7886949ad71372c7f",
       "31": "4aaad50ef2125ad52827755c67c493290aedf4474fe1485384e44d4ffe674aee",
       "32": "7e64b8f80cde1d67393af78c04487c30b41fd7113aafad400c5b53f1b9c9f82b",
-      "33": "c76c4cf27f3cad04d6c8078f82a1cb6d77392681ca6b330793aeb4b57c5cec9b",
-      "34": "c7d34ceb3857fb602f2b7b08c09b4ec642a2046b5b3b28a1e3c6e8dc2722f868",
+      "33": "65ee24b8e86ef5eb3ccf15ac067b3004c8d4df15031965806978ca9a4590f377",
+      "34": "9a937860b6c9f48ce905ba9892e07c492a507e1b096ec00013352127e57df0d3",
       "35": "4a8780ebd88c3a283d288fe43ca78aadade54cedda8e69a4617407a4094ae6ff",
       "35b": "72743c98597010306da67ad0e2698ebf1c35cc4c549391af0e5254d1e7044be1",
       "36": "88e3eff2a1f580df69f2256feecb0272d82ad2227499a379b305fc8ca7709ece",
@@ -4671,17 +4671,17 @@
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "053d19c43dcf91c3d3f1d52ca30b48df753108e929c907aa1ba0285674474795",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "f26a21250cbb8ccbed5a6a1222b784d99836a6cc107f191b57c8d2e6423e0a06",
+      "MOON_MANUSCRIPT": "976117c85d4a251603c68b99f40034733d7e73857916fd51625cb02ad5118888",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "ccc4f324b8845460d11d3a0df345a3ebdef4f79fe8fce041b1a514e5f5d2ffd7",
-      "enzyme_knockdown_arm_grid": "70e7b07c48c7205ff5d200e19f3391775715578f98710f083bcc0110ca5e7c2d",
+      "enzyme_knockdown_arm_grid": "25e188a4d8042b2e83568890561695151918fe99b8ddf3864563dbee7365d1fc",
       "enzyme_knockdown_class_survey": "523ebcff478fc56a098cbc5e89dfa832ee1232339bb6404f1e6a410fb1fe4934",
       "enzyme_knockdown_design_schematic": "6c3759675f6710c5035a12e4fad000561fcf4b4847f185f483eba3c0009169ac",
-      "enzyme_panel_zonation": "bdad63aedde685caa047d38adeea36063c9551ce42d94a82e2d27040cd868cf5",
+      "enzyme_panel_zonation": "53756938b51fd5de22c388c70c9f4f1c23b325b30c13b21d8f20de623bea9b0b",
       "saved_manuscript_panels": "1d9a58ac4a9062e41546c702468b1a075af02dd5513bbf495926b4fc8a7f7112",
-      "spatial_sorting_design_schematic": "eef8d4006f3dd2fcc02154963fb6093755720b5b5d46d477a43e1960cf49a1dc",
-      "sphingolipid_chain_length_panels": "993c88d8b69d8bdf1aa445391a743a8a6cf3a5c6fdc0984601bff87686ce7034"
+      "spatial_sorting_design_schematic": "3ca9f913afccfbce44fc6519d5c06ccda1b4110c90d05572a457c20342921c43",
+      "sphingolipid_chain_length_panels": "79bde10b7ce8e0c5b2feee16211ade4c3c85ac09a2069da67ee7b83621d7d1ea"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4692,20 +4692,20 @@
       "data/proteomics/cyp2c38ko": "80274dd290233cca1477270e4a2261e461ab89482e39592182043a5d51c8ed09",
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
       "scripts/config": "9a694f1e8b85aef1564a8b7b2ce2d9a62ce5b69156271641be080eece3838c04",
-      "scripts/core": "0eee7db7e45930fc287bb94a11b6ee984974d465d38a38f1042406be8f72714f",
+      "scripts/core": "3f4688c7210fd374ef2de1152983fe8f16e6dfa665539a3a6d4bd7c23723aeef",
       "scripts/core/maldi_msi": "1a2c1d1c10f6a3e748b6379cd2882f01c6a8b6e3184c60ba9d8c250cfc1ee87d",
       "scripts/core/sorted_hepatocytes": "f4f71b32a98f4d2d470f951f493b8b38c1ae573723488380f8ed9d7dd3f4a35a",
-      "scripts/figures": "a7cabfaef446f6fcd0934dcc552724cbea1e56195744524502e5943393e3b2db",
+      "scripts/figures": "fbb45479b814d61068324c7511cdd3eb30a8373715f2fcd476c6ffd67a46fac7",
       "scripts/figures/assemble": "9b80c26838cce7554ee11d5e6e49f557a185115af473d16b5816884be97cf237",
       "scripts/maintenance": "ad0fb2bec54ecc1184c8fad14d715ce4e39c0badceb0466bb170d962c5994b7f",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "3f287a808a202619bb15c54f07765e55946e51b6101257c5af33447663a02b0f",
-      "scripts/runners": "e315da574cb5e197b29b0ee6b1710d7cb3d93298b413c763fae64541b7234734",
+      "scripts/reports": "a220e019f36f0e8370f24d59d9b2886b082ced749d406eaa720781efe4cd95b5",
+      "scripts/runners": "166697e328524ed2c6627efaa6cb1ae7cf635ee01b225c9c50fd7ec78336b861",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "1ae1216b6aee2837a3325c6b14a2d24bfa145faf8e57fe15ea7580b0d1dbe0cf"
+      "tests": "d907a294d5e48273e935a7444b21969c1dbb95a034eb141c56a6280f3aef3d77"
     }
   }
 }

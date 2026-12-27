@@ -1,4 +1,4 @@
-# Matched-lipid concordance for every siRNA round, for Table S19 and Figure S10D.
+# Matched-lipid concordance for every siRNA round, for Table S19 and Figure S10B.
 #
 # Added 20 December 2026. Before this, Table S19 carried a matched-lipid ULM only
 # for the three 23 April targets that sit in the global (Figure 4) network: every

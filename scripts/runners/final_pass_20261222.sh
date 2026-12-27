@@ -106,10 +106,10 @@ case "$1" in
     go wf36 wf39 wf35; pr wf35 $RC/task01_knockdown_cross_scoring; pr wf36 $RC/task02_shared_transfection_response; pr wf39 $RC/task05_within_sex_correlations
     go wf38 wf35b; pr wf38 $RC/task04_target_expression_gate; pr wf35b $RC/task01_knockdown_cross_scoring
     go wf48; pr wf48 $RC/task48_shared_lipid_axis
-    # Figure S10D, last: it reads Tables S13 and S14, the MOFA networks, fig3fg_matched and task04
+    # Figure S10B, last: it reads Tables S13 and S14, the MOFA networks, fig3fg_matched and task04
     direct wf19_sirna $RS scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna --input=. --output=$X/rerun_wf19_sirna_$T
     Q=$X/rerun_wf19_sirna_$T/03_gonadal_sex_biased_regulatory_circuitry; prom $Q $R3
-    cp $Q/panels/FigureS10D.pdf $FP/FigureS10/ ;;
+    cp $Q/panels/FigureS10B.pdf $FP/FigureS10/ ;;
   qa) go fig6stab; pr fig6stab $R6/cf453_gene_lipid_stability
     direct qa15 $RS tests/qa_cf453_diet_impact.R $X/rerun_wf15_$T/diet_analysis.rds $X/rerun_wf15_$T/QA/independent_actual &
     direct qa16 $RS tests/qa_cf453_diet_rewiring.R $X/rerun_wf16_$T/rewiring_analysis.rds $X/rerun_wf16_$T/QA/independent_actual & wait; ok qa15; ok qa16

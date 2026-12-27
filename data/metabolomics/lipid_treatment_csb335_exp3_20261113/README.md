@@ -9,7 +9,7 @@ Cer(d18:1/16:0), Cer(d18:1/18:0), Cer(d18:1/22:0), Cer(d18:1/24:1(15Z)), the
 dihydrosphingomyelin SM(d18:0/16:0) and LPS(18:0), against vehicle only (VO). The 28 wells
 are four consecutive sets of the seven conditions, vehicle first (wells 1–7, 8–14, 15–21,
 22–28), so every arm appears once per set. Sample IDs are `NN_CSB335_W`, where `W` is the
-well. **CSB335 is not CSB336**: the CSB336 knockdown lipidomics behind Figure S10B is a
+well. **CSB335 is not CSB336**: the CSB336 knockdown lipidomics behind Figure S10D is a
 separate delivery of 21 December 2026, described in
 [`../enzyme_kd_csb336_exp4_20261119/README.md`](../enzyme_kd_csb336_exp4_20261119/README.md).
 

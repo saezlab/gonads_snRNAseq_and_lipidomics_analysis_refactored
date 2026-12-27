@@ -4,7 +4,7 @@ The manuscript ("Gonadal sex shapes a coordinated gene-lipid programme in
 hepatocytes") and the reviewer letter (major point 5; R1.12) score an a priori
 panel of 97 enzymes that set acyl-chain length and saturation. Workflow 26
 produces [Figure 3B](../../results/current_panels.md#fig3b) and
-[Figure S7B](../../results/current_panels.md#figs7b), and the panel
+[Figure S7A](../../results/current_panels.md#figs7a), and the panel
 component of Table S15; the knockdown component of Table S15 is
 [Workflow 07](07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s8c)
 `--enzyme-kd-only`.
@@ -104,11 +104,11 @@ OR 2.84, p = 0.109 on the a priori panel.
 The expanded run is published at
 `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel_expanded/`.
 Figures 3B and 3C and the mediation, chromatin and zonation analyses still read
-the a priori panel; only Figure S7A is drawn from the expanded one.
+the a priori panel; only Figure S7B is drawn from the expanded one.
 
 ## Vulnerabilities and notes for the text
 
-- **Two fits are quoted.** The manuscript's calls and Figure S7B use the voom
+- **Two fits are quoted.** The manuscript's calls and Figure S7A use the voom
   fit. The letter's t-values for named enzymes (Acot3 −10.19, Acot4 −10.94,
   Cers6 −9.61, Elovl1 5.48, Elovl3 8.45, Scd1 2.82, Sgms1 −6.35, Ugcg −5.48) are
   the Workflow 02 scaled-expression fit. On voom these are Acot3 −12.93, Acot4
@@ -146,7 +146,7 @@ The original renders there document the December run.
 `enzyme_sex_bias_by_group` is the grouped plot, which labels nine
 genes; `enzyme_gonadectomy_reversal` labels all 26 FCG-selected genes; `enzyme_hepatocyte_expression` is the
 expression map. Only the last is used for assembly, as the committed
-[Figure S7A](../../results/figure_panels/FigureS7/). That page draws
+[Figure S7B](../../results/figure_panels/FigureS7/). That page draws
 **hepatocyte expression alone**, one tile per gene, and is laid out for the
 number of genes it is given: one row per gene with the name read horizontally,
 and as many columns as the 612 pt supplementary page holds, which makes the

@@ -15,12 +15,12 @@ reproduced. One core, under a minute and 1.6 GB; the analysis reads 50 MB.
 | [Figure 5D](../../results/current_panels.md#fig5d) | Data producer. `Portal_vs_Central` joined with `All_Hepatocytes_Sex` by gene; drawn by the saved-panel renderer. |
 | [Table S13](../../results/current_panels.md#tables13) | Producer. `TableS13_xenium_sex_by_cell_type.xlsx`: female versus male in all hepatocytes and in each cell type, with each gene's panel reason. Its `All_hepatocytes` sheet holds the Results count of 79 of 81 gdg genes. |
 | [Table S25](../../results/current_panels.md#tables25) | Producer. `DGE_hepatocytes_results.xlsx`. |
-| Figures [S13C](../../results/current_panels.md#figs13c), [S13D](../../results/current_panels.md#figs13d) and [S17B](../../results/current_panels.md#figs17b) | Producer. `scripts/core/xenium/xenium_image_panels.py` places Xenium Explorer exports, with computed outlines, zonal calls and scale bars; see [Image panels](#image-panels). The run also reports the within-sex portal-versus-central log fold change of Aox3. |
+| Figures [S13C](../../results/current_panels.md#figs13c), [S13D](../../results/current_panels.md#figs13d) and [S17C](../../results/current_panels.md#figs17c) | Producer. `scripts/core/xenium/xenium_image_panels.py` places Xenium Explorer exports, with computed outlines, zonal calls and scale bars; see [Image panels](#image-panels). The run also reports the within-sex portal-versus-central log fold change of Aox3. |
 | Figures [2G](../../results/current_panels.md#fig2g), [5E](../../results/current_panels.md#fig5e) and [5F](../../results/current_panels.md#fig5f) | Producer. `scripts/core/xenium/xenium_main_figure_panels.py` places the original Xenium Explorer exports at the artwork's coordinates; see [Image panels](#image-panels). The run also reports the within-sex portal-versus-central log fold changes of Cyp2c38 and C9. |
 | Figure 2E | Schematic of the microarray and assay. |
 
 The tissue images were left out by decision on 9 December 2026 and added later from the Xenium
-Explorer exports: S13C, S13D and S17B on 24 December, Figures 2G, 5E and 5F on 25 December 2026.
+Explorer exports: S13C, S13D and S17C on 24 December, Figures 2G, 5E and 5F on 25 December 2026.
 
 ## Data
 
@@ -107,7 +107,7 @@ All under `--output`, which must be new or empty:
 | `02_gonadal_sex_and_hepatocyte_gene_expression/xenium/TableS13_xenium_sex_by_cell_type.xlsx` | Table S13 |
 | `xenium_differential_expression.csv.gz` | Every contrast in one long table, with group sizes |
 | `xenium_cells.csv.gz` | Per cell: merged partner, cell type, core, sex, centroid and summed counts |
-| `xenium_manuscript_statistics.csv` | Cell and nucleus counts and the numbers behind Figures 2F, 5D, 5E–F and S17B |
+| `xenium_manuscript_statistics.csv` | Cell and nucleus counts and the numbers behind Figures 2F, 5D, 5E–F and S17C |
 | `checks/retained_workbooks_vs_rerun.csv` | Sheet-by-sheet comparison with the retained workbooks |
 | `checks/sex_by_core_xist.csv` | Xist in the hepatocytes of each core |
 | `checks/sex_by_core_level_control.csv` | Female versus male hepatocytes with the core as the replicate, beside the cell-level result, for all 100 panel genes; published copy in `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/checks/` |
@@ -132,7 +132,7 @@ packages, and writes nothing.
 
 ## Image panels
 
-Figures S13C, S13D and S17B are drawn apart from the main run, from the files in
+Figures S13C, S13D and S17C are drawn apart from the main run, from the files in
 [`data/Xenium/image_panels/`](../../data/Xenium/image_panels/README.md):
 
 ```bash
@@ -160,7 +160,7 @@ in at 100%. Pixels are never resampled: tiles are crops, and the 4E–F male til
 turns by 155.5 degrees. `--check` stops unless over 99% of the transcripts of each drawn gene lie on a
 dot (all did on 25 December 2026), and counts vessel markers around every outline.
 
-Checked against the transcripts on 24 December 2026: the S13C vein outlines, the S17B colour-scale numbers and the male Aox3 bias. The
+Checked against the transcripts on 24 December 2026: the S13C vein outlines, the S17C colour-scale numbers and the male Aox3 bias. The
 [README](../../data/Xenium/image_panels/README.md#checked-against-the-transcripts-24-december-2026) gives the numbers.
 
 ## Verification (9 December 2026)

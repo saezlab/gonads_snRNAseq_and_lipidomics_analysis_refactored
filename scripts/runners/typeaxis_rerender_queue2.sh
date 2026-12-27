@@ -23,7 +23,7 @@ go wf19_atlas results/runs/typeaxis_atlas_20261221 -- \
 go wf19_plasma results/runs/typeaxis_plasma_20261221 -- \
   $R $W/19_manuscript_cohort_panels.R --cohort=plasma --input=results/runs/beyene_2020 --output=results/runs/typeaxis_plasma_20261221
 go wf19_phenoS17B results/runs/typeaxis_phenoS17B_20261221 -- \
-  $R $W/19_manuscript_cohort_panels.R --cohort=phenotype --input=. --panels=S11D \
+  $R $W/19_manuscript_cohort_panels.R --cohort=phenotype --input=. --panels=S11C \
     --organ-weights=data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv \
     --output=results/runs/typeaxis_phenoS17B_20261221
 go wf07_enzyme_kd results/runs/typeaxis_wf07_enzkd_20261221 -- \

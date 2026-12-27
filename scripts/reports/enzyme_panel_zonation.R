@@ -53,7 +53,7 @@ EPZ_BOUND <- 15
 EPZ_FRAME <- EPZ_BOUND + .8
 EPZ_LAYOUT <- "results/figure_panels/main_figure_layout.csv"
 # The four sex-and-zone classes of Figure 6A-B. The values are HZ_CLASS_COLS in
-# scripts/core/hormone_zonation_panels.R, which draws Figure S17E on the same classes. They are
+# scripts/core/hormone_zonation_panels.R, which draws Figure S17B on the same classes. They are
 # repeated here rather than sourced, and checked against that file at run time so the two pages
 # cannot drift apart. This page writes no key; 6H beside it names the same four colours.
 EPZ_SOURCE_CLASSES <- "scripts/core/hormone_zonation_panels.R"

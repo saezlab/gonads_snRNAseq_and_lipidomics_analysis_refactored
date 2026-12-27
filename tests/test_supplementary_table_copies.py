@@ -72,7 +72,7 @@ class SupplementaryTableCopiesTest(unittest.TestCase):
             "docs/provenance/table_s18_refresh_20261225.md does. " + "; ".join(behind))
 
     def test_table_s30_lists_exactly_the_indexed_panels(self):
-        # Figure S12C was added to the index on 25 December 2026 and Table S30 was not
+        # Figure S12B was added to the index on 25 December 2026 and Table S30 was not
         # regenerated, so its own assertion never ran and the published map lacked the panel.
         index = json.loads((ROOT / "docs/manuscript_index.json").read_text(encoding="utf-8"))
         indexed = {(f"Figure {figure}", letter) for figure, letters in index["figures"].items() for letter in letters}

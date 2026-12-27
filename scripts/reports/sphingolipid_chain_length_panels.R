@@ -1,4 +1,4 @@
-# Figure 3, panels A and B, and Figure S7B: the N-acyl chain-length circuit of hepatic
+# Figure 3, panels A and B, and Figure S7A: the N-acyl chain-length circuit of hepatic
 # sphingolipids.
 #
 #   Rscript scripts/reports/sphingolipid_chain_length_panels.R                 # to results/figure_panels/
@@ -12,7 +12,7 @@
 #   Fig 3A    The gonadal sex effect on human plasma sphingolipids by inferred N-acyl chain length.
 #   Fig 3B    The sex-biased chain-length and saturation enzymes under male gonadectomy against
 #             that sex bias.
-#   Fig S7B  The a priori panel of those enzymes, by substrate group, against the hepatocyte
+#   Fig S7A  The a priori panel of those enzymes, by substrate group, against the hepatocyte
 #             gonadal sex bias; the enzymes the knockdown arms follow are set in bold. It stands
 #             in the supplement beside the cell-type expression matrix of the same panel.
 #
@@ -21,8 +21,8 @@
 # keyword and everything else is 7 pt; Figure 3A, which came from Figure 1 at base size 9, is
 # re-themed here rather than in its producer, which still draws the supplementary copy. Red and
 # blue are the gonadal palette throughout and nothing else is coloured: in Figure 3A the sex the
-# lipid is biased towards, in Figure 3B and Figure S7B the sex the gene is biased towards. The
-# key is written as coloured words in Figure S7B.
+# lipid is biased towards, in Figure 3B and Figure S7A the sex the gene is biased towards. The
+# key is written as coloured words in Figure S7A.
 #
 # GENE NAMES ARE PLACED BY MEASUREMENT, NOT BY ggrepel. ggrepel settles a label at draw time, so the
 # result is not in ggplot_build() and cannot be asserted; names then sit on markers that are not
@@ -275,7 +275,7 @@ sclp_panels <- function(output, supp_output) {
   save_panel(pA, "Figure3A", A_W, A_H)
 
   ## =====================================================================
-  ## Figure S7B - enzyme survey by substrate group
+  ## Figure S7A - enzyme survey by substrate group
   ## Figure 3B    - the same enzymes under male gonadectomy
   ## =====================================================================
   source("scripts/workflows/26_enzyme_panel.R")
@@ -295,7 +295,7 @@ sclp_panels <- function(output, supp_output) {
   stopifnot("Sgms1 has appeared in the enzyme panel" = !("Sgms1" %in% panel_genes),
             all(c("Cers6", "Elovl1", "Scd1") %in% panel_genes))
   FOLLOWED <- intersect(names(ARMS_ORDER), panel_genes)
-  cat(sprintf("S7B/3B emphasise %s (of the arms %s); Sgms1 absent from the %d-enzyme panel\n",
+  cat(sprintf("S7A/3B emphasise %s (of the arms %s); Sgms1 absent from the %d-enzyme panel\n",
               paste(FOLLOWED, collapse = ", "), paste(names(ARMS_ORDER), collapse = ", "),
               length(panel_genes)))
   face_of <- function(gene) ifelse(gene %in% FOLLOWED, "bold.italic", "italic")
@@ -358,14 +358,14 @@ sclp_panels <- function(output, supp_output) {
   b_named$x <- b_named$plot_x; b_named$y <- b_named$sex_t; b_named$own_r <- B_DOT_R
   stopifnot(nrow(b_named) == length(EP_NAMED))
   b_named <- place_labels(geo_B, b_named, hard = b_obs)
-  stopifnot("a name in Figure S7B sits on a marker or another name" =
+  stopifnot("a name in Figure S7A sits on a marker or another name" =
               all(label_overlaps(geo_B, b_named, b_obs) == 0L))
   pB <- Reduce(`+`, label_layers(geo_B, b_named), pB_base)
-  check_geometry(pB, geo_B, B_W, B_H, "placing Figure S7B's names moved its panel")
-  cat(sprintf("S7B names: %s\n", paste(sprintf("%s %+.1f,%+.1f pt%s", b_named$label,
+  check_geometry(pB, geo_B, B_W, B_H, "placing Figure S7A's names moved its panel")
+  cat(sprintf("S7A names: %s\n", paste(sprintf("%s %+.1f,%+.1f pt%s", b_named$label,
     b_named$cx - b_named$px, b_named$cy - b_named$py,
     ifelse(b_named$leader, " +leader", "")), collapse = "; ")))
-  save_panel(pB, "FigureS7B", B_W, B_H)
+  save_panel(pB, "FigureS7A", B_W, B_H)
 
   ## C: every point and the fit are kept; the 26 labels come down to the nine EP_NAMED ones, of which
   ## the followed genes are bold italic. The lead gene also carries a black ring - with three bold

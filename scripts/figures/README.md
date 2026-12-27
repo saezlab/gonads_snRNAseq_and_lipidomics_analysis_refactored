@@ -28,12 +28,12 @@ from the local copies as they stood on 2026-12-04, with four later changes:
   before the deduplication), and `figure_6.R` no longer has to be started from the
   repository root. Every script here ran to the end that day except `figure_s12.R`,
   which stops at its own check: it draws a frozen network whose lipid LPC(18:0/0:0) was
-  merged into another feature by the deduplication. The published Figures S12A and S12B
+  merged into another feature by the deduplication. The published Figures S12A and S12C
   come from [MOON_MANUSCRIPT](../../docs/workflow_plans/moon_factor1_manuscript_panels.md).
 - 2026-12-25: `figure_s12.R` and `figure_s13.R` both draw Aurelien's frozen expanded fit
   on the 1,254-lipid MOFA model (138 edges / 94 nodes at four layers, 177 / 117 at six,
   with a signed route to all three PA species). That fit is no longer what the manuscript
-  shows. Since 22 December 2026 Figures S12A and S12B and Table S17 come from the refit on
+  shows. Since 22 December 2026 Figures S12A and S12C and Table S17 come from the refit on
   the 1,069-lipid deduplicated panel, `results/causal_modelling/factor1_current/`: 16 edges
   and 16 nodes at both depths and two PA species, rendered through MOON_MANUSCRIPT. Both
   scripts are kept as the record of the superseded fit; neither is a current producer.

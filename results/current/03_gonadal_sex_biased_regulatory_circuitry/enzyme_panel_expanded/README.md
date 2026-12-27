@@ -24,7 +24,7 @@ genes.
 | `tables/enzyme_panel_cited_values.csv` | The published values of the a priori panel, reproduced on the a priori panel, which the run checks before it scores this one |
 | `panels/enzyme_sex_bias_by_group.pdf` | The grouped sex-bias plot by category |
 | `panels/enzyme_gonadectomy_reversal.pdf` | The gonadectomy reversal of the sex-biased enzymes |
-| `panels/enzyme_hepatocyte_expression.pdf` | The hepatocyte expression map, set on its side and broken into columns, with an open mark on each gene whose mean expression is highest in another liver cell type; this is the page committed as [Figure S7A](../../../figure_panels/FigureS7/) |
+| `panels/enzyme_hepatocyte_expression.pdf` | The hepatocyte expression map, set on its side and broken into columns, with an open mark on each gene whose mean expression is highest in another liver cell type; this is the page committed as [Figure S7B](../../../figure_panels/FigureS7/) |
 | `source_data/` | One CSV per panel, plus the tested-gene background, the category counts and the highest cell type. `enzyme_hepatocyte_expression.csv` keeps all five cell types even though only hepatocytes are drawn |
 
 ## Headline statistics, beside the a priori panel
