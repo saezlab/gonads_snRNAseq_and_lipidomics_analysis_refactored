@@ -11,6 +11,7 @@
 #   fkb_tests()       the prespecified rank-sum tests, as the release table saves them.
 #   fkb_efficiency()  the target-expression read-out behind the knockdown efficiency panel.
 #   fkb_chain()       the median knockdown effect by N-acyl chain length, per arm.
+#   fkb_abundance()   the abundance of the sphingolipids of each N-acyl length, per well.
 #   fkb_block()       a preview page: several panels placed at absolute page points with their
 #                     letters, so that a candidate can be judged over the whole area D-G occupies
 #                     rather than one panel at a time.
@@ -247,6 +248,57 @@ fkb_chain <- function(dir_cs = FKB_CS) {
             "a chain length is drawn from fewer than three species" = all(chain$n >= 3))
   chain$reported <- factor(unname(FKB_ARMS[chain$sirna]), levels = unname(FKB_ARMS))
   chain
+}
+
+# Sphingolipid abundance by N-acyl chain length, one value per well: the mean log2 TIC-normalised
+# abundance of the species of that length, over the lengths that carry FKB_CHAIN_MIN_SPECIES species
+# or more. The wells are those of the control siRNA and of the arms asked for. The lipid matrix, its
+# exclusions and the chain annotation are the ones Table S15 was fitted on, and the difference between
+# an arm's mean and the control's is asserted against the mean logFC of the same species in that table:
+# the design is balanced, so the two are the same number.
+FKB_CHAIN_MIN_SPECIES <- 3L
+FKB_CHAIN_LENGTHS <- c(14L, 16L, 18L, 20L, 22:26)
+FKB_CHAIN_SPECIES <- c(3L, 11L, 6L, 9L, 18L, 5L, 31L, 4L, 9L)
+FKB_WELLS <- 4L
+
+fkb_abundance <- function(arms = FKB_ARMS, dir_kd = FKB_KD) {
+  if (!exists("ekd_merge", mode = "function")) source("scripts/core/validation_enzyme_kd.R")
+  paths <- ekd_inputs()
+  samples <- utils::read.csv(paths[["samples"]], stringsAsFactors = FALSE)
+  y <- ekd_merge(paths, samples)$y
+  chains <- ekd_chains(rownames(y))
+  carbons <- ifelse(chains$n_acyl_resolved, chains$n_acyl_carbons, NA_integer_)
+  counts <- table(carbons)
+  counts <- counts[counts >= FKB_CHAIN_MIN_SPECIES]
+  stopifnot("the N-acyl lengths carrying three species or more have changed" =
+              identical(as.integer(names(counts)), FKB_CHAIN_LENGTHS),
+            "an N-acyl length no longer carries the number of species it did" =
+              identical(as.integer(counts), FKB_CHAIN_SPECIES))
+  s15 <- utils::read.csv(file.path(dir_kd, "tables/TableS15_enzyme_knockdown_lipid_effects.csv"),
+                         stringsAsFactors = FALSE)
+  selected <- samples[samples$sirna %in% c("Neg2", names(arms)), ]
+  out <- do.call(rbind, lapply(FKB_CHAIN_LENGTHS, function(k) {
+    species <- which(carbons == k)
+    data.frame(sirna = selected$sirna,
+      depleted_gene = ifelse(selected$sirna == "Neg2", "none", unname(arms[selected$sirna])),
+      sample_id = selected$sample_id, replicate_block = selected$replicate_block,
+      n_acyl_carbons = k, n_species = length(species),
+      mean_log2_abundance = unname(colMeans(y[species, selected$sample_id, drop = FALSE])),
+      stringsAsFactors = FALSE)
+  }))
+  stopifnot("an arm is not four wells at every N-acyl length" =
+              all(table(out$sirna, out$n_acyl_carbons) == FKB_WELLS),
+            "an arm of the abundance table is missing" =
+              setequal(out$sirna, c("Neg2", names(arms))))
+  means <- tapply(out$mean_log2_abundance, list(out$sirna, out$n_acyl_carbons), mean)
+  for (arm in names(arms)) {
+    e <- s15[s15$sirna == arm, ]
+    fitted <- vapply(FKB_CHAIN_LENGTHS, function(k)
+      mean(e$logFC[match(chains$lipid[which(carbons == k)], e$lipid)]), 0)
+    stopifnot("an abundance difference is not the mean logFC of Table S15" =
+                max(abs(means[arm, ] - means["Neg2", ] - fitted)) < 1e-6)
+  }
+  out
 }
 
 fkb_sex_chain <- function(dir_cs = FKB_CS) {

@@ -397,10 +397,10 @@ sclp_panels <- function(output, supp_output) {
 
   ## The nine names, placed against all 26 markers and, where it can be managed, off the fit line.
   ## The page is wide because the design schematic beside it is a column: Figure 3's top row runs to
-  ## the right ink edge every main figure shares, and this panel carries the width the schematic no
-  ## longer needs. The nine names are placed in the page's own points, so they take the extra width
+  ## the right ink edge every main figure shares, and this panel takes the width left between its two
+  ## neighbours. The nine names are placed in the page's own points, so they take the extra width
   ## rather than being stretched into it.
-  C_W <- 259; C_H <- 199
+  C_W <- 254; C_H <- 199
   C_DOT_R  <- dot_r(1.35)
   C_LEAD_R <- dot_r(1.9, .45)
   geo_C <- panel_geometry(pC_base, C_W, C_H)
