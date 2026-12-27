@@ -446,7 +446,10 @@ SBD_LEVELS_KEY_Y <- 159.5
 # 0.8 inside one, so the four segments read as two pairs. The x axis names the feature set under each pair.
 SBD_LEVELS_X <- c("FCG male-biased SD" = 1, "FCG male-biased WD" = 1.8,
   "FCG female-biased SD" = 3.6, "FCG female-biased WD" = 4.4)
-SBD_LEVELS_PAIRS <- c("FCG male-biased" = "Male-\nbiased", "FCG female-biased" = "Female-\nbiased")
+# The sex of the feature set is named by its symbol alone on the first line, with "biased" centred under it on the
+# second, so no hyphen is needed. The symbols stay black: red and blue inside this panel mean the sex that was
+# measured, and a coloured symbol here would read as data rather than as the name of a feature set.
+SBD_LEVELS_PAIRS <- c("FCG male-biased" = "\u2642\nbiased", "FCG female-biased" = "\u2640\nbiased")
 
 # Where the p value is written, in the units of the y axis: above every interval, and clear of the top of the axis.
 SBD_LEVELS_P_AT <- .715
@@ -458,8 +461,12 @@ SBD_LEVELS_WEDGE <- c(length = 48, width = 12.912, top = 1)
 SBD_LEVELS_WEDGE_SHAPE <- list(boundary = c(.554, .403), short = .848,
   colours = c(PC = "#666666", PP = "#BBBBBB"))
 
-# The zone written on each cartoon: white, at the type size Figure 5C sets on its own slices.
-SBD_LEVELS_WEDGE_LABEL <- list(names = c("PC", "PP", "PC+PP"), size = 7)
+# The zone written on each cartoon, at the type size Figure 5C sets on its own slices. The ink follows the grey
+# underneath it rather than the key: white on the dark pericentral wedge (#666666, 3.2:1) and black on the light
+# periportal one (#BBBBBB, where white is 1.9:1 and unreadable). On the fused cartoon the name crosses the boundary,
+# so it is set as runs of letters and each run takes the colour of the grey its own middle sits on.
+SBD_LEVELS_WEDGE_LABEL <- list(names = c("PC", "PP", "PC+PP"), size = 7,
+  ink = c(PC = "white", PP = "black"))
 
 # The centre of area of a closed outline along x, where a name written on it looks centred. A slice is wider at
 # its long side than at its short one, so the middle of its extent is not the middle of the shape.
@@ -536,7 +543,26 @@ sbd_levels_wedges <- function(centres, panel_width) {
     reach <- sbd_centroid_x(outline$x, outline$y) + c(-.5, .5) * msp_width_pt(label, size)
     stopifnot("A zone name of Figure 7F runs over the edge of its cartoon" =
       reach[1L] > max(ends[1L, ]) + 1 && reach[2L] < min(ends[2L, ]) - 1)
-    grobs <- c(grobs, list(msp_page_text(label, at, top + wide / 2 + .358 * size, size, "white", hjust = .5)))
+    # Where the dark wedge gives way to the light one at the height the name is set: the whole name is over one
+    # zone on the first two cartoons and crosses this edge on the fused one.
+    edge <- if (length(drawn) == 2L)
+      sbd_outline_ends(piece$x[piece$zone == "PC"], piece$y[piece$zone == "PC"], wide / 2)[2L] else
+      if (identical(drawn, "PC")) Inf else -Inf
+    glyphs <- strsplit(label, "")[[1L]]
+    # Letter by letter the widths add up to a shade more than the measured name, so they are scaled back onto it
+    # and the runs sit where the single string would have sat.
+    starts <- c(0, cumsum(vapply(glyphs, msp_width_pt, 0, size)))
+    starts <- starts / starts[length(starts)] * msp_width_pt(label, size)
+    middles <- sbd_centroid_x(outline$x, outline$y) - msp_width_pt(label, size) / 2 +
+      (starts[-length(starts)] + starts[-1L]) / 2
+    ink <- unname(SBD_LEVELS_WEDGE_LABEL$ink[ifelse(middles < edge, "PC", "PP")])
+    runs <- cumsum(c(TRUE, ink[-1L] != ink[-length(ink)]))
+    for (run in unique(runs)) {
+      take <- runs == run
+      grobs <- c(grobs, list(msp_page_text(paste(glyphs[take], collapse = ""),
+        at - msp_width_pt(label, size) / 2 + starts[which(take)[1L]],
+        top + wide / 2 + .358 * size, size, ink[take][1L], hjust = 0)))
+    }
   }
   grobs
 }

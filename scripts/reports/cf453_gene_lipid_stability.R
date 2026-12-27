@@ -257,7 +257,7 @@ gls_panel_s25e <- function(result) {
 }
 
 # The shade is the size of the change, white to black as in Figure 4A, capped at gls_6j_cap; the direction is a drawn
-# triangle above the number, up for higher on WD (no second pair of colours). The triangles
+# triangle beside the number, on the same line, up for higher on WD (no second pair of colours). The triangles
 # are polygons, not characters, so Illustrator opens them as shapes. Cells that round to 0 carry the number alone,
 # in the place the number keeps in every other cell, so the four rows of numbers read straight across.
 gls_classes_cap <- 15
@@ -278,7 +278,14 @@ gls_classes_frame <- c(54.7, 29.9)
 gls_classes_strip <- .9
 # The page Figure 7L occupies: the full width of the figure. The grid takes whatever is left of the page after the fixed
 # gls_classes_frame furniture, and the assertions below say a cell still holds its number and its triangle.
-GLS_CLASSES_PAGE <- c(width = 581, height = 92)
+# The page is 73.4 pt deep rather than the 92 it was drawn at first, so that a cell is 10.875 pt rather than
+# 15.525 - 70% of its old height - and the page shrinks with the cells instead of leaving them floating in it.
+GLS_CLASSES_PAGE <- c(width = 581, height = 73.4)
+# The colour bar, in millimetres, and where the two triangles of the key sit below the top of the grid, in points.
+# Both follow the shorter page: the bar and the key together are now deeper than the grid itself and hang into the
+# white beside the class names, which is empty because the names stand under the columns only.
+gls_classes_bar_mm <- 7
+gls_classes_key_pt <- c(50, 60.5)
 gls_panel_classes <- function(classes, class_order, width = GLS_CLASSES_PAGE[["width"]], height = GLS_CLASSES_PAGE[["height"]]) {
   order <- unique(class_order$lipid_class)
   order <- order[order %in% classes$lipid_class[classes$n_lipids >= lipid_class_min_species]]
@@ -292,26 +299,28 @@ gls_panel_classes <- function(classes, class_order, width = GLS_CLASSES_PAGE[["w
   d$ink <- ifelse(1.05 / (luminance + .05) > (luminance + .05) / .05, "white", "black")
   # Points of one cell of the grid, to draw triangles of a fixed size in data units.
   cell <- c((width - gls_classes_frame[1L]) / (length(order) + gls_classes_strip), (height - gls_classes_frame[2L]) / 4)
-  half <- 2; tall <- 3.8; digits <- 3.9 * nchar(abs(d$value))
-  # The triangle sits above the number rather than beside it, both centred on the column, so a cell has to hold
-  # only the wider of the two and the grid is as narrow as its widest number. The stack is the triangle, 1.6 pt of
-  # air and the 5.01 pt cap height of 7 pt Arial digits, centred on the cell: these are its halves in points.
-  rise <- (tall + 1.6 + 5.01) / 2 - tall / 2; drop <- (tall + 1.6 + 5.01) / 2 - 5.01 / 2
+  half <- 2; tall <- 3.8; air <- 1.6; digits <- 3.9 * nchar(abs(d$value))
+  # The triangle sits beside the number, on the same line, with air between them: a cell then has to be one line
+  # of type deep rather than two, which is where most of the 30% comes from. The number keeps the middle of its
+  # cell, so the four rows of numbers still read straight across, and the triangle hangs off its left.
   # The row labels are set right-aligned on x = .3, gls_classes_strip - 0.2 cells from the left edge of the plot;
-  # "♀ PC" is 16.9 pt at 7 pt Arial. 1.4 pt of white is left either side of the widest number in its cell.
-  stopifnot("A number of Figure 7L is wider than its cell" = max(digits) + 2.8 < cell[1L],
-    "The triangle and number of Figure 7L are taller than their cell" = tall + 1.6 + 5.01 < cell[2L],
+  # "♀ PC" is 16.9 pt at 7 pt Arial. 1.4 pt of white is left either side of the widest cell.
+  stopifnot("A number of Figure 7L and its triangle are wider than their cell" =
+      max(digits) + air + 2 * half + 2.8 < cell[1L],
+    "A number of Figure 7L is taller than its cell" = max(5.01, tall) + 1.6 < cell[2L],
     "A row label of Figure 7L is wider than the strip beside the grid" = (gls_classes_strip - .2) * cell[1L] > 17.2)
-  d$label_y <- d$y - drop / cell[2L]
+  d$label_y <- d$y
   triangle <- function(...) gls_triangle(..., half = half / cell[1L], tall = tall / cell[2L])
   moved <- d[d$value != 0, ]
-  marks <- triangle(moved$x, moved$y + rise / cell[2L], moved$value > 0, seq_len(nrow(moved)), moved$ink)
+  marks <- triangle(moved$x - (3.9 * nchar(abs(moved$value)) / 2 + air + half) / cell[1L], moved$y,
+    moved$value > 0, seq_len(nrow(moved)), moved$ink)
   points_up <- tapply(marks$y, marks$id, function(y) y[3L] > y[1L])
   stopifnot("A triangle of Figure 7L points against the sign of its change" = all(points_up == (moved$delta_percentage_points > 0)))
   # The key sits beside the grid, under the colour bar: the vertical class names fill the strip below it.
   # 7.4 pt clear of the grid and 3.4 pt of air before the words, in points rather than cells, so the key keeps
   # its distance from the grid whatever the column width is.
-  key_x <- length(order) + .5 + 7.4 / cell[1L]; key_y <- 4.5 - c(63.5, 74) / cell[2L]
+  key_x <- length(order) + .5 + 7.4 / cell[1L]; key_y <- 4.5 - gls_classes_key_pt / cell[2L]
+  stopifnot("The key of Figure 7L runs off the foot of its page" = max(gls_classes_key_pt) + 3.5 < height - 2.835)
   key <- triangle(rep(key_x, 2L), key_y, c(TRUE, FALSE), 1:2, "black")
   rows <- data.frame(y = 4:1, label = c("♀ PC", "♀ PP", "♂ PC", "♂ PP"), colour = unname(gls_colours()))
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = manuscript_panel_font)
@@ -328,7 +337,8 @@ gls_panel_classes <- function(classes, class_order, width = GLS_CLASSES_PAGE[["w
     ggplot2::scale_y_continuous(expand = c(0, 0), breaks = NULL) +
     ggplot2::coord_cartesian(xlim = c(.5 - gls_classes_strip, length(order) + .5), ylim = c(.5, 4.5), clip = "off") +
     ggplot2::labs(x = NULL, y = NULL) +
-    ggplot2::guides(fill = ggplot2::guide_colourbar(display = "gradient", barwidth = grid::unit(2.2, "mm"), barheight = grid::unit(10.6, "mm"))) +
+    ggplot2::guides(fill = ggplot2::guide_colourbar(display = "gradient", barwidth = grid::unit(2.2, "mm"),
+      barheight = grid::unit(gls_classes_bar_mm, "mm"))) +
     ggplot2::theme_minimal(base_size = 7, base_family = manuscript_panel_font) +
     ggplot2::theme(panel.grid = ggplot2::element_blank(), axis.text.x = ggplot2::element_text(colour = "black", angle = 90, hjust = 1, vjust = .5, size = 7),
       # The top tick label is centred on the bar's top edge, so the title needs room below it or the two overprint.

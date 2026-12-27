@@ -21,10 +21,14 @@ sdp_droplets_per_point <- 16
 
 # The page in points; the drawing is laid out in points as well, with y running upwards from the foot.
 SDP_PAGE <- c(width = 82, height = 124)
-SDP_GRID <- c(left = 24.2, pitch = 40, box = 29, high = 24.6, gap = 1.8, top = 105.6)   # left: centre of the SD column
-# The column headers, one over each column of the grid: the diet word bold on the upper line and the rest of the name
-# plain on the lower, after the circle that marks the diet in the rest of the figure.
-SDP_HEAD <- c(size = 7, base = 4.4, lead = 7.9, circle = 5.9)   # circle: left edge of the circle to the text it precedes
+# left: centre of the SD column. The two columns stand 5.5 pt apart, half the 11 pt they were drawn at first; the
+# Western column is the one that moves, so the panel keeps its left edge and Figure 7 keeps the single left edge
+# that 7A, 7F, 7H and 7L share. The width that frees stays as margin on the right: 7A shares its row with 7B-7E
+# and the page stays 82 pt wide.
+SDP_GRID <- c(left = 24.2, pitch = 34.5, box = 29, high = 24.6, gap = 1.8, top = 105.6)
+# The column headers, one over each column of the grid: the diet name in bold over two lines, centred on its own
+# column. The filled and open circles that stood before them are gone - the key under Figure 7F carries that.
+SDP_HEAD <- c(size = 7, base = 4.4, lead = 7.9)
 
 sdp_inside <- function(x, y, shape) {
   n <- nrow(shape); j <- c(n, seq_len(n - 1L))
@@ -101,29 +105,22 @@ sdp_plot <- function(g, umap) {
     ggplot2::annotate("path", x = centre[c(1L, 1L, 2L, 2L)], y = foot - c(16.5, 8, 8, 16.5), linewidth = .3,
       arrow = grid::arrow(length = grid::unit(1.2, "mm"), angle = 25, ends = "both", type = "closed"), linejoin = "mitre") +
     text(data = data.frame(x = unname(centre), y = 8.6, label = c("bulk\nlipidomics", "sci-\nRNA-seq")), ggplot2::aes(x, y, label = label), size = 7)
-  # The headers. ggplot2 takes one fontface per layer, so the bold upper lines are drawn in one layer and the plain
-  # lower lines in another. Every line is measured in Arial and placed from its left edge; the circle and the text
-  # after it are centred together.
+  # The headers: both lines bold, each measured in Arial and centred on its own column.
   head <- as.list(SDP_HEAD)
   title <- data.frame(diet = rep(c("SD", "WD"), each = 2L), label = c("Standard", "diet (SD)", "Western", "diet (WD)"),
-    face = c("bold", "plain"), y = at$top + head$base + c(head$lead, 0))
-  title$run <- mapply(msp_width_pt, title$label, head$size, title$face)
-  title$mark <- ifelse(title$face == "plain", head$circle, 0)
-  title$x <- unname(centre[title$diet]) - (title$run + title$mark) / 2 + title$mark
-  left <- title$x - title$mark; right <- title$x + title$run; western <- title$diet == "WD"
-  stopifnot("Figure 7A's two column headers are set too close to be read apart" = min(left[western]) - max(right[!western]) > 4,
+    y = at$top + head$base + c(head$lead, 0))
+  title$run <- mapply(msp_width_pt, title$label, head$size, "bold")
+  title$x <- unname(centre[title$diet]) - title$run / 2
+  left <- title$x; right <- title$x + title$run; western <- title$diet == "WD"
+  # The widest lines of the two headers are almost as wide as the boxes under them, so the white between the two
+  # headers is about the 5.5 pt between the columns themselves; 3 pt is about half a space at 7 pt and is the least
+  # that still reads as two headers rather than one line.
+  stopifnot("Figure 7A's two column headers are set too close to be read apart" = min(left[western]) - max(right[!western]) > 3,
     "A column header of Figure 7A runs off the page" = min(left) > 0 && max(right) < SDP_PAGE[["width"]] &&
       max(title$y) + .73 * head$size < SDP_PAGE[["height"]],
     "Figure 7A's column headers print over its grid" = min(title$y) - .21 * head$size > at$top)
-  title_layer <- function(face) text(data = title[title$face == face, ], ggplot2::aes(x, y, label = label),
-    size = head$size, hjust = 0, vjust = 0, fontface = face)
-  # Each circle is centred on the middle of the capitals beside it, .358 em above the baseline.
-  marks <- title[title$face == "plain", ]
-  marks$x <- marks$x - head$circle + 1.95
-  marks$y <- marks$y + .358 * head$size
   labels <- data.frame(sex = names(rows), y = unname(rows))
-  p + title_layer("bold") + title_layer("plain") +
-    ggplot2::geom_point(data = marks, ggplot2::aes(x, y), shape = 21, colour = "black", fill = msp_diet_fill(marks$diet), size = 1.35, stroke = .4) +
+  p + text(data = title, ggplot2::aes(x, y, label = label), size = head$size, hjust = 0, vjust = 0, fontface = "bold") +
     text(data = labels, ggplot2::aes(at$left - at$box / 2 - 4.6, y, label = sex, colour = sex), size = 7, angle = 90, fontface = "bold") +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::coord_fixed(xlim = c(0, SDP_PAGE[["width"]]), ylim = c(0, SDP_PAGE[["height"]]), expand = FALSE, clip = "off") +
