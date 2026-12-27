@@ -493,8 +493,8 @@ NA = dict(ds="Schematic / method illustration", st="-", pl="-", unit="-", n="not
 # The enzyme panel of Figure S11 and Table S15 is counted from the Workflow 26 source data,
 # so a longer panel changes the two descriptions below without an edit here.
 EP = "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/"
-n_enzymes = len(rd(EP + "FigureS11A.csv", "Figure 3B: enzymes of the panel expressed in hepatocytes"))
-n_biased = len(rd(EP + "FigureS11B.csv", "Figure 3C: sex-biased enzymes of the panel"))
+n_enzymes = len(rd(EP + "FigureS11A.csv", "Figure S11B: enzymes of the panel expressed in hepatocytes"))
+n_biased = len(rd(EP + "FigureS11B.csv", "Figure 3B: sex-biased enzymes of the panel"))
 # (figure, panel, short description, cohort keys, legend n as written, index ref)
 PANELS = [
  ("1", "A", "FCG design schematic; lipidomics on all 4 genotypes", ["FCG_LIP"], "n = 43 mice", "Fig1A"),
@@ -519,10 +519,11 @@ PANELS = [
  ("2", "J", "Spearman of human sex bias vs mouse gonadal/chromosomal contrasts, by donor age (<=50 y black, >50 y grey)", ["FCG_RNA", "HUMAN"], "as 2I", "Fig2J"),
  ("2", "K", "Human vs mouse gonadal contrast scatter by age group", ["FCG_RNA", "HUMAN"], "as 2I", "Fig2K"),
  ("3", "A", "Sphingolipid sex bias by N-acyl chain length, mouse liver vs human plasma", ["FCG_LIP", "PLASMA"], "-", "Fig3A"),
- ("3", "B", f"Gonadal sex bias of {n_enzymes} chain-length/saturation enzymes", ["FCG_RNA"], "-", "Fig3B"),
- ("3", "C", f"Male GDX effect on the {n_biased} sex-biased enzymes", ["FCG_RNA", "GDX_RNA_M"], "-", "Fig3C"),
- ("3", "D", "Design: primary hepatocyte siRNA transfection against five lipid enzymes", ["KD_CSB334"], "5 siRNA + control, 4 wells per arm", "Fig3D"),
- ("3", "E", "Knockdown arm grid: RNA level, effect by N-acyl chain length over the in vivo sex effect, and effect on each prespecified lipid set", ["KD_CSB334", "FCG_LIP"], "4 control and 4 target wells per arm; 24 wells, four replicate sets; FCG n = 43", "Fig3E"),
+ ("3", "B", f"Male GDX effect on the {n_biased} sex-biased enzymes", ["FCG_RNA", "GDX_RNA_M"], "-", "Fig3B"),
+ ("3", "C", "Design: primary hepatocyte siRNA transfection against five lipid enzymes", ["KD_CSB334"], "5 siRNA + control, 4 wells per arm", "Fig3C"),
+ ("3", "D", "Knockdown efficiency: target RNA level, control vs knockdown, one row per arm", ["KD_CSB334"], "4 control and 4 target wells per arm; 24 wells, four replicate sets", "Fig3D"),
+ ("3", "E", "Knockdown effect by N-acyl chain length, one row per arm", ["KD_CSB334", "FCG_LIP"], "as 3D; FCG n = 43", "Fig3E"),
+ ("3", "F", "Knockdown effect on each prespecified lipid set, one row per arm", ["KD_CSB334", "FCG_LIP"], "as 3D; FCG n = 43", "Fig3F"),
  ("4", "A", "MOFA variance explained + gonadal factor enrichment", ["FCG_RNA", "FCG_LIP"], "-", "Fig4A"),
  ("4", "B", "Hepatocyte gene-lipid-TF network (MOFA factor)", ["FCG_RNA", "FCG_LIP"], "-", "Fig4B"),
  ("4", "C", "Cyp subnetwork", ["FCG_RNA", "FCG_LIP"], "-", "Fig4C"),
@@ -621,6 +622,7 @@ PANELS = [
  ("S10", "G", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "FigS10G"),
  ("S10", "H", "Lipid species changed by the C22:0 ceramide, by lipid class", ["LIPTREAT"], "-", "FigS10H"),
  ("S11", "A", "Enzyme expression across liver cell types", ["FCG_RNA"], "-", "FigS11A"),
+ ("S11", "B", f"Gonadal sex bias of {n_enzymes} chain-length/saturation enzymes", ["FCG_RNA"], "-", "FigS11B"),
  ("S12", "A", "Decomposition of lipid sex bias by acyl chain", ["FCG_LIP"], "-", "FigS12A"),
  ("S12", "B", "Sphingolipid N-acyl chain length", ["FCG_LIP"], "-", "FigS12B"),
  ("S12", "C", "Sex bias by sphingolipid N-acyl chain length, FCG and an independent wild-type cohort on standard diet", ["FCG_LIP", "WD"], "-", "FigS12C"),

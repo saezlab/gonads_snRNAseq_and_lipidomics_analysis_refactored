@@ -3,7 +3,8 @@
 The manuscript ("Gonadal sex shapes a coordinated gene-lipid programme in
 hepatocytes") and the reviewer letter (major point 5; R1.12) score an a priori
 panel of 97 enzymes that set acyl-chain length and saturation. Workflow 26
-produces [Figure 3B–C](../../results/current_panels.md#fig3b) and the panel
+produces [Figure 3B](../../results/current_panels.md#fig3b) and
+[Figure S11B](../../results/current_panels.md#figs11b), and the panel
 component of Table S15; the knockdown component of Table S15 is
 [Workflow 07](07_validation_experiments.md#enzyme-knockdown-lipidomics-figures-s13a-and-s13b)
 `--enzyme-kd-only`.
@@ -107,7 +108,7 @@ the a priori panel; only Figure S11A is drawn from the expanded one.
 
 ## Vulnerabilities and notes for the text
 
-- **Two fits are quoted.** The manuscript's calls and Figure 3B use the voom
+- **Two fits are quoted.** The manuscript's calls and Figure S11B use the voom
   fit. The letter's t-values for named enzymes (Acot3 −10.19, Acot4 −10.94,
   Cers6 −9.61, Elovl1 5.48, Elovl3 8.45, Scd1 2.82, Sgms1 −6.35, Ugcg −5.48) are
   the Workflow 02 scaled-expression fit. On voom these are Acot3 −12.93, Acot4

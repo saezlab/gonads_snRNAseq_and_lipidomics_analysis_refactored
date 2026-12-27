@@ -1,12 +1,12 @@
-# Figure 3D: the CSB334 enzyme-knockdown design, drawn from the repository.
+# Figure 3C: the CSB334 enzyme-knockdown design, drawn from the repository.
 #
 #   Rscript scripts/reports/enzyme_knockdown_design_schematic.R                 # to results/figure_panels/Figure3/
 #   Rscript scripts/reports/enzyme_knockdown_design_schematic.R --output=DIR    # to a scratch directory
 #
 # WHAT IT SAYS. One preparation of primary hepatocytes, one perturbation, two read-outs: siRNA
 # transfection against five lipid enzymes and a negative control, read out by lipidomics and by
-# RNA-seq on the same wells. The panel flows top to bottom - isolation, transfection, then the split
-# into the two read-outs - so that it stands as a tall column beside the two result panels of its row.
+# RNA-seq on the same wells. The panel flows left to right - isolation, transfection, then the split
+# into the two read-outs - so that it stands in the top row beside the two result panels of that row.
 #
 # THE NAMES. The arms are not printed; the legend and the panels beside it name the enzymes. The arm
 # ordered against Elovl3 is reported as an Elovl1 knockdown, because Elovl3 is not expressed in these
@@ -22,19 +22,21 @@
 #   758 lipids                      feature_ledger.csv, fate == "kept", which has to equal the number
 #                                   of distinct lipids per arm in Table S15
 #
-# GEOMETRY. The page is 94 x 212 pt and every element is placed in absolute page points, measured
-# from the panel's own top left corner. The pictograms, the siRNA duplex icon, the 8 pt type, the
-# 0.3 pt arrow shafts and the 2.99 pt arrowheads are those of the sibling schematic
-# scripts/reports/figure_4d_design_schematic.R, which this script sources rather than copies, so the
-# two panels cannot drift apart. Each pictogram is asserted to keep that panel's own aspect ratio.
+# GEOMETRY, AND WHY IT IS THE SIBLING PANEL'S. Every element is placed in absolute page points,
+# measured from the panel's own top left corner. The base layout is Figure 4D's - the same
+# pictograms, the same siRNA duplex icon, the same 8 pt type, the same 0.3 pt arrow shafts and
+# 2.99 pt arrowheads - read out of scripts/reports/figure_4d_design_schematic.R at load time rather
+# than copied, so the two panels cannot drift apart. Figure 4D is already a left-to-right flow of
+# the same experiment with one extra branch, so this panel is that flow with the lipid-treatment
+# branch taken out: isolation, siRNA transfection, and the split into the two read-outs.
 #
-# NARROWED, NOT SCALED. The page was 118 pt wide until the knockdown read-outs became one grid and
-# the schematic had to leave that grid more of the text width. Nothing is scaled: the type is still
-# 8 pt, the pictograms keep their sizes and their aspect ratios, and the page is narrower because
-# the two read-out branches are placed closer to the column - EKDS_SPREAD, the distance from the
-# column to the centre of a read-out, is 25 pt where the artwork had 31.096. The width is then set
-# by the two read-out labels side by side, which at 8 pt are 35.12 and 32.45 pt wide and leave a
-# 16.2 pt gap between them on this page; EKDS_WIDTH_FLOOR asserts that gap has not closed.
+# RE-FLOWED, NEVER SCALED. The panel was a 94 x 380 pt column while it stood in the second row of
+# Figure 3; it now stands in the top row, where the slot is 194 pt wide and about the height of a
+# plot panel. Nothing is scaled to get there: the type is still 8 pt, every pictogram keeps its own
+# size and its own aspect ratio, and the page is filled by moving the three stations apart along x
+# (EKDS_STATION_SHARE) and the two read-outs apart along y (EKDS_SPREAD_PT). Every relation inside
+# a station - a label over its pictogram, an arrowhead against the instrument it points at - is
+# carried over from Figure 4D untouched, because a station moves as one piece.
 #
 # DRAWN AND PLACED. Text, arrows and the two siRNA duplexes are vector shapes drawn here. The
 # perfusion unit, the six-well plate, the hepatocyte, the mass spectrometer and the sequencer are the
@@ -53,57 +55,94 @@ EKDS_ARROW_PT <- FIG3D_ARROW_PT
 EKDS_HEAD_PT <- FIG3D_HEAD_PT
 
 # The page: left, top, width, height, in its own points. The origin is the panel's top left corner.
-EKDS_PAGE <- c(0, 0, 94, 212)
-EKDS_MID <- EKDS_PAGE[3L] / 2         # the column the flow runs down
-EKDS_SPREAD <- 25.0                   # column to read-out centre; the artwork's value was 31.096
-EKDS_WIDTH_FLOOR <- 8                 # pt of clear space demanded between the two read-out labels
+# The width is the third column of Figure 3's top row; the height is what the re-flowed drawing
+# needs, and is asserted below against the ink it actually carries.
+EKDS_PAGE <- c(0, 0, 194, 117)
 
-# The stage labels, by baseline, centred on the column.
-EKDS_STAGE <- data.frame(
-  label = c("1\u02da hepatocyte", "isolation", "siRNA", "transfection"),
-  baseline = c(19.0, 28.6, 83.0, 92.6), stringsAsFactors = FALSE)
+# Figure 4D's own page, which the base geometry below is measured from.
+EKDS_BASE_PAGE <- FIG3D_PAGE
 
-# Pictures by the top left corner and size, every one at the sibling panel's own aspect ratio and
-# at the artwork's own size: only the position changes on the narrower page. `offset` is the
-# distance from the column to the picture's own centre, as the artwork set it; the two read-out
-# pictures take EKDS_SPREAD instead, mirrored about the column.
-EKDS_PICTURES <- data.frame(
-  file = c("fig3d_perfusion.png", "fig3d_plate.png", rep("fig3d_hepatocyte.png", 3L),
-    "fig3h_lipidomics.png", "fig3d_sequencer.png"),
-  offset = c(0, 0, -6.5825, 0.8935, 6.6135, -EKDS_SPREAD, EKDS_SPREAD),
-  y = c(33.000, 97.000, 132.326, 137.895, 132.000, 170.000, 169.300),
-  width = c(23.034, 18.982, 12.035, 12.035, 12.035, 21.807, 17.024),
-  height = c(17.707, 15.094, 11.796, 11.796, 11.796, 16.087, 17.450), stringsAsFactors = FALSE)
-EKDS_PICTURES$x <- EKDS_MID + EKDS_PICTURES$offset - EKDS_PICTURES$width / 2
+# The three stations the flow is cut into, and how the width this page has over Figure 4D's is
+# shared between the two gaps. Station 0 is the isolation (the perfusion unit and the plate),
+# station 1 the transfection (the duplexes and the hepatocytes), station 2 the two read-outs.
+# A station moves as one piece, so nothing inside one can collide with anything else inside it.
+EKDS_STATION_SHARE <- c(.48, .52)   # of the extra width: into gap 0->1, then into gap 1->2
 
-# The two duplexes flank the plate, on its vertical centre: the siRNA going into the wells. The
-# anchor is the icon's own left edge in its unit grid, so the gap to the plate is what is held
-# fixed, not the anchor: 3.22 pt on the left and 4.84 pt on the right, as the artwork drew them.
-EKDS_SIRNA_GAP <- c(3.22, 4.84)
-EKDS_SIRNA_SPAN <- c(0.833, 19.190)   # the icon's drawn extent, right of its anchor, in page points
-EKDS_PLATE_HALF <- 18.982 / 2
-EKDS_SIRNA_AT <- data.frame(
-  x = c(EKDS_MID - EKDS_PLATE_HALF - EKDS_SIRNA_GAP[1L] - EKDS_SIRNA_SPAN[2L],
-        EKDS_MID + EKDS_PLATE_HALF + EKDS_SIRNA_GAP[2L] - EKDS_SIRNA_SPAN[1L]),
-  y = c(103.100, 103.100))
+# The two read-outs are pulled apart about the flow axis: lipidomics up, RNA-seq down. Figure 4D
+# sets them 1.7 pt either side of a 92 pt page; this page is taller, and the height goes here and
+# into nothing else, so the split arrows stay the diagonals they are rather than becoming shallow.
+EKDS_SPREAD_PT <- 20
 
-# Down the column, then the split. x, y -> xend, yend, tip at the end. The two arms of the split
-# are mirrored about EKDS_MID, so each tip sits the same distance inboard of its own read-out: the
-# artwork put it 4.096 pt inboard of the read-out centre and that is kept.
-EKDS_TIP_INBOARD <- 4.096
-EKDS_ARROWS <- data.frame(
-  readout = c(NA, NA, "lipidomics", "RNA-seq"),
-  x    = c(EKDS_MID, EKDS_MID, EKDS_MID - 2, EKDS_MID + 2),
-  y    = c(54.0, 115.5, 153.0, 153.0),
-  xend = c(EKDS_MID, EKDS_MID, EKDS_MID - EKDS_SPREAD + EKDS_TIP_INBOARD,
-           EKDS_MID + EKDS_SPREAD - EKDS_TIP_INBOARD),
-  yend = c(68.0, 129.5, 167.0, 167.0), stringsAsFactors = FALSE)
+# The drawing's own margin inside the page, in points.
+EKDS_PAD <- c(x = 4, y = 3)
 
-# The read-out labels, centred under their own picture.
-EKDS_READOUT <- data.frame(
-  label = c("lipidomics", "RNA-seq"),
-  centre = c(EKDS_MID - EKDS_SPREAD, EKDS_MID + EKDS_SPREAD), baseline = c(198.0, 198.0),
-  stringsAsFactors = FALSE)
+# The lipid-treatment branch of Figure 4D, which this round did not have.
+EKDS_DROPPED_TEXT <- c("lipid", "treatment")
+
+## ---- the base layout, read out of the sibling panel --------------------------
+
+# Figure 4D's elements in that panel's own page coordinates, with the lipid branch dropped and each
+# element assigned to a station. The order of FIG3D_PICTURES is fixed by that script's own
+# assertions: perfusion, plate, three hepatocytes, mass spectrometer, sequencer.
+EKDS_PICTURE_STATION <- c(0, 0, 1, 1, 1, 2, 2)
+EKDS_TEXT_STATION <- c("1\u02da hepatocyte" = 0, "isolation" = 0, "siRNA" = 1, "transfection" = 1,
+                       "lipidomics" = 2, "RNA-seq" = 2)
+# Up for lipidomics, down for RNA-seq, 0 for everything else.
+EKDS_TEXT_SPREAD <- c("1\u02da hepatocyte" = 0, "isolation" = 0, "siRNA" = 0, "transfection" = 0,
+                      "lipidomics" = -1, "RNA-seq" = 1)
+EKDS_PICTURE_SPREAD <- c(0, 0, 0, 0, 0, -1, 1)
+# The arrows, by the station each end belongs to: down the flow into the cells, then the split.
+EKDS_ARROW_STATION <- data.frame(start = c(0, 1, 1), end = c(1, 2, 2))
+EKDS_ARROW_SPREAD <- data.frame(start = c(0, 0, 0), end = c(0, -1, 1))
+
+ekds_base <- function() {
+  origin <- c(EKDS_BASE_PAGE[1L], EKDS_BASE_PAGE[2L])
+  text <- FIG3D_TEXT[!FIG3D_TEXT$label %in% EKDS_DROPPED_TEXT, ]
+  stopifnot("Figure 4D no longer carries the six labels this panel re-flows" =
+              setequal(text$label, names(EKDS_TEXT_STATION)))
+  text$x <- text$x - origin[1L]
+  text$baseline <- text$baseline - origin[2L]
+  text$station <- EKDS_TEXT_STATION[text$label]
+  text$spread <- EKDS_TEXT_SPREAD[text$label]
+
+  picture <- FIG3D_PICTURES
+  stopifnot("Figure 4D no longer draws this panel's seven pictograms in the order it did" =
+              identical(picture$file, c("fig3d_perfusion.png", "fig3d_plate.png",
+                rep("fig3d_hepatocyte.png", 3L), "fig3h_lipidomics.png", "fig3d_sequencer.png")))
+  picture$x <- picture$x - origin[1L]
+  picture$y <- picture$y - origin[2L]
+  picture$station <- EKDS_PICTURE_STATION
+  picture$spread <- EKDS_PICTURE_SPREAD
+
+  sirna <- FIG3D_SIRNA_AT
+  sirna$x <- sirna$x - origin[1L]
+  sirna$y <- sirna$y - origin[2L]
+  sirna$station <- 1
+  sirna$spread <- 0
+
+  arrows <- FIG3D_ARROWS
+  stopifnot("Figure 4D no longer draws one arrow into the cells and one to each read-out" =
+              nrow(arrows) == 3L && sum(is.na(arrows$readout)) == 1L &&
+              setequal(stats::na.omit(arrows$readout), c("lipidomics", "RNA-seq")))
+  arrows$x <- arrows$x - origin[1L]
+  arrows$xend <- arrows$xend - origin[1L]
+  arrows$y <- arrows$y - origin[2L]
+  arrows$yend <- arrows$yend - origin[2L]
+  arrows <- cbind(arrows, EKDS_ARROW_STATION[c("start", "end")],
+                  stats::setNames(EKDS_ARROW_SPREAD, c("spread_start", "spread_end")))
+  list(text = text, picture = picture, sirna = sirna, arrows = arrows,
+       width = EKDS_BASE_PAGE[3L])
+}
+
+# The x a station's content takes on this page: its own x, plus the share of the extra width that
+# belongs to every gap to its left, plus the drawing's margin.
+ekds_station_x <- function(x, station, extra) {
+  stopifnot(extra >= 0, all(station %in% 0:2))
+  share <- c(0, cumsum(EKDS_STATION_SHARE * extra))
+  x + share[station + 1L] + EKDS_PAD[["x"]]
+}
+
+ekds_spread_y <- function(y, spread) y + spread * EKDS_SPREAD_PT + EKDS_PAD[["y"]]
 
 ## ---- the numbers, and what must still be true of them -----------------------
 
@@ -202,50 +241,49 @@ ekds_numbers <- function() {
 
 ## ---- the drawing ------------------------------------------------------------
 
-# A taller page, drawn rather than scaled. The flow is four stations - isolation, transfection,
-# the hepatocytes, the two read-outs - joined by three arrows. Extra height is put into those three
-# gaps and nowhere else, so every pictogram keeps its own size and every label its 8 pt: a station
-# moves down by one share for each gap above it. EKDS_GAP_AT names where the gaps begin.
-EKDS_GAP_AT <- c(54.0, 115.5, 153.0)
+ekds_panel <- function(numbers, width_pt = EKDS_PAGE[3L], height_pt = EKDS_PAGE[4L]) {
+  base <- ekds_base()
+  extra <- width_pt - base$width - 2 * EKDS_PAD[["x"]]
+  stopifnot("the knockdown schematic cannot be drawn narrower than the flow it re-flows" =
+              extra >= 0)
+  page <- c(EKDS_PAGE[1L], EKDS_PAGE[2L], width_pt, height_pt)
+  right <- page[1L] + page[3L]
+  bottom <- page[2L] + page[4L]
 
-# The page the manuscript panel is drawn at. The flow above is written out at 212 pt, which is as
-# short as it goes; the slot beside the arm grid is 380 pt tall, and the schematic fills it rather
-# than floating in the middle of it, which is what put its panel letter 84 pt below the letter of
-# the panel beside it.
-EKDS_PAGE_H <- 380
-
-ekds_drop <- function(y, extra) {
-  stopifnot(extra >= 0)
-  y + (extra / length(EKDS_GAP_AT)) * vapply(y, function(v) sum(v > EKDS_GAP_AT), numeric(1L))
-}
-
-ekds_panel <- function(numbers, height_pt = EKDS_PAGE[4L]) {
-  stopifnot("the knockdown schematic cannot be drawn shorter than its own flow" =
-              height_pt >= EKDS_PAGE[4L])
-  extra <- height_pt - EKDS_PAGE[4L]
-  page <- c(EKDS_PAGE[1L], EKDS_PAGE[2L], EKDS_PAGE[3L], height_pt)
-  EKDS_STAGE$baseline <- ekds_drop(EKDS_STAGE$baseline, extra)
-  EKDS_PICTURES$y <- ekds_drop(EKDS_PICTURES$y, extra)
-  EKDS_SIRNA_AT$y <- ekds_drop(EKDS_SIRNA_AT$y, extra)
-  EKDS_ARROWS$y <- ekds_drop(EKDS_ARROWS$y, extra)
-  EKDS_ARROWS$yend <- ekds_drop(EKDS_ARROWS$yend, extra)
-  EKDS_READOUT$baseline <- ekds_drop(EKDS_READOUT$baseline, extra)
-  stage <- EKDS_STAGE
-  stage$width <- vapply(stage$label, msp_width_pt, numeric(1L), size = EKDS_TEXT_PT)
-  stage$x <- EKDS_MID - stage$width / 2
-  readout <- EKDS_READOUT
-  readout$width <- vapply(readout$label, msp_width_pt, numeric(1L), size = EKDS_TEXT_PT)
-  readout$x <- readout$centre - readout$width / 2
-  text <- rbind(stage[c("label", "x", "baseline", "width")],
-                readout[c("label", "x", "baseline", "width")])
+  text <- base$text
+  text$x <- ekds_station_x(text$x, text$station, extra)
+  text$baseline <- ekds_spread_y(text$baseline, text$spread)
+  text$width <- vapply(text$label, msp_width_pt, numeric(1L), size = EKDS_TEXT_PT)
   text$right <- text$x + text$width
+  # Arial sets capitals at .716 of the type size and descenders at .212 below the baseline.
+  text$top <- text$baseline - .716 * EKDS_TEXT_PT
+  text$bottom <- text$baseline + .212 * EKDS_TEXT_PT
 
-  picture <- EKDS_PICTURES
+  picture <- base$picture
+  picture$x <- ekds_station_x(picture$x, picture$station, extra)
+  picture$y <- ekds_spread_y(picture$y, picture$spread)
   picture$path <- file.path("data/artwork/instruments", picture$file)
   # Every picture must keep the sibling panel's own aspect ratio: these are photographs.
   native <- FIG3D_PICTURES[match(picture$file, FIG3D_PICTURES$file), ]
-  right <- page[1L] + page[3L]
-  bottom <- page[2L] + page[4L]
+
+  sirna <- base$sirna
+  sirna$x <- ekds_station_x(sirna$x, sirna$station, extra)
+  sirna$y <- ekds_spread_y(sirna$y, sirna$spread)
+
+  arrows <- base$arrows
+  arrows$x <- ekds_station_x(arrows$x, arrows$start, extra)
+  arrows$xend <- ekds_station_x(arrows$xend, arrows$end, extra)
+  arrows$y <- ekds_spread_y(arrows$y, arrows$spread_start)
+  arrows$yend <- ekds_spread_y(arrows$yend, arrows$spread_end)
+
+  # Two text boxes may never touch: the stations only move apart, so this can only be broken by a
+  # change to the sibling panel's own layout, which is exactly what it is here to catch.
+  pairs <- utils::combn(nrow(text), 2L)
+  apart <- text$right[pairs[1L, ]] <= text$x[pairs[2L, ]] |
+    text$right[pairs[2L, ]] <= text$x[pairs[1L, ]] |
+    text$bottom[pairs[1L, ]] <= text$top[pairs[2L, ]] |
+    text$bottom[pairs[2L, ]] <= text$top[pairs[1L, ]]
+
   stopifnot(
     "A pictogram of the knockdown schematic is not one of the sibling panel's" = !anyNA(native$file),
     "A pictogram of the knockdown schematic is stretched" =
@@ -258,44 +296,40 @@ ekds_panel <- function(numbers, height_pt = EKDS_PAGE[4L]) {
       !any(text$label %in% c(ekds_wells()$arms, numbers$arm_reported)),
     "Text of the knockdown schematic runs past its page" =
       all(text$x >= page[1L] & text$right <= right) &&
-      all(text$baseline - .716 * EKDS_TEXT_PT >= page[2L] &
-          text$baseline + .212 * EKDS_TEXT_PT <= bottom),
+      all(text$top >= page[2L] & text$bottom <= bottom),
     "A picture of the knockdown schematic runs past its page" = all(picture$x >= page[1L] &
       picture$y >= page[2L] & picture$x + picture$width <= right &
       picture$y + picture$height <= bottom),
+    "Two labels of the knockdown schematic have run into each other" = all(apart),
     "The knockdown schematic does not draw one arrow to each read-out" =
-      setequal(stats::na.omit(EKDS_ARROWS$readout), c("lipidomics", "RNA-seq")),
-    "The knockdown schematic does not flow downwards" = all(EKDS_ARROWS$yend > EKDS_ARROWS$y),
-    "The two arms of the knockdown schematic's split are not mirrored about its column" = {
-      split <- EKDS_ARROWS[!is.na(EKDS_ARROWS$readout), ]
-      left <- split[split$readout == "lipidomics", ]
-      rgt <- split[split$readout == "RNA-seq", ]
-      max(abs(c(left$x + rgt$x, left$xend + rgt$xend) - 2 * EKDS_MID)) < 1e-9 &&
-        isTRUE(all.equal(c(left$y, left$yend), c(rgt$y, rgt$yend)))
+      setequal(stats::na.omit(arrows$readout), c("lipidomics", "RNA-seq")),
+    "The knockdown schematic does not flow to the right" = all(arrows$xend > arrows$x),
+    "The knockdown schematic's split does not send one read-out up and the other down" = {
+      split <- arrows[!is.na(arrows$readout), ]
+      up <- split[split$readout == "lipidomics", ]
+      down <- split[split$readout == "RNA-seq", ]
+      up$yend < up$y && down$yend > down$y
     },
-    "A read-out of the knockdown schematic is not mirrored about its column" =
-      abs(sum(EKDS_READOUT$centre) - 2 * EKDS_MID) < 1e-3,
+    "A read-out of the knockdown schematic is no longer labelled under its own instrument" = {
+      ms <- picture[picture$file == "fig3h_lipidomics.png", ]
+      sq <- picture[picture$file == "fig3d_sequencer.png", ]
+      lip <- text[text$label == "lipidomics", ]
+      rna <- text[text$label == "RNA-seq", ]
+      lip$top > ms$y + ms$height && rna$top > sq$y + sq$height
+    },
     "The knockdown schematic draws a lipid-treatment branch" =
       !any(grepl("lipid", setdiff(text$label, "lipidomics"), ignore.case = TRUE)),
-    ## The narrower page is held by its own floor rather than by eye: the two read-out labels sit
-    ## side by side at the bottom of the panel and are what the width is for.
-    "The read-out labels of the knockdown schematic have closed up" =
-      (readout$centre[2L] - readout$width[2L] / 2) -
-        (readout$centre[1L] + readout$width[1L] / 2) >= EKDS_WIDTH_FLOOR,
-    "A siRNA duplex of the knockdown schematic runs past its page or over the plate" =
-      all(EKDS_SIRNA_AT$x + EKDS_SIRNA_SPAN[1L] >= page[1L]) &&
-      all(EKDS_SIRNA_AT$x + EKDS_SIRNA_SPAN[2L] <= right) &&
-      EKDS_SIRNA_AT$x[1L] + EKDS_SIRNA_SPAN[2L] < EKDS_MID - EKDS_PLATE_HALF &&
-      EKDS_SIRNA_AT$x[2L] + EKDS_SIRNA_SPAN[1L] > EKDS_MID + EKDS_PLATE_HALF)
+    "A siRNA duplex of the knockdown schematic runs past its page" =
+      all(sirna$x + FIG3D_SIRNA_SHAPE$x * FIG3D_SIRNA_UNIT >= page[1L]) &&
+      all(sirna$x + FIG3D_SIRNA_SHAPE$xend * FIG3D_SIRNA_UNIT <= right))
 
   layers <- c(
     lapply(seq_len(nrow(picture)), function(i)
       msp_picture_pt(picture$path[i], picture$x[i], picture$y[i], picture$width[i],
         picture$height[i])),
-    unlist(lapply(seq_len(nrow(EKDS_SIRNA_AT)), function(i) fig3d_sirna_layers(EKDS_SIRNA_AT[i, ])),
+    unlist(lapply(seq_len(nrow(sirna)), function(i) fig3d_sirna_layers(sirna[i, ])),
       recursive = FALSE),
-    msp_arrow_pt(EKDS_ARROWS$x, EKDS_ARROWS$y, EKDS_ARROWS$xend, EKDS_ARROWS$yend,
-      EKDS_ARROW_PT, EKDS_HEAD_PT),
+    msp_arrow_pt(arrows$x, arrows$y, arrows$xend, arrows$yend, EKDS_ARROW_PT, EKDS_HEAD_PT),
     list(msp_text_pt(text$x, text$baseline, text$label, EKDS_TEXT_PT, hjust = 0)))
   # Transparent, so that nothing beside the panel is covered by its page.
   msp_artboard_panel(unname(layers), list(numbers = numbers, text = text), page,
@@ -310,11 +344,11 @@ ekds_run <- function(args = commandArgs(TRUE)) {
   output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure3"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   numbers <- ekds_numbers()
-  panel <- ekds_panel(numbers, height_pt = EKDS_PAGE_H)
-  manuscript_panel_graphics(panel$plot, file.path(output, "Figure3D"), panel$width, panel$height,
+  panel <- ekds_panel(numbers)
+  manuscript_panel_graphics(panel$plot, file.path(output, "Figure3C"), panel$width, panel$height,
     panel$bg)
-  message(sprintf("Figure3D  %.2f x %.2f mm (%g x %g pt); %d arms, %d wells, %d libraries, %d lipids",
-    panel$width, panel$height, EKDS_PAGE[3L], EKDS_PAGE_H, numbers$arms, numbers$total_wells,
+  message(sprintf("Figure3C  %.2f x %.2f mm (%g x %g pt); %d arms, %d wells, %d libraries, %d lipids",
+    panel$width, panel$height, EKDS_PAGE[3L], EKDS_PAGE[4L], numbers$arms, numbers$total_wells,
     numbers$rna_libraries, numbers$lipids))
   print(numbers)
   invisible(panel)

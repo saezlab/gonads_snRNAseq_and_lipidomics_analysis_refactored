@@ -342,7 +342,7 @@ EP_HEAT_RIGHT <- 4       # pt of right margin; nothing overhangs the last column
 EP_HEAT_RUN <- 700       # pt of run a column may use, so the page stays a portrait page
 EP_HEAT_PAGE <- 578      # pt of usable width on a 612 pt supplementary page
 
-# The colour key is written as coloured words rather than a legend box, as Figure 3B writes it.
+# The colour key is written as coloured words rather than a legend box, as Figure S11B writes it.
 ep_key_of_words <- function(labels, colours, gap_pt = 14) paste(
   sprintf("<span style='color:%s'>**%s**</span>", colours, labels),
   collapse = sprintf("<span style='font-size:%gpt'> </span>", gap_pt))

@@ -353,7 +353,7 @@ cat(sprintf("Figure S10A: %d FCG mice, %d csb177 vehicle mice (rule B) and %d cs
 ##
 ## Red and blue are the sex of the animal, which is what they mean everywhere in this
 ## paper; the gene name above each pair is coloured by that gene's own direction, as it
-## is in Figure 3E.
+## is in Figure 3F.
 ##
 ## Nothing is refitted: the p values are the saved FCG hepatocyte fit (ttop_full_long.csv,
 ## the fit behind Table S3), the same source as S10A's gonadal p value.

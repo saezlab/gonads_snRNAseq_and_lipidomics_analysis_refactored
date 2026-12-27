@@ -30,7 +30,7 @@
 #
 # What it shows, from those tables as they stand: the machinery is zonated, but it sits on the
 # identity line, so the zonation is the same in both gonadal sexes; the exceptions are the enzymes
-# Figure 6 itself selects, which are ringed, as Figure 3C rings Cers6; and Cers6, the enzyme
+# Figure 6 itself selects, which are ringed, as Figure 3B rings Cers6; and Cers6, the enzyme
 # Figure 3 follows, is periportal in both gonadal sexes and is not among them, so the chain-length
 # result of Figure 3 is a gonadal result and not a zonal one.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
