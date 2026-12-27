@@ -35,17 +35,17 @@
       "width_pt": 451.2756
     },
     "3": {
-      "height_pt": 587.29,
+      "height_pt": 472.8,
       "legend": "Figure 3: Sex-biased chain-length enzymes set the N-acyl composition of hepatic sphingolip",
-      "objectId": "kix.6k5hm6q3l54d",
+      "objectId": "kix.12s9afnp4r4a",
       "png": "FCGL_Fig3.png",
       "png_px": [
         2432,
-        3165
+        2548
       ],
-      "png_sha256": "171ac66794405a9549868314e3a18dcf66f5e5b75ba18a224c5431bc5ab95717",
-      "pushed_at": "2026-12-26T23:42:15+01:00",
-      "pushed_revision": "AIABs5-slrAoL1BRMrAhKesjrmuyjbkWPFfHaZ2yGOGDAhXxBVhxSyr29RP6cjJDp_c-FqrnlxwzOg9B7t0_4MZFyA6zbpGMe8BeKmkp51zC",
+      "png_sha256": "43595ec20cce36753b48f76a2cdb20fb82131ae88817c66fe72821f40acf0fff",
+      "pushed_at": "2026-12-27T02:16:43+01:00",
+      "pushed_revision": "AIABs58RuYNgpka9YhCBRw34xizSLI1yStc7-FhQx7rzJdM4T3jXDmAx8-MQtY4WwLK7ggrOwssyC1VpU-NAJkb1J8weyl02bJK8vErh_Lji",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/6veq4oqf6oq0ahhw7g7kh/FCGL_Fig3.png?rlkey=vmbhi8xssxsuz8pjtc4t23uwi&raw=1",
       "width_pt": 451.2755
@@ -83,17 +83,17 @@
       "width_pt": 451.2756
     },
     "6": {
-      "height_pt": 587.67,
+      "height_pt": 456.79,
       "legend": "Figure 6: Pericentral and periportal gene-lipid associations are polarized by gonadal sex",
-      "objectId": "kix.etl4ly8xf7e",
+      "objectId": "kix.5dclue2rjqaj",
       "png": "FCGL_Fig6.png",
       "png_px": [
         2455,
-        3197
+        2485
       ],
-      "png_sha256": "a26025c92838525ec334bfc4b157911b6e9fd4b09ebc1411293bba4cdaea802a",
-      "pushed_at": "2026-12-26T23:42:16+01:00",
-      "pushed_revision": "AIABs5-slrAoL1BRMrAhKesjrmuyjbkWPFfHaZ2yGOGDAhXxBVhxSyr29RP6cjJDp_c-FqrnlxwzOg9B7t0_4MZFyA6zbpGMe8BeKmkp51zC",
+      "png_sha256": "01be58e35a552f0c978da39f6ddd68753d2f46f3be656c2a67d5085bb41fc48d",
+      "pushed_at": "2026-12-27T02:16:44+01:00",
+      "pushed_revision": "AIABs58RuYNgpka9YhCBRw34xizSLI1yStc7-FhQx7rzJdM4T3jXDmAx8-MQtY4WwLK7ggrOwssyC1VpU-NAJkb1J8weyl02bJK8vErh_Lji",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/ig1pxjwhkit0at5pt3luc/FCGL_Fig6.png?rlkey=wfwyxfg9whw7oz4zdyattqru9&raw=1",
       "width_pt": 451.2756
@@ -104,12 +104,12 @@
       "objectId": "kix.vczaall49vvz",
       "png": "FCGL_Fig7.png",
       "png_px": [
-        2539,
+        2534,
         3278
       ],
-      "png_sha256": "d9e63411ef9885790d969df1324d9a3885b8009c100e61232e1591268620ee60",
-      "pushed_at": "2026-12-26T23:42:17+01:00",
-      "pushed_revision": "AIABs5-slrAoL1BRMrAhKesjrmuyjbkWPFfHaZ2yGOGDAhXxBVhxSyr29RP6cjJDp_c-FqrnlxwzOg9B7t0_4MZFyA6zbpGMe8BeKmkp51zC",
+      "png_sha256": "ae3af33a31bef09b1734b159d3b04c4b5753d7efecda7f7cf8341790ff49a4ff",
+      "pushed_at": "2026-12-27T02:16:45+01:00",
+      "pushed_revision": "AIABs58RuYNgpka9YhCBRw34xizSLI1yStc7-FhQx7rzJdM4T3jXDmAx8-MQtY4WwLK7ggrOwssyC1VpU-NAJkb1J8weyl02bJK8vErh_Lji",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/22rquhlj7rrlxbq95ievt/FCGL_Fig7.png?rlkey=ldornb8i2sq6zrp3iwyjauivc&raw=1",
       "width_pt": 451.2789
