@@ -273,7 +273,14 @@ gls_7k_frame <- c(54.7, 29.9)
 # 0.2 cells clear of the grid, so they have gls_7k_strip - 0.2 cells; narrower columns need more of them to hold
 # the same 17.2 pt label, which is why the strip is counted in cells here and asserted in points below.
 gls_7k_strip <- 1.9
-gls_panel_7k <- function(classes, class_order, width = 266, height = 130) {
+# The page Figure 7K occupies. It was 266 x 130 pt until 27 December 2026, when it took 33 pt of the white
+# space between the panels of its row (James: "make 7J-K a bit wider to reduce the white space between 7I+J
+# and J+K") and gave up 5 pt of height so that its drawn content is as tall as 7I's and 7J's (James: "make 7K
+# slightly shorter so its the same height as 7I-J"). Both are redrawn, not scaled: the grid takes whatever is
+# left of the page after the fixed gls_7k_frame furniture, so a wider page gives wider cells and a shorter one
+# shorter rows, and the assertions below say a cell still holds its number and its triangle.
+GLS_7K_PAGE <- c(width = 299, height = 125)
+gls_panel_7k <- function(classes, class_order, width = GLS_7K_PAGE[["width"]], height = GLS_7K_PAGE[["height"]]) {
   order <- unique(class_order$lipid_class)
   order <- order[order %in% classes$lipid_class[classes$n_lipids >= lipid_class_min_species]]
   d <- classes[classes$lipid_class %in% order, ]
@@ -469,9 +476,10 @@ gls_run <- function(args = commandArgs(TRUE)) {
   for (name in names(tables)) utils::write.csv(tables[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
   for (name in setdiff(names(tables), c("stable_links", "agreement_sensitivity"))) { cat("\n", name, "\n", sep = ""); print(tables[[name]], row.names = FALSE, digits = 3) }
   draw <- function(plot, name, width, height) manuscript_panel_graphics(plot, file.path(output, "panels", name), width, height)
-  # 7K is 266 x 130 pt: the middle row of Figure 7 carries the chain axis and Cers6 beside it.
+  # The middle row of Figure 7 carries the chain axis and Cers6 beside this panel; GLS_7K_PAGE says what is
+  # left for it and why. Its ink right edge lands on 593.003 pt, the edge the figure's right-hand panels share.
   draw(gls_panel_7k(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])),
-    "Figure7K", msp_page_mm(266), msp_page_mm(130))
+    "Figure7K", msp_page_mm(GLS_7K_PAGE[["width"]]), msp_page_mm(GLS_7K_PAGE[["height"]]))
   draw(gls_panel_7l(links$shown), "Figure7L", 205, 66)
   draw(gls_panel_s25e(main), "FigureS25E", 60, 46)
   draw(gls_panel_s25f(tables$agreement_with_fcg), "FigureS25F", 90, 60)

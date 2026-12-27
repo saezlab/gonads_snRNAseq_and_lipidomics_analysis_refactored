@@ -731,13 +731,18 @@ sbd_run <- function(args = commandArgs(TRUE)) {
     msp_page_mm(SBD_7G_PAGE[["width"]]), msp_page_mm(SBD_7G_PAGE[["height"]]))
   manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS25D"), 101, 46)
   manuscript_panel_graphics(sbd_panel_s19c(result), file.path(output, "panels/FigureS25C"), 62, 70)
-  # The middle row of Figure 7 is 12.5655 to 598.5767 pt since 28 December 2026, when 7K came left 8.447 pt
-  # to put its ink on the right edge the figure's panels share: 140 + 110 + 318 pt of panel, a 13.23 pt gutter
-  # between 7I and 7J and 4.78 pt between 7J and 7K. The two pages drawn here keep the sizes they had.
+  # The middle row of Figure 7 runs from 8.8483 to 598.567 pt: 140 + 128 + 299 pt of page. 7J went from 110
+  # to 128 pt and 7K from 266 to 299 on 27 December 2026 (James: "make 7J-K a bit wider to reduce the white
+  # space between 7I+J and J+K"); the width came out of the white between the panels and not off either end -
+  # 7I's ink still sits on 14.4103 and 7K's on the 593.003 the figure's right-hand panels share. The two
+  # widths are the ones that leave 22.12 pt of white on each side of 7J, measured ink to ink as the eye sees
+  # it, which is the 22.13 pt the G/H row above leaves between 7G and 7H. The pages are therefore not evenly
+  # spaced - their left and right margins differ - and the layout file carries the positions that make the
+  # white even. 7I keeps the page it had, because the row is measured from its left edge.
   manuscript_panel_graphics(sbd_panel_7i(result), file.path(output, "panels/Figure7I"),
     msp_page_mm(140), msp_page_mm(130))
   manuscript_panel_graphics(sbd_panel_7j(result), file.path(output, "panels/Figure7J"),
-    msp_page_mm(110), msp_page_mm(130))
+    msp_page_mm(128), msp_page_mm(130))
   # analysis_current() and analysis_path() resolve to absolute paths; record them relative to the
   # repository root so the promoted manifest does not carry this checkout's location (22 Dec 2026).
   utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),
