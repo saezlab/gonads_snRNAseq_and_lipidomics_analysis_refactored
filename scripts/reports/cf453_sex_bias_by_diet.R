@@ -333,19 +333,21 @@ sbd_zone_colours <- function() {
     "Lipids" = sbd_sex_colours())
 }
 
-# The page Figure 7G occupies: 216 x 157 pt, placed at 8.8308, 270.0 so that its ink left edge sits on
-# 14.4108 pt, the left boundary of the art span that 7A, 7I and 7L share. The plot is drawn into the lower
-# 113.121 pt, which is the 130 pt page it had less the 16.879 pt the two deleted header lines took, so the
-# plotted rectangle keeps exactly the height and the measurements it had. The 43.879 pt band left above the
-# plot holds the three lobule cartoons that name the columns.
-SBD_7G_PAGE <- c(width = 216, height = 157, plot = 113.121)
+# The page Figure 7G occupies: 216 x 143 pt, placed at 8.8308, 271.586, so that its ink left edge sits on
+# 14.4108 pt, the left boundary of the art span that 7A, 7I and 7L share, and its ink top on 280.07, which
+# leaves the G/H row as much white above it as below it. The plot is drawn into the lower 113.121 pt, which
+# is the 130 pt page it had less the 16.879 pt the two deleted header lines took, so the plotted rectangle
+# keeps exactly the height and the measurements it had. The 29.879 pt band above the plot holds the three
+# zone cartoons that name the columns.
+SBD_7G_PAGE <- c(width = 216, height = 143, plot = 113.121)
 
-# The slice of the lobule drawn over each column, in points: 46 pt long, each sex's half 11.974 pt across, so
-# that a half keeps the 3.84 : 1 proportions of the Figure 6D key. The two halves meet with no gap, so the
-# cartoon is one slice and the strip is one row of them (James, 27 December 2026: "i dont want two zonation x
-# sex cartoon rows at the top. one, with both sides labelled"). 9.96 pt of air above puts the slice in the
-# middle of the band, with as much white under it as over it.
-SBD_7G_WEDGE <- c(length = 46, width = 11.974, top = 9.96, label_size = 7)
+# The slice of the lobule over each column, in points, and the shape Figure 5C draws under its x axis:
+# 48 pt long by 12.912 pt deep, which is 5C's 55.24 x 14.86 at 0.869, with 5C's own boundary, short side and
+# its two greys. 8.4835 pt of air above puts the row in the middle of the band, with as much white under it
+# as over it, which sbd_7g_wedges() asserts.
+SBD_7G_WEDGE <- c(length = 48, width = 12.912, top = 8.4835)
+SBD_7G_WEDGE_SHAPE <- list(boundary = c(.554, .403), short = .848,
+  colours = c(PC = "#666666", PP = "#BBBBBB"))
 
 # Where ggplot2 puts the pieces of a plot on a page this size, in points from its top left corner. The gtable's
 # fixed widths and heights convert straight to points and the null ones share what is left, so a facet panel's
@@ -378,66 +380,32 @@ sbd_facet_centres <- function(plot, width, height) {
     panel_height = unname(measured$heights[sort(unique(measured$panels$t))[1L]]))
 }
 
-# Where a polygon reaches, along the slice, at one position across it: the two crossings of that level.
-sbd_crossing <- function(along, across, level) {
-  after <- c(seq_along(along)[-1L], 1L)
-  from <- across; to <- across[after]
-  hit <- (from - level) * (to - level) <= 0 & from != to
-  stopifnot(any(hit))
-  step <- (level - from[hit]) / (to[hit] - from[hit])
-  range(along[hit] + step * (along[after][hit] - along[hit]))
-}
-
-# A name written in a slice has to fit inside it, at the type size it is set. The slice is borrowed geometry:
-# a longer name, or a larger type size, would print over its curved edge instead of failing here.
-sbd_label_fits <- function(label, size, length, width, boundary, at, across = .53) {
-  shape <- msp_lobule_wedge_zones(0, 0, length, width, "right", "bottom", boundary)
-  # With both zones the periportal piece is the whole slice, so it is the outline the name has to stay inside.
-  shape <- shape[shape$zone == "PP", ]
-  # x runs along the slice and y across it, negative because long_side = "bottom" measures upwards.
-  span <- sbd_crossing(shape$x, -shape$y, across * width)
-  half <- msp_width_pt(label, size) / 2
-  at * length - half >= span[1L] && at * length + half <= span[2L] && .716 * size + 1 <= width
-}
-
-# The lobule key of Figure 6D laid on its side over each column of 7G, in place of the two header lines the
-# column carried. It is that key's slice turned a quarter turn, so the central vein is at the left and the
-# portal end at the right, the lying form Figures 5C and 7L use. One slice to a column (James, 27 December
-# 2026: "i dont want two zonation x sex cartoon rows at the top. one, with both sides labelled. no grey. and
-# the last column can be M PC+PP and F PC+PP instead of liver"): the female half above the male half, meeting
-# along the middle with no gap between them, and a name written inside each half. The slice carries the two
-# colours its column's points carry and nothing else - no zone is greyed out, because the name says which
-# zone the column is, and where the name sits along the slice says it again: at the vein end for pericentral,
-# at the portal end for periportal, and across the whole slice for the whole-liver lipids, which are not
-# zone-resolved and are named "PC+PP".
+# What each column of 7G measures, drawn over it in place of the two header lines it used to carry: the shape
+# Figure 5C sets under its own x axis, in 5C's two greys (James, 27 December 2026: "from left to right i want,
+# in the style of the grey 5C x axis cartoon: 1) PC dark grey 2) PP light grey 3) PC dark grey and PP light
+# grey fused together to signify a whole lobule"). No sex and no name: the cartoon says which part of the
+# lobule the column counts, and nothing else. The three shapes are the three pieces of ONE slice - the
+# pericentral wedge, the periportal ring, and both together - so the third really is the first two fused,
+# and the first two are the sizes they are because that is how much of a lobule each zone is.
 sbd_7g_wedges <- function(centres, panel_width) {
-  zone <- get_color_palette("zonation_gonad")
-  columns <- list(
-    list(name = "PC", at = .29, fill = c(female = unname(zone[["OPC"]]), male = unname(zone[["TPC"]]))),
-    list(name = "PP", at = .745, fill = c(female = unname(zone[["OPP"]]), male = unname(zone[["TPP"]]))),
-    list(name = "PC+PP", at = .5, fill = sbd_sex_colours()))
-  # Each half keeps the boundary 6D measured for that sex; the side says which edge of the lying half carries
-  # the vein, and so which way it grows from the middle line the two share.
-  sexes <- list(list(sex = "female", letter = "F", side = "bottom", boundary = c(.551, .424)),
-    list(sex = "male", letter = "M", side = "top", boundary = c(.551, .362)))
-  len <- SBD_7G_WEDGE[["length"]]; wide <- SBD_7G_WEDGE[["width"]]
-  size <- SBD_7G_WEDGE[["label_size"]]
-  middle <- SBD_7G_WEDGE[["top"]] + wide
-  stopifnot("A lobule cartoon of Figure 7G is wider than the column it names" = len <= panel_width,
-    "The lobule cartoons of Figure 7G are deeper than the band left above the plot" =
-      SBD_7G_WEDGE[["top"]] + 2 * wide < SBD_7G_PAGE[["height"]] - SBD_7G_PAGE[["plot"]])
+  len <- SBD_7G_WEDGE[["length"]]; wide <- SBD_7G_WEDGE[["width"]]; top <- SBD_7G_WEDGE[["top"]]
+  shape <- SBD_7G_WEDGE_SHAPE
+  band <- SBD_7G_PAGE[["height"]] - SBD_7G_PAGE[["plot"]]
+  zones <- list("PC", "PP", c("PC", "PP"))
+  stopifnot("The zone cartoons of Figure 7G do not sit in the middle of the band above the plot" =
+    abs(top - (band - top - wide)) < .01)
   grobs <- list()
-  for (index in seq_along(columns)) {
-    column <- columns[[index]]
-    for (one in sexes) {
-      colour <- unname(column$fill[[one$sex]])
-      label <- paste(one$letter, column$name)
-      stopifnot("A zonation name of Figure 7G does not fit the slice it is written in" =
-        sbd_label_fits(label, size, len, wide, one$boundary, column$at))
-      grobs <- c(grobs, list(msp_lobule_wedge(centres[index] - len / 2, middle, len, wide,
-        c(PC = colour, PP = colour), towards = "right", long_side = one$side, boundary = one$boundary,
-        labels = c(NA_character_, label), label_at = c(PC = column$at, PP = column$at), label_size = size)))
-    }
+  for (index in seq_along(zones)) {
+    drawn <- zones[[index]]
+    # A zone alone does not reach both ends of the slice, so each piece is centred on the ink it actually
+    # draws rather than on the slice it is cut from. The slice is borrowed geometry: a wider one, or a
+    # narrower column, fails here instead of printing over the column next to it.
+    piece <- msp_lobule_wedge_zones(0, 0, len, wide, "right", "top", shape$boundary, shape$short, drawn)
+    span <- range(piece$x)
+    stopifnot("A zone cartoon of Figure 7G is wider than the column it names" = diff(span) <= panel_width)
+    grobs <- c(grobs, list(msp_lobule_wedge(centres[index] - mean(span), top, len, wide, shape$colours,
+      towards = "right", long_side = "top", boundary = shape$boundary, short = shape$short,
+      zones = drawn, labels = rep(NA_character_, length(drawn)))))
   }
   grobs
 }
@@ -465,9 +433,9 @@ sbd_panel_6g <- function(result) {
   tests$label <- sprintf("italic(p) == '%s'", ifelse(tests$p < .001, "<0.001", formatC(tests$p, digits = 2, format = "g", flag = "#")))
   # The columns carried three header lines until 27 December 2026: the zone, the number of features, and the
   # p value. The first two are gone (James: "you can delete the first two lines of text above each column"),
-  # and a lobule cartoon over each column now says which zone and which sex colours it is drawn in. The zone
-  # name and the counts are no longer printed anywhere on the panel; both stay in main.csv and belong to the
-  # legend, which has to say that the first two columns count genes and the third counts lipids.
+  # and a grey zone cartoon over each column now says which part of the lobule it counts. The zone name and
+  # the counts are no longer printed anywhere on the panel; both stay in main.csv and belong to the legend,
+  # which has to say that the first two columns count genes and the third counts lipids.
   range <- c(-1.05, 1.5)
   stopifnot("A value of Figure 7G is outside its axis" = min(points$low) > range[1L] && max(points$high) < 1.2)
   # No "Male-biased" / "Female-biased" key in the panel since 24 December 2026 (James: "drop the male
