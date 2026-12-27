@@ -1,15 +1,13 @@
 ### Figure S26 panels ###
 #
 # The CF453 chronic Western diet sci-RNA-seq dataset itself: how the nuclei were
-# filtered, how the clusters were annotated, what cell types they resolve to and
-# how those labels compare with the collaborator's published scANVI labels.
+# filtered, how the clusters were annotated and what cell types they resolve to.
 #
 # Sections in this file:
 #   S26A  UMAP of all nuclei, coloured by cell type
 #   S26B  Marker detection per cluster (the evidence behind the labels)
 #   S26C  Cell-type composition per animal, by sex and diet
-#   S26D  Reprocessed labels against the published scANVI labels
-#   S26E  The cluster filter: what was removed and under which rule
+#   S26D  The cluster filter: what was removed and under which rule
 #
 # Scope note. Figure 6 and Figure S25 use this cohort for diet and sex results.
 # This figure is deliberately descriptive only - annotation, composition and
@@ -31,8 +29,6 @@
 #       sample, sex, diet, cell type and per-nucleus counts and genes.
 #   data/cohorts/cf453/reprocessed/umap_coordinates.csv.gz UMAP of the same
 #       nuclei (umap.unintegrated, 20 PCs), exported from the reprocessing run.
-#   data/cohorts/cf453/cell_metadata.csv                   the collaborator's
-#       published per-nucleus scANVI labels, for S26D only.
 #
 # S26A is skipped with a message, and the assembler draws a placeholder, if the
 # UMAP coordinate export is absent; no other panel depends on it. S26A also
@@ -301,98 +297,7 @@ p_s26c <- ggplot(s26c, aes(group, pct, colour = group)) +
 fcgl_supp_save(p_s26c, "FigS26C_cf453_composition.pdf", SUPP$full, 40)
 
 
-### Fig. S26 - Reprocessed against published labels (S26D) ###
-#
-# Why this panel exists: Figure 6 switched to hepatocytes selected by our own
-# reprocessing on 2026-12-16, so the agreement with the collaborator's published
-# scANVI labels is part of the evidence for that switch rather than a detail.
-#
-# Nuclei are matched on sample plus the four trailing barcode fields, which is
-# unique on both sides. The published labels resolve 10 classes against our 5,
-# so they are collapsed to the same five: Hep, EC, {KC, Myeloid, T, B},
-# {HSC, SMC, MC}, BEC. Nuclei that our QC keeps but the published metadata does
-# not carry are counted in the subtitle and are not plotted: they have no
-# published label to agree or disagree with.
-
-s26d_meta <- read.csv(file.path(s26_repo, "data/cohorts/cf453/cell_metadata.csv"),
-                      stringsAsFactors = FALSE)
-names(s26d_meta)[1] <- "barcode"
-s26d_collapse <- c(Hep = "Hepatocytes", EC = "Endothelial cells",
-                   KC = "Immune cells", Myeloid = "Immune cells",
-                   T = "Immune cells", B = "Immune cells",
-                   HSC = "Stellate cells", SMC = "Stellate cells",
-                   MC = "Stellate cells", BEC = "Cholangiocytes")
-stopifnot(setequal(unique(s26d_meta$cell_type_scanvi), names(s26d_collapse)))
-
-s26d_key <- function(x) vapply(strsplit(x, "_", fixed = TRUE),
-                               function(p) paste(utils::tail(p, 4), collapse = "_"), "")
-s26d_meta$key <- paste(s26d_meta$sample, s26d_key(s26d_meta$barcode))
-s26d_meta$published <- factor(unname(s26d_collapse[s26d_meta$cell_type_scanvi]),
-                              levels = s26_types)
-stopifnot(!anyDuplicated(s26d_meta$key))
-
-s26d_nuc <- s26_nuclei
-s26d_nuc$key <- paste(s26d_nuc$sample, s26d_nuc$X)
-stopifnot(!anyDuplicated(s26d_nuc$key))
-
-s26d <- dplyr::inner_join(s26d_nuc[, c("key", "cell_type")],
-                          s26d_meta[, c("key", "published")], by = "key")
-s26d_unmatched <- nrow(s26d_nuc) - nrow(s26d)
-s26d_agree <- 100 * mean(as.character(s26d$cell_type) == as.character(s26d$published))
-
-s26d_tab <- s26d %>%
-  dplyr::count(published, cell_type, .drop = FALSE) %>%
-  dplyr::group_by(published) %>%
-  dplyr::mutate(pct = 100 * n / sum(n)) %>%
-  dplyr::ungroup()
-
-## Every disagreement is printed exactly; only the five agreeing cells, which run
-## to six figures, are abbreviated, because "136,510" is wider than its tile at
-## this panel width. Nothing a reader needs to count is rounded.
-s26d_label <- function(n) {
-  ifelse(n == 0, "",
-         ifelse(n < 10000, s26_comma(n),
-                paste0(formatC(n / 1000, format = "f", digits = 0), "k")))
-}
-
-p_s26d <- ggplot(s26d_tab, aes(cell_type, published, fill = pct)) +
-  geom_tile(colour = "white", linewidth = 0.3) +
-  geom_text(aes(label = s26d_label(n), colour = pct > 55),
-            size = pt(FCG$axis_text)) +
-  scale_colour_manual(values = c("FALSE" = "black", "TRUE" = "white"), guide = "none") +
-  ## The key's title is broken over three lines, not two (24 December 2026):
-  ## "published class" ran to 47.9 pt and was the widest thing in the legend,
-  ## so it, and not the colour bar, set how much width the matrix lost. On three
-  ## lines the legend is 18 pt narrower and every column is 3.6 pt wider.
-  scale_fill_gradient(low = "#f2f2f2", high = "#08306b", limits = c(0, 100),
-                      breaks = c(0, 50, 100), name = "% of the\npublished\nclass") +
-  scale_x_discrete(expand = c(0, 0)) +
-  scale_y_discrete(expand = c(0, 0), limits = rev(s26_types),
-                   labels = function(v) sub(" ", "\n", v)) +
-  labs(x = "This reprocessing", y = "Published scANVI label",
-       title = sprintf("%.1f%% of %s matched nuclei agree",
-                       s26d_agree, s26_comma(nrow(s26d))),
-       subtitle = sprintf("%s further nuclei pass our QC\nand carry no published label",
-                          s26_comma(s26d_unmatched))) +
-  ## clip = "off" for the tile values only (24 December 2026). At this panel
-  ## width "1,044", the Cholangiocyte diagonal, is 17.5 pt against a 16.6 pt
-  ## column, so without this the last column's value was cut in half at the
-  ## right-hand edge of the plotting area. The counts are deliberately printed
-  ## exactly, and 7 pt is the floor for panel text, so the half-point of
-  ## overhang is the honest way out: nothing else is drawn near enough to
-  ## collide with it.
-  coord_cartesian(clip = "off") +
-  fcgl_theme_supp() +
-  theme(axis.line = element_blank(), axis.ticks = element_blank(),
-        axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1),
-        plot.title = element_text(hjust = 0),
-        plot.subtitle = element_text(size = FCG$axis_text, hjust = 0),
-        legend.position = "right", legend.key.width = unit(2.6, "mm"))
-
-fcgl_supp_save(p_s26d, "FigS26D_cf453_label_agreement.pdf", SUPP$half, 66)
-
-
-### Fig. S26 - The cluster filter (S26E) ###
+### Fig. S26 - The cluster filter (S26D) ###
 #
 # Both removal rules of cf453_reprocessing.R on one pair of axes, over all 59
 # resolution-1 clusters. x is the median genes per nucleus, which is the "low
@@ -402,26 +307,26 @@ fcgl_supp_save(p_s26d, "FigS26D_cf453_label_agreement.pdf", SUPP$half, 66)
 # computed and written to cluster_filter.csv but was deliberately not used to
 # remove nuclei, and is not shown here for that reason.
 
-s26e <- read.csv(file.path(s26_dir, "cluster_filter.csv"), stringsAsFactors = FALSE)
-s26e$removed[s26e$removed == ""] <- "kept"
-s26e$removed <- factor(s26e$removed, levels = c("kept", "doublet", "low genes"))
-stopifnot(nrow(s26e) == 59, sum(s26e$n[s26e$removed == "kept"]) == nrow(s26_nuclei))
+s26d <- read.csv(file.path(s26_dir, "cluster_filter.csv"), stringsAsFactors = FALSE)
+s26d$removed[s26d$removed == ""] <- "kept"
+s26d$removed <- factor(s26d$removed, levels = c("kept", "doublet", "low genes"))
+stopifnot(nrow(s26d) == 59, sum(s26d$n[s26d$removed == "kept"]) == nrow(s26_nuclei))
 
-s26e_n <- tapply(s26e$n, s26e$removed, sum)
+s26d_n <- tapply(s26d$n, s26d$removed, sum)
 ## "cluster", not "clusters", for the one low-gene cluster (24 December 2026).
-s26e_lab <- sprintf("%s (%d cluster%s, %s nuclei)", levels(s26e$removed),
-                    as.integer(table(s26e$removed)),
-                    ifelse(as.integer(table(s26e$removed)) == 1L, "", "s"),
-                    s26_comma(as.integer(s26e_n)))
+s26d_lab <- sprintf("%s (%d cluster%s, %s nuclei)", levels(s26d$removed),
+                    as.integer(table(s26d$removed)),
+                    ifelse(as.integer(table(s26d$removed)) == 1L, "", "s"),
+                    s26_comma(as.integer(s26d_n)))
 
-p_s26e <- ggplot(s26e, aes(median_genes, lineages, size = n, fill = removed)) +
+p_s26d <- ggplot(s26d, aes(median_genes, lineages, size = n, fill = removed)) +
   geom_vline(xintercept = 300, linetype = "22", linewidth = 0.3, colour = "grey40") +
   geom_hline(yintercept = 1.5, linetype = "22", linewidth = 0.3, colour = "grey40") +
   geom_point(shape = 21, stroke = 0.2, colour = "black", alpha = 0.85,
              position = position_jitter(width = 0, height = 0.06, seed = 1)) +
   scale_fill_manual(values = c(kept = "#d9d9d9", doublet = "#bf2e2e",
                                "low genes" = "#205cbc"),
-                    labels = s26e_lab, name = NULL) +
+                    labels = s26d_lab, name = NULL) +
   scale_size_area(max_size = 3.4, breaks = c(1000, 10000, 30000),
                   labels = s26_comma, name = "Nuclei") +
   scale_x_continuous(trans = "log10", labels = s26_comma) +
@@ -446,7 +351,7 @@ p_s26e <- ggplot(s26e, aes(median_genes, lineages, size = n, fill = removed)) +
         legend.spacing.y = unit(1, "mm"),
         plot.title = element_text(hjust = 0))
 
-fcgl_supp_save(p_s26e, "FigS26E_cf453_cluster_filter.pdf", SUPP$half, 56)
+fcgl_supp_save(p_s26d, "FigS26D_cf453_cluster_filter.pdf", SUPP$half, 56)
 
 
 ### Fig. S26 - Assemble full figure (supp_figures/FigureS26.pdf) ###

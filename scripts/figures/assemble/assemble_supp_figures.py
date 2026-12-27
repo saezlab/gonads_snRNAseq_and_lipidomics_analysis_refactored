@@ -57,7 +57,7 @@ FIGS={
  # CF453 annotation panels that the manuscript calls Figure S26. It was written as S25
  # on 20 December and renamed on 21 December after the index moved it to S26. There is
  # no 25 here; the current Figure S25 is old S24 above.
- 26:['A','B','C','D','E']}
+ 26:['A','B','C','D']}
 def size(f):
     o=subprocess.run(['pdfinfo',f],capture_output=True,text=True).stdout
     m=re.search(r'Page size:\s+([\d.]+) x ([\d.]+)',o); return float(m[1])*25.4/72,float(m[2])*25.4/72

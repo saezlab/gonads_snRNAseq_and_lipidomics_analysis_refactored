@@ -10,7 +10,7 @@ The default readers prefer the verified CSV manifests even when local original o
 
 ## Where to find them
 
-All seven exports live under `data/RNA/pseudobulk_csv/`. The release registry maps each `<role>_transport` key to that export's `manifest.json`.
+All five exports live under `data/RNA/pseudobulk_csv/`. The release registry maps each `<role>_transport` key to that export's `manifest.json`.
 
 | Role / folder | Aggregated profiles | Scientific use |
 | --- | --- | --- |
@@ -18,11 +18,9 @@ All seven exports live under `data/RNA/pseudobulk_csv/`. The release registry ma
 | `current_gdx_zonation` | 44 | Expanded-marker sham/GDX, 22 paired mice; supporting analysis |
 | `current_wdsd_zonation` | 56 | Standard/Western-diet cohort, hepatocytes selected from the counts (16 December 2026); current Figure 6 |
 | `wdsd_hepatocytes` | 28 | Whole-hepatocyte profiles of the same nuclei |
-| `published_labels_wdsd_zonation` | 56 | The same cohort with the collaborator's original labels; used for Figure 6 until 16 December 2026, kept for comparison |
-| `published_labels_wdsd_hepatocytes` | 28 | Whole-hepatocyte profiles with the original labels; read by the historical Workflows 05b, 12 and 13 |
 | `historical_wdsd_zonation` | 56 | Original zone definition, retained for frozen comparison workflows |
 
-The current and historical diet-cohort zonation exports are different inputs. Never substitute one for the other to satisfy a missing-file check. All seven source objects have 20,123 genes; retained genes in a downstream model are determined by that model's documented eligibility rules.
+The current and historical diet-cohort zonation exports are different inputs. Never substitute one for the other to satisfy a missing-file check. All five source objects have 20,123 genes; retained genes in a downstream model are determined by that model's documented eligibility rules.
 
 ## Counts-only cell-type exports
 

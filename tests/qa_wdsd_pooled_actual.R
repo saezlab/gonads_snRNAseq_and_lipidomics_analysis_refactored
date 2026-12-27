@@ -43,9 +43,9 @@ qa_pooled_actual <- function(out = file.path(analysis_path("historical_wf12"),"f
   if (any(!file.exists(required))) stop("Actual outputs are not ready: ", paste(required[!file.exists(required)], collapse = ", "))
   qa_dir <- file.path(out, "QA")
   dir.create(qa_dir, recursive = TRUE, showWarnings = FALSE)
-  # The inputs of wp2_pooled_run(): the original-label profiles, not the current defaults.
-  inputs <- wp2_load_inputs(input_zonation = analysis_path("historical_wdsd_zonation_transport"),
-    input_hepatocytes = analysis_path("published_labels_wdsd_hepatocytes_transport"))
+  # The inputs of wp2_pooled_run(): the frozen original zone definition with the default
+  # whole-hepatocyte export.
+  inputs <- wp2_load_inputs(input_zonation = analysis_path("historical_wdsd_zonation_transport"))
   original <- wp2_pooled_reference()
   audit <- readRDS(file.path(out, "audit.rds"))
   analyses <- list(strict = readRDS(file.path(out, "pooled_analysis.rds")))

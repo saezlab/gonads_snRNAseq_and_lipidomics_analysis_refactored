@@ -17,8 +17,7 @@ S25A) and the Figure 7D histology tiles.
 | `Histopathology_scores.csv` | All seventeen scored items per mouse and the composite, read from the pathologist's scoring sheet `Befund_Cleland_v0840_2023.xlsx` (Tanja Poth, CMCP, 2023). The composite is the row sum, and equals the `Sum of Score` row of that sheet for all 28 mice. `CMCP slide ID` carries the slide numbering (`v0840-02` … `v0840-164`) so the scores can be traced back to the sheet. The five columns shared with `Mouse_phenotypes.csv` agree cell for cell. |
 | `Supplementary_file_1.csv` | The same table as exported earlier; kept because `scripts/figures/figure_s24.R` reads it. |
 | `reprocessed/` | Nuclei behind Figure 6 and S25A since 16 December 2026, from `scripts/reports/cf453_reprocessing.R`: cell type per nucleus (`nuclei.csv.gz`, 345,861), zonation scores of the hepatocytes (`zonation_score_per_nucleus.csv.gz`, 272,037), marker detection, cluster names and removed clusters. |
-| `cell_metadata.csv`, `qc_cells_per_sample.csv`, `zonation_score_per_nucleus.csv.gz`, `zonation_score_marker_detection.csv` | The same information with the collaborator's original labels. Kept for comparison. |
-| `mt_score_genes.csv` | Ensembl IDs of the 28,857 genes allowed in the mitochondrial gene score (the genes of the collaborator's merged object). Read by `scripts/reports/cf453_reprocessing.R`. |
+| `mt_score_genes.csv` | The gene universe of the mitochondrial score: 28,857 Ensembl IDs from the merged CF453 object built in the upstream preprocessing of this cohort (J. Lee, `scripts/core/cf453_scanvi_labels/`). `scripts/reports/cf453_reprocessing.R` draws the score's expression-matched control genes from this pool, so the score is computed over the same gene set as the preprocessing it inherits the QC thresholds from. |
 | `histology/cf453_histology_panel.png` | Representative liver per group (F-SD, F-WD, M-SD, M-WD): whole liver on 5 mm grid paper, H&E and Sirius Red, 600 dpi. Scale bars, 100 µm. Added 15 December 2026. |
 
 Histopathology (H&E and Sirius Red) was scored by Tanja Poth (Center for Model System and Comparative
@@ -33,11 +32,10 @@ records; `Mouse_phenotypes.csv` carries only the five items the figures plot.
 
 Figure 7D uses all three rows; `scripts/reports/figure_7d_histology_panel.R` lays it out. `scripts/reports/cf453_histology_tiles.py` cuts
 the twelve tiles unchanged (`Figure6D_{Live,HE,SiriusRed}_{group}.png`) into
-`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/`. The same images appear
-in the companion CF453 manuscript (Lee, Cleland et al.); if that is published first, cite it in the 6D legend.
+`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/histology/`.
 
 **Deposit.** The Figure 7D histology (H&E, Sirius Red and the whole-liver photographs) goes into the data deposit of
-*this* paper, not the companion manuscript's (James, 25 December 2026). It has no accession yet. This repository
+this paper. It has no accession yet. This repository
 holds only the assembled panel and the tiles cut from it. According to the
 [resume note of 25 December 2026](../../../docs/handoffs/2026-12-25_evening_resume.md), the original 40× slide scans are
 still with the pathology core and have to be obtained from there; no other file here records where they are.

@@ -43,7 +43,6 @@ steps() { cat <<'EOF'
   valgenes  figures/figure_6.R (validated genes)       -> 06_*/fig6_validated_genes            (gap)
   wf47      47_human_fig6_support.R                    -> revision_controls/task14_human_fig6  (gap)
   wf19c453  19_manuscript_cohort_panels.R --cohort=cf453 -> 06_* panels S25A, 6B, 6C, 6E       (gap)
-  reproc    reports/cf453_reprocessing_comparison.R    -> 06_*/cf453_reprocessing   (gap, needs FCGL_REPROC_RUNS)
   wf35      35_knockdown_network_cross_scoring.R       -> revision_controls/task01
   wf36      36_shared_transfection_response_lipids.R   -> revision_controls/task02
   wf38      38_target_expression_gate.R                -> revision_controls/task04
@@ -53,7 +52,7 @@ steps() { cat <<'EOF'
   fig6rev   reports/cf453_revised_figure6.R            -> 06_* Figure 7F/7H
 EOF
 }
-ALL="wf28 wf32 wf34 c22 anchor valgenes wf47 wf19c453 reproc wf35 wf36 wf38 wf48 wf07e fig6stab fig6rev"
+ALL="wf28 wf32 wf34 c22 anchor valgenes wf47 wf19c453 wf35 wf36 wf38 wf48 wf07e fig6stab fig6rev"
 
 # Each step writes into $O/<step> and names the promoted folder to compare with.
 run_step() {
@@ -76,17 +75,6 @@ run_step() {
     wf47)     $RS scripts/workflows/47_human_fig6_support.R --stage=all ;;
     wf19c453) $RS scripts/workflows/19_manuscript_cohort_panels.R --cohort=cf453 \
                  --input=data/cohorts/cf453 --output="$out" ;;
-    reproc)   # Needs NAME=RUN_DIR for each nucleus set: directories holding fresh Workflow 14,
-              # 15 and 16 output as models/models.rds, direct/diet_analysis.rds and rewiring/.
-              # FCGL_REPROC_RUNS supplies them, e.g. "rebuilt=/path/to/run rerun=/path/to/run".
-              if [ -z "${FCGL_REPROC_RUNS:-}" ]; then
-                echo "reproc needs FCGL_REPROC_RUNS=\"name=dir [name=dir]\"; the reprocessed-nuclei"
-                echo "runs behind results/current/06_*/cf453_reprocessing are not in the repository,"
-                echo "so this comparison cannot be re-run until they are rebuilt (see"
-                echo "docs/workflow_plans/00d_wdsd_zonation_preprocessing.md, Independent reprocessing)."
-                return 4
-              fi
-              $RS scripts/reports/cf453_reprocessing_comparison.R --output="$out" $FCGL_REPROC_RUNS ;;
     wf35)     $RS scripts/workflows/35_knockdown_network_cross_scoring.R --output="$out" ;;
     wf36)     $RS scripts/workflows/36_shared_transfection_response_lipids.R --output="$out" ;;
     wf38)     $RS scripts/workflows/38_target_expression_gate.R --output="$out" ;;
@@ -114,7 +102,6 @@ dest_of() {
     wf19c453) echo "06_western_diet_and_gene_lipid_circuitry/source_data=$R6/cf453_phenotype/source_data" \
                    "06_western_diet_and_gene_lipid_circuitry/panels/FigureS25A.pdf=results/figure_panels/FigureS25" \
                    "06_western_diet_and_gene_lipid_circuitry/panels=results/figure_panels/Figure7" ;;
-    reproc) echo ".=$R6/cf453_reprocessing" ;;
     wf35) echo ".=$RC/task01_knockdown_cross_scoring" ;;
     wf36) echo ".=$RC/task02_shared_transfection_response" ;;
     wf38) echo ".=$RC/task04_target_expression_gate" ;;

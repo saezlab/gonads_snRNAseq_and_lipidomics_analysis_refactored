@@ -5,8 +5,7 @@ from pathlib import Path
 from repository_paths import ROOT, analysis_path
 
 ROLES = ("current_fcg_zonation", "current_gdx_zonation", "current_wdsd_zonation",
-         "wdsd_hepatocytes", "published_labels_wdsd_zonation",
-         "published_labels_wdsd_hepatocytes", "historical_wdsd_zonation")
+         "wdsd_hepatocytes", "historical_wdsd_zonation")
 LIMIT = 50_000_000
 
 

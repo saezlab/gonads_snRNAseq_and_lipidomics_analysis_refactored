@@ -32,8 +32,7 @@ SINGLE_CELL_FORMATS = {".h5ad", ".h5seurat", ".h5mu", ".loom", ".zarr"}
 SINGLE_CELL_NAME = re.compile(r"seurat|single.?cell|snrna|scrna|pseudobulk|anndata|cell.?ranger|(?:raw|filtered)_feature_bc_matrix", re.I)
 # wd_cell_types and wd_zonation (CF459) were dropped with that cohort on 22 December 2026.
 TRANSPORT_ROLES = ("current_fcg_zonation", "current_gdx_zonation", "current_wdsd_zonation",
-                   "wdsd_hepatocytes", "published_labels_wdsd_zonation",
-                   "published_labels_wdsd_hepatocytes", "historical_wdsd_zonation")
+                   "wdsd_hepatocytes", "historical_wdsd_zonation")
 LOCAL = re.compile(
     r"(^|/)(?:\.DS_Store|\.Rhistory|\.Rapp\.history|\.RData|Rplots\.pdf)$"
     r"|(^|/)(?:__pycache__|\.pytest_cache|\.Rproj\.user|\.venv)(?:/|$)"

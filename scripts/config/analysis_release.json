@@ -29,8 +29,6 @@
     "current_gdx_zonation_transport": "data/RNA/pseudobulk_csv/current_gdx_zonation/manifest.json",
     "current_wdsd_zonation_transport": "data/RNA/pseudobulk_csv/current_wdsd_zonation/manifest.json",
     "wdsd_hepatocytes_transport": "data/RNA/pseudobulk_csv/wdsd_hepatocytes/manifest.json",
-    "published_labels_wdsd_zonation_transport": "data/RNA/pseudobulk_csv/published_labels_wdsd_zonation/manifest.json",
-    "published_labels_wdsd_hepatocytes_transport": "data/RNA/pseudobulk_csv/published_labels_wdsd_hepatocytes/manifest.json",
     "historical_wdsd_zonation_transport": "data/RNA/pseudobulk_csv/historical_wdsd_zonation/manifest.json",
     "legacy_results_root": "results/legacy",
     "archived_zonation_bundle": "results/legacy/pre_reorganization_baseline/zonation_marker_update_20261116"

@@ -1,7 +1,7 @@
 # Workflow 00D: CF453 Western-diet hepatocyte zonation preprocessing
 
 **Script:** `scripts/workflows/00d_wdsd_zonation_preprocessing.R`  
-**Upstream scripts:** `scripts/core/cf453_scanvi_labels/` (Python, by Jusung Lee)  
+**Upstream scripts:** `scripts/core/cf453_scanvi_labels/` (Python, by J. Lee)  
 **Lines:** ~340  
 **Purpose:** Attaches the scANVI labels to the imported CF453 object, extracts hepatocytes, assigns zones with the UCell score and builds the animal (cf453_id) x zone pseudobulks. The scANVI labels are made by the upstream scripts listed below.
 
@@ -26,8 +26,10 @@ repository root.
 ## Upstream: from counts to cell-type labels
 
 `scripts/core/cf453_scanvi_labels/` holds the scripts that select the nuclei and make the
-`cell_type_scanvi` labels in `cell_metadata.csv`. They were added on 2026-12-15 with their code unchanged and
-are reference code: they need STARsolo output, a GPU and cluster paths that are not in this repository.
+`cell_type_scanvi` cell-type labels. They were added on 2026-12-15 with their code unchanged and
+are reference code: they need STARsolo output, a GPU and cluster paths that are not in this repository. They are
+kept as the record of how the CF453 counts and their first cell-type labels were produced; nothing in this
+repository reads their output any longer.
 
 | Script | Step |
 | --- | --- |
@@ -51,43 +53,26 @@ the marker-based annotation and 20 scANVI epochs.
 - **Polyploidy data.** Step 01 also loads a sorted-nuclei reference. It is used to inspect the mitochondrial score
   distribution and limits the genes used for that score. It does not enter the labelled object.
 
-### Nuclei and hepatocytes with the original labels (Figure 6 until 16 December 2026)
+### What the upstream route produced
 
-| Step | Nuclei | Hepatocytes |
-| --- | --- | --- |
-| Labelled in `cell_metadata.csv` | 293,481 | 239,337 |
-| Found in `imported.rds` and analysed | 293,189 | **239,051** |
-| Assigned a zone (112,382 pericentral, 100,765 periportal) | | 213,147 |
+The scANVI route selected the nuclei and named the cell types for the version of Figure 6 used until
+16 December 2026. Its per-nucleus label file is no longer tracked here and nothing in the repository reads it;
+Figure 6, Figure S25A and Figure S26 run entirely on the reprocessing described below.
 
-The 292 labelled nuclei without counts in `imported.rds` (286 of them hepatocytes) are dropped when 00d joins the two
-files. `scripts/reports/verify_cf453_hepatocytes.R` reproduces these numbers and identities from the files in
-`data/cohorts/cf453/`. With `--imported=` it also repeats the match against the count object. Both modes passed on
-2026-12-15.
-
-**What can be reproduced.** From the label file onwards, the nuclei are reproduced exactly. From raw counts, the
+**What can be reproduced.** From the label file onwards, the nuclei were reproduced exactly. From raw counts, the
 scripts repeat the method but not the exact set: scVI training depends on hardware and software, and the clusters to
-remove and their cell types were chosen by hand for one run. Reproducing the labels exactly needs the saved EMBL
+remove and their cell types were chosen by hand for one run. Reproducing those labels exactly needs the saved EMBL
 objects (the per-nucleus tables of steps 01 to 05).
-
-**Agreement with the later DKFZ rerun** (compared on 2026-12-15, by nucleus):
-
-- 293,469 of the 293,481 labelled nuclei pass the same count, gene and mitochondrial-percentage filters.
-- 9,538 of them have a mitochondrial gene score above 0 in the rerun, mostly close to 0 (median 0.07). The score
-  depends on the gene set and reference nuclei used, which differed between the runs.
-- The four clusters that the rerun removed contain 796 labelled nuclei (21,165 nuclei in total), so both runs
-  removed nearly the same clusters.
-- 233,467 of the 239,337 labelled hepatocytes (97.5%) are also hepatocytes in the rerun, which has 246,796.
-- 1,142 labelled nuclei are Scrublet calls in the rerun, which fits removal by cluster and not by call.
 
 ### Open points
 
-- The archived run is the best-supported source of `cell_metadata.csv`, but its outputs are on EMBL storage and have
-  not been compared with the file. The later DKFZ rerun gives 303,546 nuclei, so it is not the source.
+- The archived run is the best-supported source of the label file, but its outputs are on EMBL storage and were
+  never compared with it. The later DKFZ rerun gives 303,546 nuclei, so it is not the source.
 - The archived `00_load_starsolo.py` is dated 11 March 2026, after the label file (8 March). The exact copy that was
   executed is not confirmed.
-- The step that wrote `cell_metadata.csv` from the final AnnData object was not found.
-- The manuscript Methods say that nuclei called as doublets by Scrublet were removed. The scripts do not show
-  this step; to be confirmed with Jusung Lee.
+- The step that wrote the label file from the final AnnData object was not found.
+- The manuscript Methods say that nuclei called as doublets by Scrublet were removed. The scripts do not show this
+  step; doublets are removed as whole clusters.
 
 ### Source files
 
@@ -111,17 +96,15 @@ file cannot be regenerated exactly, whereas this route runs from the counts with
 | --- | --- |
 | Zone and whole-hepatocyte pseudobulks | `data/RNA/pseudobulk_csv/current_wdsd_zonation/`, `data/RNA/pseudobulk_csv/wdsd_hepatocytes/` |
 | Per-nucleus cell types and zones (Figure S25A) | `data/cohorts/cf453/reprocessed/` |
-| The same pseudobulks with the original labels | `data/RNA/pseudobulk_csv/published_labels_*` |
 
 The final set holds 345,861 nuclei, of which 272,037 are hepatocytes (128,479 pericentral, 112,015 periportal and 31,543
-without a zone). "Published" below means the original labels.
+without a zone).
 
 **Question.** Do the Figure 6 results depend on a label file that cannot be regenerated exactly?
 
 `scripts/reports/cf453_reprocessing.R` processes `imported.rds` again up to the zone pseudobulks without using the
-published labels. It combines the collaborator's nucleus QC with the Seurat steps of the other mouse data sets
-(00b, 00c and 00f). `scripts/reports/cf453_reprocessing_comparison.R` then compares Figures 7K, 7L and S25E from fresh runs of
-Workflows 14 to 16.
+scANVI labels. It keeps the upstream nucleus QC and takes the Seurat steps of the other mouse data sets
+(00b, 00c and 00f).
 
 | Step | Setting |
 | --- | --- |
@@ -132,35 +115,26 @@ Workflows 14 to 16.
 | Zones | The zonation section of 00d, run unchanged |
 
 Two nucleus sets were used: `rebuilt` repeats the QC from the counts, with the gene list in
-`data/cohorts/cf453/mt_score_genes.csv`. `rerun` takes the 330,391 nuclei that passed the collaborator's later rerun
-(`--nuclei=`; that list is not in the repository).
+`data/cohorts/cf453/mt_score_genes.csv`. `rerun` takes the 330,391 nuclei that passed a later rerun of the
+upstream preprocessing (`--nuclei=`; that list is not in the repository).
 
-| | Published | `rebuilt` | `rerun` |
-| --- | ---: | ---: | ---: |
-| Hepatocytes | 239,051 | 272,037 | 255,852 |
-| Published hepatocytes found again | | 98.7% | 98.5% |
-| New hepatocytes that are also in the published set | | 86.8% | 92.0% |
-| Same zone, for nuclei in both | | 99.4% | 99.7% |
-| Lowest correlation of a zone pseudobulk with the published one | | 0.9995 | 0.9997 |
-| Figure S25E: retained on the opposite diet | 33 of 40 | 33 of 40 | 33 of 40 |
-| Figure S25E: selections shared with the published 40 | | 35 | 37 |
-| Figure S25E: genes with a direct interaction (q at most 0.05) | 10 of 35 | the same 10 | the same 10 |
-| All eligible selections retained | 294 of 362 (81%) | 299 of 357 (84%) | 288 of 353 (82%) |
-| Figure 7K: correlation of the class shifts with the published ones | | 0.96 | 0.96 |
-| Figure 7K: class shifts in the same direction | | 89% | 93% |
-| Figure 7L: published pairs that change in the same direction | | 24 of 24 | 24 of 24 |
-| Figure 7L: published pairs selected again | | 23 of 24 | 17 of 24 |
+| | `rebuilt` | `rerun` |
+| --- | ---: | ---: |
+| Hepatocytes | 272,037 | 255,852 |
+| Figure S25E: retained on the opposite diet | 33 of 40 | 33 of 40 |
+| Figure S25E: genes with a direct interaction (q at most 0.05) | the same 10 | the same 10 |
+| All eligible selections retained | 299 of 357 (84%) | 288 of 353 (82%) |
 
 **Limits.**
 
-- The published number, 239,051, is not reproduced. Only the label file gives it. The new sets hold 7% to 14% more
-  hepatocytes, which are absent from the published set.
+- The 239,051 hepatocytes of the label-based route are not reproduced. Only the label file gives that number, and
+  the new sets hold 7% to 14% more hepatocytes.
 - This is the same experiment and count matrix, so the check covers nucleus selection and labelling, not biology.
 - Cluster thresholds were chosen on this data set after looking at its clusters, before Figure 6 was rerun. A first rule
-  (genes per count below 0.5) was rejected because it falls with sequencing depth and removed more than half of the published
-  hepatocytes.
-- Without the collaborator's QC, the pipeline of the other cohorts does not work here: large clusters of nuclei with few
-  genes remain. Its limit of 10,000 counts would also remove 10% to 25% of the published hepatocytes, depending on the group.
+  (genes per count below 0.5) was rejected because it falls with sequencing depth and removed more than half of the
+  label-based hepatocytes.
+- Without the upstream QC, the pipeline of the other cohorts does not work here: large clusters of nuclei with few
+  genes remain. Its limit of 10,000 counts would also remove 10% to 25% of the label-based hepatocytes, depending on the group.
 - In `rerun`, cholangiocytes fall in the stellate cluster. Hepatocytes are not affected.
 
 Results: `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/`.
@@ -172,7 +146,7 @@ Results: `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reproce
 - `zonation_score_marker_detection.csv`
 - `zonation_score_per_nucleus.csv.gz`
 
-Of the `3_cf453_qc/` handoff this script produces only `zonation_score_per_nucleus.csv.gz`. `cell_metadata.csv` (the scANVI labels) is its input, and the QC and phenotype files come from elsewhere. Every handoff file the script does produce matched its ledger `sha256` on 2026-12-09; compare against that column to confirm a rerun reproduces it.
+Of the `3_cf453_qc/` handoff this script produces only `zonation_score_per_nucleus.csv.gz`. The scANVI label file is its input, and the QC and phenotype files come from elsewhere. Every handoff file the script does produce matched its ledger `sha256` on 2026-12-09; compare against that column to confirm a rerun reproduces it.
 
 ## Downstream use
 

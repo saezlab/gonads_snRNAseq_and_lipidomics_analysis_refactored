@@ -379,9 +379,8 @@ BMP(18:1_20:3). Older counts in this plan refer to the original labels. The qual
 and bundle check of the November run were removed with the results they described; both independent QA tables were rerun.
 
 **All eligible genes (added 16 December 2026).** Without the limit of five genes per group, 299 of 357 selections (84%,
-312 genes, 178 on SD and 179 on WD) are retained; with the original labels it was 294 of 362 (81%). `scripts/reports/cf453_reprocessing_comparison.R` computes this from the
-Workflow 14 and 15 models; the table is `cf453_reprocessing/tables/anchors_all_eligible_rebuilt.csv`. The same script
-compares Figures 7K, 7L and S25E between the original labels and the reprocessed hepatocytes (see the workflow 00d plan).
+312 genes, 178 on SD and 179 on WD) are retained. The table is `cf453_reprocessing/tables/anchors_all_eligible_rebuilt.csv`,
+computed from the Workflow 14 and 15 models.
 
 ## Figures 7K, 7L, S25E and S25F (16 December 2026)
 

@@ -680,8 +680,7 @@ PANELS = [
  ("S26", "A", "CF453 atlas after filtering: unintegrated UMAP of all nuclei by cell type", ["WD"], "345,861 nuclei from 28 mice", "FigS26A"),
  ("S26", "B", "Lineage-marker detection in the nine retained clusters", ["WD"], "15 markers; 9 clusters at resolution 0.03", "FigS26B"),
  ("S26", "C", "Cell-type composition per mouse", ["WD"], "n = 7 mice per sex and diet; descriptive only, no test applied", "FigS26C"),
- ("S26", "D", "Agreement with the published scANVI reference labels", ["WD"], "99.8% of 286,075 matched nuclei agree; 59,786 further nuclei retained", "FigS26D"),
- ("S26", "E", "Clusters removed before annotation, by both removal rules", ["WD"], "59 clusters at resolution 1", "FigS26E"),
+ ("S26", "D", "Clusters removed before annotation, by both removal rules", ["WD"], "59 clusters at resolution 1", "FigS26D"),
 ]
 
 vehicle = Counter(r["group"] for r in hr if r["group"].endswith("_v"))
@@ -1005,7 +1004,7 @@ PICK = {
  "KD_CSB334": {"k334_rna": "3C 3D", "k334_lip": "3C 3E 3F S13A S13B"},
  "LIPTREAT": {"t335_rna": "4D 4H S10F S10G S14A S24D", "t335_lip": "4D 4F S10F S10H S14C"},
  "WD": {"cf453_lip": "7A 7F 7G 7I 7K 7L S12C S25A S25B S25C S25D S25E S25F",
-        "cf453_rna": "7A 7G 7H 7J 7K 7L S25A S25E S25F S26A S26B S26C S26D S26E",
+        "cf453_rna": "7A 7G 7H 7J 7K 7L S25A S25E S25F S26A S26B S26C S26D",
         "cf453_pheno": "7A 7B 7C 7D 7E S25A S25C"},
  "KD_ALL": {**{d: "S17D S24D" for d in KD_RNA}, **{d: "S17D" for d in KD_LIP}},
  "GHPUB": {"pub_hao": "S7B S7C", "pub_connerney": "S7D", "pub_lau": "S7E"},

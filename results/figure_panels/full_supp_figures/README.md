@@ -44,7 +44,7 @@ drawn: the manuscript legend carries it.
 | [Figure S23](FigureS23.pdf) | ABCDE | S23 | 216 × 294 | 100% |
 | [Figure S24](FigureS24.pdf) | ABCD | S24 | 216 × 246 | 100% |
 | [Figure S25](FigureS25.pdf) | ABCDEF | S25 | 216 × 302 | 100% |
-| [Figure S26](FigureS26.pdf) | ABCDE | S26 | 216 × 249 | 100% |
+| [Figure S26](FigureS26.pdf) | ABCD | S26 | 216 × 239 | 100% |
 
 ## Placeholders
 

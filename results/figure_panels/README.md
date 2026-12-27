@@ -207,4 +207,3 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [S26B](../current_panels.md#figs26b) | [PDF](FigureS26/FigureS26B.pdf) | [00d](../../docs/WORKFLOW_REFERENCE.md#workflow-00d) |
 | [S26C](../current_panels.md#figs26c) | [PDF](FigureS26/FigureS26C.pdf) | [00d](../../docs/WORKFLOW_REFERENCE.md#workflow-00d) |
 | [S26D](../current_panels.md#figs26d) | [PDF](FigureS26/FigureS26D.pdf) | [00d](../../docs/WORKFLOW_REFERENCE.md#workflow-00d) |
-| [S26E](../current_panels.md#figs26e) | [PDF](FigureS26/FigureS26E.pdf) | [00d](../../docs/WORKFLOW_REFERENCE.md#workflow-00d) |
