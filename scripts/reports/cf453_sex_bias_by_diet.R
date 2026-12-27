@@ -590,7 +590,7 @@ sbd_panel_7i <- function(result) {
   # brought down to its own pair (James: "move the significance stars closer to their points and make them
   # more obvious") and set below the lower of the two, where no line of either diet passes. All three
   # starred chain lengths sit below zero, so below the pair is also away from the dashed zero line.
-  # 0.66 of a chain-length unit is 3.2 pt on the 95.56 pt plotted rectangle this page draws, which clears
+  # 0.66 of a chain-length unit is 3.37 pt on the 99.47 pt plotted rectangle this page draws, which clears
   # the 2.1 pt radius of a point; the asterisk's ink sits at the top of its line box, so vjust = 1 drops
   # it just under that gap. 11 pt bold, up from 9 pt plain, is the "more obvious" half.
   stars <- tests[tests$q <= .05, ]
