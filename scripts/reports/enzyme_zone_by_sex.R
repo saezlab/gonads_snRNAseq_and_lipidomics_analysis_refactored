@@ -82,6 +82,10 @@ ezs_analysis <- function(paths) {
 # comparisons run across the grouping (columns 1 and 3, columns 2 and 4), so the two brackets are
 # drawn at different heights.
 EZS_SOURCE_6G <- "scripts/reports/enzyme_panel_zonation.R"
+# The page, in points. Narrowed from 141 pt on 27 December 2026, when a cartoon of the sorting approach
+# was added to this row as its own panel; the row's four pages, its gutter and its margins are recorded
+# in the Fig6H row of results/figure_panels/main_figure_layout.csv.
+EZS_PAGE_PT <- c(width = 129, height = 175)
 EZS_COLUMNS <- data.frame(
   key = c("F PC", "F PP", "M PC", "M PP"), sex = c("female", "female", "male", "male"),
   zone = c("pericentral", "periportal", "pericentral", "periportal"),
@@ -154,7 +158,8 @@ ezs_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(output, "tables"), recursive = TRUE)
   dir.create(file.path(output, "panels"))
   for (name in names(result)) utils::write.csv(result[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
-  manuscript_panel_graphics(ezs_panel(result), file.path(output, "panels/Figure6H"), 50, 61.74)
+  manuscript_panel_graphics(ezs_panel(result), file.path(output, "panels/Figure6H"),
+    msp_page_mm(EZS_PAGE_PT[["width"]]), msp_page_mm(EZS_PAGE_PT[["height"]]))
   utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256"))),
     file.path(output, "input_sha256.csv"), row.names = FALSE)

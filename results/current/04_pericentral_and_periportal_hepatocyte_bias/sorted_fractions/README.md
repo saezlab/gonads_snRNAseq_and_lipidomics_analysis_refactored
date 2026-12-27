@@ -62,29 +62,35 @@ and `TableS26_expt2_ion_statistics.csv`. Panel: `results/figure_panels/FigureS22
   statistics (807; the S22D values for PI 36:2 and PI 40:6 are reproduced).
 - `FigureS22E_sorted_maldi_expt2_ions.csv`: the Experiment 2 matches.
 
-## Figure 6I: N-acyl chain axis inside each zone
+## Figure 6J: N-acyl chain axis in each gonadal sex and zone
 
-Workflow 19 `--cohort=sorted --panels=6I` (`scripts/reports/cohort_panels_sorted_chain.R`), on the
+Workflow 19 `--cohort=sorted --panels=6J` (`scripts/reports/cohort_panels_sorted_chain.R`), on the
 tracked curated exports and the FCG curve of Figures 4H and S12C
-(`fcg_sex_effect_by_nacyl_chain.csv`). Panel: `results/figure_panels/Figure6/Figure6I.pdf`.
+(`fcg_sex_effect_by_nacyl_chain.csv`). Panel: `results/figure_panels/Figure6/Figure6J.pdf`.
 Profiles are the sample-median-centred log2 raw areas of the S22D lipid fits, both ion modes, reduced
 to the 83 chain-resolved sphingolipids. Every sex effect in these tables is male minus female.
 
-- `Figure6I_chain_axis.csv`: the panel. Median limma t (male against female, five mice per sex,
+- `Figure6J_chain_axis.csv`: median limma t (male against female, five mice per sex,
   fitted inside one zone) of the species of each N-acyl chain length with at least three species.
   C16 (9 species): −6.90 pericentral, −3.06 periportal. C22 (15 species): +6.37, +4.42.
-- `Figure6I_chain_axis_vs_fcg.csv`: Spearman correlation of each zone's curve with the FCG curve
+- `Figure6J_chain_axis_vs_fcg.csv`: Spearman correlation of each zone's curve with the FCG curve
   over the eight chain lengths (0.86 pericentral, 0.95 periportal).
-- `Figure6I_chain_set_tests.csv`: one mean per mouse and zone for each chain length. Sex inside each
+- `Figure6J_chain_set_tests.csv`: one mean per mouse and zone for each chain length. Sex inside each
   zone (pooled-variance t-test), zonation inside each sex (paired t-test on log2 PC / PP) and the
   sex × zone interaction (pooled-variance t-test and the exact test over the 252 relabellings of sex),
   with BH over the eight chain lengths for each test. C16 is lower in males in both zones
   (−1.21 log2, q = 1.9 × 10−4; −0.94, q = 1.0 × 10−3) and C22 higher (+1.10, q = 6.8 × 10−5; +0.95,
   q = 2.7 × 10−4). No sex × zone interaction passes BH (C16: p = 0.023, exact p = 0.040, q = 0.18).
-- `Figure6I_chain_set_per_mouse.csv`: those per-mouse means.
-- `Figure6I_chain_species_sex_within_zone.csv`: the per-species fits behind the medians.
+- `Figure6J_chain_set_group_means.csv`: the four drawn curves. The mean and standard error of the
+  per-mouse means in each gonadal sex and zone. C16: females 1.96 pericentral and 1.97 periportal,
+  males 0.75 and 1.03 log2. C22: females 0.82 and 0.87, males 1.92 and 1.82. The difference between
+  the two groups of a zone is the sex effect of `Figure6J_chain_set_tests.csv`, which the producer
+  asserts on every run. The panel drew the median t of `Figure6J_chain_axis.csv` as two curves until
+  27 December 2026, when it took four curves in the four sex × zonation colours.
+- `Figure6J_chain_set_per_mouse.csv`: those per-mouse means.
+- `Figure6J_chain_species_sex_within_zone.csv`: the per-species fits behind the medians.
 
 ```sh
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=6I \
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=6J \
   --output=results/runs/NEW_DIR
 ```

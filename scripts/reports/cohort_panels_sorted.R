@@ -200,12 +200,12 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
   files["zone-markers"] <- "data/RNA/zonation/current/Zonation_Genes.csv"
   files["fcg-chain-axis"] <- SORTED_CHAIN_FCG_AXIS
   panel_keys <- list(S22C = c(keys[["S22C"]], if (render) c(extras, "zone-markers")), S22D = keys[["S22D"]],
-    S22E = c(keys[["S22D"]], "maldi-expt4", "maldi-expt2"), `6I` = c(keys[["S22D"]], "fcg-chain-axis"))
+    S22E = c(keys[["S22D"]], "maldi-expt4", "maldi-expt2"), `6J` = c(keys[["S22D"]], "fcg-chain-axis"))
   required <- unique(unlist(panel_keys[panels], use.names = FALSE))
-  data_keys <- unique(unname(keys[intersect(c(panels, if (any(c("S22E", "6I") %in% panels)) "S22D"), names(keys))]))
+  data_keys <- unique(unname(keys[intersect(c(panels, if (any(c("S22E", "6J") %in% panels)) "S22D"), names(keys))]))
   paths <- stats::setNames(files[data_keys], data_keys)
   if ("S22E" %in% panels) paths <- c(paths, files[c("maldi-expt4", "maldi-expt2")])
-  if ("6I" %in% panels) paths <- c(paths, files["fcg-chain-axis"])
+  if ("6J" %in% panels) paths <- c(paths, files["fcg-chain-axis"])
   if (render) paths <- c(paths, "zone-markers" = files[["zone-markers"]])
   paths[names(overrides)] <- overrides
   paths <- cohort_paths(".", character(), paths[required])
@@ -225,8 +225,8 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
     rendered$S22E <- sorted_maldi_panel(paths[[keys[["S22D"]]]],
       c(expt4 = paths[["maldi-expt4"]], expt2 = paths[["maldi-expt2"]]))
   }
-  if ("6I" %in% panels) {
-    rendered[["6I"]] <- sorted_chain_axis_panel(paths[[keys[["S22D"]]]], paths[["fcg-chain-axis"]])
+  if ("6J" %in% panels) {
+    rendered[["6J"]] <- sorted_chain_axis_panel(paths[[keys[["S22D"]]]], paths[["fcg-chain-axis"]])
   }
   panel_inputs <- dplyr::bind_rows(lapply(panels, function(panel) {
     inputs <- panel_keys[[panel]]
@@ -241,5 +241,5 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
       "The S22D source tables also keep the lipidome-wide fits on sample-median-centred log2 raw areas, independently in each ion mode; these describe relative abundance.",
       "The S22C RNA benchmark uses the executed TFN29 paired contrast.",
       "S22E compares, ion by ion, the sex x zone interaction (female minus male log2 PC / PP) in the sorted fractions (TIC-normalised, both ion modes, tested as in S22D) with the Workflow 24 MALDI-MSI ion tables (Experiment 4 interaction test, FISH zones; Experiment 2 sign check), matching sorted species to MALDI ions by m/z ([M-H]- primary; [M+Cl]- or [M-CH3]- tentative).",
-      "6I draws, for each zone, the median male-minus-female limma t of the chain-resolved sphingolipids of each N-acyl chain length (sample-median-centred log2 raw areas, both ion modes), and tests the mean of each chain length per mouse for sex inside each zone, zonation inside each sex and their interaction."))
+      "6J draws one curve for each gonadal sex and zone: the mean relative abundance of the chain-resolved sphingolipids of each N-acyl chain length (sample-median-centred log2 raw areas, both ion modes, one mean per mouse and fraction), with the median male-minus-female limma t of every length kept as a source table. It tests the mean of each chain length per mouse for sex inside each zone, zonation inside each sex and their interaction."))
 }

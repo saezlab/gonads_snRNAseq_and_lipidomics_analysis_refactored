@@ -718,15 +718,29 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels
   --output=results/runs/sorted_maldi_20261219_v2
 ```
 
-Figure 6I (`scripts/reports/cohort_panels_sorted_chain.R`) draws the N-acyl chain
-axis of Figures 4H and S12C inside each zone. Profiles are the
+Figure 6J (`scripts/reports/cohort_panels_sorted_chain.R`) draws the N-acyl chain
+axis of Figures 4H and S12C inside each gonadal sex and zone. Profiles are the
 sample-median-centred log2 raw areas of the S22D lipid fits, both ion modes,
 reduced to the chain-resolved sphingolipids of `scripts/core/n_acyl_chain.R`
 (83 species, 76 of them in the eight chain lengths carried by at least three
-species). Each species is fitted by limma inside one zone, male against female, five mice per
-sex, and the curve is the median t of the species of a chain length. C16 (9
-species): −6.90 pericentral, −3.06 periportal. C22 (15 species): +6.37 and
-+4.42. Each curve follows the FCG curve (Spearman rho 0.86 and 0.95).
+species).
+
+The panel draws four curves, one for each gonadal sex and zone, in the four
+sex × zonation colours: the mean relative abundance of the species of a chain
+length, taken as one mean per mouse and fraction and then averaged over the
+five mice of a group. C16: females 1.96 pericentral and 1.97 periportal, males
+0.75 and 1.03 log2. C22: females 0.82 and 0.87, males 1.92 and 1.82. The
+difference between the two curves of a zone is the sex effect tested below,
+which the producer asserts on every run. It was two curves of male minus
+female t until 27 December 2026, and the cartoon of the sorting approach that
+now stands before it in the row is Figure 6I.
+
+The median male-minus-female limma t of each chain length, which that earlier
+panel drew, is still fitted and saved as `Figure6J_chain_axis.csv`: each
+species is fitted by limma inside one zone, male against female, five mice per
+sex. C16 (9 species): −6.90 pericentral, −3.06 periportal. C22 (15 species):
++6.37 and +4.42. Each of those curves follows the FCG curve (Spearman rho 0.86
+and 0.95).
 
 The tests take the mouse as the unit: one mean per mouse and zone for each
 chain length. Sex inside a zone is a pooled-variance t-test; zonation inside a
@@ -737,12 +751,12 @@ males in both zones (−1.21 log2, q = 1.9 × 10−4 pericentral; −0.94,
 q = 1.0 × 10−3 periportal) and C22 higher (+1.10, q = 6.8 × 10−5; +0.95,
 q = 2.7 × 10−4). No interaction passes BH: for C16 the male-minus-female
 difference in log2 PC / PP is −0.27 (p = 0.023, exact p = 0.040, q = 0.18).
-Every sex effect of Figure 6I is male minus female; the lipid fits saved with S22D
+Every sex effect of Figure 6J is male minus female; the lipid fits saved with S22D
 are female minus male. The analysis was chosen after the main results were
 known.
 
 ```sh
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=6I \
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=6J \
   --output=results/runs/NEW_DIR
 ```
 

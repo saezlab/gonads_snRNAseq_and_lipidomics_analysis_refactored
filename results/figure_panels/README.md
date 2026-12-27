@@ -81,7 +81,8 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [6F](../current_panels.md#fig6f) | [PDF](Figure6/Figure6F.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [6G](../current_panels.md#fig6g) | [PDF](Figure6/Figure6G.pdf) | [enzyme_panel_zonation](../../docs/WORKFLOW_REFERENCE.md#workflow-enzyme_panel_zonation) |
 | [6H](../current_panels.md#fig6h) | [PDF](Figure6/Figure6H.pdf) | [05](../../docs/WORKFLOW_REFERENCE.md#workflow-05) |
-| [6I](../current_panels.md#fig6i) | [PDF](Figure6/Figure6I.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [6I](../current_panels.md#fig6i) | [PDF](Figure6/Figure6I.pdf) | [spatial_sorting_design_schematic](../../docs/WORKFLOW_REFERENCE.md#workflow-spatial_sorting_design_schematic) |
+| [6J](../current_panels.md#fig6j) | [PDF](Figure6/Figure6J.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [7A](../current_panels.md#fig7a) | [PDF](Figure7/Figure7A.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
 | [7B](../current_panels.md#fig7b) | [PDF](Figure7/Figure7B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [7C](../current_panels.md#fig7c) | [PDF](Figure7/Figure7C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |

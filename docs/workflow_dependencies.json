@@ -3274,8 +3274,8 @@
             "data/metabolomics/sorted_hepatocytes_exp1_20261106/raw"
           ],
           "producer": "curated",
-          "mode": "assays S3A and sorted S22C/S22D/S22E/6I",
-          "role": "Curated MS-DIAL areas for paired PC and PP fractions. S3A uses negative-mode lipid raw areas. S22C uses the negative-mode small molecules. S22D plots negative-mode TIC areas of PI 36:2 and PI 40:6 and fits both lipid ion modes' raw areas. Figure 6I fits the raw areas of the chain-resolved sphingolipids of both ion modes inside each zone.",
+          "mode": "assays S3A and sorted S22C/S22D/S22E/6J",
+          "role": "Curated MS-DIAL areas for paired PC and PP fractions. S3A uses negative-mode lipid raw areas. S22C uses the negative-mode small molecules. S22D plots negative-mode TIC areas of PI 36:2 and PI 40:6 and fits both lipid ion modes' raw areas. Figure 6J fits the raw areas of the chain-resolved sphingolipids of both ion modes inside each zone.",
           "availability_note": "Tracked curated exports from the November core-facility archives, with LF line endings (archive checksums in the folder README)."
         },
         {
@@ -3284,7 +3284,7 @@
             "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv"
           ],
           "producer": "07",
-          "mode": "sorted 6I",
+          "mode": "sorted 6J",
           "role": "The FCG curve of Figures 4H and S12C, with which the curve of each sorted zone is compared."
         },
         {
@@ -3539,11 +3539,11 @@
           "mode": "sirna"
         },
         {
-          "name": "Figure S22C, sorting benchmark data, S22D lipid source data, S22E sorted vs MALDI-MSI comparison and the Figure 6I N-acyl chain axis",
+          "name": "Figure S22C, sorting benchmark data, S22D lipid source data, S22E sorted vs MALDI-MSI comparison and the Figure 6J N-acyl chain axis",
           "paths": [
             "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS22C.pdf",
             "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS22E.pdf",
-            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/Figure6I.pdf",
+            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/Figure6J.pdf",
             "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/source_data/"
           ],
           "mode": "sorted"
@@ -6171,6 +6171,54 @@
         "scripts/reports/enzyme_panel_zonation.R",
         "scripts/reports/manuscript_panel_io.R",
         "scripts/workflows/26_enzyme_panel.R"
+      ]
+    },
+    {
+      "id": "spatial_sorting_design_schematic",
+      "name": "Figure 6I: the spatial sorting approach",
+      "entrypoints": [
+        "scripts/reports/spatial_sorting_design_schematic.R"
+      ],
+      "plan": "docs/workflow_plans/19_manuscript_cohort_panels.md",
+      "purpose": "Draw the cartoon of the sorted-hepatocyte experiment that Figure 6's bottom row is read against: a wild-type liver, magnetic sorting, the pericentral-enriched and periportal-enriched fraction of each mouse, and the lipidomics they were taken for, flowing top to bottom on the page the row gives it.",
+      "status": "Plot-only entry for Figure 6",
+      "inputs": [
+        {
+          "name": "Sorted-hepatocyte lipidomics sample sheet",
+          "paths": [
+            "data/metabolomics/sorted_hepatocytes_exp1_20261106/sorted_hepatocytes_exp1_20261106_samples.csv"
+          ],
+          "producer": "curated",
+          "mode": "plot-only",
+          "role": "The cohort the cartoon depicts, counted on every run: the mice, their gonadal sexes and the two fractions of each. No count is drawn on the page.",
+          "availability_note": "Shipped in Git."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "One Figure 6 panel page",
+          "paths": [
+            "results/figure_panels/Figure6/Figure6I.pdf"
+          ],
+          "mode": "plot-only"
+        }
+      ],
+      "calls": [],
+      "validation": "Draws nothing from a fit. Reads the sorted-hepatocyte sample sheet and stops unless the delivery is still a pericentral and a periportal fraction of every mouse, with the zone named in the sample id agreeing with the zone named in its class, and the mice balanced between the gonadal sexes. Also checks that every label fits the page, that the stages run in order down it and that the two fractions neither overlap each other nor run off the page.",
+      "overwrite": "Writes only Figure6I.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
+      "commands": [
+        {
+          "command": "Rscript scripts/reports/spatial_sorting_design_schematic.R --output=results/runs/figure6i_panel",
+          "effect": "Draw the cartoon into a scratch directory"
+        }
+      ],
+      "notes": [
+        "The lobule slice is msp_lobule_wedge(), the cartoon Figures 5A, 5C, 6A, 6D and 7G carry, laid on its side.",
+        "The page is drawn at the size it occupies on the artboard and is placed at 100%."
+      ],
+      "evidence": [
+        "scripts/reports/spatial_sorting_design_schematic.R",
+        "scripts/reports/manuscript_panel_io.R"
       ]
     },
     {

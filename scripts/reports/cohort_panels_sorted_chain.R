@@ -1,4 +1,5 @@
-# Figure 6I: the N-acyl chain axis of Figures 4H and S12C inside each zone of the sorted hepatocytes.
+# Figure 6J: the N-acyl chain axis of Figures 4H and S12C inside each gonadal sex and zone of the
+# sorted hepatocytes.
 #
 # Profiles: sample-median-centred log2 raw areas of both ion modes, the profiles of the lipidome-wide fits
 # saved with S22D (sorted_lipid_sources), reduced to the chain-resolved sphingolipids
@@ -95,10 +96,34 @@ sorted_chain_axis <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
     sex = samples$sex[index("PC")], mean_log2_PC = means[set, index("PC")], mean_log2_PP = means[set, index("PP")],
     row.names = NULL)))
 
-  # What Figure 6I and the text say, so that a change in the data stops here.
+  # The four drawn curves: the mean of the per-mouse means in each gonadal sex and zone. This is the
+  # same quantity as the per-mouse table above, read one group at a time instead of as a contrast, so
+  # the difference between the two curves of a zone is exactly the sex effect tested beside it; that
+  # identity is asserted below rather than assumed.
+  sem <- function(x) stats::sd(x) / sqrt(length(x))
+  groups <- dplyr::bind_rows(lapply(names(sets), function(set) {
+    pc <- means[set, index("PC")]
+    pp <- means[set, index("PP")]
+    data.frame(set = set, C = chain[match(set, names(sets))],
+      sex = rep(c("Female", "Male"), each = 2L), zone = rep(c("PC", "PP"), 2L),
+      mean_log2 = c(mean(pc[!male]), mean(pp[!male]), mean(pc[male]), mean(pp[male])),
+      sem_log2 = c(sem(pc[!male]), sem(pp[!male]), sem(pc[male]), sem(pp[male])),
+      n = c(sum(!male), sum(!male), sum(male), sum(male)), row.names = NULL)
+  }))
+  difference <- function(zone) {
+    wide <- stats::reshape(groups[groups$zone == zone, c("set", "sex", "mean_log2")], idvar = "set",
+      timevar = "sex", direction = "wide")
+    wide$mean_log2.Male[match(tests$set, wide$set)] - wide$mean_log2.Female[match(tests$set, wide$set)]
+  }
+  stopifnot("The drawn curves no longer differ by the sex effect this panel tests" =
+    max(abs(difference("PC") - tests$sex_PC_male_minus_female),
+      abs(difference("PP") - tests$sex_PP_male_minus_female)) < 1e-9,
+    "A drawn group of Figure 6J is not five mice" = all(groups$n == 5L))
+
+  # What Figure 6J and the text say, so that a change in the data stops here.
   at <- function(set) tests[tests$set == set, ]
   median_t <- function(zone, k) axis$median_t[axis$zone == zone & axis$C == k]
-  stopifnot("Figure 6I expects eight chain lengths, 9 C16 and 15 C22 species" =
+  stopifnot("Figure 6J expects eight chain lengths, 9 C16 and 15 C22 species" =
       identical(chain, c(16L, 18L, 20L, 22L, 23L, 24L, 25L, 26L)) && at("C16")$species == 9L && at("C22")$species == 15L,
     "C16 sphingolipids are no longer female-biased in both zones of the sorted hepatocytes" =
       median_t("PC", 16L) < 0 && median_t("PP", 16L) < 0 && at("C16")$sex_PC_male_minus_female < 0 &&
@@ -107,8 +132,8 @@ sorted_chain_axis <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
       median_t("PC", 22L) > 0 && median_t("PP", 22L) > 0 && at("C22")$sex_PC_male_minus_female > 0 &&
       at("C22")$sex_PP_male_minus_female > 0 && max(at("C22")$sex_PC_q, at("C22")$sex_PP_q) <= .05,
     "The chain axis of a zone no longer follows the FCG axis" = all(agreement$spearman_rho_with_fcg > .8))
-  list(chain_axis = axis, chain_axis_vs_fcg = agreement, chain_set_tests = tests, chain_set_per_mouse = per_mouse,
-    chain_species_sex_within_zone = species)
+  list(chain_axis = axis, chain_axis_vs_fcg = agreement, chain_set_group_means = groups,
+    chain_set_tests = tests, chain_set_per_mouse = per_mouse, chain_species_sex_within_zone = species)
 }
 
 # The N-acyl length of the set the knockdown experiments test Cers6 on: the "C16:0 N-acyl sphingolipids"
@@ -119,64 +144,91 @@ sorted_chain_axis <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
 SORTED_CHAIN_CERS6_CARBONS <- 16L
 # How much of a colour the de-emphasised marks keep. Blended solid against white rather than drawn with
 # an alpha, so that nothing on the page is transparent and two curves crossing do not darken each other.
-# It is asserted below that the de-emphasised pericentral tone is still darker than the emphasised
-# periportal one, so that the pericentral curve is the darker of the two everywhere on the page: fading
-# further would break the zone encoding, and the rest of the de-emphasis is carried by the mark size.
-SORTED_CHAIN_CONTEXT_KEEP <- .65
+# With four curves the blend has to stay heavier than it was for two: it is asserted below that inside
+# each gonadal sex the de-emphasised pericentral tone is still darker than the emphasised periportal
+# one, so that pericentral reads as the darker zone everywhere on the page. The ordering is measured as
+# relative luminance, because the red pair cannot be separated on the red channel alone. The rest of the
+# de-emphasis is carried by the mark size.
+SORTED_CHAIN_CONTEXT_KEEP <- .75
 sorted_chain_context <- function(colour, keep = SORTED_CHAIN_CONTEXT_KEEP) {
   grDevices::rgb(t(keep * grDevices::col2rgb(colour) + (1 - keep) * 255), maxColorValue = 255)
 }
 
-# One curve for each zone, in the zone half of the encoding Figures 6G and 6H use: dark for pericentral
-# and light for periportal. Each curve and its own points are one colour. They carried the red or the blue
-# of a sex until 27 December 2026, which the axis contradicts: the value plotted is already male minus
-# female, so a single point has no sex of its own. Which sex a chain length favours is the side of the
-# dashed zero line it falls on, and that is the only place the panel says it.
+sorted_chain_luminance <- function(colour) {
+  as.vector(c(.2126, .7152, .0722) %*% grDevices::col2rgb(colour))
+}
+
+# The page, in points. Narrowed from 175 pt on 27 December 2026, when a cartoon of the sorting approach
+# was added to this row as its own panel; the row's four pages, its gutter and its margins are recorded
+# in the Fig6J row of results/figure_panels/main_figure_layout.csv.
+SORTED_CHAIN_PAGE_PT <- c(width = 158, height = 175)
+
+# One curve for each gonadal sex and zone, in the four sex x zonation colours the paper uses throughout
+# (ZONATION_GONAD_COLORS: red for ovaries, blue for testes, dark for pericentral and light for
+# periportal). Figure 6H stands in the same row and names those four colours on its own x axis, so the
+# reader meets the key two panels to the left.
+#
+# The y axis is the quantity itself and no longer a contrast. Until 27 December 2026 this panel drew the
+# median male-minus-female t of each chain length, one curve per zone, which differences sex out and
+# leaves two curves; drawing four means reading each group on its own, so the value is now the mean
+# relative abundance of the chain length's species in that group. The sex effect tested beside it is the
+# distance between the two curves of a zone, which sorted_chain_axis() asserts.
 #
 # The chain length Cers6 makes is drawn at full strength and at a larger mark; every other length, and
 # every connecting line, is de-emphasised, because no segment of a line lies inside a single chain length.
 # Emphasis is therefore carried by size as well as by tone: tone alone would put a de-emphasised
 # pericentral mark at the lightness of an emphasised periportal one and make the two zones ambiguous.
-# Nothing is dropped or clipped - the whole axis is still drawn and both curves can be followed across it.
+# Nothing is dropped or clipped - the whole axis is still drawn and all four curves can be followed.
 #
-# The panel writes no key. The two zones are named in the legend, as the sexes of 6G are.
+# The panel writes no key. The four groups are named in the legend, as the two zones were.
 sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
   result <- sorted_chain_axis(path, fcg_axis)
-  d <- result$chain_axis
-  d$zone <- factor(d$zone, levels = c("PC", "PP"))
-  line <- c(PC = "grey25", PP = "grey62")
-  context <- stats::setNames(sorted_chain_context(line), names(line))
+  d <- result$chain_set_group_means
+  d$group <- paste(d$sex, d$zone)
+  full <- stats::setNames(unname(ZONATION_GONAD_COLORS[paste0(c(Female = "O", Male = "T")[d$sex], d$zone)]), d$group)
+  full <- full[!duplicated(names(full))]
+  context <- stats::setNames(sorted_chain_context(full), names(full))
   d$emphasised <- d$C == SORTED_CHAIN_CERS6_CARBONS
-  d$colour <- ifelse(d$emphasised, line[as.character(d$zone)], context[as.character(d$zone)])
+  d$colour <- ifelse(d$emphasised, full[d$group], context[d$group])
   d$size <- ifelse(d$emphasised, 2.5, 1.1)
-  # The enzyme of the panel beside this one, named under the chain length it makes, so that the two
-  # panels are read as one statement: Cers6 is the C16 ceramide synthase, it is lower in gonadal
-  # males in both zones (6H), and the C16 species are lower in males in both zones here. It is set
-  # bold italic and black, as Figure 6G sets the same name and Figure 6H sets it in its axis title.
-  enzyme <- data.frame(C = SORTED_CHAIN_CERS6_CARBONS, y = min(d$median_t[d$emphasised]) - 1.6, label = "Cers6")
-  range <- c(-10.5, 7.5)
-  grey <- function(x) grDevices::col2rgb(x)[1L, ]
-  stopifnot("Figure 6I no longer draws the chain length Cers6 makes" = sum(d$emphasised) == 2L,
-    "Figure 6I's de-emphasised pericentral curve is no longer darker than its periportal one" =
-      grey(context[["PC"]]) < grey(line[["PP"]]) && grey(context[["PC"]]) < grey(context[["PP"]]),
-    "A value or label of Figure 6I is outside its axis" =
-      min(d$median_t, enzyme$y) > range[1L] + .5 && max(d$median_t) < range[2L] - .5)
-  plot <- ggplot2::ggplot(d, ggplot2::aes(C, median_t)) +
+  # The enzyme of the panel two to the left, named over the chain length it makes, so that the two are
+  # read as one statement: Cers6 is the C16 ceramide synthase, it is lower in gonadal males in both
+  # zones (6H), and the C16 species are lower in males in both zones here. It is set bold italic and
+  # black, as Figure 6G sets the same name and Figure 6H sets it in its axis title. It is placed from
+  # its left edge, starting just right of C16, because centred on C16 it would run off a 153 pt page.
+  head <- max(d$mean_log2[d$emphasised])
+  enzyme <- data.frame(C = SORTED_CHAIN_CERS6_CARBONS + .2, y = head + .45, label = "Cers6")
+  range <- c(-3.1, 3.4)
+  stopifnot("Figure 6J no longer draws all four groups at the chain length Cers6 makes" = sum(d$emphasised) == 4L,
+    "Figure 6J's de-emphasised pericentral curve is no longer darker than its periportal one" =
+      all(vapply(c("Female", "Male"), function(sex) {
+        pc <- paste(sex, "PC"); pp <- paste(sex, "PP")
+        sorted_chain_luminance(context[[pc]]) < sorted_chain_luminance(full[[pp]]) &&
+          sorted_chain_luminance(full[[pc]]) < sorted_chain_luminance(context[[pp]])
+      }, logical(1L))),
+    "A value of Figure 6J is outside its axis" =
+      min(d$mean_log2) > range[1L] + .2 && max(d$mean_log2) < range[2L] - .2,
+    # The name is written over the left end of the axis, where only the C16 marks and the four segments
+    # leaving them are drawn. Its band has to clear every one of them, or it has to be moved.
+    "The Cers6 label of Figure 6J sits on a drawn value" =
+      enzyme$y + .35 < range[2L] && all(d$mean_log2[d$C <= 18L] < enzyme$y - .25))
+  plot <- ggplot2::ggplot(d, ggplot2::aes(C, mean_log2)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .2, linetype = "dashed") +
-    ggplot2::geom_line(ggplot2::aes(group = zone, colour = unname(context[as.character(zone)])), linewidth = .3) +
+    ggplot2::geom_line(ggplot2::aes(group = group, colour = unname(context[group])), linewidth = .3) +
     ggplot2::geom_point(ggplot2::aes(colour = colour, size = size), shape = 16) +
     ggplot2::geom_text(data = enzyme, ggplot2::aes(C, y, label = label), size = 7, size.unit = "pt",
-      fontface = "bold.italic", family = manuscript_panel_font) +
+      hjust = 0, fontface = "bold.italic", family = manuscript_panel_font) +
     ggplot2::scale_colour_identity() + ggplot2::scale_size_identity() +
     ggplot2::scale_x_continuous(limits = c(15, 27), breaks = seq(16, 26, 2), expand = c(0, 0)) +
-    ggplot2::scale_y_continuous(limits = range, breaks = c(-10, -5, 0, 5), labels = scales::label_number(style_negative = "minus"),
+    ggplot2::scale_y_continuous(limits = range, breaks = c(-2, 0, 2), labels = scales::label_number(style_negative = "minus"),
       expand = c(0, 0)) +
-    ggplot2::labs(x = "**N-acyl chain length** (carbons)", y = "**Male \u2212 female** (median t)") +
+    ggplot2::labs(x = "**N-acyl chain length** (carbons)", y = "**Relative abundance** (log2)") +
     # The row's own type size: 6G and 6H set msp_theme() too, which is 8 pt titles and 6.4 pt ticks.
     # At 7 pt this panel's ticks fell to 5.6 pt, under the first submission's 6-6.4 pt band.
     msp_theme() + msp_markdown_titles(c("x", "y"))
-  message(sprintf("6I: C16 median t %.2f pericentral, %.2f periportal; C22 %.2f, %.2f",
-    d$median_t[d$zone == "PC" & d$C == 16], d$median_t[d$zone == "PP" & d$C == 16],
-    d$median_t[d$zone == "PC" & d$C == 22], d$median_t[d$zone == "PP" & d$C == 22]))
-  msp_panel(plot, result, 62, 61.74)
+  at <- function(sex, zone, k) d$mean_log2[d$sex == sex & d$zone == zone & d$C == k]
+  message(sprintf("6J: C16 female %.2f / %.2f, male %.2f / %.2f (PC / PP); C22 female %.2f / %.2f, male %.2f / %.2f",
+    at("Female", "PC", 16), at("Female", "PP", 16), at("Male", "PC", 16), at("Male", "PP", 16),
+    at("Female", "PC", 22), at("Female", "PP", 22), at("Male", "PC", 22), at("Male", "PP", 22)))
+  msp_panel(plot, result, msp_page_mm(SORTED_CHAIN_PAGE_PT[["width"]]), msp_page_mm(SORTED_CHAIN_PAGE_PT[["height"]]))
 }

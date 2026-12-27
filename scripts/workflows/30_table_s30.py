@@ -554,7 +554,8 @@ PANELS = [
  ("6", "F", "Mtmr11: male PP in vivo r vs in vitro KD lipid t", ["FCG_ZON", "FCG_LIP", "KD_MTMR11_LIP"], "22 male FCG mice; n = 4 per group", "Fig6F"),
  ("6", "G", f"Zonation of the {n_enzymes} chain-length/saturation enzymes in each gonadal sex", ["FCG_ZON", "FCG_RNA"], "-", "Fig6G"),
  ("6", "H", "Cers6 by gonadal sex inside each hepatocyte zone", ["FCG_ZON"], "21 gonadal female, 22 gonadal male", "Fig6H"),
- ("6", "I", "Sex bias by sphingolipid N-acyl chain length inside each zone of sorted hepatocytes", ["SORT"], "n = 5 mice per sex", "Fig6I"),
+ ("6", "I", "Design: spatial sorting of pericentral and periportal hepatocyte fractions", ["SORT"], "-", "Fig6I"),
+ ("6", "J", "Sphingolipid abundance by N-acyl chain length in each gonadal sex and zone of sorted hepatocytes", ["SORT"], "n = 5 mice per sex", "Fig6J"),
  ("7", "A", "Western diet study design", ["WD"], "n = 7 per sex and diet", "Fig7A"),
  ("7", "B", "Body weight by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig7B"),
  ("7", "C", "Liver weight by sex and diet", ["WD"], "n = 7 mice per sex and diet; n = 6 for female WD", "Fig7C"),
@@ -691,8 +692,8 @@ SPECIAL = {  # per-panel overrides on top of the cohort join
  ("7", "C"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
  ("S8", "C"): dict(n_add=VEHICLE_22), ("S8", "D"): dict(n_add=VEHICLE_22),
 }
-SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("4", "D"), ("4", "I"), ("5", "G"), ("7", "A"),
-         ("S10", "B"), ("S10", "H")}
+SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("4", "D"), ("4", "I"), ("5", "G"), ("6", "I"),
+         ("7", "A"), ("S10", "B"), ("S10", "H")}
 
 idx = json.load(open(track("docs/manuscript_index.json", "panel -> workflow/asset map")))
 SRC = {}
@@ -999,7 +1000,7 @@ KEY_DS = {
 # points to the panels that show their lipids.
 PICK = {
  "GDX_HR": {"csb177_rna": "S8C", "csb177_lip": "S8D"},
- "SORT": {"tfn29_lip": "S3A 6I S22D S22E", "tfn29_met": "S22C", "tfn29_rna": "S22C S24D"},
+ "SORT": {"tfn29_lip": "S3A 6I 6J S22D S22E", "tfn29_met": "S22C", "tfn29_rna": "S22C S24D"},
  "KO": {"csb327_lip": "4I 4K 4L", "csb327_prot": "4I 4J"},
  "KD_CSB334": {"k334_rna": "3C 3D", "k334_lip": "3C 3E 3F S13A S13B"},
  "LIPTREAT": {"t335_rna": "4D 4H S10F S10G S14A S24D", "t335_lip": "4D 4F S10F S10H S14C"},
