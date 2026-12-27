@@ -12,8 +12,11 @@
 # THREE PAGES, ONE GRID. The three read-outs were one 468 x 380 pt page while they shared the
 # second row with the design schematic. The schematic is now in the top row, so the three read-outs
 # have the whole text width and each is its own lettered panel, drawn at its own page size rather
-# than cut out of a shared one. The row is wider than the old page and shorter than it: the foot of
-# the artboard is held clear for a third row. The four rows still line up across the three pages,
+# than cut out of a shared one. The row is wider than the old page and a good deal shorter than it:
+# the foot of the artboard is held clear for a third row, and the figure read top-heavy while the
+# row was 340 pt tall. The three pages are re-emitted at the new height rather than scaled down to
+# it, so the type is unchanged and the loss falls on the plotting area. The four rows still line up
+# across the three pages,
 # because the arm is named once: FKA_WIDTH_PT and FKA_HEIGHT_PT set the pages, and fka_align() puts
 # the four facet rows of all three on the same page lines by giving each page the top and bottom
 # margin its own axis furniture does not use. That alignment is asserted, not eyeballed.
@@ -70,7 +73,7 @@ FKA_DOT <- .8
 ## out in the proportions the three read-outs had inside the old single page, with the two narrow
 ## ones given back the axis furniture they now have to carry on their own.
 FKA_WIDTH_PT <- c(D = 101, E = 140, F = 304)
-FKA_HEIGHT_PT <- 340
+FKA_HEIGHT_PT <- 270
 FKA_MARGIN_PT <- 72 / 25.4        # the 1 mm plot margin every page starts from
 
 fka_p <- function(p) sub('^italic\\(p\\) == "(.*)"$', "\\1", msp_p_plotmath(p))

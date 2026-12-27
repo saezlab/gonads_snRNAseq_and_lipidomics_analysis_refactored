@@ -396,7 +396,11 @@ sclp_panels <- function(output, supp_output) {
     ggplot2::theme(plot.subtitle = ggplot2::element_text(size = 7, hjust = .5))
 
   ## The nine names, placed against all 26 markers and, where it can be managed, off the fit line.
-  C_W <- 183; C_H <- 199
+  ## The page is wide because the design schematic beside it is a column: Figure 3's top row runs to
+  ## the right ink edge every main figure shares, and this panel carries the width the schematic no
+  ## longer needs. The nine names are placed in the page's own points, so they take the extra width
+  ## rather than being stretched into it.
+  C_W <- 259; C_H <- 199
   C_DOT_R  <- dot_r(1.35)
   C_LEAD_R <- dot_r(1.9, .45)
   geo_C <- panel_geometry(pC_base, C_W, C_H)
