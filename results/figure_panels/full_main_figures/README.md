@@ -35,7 +35,7 @@ the assembly below is already the repository's version.
 | 4D | 34.0, 232.0 | 157.0 × 92.0 |
 | 5E | 224.0, 256.0 | 168.2 × 166.1 |
 | 5F | 423.0, 256.0 | 168.2 × 166.1 |
-| 7D | 259.0, 10.0 | 201.0 × 254.0 |
+| 7D | 257.4, 10.0 | 201.0 × 254.0 |
 
 ## Links the artwork does not place at 100%
 

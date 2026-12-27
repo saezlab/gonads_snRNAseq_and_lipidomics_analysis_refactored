@@ -18,7 +18,7 @@
 # and the layout sets the letters D, E and F on that line. The p values of F and the key of E stand in
 # the clear band above each row.
 #
-# E IS ABUNDANCE, NOT A CONTRAST. Each point is one well: the mean log2 TIC-normalised abundance of the
+# E IS ABUNDANCE, NOT A CONTRAST. Each point is one well: the mean log2 TIC-normalized abundance of the
 # sphingolipid species of one N-acyl length. The control wells are the same four in every row. The
 # values drawn are written to FKA_SOURCE_DATA, and fkb_abundance() asserts that the differences
 # between the lines are the mean logFC of the same species in Table S15.
@@ -147,7 +147,7 @@ fka_depletion <- function(colour_of) {
     lapply(seq_along(FKA_ARMS), function(i)
       msp_text_pt(FKA_NAME_X, FKA_ROW_TOP[i] + FKA_ROW_HEIGHT / 2, FKA_ARMS[i], FKA_TITLE_PT,
                   angle = 90, colour = colour_of[[FKA_ARMS[i]]], fontface = "bold.italic")),
-    fka_title("D", "Target", "expression (max-normalised)"),
+    fka_title("D", "Target", "expression (max-normalized)"),
     fka_axes("D", centre, c(0, 1), limits),
     list(fka_bars(med, 1.1), fka_dots(eff, 1.2),
          msp_text_pt(centre, foot + FKA_TICK + 1.6 + FKA_CAP * FKA_TEXT_PT, c("Ctrl", "KD"),
