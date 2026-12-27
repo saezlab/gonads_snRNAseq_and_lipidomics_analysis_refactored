@@ -594,6 +594,7 @@ PANELS = [
  ("S2", "B", "Ether against diacyl species, mouse liver and human plasma", ["FCG_LIP", "PLASMA", "WD", "B6SD", "KO", "GDX_LIP"], "n = 244 diacyl and 97 ether mouse features; 96 and 52 matched species", "FigS2B"),
  ("S2", "C", "Chain length and double bonds by lipid class across cohorts", ["FCG_LIP", "PLASMA", "WD", "B6SD", "KO", "GDX_LIP"], "n = 8 rows in 4 mouse cohorts and AusDiab", "FigS2C"),
  ("S2", "D", "Mouse liver vs human plasma lipidomes: species and class means", ["FCG_LIP", "PLASMA"], "n = 305; n = 1,920", "FigS2D"),
+ ("S2", "E", "Peroxisomal PTS2 import (Pex7, Agps, Gnpat) and the PTS1 control Pex5 across gonadectomy and hormone add-back", ["GDX_HR"], "22 vehicle mice for the sham sex and gonadectomy contrasts (rule B); 38 mice in eight groups for the four hormone arms", "FigS2E"),
  ("S3", "A", "sci-RNA-seq QC: median UMIs per sample", ["FCG_RNA"], "-", "FigS3A"),
  ("S3", "B", "sci-RNA-seq QC: median genes per sample", ["FCG_RNA"], "-", "FigS3B"),
  ("S3", "C", "sci-RNA-seq QC: median % mitochondrial per sample", ["FCG_RNA"], "-", "FigS3C"),
@@ -1006,7 +1007,7 @@ KEY_DS = {
 # all five siRNA rounds and a lipid score for the three rounds of 2025; for CSB334 and CSB336 it only
 # points to the panels that show their lipids.
 PICK = {
- "GDX_HR": {"csb177_rna": "S5C", "csb177_lip": "S5D"},
+ "GDX_HR": {"csb177_rna": "S5C S2E", "csb177_lip": "S5D"},
  "SORT": {"tfn29_lip": "5H S1G 6I 6J S16E S16F", "tfn29_met": "S16D", "tfn29_rna": "S16D S17E"},
  "KO": {"csb327_lip": "4I 4K 4L S2B S2C", "csb327_prot": "4I 4J"},
  "KD_CSB334": {"k334_rna": "3C 3D", "k334_lip": "3C 3E 3F S8C"},

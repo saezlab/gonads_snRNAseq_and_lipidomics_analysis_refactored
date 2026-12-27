@@ -9,7 +9,7 @@
     "6": "ABCDEFGHIJ",
     "7": "ABCDEFGHIJKLM",
     "S1": "ABCDEFGH",
-    "S2": "ABCD",
+    "S2": "ABCDE",
     "S3": "ABCDEFGHI",
     "S4": "ABCDE",
     "S5": "ABCDEFGH",
@@ -1643,6 +1643,27 @@
         "data/external/beyene_2020/journal.pbio.3000870.s037__Fig_6.csv"
       ],
       "note": "Displays the two species-level comparisons, and class means and direction agreement, from the matched Table S3b. The sphingomyelins with one total double bond are drawn in Figure 3A."
+    },
+    {
+      "refs": [
+        "FigS2E"
+      ],
+      "sections": [
+        "01",
+        "02"
+      ],
+      "title": "Peroxisomal PTS2 import across gonadectomy and hormone add-back",
+      "state": "output",
+      "producer": "19",
+      "workflows": [
+        "02"
+      ],
+      "assets": [
+        "scripts/reports/peroxisome_pts2_panel.R",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10a_hormone_replacement_hepatocyte_genes.csv",
+        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/figure_script_source_data/FigureS2E_pts2_contrasts.csv"
+      ],
+      "note": "The mechanism Figure S2B's ether/diacyl split points at: an ether bond is made in the peroxisome by AGPS, which reaches it only through the PTS2 receptor PEX7. Hepatocyte expression of Pex7, Agps and Gnpat, with Pex5 (PTS1) as the control, in the seven CSB177 contrasts. Nothing is refitted; every logFC and p value is read from Table S10a, which rule B fits on 22 vehicle mice for sham_sex, f_gdx_vs_sham and m_gdx_vs_sham and on 38 mice for the four hormone arms. sham_sex is male minus female, checked in the script against Cyp2b9 (-8.698) and Cyp2d9 (+4.106). Only the baseline sex bias is significant: Pex7 -0.370 (p = 0.006), Agps -0.218 (p = 0.018), Gnpat -0.241 (p = 0.069), and Pex5 +0.244 (p = 0.025) the other way, which is why peroxisome abundance does not explain it. The four oestrogen-related arms of Pex7 all move in the direction the baseline bias predicts (sign test p = 0.0625) but not one hormone arm is individually significant (lowest BH q 0.55, Gnpat under oestradiol in males), so the p value is printed on every point and nothing is starred or bolded."
     },
     {
       "refs": [

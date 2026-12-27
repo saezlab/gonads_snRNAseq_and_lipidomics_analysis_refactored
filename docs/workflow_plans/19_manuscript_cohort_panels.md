@@ -233,6 +233,51 @@ The S5C panel and Table S10a use the local fit. The December S5C legend still
 cites 902. The author-script benchmarks lack a
 matched R session record, so the source of the differences is unresolved.
 
+### Figure S2E, the peroxisomal PTS2 branch (27 December 2026)
+
+[S2E](../../results/current_panels.md#figs2e) is drawn from Table S10a and from
+nothing else, by `scripts/reports/peroxisome_pts2_panel.R`, which is run from the
+repository root after `--cohort=gdx` has written the table:
+
+```sh
+Rscript scripts/reports/peroxisome_pts2_panel.R
+```
+
+It writes `results/figure_panels/FigureS2/FigureS2E.pdf` (120 × 76 mm) and the
+plotted values as
+`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/figure_script_source_data/FigureS2E_pts2_contrasts.csv`,
+beside the Figure S2B source tables, because the panel belongs to Figure S2 even
+though its data belong to section 02.
+
+**Why the panel exists.** Figure S2B shows ether-linked species not following the
+diacyl species across menopause (6 of 52 against 69 of 96). The ether bond is made
+in the peroxisome by AGPS, and AGPS reaches the peroxisome only through the PTS2
+import receptor PEX7. S2E is the licence for the "potentially because …" clause of
+that Results sentence: four rows, `Pex7`, `Agps`, `Gnpat` and `Pex5`, each in the
+seven CSB177 contrasts, one point per contrast with its p value printed above it.
+
+**Nothing is refitted.** Every logFC and p value is read from Table S10a, so rule B
+applies unchanged: `sham_sex`, `f_gdx_vs_sham` and `m_gdx_vs_sham` come from the
+22-mouse vehicle fit and the four hormone arms from the 38-mouse fit, and the script
+asserts that each contrast still comes from its own fit and its own `n_mice`.
+`sham_sex` is male minus female; the script checks that orientation against
+`Cyp2b9` (−8.698) and `Cyp2d9` (+4.106) in the same fit rather than assuming it.
+
+| Row | sham_sex (male − female) | What the hormone arms do |
+| --- | --- | --- |
+| `Pex7`, PTS2 receptor | −0.370, p = 0.006 | All four oestrogen-related arms move in the predicted direction (GDX female −0.214, GDX male +0.205, E2 female +0.198, E2 male +0.186); sign test p = 0.0625. Testosterone is flat (+0.073, +0.011). |
+| `Agps`, the ether-bond enzyme | −0.218, p = 0.018 | Nothing individually significant. |
+| `Gnpat` | −0.241, p = 0.069 | E2 in males +0.331, p = 0.024 nominal (BH q 0.55). |
+| `Pex5`, PTS1 control | **+0.244, p = 0.025 — the other way** | Nothing individually significant. |
+
+**No hormone arm is significant**, before or after correction: the lowest
+Benjamini–Hochberg q over the four hormone arms drawn here is 0.55. The panel
+therefore prints the p value on every point, stars and bolds nothing, and the legend
+says "direction" and never "effect" (James, 27 December 2026: *"it's ok if it's not
+significant, we can show the pvalue and use conservative language like 'direction'"*).
+The opposite sign of `Pex5` is the panel's control and is asserted: a general change
+in peroxisome abundance would move both receptors together, and it does not.
+
 ## CF453 Western-diet QC and phenotype
 
 [Figure 7B](../../results/current_panels.md#fig7b) (body weight),
