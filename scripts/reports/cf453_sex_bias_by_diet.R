@@ -36,7 +36,9 @@
 # 7K. The Scd1 lipid set of Figure 3F in this cohort: chain-resolved TG and DG carrying a 16:1 or 18:1 chain, beside the
 #   other chain-resolved TG and DG (scripts/core/validation_enzyme_kd.R::ekd_chains, the rule of the knockdown test).
 #   One point per mouse: mean over the set of log2 abundance, each lipid measured from its standard-diet mean over both
-#   sexes. The test is that of S25D.
+#   sexes. The test is that of S19C. The numbers the panel prints, the Western-diet shift of each sex and the
+#   three-way set x diet x sex contrast the Results quote are read back from the committed
+#   scd1_lipid_set_tests.csv and checked against this run, so the figure and the text cannot drift apart.
 #
 # Usage: Rscript scripts/reports/cf453_sex_bias_by_diet.R --output=FRESH_DIR | --validate-only
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
@@ -59,7 +61,10 @@ sbd_paths <- function() c(
   phenotype = "data/cohorts/cf453/Mouse_phenotypes.csv",
   hepatocytes = analysis_path("wdsd_hepatocytes_transport"),
   chain_axis = "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/cf453_sex_effect_by_nacyl_chain.csv",
-  diet_genes = "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_cf453_diet_gene_interactions.csv")
+  diet_genes = "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_cf453_diet_gene_interactions.csv",
+  # This script's own committed table, read back so that Figure 7K prints the published numbers rather than
+  # whatever this run computes, in the way the Table S33 check above reads back the gene contrasts.
+  scd1_tests = "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/scd1_lipid_set_tests.csv")
 
 sbd_group_difference <- function(per_mouse, male, western, mice = seq_along(male)) {
   one <- function(d) {
@@ -272,21 +277,47 @@ sbd_enzyme_cpm <- function(counts, mice) {
 
 # The Scd1 lipid set of Figure 3F and its comparison set, one mean for each mouse. label and lipid_class describe the
 # rows of lipid. The third test asks whether the change of the sex difference is the same in the two sets, from the
-# difference between them in each mouse.
+# difference between them in each mouse: it is the three-way set x diet x sex contrast, and its change column is the
+# quantity the Results quote as the extra growth of the gap in the species without a 16:1 or 18:1 chain.
+# diet_female and diet_male are the Western-diet shift of the set in each sex, in log2, which the Results also quote;
+# change is diet_male minus diet_female by construction, and that identity is asserted below.
 SBD_SCD1_SETS <- c(with = "With 16:1 or 18:1", without = "Without")
-sbd_scd1_lipids <- function(lipid, label, lipid_class, mice, male, western) {
+# Every number of the committed table that this run has to reproduce, to 1e-8.
+SBD_SCD1_CHECKED <- c("lipids", "SD", "SD_low", "SD_high", "WD", "WD_low", "WD_high", "change", "change_low",
+  "change_high", "p", "p_freedman_lane", "diet_female", "diet_male")
+sbd_scd1_lipids <- function(paths, lipid, label, lipid_class, mice, male, western) {
   chains <- ekd_chains(label)
   resolved <- lipid_class %in% c("TG", "DG") & chains$glycerolipid_chains_resolved
   sets <- list(with = which(resolved & chains$carries_16_1_or_18_1), without = which(resolved & !chains$carries_16_1_or_18_1))
   centered <- lipid - rowMeans(lipid[, !western])
   value <- t(vapply(sets, function(i) colMeans(centered[i, ]), numeric(ncol(lipid))))
-  tests <- data.frame(set = c(unname(SBD_SCD1_SETS), "With minus without"), lipids = c(lengths(sets), NA_integer_),
-    sbd_test(rbind(value, value["with", ] - value["without", ]), male, western), row.names = NULL)
+  value <- rbind(value, `with minus without` = value["with", ] - value["without", ])
+  # The Western-diet shift of a set within one sex. Subtracting one number per lipid cannot change it, so these are
+  # the shifts in the raw log2 abundances as well as in the centred ones.
+  shift <- function(v, in_male) mean(v[male == in_male & western]) - mean(v[male == in_male & !western])
+  tests <- data.frame(set = c(unname(SBD_SCD1_SETS), "With minus without"), lipids = unname(c(lengths(sets), NA_integer_)),
+    sbd_test(value, male, western),
+    diet_female = unname(apply(value, 1L, shift, in_male = FALSE)),
+    diet_male = unname(apply(value, 1L, shift, in_male = TRUE)), row.names = NULL)
   stopifnot("The Scd1 lipid set no longer holds 183 lipids beside 96" = identical(unname(lengths(sets)), c(183L, 96L)),
     "The male excess of a Scd1 lipid set no longer grows on Western diet" =
       all(tests$change[1:2] > 0 & tests$p[1:2] < .05 & tests$WD_low[1:2] > 0),
     "Glycerolipids carrying 16:1 or 18:1 no longer rise on Western diet in both sexes" =
-      min(value["with", western]) > max(value["with", !western]))
+      min(value["with", western]) > max(value["with", !western]),
+    "The diet x sex term is no longer the male Western-diet shift minus the female one" =
+      max(abs(tests$change - (tests$diet_male - tests$diet_female))) < 1e-10)
+  # Figure 7K prints the p values of the committed table and the Results quote its estimates, so this run has to
+  # reproduce it exactly; a data or code change that moved a number stops here instead of leaving the panel and the
+  # text disagreeing. The same read-back as the Table S33 check in sbd_enzymes().
+  saved <- utils::read.csv(paths[["scd1_tests"]])
+  at <- match(tests$set, saved$set)
+  stopifnot("The Scd1 lipid-set table has lost a row" = !anyNA(at) && nrow(saved) == nrow(tests),
+    "The Scd1 lipid-set table has lost a column" = all(SBD_SCD1_CHECKED %in% names(saved)))
+  for (column in SBD_SCD1_CHECKED) stopifnot("Figure 7K no longer matches the committed Scd1 lipid-set table" =
+    identical(is.na(tests[[column]]), is.na(saved[[column]][at])) &&
+      max(abs(tests[[column]] - saved[[column]][at]), na.rm = TRUE) < 1e-8)
+  # Draw and publish the committed numbers themselves, not this run's copy of them.
+  tests[SBD_SCD1_CHECKED] <- saved[at, SBD_SCD1_CHECKED]
   points <- do.call(rbind, lapply(names(sets), function(k) data.frame(set = SBD_SCD1_SETS[[k]], lipids = length(sets[[k]]),
     mouse_id = mice$mouse_id, sex = mice$sex, diet = mice$diet, mean_log2_from_standard_diet = unname(value[k, ]))))
   members <- data.frame(lipid = rownames(lipid), lipid_label = label, lipid_class)[unlist(sets), ]
@@ -412,7 +443,7 @@ sbd_analysis <- function(paths) {
     interaction_patterns = patterns, body_weight = body_weight, body_weight_summary = weight_summary),
     sbd_chain_lengths(lipid, sd, wd, interaction, male, western, utils::read.csv(paths[["chain_axis"]])),
     sbd_enzymes(paths), list(enzyme_cpm = sbd_enzyme_cpm(counts, mice)),
-    sbd_scd1_lipids(as.matrix(lipid), sd$lipid_label, sd$lipid_class, mice, male, western))
+    sbd_scd1_lipids(paths, as.matrix(lipid), sd$lipid_label, sd$lipid_class, mice, male, western))
 }
 
 # Colours of Figure 7E: blue, higher in males; red, higher in females. The two diets

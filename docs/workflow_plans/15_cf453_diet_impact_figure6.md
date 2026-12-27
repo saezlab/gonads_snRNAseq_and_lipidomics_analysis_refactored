@@ -351,8 +351,23 @@ mouse. Intervals and test are those of S19C.
 | Without | −0.23 (−0.59 to 0.17) | +0.60 (0.45 to 0.74) | +0.83 | 0.0011 |
 | Difference between the sets | +0.33 | +0.04 | −0.29 | 0.034 |
 
+The last row is the three-way set x diet x sex contrast, taken from the with-minus-without difference in each mouse.
+
+The Western-diet shift of each set within one sex, in log2, is in the same table as `diet_female` and `diet_male`; `change` is
+`diet_male` minus `diet_female` by construction and the run asserts it.
+
+| Set | Female, WD minus SD | Male, WD minus SD |
+| --- | ---: | ---: |
+| With 16:1 or 18:1 | +1.69 | +2.23 |
+| Without | −0.50 | +0.33 |
+
 The rise on WD in both sexes is confined to the species that carry 16:1 or 18:1. The change of the sex difference is not: it is at least as
 large in the other species.
+
+`scd1_lipid_set_tests.csv` is the published source of every number Figure 7K prints and the Results quote. The report reads it back
+through `sbd_paths()[["scd1_tests"]]`, checks each column of this run against it to 1e-8 and then draws the committed values, in the
+way the *Cers6* and *Scd1* gene contrasts are read back from Table S33. A data or code change that moved a number stops the run
+instead of leaving the panel and the text disagreeing.
 
 **Limits.**
 
