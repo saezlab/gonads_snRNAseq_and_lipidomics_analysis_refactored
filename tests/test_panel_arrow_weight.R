@@ -36,11 +36,15 @@ ARROW_SHAFT <- list(msp_arrow_pt = list(name = "pt", position = 5L, default = NA
   msp_page_arrow = list(name = "line", position = 3L, default = .4))
 
 # Scripts still at their own weight, each as script -> the shaft it passes. Shrink only.
-ARROW_MIGRATION <- list(
-  "scripts/reports/figure_1i_design_schematic.R" = .8,          # Figure 1I design schematic
-  "scripts/reports/figure_4i_design_schematic.R" = .3,          # Figure 4I design schematic
-  "scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R" = .3,  # Figure S10 schematics
-  "scripts/reports/figures_1a_2a_fcg_design_schematic.R" = c(.5, .6))     # Figures 1A and 2A
+# The migration list is EMPTY as of 28 December 2026: every arrow helper in the repository draws the
+# paper's one connector weight. It may only shrink, so it can never be used again.
+ARROW_MIGRATION <- list()
+
+# Figures 1A and 2A pass their shaft as a field of a per-figure spec, so the call site reads
+# `spec$shaft` and no call-site rule can resolve it. The field is a named constant, and this is
+# where that constant is checked instead.
+ARROW_INDIRECT <- list(
+  "scripts/reports/figures_1a_2a_fcg_design_schematic.R" = "FCG_ARROW_PT")
 
 sources <- sort(list.files("scripts", pattern = "\\.R$", recursive = TRUE, full.names = TRUE))
 stopifnot("No R scripts were found to check" = length(sources) > 50L)
@@ -103,13 +107,25 @@ sites <- do.call(rbind, lapply(sources, function(path) {
 stopifnot("No arrow-helper call sites were found, so this test is checking nothing" = nrow(sites) > 10L)
 
 # A shaft this test cannot read is a failure: it has to be taught the new form, not shown it.
-unresolved <- sites[is.na(sites$shaft) & !sites$script %in% names(ARROW_MIGRATION), ]
+unresolved <- sites[is.na(sites$shaft) &
+  !sites$script %in% c(names(ARROW_MIGRATION), names(ARROW_INDIRECT)), ]
 stopifnot("An arrow helper is passed a shaft this test cannot resolve" = {
   if (nrow(unresolved)) message(paste(unresolved$script, unresolved$shaft_written, collapse = "\n"))
   nrow(unresolved) == 0L
 })
 
 wrong <- sites[!is.na(sites$shaft) & sites$shaft != ARROW_PT & !sites$script %in% names(ARROW_MIGRATION), ]
+
+# The indirect shafts, checked at their constant, and guarded against a bare number creeping back
+# into a spec where this test would not see it.
+for (script in names(ARROW_INDIRECT)) {
+  stopifnot("A script whose shaft is a spec field no longer draws the paper's one connector weight" =
+    resolve(ARROW_INDIRECT[[script]]) == ARROW_PT)
+  written <- unlist(regmatches(readLines(script),
+    gregexpr("shaft = [0-9.]+", readLines(script))))
+  stopifnot("A spec field writes its arrow shaft as a bare number, where this test cannot follow it" =
+    length(written) == 0L)
+}
 stopifnot("An arrow helper is drawn at a shaft other than the paper's 0.4 pt" = {
   if (nrow(wrong)) message(paste(wrong$script, wrong$shaft_written, wrong$shaft, collapse = "\n"))
   nrow(wrong) == 0L
@@ -129,7 +145,8 @@ for (script in names(ARROW_MIGRATION)) {
   stopifnot("A script on the arrow-weight migration list no longer draws the shaft it is listed with" =
     length(shafts) > 0L && isTRUE(all.equal(shafts, sort(listed))))
 }
-stopifnot("The arrow-weight migration list has grown; it may only shrink" = length(ARROW_MIGRATION) <= 5L)
+stopifnot("The arrow-weight migration list has grown; it is empty and may only stay so" =
+  length(ARROW_MIGRATION) == 0L)
 
 # The two schematics swept on 27 December 2026, named so that a revert is caught by name and not
 # only by the sweep above: Figure 6I's own constant, and Figure 4D's pair, which Figure 3C reads.
@@ -142,6 +159,15 @@ stopifnot("msp_page_arrow()'s default shaft is no longer the paper's one connect
     resolve("SSD_ARROW_PT") == ARROW_PT,
   "Figures 3C and 4D no longer draw their arrows at the paper's one connector weight" =
     resolve("FIG3D_ARROW_PT") == ARROW_PT && resolve("EKDS_ARROW_PT") == ARROW_PT,
+  # The four schematics swept on 28 December 2026, which emptied the migration list.
+  "Figure 1I no longer draws its arrows at the paper's one connector weight" =
+    resolve("FIG1I_ARROW_PT") == ARROW_PT,
+  "Figure 4I no longer draws its arrows at the paper's one connector weight" =
+    resolve("FIG3I_ARROW_PT") == ARROW_PT,
+  "Figure S10's schematics no longer draw their arrows at the paper's one connector weight" =
+    resolve("S10_ARROW_PT") == ARROW_PT,
+  # Figure S10's boxes, circles and bracket are NOT arrows and keep the artwork's 0.3 pt.
+  "Figure S10's boxes have been swept with its arrows" = resolve("S10_BOX_PT") == .3,
   # An equilateral side of 3.2 pt is msp_page_arrow()'s head to within 0.01 pt: depth 2.771 against
   # 2.76, half-width exactly 1.6. The two schematics draw their heads from a side, not from a depth.
   "Figures 3C and 4D no longer draw msp_page_arrow()'s head" =

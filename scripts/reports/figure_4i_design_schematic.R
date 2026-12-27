@@ -61,8 +61,8 @@ FIG3I_TITLE_PT <- 9             # "Cyp2c38 hetKO", measured in FCGL_Fig3.ai
 FIG3I_READOUT_PT <- 8           # "lipidomics", "proteomics"
 FIG3I_CELL_PT <- 7              # "+/+", "+/-" and the new "n = " line
 FIG3I_RULE_PT <- .2             # cell rule, measured in FCGL_Fig3.ai
-FIG3I_ARROW_PT <- .3            # arrow shaft, measured in FCGL_Fig3.ai
-FIG3I_HEAD_PT <- 2.99           # arrowhead side, from the head corners in FCGL_Fig3.ai
+FIG3I_ARROW_PT <- .4            # the paper's one connector weight (28 Dec 2026; was .3 in FCGL_Fig3.ai)
+FIG3I_HEAD_PT <- 3.2            # arrowhead side = msp_page_arrow()'s head (was 2.99 in the artwork)
 
 # The link's rectangle on the FCGL_Fig3.ai artboard: left, top, width and height in points, width and
 # height whole because cairo cuts a page down to whole points. Everything drawn below is placed in the

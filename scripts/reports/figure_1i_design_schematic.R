@@ -46,8 +46,8 @@ suppressPackageStartupMessages(source("scripts/core/fcg_lipidome_reference.R"))
 FIG1I_SCALE <- 7 / 6            # the artwork is set in 6 pt; the paper's floor is 7 pt
 FIG1I_TEXT_PT <- 7
 FIG1I_RULE_PT <- .2             # box rule, measured in FCGL_Fig1.ai and the paper's line weight
-FIG1I_ARROW_PT <- .8            # arrow shaft, measured in FCGL_Fig1.ai
-FIG1I_HEAD_PT <- 2.8            # arrowhead side, the artwork's stubby head at the scale above
+FIG1I_ARROW_PT <- .4            # the paper's one connector weight (28 Dec 2026; was .8 in FCGL_Fig1.ai)
+FIG1I_HEAD_PT <- 3.2            # arrowhead side = msp_page_arrow()'s head (was 2.8 in the artwork)
 FIG1I_ARROW_GREY <- "#555555"   # the artwork's 33% grey
 FIG1I_MARGIN_PT <- 2            # clear paper around the drawing, as in every other panel
 

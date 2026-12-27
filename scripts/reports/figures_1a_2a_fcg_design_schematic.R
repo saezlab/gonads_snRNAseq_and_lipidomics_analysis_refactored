@@ -60,7 +60,8 @@
 # from the TOP LEFT CORNER OF THE FIRST BOX, which is at (55.238, 53.637) on the Figure 1 artboard and
 # at (53.801, 55.141) on the Figure 2 artboard; FCG_PAGE places the page around it. Boxes are 45.828 x
 # 40.445 pt on a 47.680 x 42.254 pt pitch with 0.5 pt rules, the axis rules are 1 pt, the arrow shafts
-# 0.5 pt (Figure 1) and 0.6 pt (Figure 2) with an equilateral head. Hard-coded coordinates are correct
+# 0.4 pt in both (the paper's one connector weight, 28 Dec 2026; the artwork drew 0.5 and 0.6) with an
+# equilateral head, kept at the artwork's 3.988 pt because it is a designed head, not a flow head. Hard-coded coordinates are correct
 # here, not a smell.
 #
 # TYPE SIZE. Unlike Figures 1I and 2H, which are set in 6 pt and have to be drawn at 7/6, these two
@@ -96,6 +97,7 @@ FCG_SUPER_PT <- 5.302
 FCG_SUPER_RISE <- 2.664         # how far the superscript's baseline sits above the line's
 FCG_RULE_PT <- .5               # box rules, measured in both files
 FCG_AXIS_PT <- 1                # the two rules that carry "Gonadal sex" and "Chromosomal sex"
+FCG_ARROW_PT <- .4              # the paper's one connector weight; both figures draw the same shaft
 FCG_HEAD_PT <- 3.988            # arrowhead side; the heads are equilateral in both files
 FCG_MARGIN_PT <- 2              # clear paper around the drawing, as in every other panel
 
@@ -136,9 +138,9 @@ FCG_THUMBNAIL_HEIGHT <- 39.96             # the thumbnail's box; the discs are f
 # the Figure 1 artboard and to (53.801, 55.141) on the Figure 2 one.
 FCG_PAGES <- list(
   Figure1A = list(page = c(29.414, 9.084, 188, 130), origin = c(55.238, 53.637),
-    title = TRUE, black = "lipidomics", figure = "Figure1", shaft = .5),
+    title = TRUE, black = "lipidomics", figure = "Figure1", shaft = FCG_ARROW_PT),
   Figure2A = list(page = c(27.977, 26.638, 188, 114), origin = c(53.801, 55.141),
-    title = FALSE, black = "sci_rna_seq", figure = "Figure2", shaft = .6))
+    title = FALSE, black = "sci_rna_seq", figure = "Figure2", shaft = FCG_ARROW_PT))
 
 ## ---- the design, and what must still be true of it --------------------------
 

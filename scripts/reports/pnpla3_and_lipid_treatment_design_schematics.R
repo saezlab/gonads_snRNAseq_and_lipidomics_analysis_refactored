@@ -53,8 +53,9 @@ stopifnot(identical(unname(GONADAL_COLORS[["Ovaries"]]), FEMALE),
   identical(unname(GONADAL_COLORS[["Testes"]]), MALE))
 
 S10_PAGE <- c(0, 0, 226, 155)   # left, top, width, height in points; y runs down the page
-S10_BOX_PT <- .3                # box and shaft weight measured in FCGL_Fig3.ai
-S10_HEAD_PT <- 2.9              # arrowhead side, measured in FCGL_Fig3.ai
+S10_BOX_PT <- .3                # box, circle and bracket weight, measured in FCGL_Fig3.ai
+S10_ARROW_PT <- .4              # the paper's one connector weight (28 Dec 2026; the boxes stay at .3)
+S10_HEAD_PT <- 3.2              # arrowhead side = msp_page_arrow()'s head (was 2.9 in the artwork)
 
 # msp_width_pt(), which measures a label against the real Arial metrics, moved to manuscript_panel_io.R
 # on 24 December 2026 when Figure 1I's schematic came to need the same check. It is unchanged.
@@ -241,7 +242,7 @@ s10a_panel <- function(design) {
     list(s10_rect(col_x[empty$column], row_y[empty$row], box[1L], box[2L], colour = "grey55",
         linetype = "22"),
       msp_text_pt(col_c[empty$column], row_y[empty$row] + 23, "none", 7, colour = "grey45")),
-    list(msp_arrow_pt(124, 77, 147, 77, S10_BOX_PT, S10_HEAD_PT),
+    list(msp_arrow_pt(124, 77, 147, 77, S10_ARROW_PT, S10_HEAD_PT),
       msp_text_pt(151, 74, "lipidomics", 8, hjust = 0),
       msp_text_pt(151, 85, "LC-MS/MS", 7, hjust = 0),
       msp_text_pt(151, 96, "21 mice, one batch", 7, hjust = 0)),
@@ -278,7 +279,7 @@ s10h_panel <- function(design) {
     s10_dish(34, mean(spread), 17),
     # The preparation is split along a rule beside the arms rather than by an arrow into the middle of
     # the list, which at seven rows would read as though it pointed at the fourth one.
-    list(msp_arrow_pt(55, mean(spread), 73.5, mean(spread), S10_BOX_PT, S10_HEAD_PT),
+    list(msp_arrow_pt(55, mean(spread), 73.5, mean(spread), S10_ARROW_PT, S10_HEAD_PT),
       msp_line_pt(74, spread[1L], 74, spread[2L], S10_BOX_PT)),
     list(msp_text_pt(80, 11, "Lipid treatment", 8, hjust = 0, fontface = "bold"),
       msp_text_pt(80, 23, "7 arms, 4 wells each", 7, hjust = 0)),
@@ -288,7 +289,7 @@ s10h_panel <- function(design) {
       fontface = ifelse(design$arm == "VO", "bold", "plain"))),
     lapply(seq_along(arm_y), function(i) s10_circles(well_x, arm_y[i] - 2.4, 2.5)),
     # Read-outs in the order FCGL_Fig3.ai's hepatocyte schematic sets them, lipidomics on the upper arm.
-    list(msp_arrow_pt(c(166, 166), mean(spread) - 2.4, c(184, 184), c(66, 96), S10_BOX_PT, S10_HEAD_PT),
+    list(msp_arrow_pt(c(166, 166), mean(spread) - 2.4, c(184, 184), c(66, 96), S10_ARROW_PT, S10_HEAD_PT),
       msp_text_pt(188, 69, "lipidomics", 8, hjust = 0),
       msp_text_pt(188, 99, "RNA-seq", 8, hjust = 0)),
     list(msp_text_pt(2, 138, "Wells are technical replicates of the one preparation.", 7, hjust = 0)))
