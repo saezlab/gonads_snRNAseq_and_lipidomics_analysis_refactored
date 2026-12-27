@@ -35,17 +35,17 @@
       "width_pt": 451.2756
     },
     "3": {
-      "height_pt": 390.48,
-      "legend": "Figure 3: Sex-biased chain-length enzymes set the N-acyl composition of hepatic sphingolip",
-      "objectId": "kix.yd87bwdcaymx",
+      "height_pt": 360.32,
+      "legend": "Figure 3: Gonadal sex bias falls on individual lipid enzymes that set acyl chain length",
+      "objectId": "kix.m37mm8vehrml",
       "png": "FCGL_Fig3.png",
       "png_px": [
-        2442,
-        2113
+        2441,
+        1949
       ],
-      "png_sha256": "a0d09625dfaa3ed90e75dffe0232e2bcc7a4ac36c4a7fab279b6c633fdd8b179",
-      "pushed_at": "2026-12-27T12:42:42+01:00",
-      "pushed_revision": "AIABs596In_Aiykz2cwHf9sbCWtw90hP7vg0kU6p9MFbYi30Dk7i6nWOr4DPTkL6YEcGHwvp1ew_uKY4BG6uLBdvGLRjElKZSILKOHw7rU8i",
+      "png_sha256": "d1b2e2c3372db0c04aa9d3d7d092a0d21eafc798cac96978320f95f4ce988d5e",
+      "pushed_at": "2026-12-27T14:55:07+01:00",
+      "pushed_revision": "AIABs5-4uL4LZdkXo-vyDnTlbt1ZYjddC3C8VNsx7sJ6pK1XFudrBx3xIz5t4fUhrBDNTQC04YvUiKdyyDLQJvXdiw6uCufpVZH7nNFZL1v0",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/6veq4oqf6oq0ahhw7g7kh/FCGL_Fig3.png?rlkey=vmbhi8xssxsuz8pjtc4t23uwi&raw=1",
       "width_pt": 451.2755
@@ -84,16 +84,16 @@
     },
     "6": {
       "height_pt": 456.79,
-      "legend": "Figure 6: Pericentral and periportal gene-lipid associations are polarized by gonadal sex",
+      "legend": "Figure 6: Gonadal sex polarizes gene-lipid associations along the portocentral axis",
       "objectId": "kix.5dclue2rjqaj",
       "png": "FCGL_Fig6.png",
       "png_px": [
         2455,
         2485
       ],
-      "png_sha256": "a519e354c9e430b2c4344b2eb0c7decc15966f199e46bd84e461ef5b0184b260",
-      "pushed_at": "2026-12-27T12:42:43+01:00",
-      "pushed_revision": "AIABs596In_Aiykz2cwHf9sbCWtw90hP7vg0kU6p9MFbYi30Dk7i6nWOr4DPTkL6YEcGHwvp1ew_uKY4BG6uLBdvGLRjElKZSILKOHw7rU8i",
+      "png_sha256": "7f38e30ca20cf28fb10a1165e6cbc2043d624830d1c9c9f0233563982e6b8e73",
+      "pushed_at": "2026-12-27T14:55:08+01:00",
+      "pushed_revision": "AIABs5-4uL4LZdkXo-vyDnTlbt1ZYjddC3C8VNsx7sJ6pK1XFudrBx3xIz5t4fUhrBDNTQC04YvUiKdyyDLQJvXdiw6uCufpVZH7nNFZL1v0",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/ig1pxjwhkit0at5pt3luc/FCGL_Fig6.png?rlkey=wfwyxfg9whw7oz4zdyattqru9&raw=1",
       "width_pt": 451.2756
