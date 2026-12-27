@@ -6,6 +6,8 @@ No network, no Google Doc, no Dropbox and no repository PDFs: every test builds
 its own document and its own pictures. Run:
     python3 tests/test_check_doc_figures.py
 """
+import contextlib
+import io
 import sys
 import tempfile
 import unittest
@@ -258,6 +260,17 @@ class Comparison(unittest.TestCase):
 class Corroboration(unittest.TestCase):
     """A right legend over the wrong artwork reads perfectly and is still wrong."""
 
+    def corroborate(self, *args):
+        """corroborate() reports to the operator on stdout. These tests build a
+        swapped pair and a stranger on purpose, so letting that through would
+        print WRONG PICTURE and "unidentified image kix.x" in the middle of a
+        passing run; it has twice been read as a live defect. Keep it, assert
+        on it, and keep it off the terminal."""
+        captured = io.StringIO()
+        with contextlib.redirect_stdout(captured):
+            result = monitor.corroborate(*args)
+        return result, captured.getvalue()
+
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory(prefix="check_doc_corrob_")
         self.cache = Path(self.folder.name)
@@ -270,8 +283,9 @@ class Corroboration(unittest.TestCase):
 
     def test_the_wrong_figure_under_a_right_legend_is_caught(self):
         swapped = {"1": self.references["2"], "2": self.references["1"]}
-        mismatched = monitor.corroborate(swapped, [], self.references)
+        mismatched, said = self.corroborate(swapped, [], self.references)
         self.assertEqual(sorted(mismatched), ["1", "2"])
+        self.assertEqual(said.count("WRONG PICTURE"), 2)
 
     def test_a_picture_that_is_none_of_them_is_not_named(self):
         # The nearest neighbour of 33 strangers is still a stranger. Without
@@ -281,9 +295,10 @@ class Corroboration(unittest.TestCase):
         blank = Image.new("L", (1700, 2200), 255)
         ImageDraw.Draw(blank).ellipse([100, 100, 1600, 2100], fill=0)
         blank.save(stranger)
-        mismatched = monitor.corroborate(
+        mismatched, said = self.corroborate(
             {}, [{"objectId": "kix.x", "file": str(stranger)}], self.references)
         self.assertEqual(mismatched, [])
+        self.assertIn("matches none of the", said)
 
 
 class Dependencies(unittest.TestCase):
