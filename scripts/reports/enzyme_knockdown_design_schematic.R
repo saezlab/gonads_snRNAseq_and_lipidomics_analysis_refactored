@@ -44,6 +44,14 @@
 # clear of both by EKDS_ARROW_CLEAR_PT. That the flow runs down the page and that the fork sends one
 # read-out to each side are asserted below rather than taken on trust.
 #
+# THE FORK IS FIGURE 1A'S, TURNED DOWN THE PAGE. James, 27 December 2026: "change them to a branching
+# two way arrow, as in fig 1a (except all black)". Figure 1A's FCG_ARM is a short stem, a bar across
+# it, and one arrowhead off the bar to each assay; this panel draws the same three pieces turned
+# through a right angle, so the stem runs down from the cells, the bar runs across, and one arrowhead
+# drops to each instrument. EKDS_FORK_SHARE is Figure 1A's own ratio of stem to arrowhead leg,
+# measured from that panel's coordinates at load time rather than typed in here. Both arms are black,
+# which is what 3C's arrows already were. The shaft weight and head size stay 3C's own.
+#
 # DRAWN AND PLACED. Text, arrows and the two siRNA duplexes are vector shapes drawn here. The
 # perfusion unit, the six-well plate, the hepatocyte, the mass spectrometer and the sequencer are the
 # tracked illustrations in data/artwork/instruments/.
@@ -55,10 +63,16 @@ source("scripts/config/plotting_themes.R")
 source("scripts/reports/manuscript_panel_io.R")       # msp_width_pt, manuscript_panel_graphics
 source("scripts/reports/saved_panels_networks.R")     # msp_artboard_panel, msp_text_pt, msp_arrow_pt
 source("scripts/reports/figure_4d_design_schematic.R")  # the pictograms and the siRNA duplex icon
+source("scripts/reports/figures_1a_2a_fcg_design_schematic.R")  # FCG_ARM, the branching fork
 
 EKDS_TEXT_PT <- FIG3D_TEXT_PT
 EKDS_ARROW_PT <- FIG3D_ARROW_PT
 EKDS_HEAD_PT <- FIG3D_HEAD_PT
+
+# Figure 1A's fork, as a proportion: the stem before the bar against the stem plus the arrowhead leg
+# after it. Read out of that panel's own coordinates so the two forks cannot drift apart.
+EKDS_FORK_SHARE <- (FCG_ARM[["stem_right"]] - FCG_ARM[["stem_left"]]) /
+  (FCG_ARM[["tip"]] - FCG_ARM[["stem_left"]])
 
 # Arial sets capitals at .716 of the type size and descenders at .212 below the baseline.
 EKDS_CAP <- .716
@@ -318,20 +332,32 @@ ekds_panel <- function(numbers, width_pt = EKDS_PAGE[3L], height_pt = EKDS_PAGE[
 
   sirna <- shift(base$sirna)
 
-  # The arrows. One down the axis from the isolation into the cells, then the fork from the foot of
-  # the transfection station to the head of each read-out's instrument.
+  # The arrows. One down the axis from the isolation into the cells, then the branching fork of
+  # Figure 1A turned down the page: a stem from the foot of the transfection station, a bar across it,
+  # and one arrowhead from the bar down to the head of each read-out's instrument.
   axis <- width_pt / 2
   flow_top <- boxes$row_top[boxes$row == 1L][1L]
   flow_bottom <- flow_top + boxes$height[boxes$row == 1L][1L]
   instrument <- picture[match(EKDS_READOUT_PICTURE, picture$file), ]
+  fork_x <- instrument$x + instrument$width / 2
+  names(fork_x) <- names(EKDS_READOUT_PICTURE)
+  fork_top <- flow_bottom + EKDS_ARROW_CLEAR_PT
+  fork_tip <- instrument$y - EKDS_ARROW_CLEAR_PT
+  # The bar stands where Figure 1A's does: that panel's share of the run from the stem's start to the
+  # nearest arrowhead's tip, so neither leg of the fork is shorter than that panel allows.
+  junction <- fork_top + EKDS_FORK_SHARE * (min(fork_tip) - fork_top)
   arrows <- data.frame(
     readout = c(NA, names(EKDS_READOUT_PICTURE)),
-    x = c(axis, axis, axis),
-    y = c(boxes$row_top[boxes$row == 0L][1L] + boxes$height[boxes$row == 0L][1L], flow_bottom,
-          flow_bottom) + EKDS_ARROW_CLEAR_PT,
-    xend = c(axis, instrument$x + instrument$width / 2),
-    yend = c(flow_top, instrument$y) - EKDS_ARROW_CLEAR_PT,
+    x = c(axis, fork_x),
+    y = c(boxes$row_top[boxes$row == 0L][1L] + boxes$height[boxes$row == 0L][1L] +
+            EKDS_ARROW_CLEAR_PT, rep(junction, length(fork_x))),
+    xend = c(axis, fork_x),
+    yend = c(flow_top - EKDS_ARROW_CLEAR_PT, fork_tip),
     stringsAsFactors = FALSE)
+  # The two right-angled pieces the fork adds, which carry no head.
+  fork_lines <- data.frame(
+    x = c(axis, min(fork_x)), y = c(fork_top, junction),
+    xend = c(axis, max(fork_x)), yend = c(junction, junction))
 
   # Two text boxes may never touch: the stations only move apart, so this can only be broken by a
   # change to the sibling panel's own layout, which is exactly what it is here to catch.
@@ -369,12 +395,18 @@ ekds_panel <- function(numbers, width_pt = EKDS_PAGE[3L], height_pt = EKDS_PAGE[
     "The knockdown schematic does not draw one arrow to each read-out" =
       setequal(stats::na.omit(arrows$readout), c("lipidomics", "RNA-seq")),
     "The knockdown schematic does not flow down the page" = all(arrows$yend > arrows$y),
-    "The knockdown schematic's fork does not send one read-out to each side" = {
-      fork <- arrows[!is.na(arrows$readout), ]
-      left <- fork[fork$readout == "lipidomics", ]
-      rightward <- fork[fork$readout == "RNA-seq", ]
-      left$xend < left$x && rightward$xend > rightward$x
-    },
+    "The knockdown schematic's fork does not send one read-out to each side" =
+      fork_x[["lipidomics"]] < axis && fork_x[["RNA-seq"]] > axis,
+    "The knockdown schematic's fork is not a stem, a bar and one arm to each read-out" =
+      nrow(fork_lines) == 2L && fork_lines$x[1L] == fork_lines$xend[1L] &&
+      fork_lines$y[2L] == fork_lines$yend[2L] &&
+      setequal(c(fork_lines$x[2L], fork_lines$xend[2L]), unname(fork_x)) &&
+      all(arrows$x[!is.na(arrows$readout)] == arrows$xend[!is.na(arrows$readout)]),
+    "The knockdown schematic's fork does not hang from the stem it leaves" =
+      fork_lines$yend[1L] == junction && fork_lines$y[2L] == junction &&
+      all(arrows$y[!is.na(arrows$readout)] == junction),
+    "A leg of the knockdown schematic's fork is shorter than its own arrowhead" =
+      junction - fork_top >= EKDS_HEAD_PT && all(fork_tip - junction >= EKDS_HEAD_PT),
     "A read-out of the knockdown schematic is no longer labelled under its own instrument" = {
       ms <- picture[picture$file == "fig3h_lipidomics.png", ]
       sq <- picture[picture$file == "fig3d_sequencer.png", ]
@@ -396,6 +428,8 @@ ekds_panel <- function(numbers, width_pt = EKDS_PAGE[3L], height_pt = EKDS_PAGE[
         picture$height[i])),
     unlist(lapply(seq_len(nrow(sirna)), function(i) fig3d_sirna_layers(sirna[i, ])),
       recursive = FALSE),
+    list(msp_line_pt(fork_lines$x, fork_lines$y, fork_lines$xend, fork_lines$yend, EKDS_ARROW_PT,
+                     lineend = "square")),
     msp_arrow_pt(arrows$x, arrows$y, arrows$xend, arrows$yend, EKDS_ARROW_PT, EKDS_HEAD_PT),
     list(msp_text_pt(text$x, text$baseline, text$label, EKDS_TEXT_PT, hjust = 0)))
   # Transparent, so that nothing beside the panel is covered by its page.
