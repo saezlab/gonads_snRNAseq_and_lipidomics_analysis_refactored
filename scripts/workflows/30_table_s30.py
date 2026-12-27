@@ -1002,7 +1002,7 @@ PICK = {
  "GDX_HR": {"csb177_rna": "S8C", "csb177_lip": "S8D"},
  "SORT": {"tfn29_lip": "S3A 6I S22D S22E", "tfn29_met": "S22C", "tfn29_rna": "S22C S24D"},
  "KO": {"csb327_lip": "4I 4K 4L", "csb327_prot": "4I 4J"},
- "KD_CSB334": {"k334_rna": "3D 3E", "k334_lip": "3D 3E S13A S13B"},
+ "KD_CSB334": {"k334_rna": "3C 3D", "k334_lip": "3C 3E 3F S13A S13B"},
  "LIPTREAT": {"t335_rna": "4D 4H S10F S10G S14A S24D", "t335_lip": "4D 4F S10F S10H S14C"},
  "WD": {"cf453_lip": "7A 7F 7G 7I 7K 7L S12C S25A S25B S25C S25D S25E S25F",
         "cf453_rna": "7A 7G 7H 7J 7K 7L S25A S25E S25F S26A S26B S26C S26D S26E",
