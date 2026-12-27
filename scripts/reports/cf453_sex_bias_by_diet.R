@@ -532,7 +532,9 @@ sbd_run <- function(args = commandArgs(TRUE)) {
     msp_page_mm(232), msp_page_mm(130))
   manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS25D"), 101, 46)
   manuscript_panel_graphics(sbd_panel_s19c(result), file.path(output, "panels/FigureS25C"), 62, 70)
-  # The middle row of Figure 7 is 12.5655 to 607.0237 pt: 140 + 110 + 318 pt of panel and two 13.23 pt gutters.
+  # The middle row of Figure 7 is 12.5655 to 598.5767 pt since 28 December 2026, when 7K came left 8.447 pt
+  # to put its ink on the right edge the figure's panels share: 140 + 110 + 318 pt of panel, a 13.23 pt gutter
+  # between 7I and 7J and 4.78 pt between 7J and 7K. The two pages drawn here keep the sizes they had.
   manuscript_panel_graphics(sbd_panel_7i(result), file.path(output, "panels/Figure7I"),
     msp_page_mm(140), msp_page_mm(130))
   manuscript_panel_graphics(sbd_panel_7j(result), file.path(output, "panels/Figure7J"),

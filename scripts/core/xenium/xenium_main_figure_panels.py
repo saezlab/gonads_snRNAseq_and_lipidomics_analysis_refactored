@@ -40,8 +40,10 @@ TILES = pd.read_csv(DATA / "main_figure_tiles.csv")
 BAR_UM = 50
 RED, BLUE, INK = (.898, .255, .255), (.255, .451, .847), (.137, .122, .125)
 # left, bottom, right, top on the artboard. The page of each panel is exactly this region.
-PAGES = {"Figure2G": (262.9, 240.7, 597.1, 417.0), "Figure5E": (224.0, 369.9, 392.2, 536.0),
-         "Figure5F": (422.6, 369.9, 590.8, 536.0)}
+# 2G and 5F moved left 6.277 pt and right 0.424 pt on 28 December 2026 with the right-edge alignment of the
+# main figures; only the region's position changed, so each page is still the same size and the same drawing.
+PAGES = {"Figure2G": (256.623, 240.7, 590.823, 417.0), "Figure5E": (224.0, 369.9, 392.2, 536.0),
+         "Figure5F": (423.024, 369.9, 591.224, 536.0)}
 
 # Closed Bezier outlines: start point, then three control points per segment relative to it.
 CV_2G_F = [(-5.284, 8.392, -13.14, 12.945, -17.548, 10.17), (-21.956, 7.394, -21.246, -1.658, -15.962, -10.05),

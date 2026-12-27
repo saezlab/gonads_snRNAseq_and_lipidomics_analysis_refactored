@@ -31,10 +31,10 @@ the assembly below is already the repository's version.
 
 | Panel | Top left (pt) | Size (pt) |
 | --- | --- | --- |
-| 2G | 262.9, 375.0 | 334.2 × 176.3 |
+| 2G | 256.6, 375.0 | 334.2 × 176.3 |
 | 4D | 34.0, 232.0 | 157.0 × 92.0 |
 | 5E | 224.0, 256.0 | 168.2 × 166.1 |
-| 5F | 422.6, 256.0 | 168.2 × 166.1 |
+| 5F | 423.0, 256.0 | 168.2 × 166.1 |
 | 7D | 259.0, 10.0 | 201.0 × 254.0 |
 
 ## Links the artwork does not place at 100%
