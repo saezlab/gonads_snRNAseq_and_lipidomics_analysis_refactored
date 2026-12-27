@@ -532,3 +532,28 @@ msp_page <- function(width, height, furniture = list(), plot = NULL, region = NU
 # Points to the millimetres msp_panel() takes. The PDF device cuts a page down to whole points; the hundredth added
 # here keeps rounding in the conversion from costing one.
 msp_page_mm <- function(points) (points + .01) / 72 * 25.4
+
+# Standard diet is a filled circle and Western diet an open one wherever Figure 7 and its supplement draw the two
+# diets, and every such panel carries the same key.
+msp_diet_fill <- function(diet, colour = "black") ifelse(as.character(diet) == "SD", colour, "white")
+
+# The mice of a standard-against-Western-diet box plot, black, filled on SD and open on WD, both 2.8 pt across.
+# The data need a diet column holding "SD" and "WD"; the fill goes past the scale that colours the boxes.
+msp_diet_points <- function() ggplot2::geom_point(ggplot2::aes(fill = I(msp_diet_fill(diet))),
+  position = ggplot2::position_jitter(width = .08, height = 0, seed = 1L), shape = 21, colour = "black", size = .8, stroke = .4)
+
+# The key itself, SD over WD, as one annotation inside the plot. x, y: centre of the upper circle in points from the
+# top left corner of the plot rectangle. line = TRUE sets each circle on a sample of its line, solid for SD and
+# dashed for WD. facet: a one-row data frame naming the facet that carries the key, or NULL without facets.
+msp_diet_key <- function(x, y, line = FALSE, facet = NULL) {
+  reach <- if (line) 7 else 1.9
+  row <- function(label, down, fill, lty) grid::grobTree(
+    if (line) grid::linesGrob(msp_x(x + c(-reach, reach)), msp_y(y + c(down, down)),
+      gp = grid::gpar(col = "grey45", lwd = msp_lwd(.64), lty = lty, lineend = "butt")),
+    grid::circleGrob(msp_x(x), msp_y(y + down), grid::unit(1.75, "bigpts"), gp = grid::gpar(col = "black", fill = fill, lwd = msp_lwd(.55))),
+    msp_page_text(label, x + reach + 2.6, y + down + .358 * 7, 7))
+  key <- grid::grobTree(row("SD", 0, "black", "solid"), row("WD", 8.6, "white", "22"))
+  if (is.null(facet)) return(ggplot2::annotation_custom(key))
+  ggplot2::layer(data = facet, stat = "identity", position = "identity", geom = ggplot2::GeomCustomAnn, inherit.aes = FALSE,
+    params = list(grob = key, xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf))
+}

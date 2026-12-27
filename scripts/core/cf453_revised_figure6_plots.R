@@ -127,7 +127,7 @@ cf6_revised_plot_b <- function(data) {
 }
 
 # Figure 7H. One column per tracked gene, its PP-versus-PC t in females (top) and in males (bottom), standard diet
-# open and Western diet filled. All 35 genes of the 40 selections are drawn at full strength; the ones with a direct
+# filled and Western diet open. All 35 genes of the 40 selections are drawn at full strength; the ones with a direct
 # diet x sex x zone interaction at q <= 0.05 have their name in bold and carry a black star in the gap between the two
 # panels (James, 24 December 2026:
 # every gene is named, and what the symbols and the bold type mean is in the legend, not on the panel). Until that day
@@ -157,7 +157,8 @@ cf6_revised_plot_c <- function(data) {
   # variable rather than as significance. Significance moves to the black stars below, which are achromatic and
   # therefore cannot be confused with any of the four classes.
   lines$colour <- unname(cf6_revised_colours[lines$context])
-  points <- rbind(data.frame(lines, y = lines$SD, fill = "white"), data.frame(lines, y = lines$WD, fill = lines$colour))
+  # Filled circles are drawn last, over the open ones.
+  points <- rbind(data.frame(lines, y = lines$WD, fill = "white"), data.frame(lines, y = lines$SD, fill = lines$colour))
   lines <- lines[order(lines$labelled), ]
   limits <- c(-23, 23)
   stopifnot("A zonation t of Figure 7H is outside its axis" = max(abs(points$y)) < 22.5)
@@ -197,6 +198,8 @@ cf6_revised_plot_c <- function(data) {
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed", linewidth = .2) +
     ggplot2::geom_segment(ggplot2::aes(column, SD, xend = column, yend = WD, colour = colour), linewidth = .45) +
     ggplot2::geom_point(data = points, ggplot2::aes(column, y, colour = colour, fill = fill), shape = 21, size = 1.4, stroke = .4) +
+    # Beside the sex symbol of the upper row, over the pericentral genes, whose points all lie below zero.
+    msp_diet_key(18, 5, facet = data.frame(sex = factor("Female", sexes))) +
     text(data = classes, ggplot2::aes(column, 27, label = label, colour = colour)) +
     # 9 pt and bold, not the 7 pt of the class labels (James, 24 December 2026): the star now carries
     # significance on its own, so it has to be seen.

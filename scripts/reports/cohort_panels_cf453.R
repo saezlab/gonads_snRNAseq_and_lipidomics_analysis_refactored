@@ -105,7 +105,7 @@ cf453_p_text <- function(p) {
 }
 
 # One phenotype per panel (6B body weight, 6C liver weight, 6E pathology score) in the Figure 4E/4I box
-# format: Female and Male facets, SD versus WD boxes filled with the sex colour, black points and the
+# format: Female and Male facets, SD versus WD boxes filled with the sex colour, black points (filled on SD, open on WD) and the
 # within-sex Wilcoxon WD-versus-SD p. The diet x sex interaction p of lm(y ~ diet * sex) is not printed (James,
 # 24 December 2026); it stays in the *_stats.csv source table of each panel, as p_diet_sex_interaction.
 cf453_phenotype_panel <- function(per_mouse, metric) {
@@ -124,7 +124,7 @@ cf453_phenotype_panel <- function(per_mouse, metric) {
   colours <- stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), c("Female", "Male"))
   plot <- ggplot2::ggplot(points, ggplot2::aes(diet, value, fill = facet)) +
     ggplot2::geom_boxplot(width = .55, outlier.shape = NA, linewidth = .2, median.linewidth = .2) +
-    ggplot2::geom_point(position = ggplot2::position_jitter(width = .08, height = 0, seed = 1L), shape = 16, size = 1) +
+    msp_diet_points() +
     msp_box_bracket(tests$facet, tests$label, y = top * 1.12, drop = top * .04) +
     ggplot2::coord_cartesian(ylim = c(0, top * 1.28), clip = "off") +
     ggplot2::labs(x = NULL, y = cf453_phenotype_metrics[[metric]]) + msp_theme() + msp_box_format(colours) +

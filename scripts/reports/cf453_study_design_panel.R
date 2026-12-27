@@ -2,7 +2,7 @@
 #
 #   Rscript scripts/reports/cf453_study_design_panel.R --output=FRESH_DIRECTORY
 #
-# Colour shows sex only. Diet is shown by the livers and by the open (SD) and filled (WD) circles of 6G to 6K, because
+# Colour shows sex only. Diet is shown by the livers and by the filled (SD) and open (WD) circles of 7G to 7I, because
 # light and dark red and blue already mean periportal and pericentral. Two liver features follow the mouse data:
 #   size      length scales with the cube root of the mean liver weight, so drawn volume scales with weight
 #   droplets  number scales with the mean macrovesicular steatosis score (0 on SD in both sexes)
@@ -50,6 +50,8 @@ sdp_link_scale <- .802
 # much wider grid, so the two are not the same type.
 sdp_title_mm <- 4
 sdp_title_pt <- 7
+# From the left edge of a diet circle to the text it stands before, in points: 3.9 of circle and 2 of air.
+sdp_circle_lead <- 5.9
 # Baseline of the lower header line above the top of the grid, and baseline to baseline of the two
 # lines, in drawing units (1 unit = 2.25 pt, see sdp_pt_per_unit). 3.5 sets the lines 7.9 pt apart.
 # The block sits .55 units above the centre of its band, which opens the gap over the boxes to 3.2 pt
@@ -177,8 +179,8 @@ sdp_plot <- function(g, umap) {
   # The column headers, in the band the page gained at the top (see sdp_title_mm), so nothing
   # underneath them moves and the page keeps its 179 pt of height. Each diet is named over its own
   # column: the diet word alone on the upper line and "diet (SD)" or "diet (WD)" on the lower, both
-  # centred on the column, which is how the grid says which column is which. The open and filled
-  # circles that once stood beside SD and WD are on Figure 7G, where the key has to be read.
+  # centred on the column, which is how the grid says which column is which. The filled circle (SD)
+  # and the open one (WD) that mark the two diets in the rest of the figure stand before the lower line.
   #
   # ggplot2 takes one fontface per layer, so the bold upper lines are drawn in one layer and the plain
   # lower lines in another. Every line is measured in Arial at sdp_title_pt and placed from its left
@@ -194,7 +196,8 @@ sdp_plot <- function(g, umap) {
       size = sdp_title_pt, res = 7200) * 72 / 7200 / sdp_pt_per_unit
   title <- do.call(rbind, lapply(title_lines, function(s) {
     run <- run_units(s$label, s$face)
-    data.frame(x = centre[match(s$diet, c("SD", "WD"))] - run / 2, run = run, diet = s$diet,
+    lead <- if (s$line == 1L) sdp_circle_lead / sdp_pt_per_unit else 0
+    data.frame(x = centre[match(s$diet, c("SD", "WD"))] - (run + lead) / 2 + lead, run = run, diet = s$diet,
       label = s$label, face = s$face,
       y = top + sdp_title_base + (s$line - 1L) * sdp_title_lead)
   }))
@@ -214,7 +217,13 @@ sdp_plot <- function(g, umap) {
   # vjust = 0 puts the baseline on y, so the runs of a line share one baseline whatever glyphs they hold.
   title_layer <- function(face) text(data = title[title$face == face, ], ggplot2::aes(x, y, label = label),
     size = sdp_title_pt, hjust = 0, vjust = 0, fontface = face)
+  # Each circle is centred on the middle of the capitals beside it, .358 em above the baseline.
+  marks <- title[title$face == "plain", ]
+  marks$x <- marks$x - (sdp_circle_lead - 1.95) / sdp_pt_per_unit
+  marks$y <- marks$y + .358 * em
+  stopifnot("A diet circle of Figure 7A runs off the page" = min(marks$x) - 1.95 / sdp_pt_per_unit > sdp_xlim[1L])
   p + title_layer("bold") + title_layer("plain") +
+    ggplot2::geom_point(data = marks, ggplot2::aes(x, y), shape = 21, colour = "black", fill = msp_diet_fill(marks$diet), size = 1.35, stroke = .4) +
     text(data = rows, ggplot2::aes(left - 1.9, y, label = sex, colour = sex), size = 7, angle = 90, fontface = "bold") +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::coord_fixed(xlim = sdp_xlim, ylim = sdp_ylim, expand = FALSE, clip = "off") +
