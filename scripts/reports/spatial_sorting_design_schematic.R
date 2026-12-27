@@ -17,6 +17,16 @@
 # bead-bound cells held against the wall while the free cells stay in suspension. The column runs
 # downwards here, because Figures 3C and 7A do.
 #
+# FEWER WORDS, AND THE READOUT REACHED FROM BOTH FRACTIONS. The 27 December redraw described above
+# left seven strings on the page. James asked the same day for less text and for the single short
+# arrow into the readout to become two bigger ones leaving the two fractions, so four of those
+# strings went - "Magnetic sorting", "magnetic bead" and the "1<degree>" of "1<degree> hepatocyte",
+# each of them something the drawing already says - and the 4.5 pt arrow on the axis became a pair
+# of 21.8 pt arrows, one from under each disc, converging on "Lipidomics". The room came out of the
+# stages above: everything from the perfusion unit down moved up by between 1 and 8.5 pt. The page
+# is unchanged at 96 x 175 pt and the drawn ink still runs from y 5.47 to 169.70, so the figure row
+# is as level as it was.
+#
 # The sort is NOT symmetric, and the drawing must not suggest that it is. E-cadherin is a periportal
 # surface marker, so the beads are on the PERIPORTAL cells only: the bead-bound cells held on the
 # magnet are the periportal fraction and the cells left in suspension are the pericentral-enriched
@@ -69,7 +79,7 @@ SSD_HEAD_SIDE_PT <- 2.99  # Figure 3C's arrowhead, as the side of an equilateral
 SSD_CAP <- .716           # Arial capital height, as a share of the type size
 SSD_DESCENDER <- .212
 SSD_AXIS_PT <- 52         # the column's axis, a little right of centre: the magnet stands at the
-                          # tube's right-hand wall and the sorting is named at its left
+                          # tube's right-hand wall and the labelled cell at the far left
 SSD_BEAD_COLOUR <- "grey15"
 SSD_BEAD_PT <- .9         # a bead on a cell in the tube
 SSD_FRACTION_BEAD_PT <- 1.6
@@ -108,32 +118,44 @@ sorting_design_cohort <- function(path = SSD_SAMPLES) {
 
 # Each stage is given its own band so that a change to one does not push another off the page; the
 # bands are checked against the page, and against each other, in sorting_design_panel() below.
+#
+# TIGHTENED ON 27 DECEMBER 2026 so that the readout could be reached by two long arrows instead of
+# one short one, WITHOUT the page growing: every stage from the perfusion unit down moved up, by
+# between 1 and 8.5 pt, and the twelve points that freed were spent on the arrows into the readout.
+# The page is still 96 x 175 pt and the top of the column - the heading and the lobule slice - has
+# not moved, so the figure row stays level.
 SSD_LAYOUT <- list(
   heading = c(x = SSD_AXIS_PT, baseline = 11.2),
   wedge = c(left = 19, top = 14.5, length = 66, width = 19),
-  arrow1 = c(x = SSD_AXIS_PT, from = 36, to = 42.5),
+  arrow1 = c(x = SSD_AXIS_PT, from = 36, to = 40.5),
   # The perfusion unit at Figure 3C's own size, with the isolation named beside it on two lines.
-  perfusion = c(x = 15, y = 43.5, text_x = 42, baseline1 = 50, baseline2 = 59),
-  arrow2 = c(x = SSD_AXIS_PT, from = 63.7, to = 70.2),
+  perfusion = c(x = 15, y = 42.5, text_x = 42, baseline1 = 49, baseline2 = 57.5),
+  arrow2 = c(x = SSD_AXIS_PT, from = 62.7, to = 67.5),
   # The labelling step: one hepatocyte, the antibody on its surface and the bead the antibody holds.
-  label_step = c(cell_x = 15, cell_y = 81, cell_r = 5.5, stem = 5, arm = 3.6, spread = 40,
-    bead_at = 8.95, bead_r = 2.6, text_x = 37, baseline1 = 79, baseline2 = 88),
-  arrow3 = c(x = SSD_AXIS_PT, from = 92.2, to = 98.2),
-  # The magnet step: the tube, the cells in it, and the magnet at its right-hand wall.
-  sorting = c(tube_left = 41, tube_right = 63, tube_top = 100.5, tube_shoulder = 115,
-    magnet_x = 69.5, magnet_y = 113, magnet_outer = 8, magnet_inner = 4.5, magnet_arm = 3,
-    text_x = 37, baseline1 = 111, baseline2 = 120),
+  label_step = c(cell_x = 15, cell_y = 77, cell_r = 5.5, stem = 5, arm = 3.6, spread = 40,
+    bead_at = 8.95, bead_r = 2.6, text_x = 37, baseline1 = 75),
+  arrow3 = c(x = SSD_AXIS_PT, from = 85, to = 90.5),
+  # The magnet step: the tube, the cells in it, and the magnet at its right-hand wall. It writes no
+  # words: a horseshoe magnet holding bead-bound cells against the tube wall is magnetic sorting.
+  sorting = c(tube_left = 41, tube_right = 63, tube_top = 92.8, tube_shoulder = 107.3,
+    magnet_x = 69.5, magnet_y = 105.5, magnet_outer = 8, magnet_inner = 4.5, magnet_arm = 3),
   # The magnet step gives both fractions at once, so the flow forks here, from one tube and one
   # magnet to the two fractions. It is a fork in the drawing, never a splitter.
-  arrow4 = c(x = SSD_AXIS_PT, from = 128.5, left_x = 31, right_x = 73, to = 133.5),
-  fractions = c(left = 28, right = 76, centre_y = 145, radius = 8),
-  arrow5 = c(x = SSD_AXIS_PT, from = 157, to = 161.5),
+  arrow4 = c(x = SSD_AXIS_PT, from = 120.8, left_x = 33, right_x = 71, to = 125.5),
+  fractions = c(left = 28, right = 76, centre_y = 136.5, radius = 8),
+  # Both fractions are measured, so two arrows leave the step and converge on the readout, one from
+  # under each disc and clear of its beads. Until 27 December 2026 this was a single 4.5 pt arrow on
+  # the column's axis, which said the readout followed the pair rather than each of them; James asked
+  # for the pair. Each is longer than an arm of the fork above, which is asserted below.
+  arrow5 = c(from_x = 28, from = 148.5, to_x = 46, to = 160.8),
+  arrow6 = c(from_x = 76, from = 148.5, to_x = 58, to = 160.8),
   readout = c(x = SSD_AXIS_PT, baseline = 168))
 
 # Where the cells stand inside the tube. The bead-bound ones are held against the wall the magnet is
-# at, which is the right-hand one; the unbound ones stay in suspension away from it.
-SSD_BOUND_CELLS <- data.frame(x = c(58.6, 58.6, 57.6, 54.5), y = c(105, 111.5, 117.5, 122), beads = 3L)
-SSD_FREE_CELLS <- data.frame(x = c(46.5, 44.5, 46.5, 49), y = c(104.5, 111, 117.5, 122.5))
+# at, which is the right-hand one; the unbound ones stay in suspension away from it. Every y moved up
+# by 7.7 pt with the tube on 27 December 2026, so each cell keeps the place in the tube it had.
+SSD_BOUND_CELLS <- data.frame(x = c(58.6, 58.6, 57.6, 54.5), y = c(97.3, 103.8, 109.8, 114.3), beads = 3L)
+SSD_FREE_CELLS <- data.frame(x = c(46.5, 44.5, 46.5, 49), y = c(96.8, 103.3, 109.8, 114.8))
 
 # A filled disc, in page points.
 ssd_disc <- function(x, y, r, fill) grid::circleGrob(msp_x(x), msp_y(y), grid::unit(r, "bigpts"),
@@ -212,18 +234,20 @@ sorting_design_panel <- function(cohort) {
   width <- SSD_PAGE_PT[["width"]]
   height <- SSD_PAGE_PT[["height"]]
   type <- SSD_TEXT_PT
-  # Every arrow, as the straight run from the stage it leaves to the stage it enters. Four run down
-  # the axis; the fifth and sixth are the fork out of the magnet, one to each fraction.
+  # Every arrow, as the straight run from the stage it leaves to the stage it enters. Three run down
+  # the axis; the fourth and fifth are the fork out of the magnet, one to each fraction; the sixth
+  # and seventh bring the two fractions back together on the readout.
   flow <- data.frame(
-    from_stage = c(1L, 2L, 3L, 4L, 4L, 5L), to_stage = c(2L, 3L, 4L, 5L, 5L, 6L),
-    x = c(at$arrow1[["x"]], at$arrow2[["x"]], at$arrow3[["x"]], at$arrow4[["x"]], at$arrow4[["x"]],
-      at$arrow5[["x"]]),
+    from_stage = c(1L, 2L, 3L, 4L, 4L, 5L, 5L), to_stage = c(2L, 3L, 4L, 5L, 5L, 6L, 6L),
+    x = unname(c(at$arrow1[["x"]], at$arrow2[["x"]], at$arrow3[["x"]], at$arrow4[["x"]],
+      at$arrow4[["x"]], at$arrow5[["from_x"]], at$arrow6[["from_x"]])),
     y = unname(c(at$arrow1[["from"]], at$arrow2[["from"]], at$arrow3[["from"]],
-      at$arrow4[["from"]], at$arrow4[["from"]], at$arrow5[["from"]])),
+      at$arrow4[["from"]], at$arrow4[["from"]], at$arrow5[["from"]], at$arrow6[["from"]])),
     xend = unname(c(at$arrow1[["x"]], at$arrow2[["x"]], at$arrow3[["x"]], at$arrow4[["left_x"]],
-      at$arrow4[["right_x"]], at$arrow5[["x"]])),
+      at$arrow4[["right_x"]], at$arrow5[["to_x"]], at$arrow6[["to_x"]])),
     yend = unname(c(at$arrow1[["to"]], at$arrow2[["to"]], at$arrow3[["to"]], at$arrow4[["to"]],
-      at$arrow4[["to"]], at$arrow5[["to"]])))
+      at$arrow4[["to"]], at$arrow5[["to"]], at$arrow6[["to"]])))
+  flow$length <- sqrt((flow$xend - flow$x)^2 + (flow$yend - flow$y)^2)
   arrow <- function(i) msp_page_arrow(c(flow$x[i], flow$xend[i]), c(flow$y[i], flow$yend[i]),
     line = SSD_ARROW_PT, head = SSD_HEAD_PT, half = SSD_HALF_PT)
 
@@ -243,7 +267,7 @@ sorting_design_panel <- function(cohort) {
   # Stage 2: the isolation, drawn with Figure 3C's own perfusion unit at Figure 3C's own size.
   perfusion_path <- file.path("data/artwork/instruments", SSD_PERFUSION$file)
   stage_isolation <- list(
-    msp_page_text("1\u02da hepatocyte", at$perfusion[["text_x"]], at$perfusion[["baseline1"]],
+    msp_page_text("Hepatocyte", at$perfusion[["text_x"]], at$perfusion[["baseline1"]],
       size = type, hjust = 0),
     msp_page_text("isolation", at$perfusion[["text_x"]], at$perfusion[["baseline2"]],
       size = type, hjust = 0))
@@ -255,8 +279,6 @@ sorting_design_panel <- function(cohort) {
     ssd_cell(at$label_step[["cell_x"]], at$label_step[["cell_y"]], at$label_step[["cell_r"]], "PP"),
     ab$grobs,
     list(msp_page_text("anti-E-cadherin", at$label_step[["text_x"]], at$label_step[["baseline1"]],
-        size = type, hjust = 0),
-      msp_page_text("magnetic bead", at$label_step[["text_x"]], at$label_step[["baseline2"]],
         size = type, hjust = 0)))
 
   # Stage 4: the magnet. Bead-bound periportal cells are held against the wall the magnet is at;
@@ -268,9 +290,7 @@ sorting_design_panel <- function(cohort) {
       ssd_cell(SSD_FREE_CELLS$x[i], SSD_FREE_CELLS$y[i], SSD_CELL_PT, "PC")), recursive = FALSE),
     unlist(lapply(seq_len(nrow(SSD_BOUND_CELLS)), function(i)
       ssd_cell(SSD_BOUND_CELLS$x[i], SSD_BOUND_CELLS$y[i], SSD_CELL_PT, "PP",
-        beads = SSD_BOUND_CELLS$beads[i])), recursive = FALSE),
-    list(msp_page_text("Magnetic", sorting[["text_x"]], sorting[["baseline1"]], size = type, hjust = 1),
-      msp_page_text("sorting", sorting[["text_x"]], sorting[["baseline2"]], size = type, hjust = 1)))
+        beads = SSD_BOUND_CELLS$beads[i])), recursive = FALSE))
 
   # Stage 5: the two fractions, in the zones' own greys, the periportal one still carrying its beads.
   fr <- at$fractions
@@ -294,15 +314,24 @@ sorting_design_panel <- function(cohort) {
   ## ---- what must still be true of the drawing --------------------------------
 
   # Every label, by the box its glyphs cover. One row per label, in the order they are drawn.
+  #
+  # FOUR OF THE SEVEN STRINGS THIS PANEL CARRIED WERE CUT ON 27 DECEMBER 2026, when James asked for
+  # less text, on the rule that a word earns its place only if the drawing cannot say it.
+  #   "Magnetic sorting" - a horseshoe magnet holding bead-bound cells against a tube wall IS
+  #       magnetic sorting; the step keeps its picture and loses its caption.
+  #   "magnetic bead"    - the bead is drawn, black, in the antibody's jaws, and the magnet in the
+  #       next step says what it is for.
+  #   "1\u02da" of "1\u02da hepatocyte" - primary against immortalised is a Methods distinction, not
+  #       something a column of six pictures is making.
+  # What is left is the three things no drawing can supply - the tissue, the step that turns it into
+  # cells, and the antigen the sort is run on - plus the two fraction names and the readout.
   labels <- data.frame(
-    label = c("Wild-type liver", "1\u02da hepatocyte", "isolation", "anti-E-cadherin",
-      "magnetic bead", "Magnetic", "sorting", "Lipidomics"),
-    x = c(at$heading[["x"]], rep(at$perfusion[["text_x"]], 2L), rep(at$label_step[["text_x"]], 2L),
-      rep(sorting[["text_x"]], 2L), at$readout[["x"]]),
+    label = c("Wild-type liver", "Hepatocyte", "isolation", "anti-E-cadherin", "Lipidomics"),
+    x = c(at$heading[["x"]], rep(at$perfusion[["text_x"]], 2L), at$label_step[["text_x"]],
+      at$readout[["x"]]),
     baseline = unname(c(at$heading[["baseline"]], at$perfusion[c("baseline1", "baseline2")],
-      at$label_step[c("baseline1", "baseline2")], sorting[c("baseline1", "baseline2")],
-      at$readout[["baseline"]])),
-    hjust = c(.5, 0, 0, 0, 0, 1, 1, .5), stringsAsFactors = FALSE)
+      at$label_step[["baseline1"]], at$readout[["baseline"]])),
+    hjust = c(.5, 0, 0, 0, .5), stringsAsFactors = FALSE)
   labels$width <- vapply(labels$label, msp_width_pt, numeric(1L), size = type)
   labels$left <- labels$x - labels$hjust * labels$width
   labels$right <- labels$left + labels$width
@@ -329,16 +358,16 @@ sorting_design_panel <- function(cohort) {
   apart <- sqrt((cells$x[pairs[1L, ]] - cells$x[pairs[2L, ]])^2 +
     (cells$y[pairs[1L, ]] - cells$y[pairs[2L, ]])^2) >= 2 * SSD_CELL_PT
 
-  # The six stages, by the ink each covers, and the five arrows between them.
+  # The six stages, by the ink each covers, and the seven arrows between them.
   stage_top <- c(labels$top[1L], min(at$perfusion[["y"]], labels$top[2L]),
     min(labels$top[4L], ab$top, at$label_step[["cell_y"]] - at$label_step[["cell_r"]]),
-    min(sorting[["tube_top"]], labels$top[6L], magnet$top),
-    fr[["centre_y"]] - fr[["radius"]] - SSD_FRACTION_BEAD_PT, labels$top[8L])
+    min(sorting[["tube_top"]], magnet$top),
+    fr[["centre_y"]] - fr[["radius"]] - SSD_FRACTION_BEAD_PT, labels$top[5L])
   stage_bottom <- c(wedge[["top"]] + wedge[["width"]],
     max(at$perfusion[["y"]] + SSD_PERFUSION$height, labels$bottom[3L]),
-    max(labels$bottom[5L], ab$bottom, at$label_step[["cell_y"]] + at$label_step[["cell_r"]]),
-    max(sorting[["tube_shoulder"]] + tube_r, magnet$bottom, labels$bottom[7L]),
-    fr[["centre_y"]] + fr[["radius"]] + SSD_FRACTION_BEAD_PT, labels$bottom[8L])
+    max(labels$bottom[4L], ab$bottom, at$label_step[["cell_y"]] + at$label_step[["cell_r"]]),
+    max(sorting[["tube_shoulder"]] + tube_r, magnet$bottom),
+    fr[["centre_y"]] + fr[["radius"]] + SSD_FRACTION_BEAD_PT, labels$bottom[5L])
 
   stopifnot(
     "Figure 6I is no longer a column" = height > width,
@@ -361,12 +390,26 @@ sorting_design_panel <- function(cohort) {
     "An arrow of Figure 6I does not run down the page from one stage into the next" =
       all(flow$yend > flow$y) && all(flow$to_stage == flow$from_stage + 1L) &&
       all(flow$y > stage_bottom[flow$from_stage]) && all(flow$yend < stage_top[flow$to_stage]),
+    "Figure 6I no longer draws seven arrows" = nrow(flow) == 7L,
     "The fork out of the magnet does not send one arm to each fraction" = {
       fork <- flow[flow$from_stage == 4L, ]
       nrow(fork) == 2L && min(fork$xend) < fr[["left"]] + fr[["radius"]] &&
         min(fork$xend) > fr[["left"]] - fr[["radius"]] &&
         max(fork$xend) < fr[["right"]] + fr[["radius"]] &&
         max(fork$xend) > fr[["right"]] - fr[["radius"]]
+    },
+    # The readout is reached by one arrow from under each fraction, not by one from the pair. Each
+    # has to leave from under its own disc, clear of the beads on it, converge towards the column's
+    # axis without crossing the other, and be no shorter than an arm of the fork above it.
+    "The readout of Figure 6I is not reached from under each fraction" = {
+      join <- flow[flow$from_stage == 5L, ]
+      fork <- flow[flow$from_stage == 4L, ]
+      nrow(join) == 2L &&
+        setequal(join$x, c(fr[["left"]], fr[["right"]])) &&
+        all(join$y >= fr[["centre_y"]] + fr[["radius"]] + SSD_FRACTION_BEAD_PT + 2) &&
+        min(join$xend) > min(join$x) && max(join$xend) < max(join$x) &&
+        min(join$xend) < at$readout[["x"]] && max(join$xend) > at$readout[["x"]] &&
+        all(join$length >= max(fork$length))
     },
     "Figure 6I runs off the foot of its page" = stage_bottom[length(stage_bottom)] <= height,
     "The magnet of Figure 6I does not stand clear of the tube, at its wall" =
@@ -386,10 +429,12 @@ sorting_design_panel <- function(cohort) {
     "A fraction of Figure 6I runs off its page" =
       fr[["left"]] - fr[["radius"]] - SSD_FRACTION_BEAD_PT >= 3 &&
       fr[["right"]] + fr[["radius"]] + SSD_FRACTION_BEAD_PT <= width - 3,
-    # No count reaches the page: the only digit allowed is the "1" of "1 hepatocyte", Figure 3C's
-    # own word for a primary preparation. A bead count, a cell count or an n fails here.
-    "Figure 6I prints a number" =
-      !any(grepl("[0-9]", sub("1\u02da", "", labels$label, fixed = TRUE))),
+    # No count reaches the page, and since the "1\u02da" went on 27 December 2026 no digit of any
+    # kind does. A bead count, a cell count or an n fails here.
+    "Figure 6I prints a number" = !any(grepl("[0-9]", labels$label)),
+    # The cut of 27 December 2026 is held: four labels, set on five lines, and the two zone names
+    # written on the fraction discs. A sixth label is a step backwards and fails here.
+    "Figure 6I has grown words again" = nrow(labels) == 5L,
     "Figure 6I no longer names E-cadherin as the sort antigen" =
       any(grepl("E-cadherin", labels$label, fixed = TRUE)))
 
