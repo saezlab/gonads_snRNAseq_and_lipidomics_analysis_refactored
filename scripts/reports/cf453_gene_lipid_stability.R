@@ -9,7 +9,7 @@
 # the WD mice are reassigned among the seven WD mice as whole profiles, which keeps the gene-gene and lipid-lipid structure.
 # One reassignment is drawn per sex and used for both of that sex's zones, because they are the same mice.
 # Change: mean squared difference of r between diets against all 3,432 reassignments of the diet label (group means removed).
-# FCG comparison: the Figure 3 network and the Figure 5 genes, with sexes pooled or within one sex as in each figure.
+# FCG comparison: the Figure 4 network and the Figure 6 genes, with sexes pooled or within one sex as in each figure.
 #
 # Usage: Rscript scripts/reports/cf453_gene_lipid_stability.R --output=FRESH_DIR | --validate-only
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
@@ -178,12 +178,12 @@ gls_fcg <- function(data, paths, draws = 4999L, seed = 1L) {
   measured <- colnames(utils::read.csv(paths[["fcg_lipids"]], row.names = 1L, check.names = FALSE))
   net <- utils::read.csv(paths[["figure3_network"]], check.names = FALSE)
   net <- net[net$node1 %in% measured, ]
-  stopifnot(nrow(net) == 162L)  # gene-lipid edges of the sparse Figure 3 network (192 before the 22 Dec 2026 deduplication)
+  stopifnot(nrow(net) == 162L)  # gene-lipid edges of the sparse Figure 4 network (192 before the 22 Dec 2026 deduplication)
   whole <- expressed(whole)
   figure3 <- match_lipid(data.frame(gene = net$node2, fcg_lipid = net$node1, r = net$mor))
   figure3 <- figure3[figure3$gene %in% rownames(whole), ]
 
-  # Sex-pooled FCG correlations of the Figure 5 genes in their own zone, with the archived within-sex values replayed.
+  # Sex-pooled FCG correlations of the Figure 6 genes in their own zone, with the archived within-sex values replayed.
   fcg <- pb_read(paths[["fcg_zonation"]]); fx <- as.matrix(fcg$layers$scale.data)
   fl <- log2(t(as.matrix(utils::read.csv(paths[["fcg_lipids"]], row.names = 1L, check.names = FALSE))))
   plain <- function(x) sub("[-_]0*", "_", x)
@@ -219,9 +219,9 @@ gls_fcg <- function(data, paths, draws = 4999L, seed = 1L) {
   }
   own <- lapply(gls_blocks$zone, function(z) zones[[z]])
   pooled <- lapply(figure5, function(e) e[abs(e$r) >= .65, ]); within <- lapply(figure5, function(e) e[abs(e$r_within) >= .65, ])
-  rbind(test("Figure 3 network, sexes pooled", list(whole), list(figure3), list(figure3$r), FALSE),
-    test("Figure 5 genes, sexes pooled", own, pooled, lapply(pooled, `[[`, "r"), FALSE),
-    test("Figure 5 links, within one sex", own, within, lapply(within, `[[`, "r_within"), TRUE))
+  rbind(test("Figure 4 network, sexes pooled", list(whole), list(figure3), list(figure3$r), FALSE),
+    test("Figure 6 genes, sexes pooled", own, pooled, lapply(pooled, `[[`, "r"), FALSE),
+    test("Figure 6 links, within one sex", own, within, lapply(within, `[[`, "r_within"), TRUE))
 }
 
 gls_colours <- function() stats::setNames(unname(ZONATION_GONAD_COLORS[c("OPC", "OPP", "TPC", "TPP")]), gls_blocks$context)

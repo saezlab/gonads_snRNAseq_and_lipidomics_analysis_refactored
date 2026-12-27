@@ -1,4 +1,4 @@
-# Figure S22D (right) and the letter's sorted-fraction test of the Figure 5
+# Figure S22D (right) and the letter's sorted-fraction test of the Figure 6
 # zone associations: does the zone a lipid is ASSOCIATED with through its
 # sex-polarised partner gene (Figure 6B-C, Table S28) match the zone in which
 # the lipid is MEASURED in the magnetically sorted PC and PP fractions?
@@ -155,7 +155,7 @@ sorted_inferred_zone_agreement <- function(path) {
   }))
   summary <- rbind(summary, lipid_summary)
   primary <- summary[summary$comparison == "unsigned, all matched partners (primary)" & startsWith(summary$level, "gene"), ]
-  message(sprintf("S22D inferred vs sorted zone: %d of %d genes agree (%.1f%%; null %.1f%%, p = %.3g); %d of %d Figure 5 lipids matched",
+  message(sprintf("S22D inferred vs sorted zone: %d of %d genes agree (%.1f%%; null %.1f%%, p = %.3g); %d of %d Figure 6 lipids matched",
     primary$n_agree[1], primary$n[1], primary$pct_agree[1], primary$null_mean_pct[1], primary$perm_p[1], length(unique(matched$node2)), length(unique(edges$node2))))
   list(summary = summary, per_gene = as.data.frame(per_gene),
     per_edge = matched[c("node1", "node2", "category", "sex", "zone", "correlation", "sorted_log2_PC_PP", "sorted_p",
@@ -178,6 +178,6 @@ sorted_inferred_zone_plot <- function(result) {
       colour = "black", vjust = 1) +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::scale_y_continuous(limits = c(0, 100), expand = ggplot2::expansion(mult = c(0, .02))) +
-    ggplot2::labs(x = "Figure 5 gene class", y = "Genes whose partner lipids are\nmeasured in the gene's zone (%)") +
+    ggplot2::labs(x = "Figure 6 gene class", y = "Genes whose partner lipids are\nmeasured in the gene's zone (%)") +
     msp_theme(7.5) + ggplot2::theme(axis.ticks.x = ggplot2::element_blank())
 }
