@@ -35,9 +35,13 @@
 #
 # F IS THE TEST, AND ONLY THE TEST. Each row draws the two groups of its own prespecified rank-sum
 # test - the gene's expected lipids and the comparison lipids that test was run against - and prints
-# that one p value. The comparison group differs by row, so it is named over its own column rather
-# than once at the foot. The survey of all eighteen classes, arm by arm, is drawn by
-# scripts/reports/enzyme_knockdown_class_survey.R.
+# that one p value. The comparison group differs by row, so each row says which it was.
+#
+# F PUTS ITS WORDS BESIDE THE PLOT, NOT OVER IT. The x axis is a third of the width it had, and the
+# room that frees carries the text: three lines a row, left-aligned on one edge in the column right
+# of the axis, centred on the row they belong to. Nothing is printed above a row or under the foot,
+# so a row reads straight across from its own cloud to its own words. The survey of all eighteen
+# classes, arm by arm, is drawn by scripts/reports/enzyme_knockdown_class_survey.R.
 
 setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",
   grep("^--file=", commandArgs(FALSE), value = TRUE)[1L]))))))
@@ -76,7 +80,7 @@ FKA_ROW_GAP <- 14
 FKA_ROW_TOP <- 10 + (seq_along(FKA_ARMS) - 1L) * (FKA_ROW_HEIGHT + FKA_ROW_GAP)
 FKA_BLOCK <- c(FKA_ROW_TOP[1L], max(FKA_ROW_TOP) + FKA_ROW_HEIGHT)
 FKA_HEIGHT_PT <- 232
-FKA_WIDTH_PT <- c(D = 101, E = 173, F = 263)
+FKA_WIDTH_PT <- c(D = 101, E = 173, F = 182)
 FKA_RIGHT_X <- FKA_WIDTH_PT - c(3, 3, 3)          # the right end of each x axis
 FKA_NAME_X <- 11.5                                # baseline of the turned gene names, on D
 FKA_NAME_LEAD <- 8.6                              # from the gene name's baseline to the "KD" under it
@@ -88,6 +92,16 @@ FKA_PLOT_CLEAR_PT <- 25.31
 
 FKA_TITLE_X <- c(D = NA, E = 8.5, F = 8.5)        # baseline of the turned y axis titles
 FKA_AXIS_X <- c(D = NA, E = 28.5, F = 28.5)       # the y axis line of each page
+
+# F's x axis is a third of the width it had, and the room that frees carries its text (James,
+# 27 December 2026: "3f: make the x axis 3x narrower; move all the text to the right of the x axis,
+# still aligned with the four rows"). The axis it is a third of is the one the panel drew before,
+# which ran from FKA_AXIS_X["F"] to 3 pt inside a 263 pt page.
+FKA_F_AXIS_WAS <- 263 - 3 - 28.5
+FKA_F_AXIS_PT <- FKA_F_AXIS_WAS / 3
+FKA_RIGHT_X[["F"]] <- FKA_AXIS_X[["F"]] + FKA_F_AXIS_PT
+FKA_F_TEXT_X <- FKA_RIGHT_X[["F"]] + 9            # where each row's block of text begins
+FKA_F_LEADING <- 9                                # between the three lines of that block
 
 FKA_TITLE_PT <- 8
 FKA_TEXT_PT <- 7
@@ -293,9 +307,14 @@ fka_change <- function(colour_of) {
 # rank-sum test compared them with. The membership of both groups is rebuilt from the predicates the
 # test was written over and checked against the size, median and p the saved table records, so a
 # column can never be a different group from the one the printed p belongs to.
-FKA_COLUMN_X <- c(set = 90, reference = 198)    # the two column centres, in page points
-FKA_JITTER <- 28                                # the half-width a column's cloud spreads over
-FKA_BAR_HALF <- 30                              # and the half-width of its median bar
+#
+# The two columns divide the narrowed axis between them, and every word the panel says stands in the
+# column to the RIGHT of that axis, three lines to a row, on that row's own band: the set the row's
+# gene is expected to set, in the row's colour; what the test compared it with, in grey; and the one
+# p value. Nothing is printed over the plot or under it.
+FKA_COLUMN_X <- FKA_AXIS_X[["F"]] + FKA_F_AXIS_PT * c(set = .25, reference = .75)
+FKA_JITTER <- .36 * FKA_F_AXIS_PT / 2           # the half-width a column's cloud spreads over
+FKA_BAR_HALF <- .40 * FKA_F_AXIS_PT / 2         # and the half-width of its median bar
 
 fka_sets <- function(colour_of) {
   pre <- fkb_tests()
@@ -310,7 +329,7 @@ fka_sets <- function(colour_of) {
             "Figure 3F still carries the Sgms1 C16:0 cell the panel dropped" =
               !any(own$gene == "Sgms1" & own$set == "C16:0 N-acyl sphingolipid"))
   own$set_label <- unname(FKA_SET_LABEL[own$gene])
-  own$reference_label <- unname(FKA_REFERENCE_LABEL[own$test])
+  own$reference_label <- paste("vs", unname(FKA_REFERENCE_LABEL[own$test]))
   own$label <- sprintf("p = %s", fka_p(own$p_ranksum))
   own$colour <- unname(colour_of[own$gene])
 
@@ -346,36 +365,44 @@ fka_sets <- function(colour_of) {
            fka_y(own$median_t_reference, own$gene, limits)),
     ink = c(own$colour, rep(FKA_REFERENCE, nrow(own))), stringsAsFactors = FALSE)
 
-  ## The clear band above each row names both groups over their own columns and prints the one p
-  ## value between them, which is where the comparison it stands for is.
-  band <- FKA_ROW_TOP[match(own$gene, FKA_ARMS)] - FKA_ABOVE
-  p_x <- mean(FKA_COLUMN_X)
-  p_width <- vapply(own$label, msp_width_pt, 0, size = FKA_TEXT_PT)
-  set_width <- vapply(own$set_label, msp_width_pt, 0, size = FKA_TEXT_PT)
-  reference_width <- vapply(own$reference_label, msp_width_pt, 0, size = FKA_TEXT_PT)
-  stopifnot("a p value of Figure 3F runs into a group name beside it" =
-              all(FKA_COLUMN_X[["set"]] + set_width / 2 + 4 < p_x - p_width / 2) &&
-              all(p_x + p_width / 2 + 4 < FKA_COLUMN_X[["reference"]] - reference_width / 2),
-            "a group name of Figure 3F runs past its axis" =
-              all(FKA_COLUMN_X[["reference"]] + reference_width / 2 < FKA_RIGHT_X[["F"]]) &&
-              all(FKA_COLUMN_X[["set"]] - set_width / 2 > left))
+  ## The text block of each row, in the column right of the axis: three lines, left-aligned on one
+  ## edge and centred on the row they belong to, so a row reads straight across from its own plot.
+  rows <- match(own$gene, FKA_ARMS)
+  middle <- FKA_ROW_TOP[rows] + FKA_ROW_HEIGHT / 2 + FKA_CAP * FKA_TEXT_PT / 2
+  text <- data.frame(
+    x = FKA_F_TEXT_X,
+    baseline = c(middle - FKA_F_LEADING, middle, middle + FKA_F_LEADING),
+    label = c(own$set_label, own$reference_label, own$label),
+    colour = c(own$colour, rep(FKA_REFERENCE, nrow(own)), own$colour),
+    stringsAsFactors = FALSE)
+  text$width <- vapply(text$label, msp_width_pt, 0, size = FKA_TEXT_PT)
+  stopifnot("a line of Figure 3F's text runs past its page" =
+              all(text$x + text$width <= FKA_WIDTH_PT[["F"]] - 3),
+            "Figure 3F's text does not clear the axis it stands beside" =
+              FKA_F_TEXT_X > FKA_RIGHT_X[["F"]],
+            "a text block of Figure 3F runs past the row it belongs to" =
+              all(text$baseline - FKA_CAP * FKA_TEXT_PT >= FKA_ROW_TOP[rows]) &&
+              all(text$baseline + FKA_DESCENDER * FKA_TEXT_PT <=
+                    FKA_ROW_TOP[rows] + FKA_ROW_HEIGHT),
+            "Figure 3F's x axis is not a third of the one it replaces" =
+              abs(FKA_RIGHT_X[["F"]] - FKA_AXIS_X[["F"]] - FKA_F_AXIS_WAS / 3) < 1e-9)
 
   zero <- fka_y(0, FKA_ARMS, limits)
   cat(sprintf("3F: %d of %d drawn species sit outside +/- %g t and are drawn on the limit\n",
               squished, nrow(d), FKA_YLIM))
-  cat(sprintf("3F rows: %s\n", paste(sprintf("%s %s (n = %d, median %.2f) vs %s (n = %d, %.2f), p = %s",
+  cat(sprintf("3F rows: %s\n", paste(sprintf("%s %s (n = %d, median %.2f) %s (n = %d, %.2f), p = %s",
     own$gene, own$set_label, own$n_set, own$median_t_set, own$reference_label, own$n_reference,
     own$median_t_reference, fka_p(own$p_ranksum)), collapse = "; ")))
+  cat(sprintf("3F: axis %.2f to %.2f pt (%.2f wide), text from %.2f to %.2f pt of a %g pt page\n",
+              left, FKA_RIGHT_X[["F"]], FKA_F_AXIS_PT, FKA_F_TEXT_X, max(text$x + text$width),
+              FKA_WIDTH_PT[["F"]]))
   fka_page("F", c(
     fka_title("F", "Knockdown", "effect (t, KD \u2212 Ctrl)"),
     list(msp_line_pt(left, zero, FKA_RIGHT_X[["F"]], zero, .3, colour = FKA_ZERO)),
     fka_axes("F", centre, c(-20, 0, 20), limits),
     list(fka_dots(d[order(d$role == "set"), ], .8), fka_bars(bars, 1),
-         msp_text_pt(p_x, band, own$label, FKA_TEXT_PT, colour = own$colour),
-         msp_text_pt(FKA_COLUMN_X[["set"]], band, own$set_label, FKA_TEXT_PT,
-                     colour = own$colour),
-         msp_text_pt(FKA_COLUMN_X[["reference"]], band, own$reference_label, FKA_TEXT_PT,
-                     colour = FKA_REFERENCE))), list(points = d, tests = own))
+         msp_text_pt(text$x, text$baseline, text$label, FKA_TEXT_PT, hjust = 0,
+                     colour = text$colour))), list(points = d, tests = own, text = text))
 }
 
 ## ---- run --------------------------------------------------------------------
