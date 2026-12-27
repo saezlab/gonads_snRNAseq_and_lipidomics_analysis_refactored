@@ -408,8 +408,18 @@ Figure 1 was delete-and-reinserted at the corrected height, so its frame is
 exact and nothing is cropped. The other five kept frames James had set, which
 are within 0.1% of their artwork; the residual crop is at most 1.5 px of a
 3236 px image, and every one was checked against the figure's own ink bounding
-box before writing. If you ever want those five exact too, `plan --figure all
---resize --force` would reset each frame to its PNG's true proportions.
+box before writing.
+
+There is no flag that makes those five exact. `--resize` is not a frame reset:
+it only takes effect where the frame's proportions are already outside
+`RATIO_TOLERANCE` (0.3%), and these five are inside it, so `plan` classes them
+`geometry_ok` and swaps them with `replaceImage`, which keeps the frame James
+set. `--force` does not change that either — it only stops `plan` skipping a
+figure that already looks current. So `plan --figure all --resize --force`
+re-plans all seven main figures and leaves every frame exactly as it is. Even
+where `--resize` does fire, it keeps the frame's width and corrects the height
+alone; it never resets a frame to the PNG's proportions from scratch. Making
+those five exact would mean deleting and re-inserting each image by hand.
 
 These ids change whenever an image is replaced *by hand*;
 `replaceImage` keeps them. `docs/doc_main_figure_images.json` is the live
