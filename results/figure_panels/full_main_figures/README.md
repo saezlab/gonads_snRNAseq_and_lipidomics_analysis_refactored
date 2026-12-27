@@ -2,7 +2,7 @@
 
 Each PDF is one page the size of the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, 612 x 792 pt,
 carrying the connector page of Figures 1 to 4, the current checksummed panels from the folder above,
-and James's own panel letters. Every position, scale and letter comes from
+and the artwork's own panel letters. Every position, scale and letter comes from
 [main_figure_layout.csv](../main_figure_layout.csv), measured from those six files on 25 December 2026.
 
 These pages are the reference for the main figures. The `.ai` files were archived on 25 December
@@ -38,7 +38,7 @@ the assembly below is already the repository's version.
 
 ## Links the artwork does not place at 100%
 
-Placed here at 100%, which is what James asked for on 25 December 2026: the script has to
+Placed here at 100%: the script has to
 draw the panel at the slot size, because scaling at placement shrinks the type below 7 pt.
 Until each script is changed, the panel on this page is its own size, not the artwork's.
 
