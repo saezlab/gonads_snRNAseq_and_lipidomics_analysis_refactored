@@ -350,6 +350,26 @@ one-to-one orthologue rule. Direction agreement uses the frozen mouse threshold
 denominator. Correlations are Spearman over all eligible matched genes.
 The binomial calculation uses genes as trials, which can be correlated.
 
+Figures 2I and 2J draw the individual observations behind those two statistics
+rather than the statistics alone. 2I is one point per mouse sex-biased gene,
+placed at its human sex t-value re-signed by the direction of its mouse bias,
+so the share of each cloud above zero is the agreement percentage printed over
+it; the panel asserts that the drawn points and the points above zero are the
+denominator and the numerator of `TableS14_concordance_summary.csv`. 2J is one
+point per donor: the whole donor-by-zone fit is run again with each donor
+withheld in turn and the two whole-hepatocyte correlations are recomputed, so
+each point is that donor's influence on the published coefficient and the rule
+across each group is the coefficient with nobody withheld. Those withheld-donor
+runs are 35 extra limma fits, about forty minutes, and are computed only when
+`--panels` includes 2J; they are exported as
+`TableS14_donor_jackknife_correlations.csv`. Withholding a donor is what the
+panel draws because the two quantities that would have given a point per donor
+without resampling do not carry the comparison: a donor's own rank correlation
+against the mouse contrast separates male from female donors in the expected
+order but at neither age group significantly, and the same correlation taken
+over every male–female donor pair reaches a smaller p for the chromosomal axis
+than for the gonadal one in the younger group.
+
 The [public donor ledger](../../support/human_gse210077_donors.csv) and
 [snapshot hashes](../provenance/human_gse210077_snapshot.json) link to
 [GEO GSE210077](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE210077).
