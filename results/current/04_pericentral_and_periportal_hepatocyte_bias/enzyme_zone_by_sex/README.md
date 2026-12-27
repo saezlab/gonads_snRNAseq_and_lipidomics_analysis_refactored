@@ -1,7 +1,7 @@
 # Cers6 by gonadal sex inside each hepatocyte zone (Figure 6H)
 
 Written by `scripts/reports/enzyme_zone_by_sex.R`. Method:
-[workflow 05 plan](../../../../docs/workflow_plans/05_zonation_analysis.md#figure-s22f-cers6-by-gonadal-sex-inside-each-zone).
+[workflow 05 plan](../../../../docs/workflow_plans/05_zonation_analysis.md#figure-6h-cers6-by-gonadal-sex-inside-each-zone).
 
 | File | Content |
 | --- | --- |

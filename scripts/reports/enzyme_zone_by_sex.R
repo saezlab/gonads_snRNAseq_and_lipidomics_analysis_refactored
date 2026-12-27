@@ -70,26 +70,30 @@ ezs_analysis <- function(paths) {
   list(enzyme_zone_by_sex_contrasts = saved, enzyme_zone_by_sex_expression = expression)
 }
 
-# Four columns on one pair of axes, one point per mouse, grouped by gonadal sex with the zone varying
-# inside each group. Each box is filled in its own sex-and-zone colour, the four colours Figure 6G
-# draws over the same two questions, so the bottom row speaks one language throughout: red is female
-# and blue is male, dark is pericentral and light is periportal. The fills make this panel the row's
-# key, which is why 6G and 6I write none. The column names are set in black, sex first and zone
-# second, the wording the Figure 7 zonation cartoon uses; the colour is in the box above each name,
-# so setting the name in it as well would only say the same thing twice.
-# The mice are drawn with a white rim, so that one point style reads on a dark fill and on a light one.
-# The value over each bracket is the BH-adjusted p of the saved sex contrast inside one zone. Those
-# comparisons run across the grouping (columns 1 and 3, columns 2 and 4), so the two brackets are
-# drawn at different heights.
+# The box format of Figure 7J: a block of two columns for each gonadal sex, one point per mouse, the zone under
+# each column and the sex under each block in its own colour, and an x axis that breaks between the blocks. Each
+# box keeps its own sex-and-zone colour, the four colours Figure 6G draws, so the row speaks one language: red is
+# female and blue is male, dark is pericentral and light is periportal. The fills make this panel the row's key,
+# which is why 6G and 6I write none.
+# The value over each bracket is the BH-adjusted p of the saved sex contrast inside one zone, so it is labelled
+# FDR where Figure 7J prints a p. Those comparisons run across the blocks (PC with PC, PP with PP), so the
+# brackets cross the break and are drawn at two heights. That is why the blocks are laid out on one pair of axes
+# and not as facets, which a bracket cannot cross.
 EZS_SOURCE_6G <- "scripts/reports/enzyme_panel_zonation.R"
 # The page, in points. Narrowed from 141 pt on 27 December 2026, when a cartoon of the sorting approach
 # was added to this row as its own panel; the row's four pages, its gutter and its margins are recorded
 # in the Fig6H row of results/figure_panels/main_figure_layout.csv.
 EZS_PAGE_PT <- c(width = 129, height = 175)
+# From the axis down to the top of the sex names, in points.
+EZS_NAME_DROP_PT <- 13
 EZS_COLUMNS <- data.frame(
   key = c("F PC", "F PP", "M PC", "M PP"), sex = c("female", "female", "male", "male"),
   zone = c("pericentral", "periportal", "pericentral", "periportal"),
-  class = c("OPC", "OPP", "TPC", "TPP"), stringsAsFactors = FALSE)
+  class = c("OPC", "OPP", "TPC", "TPP"),
+  # Column centres one unit apart and .6 from the ends of their block, as in a facet of Figure 7J; the blocks are
+  # .2 apart, which at this page width is the 1.5 mm between the facets there.
+  x = c(1, 2, 3.4, 4.4), stringsAsFactors = FALSE)
+EZS_BLOCKS <- data.frame(sex = c("female", "male"), name = c("Female", "Male"), from = c(.4, 2.8), to = c(2.6, 5))
 
 ezs_panel <- function(result, gene = "Cers6") {
   d <- result$enzyme_zone_by_sex_expression
@@ -110,6 +114,7 @@ ezs_panel <- function(result, gene = "Cers6") {
     data.frame(key = columns$key[i], mouse = rows$mouse, value = rows[[columns$zone[i]]])
   }))
   points$key <- factor(points$key, levels = columns$key)
+  points$x <- columns$x[as.integer(points$key)]
   stopifnot("A column of Figure 6H does not hold every mouse of its gonadal sex" =
     all(table(points$key)[columns$key] == table(d$gonadal_sex)[columns$sex]))
   tests <- result$enzyme_zone_by_sex_contrasts
@@ -117,9 +122,9 @@ ezs_panel <- function(result, gene = "Cers6") {
   tests <- tests[match(c("sex_pericentral", "sex_periportal"), tests$effect), ]
   # The pericentral contrast joins the two pericentral columns, the periportal the two periportal
   # ones; the positions are read from the column table so a change of order moves the brackets too.
-  tests$from <- match(paste("F", c("PC", "PP")), columns$key)
-  tests$to <- match(paste("M", c("PC", "PP")), columns$key)
-  tests$label <- sprintf("FDR %s", formatC(tests$adj.P.Val, digits = 2, format = "g"))
+  tests$from <- columns$x[match(paste("F", c("PC", "PP")), columns$key)]
+  tests$to <- columns$x[match(paste("M", c("PC", "PP")), columns$key)]
+  tests$label <- sprintf("FDR = %s", formatC(tests$adj.P.Val, digits = 2, format = "g"))
   top <- max(points$value); bottom <- min(points$value); span <- top - bottom
   tests$y <- top + c(.10, .28) * span
   drop <- .04 * span
@@ -127,22 +132,33 @@ ezs_panel <- function(result, gene = "Cers6") {
     x = c(tests$from[i], tests$from[i], tests$to[i], tests$to[i]),
     y = tests$y[i] + c(-drop, 0, 0, -drop))))
   fills <- stats::setNames(columns$colour, columns$key)
-  ggplot2::ggplot(points, ggplot2::aes(key, value)) +
-    ggplot2::geom_boxplot(ggplot2::aes(fill = key), colour = "black", width = .55, outlier.shape = NA,
+  limits <- c(bottom - .05 * span, top + .40 * span)
+  sexes <- unname(get_color_palette("gonadal")[c("Ovaries", "Testes")])
+  names_below <- lapply(seq_len(nrow(EZS_BLOCKS)), function(i) ggplot2::annotation_custom(
+    grid::textGrob(EZS_BLOCKS$name[i], y = grid::unit(-EZS_NAME_DROP_PT, "pt"), vjust = 1,
+      gp = grid::gpar(col = sexes[i], fontfamily = manuscript_panel_font, fontface = "bold", fontsize = 8)),
+    xmin = EZS_BLOCKS$from[i], xmax = EZS_BLOCKS$to[i], ymin = -Inf, ymax = Inf))
+  ggplot2::ggplot(points, ggplot2::aes(x, value)) +
+    ggplot2::geom_boxplot(ggplot2::aes(fill = key, group = key), width = .55, outlier.shape = NA,
       linewidth = .2, median.linewidth = .2) +
-    ggplot2::geom_point(position = ggplot2::position_jitter(width = .1, height = 0, seed = 1L), shape = 21,
-      size = 1.2, stroke = .2, fill = "black", colour = "white") +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = .08, height = 0, seed = 1L), shape = 16, size = 1) +
     ggplot2::geom_path(data = path, ggplot2::aes(x, y, group = bracket), inherit.aes = FALSE, linewidth = .2) +
     ggplot2::geom_text(data = data.frame(x = (tests$from + tests$to) / 2, y = tests$y, label = tests$label),
       ggplot2::aes(x, y, label = label), inherit.aes = FALSE, family = manuscript_panel_font,
       size = 7, size.unit = "pt", vjust = -.35) +
+    ggplot2::geom_segment(data = EZS_BLOCKS, ggplot2::aes(x = from, xend = to), y = limits[1], yend = limits[1],
+      inherit.aes = FALSE, linewidth = .25, lineend = "butt") +
+    names_below +
     ggplot2::scale_fill_manual(values = fills, guide = "none") +
-    ggplot2::scale_y_continuous(labels = scales::label_number(style_negative = "minus")) +
-    ggplot2::coord_cartesian(ylim = c(bottom - .05 * span, top + .40 * span), clip = "off") +
+    ggplot2::scale_x_continuous(breaks = columns$x, labels = c(pericentral = "PC", periportal = "PP")[columns$zone],
+      limits = c(EZS_BLOCKS$from[1], EZS_BLOCKS$to[2]), expand = c(0, 0)) +
+    ggplot2::scale_y_continuous(labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
+    ggplot2::coord_cartesian(ylim = limits, clip = "off") +
     ggplot2::labs(x = NULL, y = sprintf("***%s*** expression<br>(scaled, SD)", gene)) +
     msp_theme() + msp_markdown_titles("y") +
-    ggplot2::theme(axis.text.x = ggplot2::element_text(size = 7, colour = "black",
-      margin = ggplot2::margin(t = .6, unit = "mm")))
+    ggplot2::theme(axis.line.x = ggplot2::element_blank(),
+      # Room under the zone labels for the two sex names.
+      plot.margin = ggplot2::margin(t = 2, r = 2, b = 5.5, l = 2, unit = "mm"))
 }
 
 ezs_run <- function(args = commandArgs(TRUE)) {
