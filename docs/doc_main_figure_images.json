@@ -11,9 +11,9 @@
         2524,
         3147
       ],
-      "png_sha256": "f97e0336af697663b0dbbbcfd934b8b2a2bbc344a415503c51db258de50b2d39",
-      "pushed_at": "2026-12-27T20:18:24+01:00",
-      "pushed_revision": "AIABs5-MtFUQkkYprGp6J-Fi6HZG_JeR5uzLn-fhKYJk-dREwr48WGz94YyCL8eAk0aXTi5SGq8Q4H-f8OuN_CZm9-ZHcCXYB6-4FvxEp1uk",
+      "png_sha256": "af6adc6365eae9ad8a66745b956030b57ce20eee5d783827a5f9560e819471cf",
+      "pushed_at": "2026-12-27T21:04:07+01:00",
+      "pushed_revision": "AIABs58jPKTaI85DQBogBB2vczvbPfDEJookeestKaZ51tjyOmNScFpXqHZzwi6QRAJ2rsgFWfZ_90tYDA8puNvbQHElrMmc_IPaZfpljIpx",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/cgmw9w38ea9alqomrmkce/FCGL_Fig1.png?rlkey=dc91nggaibpatd9x0i2laxy5h&raw=1",
       "width_pt": 451.2755
@@ -52,16 +52,16 @@
     },
     "4": {
       "height_pt": 532.04,
-      "legend": "Figure 4: Gonadal sex couples hepatocyte gene expression to lipid content",
+      "legend": "Figure 4: Gonadal sex organizes a bidirectional hepatocyte gene-lipid network",
       "objectId": "kix.h06j2nzcviz7",
       "png": "FCGL_Fig4.png",
       "png_px": [
         2453,
         2892
       ],
-      "png_sha256": "436a9f043423cd3376c19e75cceb372f88e2028af16b9b1908b0611806990a13",
-      "pushed_at": "2026-12-27T11:17:52+01:00",
-      "pushed_revision": "AIABs5-pE3LlEL_FwVqTP9bqonKVBwGQ7ut2wZQ8wwqMCoGJLDGRrMNJVsT5x3Vr6isPeXTxmhYMH2Fb6rXGHGFPT1Oo8UjSU5eJAw_Q6JGy",
+      "png_sha256": "872402e4f71ed99a63a42586b96e0b5d0d0b5db607ccba587bbc5eb571a19d11",
+      "pushed_at": "2026-12-27T21:04:08+01:00",
+      "pushed_revision": "AIABs58jPKTaI85DQBogBB2vczvbPfDEJookeestKaZ51tjyOmNScFpXqHZzwi6QRAJ2rsgFWfZ_90tYDA8puNvbQHElrMmc_IPaZfpljIpx",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/5hbtxfv1iv8gpuztrfhvv/FCGL_Fig4.png?rlkey=sa1ni1b0pgcych9eo3ibftp5t&raw=1",
       "width_pt": 451.2755
@@ -91,9 +91,9 @@
         2455,
         2486
       ],
-      "png_sha256": "5e876e1b32bb733aaf1d2b42dd859ce266afdf5e42698d83f3818ccb9c62e64e",
-      "pushed_at": "2026-12-27T17:02:24+01:00",
-      "pushed_revision": "AIABs5-Y53wxioNdd4I2ai4oCbsmOdRNUBSsZtbarzb5hJA9ErXAYNQ5Nua510Z29FGPeMGjENWC8RUQSeYwML0nP0mY-JP2XlRTtzuyyuHU",
+      "png_sha256": "2a30c5f52e84f63beb8beb74da358b36e5c90d45f8da527896d01d31fe42e306",
+      "pushed_at": "2026-12-27T21:04:09+01:00",
+      "pushed_revision": "AIABs58jPKTaI85DQBogBB2vczvbPfDEJookeestKaZ51tjyOmNScFpXqHZzwi6QRAJ2rsgFWfZ_90tYDA8puNvbQHElrMmc_IPaZfpljIpx",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/ig1pxjwhkit0at5pt3luc/FCGL_Fig6.png?rlkey=wfwyxfg9whw7oz4zdyattqru9&raw=1",
       "width_pt": 451.2756
