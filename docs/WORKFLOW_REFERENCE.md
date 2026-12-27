@@ -212,7 +212,7 @@ Import, QC and annotation of the gonadectomy cohort with UCell zone assignment a
 
 **CF453 Western-diet hepatocyte zonation preprocessing — optional_external_inactive_reference**
 
-Attach the upstream scANVI labels to the imported CF453 object, extract hepatocytes, assign zones with UCell and build cf453_id x zone pseudobulks. The labels come from the reference scripts in scripts/core/cf453_scanvi_labels/. Since 16 December 2026 Figure 6 uses scripts/reports/cf453_reprocessing.R instead, which selects the hepatocytes from the counts without those labels and then runs the zonation section of this script.
+Attach the upstream scANVI labels to the imported CF453 object, extract hepatocytes, assign zones with UCell and build cf453_id x zone pseudobulks. The labels come from the upstream preprocessing of this cohort, which is not in this repository. Since 16 December 2026 Figure 6 uses scripts/reports/cf453_reprocessing.R instead, which selects the hepatocytes from the counts without those labels and then runs the zonation section of this script.
 
 **Entry:** `scripts/workflows/00d_wdsd_zonation_preprocessing.R`
 
@@ -228,7 +228,7 @@ Attach the upstream scANVI labels to the imported CF453 object, extract hepatocy
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Imported CF453 object and scANVI labels<br>Raw-count Seurat import and per-nucleus scANVI cell-type labels. | `/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/wdsd_sci/imported.rds`<br>`<cf453-handoff>/cell_metadata.csv (not tracked here)` | external<br>all | External / runtime-supplied<br>Runtime-supplied; the label file is also in the 3_cf453_qc handoff and is no longer tracked here. The scripts that make the labels are in scripts/core/cf453_scanvi_labels/. The import step for imported.rds is not in this repository. |
+| Imported CF453 object and scANVI labels<br>Raw-count Seurat import and per-nucleus scANVI cell-type labels. | `/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/wdsd_sci/imported.rds`<br>`<cf453-handoff>/cell_metadata.csv (not tracked here)` | external<br>all | External / runtime-supplied<br>Runtime-supplied; the label file is also in the 3_cf453_qc handoff and is no longer tracked here. Neither the import step for imported.rds nor the upstream code that made the labels is in this repository. |
 | Zonation marker candidates<br>Marker panel scored with UCell. | `/omics/odcf/analysis/OE0538_projects/DO-0012/james_misc/gene_lists/Zonation_Genes.csv` | external<br>all | External / runtime-supplied<br>External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT/FCGL_ROOT to point at a copy. |
 
 | Output | Location | Mode |
@@ -238,9 +238,9 @@ Attach the upstream scANVI labels to the imported CF453 object, extract hepatocy
 
 - Of the 3_cf453_qc handoff it produces only zonation_score_per_nucleus.csv.gz; the scANVI label file is its input.
 - Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Code unmodified from the run that produced them; only comments were added.
-- The upstream scVI/scANVI scripts are reference code with cluster paths, kept as the record of how the CF453 counts and their first cell-type labels were produced. The archived run is the most likely source of the label file, not a verified one.
+- The upstream scVI/scANVI code is not in this repository; what that route did, and the two things the current analysis still inherits from it, are recorded in the workflow plan. The archived run is the most likely source of the label file, not a verified one.
 
-**Code checked:** [scripts/workflows/00d_wdsd_zonation_preprocessing.R](../scripts/workflows/00d_wdsd_zonation_preprocessing.R), [scripts/core/cf453_scanvi_labels/00_load_starsolo.py](../scripts/core/cf453_scanvi_labels/00_load_starsolo.py), [scripts/core/cf453_scanvi_labels/01_merge_cf453_40064_43035_polyploidy.py](../scripts/core/cf453_scanvi_labels/01_merge_cf453_40064_43035_polyploidy.py), [scripts/core/cf453_scanvi_labels/02_scvi_before_doublet_removal.py](../scripts/core/cf453_scanvi_labels/02_scvi_before_doublet_removal.py), [scripts/core/cf453_scanvi_labels/03_scvi_after_cluster_removal.py](../scripts/core/cf453_scanvi_labels/03_scvi_after_cluster_removal.py), [scripts/core/cf453_scanvi_labels/04_scvi_param_sweep.py](../scripts/core/cf453_scanvi_labels/04_scvi_param_sweep.py), [scripts/core/cf453_scanvi_labels/05_scanvi_after_initial_celltype_annotation.py](../scripts/core/cf453_scanvi_labels/05_scanvi_after_initial_celltype_annotation.py), [scripts/reports/cf453_reprocessing.R](../scripts/reports/cf453_reprocessing.R).
+**Code checked:** [scripts/workflows/00d_wdsd_zonation_preprocessing.R](../scripts/workflows/00d_wdsd_zonation_preprocessing.R), [scripts/reports/cf453_reprocessing.R](../scripts/reports/cf453_reprocessing.R).
 
 
 ## Workflow 00e

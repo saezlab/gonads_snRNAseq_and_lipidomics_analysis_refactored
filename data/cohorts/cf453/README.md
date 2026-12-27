@@ -27,7 +27,7 @@ nucleus filter: `scripts/reports/cf453_reprocessing.R` keeps the nuclei scoring 
 nuclei are analysed, and it is kept rather than rederived for that reason.
 
 The pool is the gene set of the merged CF453 object built in the upstream preprocessing of this cohort (J. Lee,
-`scripts/core/cf453_scanvi_labels/`, step 01). That object is assembled in two concatenations, each an inner join on
+step 01; that code is not in this repository). That object is assembled in two concatenations, each an inner join on
 genes: first sequencing run 40064 with run 43035, then the result with the sorted-nuclei polyploidy object. The
 polyploidy object carries fewer genes than the two sci-RNA-seq3 runs, so it is the second inner join that sets the
 size of the pool — hence 28,857 genes rather than the full feature table. Mitochondrial genes are those whose BioMart

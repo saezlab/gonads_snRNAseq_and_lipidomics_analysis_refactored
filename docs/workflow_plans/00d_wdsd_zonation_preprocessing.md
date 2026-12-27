@@ -1,7 +1,7 @@
 # Workflow 00D: CF453 Western-diet hepatocyte zonation preprocessing
 
 **Script:** `scripts/workflows/00d_wdsd_zonation_preprocessing.R`  
-**Upstream scripts:** `scripts/core/cf453_scanvi_labels/` (Python, by J. Lee)  
+**Upstream preprocessing:** six Python scripts by J. Lee, not in this repository (see below)  
 **Lines:** ~340  
 **Purpose:** Attaches the scANVI labels to the imported CF453 object, extracts hepatocytes, assigns zones with the UCell score and builds the animal (cf453_id) x zone pseudobulks. The scANVI labels are made by the upstream scripts listed below.
 
@@ -27,8 +27,8 @@ repository root.
 
 The nuclei and the `cell_type_scanvi` cell-type labels were made by the upstream preprocessing of this cohort
 (J. Lee), six Python scripts that need STARsolo output, a GPU and cluster paths outside this repository. They were
-held here as reference code under `scripts/core/cf453_scanvi_labels/` and are no longer kept: nothing in this
-repository executed, imported or read the output of any of them. What that route did is recorded below, and the
+held here as reference code and are no longer kept: nothing in this repository executed, imported or read the
+output of any of them. What that route did is recorded below, and the
 two things the current analysis still takes from it — the nucleus QC thresholds and the mitochondrial score gene
 pool — are written down where they are applied as well as here.
 

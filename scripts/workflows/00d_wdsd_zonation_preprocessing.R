@@ -2,7 +2,7 @@
 # Workflow 00D: CF453 Western-diet hepatocyte zonation preprocessing
 ################################################################################
 #
-# Attaches the scANVI labels to the imported CF453 object, extracts hepatocytes, assigns zones with the UCell score and builds the animal (cf453_id) x zone pseudobulks. The labels come from the scVI/scANVI steps in scripts/core/cf453_scanvi_labels/ (see "Upstream" below).
+# Attaches the scANVI labels to the imported CF453 object, extracts hepatocytes, assigns zones with the UCell score and builds the animal (cf453_id) x zone pseudobulks. The labels come from the upstream scVI/scANVI preprocessing of this cohort (see "Upstream" below).
 #
 # Named outputs (written under the cohort's own directory):
 #   - wdsd_heps_zonation_score.rds
@@ -10,7 +10,8 @@
 #   - zonation_score_marker_detection.csv
 #   - zonation_score_per_nucleus.csv.gz
 #
-# Upstream. J. Lee's scripts in scripts/core/cf453_scanvi_labels/ take the
+# Upstream. The upstream preprocessing of this cohort (J. Lee), which is not in
+# this repository, takes the
 # STARsolo counts of the two sequencing runs to the per-nucleus labels in
 # cell_metadata.csv (added 2026-12-15, code unchanged):
 #   00  count, gene and mitochondrial-percentage filters per sample
@@ -53,8 +54,8 @@
 # Part 0 below attaches the scANVI labels (cell_metadata.csv) to imported.rds,
 # extracts hepatocytes (cell_type_scanvi == "Hep") and writes
 # wdsd_sci/wdsd_heps.rds and the per-animal hepatocyte pseudobulks
-# wdsd_hep_pseudobulks.rds. The scANVI labels are made by
-# scripts/core/cf453_scanvi_labels/05_scanvi_after_initial_celltype_annotation.py.
+# wdsd_hep_pseudobulks.rds. The scANVI labels are made by step 05 of that
+# upstream preprocessing.
 #
 # The original two-gene Cyp2e1/Cyp2f2 zonation assignment, and the comparison
 # of it with the score-based assignment, have been removed.
