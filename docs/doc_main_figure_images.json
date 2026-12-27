@@ -99,17 +99,17 @@
       "width_pt": 451.2756
     },
     "7": {
-      "height_pt": 594.57,
-      "legend": "Figure 7: Zonal gene-lipid associations persist as chronic Western diet widens sex differe",
-      "objectId": "kix.48llvndnivt4",
+      "height_pt": 590.94,
+      "legend": "Figure 7: Chronic Western diet remodels lipids and gene expression in a sex-specific manne",
+      "objectId": "kix.dhay6y4j1vfk",
       "png": "FCGL_Fig7.png",
       "png_px": [
         2488,
-        3278
+        3258
       ],
-      "png_sha256": "928bf098533f987e9e408334069e47e885a78c91945f86f77b88d2177e48c0bc",
-      "pushed_at": "2026-12-27T12:42:44+01:00",
-      "pushed_revision": "AIABs596In_Aiykz2cwHf9sbCWtw90hP7vg0kU6p9MFbYi30Dk7i6nWOr4DPTkL6YEcGHwvp1ew_uKY4BG6uLBdvGLRjElKZSILKOHw7rU8i",
+      "png_sha256": "3fa2c3d59f04664832869b1805d329065cff32e28c2aa1fae8c9763a59de0af8",
+      "pushed_at": "2026-12-27T15:21:24+01:00",
+      "pushed_revision": "AIABs5919Wd9FUOxaLnuJNEZBSelHRdKGzy_J3fLOonV5NiAXNqnQJLygROlM6qCPnGCPXpb-e25OoxCNvgqgV_7WSmCOje9SnSHR_BEcoeK",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/22rquhlj7rrlxbq95ievt/FCGL_Fig7.png?rlkey=ldornb8i2sq6zrp3iwyjauivc&raw=1",
       "width_pt": 451.2789
