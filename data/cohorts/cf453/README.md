@@ -17,8 +17,26 @@ S25A) and the Figure 7D histology tiles.
 | `Histopathology_scores.csv` | All seventeen scored items per mouse and the composite, read from the pathologist's scoring sheet `Befund_Cleland_v0840_2023.xlsx` (Tanja Poth, CMCP, 2023). The composite is the row sum, and equals the `Sum of Score` row of that sheet for all 28 mice. `CMCP slide ID` carries the slide numbering (`v0840-02` … `v0840-164`) so the scores can be traced back to the sheet. The five columns shared with `Mouse_phenotypes.csv` agree cell for cell. |
 | `Supplementary_file_1.csv` | The same table as exported earlier; kept because `scripts/figures/figure_s24.R` reads it. |
 | `reprocessed/` | Nuclei behind Figure 6 and S25A since 16 December 2026, from `scripts/reports/cf453_reprocessing.R`: cell type per nucleus (`nuclei.csv.gz`, 345,861), zonation scores of the hepatocytes (`zonation_score_per_nucleus.csv.gz`, 272,037), marker detection, cluster names and removed clusters. |
-| `mt_score_genes.csv` | The gene universe of the mitochondrial score: 28,857 Ensembl IDs from the merged CF453 object built in the upstream preprocessing of this cohort (J. Lee, `scripts/core/cf453_scanvi_labels/`). `scripts/reports/cf453_reprocessing.R` draws the score's expression-matched control genes from this pool, so the score is computed over the same gene set as the preprocessing it inherits the QC thresholds from. |
+| `mt_score_genes.csv` | The gene universe of the mitochondrial score: 28,857 Ensembl IDs. `scripts/reports/cf453_reprocessing.R` draws the score's expression-matched control genes from this pool, so the score is computed over the same gene set as the upstream preprocessing it inherits its QC thresholds from. See "The mitochondrial score gene pool" below for how the pool is defined. |
 | `histology/cf453_histology_panel.png` | Representative liver per group (F-SD, F-WD, M-SD, M-WD): whole liver on 5 mm grid paper, H&E and Sirius Red, 600 dpi. Scale bars, 100 µm. Added 15 December 2026. |
+
+## The mitochondrial score gene pool
+
+`mt_score_genes.csv` holds the gene universe over which the mitochondrial gene score is computed. The score is a
+nucleus filter: `scripts/reports/cf453_reprocessing.R` keeps the nuclei scoring at most 0, so the pool decides which
+nuclei are analysed, and it is kept rather than rederived for that reason.
+
+The pool is the gene set of the merged CF453 object built in the upstream preprocessing of this cohort (J. Lee,
+`scripts/core/cf453_scanvi_labels/`, step 01). That object is assembled in two concatenations, each an inner join on
+genes: first sequencing run 40064 with run 43035, then the result with the sorted-nuclei polyploidy object. The
+polyploidy object carries fewer genes than the two sci-RNA-seq3 runs, so it is the second inner join that sets the
+size of the pool — hence 28,857 genes rather than the full feature table. Mitochondrial genes are those whose BioMart
+`chromosome_name` is `MT`; counts are normalised to 1e4 per nucleus and log1p-transformed, and scanpy's
+`sc.tl.score_genes` then draws its expression-matched control genes from that same pool.
+
+`cf453_reprocessing.R` reproduces that sampling: it restricts to the pool, takes the chrM genes within it (asserting
+that 11 remain), bins the pool by mean expression into 24 bins and samples up to 50 control genes from each bin a
+mitochondrial gene falls in.
 
 Histopathology (H&E and Sirius Red) was scored by Tanja Poth (Center for Model System and Comparative
 Pathology, Institute of Pathology, Heidelberg University Hospital), blind to group except for four designated

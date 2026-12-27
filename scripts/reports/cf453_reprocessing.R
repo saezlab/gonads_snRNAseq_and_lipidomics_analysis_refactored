@@ -3,10 +3,17 @@
 # upstream scANVI cell-type labels. Source of the hepatocytes in Figure 6 since 16 December 2026 (workflow 00d plan,
 # "Independent reprocessing").
 #
-# 1. Nucleus QC of the upstream preprocessing (scripts/core/cf453_scanvi_labels/00-01): at least
-#    500 counts, at least 200 genes, under 5% mitochondrial counts and a mitochondrial gene score
-#    of at most 0. The score follows scanpy's score_genes: mean of 11 mitochondrial genes minus the
-#    mean of 50 control genes per expression bin. There is no upper count limit.
+# 1. Nucleus QC. Four thresholds, inherited unchanged from the upstream preprocessing of this
+#    cohort (J. Lee) and applied here in full, so this script does not depend on it:
+#      at least 500 counts per nucleus
+#      at least 200 genes per nucleus
+#      under 5% mitochondrial counts
+#      a mitochondrial gene score of at most 0
+#    There is no upper count limit. The score follows scanpy's score_genes: the mean of the 11
+#    chrM genes minus the mean of 50 expression-matched control genes per bin, over 24 bins, on
+#    counts normalised to 1e4 per nucleus and log1p-transformed. The control genes are drawn from
+#    the pool in data/cohorts/cf453/mt_score_genes.csv; that file's README row says what the pool
+#    is and why it has 28,857 genes.
 # 2. Seurat steps of workflows 00b, 00c and 00f (2,000 variable genes, 20 PCs, no integration).
 # 3. Doublets and low-quality nuclei removed as whole clusters (resolution 1), then re-clustering
 #    at 0.03. Rules use marker genes and gene number only:

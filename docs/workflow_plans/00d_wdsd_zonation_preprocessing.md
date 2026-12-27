@@ -25,11 +25,12 @@ repository root.
 
 ## Upstream: from counts to cell-type labels
 
-`scripts/core/cf453_scanvi_labels/` holds the scripts that select the nuclei and make the
-`cell_type_scanvi` cell-type labels. They were added on 2026-12-15 with their code unchanged and
-are reference code: they need STARsolo output, a GPU and cluster paths that are not in this repository. They are
-kept as the record of how the CF453 counts and their first cell-type labels were produced; nothing in this
-repository reads their output any longer.
+The nuclei and the `cell_type_scanvi` cell-type labels were made by the upstream preprocessing of this cohort
+(J. Lee), six Python scripts that need STARsolo output, a GPU and cluster paths outside this repository. They were
+held here as reference code under `scripts/core/cf453_scanvi_labels/` and are no longer kept: nothing in this
+repository executed, imported or read the output of any of them. What that route did is recorded below, and the
+two things the current analysis still takes from it — the nucleus QC thresholds and the mitochondrial score gene
+pool — are written down where they are applied as well as here.
 
 | Script | Step |
 | --- | --- |
@@ -46,12 +47,39 @@ the marker-based annotation and 20 scANVI epochs.
 
 - **Two sequencing runs.** Each run holds a different batch of nuclei from the same sci-RNA-seq3 experiment. All 28
   livers are in both runs, and no nucleus barcode is shared between them.
-- **Doublets.** Scrublet scores and calls are stored per nucleus, but no script filters on them. Doublets are
-  removed as whole clusters, five in step 03 and one in step 04.
+- **Doublets.** Neither route filters on a per-nucleus doublet call. In step 00 the Scrublet call is commented
+  out. Step 01 runs Scrublet per experiment and sample (`expected_doublet_rate=0.1`, `random_state=42`) and stores
+  `doublet_score` and `predicted_doublet` for every nucleus; nothing reads them again, and steps 03 and 04 drop
+  whole Leiden clusters. `scripts/reports/cf453_reprocessing.R` does the same with scDblFinder: the per-cluster
+  call rate goes to `cluster_filter.csv` and nuclei are removed as whole resolution-1 clusters, by the
+  two-lineage and median-genes rules.
 - **Counts.** These scripts supply the nucleus selection and labels only. The counts behind Figure 6 come from
   `imported.rds` (sci-rocket output), which workflow 00d subsets to the labelled nuclei.
 - **Polyploidy data.** Step 01 also loads a sorted-nuclei reference. It is used to inspect the mitochondrial score
-  distribution and limits the genes used for that score. It does not enter the labelled object.
+  distribution and it limits the genes used for that score, as the next section sets out. It does not enter the
+  labelled object.
+
+### What the current analysis still takes from that route
+
+Two things, both applied by `scripts/reports/cf453_reprocessing.R` and both recorded here because the scripts that
+established them are no longer in the repository.
+
+**The nucleus QC thresholds.** Four, applied in step 1 of the reprocessing: at least 500 counts per nucleus, at
+least 200 genes per nucleus, under 5% mitochondrial counts, and a mitochondrial gene score of at most 0. The first
+three come from step 00, the fourth from step 01. There is no upper count limit, and the reprocessing applies all
+four itself, so it does not depend on the upstream code.
+
+**The mitochondrial score gene pool**, `data/cohorts/cf453/mt_score_genes.csv`, 28,857 Ensembl IDs. The score is a
+nucleus filter — the reprocessing keeps the nuclei scoring at most 0 — so the pool decides which nuclei are
+analysed. It is the gene set of the merged object of step 01, which is assembled in two concatenations, each an
+inner join on genes: sequencing run 40064 with run 43035, then that result with the sorted-nuclei polyploidy
+object. The polyploidy object carries fewer genes than the two sci-RNA-seq3 runs, so the second inner join is what
+sets the size of the pool, and the pool is 28,857 genes rather than the full feature table. Mitochondrial genes are
+those whose BioMart `chromosome_name` is `MT`; counts are normalised to 1e4 per nucleus and log1p-transformed, and
+scanpy's `sc.tl.score_genes` draws its expression-matched control genes from that same pool. `cf453_reprocessing.R`
+reproduces that sampling: it restricts to the pool, takes the chrM genes within it and asserts that 11 remain, bins
+the pool by mean expression into 24 bins, and samples up to 50 control genes from each bin a mitochondrial gene
+falls in.
 
 ### What the upstream route produced
 
@@ -59,10 +87,10 @@ The scANVI route selected the nuclei and named the cell types for the version of
 16 December 2026. Its per-nucleus label file is no longer tracked here and nothing in the repository reads it;
 Figure 6, Figure S25A and Figure S26 run entirely on the reprocessing described below.
 
-**What can be reproduced.** From the label file onwards, the nuclei were reproduced exactly. From raw counts, the
-scripts repeat the method but not the exact set: scVI training depends on hardware and software, and the clusters to
-remove and their cell types were chosen by hand for one run. Reproducing those labels exactly needs the saved EMBL
-objects (the per-nucleus tables of steps 01 to 05).
+**What can be reproduced.** From the label file onwards, the nuclei were reproduced exactly. From raw counts, that
+route could not be repeated exactly even while its code was held here: scVI training depends on hardware and
+software, and the clusters to remove and their cell types were chosen by hand for one run. Reproducing those labels
+exactly would need the saved EMBL objects (the per-nucleus tables of steps 01 to 05).
 
 ### Open points
 
@@ -71,14 +99,15 @@ objects (the per-nucleus tables of steps 01 to 05).
 - The archived `00_load_starsolo.py` is dated 11 March 2026, after the label file (8 March). The exact copy that was
   executed is not confirmed.
 - The step that wrote the label file from the final AnnData object was not found.
-- The manuscript Methods say that nuclei called as doublets by Scrublet were removed. The scripts do not show this
-  step; doublets are removed as whole clusters.
+- The manuscript Methods say that nuclei called as doublets by Scrublet were removed. Neither route does that; see
+  **Doublets** above for what each one does instead.
 
 ### Source files
 
-Originals are in `scirnaseq3_gem_processing/_archive/`. Removing the added header gives the original file.
+The six scripts are not in this repository. Their originals are in `scirnaseq3_gem_processing/_archive/`, and the
+SHA-256 of each is kept here because it is the only remaining record of exactly which copy was run.
 
-| File here | Original | SHA-256 of the original |
+| Script | Original | SHA-256 of the original |
 | --- | --- | --- |
 | `00_load_starsolo.py` | `1_load_starsolo.py` | `3e384ce6720aff6603f3d008d3d2ff9e1ab342e9f593ff299942b0aad5fd4bb5` |
 | `01_merge_cf453_40064_43035_polyploidy.py` | `merge_cf453/01_merge_cf453_40064_43035_polyploidy.py` | `35928164ac49b0cdbba85e1558305262a342d74ecec6b5f2fd2a86b74c6880cd` |
