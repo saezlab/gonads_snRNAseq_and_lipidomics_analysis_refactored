@@ -721,12 +721,13 @@ sbd_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(output, "panels"))
   for (name in names(result)) utils::write.csv(result[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
   # 216 x 143 pt since 27 December 2026 (SBD_7G_PAGE), placed at 8.8488, 271.49. It was 232 x 130 pt at
-  # 13.039, 299.5314: it lost 16 pt of width and moved 4.2082 pt further left, Figure 7H took 17 pt of
+  # 13.039, 299.5314: it lost 16 pt of width and moved 4.1902 pt further left, Figure 7H took 17 pt of
   # that and the gutter between them took the remaining 3.2 pt, 7H's right edge did not move, the page grew
-  # upwards into the band that now carries the three lobule cartoons, and the left edge went out to put
-  # the panel's ink on 14.4108 pt with the rest of the figure's left column. The plotted rectangle itself
-  # is unchanged in height, because the band is paid for by the two deleted header lines and by the 10 per
-  # cent the panel came down.
+  # upwards into the band that now carries the three zone cartoons, and the left edge went out to put
+  # the panel's ink on 14.4108 pt with the rest of the figure's left column. The plotted rectangle grew
+  # from 75.552 to 85.341 pt in the same pass, when the x axis gave up its SD and WD tick labels to the
+  # key below it; the band of cartoons is paid for by the two deleted header lines and by the 10 per cent
+  # the panel came down, not by the plot.
   manuscript_panel_graphics(sbd_panel_6g(result), file.path(output, "panels/Figure7G"),
     msp_page_mm(SBD_7G_PAGE[["width"]]), msp_page_mm(SBD_7G_PAGE[["height"]]))
   manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS25D"), 101, 46)
