@@ -85,7 +85,10 @@ to the 83 chain-resolved sphingolipids. Every sex effect in these tables is male
   males 0.75 and 1.03 log2. C22: females 0.82 and 0.87, males 1.92 and 1.82. The difference between
   the two groups of a zone is the sex effect of `Figure6J_chain_set_tests.csv`, which the producer
   asserts on every run. The panel drew the median t of `Figure6J_chain_axis.csv` as two curves until
-  27 December 2026, when it took four curves in the four sex × zonation colours.
+  27 December 2026, when it took four curves in the four sex × zonation colours. Later the same day
+  the C16 attribution stopped being a larger, fully saturated marker and became a pale tint behind
+  the C16 half-interval of the x axis, in the style of Figure 1J; every marker is now one size and
+  at full strength, and no number changed.
 - `Figure6J_chain_set_per_mouse.csv`: those per-mouse means.
 - `Figure6J_chain_species_sex_within_zone.csv`: the per-species fits behind the medians.
 

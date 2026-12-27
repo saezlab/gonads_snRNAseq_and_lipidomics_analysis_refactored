@@ -142,13 +142,28 @@ sorted_chain_axis <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
 # it is drawn as one: this axis resolves a species to its N-acyl carbons alone, so C16 is the unit the
 # prespecified set maps onto and the panel emphasises exactly it.
 SORTED_CHAIN_CERS6_CARBONS <- 16L
-# How much of a colour the de-emphasised marks keep. Blended solid against white rather than drawn with
+# The stretch of the x axis that attribution covers, which is what is tinted. C16 is the only drawn
+# length inside it: the band runs from the axis's own left limit to the midpoint between C16 and the
+# next measured length, so it is the half-interval C16 owns and not a box drawn round four markers.
+# Asserted below against the lengths actually drawn, so a new short-chain length entering the data
+# fails here rather than being tinted as though Cers6 made it.
+SORTED_CHAIN_CERS6_BAND <- c(15, 17)
+# Figure 1J's tint, by Figure 1J's own recipe: the sixteenth step of a white-to-colour ramp, laid as a
+# solid behind the data rather than as an alpha, so nothing on the page is transparent. 1J tints with
+# the colour of the points in the row; this panel carries four colours at once, so the tint is neutral
+# and says only "this is the attributed range". The ramp is taken to grey50 rather than to a saturated
+# hue because 1J tints single cells of a grid while this covers a twelfth of a line chart, and the same
+# step off a darker base reads as a grey block behind the curves.
+SORTED_CHAIN_TINT <- grDevices::colorRampPalette(c("white", "grey50"))(100L)[16L]
+# One size for every mark, since 27 December 2026. Between the 1.1 pt of the de-emphasised marks and
+# the 2.5 pt of the emphasised ones, so neither the tinted nor the untinted region changed weight much.
+SORTED_CHAIN_POINT_PT <- 1.5
+# How much of a colour the connecting lines keep. Blended solid against white rather than drawn with
 # an alpha, so that nothing on the page is transparent and two curves crossing do not darken each other.
 # With four curves the blend has to stay heavier than it was for two: it is asserted below that inside
-# each gonadal sex the de-emphasised pericentral tone is still darker than the emphasised periportal
-# one, so that pericentral reads as the darker zone everywhere on the page. The ordering is measured as
-# relative luminance, because the red pair cannot be separated on the red channel alone. The rest of the
-# de-emphasis is carried by the mark size.
+# each gonadal sex the blended pericentral tone is still darker than the full periportal one, so that
+# pericentral reads as the darker zone everywhere on the page. The ordering is measured as relative
+# luminance, because the red pair cannot be separated on the red channel alone.
 SORTED_CHAIN_CONTEXT_KEEP <- .75
 sorted_chain_context <- function(colour, keep = SORTED_CHAIN_CONTEXT_KEEP) {
   grDevices::rgb(t(keep * grDevices::col2rgb(colour) + (1 - keep) * 255), maxColorValue = 255)
@@ -174,10 +189,19 @@ SORTED_CHAIN_PAGE_PT <- c(width = 158, height = 175)
 # relative abundance of the chain length's species in that group. The sex effect tested beside it is the
 # distance between the two curves of a zone, which sorted_chain_axis() asserts.
 #
-# The chain length Cers6 makes is drawn at full strength and at a larger mark; every other length, and
-# every connecting line, is de-emphasised, because no segment of a line lies inside a single chain length.
-# Emphasis is therefore carried by size as well as by tone: tone alone would put a de-emphasised
-# pericentral mark at the lightness of an emphasised periportal one and make the two zones ambiguous.
+# THE CHAIN LENGTH ATTRIBUTED TO Cers6 IS A TINTED REGION, NOT A MARKED POINT. Until 27 December 2026
+# the four C16 marks were drawn larger and at full strength while every other mark was blended towards
+# white, which said "these four points are special" rather than "this stretch of the axis is the one the
+# enzyme accounts for". James asked for Figure 1J's treatment instead, so the attribution is now a pale
+# tint laid behind the whole C16 half-interval (SORTED_CHAIN_CERS6_BAND) and EVERY POINT IS THE SAME
+# SIZE AND AT FULL STRENGTH. The tinted and untinted stretches of the axis read as two regions, and the
+# reader is not invited to compare one mark with another.
+#
+# The connecting lines keep the blended tone, because no segment of a line lies inside a single chain
+# length and a line at full strength would compete with the marks it joins. It is asserted below that
+# inside each gonadal sex the blended pericentral tone is still darker than the full periportal one, so
+# that pericentral reads as the darker zone everywhere on the page.
+#
 # Nothing is dropped or clipped - the whole axis is still drawn and all four curves can be followed.
 #
 # The panel writes no key. The four groups are named in the legend, as the two zones were.
@@ -189,36 +213,52 @@ sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
   full <- full[!duplicated(names(full))]
   context <- stats::setNames(sorted_chain_context(full), names(full))
   d$emphasised <- d$C == SORTED_CHAIN_CERS6_CARBONS
-  d$colour <- ifelse(d$emphasised, full[d$group], context[d$group])
-  d$size <- ifelse(d$emphasised, 2.5, 1.1)
-  # The enzyme of the panel two to the left, named over the chain length it makes, so that the two are
+  d$colour <- unname(full[d$group])
+  # The enzyme of the panel two to the left, named over the range attributed to it, so that the two are
   # read as one statement: Cers6 is the C16 ceramide synthase, it is lower in gonadal males in both
   # zones (6H), and the C16 species are lower in males in both zones here. It is set bold italic and
   # black, as Figure 6G sets the same name and Figure 6H sets it in its axis title. It is placed from
-  # its left edge, starting just right of C16, because centred on C16 it would run off a 153 pt page.
+  # the left edge of the tint, so that the name and the region it names begin together.
   head <- max(d$mean_log2[d$emphasised])
-  enzyme <- data.frame(C = SORTED_CHAIN_CERS6_CARBONS + .2, y = head + .45, label = "Cers6")
+  band <- SORTED_CHAIN_CERS6_BAND
+  enzyme <- data.frame(C = band[1L] + .1, y = head + .45, label = "Cers6")
   range <- c(-3.1, 3.4)
+  # How wide the name is in carbons, measured rather than guessed, so that it is known to stay inside
+  # the tint it labels. The conversion takes the narrowest panel the page could give: 158 pt less 30 pt
+  # of axis furniture across the twelve carbons of the axis, which understates the panel and so
+  # overstates the name.
+  name_carbons <- systemfonts::string_width("Cers6", family = manuscript_panel_font, size = 7,
+    italic = TRUE, weight = "bold") * 12 / (SORTED_CHAIN_PAGE_PT[["width"]] - 30)
   stopifnot("Figure 6J no longer draws all four groups at the chain length Cers6 makes" = sum(d$emphasised) == 4L,
-    "Figure 6J's de-emphasised pericentral curve is no longer darker than its periportal one" =
+    "Figure 6J's blended pericentral curve is no longer darker than its periportal one" =
       all(vapply(c("Female", "Male"), function(sex) {
         pc <- paste(sex, "PC"); pp <- paste(sex, "PP")
         sorted_chain_luminance(context[[pc]]) < sorted_chain_luminance(full[[pp]]) &&
           sorted_chain_luminance(full[[pc]]) < sorted_chain_luminance(context[[pp]])
       }, logical(1L))),
+    # The tint is the panel's only claim about which lengths Cers6 accounts for, so it has to hold
+    # exactly the one length the prespecified set maps onto and no other drawn length.
+    "The tinted range of Figure 6J no longer holds exactly the chain length Cers6 makes" =
+      identical(sort(unique(d$C[d$C > band[1L] & d$C < band[2L]])), SORTED_CHAIN_CERS6_CARBONS),
+    "The tinted range of Figure 6J is not inside its axis" = band[1L] >= 15 && band[2L] <= 27,
     "A value of Figure 6J is outside its axis" =
       min(d$mean_log2) > range[1L] + .2 && max(d$mean_log2) < range[2L] - .2,
-    # The name is written over the left end of the axis, where only the C16 marks and the four segments
-    # leaving them are drawn. Its band has to clear every one of them, or it has to be moved.
+    # The name is written over the tint, where only the C16 marks and the four segments leaving them
+    # are drawn. It has to clear every one of them, and it has to stay inside the region it names.
     "The Cers6 label of Figure 6J sits on a drawn value" =
-      enzyme$y + .35 < range[2L] && all(d$mean_log2[d$C <= 18L] < enzyme$y - .25))
+      enzyme$y + .35 < range[2L] && all(d$mean_log2[d$C <= 18L] < enzyme$y - .25),
+    "The Cers6 label of Figure 6J runs outside the range it names" =
+      enzyme$C >= band[1L] && enzyme$C + name_carbons <= band[2L])
   plot <- ggplot2::ggplot(d, ggplot2::aes(C, mean_log2)) +
+    # The attributed range, drawn first so that every mark, line and tick sits over it.
+    ggplot2::annotate("rect", xmin = band[1L], xmax = band[2L], ymin = range[1L], ymax = range[2L],
+      fill = SORTED_CHAIN_TINT, colour = NA) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .2, linetype = "dashed") +
     ggplot2::geom_line(ggplot2::aes(group = group, colour = unname(context[group])), linewidth = .3) +
-    ggplot2::geom_point(ggplot2::aes(colour = colour, size = size), shape = 16) +
+    ggplot2::geom_point(ggplot2::aes(colour = colour), size = SORTED_CHAIN_POINT_PT, shape = 16) +
     ggplot2::geom_text(data = enzyme, ggplot2::aes(C, y, label = label), size = 7, size.unit = "pt",
       hjust = 0, fontface = "bold.italic", family = manuscript_panel_font) +
-    ggplot2::scale_colour_identity() + ggplot2::scale_size_identity() +
+    ggplot2::scale_colour_identity() +
     ggplot2::scale_x_continuous(limits = c(15, 27), breaks = seq(16, 26, 2), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(limits = range, breaks = c(-2, 0, 2), labels = scales::label_number(style_negative = "minus"),
       expand = c(0, 0)) +
