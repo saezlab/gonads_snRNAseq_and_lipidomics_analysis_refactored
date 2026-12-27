@@ -52,9 +52,18 @@ FIG3D_TEXT <- data.frame(
   baseline = c(250.632, 260.232, 240.720, 250.320, 300.172, 309.772, 279.989, 320.687),
   stringsAsFactors = FALSE)
 
+# The two read-out arrows leave the hepatocyte cluster itself: the lipidomics arrow from the right of the
+# cells, the RNA-seq arrow from their lower right corner, each starting FIG3D_CELL_GAP points clear of the
+# nearest drawn pixel of the three hepatocyte images and well clear of the lipid-treatment icons. The
+# RNA-seq arrow used to start at 126.57, 290.42, eleven points out in the empty space below and to the
+# right of the cells, so that it did not read as coming from them (James, 27 December 2026).
 FIG3D_ARROWS <- data.frame(readout = c(NA, "lipidomics", "RNA-seq"),
-  x = c(75.79, 129.32, 126.57), y = c(274.35, 274.44, 290.42),
+  x = c(75.79, 129.32, 125.23), y = c(274.35, 274.44, 281.29),
   xend = c(98.38, 151.19, 148.81), yend = c(274.35, 268.82, 297.80), stringsAsFactors = FALSE)
+
+FIG3D_CELL_GAP <- 4.12           # points between a read-out arrow's tail and the hepatocyte ink
+FIG3D_CELL_GAP_TOL <- .35        # how far the two arrows may differ from it
+FIG3D_LIPID_GAP <- 6             # the least a read-out arrow may pass from a lipid-treatment icon
 
 # Pictures by the top left corner and size of the whole image, transparent border included.
 FIG3D_PICTURES <- data.frame(
@@ -142,9 +151,11 @@ fig3d_sirna_layers <- function(at) {
       d$weight[1L] * unit, lineend = if (d$weight[1L] > 12) "round" else "butt"))
 }
 
+fig3d_turned <- function(at, x, y) data.frame(x = at$x + FIG3D_LIPID_UNIT * (x - at$turn * y),
+  y = at$y + FIG3D_LIPID_UNIT * (at$turn * x + y))
+
 fig3d_lipid_layers <- function(at) {
-  turned <- function(x, y) data.frame(x = at$x + FIG3D_LIPID_UNIT * (x - at$turn * y),
-    y = at$y + FIG3D_LIPID_UNIT * (at$turn * x + y))
+  turned <- function(x, y) fig3d_turned(at, x, y)
   tails <- cbind(turned(FIG3D_LIPID_TAILS$x, FIG3D_LIPID_TAILS$y), tail = FIG3D_LIPID_TAILS$tail)
   theta <- seq(0, 2 * pi, length.out = 73L)[-73L]
   head <- turned(FIG3D_LIPID_HEAD[["x"]] + FIG3D_LIPID_HEAD[["radius"]] * cos(theta),
@@ -154,6 +165,45 @@ fig3d_lipid_layers <- function(at) {
     ggplot2::geom_polygon(data = head, ggplot2::aes(x, y), fill = "black"))
 }
 
+# Where the cells and the applied lipids actually are on the page, so that the arrows can be asserted
+# against the drawing rather than against the images' transparent frames. Each hepatocyte picture is
+# mostly empty border: its ink stops well inside the rectangle it is placed in.
+fig3d_cell_ink <- function(picture, threshold = .1) {
+  cells <- picture[picture$file == "fig3d_hepatocyte.png", ]
+  stopifnot("Figure 4D no longer draws three hepatocytes" = nrow(cells) == 3L)
+  do.call(rbind, lapply(seq_len(nrow(cells)), function(i) {
+    image <- png::readPNG(cells$path[i])
+    alpha <- if (length(dim(image)) == 3L && dim(image)[3L] %in% c(2L, 4L))
+      image[, , dim(image)[3L]] else array(1, dim(image)[1:2])
+    ink <- which(alpha > threshold, arr.ind = TRUE)
+    data.frame(x = cells$x[i] + (ink[, "col"] - .5) * cells$width[i] / ncol(alpha),
+      y = cells$y[i] + (ink[, "row"] - .5) * cells$height[i] / nrow(alpha))
+  }))
+}
+
+fig3d_lipid_ink <- function(n = 120L) {
+  theta <- seq(0, 2 * pi, length.out = 73L)[-73L]
+  do.call(rbind, lapply(seq_len(nrow(FIG3D_LIPID_AT)), function(i) {
+    at <- FIG3D_LIPID_AT[i, ]
+    tails <- do.call(rbind, lapply(split(FIG3D_LIPID_TAILS, FIG3D_LIPID_TAILS$tail), function(d)
+      do.call(rbind, lapply(seq_len(nrow(d) - 1L), function(k) {
+        s <- seq(0, 1, length.out = n)
+        fig3d_turned(at, d$x[k] + s * (d$x[k + 1L] - d$x[k]), d$y[k] + s * (d$y[k + 1L] - d$y[k]))
+      }))))
+    rbind(tails, fig3d_turned(at, FIG3D_LIPID_HEAD[["x"]] + FIG3D_LIPID_HEAD[["radius"]] * cos(theta),
+      FIG3D_LIPID_HEAD[["y"]] + FIG3D_LIPID_HEAD[["radius"]] * sin(theta)))
+  }))
+}
+
+# The shortest distance from a drawn thing to an arrow's tail, and to the whole shaft.
+fig3d_gap_to_tail <- function(ink, x, y) min(sqrt((ink$x - x)^2 + (ink$y - y)^2))
+fig3d_gap_to_arrow <- function(ink, x, y, xend, yend) {
+  dx <- xend - x
+  dy <- yend - y
+  t <- pmin(1, pmax(0, ((ink$x - x) * dx + (ink$y - y) * dy) / (dx^2 + dy^2)))
+  min(sqrt((ink$x - x - t * dx)^2 + (ink$y - y - t * dy)^2))
+}
+
 fig3d_panel <- function(numbers) {
   text <- FIG3D_TEXT
   text$right <- text$x + vapply(text$label, msp_width_pt, numeric(1L), size = FIG3D_TEXT_PT)
@@ -161,6 +211,14 @@ fig3d_panel <- function(numbers) {
   picture$path <- file.path("data/artwork/instruments", picture$file)
   right <- FIG3D_PAGE[1L] + FIG3D_PAGE[3L]
   bottom <- FIG3D_PAGE[2L] + FIG3D_PAGE[4L]
+  readouts <- FIG3D_ARROWS[!is.na(FIG3D_ARROWS$readout), ]
+  cells <- fig3d_cell_ink(picture)
+  lipids <- fig3d_lipid_ink()
+  cell_gap <- vapply(seq_len(nrow(readouts)), function(i)
+    fig3d_gap_to_tail(cells, readouts$x[i], readouts$y[i]), numeric(1L))
+  lipid_gap <- vapply(seq_len(nrow(readouts)), function(i)
+    fig3d_gap_to_arrow(lipids, readouts$x[i], readouts$y[i], readouts$xend[i], readouts$yend[i]),
+    numeric(1L))
   stopifnot(
     "A Figure 4D picture is missing from data/artwork/instruments" = all(file.exists(picture$path)),
     "Figure 4D's text runs past its page" = all(text$x >= FIG3D_PAGE[1L] & text$right <= right) &&
@@ -169,7 +227,11 @@ fig3d_panel <- function(numbers) {
     "A Figure 4D picture runs past its page" = all(picture$x >= FIG3D_PAGE[1L] &
       picture$y >= FIG3D_PAGE[2L] & picture$x + picture$width <= right & picture$y + picture$height <= bottom),
     "Figure 4D draws one arrow into the hepatocytes and one to each read-out" =
-      setequal(stats::na.omit(FIG3D_ARROWS$readout), c("lipidomics", "RNA-seq")) && sum(is.na(FIG3D_ARROWS$readout)) == 1L)
+      setequal(stats::na.omit(FIG3D_ARROWS$readout), c("lipidomics", "RNA-seq")) && sum(is.na(FIG3D_ARROWS$readout)) == 1L,
+    "A Figure 4D read-out arrow no longer leaves the hepatocytes themselves" =
+      all(abs(cell_gap - FIG3D_CELL_GAP) <= FIG3D_CELL_GAP_TOL),
+    "A Figure 4D read-out arrow passes too close to the lipid-treatment icons" =
+      all(lipid_gap >= FIG3D_LIPID_GAP))
   layers <- c(
     lapply(seq_len(nrow(picture)), function(i)
       msp_picture_pt(picture$path[i], picture$x[i], picture$y[i], picture$width[i], picture$height[i])),
