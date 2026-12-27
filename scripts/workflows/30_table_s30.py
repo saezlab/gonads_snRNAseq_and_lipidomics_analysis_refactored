@@ -435,6 +435,19 @@ C["WD_PLOIDY"] = dict(ds="Chronic diet cohort CF453, standard-diet mice whose li
                          f"Hepatocyte nuclei: 2n {nn['2n']:,}, 4n {nn['4n']:,}; nuclei outside the UMI window, doublets and other cell types removed (Workflow 00g).",
                       conf=V, ev="data/cohorts/ploidy_sorted/sex_assignment.csv; results/current/04_*/zonation_nuclear_ploidy/tables/nuclear_ploidy_per_mouse.csv")
 
+# ---------------------------------------------------------- pure C57BL/6J at the same age
+# CSB343: the second genetic background behind Figures S19F and S19G. Standard diet only, its own
+# batch, six mice per sex. Entered the Workflow 49 intake on 24 December 2026 and was used by no
+# panel until Workflow 51 drew the comparison.
+b6 = Counter(r["class"] for r in rd("data/metabolomics/b6_38wk_liver_csb343/b6_38wk_liver_csb343_samples.csv",
+                                    "Lipidomics sample sheet, b6_38wk_liver_csb343"))
+C["B6SD"] = dict(ds="Pure C57BL/6J cohort CSB343, 38 weeks old, standard diet only, whole-liver bulk lipidomics",
+                 pl="Untargeted LC-MS/MS lipidomics (pos+neg)", unit="mice",
+                 n=f"female {b6['F_SD']}, male {b6['M_SD']}", total=str(sum(b6.values())),
+                 ex="None; every mouse of the batch is used.", conf=V,
+                 ev="data/metabolomics/b6_38wk_liver_csb343/b6_38wk_liver_csb343_samples.csv; "
+                    "results/current/06_*/b6_vs_f1_standard_diet/tables/cohorts.csv")
+
 # ---------------------------------------------------------------- human and published data
 hd = rd("data/external/GSE210077/human_rahman_fitted_donors.csv", "human snRNA-seq fitted donors")
 led = rd("support/human_gse210077_donors.csv", "GSE210077 public donor ledger")
@@ -471,7 +484,7 @@ C["BENMOSHE"] = dict(ds="Ben-Moshe et al. 2019 FACS-sorted zonal hepatocytes (re
 B6J = "C57BL/6J wild type (Janvier Labs)"
 STRAIN = {"FCG": "FCG on C57BL/6J background (JAX 010905)", "FCG_LIP_WT": "FCG on C57BL/6J background (JAX 010905); wild-type C57BL/6J males (Janvier Labs)",
           "GDX": "C57BL/6J wild type (Charles River)", "FISH": "C57BL/6J wild type (Charles River)", "P14": B6J,
-          "XO": "XY* line B6J.Cg-Y(IsXPAR;Y)Ei/EiJArnoMmucd (MMRRC 043694-UCD), backcrossed to C57BL/6J (N14+)", "SORT": B6J, "XEN": B6J, "MALDI": B6J, "MSMS": B6J, "PROT": B6J,
+          "B6SD": B6J, "XO": "XY* line B6J.Cg-Y(IsXPAR;Y)Ei/EiJArnoMmucd (MMRRC 043694-UCD), backcrossed to C57BL/6J (N14+)", "SORT": B6J, "XEN": B6J, "MALDI": B6J, "MSMS": B6J, "PROT": B6J,
           "KO": "Cyp2c38em1(IMPC)Bay, mixed C57BL/6N and C57BL/6J background", "FISH_KO": "Cyp2c38em1(IMPC)Bay, mixed C57BL/6N and C57BL/6J background", "KD": "C57BL/6J wild type, female (Janvier Labs)", "LIPTREAT": "C57BL/6J wild type, female (Janvier Labs)",
           "WD": "F1 Mus musculus castaneus (mother) x C57BL/6J (father)", "HUMAN": "Human", "PLASMA": "Human", "PUBMOUSE": "As published", "CHIP": "As published",
           "BENMOSHE": "As published", "GHPUB": "As published",
@@ -667,6 +680,10 @@ PANELS = [
  ("S19", "C", "Sex difference of each lipid class on each diet", ["WD"], "n = 7 mice per sex and diet", "FigS19C"),
  ("S19", "D", "Agreement of gene-lipid associations between diets, by sex and zone", ["WD"], "n = 7 mice per sex and diet", "FigS19D"),
  ("S19", "E", "Agreement of gene-lipid associations with the FCG cohort", ["WD", "FCG_RNA", "FCG_ZON", "FCG_LIP"], "n = 7 mice per sex and diet", "FigS19E"),
+ ("S19", "F", "Standard-diet sex effect of each CF453 sex-biased lipid, CF453 against pure C57BL/6J",
+  ["WD", "B6SD"], "n = 7 mice per sex (CF453 SD), 6 per sex (B6)", "FigS19F"),
+ ("S19", "G", "The same by lipid class, 18 classes with at least five shared species",
+  ["WD", "B6SD"], "n = 7 mice per sex (CF453 SD), 6 per sex (B6)", "FigS19G"),
 ]
 
 vehicle = Counter(r["group"] for r in hr if r["group"].endswith("_v"))
@@ -792,8 +809,9 @@ LIPIDOMICS = {"fcg_lip": "fcg_liver_csb126", "csb177_lip": "gdx_hormone_csb177",
               "csb327_lip": "cyp2c38ko_liver_20260609", "cf453_lip": "cf453_liver_diet_20260617",
               "m19_lip": "transfections_hepatocytes_20250319", "m25_lip": "transfections_hepatocytes_20250325",
               "apr_lip": "transfections_hepatocytes_20250423", "k334_lip": "enzyme_kd_csb334_exp2_20261111",
-              "t335_lip": "lipid_treatment_csb335_exp3_20261113", "k336_lip": "enzyme_kd_csb336_exp4_20261119"}
-NO_PANEL = {"b6_38wk_liver_csb343"}  # 38-week-old C57BL/6J livers (CSB343): in the intake, used by no panel or table
+              "t335_lip": "lipid_treatment_csb335_exp3_20261113", "k336_lip": "enzyme_kd_csb336_exp4_20261119",
+              "csb343_lip": "b6_38wk_liver_csb343"}
+NO_PANEL = set()  # every lipidomics experiment of the intake now carries a dataset
 registry = {r["experiment"] for r in rd("data/metabolomics/manifest.csv", "Lipidomics experiment registry (Workflow 49)")}
 assert registry == set(LIPIDOMICS.values()) | NO_PANEL and len(set(LIPIDOMICS.values())) == len(LIPIDOMICS), \
     f"Lipidomics experiments without a dataset in part (a): {sorted(registry - set(LIPIDOMICS.values()) - NO_PANEL)}"
@@ -814,7 +832,7 @@ with open(track("data/metabolomics/sorted_hepatocytes_metab_exp1_20261103/raw/ne
 tfn_lip = [r["sample_id"] for r in LS["tfn29_lip"]]
 kl = {k["lipidomics_sample_id"]: k["csb327_id"] for k in key}
 assert {r["sample_id"] for r in LS["csb327_lip"]} == set(kl), "Cyp2c38 hetKO lipidomics samples differ from the CSB327 key"
-ROSTER = {"fcg": set(grp), "csb177": ids("csb177", (r["sequencing_name"] for r in hr)), "csb327": ids("csb327", (k["csb327_id"] for k in key)),
+ROSTER = {"csb343": ids("CSB343", (r["sample_id"] for r in LS["csb343_lip"])), "fcg": set(grp), "csb177": ids("csb177", (r["sequencing_name"] for r in hr)), "csb327": ids("csb327", (k["csb327_id"] for k in key)),
           "cf453": ids("cf453", (r["mouse_id"] for r in wd)), "tfn29": {f"tfn29_{m}" for m, _ in fractions(tfn_lip)}}
 MEMBERS = {
  "fcg_lip": ids("sx42", (r["sample_id"] for r in LS["fcg_lip"])), "fcg_rna": sci_fcg | rna_s,
@@ -822,6 +840,7 @@ MEMBERS = {
  "csb177_fish": ids("csb177", (r["sample"] for r in seg)),
  "csb327_lip": ids("csb327", (kl[r["sample_id"]] for r in LS["csb327_lip"])), "csb327_prot": ids("csb327", (r["csb327_id"] for r in pm)),
  "csb327_fish": ids("csb327", (r["sample"] for r in kseg)), "csb327_pheno": ids("csb327", (kbl[l]["csb327_id"] for l in b1_labels)),
+ "csb343_lip": ids("CSB343", (r["sample_id"] for r in LS["csb343_lip"])),
  "cf453_lip": ids("cf453", (r["sample_id"] for r in LS["cf453_lip"])),
  "cf453_rna": ids("cf453", (r["mouse_id"] for r in wd if r["hepatocyte_profile"] not in ("", "NA"))),
  "cf453_ploidy": ids("cf453", (r["mouse"].replace("mouse", "cf453-") for r in sx)), "cf453_pheno": ids("cf453", (r["Cf, library index"] for r in pheno)),
@@ -881,6 +900,8 @@ COHORT = {
             f"10-11 weeks old; female hetKO {pkc['Female-KO']}, female control {pkc['Female-Ctrl']}, male control {pkc['Male-Ctrl']}", str(len(pk))),
  "csb327": (MOUSE, "Cyp2c38 heterozygous knockout cohort (csb327)", C["KO"]["st"],
             "Heterozygous knockout (hetKO) and wild-type (WT) littermates; " + S11C_N, str(len(key))),
+ "csb343": (MOUSE, "Pure C57BL/6J cohort at 38 weeks (CSB343)", C["B6SD"]["st"],
+            f"38 weeks old, standard diet only; female {b6['F_SD']}, male {b6['M_SD']}", str(sum(b6.values()))),
  "cf453": (MOUSE, "Chronic diet cohort (CF453)", C["WD"]["st"],
            f"Standard or Western diet for 32 weeks; {wc['female-sd']} mice per sex and diet", str(len(wd))),
  "m19": (PREP, "Primary hepatocyte preparation, siRNA round 2025-03-19", HEP, "siRNA against Cyp2b9, Cyp2b13, Cyp2c38 and Cyp2d9; Neg2 and luciferase controls; "
@@ -935,6 +956,7 @@ DATASET = {
  "csb327_prot": ("csb327", "DIA proteomics (facility project P4562)", f"{len(pm)} livers"),
  "csb327_fish": ("csb327", "Whole-section RNA FISH (Cyp2e1, Cyp2f2)", f"{len(kseg)} sections, one per mouse: " + C["FISH_KO"]["n"]),
  "csb327_pheno": ("csb327", "Body and liver weight", f"{len(b1)} mice"),
+ "csb343_lip": ("csb343", WHOLE, f"{len(LS['csb343_lip'])} livers, one batch"),
  "cf453_lip": ("cf453", WHOLE, f"{len(LS['cf453_lip'])} livers"),
  "cf453_rna": ("cf453", SCI, f"{len(MEMBERS['cf453_rna'])} mice"),
  "cf453_ploidy": ("cf453", "sci-RNA-seq of sorted 2n and 4n nuclei",
@@ -977,6 +999,7 @@ KEY_DS = {
  "KD_APR_RNA": ["apr_rna"], "KD_MTMR11": ["apr_rna"], "KD_APR2504": ["apr_rna"], "KD_APR_LIP": ["apr_lip"], "KD_MTMR11_LIP": ["apr_lip"],
  "KD_ALL": KD_RNA + KD_LIP, "KD_CSB336": ["k336_rna"], "KD_CSB336_LIP": ["k336_lip"], "KD_CSB334": ["k334_rna", "k334_lip"],
  "LIPTREAT": ["t335_rna", "t335_lip"], "WD": ["cf453_lip", "cf453_rna", "cf453_pheno"], "WD_PLOIDY": ["cf453_ploidy"],
+ "B6SD": ["csb343_lip"],
  "HUMAN": ["pub_human"], "PLASMA": ["pub_plasma"], "PUBMOUSE": ["pub_soares", "pub_surma"], "CHIP": ["pub_chip"],
  "GHPUB": ["pub_hao", "pub_connerney", "pub_lau"], "BENMOSHE": ["pub_benmoshe"],
 }
@@ -989,7 +1012,7 @@ PICK = {
  "KO": {"csb327_lip": "4I 4K 4L", "csb327_prot": "4I 4J"},
  "KD_CSB334": {"k334_rna": "3C 3D", "k334_lip": "3C 3E 3F S8C"},
  "LIPTREAT": {"t335_rna": "4D 4H S11B S11A S17E", "t335_lip": "4D 4F S11D"},
- "WD": {"cf453_lip": "7A 7E 7F 7H 7K 7L 7M S7C S18A S19A S19B S19C S19D S19E",
+ "WD": {"cf453_lip": "7A 7E 7F 7H 7K 7L 7M S7C S18A S19A S19B S19C S19D S19E S19F S19G",
         "cf453_rna": "7A 7F 7G 7I 7J 7L 7M S18A S18D S18E S19D S19E",
         "cf453_pheno": "7A 7B 7C 7D S18A S18B S18C S19B"},
  "KD_ALL": {**{d: "S10B S17E" for d in KD_RNA}, **{d: "S10B" for d in KD_LIP}},

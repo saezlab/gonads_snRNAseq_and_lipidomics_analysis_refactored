@@ -26,7 +26,7 @@
     "S16": "ABCDEF",
     "S17": "ABCDE",
     "S18": "ABCDE",
-    "S19": "ABCDE"
+    "S19": "ABCDEFG"
   },
   "table_count": 33,
   "sections": [
@@ -2455,7 +2455,7 @@
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv",
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv"
       ],
-      "note": "Workflow 19 refits five rounds of primary-hepatocyte RNA-seq and uses the saved Workflow 07 April lipid outcomes. Twenty-six of the 27 Table S19 rows reproduce the handoff. The twenty-seventh is the CSB334 arm ordered against Elovl3: Elovl3 is not expressed in these hepatocytes, the duplex depletes Elovl1, and the arm is the Elovl1 knockdown everywhere in the paper, so the row now reports Elovl1 (97 CPM in the controls, log2 fold change \u22122.00, BH q = 9e\u221216) where the handoff reported Elovl3. Its depletion is checked against scripts/reports/csb334_elovl_arm_depletion.R. The CSB334 lipid outcomes point to Table S15 and Figures 3G and S8C (lipidomics delivered after the handoff)."
+      "note": "Workflow 19 refits five rounds of primary-hepatocyte RNA-seq and uses the saved Workflow 07 April lipid outcomes. Twenty-six of the 27 Table S19 rows reproduce the handoff. The twenty-seventh is the CSB334 arm ordered against Elovl3: Elovl3 is not expressed in these hepatocytes, the duplex depletes Elovl1, and the arm is the Elovl1 knockdown everywhere in the paper, so the row now reports Elovl1 (97 CPM in the controls, log2 fold change −2.00, BH q = 9e−16) where the handoff reported Elovl3. Its depletion is checked against scripts/reports/csb334_elovl_arm_depletion.R. The CSB334 lipid outcomes point to Table S15 and Figures 3G and S8C (lipidomics delivered after the handoff)."
     },
     {
       "refs": [
@@ -4195,6 +4195,57 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/agreement_with_fcg.csv"
       ],
       "note": "The Figure 4 network and the Figure 6 genes with the sexes pooled, and the Figure 6 links within one sex, each on SD and WD, with 95% ranges from whole-mouse permutations."
+    },
+    {
+      "refs": [
+        "FigS19F"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "Standard-diet sex bias of each lipid in a second genetic background",
+      "state": "output",
+      "producer": "51",
+      "workflows": [
+        "03",
+        "14",
+        "49",
+        "50"
+      ],
+      "assets": [
+        "scripts/workflows/51_b6_vs_f1_standard_diet.R",
+        "scripts/reports/b6_vs_f1_standard_diet_sex_bias.R",
+        "scripts/reports/b6_vs_f1_standard_diet_panels.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/tables/effects.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/tables/agreement.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/source_data/FigureS19F_lipids.csv"
+      ],
+      "note": "The 310 lipids sex-biased on CF453 standard diet (BH q ≤ 0.05), one point each: the CF453 male-minus-female log2 effect against the effect in CSB343, an independent 38-week-old pure C57BL/6J cohort (Janvier Labs, six mice per sex, standard diet only, its own batch). Points are coloured by the sex CF453 favours and the two quadrants in which the cohorts agree are shaded; 222 of 310 (71.6 %) fall in them, permutation p = 0.131 over all 924 relabellings of the twelve B6 mice. No binomial test is quoted anywhere: the lipids are strongly correlated, so its independence assumption fails. No identity line is drawn and no effect sizes are compared, because the cohorts are different batches on different backgrounds — direction is comparable and magnitude is not. The panel says the direction is reproduced, not that an F1 artefact is excluded."
+    },
+    {
+      "refs": [
+        "FigS19G"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "The same comparison by lipid class",
+      "state": "output",
+      "producer": "51",
+      "workflows": [
+        "03",
+        "14",
+        "49",
+        "50"
+      ],
+      "assets": [
+        "scripts/workflows/51_b6_vs_f1_standard_diet.R",
+        "scripts/reports/b6_vs_f1_standard_diet_sex_bias.R",
+        "scripts/reports/b6_vs_f1_standard_diet_panels.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/tables/classes.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/source_data/FigureS19G_classes.csv"
+      ],
+      "note": "Mean male-minus-female log2 effect of each of the 18 lipid classes with at least five species in the 812-lipid shared set, CF453 standard diet against pure C57BL/6J; 13 of the 18 agree in direction. The CF453 Western-diet arm is in classes.csv and is not drawn here, for the same reason the half-gap is not: the two cohorts cannot be compared on magnitude, so a diet contrast would read as evidence this comparison cannot give."
     }
   ],
   "support": [

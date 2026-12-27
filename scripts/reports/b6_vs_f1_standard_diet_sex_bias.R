@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
-# Does the standard-diet lipid sex difference of Figure 6 survive in pure C57BL/6J of the same age?
+# Does the standard-diet lipid sex difference of Figure 7 survive in pure C57BL/6J of the same age?
 #
-# The Figure 6 cohort (CF453) is a 38-week-old F1 hybrid on standard or Western diet. A reviewer can
+# The Figure 7 cohort (CF453) is a 38-week-old F1 hybrid on standard or Western diet. A reviewer can
 # say its standard-diet sex differences are an artefact of the F1 background or of the age. CSB343
 # is an independent 38-week-old pure C57BL/6J liver lipidome, six females and six males, standard
 # diet only, measured in its own batch. This script asks whether the same lipids differ by sex in
@@ -44,7 +44,7 @@
 #     towards zero by regression to the mean. Direction agreement is not affected by this; the
 #     ratio of the two effect sizes is.
 #
-# Written for both the FCG manuscript (Figure 6 robustness) and the Blakytny manuscript's last
+# Written for both the FCG manuscript (Figure 7 robustness) and the Blakytny manuscript's last
 # figure, which makes the same point; the output names are deliberately cohort-neutral.
 #
 # Usage: Rscript scripts/reports/b6_vs_f1_standard_diet_sex_bias.R --output=FRESH_DIR | --validate-only

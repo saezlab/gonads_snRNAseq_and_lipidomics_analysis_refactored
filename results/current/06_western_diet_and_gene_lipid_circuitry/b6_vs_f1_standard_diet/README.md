@@ -1,24 +1,29 @@
-# Standard-diet sex bias in pure C57BL/6J against the F1 cohort (Figure 6 robustness)
+# Standard-diet sex bias in pure C57BL/6J against the F1 cohort (Figures S19F and S19G)
 
 Written by [`scripts/reports/b6_vs_f1_standard_diet_sex_bias.R`](../../../../scripts/reports/b6_vs_f1_standard_diet_sex_bias.R),
-whose header holds the method, the test and the limits in full. There is no numbered workflow:
-the script reads the Workflow 49 lipid tables and the Workflow 50 crosswalk directly.
+whose header holds the method, the test and the limits in full, and drawn by
+[`scripts/reports/b6_vs_f1_standard_diet_panels.R`](../../../../scripts/reports/b6_vs_f1_standard_diet_panels.R).
+Both are run, in that order, by **Workflow 51**
+([plan](../../../../docs/workflow_plans/51_b6_vs_f1_standard_diet.md)), which is what Figures S19F
+and S19G name as their producer. The inputs are the Workflow 49 lipid tables and the Workflow 50
+crosswalk, read directly.
 
 Run on 22 December 2026, reproduced byte-for-byte on 23 December 2026 on the merged branch, and
 re-run on 24 December 2026 after Workflow 49 stopped merging BMP into the PG of the same formula.
 That re-run adds one B6 lipid and moves one
-shared BMP from disagreeing to agreeing; every number below is the 24 December run:
+shared BMP from disagreeing to agreeing; every number below is the 24 December run, reproduced
+table-for-table by Workflow 51 on 27 December 2026 when the panels were drawn:
 
 ```sh
-Rscript scripts/reports/b6_vs_f1_standard_diet_sex_bias.R --output=FRESH_DIR
+Rscript scripts/workflows/51_b6_vs_f1_standard_diet.R --output=FRESH_DIR
 ```
 
 ## What the comparison is
 
-Figure 6 rests on a 38-week-old **F1 hybrid** cohort (CF453) kept on standard or Western diet. A
+Figure 7 rests on a 38-week-old **F1 hybrid** cohort (CF453) kept on standard or Western diet. A
 reviewer can answer that its standard-diet sex differences are an artefact of the F1 background or
 of the age rather than of sex. CSB343 is an independent 38-week-old **pure C57BL/6J** liver
-lipidome, measured in its own batch, standard diet only. This folder asks whether the lipids that
+lipidome (Janvier Labs), measured in its own batch, standard diet only. This folder asks whether the lipids that
 differ by sex on CF453 standard diet differ in the same direction there.
 
 **Design.** 6 female and 6 male B6 mice on standard diet (CSB343, `F_SD` and `M_SD`), against 7
@@ -46,6 +51,8 @@ independence assumption fails and it returns a p value far too small.
 | `tables/gap_per_mouse.csv` | The same gap for each of the 40 mice, the per-animal values behind `gap.csv` and `gap_sex.csv` |
 | `tables/classes.csv` | Mean male-minus-female effect of each of the 18 lipid classes with at least five species in the shared set, in all three arms; 13 of 18 agree in direction between B6 and CF453 standard diet |
 | `tables/effects.csv` | Every one of the 812 shared lipids: B6 effect, p and q, the CF453 standard- and Western-diet effects and q, each cohort's Workflow 50 annotation status and the harmonised class |
+| `panels/FigureS19F.pdf`, `source_data/FigureS19F_lipids.csv` | Figure S19F, 84 × 60 mm: the 310 tested lipids, CF453 against B6, coloured by the sex CF453 favours, the two agreeing quadrants shaded |
+| `panels/FigureS19G.pdf`, `source_data/FigureS19G_classes.csv` | Figure S19G, 112 × 64 mm: the same question by lipid class |
 | `input_sha256.csv` | SHA-256 of the six inputs: both cohorts' lipid and sample tables, the Workflow 50 crosswalk and the FCG fit |
 | `sessionInfo.txt` | The R environment of the run |
 
@@ -66,6 +73,8 @@ These belong with any sentence that uses these numbers.
 - The lipids tested are chosen by their CF453 significance, so their B6 effects are shrunk towards
   zero by regression to the mean. Direction agreement is unaffected; the ratio of the two effect
   sizes is not.
+- **The half-gap is computed and not drawn.** `gap_sex.csv` stays in this folder; neither panel
+  shows it, for the reason given two points above.
 - 1,503 → 1,492 B6 lipids is this script's QC-CV filter, not the Workflow 49 deduplication
   (which is 2,112 → 1,503).
 

@@ -9545,6 +9545,119 @@
       ]
     },
     {
+      "id": "51",
+      "name": "Standard-diet lipid sex bias in pure C57BL/6J against the F1 cohort",
+      "entrypoints": [
+        "scripts/workflows/51_b6_vs_f1_standard_diet.R"
+      ],
+      "plan": "docs/workflow_plans/51_b6_vs_f1_standard_diet.md",
+      "purpose": "Figure 7 and Figure S19 rest on CF453, a 38-week-old F1 hybrid cohort, so a reviewer can answer that their standard-diet sex differences are an artefact of the F1 background or of the age rather than of sex. CSB343 is an independent 38-week-old pure C57BL/6J liver lipidome (Janvier Labs), six females and six males, standard diet only, measured in its own batch. This workflow asks whether the lipids that differ by sex on CF453 standard diet differ in the same direction there, writes the ten comparison tables, and draws Figures S19F and S19G from them. It recomputes nothing at drawing time.",
+      "status": "Executable; the comparison first run 22 December 2026 and reproduced byte-for-byte on 23, 24 and 27 December 2026; the panels drawn 27 December 2026. 222 of the 310 lipids sex-biased on CF453 standard diet (BH q <= 0.05) go the same way in B6 (71.61 %), permutation p = 0.131 over all 924 relabellings; 13 of the 18 lipid classes with at least five shared species agree in direction. The direction is reproduced in a second background; the permutation does not let that be called more than consistent.",
+      "inputs": [
+        {
+          "name": "Pure C57BL/6J liver lipidome (CSB343)",
+          "paths": [
+            "data/metabolomics/b6_38wk_liver_csb343/b6_38wk_liver_csb343_lipids.csv",
+            "data/metabolomics/b6_38wk_liver_csb343/b6_38wk_liver_csb343_samples.csv"
+          ],
+          "producer": "49",
+          "mode": "all",
+          "role": "Six female and six male 38-week-old C57BL/6J livers on standard diet, one batch; 1,492 lipids pass the QC-CV <= 30 % cut.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Chronic diet cohort lipidome (CF453)",
+          "paths": [
+            "data/metabolomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv",
+            "data/metabolomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_samples.csv"
+          ],
+          "producer": "49",
+          "mode": "all",
+          "role": "Seven mice per sex on each of standard and Western diet; the cohort Figure 7 is built on. 1,015 lipids pass the same cut, 812 are measured in both cohorts.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Lipid name crosswalk",
+          "paths": [
+            "data/metabolomics/lipid_crosswalk.csv"
+          ],
+          "producer": "50",
+          "mode": "all",
+          "role": "Harmonises the two cohorts' annotations and carries the retention-time status that defines the conservative subset.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "FCG lipid fit",
+          "paths": [
+            "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"
+          ],
+          "producer": "03",
+          "mode": "all",
+          "role": "Defines the FCG male- and female-biased lipid sets behind the per-mouse gap, the quantity Figure 7F plots.",
+          "availability_note": "Tracked."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "The comparison",
+          "paths": [
+            "<output>/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/tables/effects.csv",
+            "<output>/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/tables/agreement.csv",
+            "<output>/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/tables/agreement_rt.csv",
+            "<output>/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/tables/opposite.csv",
+            "<output>/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/tables/opposite_classes.csv",
+            "<output>/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/tables/classes.csv",
+            "<output>/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/tables/cohorts.csv",
+            "<output>/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/tables/gap.csv",
+            "<output>/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/tables/gap_sex.csv",
+            "<output>/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/tables/gap_per_mouse.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Figures S19F and S19G and their source data",
+          "paths": [
+            "<output>/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/panels/FigureS19F.pdf",
+            "<output>/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/panels/FigureS19G.pdf",
+            "<output>/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/source_data/FigureS19F_lipids.csv",
+            "<output>/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/source_data/FigureS19G_classes.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Provenance",
+          "paths": [
+            "<output>/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/input_sha256.csv",
+            "<output>/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/sessionInfo.txt"
+          ],
+          "mode": "--output"
+        }
+      ],
+      "calls": [],
+      "validation": "Agreement is tested by enumerating all choose(12, 6) = 924 relabellings of the twelve B6 mice, never by a binomial test: the lipids are strongly correlated, so the independence a binomial test assumes fails and it returns a p value far too small. The drawing step recomputes no statistic; it reads the tables the analysis step has just written and stops if the result it draws is no longer the saved one (310 lipids, 222 agreeing, the 148/125 and 162/97 splits, 18 classes with 13 agreeing) or if any point has grown past its axis. The run stops unless both panels are drawn.",
+      "overwrite": "Writes only under --output, which must not exist; every repository input is read read-only.",
+      "commands": [
+        {
+          "command": "Rscript scripts/workflows/51_b6_vs_f1_standard_diet.R --output=<dir>",
+          "effect": "Full run: the ten comparison tables and both panels, in under a minute."
+        },
+        {
+          "command": "Rscript scripts/workflows/51_b6_vs_f1_standard_diet.R --validate-only",
+          "effect": "Recomputes and prints every table without writing anything."
+        }
+      ],
+      "notes": [
+        "Direction is comparable between the two cohorts and effect size is not: they are different batches on different genetic backgrounds. The half-gap of gap_sex.csv is deliberately not drawn, because B6 standard diet (0.770) happens to sit beside CF453 Western diet (0.751) and three bars side by side would read as evidence about diet, which this comparison cannot give.",
+        "CSB343 has no Western-diet arm. Nothing here tests whether Western diet widens the sex difference; that claim rests on CF453 alone.",
+        "The lipids tested are chosen by their CF453 significance, so their B6 effects are shrunk towards zero by regression to the mean. Direction agreement is unaffected; the ratio of the two effect sizes is not.",
+        "The analysis and the drawing live in scripts/reports/b6_vs_f1_standard_diet_sex_bias.R and scripts/reports/b6_vs_f1_standard_diet_panels.R, which this workflow sources rather than copies. The output names are deliberately cohort-neutral: the same comparison serves the Blakytny manuscript's last figure."
+      ],
+      "evidence": [
+        "results/current/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/README.md",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/b6_vs_f1_standard_diet/tables/agreement.csv"
+      ]
+    },
+    {
       "id": "44",
       "name": "Xenium hepatocytes counted as cells and as nuclei",
       "entrypoints": [
