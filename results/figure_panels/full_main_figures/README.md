@@ -22,7 +22,7 @@ python3 scripts/reports/assemble_main_figures.py
 | [Figure 4](Figure4.pdf) | ABCDEFGHIJKL | yes | 612 × 792 |
 | [Figure 5](Figure5.pdf) | ABCDEFGHIJ | yes | 612 × 792 |
 | [Figure 6](Figure6.pdf) | ACBDEFGHIJ | — | 612 × 792 |
-| [Figure 7](Figure7.pdf) | ABCDEFGHIJKL | — | 612 × 792 |
+| [Figure 7](Figure7.pdf) | ABCDEFGHIJKLM | — | 612 × 792 |
 
 ## Panels the artwork does not link yet
 
@@ -35,7 +35,6 @@ the assembly below is already the repository's version.
 | 4D | 34.0, 232.0 | 157.0 × 92.0 |
 | 5E | 224.0, 256.0 | 168.2 × 166.1 |
 | 5F | 423.0, 256.0 | 168.2 × 166.1 |
-| 7D | 257.4, 10.0 | 201.0 × 254.0 |
 
 ## Links the artwork does not place at 100%
 
