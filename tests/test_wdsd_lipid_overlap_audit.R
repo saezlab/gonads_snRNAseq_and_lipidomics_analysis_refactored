@@ -41,8 +41,7 @@ bad<-rbind(new,new[1,,drop=FALSE])
 stopifnot(inherits(try(wp2_lipid_overlap_audit(wp1_canonical_lipid(old[['Metabolite name']]),bad,old),silent=TRUE),'try-error'))
 
 # Counts below are the deduplicated audit (22 Dec 2026). The pre-deduplication values this test
-# asserted until then are kept in the comments, so the move is auditable rather than silent; see
-# docs/corrections/2026-12-22_wdsd_overlap_audit_half_migrated.md.
+# asserted until then are kept in the comments, so the move is auditable rather than silent.
 actual <- wp2_load_lipid_overlap_audit()
 expected_local_paths <- c(
   original_annotation = "data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv",

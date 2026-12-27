@@ -92,7 +92,7 @@ if (R03 != "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis") {
 W03_LIPIDS <- .w03_arg("lipids", "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
 W03_GDX <- .w03_arg("gdx-lipids", "data/metabolomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv")
 # log2 before limma is the default from 21 Dec 2026 (the released GDX fit ran on untransformed
-# TIC; docs/corrections). --gdx-untransformed reproduces the released fit; --gdx-log2 is kept
+# TIC). --gdx-untransformed reproduces the released fit; --gdx-log2 is kept
 # as an explicit no-op for older run scripts.
 W03_GDX_LOG2 <- !("--gdx-untransformed" %in% .w03_args)
 source("scripts/core/lipid_crosswalk.R")
@@ -896,8 +896,7 @@ if (file.exists("support/linex2_adjacency_matrix_OT.csv")) {
 # double-bond panels (1E-1H, S2B-D, S2E) are rendered by
 # scripts/reports/render_saved_manuscript_panels.R from the deduplicated structural_model
 # results. Removed rather than rebuilt so there is no second structural pipeline; the
-# for_bubbles tables themselves are kept as Aurelien's source data.
-# See docs/corrections/2026-12-22_lipid_intake_uniformity_audit.md, gap E.
+# for_bubbles tables themselves are kept as source data.
 
 # ==============================================================================
 # STEP 8: Summary Statistics

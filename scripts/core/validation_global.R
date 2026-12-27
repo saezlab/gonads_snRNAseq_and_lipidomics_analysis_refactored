@@ -84,8 +84,7 @@ validation_global_runtime <- function(output) {
   # and with available_zonation injected as character(0) above, to length 0 -- which states a result,
   # no genes and no edges, where there is in fact an absence of one. The zonal validation reports 2
   # genes and 216,423 gene-lipid edges from fcg07/ (Figure 6F, Table S29). The rows are therefore
-  # dropped rather than written as zero; see
-  # docs/corrections/2026-12-22_validation_summary_zonal_rows_stale.md (James, 22 Dec 2026).
+  # dropped rather than written as zero.
   at_summary <- which(branch == "print(summary_stats)")
   stopifnot(length(at_summary) == 1L)
   branch <- append(branch,

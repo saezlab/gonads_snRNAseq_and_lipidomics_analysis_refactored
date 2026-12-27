@@ -18,8 +18,6 @@ Analysis code and results for the Four Core Genotypes mouse liver study, with in
 > several became *stronger*, and one new result (the ether lipids of the plasma comparison) only became visible
 > once the lipidomes were matched properly.
 >
-> - [What was wrong, with the evidence and the full before/after table](docs/corrections/2026-12-21_duplicate_lipid_features.md)
-> - [Why the branch diverged, and how to check it without reading 333 commits](docs/handoffs/2026-12-23_why_this_branch_diverged.md)
 > - The new rules: [Workflow 49, deduplication within an experiment](docs/workflow_plans/49_lipid_feature_dedup.md) · [Workflow 50, matching between experiments](docs/workflow_plans/50_lipid_crosswalk.md)
 >
 > The data are untouched: peak detection, identification, normalisation and the
@@ -39,8 +37,6 @@ Start with:
 - [Result lookup guide](docs/AGENT_GUIDE.md): concise query map.
 - [Provenance and archive map](docs/REPOSITORY_ORGANIZATION.md): original paths, archive locations, hashes and restoration.
 - [GitHub commit guide](docs/GITHUB_COMMIT_GUIDE.md): what is included, what is external and the pre-commit check.
-- [Push handoffs](docs/handoffs/README.md): one dated note per push listing every change since the previous push.
-- [Corrections log](docs/corrections/README.md): one dated note for each mistake found in code, saved results or panels, with the fixing commit.
 - [Parallel manuscript results replay](docs/MANUSCRIPT_RESULTS_REPLAY.md): subsection layout, handoffs and comparison procedure.
 
 The executable release registry is [scripts/config/analysis_release.json](scripts/config/analysis_release.json). Current scientific outputs and historical reference inputs are different entries; they must not be substituted for one another.

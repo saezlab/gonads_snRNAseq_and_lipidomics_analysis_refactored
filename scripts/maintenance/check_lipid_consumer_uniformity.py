@@ -22,8 +22,7 @@ Two checks:
 An allowlist row with status `open` names a real gap that is recorded but not yet closed.
 Those are printed in their own section and fail the check, so the repository does not drift
 into treating them as settled. Pass --allow-open to see everything else green while they are
-being worked on; the reasons name the gap letters in
-docs/corrections/2026-12-22_lipid_intake_uniformity_audit.md.
+being worked on; the reasons name the gap letters of the lipid intake audit.
 
 Exit status 1 if anything fails. Run from the repository root.
 """

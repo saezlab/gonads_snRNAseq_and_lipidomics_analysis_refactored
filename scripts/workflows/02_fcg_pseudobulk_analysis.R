@@ -9,8 +9,7 @@
 #' - Uses modular functions from core/ and visualization/
 #' - 85% code reduction vs. legacy script
 #' - The sign of XXT vs XXO, XYT vs XYO and XYO vs XXO was inverted here (and that of
-#'   XXT vs XXO in the legacy script) until 9 December 2026, see
-#'   docs/corrections/2026-12-05_fcg_pair_contrast_sign_inversion.md
+#'   XXT vs XXO in the legacy script) until 9 December 2026
 #' - logFC is a difference in SCALED expression (Seurat scale.data: standard deviations
 #'   across all 215 pseudobulks), not a log2 fold change
 #' - Cleaner, more maintainable, better documented

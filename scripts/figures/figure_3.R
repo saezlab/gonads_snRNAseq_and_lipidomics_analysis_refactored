@@ -59,7 +59,6 @@ stopifnot(nrow(r2) == 10, identical(views, c("Cholangiocytes", "Endothelial cell
 r2 <- r2[, c("Hepatocytes", "Endothelial cells", "Immune cells", "Stellate cells", "Cholangiocytes", "lipidomic")]
 col_labs <- c("Hep RNA", "End RNA", "Imm RNA", "Ste RNA", "Cho RNA", "Lipids")
 # 29.96 and 8.91 before the 22 December 2026 lipid deduplication; the model was refitted then
-# (docs/corrections/2026-12-23_variance_explained_pheatmap_no_page.md gives the same two values)
 stopifnot(abs(r2["Factor1", "lipidomic"] - 30.11) < 0.01, abs(r2["Factor1", "Hepatocytes"] - 8.94) < 0.01)
 
 # factor scores (samples x factors) and gonadal type per sample
@@ -762,7 +761,7 @@ fg_panels <- list(
     code = "3G", col = "#D54D48",
     # the six labels of the published panel (saved_panels_networks.R). PS(16:0_20:3) and
     # PI(38:3) were labelled until 22 December 2026, but in the transfection run those names
-    # belong to other peaks than in FCG (docs/corrections/2026-12-21_duplicate_lipid_features.md)
+    # belong to other peaks than in FCG
     labels = c(
       "PI(36:3)", "PC(16:0_16:1)", "PE(16:0_16:1)",
       "HexCer(18:0;O2/24:1)", "SM(18:1;O2/16:0)", "SM(18:0;O2/16:0)"
@@ -1211,8 +1210,8 @@ jk_panels <- list(
   ),
   # 3K: the KO run calls the SM 39:1;O2 peak SM 18:1;O2/21:0, a name the
   # 22 December deduplication (Workflow 49) removed from the FCG lipidome. The
-  # RT-checked crosswalk (Workflow 50, docs/corrections/2026-12-21_duplicate_
-  # lipid_features.md) gives that peak its FCG name, SM 17:1;O2/22:0, which is
+  # RT-checked crosswalk (Workflow 50) gives that peak its FCG name,
+  # SM 17:1;O2/22:0, which is
   # what the saved edge table now carries and what the canonical renderer
   # (scripts/reports/saved_panels_networks.R) labels.
   male = list(

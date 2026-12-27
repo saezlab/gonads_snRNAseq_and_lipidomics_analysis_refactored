@@ -27,7 +27,7 @@
 #   - fcgl_path("fcgl_paper/figure_source_data/FigS22D_*.csv"): a KEY into the
 #     first column of fcgl_ported_paths.csv, which is the path the file had off
 #     the repository before the 12 December import. Those keys are frozen by
-#     design (docs/handoffs/2026-12-15_since_95c2d62.md), and they resolve to
+#     design, and they resolve to
 #     results/current/04_*/sorted_fractions/source_data/FigS22C_*.csv - the very
 #     files cohort_panels_sorted_rna.R and sorted_rnaseq_nuclei_crossval.R read.
 #     Renaming a key here without its row in fcgl_ported_paths.csv would stop it

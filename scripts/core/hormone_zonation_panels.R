@@ -100,7 +100,7 @@ HZ_CORNER <- c(width = 0.30, height = 0.16)
 # Type of 5G. On 24 December 2026 James said "the text is too small" and both sizes went up a step,
 # to 8 pt for labels and 9 pt for titles. On 25 December, looking at the merged panel: "pls make sure
 # text of axis titles isnt too big." 9 pt is above the first-submission band for an axis title, which
-# is 7-8 pt (docs/handoffs/2026-12-18_revision_panels_first_submission_style.md), so the titles come
+# is 7-8 pt, so the titles come
 # back to 8 pt, the top of that band, and the labels stay where he put them. 7 pt is the floor for the
 # whole paper (MSP_TEXT_PT) and nothing here goes near it.
 #

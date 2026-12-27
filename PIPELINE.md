@@ -139,8 +139,7 @@ crosswalk, in the environment pinned in `envs/python_lipidomics.txt`.
 
 The rules, and what changed when they were introduced, are in the plans of
 [Workflow 49](docs/workflow_plans/49_lipid_feature_dedup.md) and
-[Workflow 50](docs/workflow_plans/50_lipid_crosswalk.md), and in
-[the correction note](docs/corrections/2026-12-21_duplicate_lipid_features.md).
+[Workflow 50](docs/workflow_plans/50_lipid_crosswalk.md).
 
 
 Run maintained R entries from the repository root with the required packages installed. Reading shipped panels and tables needs no model refit. Reproducing full Workflow01 requires excluded original whole-cell-type FCG/GDX Seurat objects; public downstream analyses can start from the committed cell-type CSVs instead. Workflow00 is a legacy HPC preprocessing reference, with an explicit external import/name handoff to01; it did not generate the current expanded-marker transports as a reproducible numbered step.

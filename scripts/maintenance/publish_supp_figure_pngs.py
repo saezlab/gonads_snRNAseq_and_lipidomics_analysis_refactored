@@ -100,7 +100,7 @@ def figures_on_disk() -> list[int]:
     """Every FigureS<n>.pdf the assembler has produced, in numeric order.
 
     Read from the folder rather than hard-coded: the supplement has been
-    renumbered three times already (docs/handoffs/*renumbering*), and a tool
+    renumbered three times already, and a tool
     that carried its own idea of how many there are would quietly skip the new
     ones.
     """

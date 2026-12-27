@@ -465,7 +465,7 @@ resp <- merge(de[, c("contrast", "total")], lip_n, by.x = "contrast", by.y = "tr
 resp <- merge(resp, uptake[, c("treatment", "fold_change")], by.x = "contrast", by.y = "treatment")
 ## The C24 arm received Cer(d18:1/24:1), not C24:0: see applied_species_uptake.csv
 ## and data/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md. Figure S11A and its Table S21
-## labels call it "C24:0 Cer"; that is wrong and is recorded in docs/corrections/.
+## labels call it "C24:0 Cer"; that is wrong.
 resp$label <- c("C16-Cer" = "C16:0 Cer", "C18-Cer" = "C18:0 Cer", "C22-Cer" = "C22:0 Cer",
                 "C24-Cer" = "C24:1 Cer", "SM" = "SM")[resp$contrast]
 resp <- resp[!is.na(resp$fold_change), ]

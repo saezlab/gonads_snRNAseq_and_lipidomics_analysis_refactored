@@ -33,8 +33,8 @@ Both are tracked and neither is recomputed here:
 
 The five-enzyme panel was 744 lipids when this task was fixed and run
 (19-20 December 2026) and again on 23 December. It became 758 on 24 December,
-when Workflow 49 stopped merging BMP into the PG of the same formula
-(`docs/corrections/2026-12-24_bmp_merged_into_pg.md`). The rules did not change;
+when Workflow 49 stopped merging BMP into the PG of the same formula.
+The rules did not change;
 the workflow was re-run on the larger matrix and the results below are that run.
 
 ## (a) How much structure is shared

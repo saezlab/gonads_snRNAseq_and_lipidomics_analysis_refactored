@@ -47,7 +47,6 @@ ALLROUND_CONTEXT <- c("Ovaries pericentral" = "ova_central",
 # deduplicated tables, which made the agreement check below a comparison of two different
 # lipid sets. LIPID_LEGACY_COLUMNS fixes the historical column order and, for 19 March,
 # leaves out the unused neg2 well. Source scripts/core/lipid_crosswalk.R first.
-# See docs/corrections/2026-12-22_lipid_intake_uniformity_audit.md, gap C.
 allround_read_lipids <- function(experiment, control) {
   raw <- lipid_crosswalk_wide(experiment)
   names(raw)[1L] <- "metabolite_name"

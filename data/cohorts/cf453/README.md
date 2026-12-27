@@ -54,8 +54,7 @@ the twelve tiles unchanged (`Figure6D_{Live,HE,SiriusRed}_{group}.png`) into
 
 **Deposit.** The histology of Figures 7D and S18C (H&E, Sirius Red and the whole-liver photographs) goes into the data deposit of
 this paper. It has no accession yet. This repository
-holds only the assembled panel and the tiles cut from it. According to the
-[resume note of 25 December 2026](../../../docs/handoffs/2026-12-25_evening_resume.md), the original 40× slide scans are
+holds only the assembled panel and the tiles cut from it. The original 40× slide scans are
 still with the pathology core and have to be obtained from there; no other file here records where they are.
 
 `histology/cf453_histopath_key.csv` (added 25 December 2026) is the original key from pathology slide number

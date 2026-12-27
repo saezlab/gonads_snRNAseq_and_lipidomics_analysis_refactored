@@ -9399,7 +9399,7 @@
           "mode": "--output"
         }
       ],
-      "validation": "The closed-form ULM reproduces the tracked decoupleR zonal scores over 865 values to a maximum absolute difference of 8.9e-15, and the run aborts above 1e-6. The eleven seeds recomputed in base R agree with Workflow 45's Biostrings implementation on all eleven, and all eleven pass the sense-strand self-check. Every premise quoted in the brief was reproduced from tracked files before any new statistic was computed. One repository defect was found and fixed in the same branch: an unquoted comma had broken the column alignment of sirna_duplexes.csv on 19 December, leaving Workflow 45 un-runnable (it aborted at its own self-check) and its duplex_seeds.csv stale; after quoting the field, Workflow 45 reproduces seed_enrichment.csv, cross_seed_odds_ratios.csv and genes_quoted_in_the_letter.csv byte for byte. See docs/corrections/2026-12-20_sirna_duplexes_csv_unquoted_comma.md.",
+      "validation": "The closed-form ULM reproduces the tracked decoupleR zonal scores over 865 values to a maximum absolute difference of 8.9e-15, and the run aborts above 1e-6. The eleven seeds recomputed in base R agree with Workflow 45's Biostrings implementation on all eleven, and all eleven pass the sense-strand self-check. Every premise quoted in the brief was reproduced from tracked files before any new statistic was computed. One repository defect was found and fixed in the same branch: an unquoted comma had broken the column alignment of sirna_duplexes.csv on 19 December, leaving Workflow 45 un-runnable (it aborted at its own self-check) and its duplex_seeds.csv stale; after quoting the field, Workflow 45 reproduces seed_enrichment.csv, cross_seed_odds_ratios.csv and genes_quoted_in_the_letter.csv byte for byte.",
       "commands": [
         {
           "command": "Rscript scripts/workflows/48_shared_lipid_axis_origin.R",
@@ -9416,8 +9416,7 @@
       ],
       "evidence": [
         "results/revision_controls/task48_shared_lipid_axis/SECTION.md",
-        "results/revision_controls/task48_shared_lipid_axis/all_statistics.csv",
-        "docs/corrections/2026-12-20_sirna_duplexes_csv_unquoted_comma.md"
+        "results/revision_controls/task48_shared_lipid_axis/all_statistics.csv"
       ]
     },
     {

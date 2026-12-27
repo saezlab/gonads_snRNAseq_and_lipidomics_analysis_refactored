@@ -53,8 +53,7 @@
 #   regulon     TableS20d_knockdown_tf_regulon_activity.csv, read for the legend
 #               numbers and asserted
 #
-# Style. First submission (docs/handoffs/2026-12-18_revision_panels_first_
-# submission_style.md): msp_theme, Arial, 7 pt in-panel type, 0.2 pt axes, no
+# Style. First submission: msp_theme, Arial, 7 pt in-panel type, 0.2 pt axes, no
 # boxed strips, the dashed zero line above the data, no legend box. The siRNA
 # arms are named down the left in italic as the genes they target, with Rxra in
 # the one colour the panel uses -- a coloured word, not a key. Red and blue are

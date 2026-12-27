@@ -15,8 +15,7 @@ source("scripts/reports/cohort_panels_sorted_chain.R", local = TRUE)
 # duplicates). The raw export is still read, because the three normalisations compared here
 # (RawData, TIC, BMIS) exist only in the delivery and Workflow 49 covers TIC alone; what is taken
 # from Workflow 49 is the decision about which feature is which compound, applied to whichever
-# normalisation is being read. See docs/corrections/2026-12-22_lipid_intake_uniformity_audit.md,
-# gap B.
+# normalisation is being read.
 sorted_fraction_profiles <- function(path, mode, export, centre = FALSE, experiment = NULL) {
   lines <- assay_sorted_fraction_lines(path, mode, export)
   data <- utils::read.delim(text = sub("\r$", "", lines[-seq_len(4L)]), check.names = FALSE, quote = "",

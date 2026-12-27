@@ -15,10 +15,9 @@
 #'
 #'   * `variance_explained_pheatmap.pdf` (Workflow 04) was empty from the day it
 #'     entered the repository in December 2025 until December 2026 -- through a
-#'     layout freeze and three whole-repository re-runs. See
-#'     `docs/corrections/2026-12-23_variance_explained_pheatmap_no_page.md`,
-#'     which closes by noting that "no validator in the repository opens a
-#'     committed PDF" and that a page-count assertion would have caught it.
+#'     layout freeze and three whole-repository re-runs. No validator in the
+#'     repository opened a committed PDF; a page-count assertion would have
+#'     caught it.
 #'   * `lipid_only_summary_heatmap.pdf` (Workflow 06) was written empty hours
 #'     later, on 23 December 2026, by the same mechanism.
 #'

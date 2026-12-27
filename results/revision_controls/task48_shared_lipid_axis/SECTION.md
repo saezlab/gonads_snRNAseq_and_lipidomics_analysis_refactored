@@ -101,8 +101,7 @@ signatures of these two duplexes are as unrelated as their seeds.
 > now quoted; Workflow 45 reproduces `seed_enrichment.csv`, `cross_seed_odds_ratios.csv`
 > and `genes_quoted_in_the_letter.csv` **byte for byte**, and the stale `duplex_seeds.csv`
 > (which still carried the pre-19-December `source` text) has been refreshed. No
-> published number changes. See
-> `docs/corrections/2026-12-20_sirna_duplexes_csv_unquoted_comma.md`.
+> published number changes.
 
 ---
 

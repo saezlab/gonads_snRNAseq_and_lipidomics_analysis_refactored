@@ -167,10 +167,10 @@ the eight-group csb177 branch of `preprocessing_02_gdx_snrnaseq.R` and Data
 The six failed-pump exclusions leave group sizes 6, 6, 5, 6, 3, 4, 4 and 4
 in order `f_g_e, f_g_t, f_g_v, f_s_v, m_g_e, m_g_t, m_g_v, m_s_v`.
 
-**Two fits, one table (24 December 2026).** Three of the seven contrasts —
+**Two fits, one table.** Three of the seven contrasts —
 `m_gdx_vs_sham`, `f_gdx_vs_sham` and `sham_sex` — compare vehicle animals only.
 No hormone was intended for a vehicle mouse, so rule B keeps all 22 vehicle mice,
-pump or no pump (`docs/handoffs/2026-12-24_csb177_deposit_scope.md`). Those three
+pump or no pump. Those three
 rows of Tables S10a and S10b, and the two `GDX vs sham` rows of S5C–D, are fitted
 on 22 mice; the four hormone contrasts keep rule A's 38. Every row carries `fit`
 (`vehicle_22` or `hormone_38`) and `n_mice`. The lipid rule-B fit reads the same
@@ -192,13 +192,12 @@ feature-level BH family. The panels show descriptive Spearman concordance
 with the sham sex t-axis among its q < 0.05 features and the percentage of
 effects in the same direction as the male pattern.
 
-**The axis is written out (25 December 2026).** Because each ρ is measured against
+**The axis is written out.** Because each ρ is measured against
 the sham sex axis of its *own* fit, and because rule B gives Table S10b its
 `sham_sex` rows from the 22-mouse vehicle fit, the axis the four hormone contrasts
 are measured against — the 38-mouse fit's own `sham_sex` — was computed and thrown
 away. No ρ the manuscript quotes from those four arms could be recomputed from a
-tracked file (`docs/handoffs/2026-12-25_push_revision_20261225.md`, open item 3).
-Two sibling tables close that gap, both from the 38-mouse fit only:
+tracked file. Two sibling tables close that gap, both from the 38-mouse fit only:
 
 | File | Contents |
 | --- | --- |

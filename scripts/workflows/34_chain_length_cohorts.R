@@ -156,8 +156,7 @@ cl_n <- function(a, b) sprintf("%d vs %d", cl_gs[[a]], cl_gs[[b]])
 # Rule B (24 December 2026): the three vehicle-only contrasts of Table S10b are
 # fitted on all 22 vehicle mice, pump or no pump, so their arm sizes come from
 # the 44-mouse roster and not from the 38-mouse lipidomics sample sheet; the four
-# hormone contrasts keep rule A. See the `fit` column of Table S10b and
-# docs/handoffs/2026-12-24_csb177_deposit_scope.md.
+# hormone contrasts keep rule A. See the `fit` column of Table S10b.
 CL_VEH_N <- c(f_g_v = 5L, f_s_v = 6L, m_g_v = 5L, m_s_v = 6L)
 cl_vn <- function(a, b) sprintf("%d vs %d", CL_VEH_N[[a]], CL_VEH_N[[b]])
 CL_GROUPN <- c(sham_sex = cl_vn("m_s_v", "f_s_v"),

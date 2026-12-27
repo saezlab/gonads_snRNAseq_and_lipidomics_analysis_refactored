@@ -4,8 +4,7 @@ Analyses run to answer the reviewers' robustness questions directly, each with i
 plan and decision rule fixed before any result was printed.
 
 > **Re-run 24 December 2026, for Tasks 2, 3, 4 and 48 only.** Workflow 49 stopped
-> merging BMP into the PG of the same formula
-> ([correction note](../../docs/corrections/2026-12-24_bmp_merged_into_pg.md)), so the
+> merging BMP into the PG of the same formula, so the
 > CSB334 five-enzyme matrix is 758 lipids instead of 744 and the two March
 > transfection rounds carry 406 lipids each instead of 396. Those four tasks were
 > re-run on the repaired tables and their sections restated; every number in them is
@@ -315,8 +314,7 @@ readout lies on a single direction shared across arms. The reviewer's concern
 is well founded on the descriptive numbers.
 
 **The 24 December 2026 re-run.** The five-enzyme panel became 758 lipids in the
-BMP/PG repair (`docs/corrections/2026-12-24_bmp_merged_into_pg.md`), so this task
-was re-run on it. The round-2 side does not move at all: the 23 April lipidome is
+BMP/PG repair, so this task was re-run on it. The round-2 side does not move at all: the 23 April lipidome is
 one of the six the repair leaves byte-identical, and `scores_zonal_long.csv`,
 `scores_global_long.csv`, `scores_5x5_design.csv`, `own_gene_specificity_readouts.csv`
 and `round2_*` are unchanged, so **every verdict in Result (b) is the same table
@@ -507,7 +505,7 @@ slopes rests on 2 residual degrees of freedom, so that interval is far narrower
 than the data support. Neither pooled within-arm number should be quoted.
 
 Those figures are the 24 December 2026 re-run on the repaired CSB334 lipid
-table (758 lipids instead of 744; `docs/corrections/2026-12-24_bmp_merged_into_pg.md`).
+table (758 lipids instead of 744).
 The meta-analysis moved from -0.139 (p = 0.016) to -0.086 (p = 0.24) and the
 treated-well slope from -0.093 (p = 0.59) to -0.079 (p = 0.66). The task was
 already a negative under its own decision rule and remains one; the 0.016 that
@@ -2743,8 +2741,7 @@ independent findings.
 had an unquoted comma in `source` since `1ae9cbc`, shifting every column under
 `read.csv` and leaving Workflow 45 un-runnable (it aborted at its own self-check)
 and its `duplex_seeds.csv` stale. The field is now quoted; Workflow 45 reproduces
-its three statistical outputs byte for byte, so no published number moves. See
-`docs/corrections/2026-12-20_sirna_duplexes_csv_unquoted_comma.md`.
+its three statistical outputs byte for byte, so no published number moves.
 
 **Consequence for the manuscript.** The present sentence understates the problem:
 the comparator is not the Mtmr11 network against 172 others, it is the si-Mtmr11

@@ -40,7 +40,7 @@ from the local copies as they stood on 2026-12-04, with four later changes:
 - 2026-12-24: the three hormone-replacement blocks of `figure_s8.R` (Data 3, Data 4 and
   the S8C-D panel) were retired. They were a second producer of Tables S10a and S10b,
   and the two stopped agreeing when the three vehicle-only contrasts moved to the
-  22-mouse rule-B fit (`docs/corrections/2026-12-24_sham_vs_gdx_quoted_from_the_hormone_fit.md`).
+  22-mouse rule-B fit.
   Data 3 and Data 4 still run the 38-mouse fit but write nothing: each now checks the
   canonical table instead and stops if the four hormone contrasts it can legitimately
   speak for have drifted, so the duplicate producer has become a test. `panel_ha()`
@@ -57,8 +57,7 @@ in this repository, and the scripts resolve them through `fcgl_paths.R`; see "In
 panels out into sheets; `run_on_cluster.sh` submits the heavy scripts to LSF.
 
 The file names and figure numbers here are those before 16 December 2026, when the
-supplementary figures were combined from 24 to 19. The
-[renumbering note](../../docs/handoffs/2026-12-16_supplement_renumbering.md) maps old to new.
+supplementary figures were combined from 24 to 19.
 The one exception is `figure_s26.R` (added 20 December as `figure_s25.R`), which draws the
 CF453 annotation panels and writes `FigS26*.pdf`. Its S26A and S26B are the manuscript's
 Figures S18D and S18E; its S26C and S26D are in no figure and are kept in

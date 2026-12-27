@@ -12,15 +12,14 @@ That is how two figures went missing without anyone noticing:
 
   * `variance_explained_pheatmap.pdf` was empty from the day it entered the
     repository (December 2025) until December 2026 -- through a layout freeze
-    and three whole-repository re-runs. See
-    `docs/corrections/2026-12-23_variance_explained_pheatmap_no_page.md`.
-  * `lipid_only_summary_heatmap.pdf` was written empty hours after that note was
-    filed, on 23 December 2026, by the identical mechanism.
+    and three whole-repository re-runs.
+  * `lipid_only_summary_heatmap.pdf` was written empty hours later, on
+    23 December 2026, by the identical mechanism.
 
-The correction note closed by observing that "no validator in the repository
-opens a committed PDF" and that "a page-count assertion over the tracked PDFs
-would have caught this in December 2025". This is that assertion. Run it over a
-results tree; it exits non-zero if anything in there has no page.
+No validator in the repository opened a committed PDF, and a page-count
+assertion over the tracked PDFs would have caught this in December 2025. This
+is that assertion. Run it over a results tree; it exits non-zero if anything in
+there has no page.
 
 Usage:
     PYTHONPATH=scripts/maintenance python3 scripts/maintenance/check_pdf_outputs.py

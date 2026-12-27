@@ -264,8 +264,7 @@ CE towards higher levels in females (q = 0.046, before 0.052; p = 0.023 in both)
 `analysis_current()`, so it follows Workflow 15, but it was left out of
 `scripts/runners/lipid_dedup_rerun_20261221.sh` and never re-run after Workflow 15 was. The
 promoted tables still held 1,129 pre-deduplication rows keyed `WDSD_...`. Found by the lipid
-intake audit (`docs/corrections/2026-12-22_lipid_intake_uniformity_audit.md`, gap D), re-run and
-promoted; the runner now has a `fig6sbd` step.
+intake audit (gap D), re-run and promoted; the runner now has a `fig6sbd` step.
 
 Everything above is the re-run. The gene rows of `tables/main.csv` and `tables/sensitivity.csv`
 are byte-identical, as they must be. What changed:

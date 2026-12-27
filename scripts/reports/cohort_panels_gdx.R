@@ -5,8 +5,7 @@ gdx_hormone_contrasts <- c(m_gdx_vs_sham = "m_g_v - m_s_v", f_gdx_vs_sham = "f_g
   m_testo_vs_veh = "m_g_t - m_g_v", m_e2_vs_veh = "m_g_e - m_g_v",
   f_testo_vs_veh = "f_g_t - f_g_v", f_e2_vs_veh = "f_g_e - f_g_v", sham_sex = "m_s_v - f_s_v")
 
-# Rule B (James, 24 December 2026; docs/handoffs/2026-12-24_csb177_deposit_scope.md).
-# A sham-versus-gonadectomy or sham-male-versus-sham-female comparison is between
+# Rule B. A sham-versus-gonadectomy or sham-male-versus-sham-female comparison is between
 # VEHICLE animals. No hormone was intended for a vehicle mouse, so a lost pump is
 # no reason to drop it and the comparison controls for the surgery: these three
 # contrasts are fitted on all 22 vehicle mice. The four hormone contrasts keep
@@ -264,8 +263,8 @@ gdx_cohort_panels <- function(input, panels, overrides = character()) {
     # the 22-mouse vehicle fit, so the axis the four hormone contrasts are
     # actually measured against - the 38-mouse fit's own sham_sex - was computed
     # and thrown away, and no manuscript rho taken from those four arms could be
-    # recomputed from a tracked file (docs/handoffs/2026-12-25_push_revision_20261225.md,
-    # open item 3). It is written out here, under its own name so that it can
+    # recomputed from a tracked file. It is written out here, under its own
+    # name so that it can
     # never be mistaken for, or pooled with, Table S10b's rule-B sham_sex rows:
     # the two are different fits of different mice. The 22-mouse axis selects
     # 314 of the 1,129 lipids at BH 5%, the 38-mouse axis 351.

@@ -5,8 +5,8 @@ whose header holds the method, the test and the limits in full. There is no numb
 the script reads the Workflow 49 lipid tables and the Workflow 50 crosswalk directly.
 
 Run on 22 December 2026, reproduced byte-for-byte on 23 December 2026 on the merged branch, and
-re-run on 24 December 2026 after Workflow 49 stopped merging BMP into the PG of the same formula
-(`docs/corrections/2026-12-24_bmp_merged_into_pg.md`). That re-run adds one B6 lipid and moves one
+re-run on 24 December 2026 after Workflow 49 stopped merging BMP into the PG of the same formula.
+That re-run adds one B6 lipid and moves one
 shared BMP from disagreeing to agreeing; every number below is the 24 December run:
 
 ```sh

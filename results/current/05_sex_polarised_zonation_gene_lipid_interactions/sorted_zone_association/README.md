@@ -2,8 +2,7 @@
 
 > **Re-run on 25 December 2026; the two copies of this result now agree.** The
 > tables here had been left at their 22 December run and were never redone after
-> the BMP-into-PG repair of 24 December
-> ([docs/corrections/2026-12-24_bmp_merged_into_pg.md](../../../../docs/corrections/2026-12-24_bmp_merged_into_pg.md)),
+> the BMP-into-PG repair of 24 December,
 > so they disagreed with the Workflow 19 copy that Figure S16E draws,
 > `results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS16E_inferred_zone_*.csv`.
 > Re-running `tier4_inferred_vs_sorted_zone_association.py` unchanged reproduces

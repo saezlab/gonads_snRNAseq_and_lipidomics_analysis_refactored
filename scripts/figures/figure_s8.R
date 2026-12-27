@@ -527,7 +527,7 @@ library(limma)
 # 24 December the two stopped agreeing. Three of the seven contrasts -
 # m_gdx_vs_sham, f_gdx_vs_sham and sham_sex - compare vehicle animals only, for
 # which no hormone was ever intended, so they are now fitted on all 22 vehicle
-# mice (rule B; docs/handoffs/2026-12-24_csb177_deposit_scope.md). This block
+# mice (rule B). This block
 # knows only the 38-mouse fit and would write a table contradicting the paper's
 # on those three contrasts.
 #

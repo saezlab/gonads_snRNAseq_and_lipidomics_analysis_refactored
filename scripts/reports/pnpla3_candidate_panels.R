@@ -145,8 +145,7 @@ stopifnot(identical(as.integer(table(factor(hrt_cpm$group,
             levels = c("f_g_e", "f_g_t", "f_g_v", "f_s_v", "m_g_e", "m_g_t", "m_g_v", "m_s_v")))),
           c(6L, 6L, 5L, 6L, 3L, 4L, 4L, 4L)))
 
-## Rule B (James, 24 December 2026; docs/handoffs/2026-12-24_csb177_deposit_scope.md):
-## a sham-versus-gonadectomy comparison is between vehicle animals, for which no hormone
+## Rule B: a sham-versus-gonadectomy comparison is between vehicle animals, for which no hormone
 ## was intended, so the three males whose cage-mates pulled out their pumps stay in. The
 ## two gonadectomy pairs therefore come from the 22-mouse VEHICLE cohort (6 sham, 5 GDX
 ## per sex) and not from the 38-mouse hormone object, which is missing those three. The

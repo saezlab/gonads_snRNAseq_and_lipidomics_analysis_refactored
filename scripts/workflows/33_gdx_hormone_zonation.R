@@ -44,8 +44,7 @@ suppressPackageStartupMessages(source("scripts/core/enrichment_analysis.R"))  # 
 
 HZ_ROLE <- "gdx_hormone_zonation"
 HZ_HEPS_ROLE <- "gdx_hormone_cell_types"
-# Rule B (James, 24 December 2026; docs/handoffs/2026-12-24_csb177_deposit_scope.md):
-# a sham-versus-gonadectomy comparison is between VEHICLE animals, for which no
+# Rule B: a sham-versus-gonadectomy comparison is between VEHICLE animals, for which no
 # hormone was ever intended, so no mouse is excluded for a lost pump. The two
 # sham-versus-GDX rows, and with them the left-hand scatter of Figure S17B, therefore
 # come from the 22 vehicle mice, not from the 38-mouse hormone fit; the hormone rows
@@ -86,10 +85,10 @@ HZ_VEHICLE_ROWS <- c("zon_m_gdx", "zon_f_gdx")
 
 # Values held so that a change in the fit is noticed. This workflow is new, so
 # these are its own first run (17 December 2026), not values the documents cite.
-# Update them together with the plan and a correction note if the fit changes.
+# Update them together with the plan if the fit changes.
 # rho_m_gdx moved from -0.841 to -0.871 on 24 December 2026, when the two
 # sham-versus-gonadectomy rows moved to the rule-B vehicle fit; the hormone rows
-# are untouched. See docs/corrections/.
+# are untouched.
 HZ_REGRESSION <- list(
   genes_tested = 14149L, sham_sex_zonation_genes = 57L,
   vehicle_genes_tested = 12883L, vehicle_mice = 22L,
@@ -358,7 +357,7 @@ hz_check <- function(st) {
     matches = abs(got - want) < 1e-9, row.names = NULL)
   if (!all(check$matches)) {
     stop("Hormone zonation values moved: ", paste(check$id[!check$matches], collapse = ", "),
-      ". Update HZ_REGRESSION, the plan and docs/corrections/ together.", call. = FALSE)
+      ". Update HZ_REGRESSION and the plan together.", call. = FALSE)
   }
   check
 }

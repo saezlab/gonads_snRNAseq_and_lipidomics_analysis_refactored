@@ -57,7 +57,7 @@ hormone fit, **99 genes** in the 22-mouse vehicle fit.
 
 The two sham-versus-gonadectomy rows are fitted on all 22 vehicle mice (rule B:
 no hormone was intended for a vehicle animal, so a lost pump is no reason to drop
-it; `docs/handoffs/2026-12-24_csb177_deposit_scope.md`). The four hormone rows keep
+it). The four hormone rows keep
 the 38 mice that still had a pump (rule A). **Each row's ρ is measured against the
 sham sex axis of its own fit**, so no correlation crosses the two models; the
 `fit` and `n_mice` columns of `zonation_restoration.csv` say which is which.
@@ -178,7 +178,7 @@ the zonation restoration above.
   rule-B values; Figure S17B's left-hand scatter reads its own `hz_fig5()` run on the vehicle fit,
   published as `fig5_zonation_genes_vehicle.csv`.
 - `HZ_REGRESSION` holds this run's own values, not values the documents cite. If the
-  fit changes, update it, this plan and `docs/corrections/` together.
+  fit changes, update it and this plan together.
 
 ## Rerun and outputs
 

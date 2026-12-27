@@ -10,12 +10,10 @@ stopifnot(identical(analysis_resolve_recorded_path("results/zonation_marker_upda
   identical(analysis_resolve_recorded_path("/prior/checkout/results/zonation/networks"),file.path(analysis_path("historical_fcg05"),"networks")))
 # engine_fcg05 was c5605723... from f45e2a97 until 22 Dec 2026. Three reviewed commits changed its
 # section 11 (threshold detection) and none updated this line: fbf553a0 (FCG05_ZONATION_THRESHOLD),
-# d97afe70 (symmetric stability, James approved 21 Dec) and f70abaf8 (threshold fixed at 4.4). The
-# drift is those three and nothing else -- see docs/corrections/2026-12-22_engine_fcg05_hash_drift.md,
-# which lists the diff. Do not refresh this hash to clear a failure: identify the commit first.
+# d97afe70 (symmetric stability) and f70abaf8 (threshold fixed at 4.4). The drift is those three
+# and nothing else. Do not refresh this hash to clear a failure: identify the commit first.
 # engine_validation07 was 730420ac... from f45e2a97 until 24 Dec 2026. One commit changed it, 88b38063,
-# and did not update this line: pheatmap() became pheatmap::pheatmap(), plus a comment. See the
-# 25 December addendum to the same note.
+# and did not update this line: pheatmap() became pheatmap::pheatmap(), plus a comment.
 stopifnot(digest::digest(analysis_path("engine_fcg05"),file=TRUE,algo="sha256")=="5b18f628d08b6777db1528c27057ed8e7bb187f6c08927e35f535ab0833a3254",
   digest::digest(analysis_path("engine_validation07"),file=TRUE,algo="sha256")=="a0ea86bc253e309a914add7c62cc6e3b12ed972a8c6df8f503031ba2cdec016b")
 args<-commandArgs(TRUE)

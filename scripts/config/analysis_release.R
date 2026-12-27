@@ -201,7 +201,6 @@ analysis_provenance <- function(paths,root=".") {
 # change during rendering, so this converts only at the moment a manifest is written:
 # repo-relative inside the repository, otherwise $FCGL_ROOT for anything under fcgl_paper/ --
 # the marker 29_zonation_sex_neutral_markers.R already writes and 00b/00d/00e read from the
-# environment. See docs/corrections/2026-12-22_provenance_paths_absolute.md.
 analysis_portable_path <- function(paths,root=".") {
   repo<-normalizePath(root,mustWork=FALSE)
   paper<-normalizePath(file.path(repo,".."),mustWork=FALSE)
