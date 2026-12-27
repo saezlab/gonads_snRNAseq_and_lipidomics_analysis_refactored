@@ -297,7 +297,12 @@ human_agreement_cloud <- function(pairs, summary, age_test) {
   at <- c(percent = top + .07 * span, bracket = top + .45 * span)
   s$p_y <- top + c(.31, .19) * span
   plot <- ggplot2::ggplot(d, ggplot2::aes(x, matched_human_t, colour = bias)) +
-    ggplot2::geom_point(size = .35, alpha = .5, stroke = 0) +
+    # One step up from .35 on 28 December 2026 (James: "make points a bit bigger"). .5 and not .45,
+    # because this panel's PDF is byte-identical at .35, .4 and .45: below .5 the marker lands on the
+    # same drawn circle, so a smaller step would have changed the number here and nothing on the page.
+    # Every point of this cloud carries a mouse direction, so there is no grey layer here to put the
+    # colours in front of.
+    ggplot2::geom_point(size = .5, alpha = .5, stroke = 0) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed", linewidth = .3, colour = "grey55") +
     ggplot2::geom_text(data = s, ggplot2::aes(x, at[["percent"]], label = percent), inherit.aes = FALSE,
       family = manuscript_panel_font, size = 7 / ggplot2::.pt) +
@@ -419,7 +424,9 @@ human_correlation_donor_plot <- function(jackknife, summary) {
   key <- data.frame(age = factor(levels(d$age), levels(d$age)),
     y = limits[2L] + c(.27, .15) * span, x = 2 + .40)
   plot <- ggplot2::ggplot(d, ggplot2::aes(x, spearman_rho, colour = age)) +
-    ggplot2::geom_point(size = .75, alpha = .85, stroke = 0) +
+    # One step up from .75 on 28 December 2026 (James: "make points a bit bigger"). The withheld-donor
+    # points are the panel's data and were the smallest of the three bottom-row clouds.
+    ggplot2::geom_point(size = .95, alpha = .85, stroke = 0) +
     ggplot2::geom_segment(data = cohort, ggplot2::aes(x = x - .145, xend = x + .145, y = spearman_rho,
       yend = spearman_rho), linewidth = .45) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed", linewidth = .3, colour = "grey55") +
@@ -467,10 +474,22 @@ human_scatter_plot <- function(pairs, summary, mode = c("2K", "S6E")) {
   stats <- summary[summary$run %in% d$run & summary$contrast %in% d$contrast, ]
   stats$facet <- if (by_age) human_age_runs[stats$run] else c(fcg_gonadal = "Gonadal", fcg_chromosomal = "Chromosomal")[stats$contrast]
   stats$facet <- factor(stats$facet, levels = levels(d$facet))
-  # Styled like Figure 2D: no reference lines, 2D's point size, a black fit with a grey confidence band,
+  # Styled like Figure 2D: no reference lines, a black fit with a grey confidence band,
   # bold-keyword axis titles, sparse ticks and plain facet strips.
+  # The mouse-biased genes are the panel's subject and have to read in front of the unbiased cloud, so they
+  # are their own layer drawn after it rather than rows at the end of one layer, which an innocent re-sort of
+  # `d` could undo. Z-order alone is not enough at .60 alpha: a red point over grey still blends towards grey,
+  # which is what made the colours look behind. In 2K the coloured layer is therefore nearly opaque while the
+  # grey cloud keeps its .60; S6E is left exactly as it was drawn.
+  grey_points <- d[d$bias == "Other", ]
+  biased_points <- d[d$bias != "Other", ]
+  stopifnot("Splitting the two layers of the mouse-human scatter has lost or duplicated a gene" =
+    nrow(grey_points) + nrow(biased_points) == nrow(d))
+  point_size <- if (by_age) .78 else .62      # 2K a step up on 28 December 2026 (James: "a bit bigger")
   plot <- ggplot2::ggplot(d, ggplot2::aes(mouse_t, human_t, colour = bias)) +
-    ggplot2::geom_point(size = .62, alpha = .60, stroke = 0) +
+    ggplot2::geom_point(data = grey_points, size = point_size, alpha = .60, stroke = 0) +
+    ggplot2::geom_point(data = biased_points, size = point_size,
+      alpha = if (by_age) .95 else .60, stroke = 0) +
     ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = TRUE, linewidth = .38, fill = "grey65",
       mapping = ggplot2::aes(group = 1), colour = "black") +
     ggplot2::geom_text(data = stats, ggplot2::aes(x = -Inf, y = Inf, label = sprintf("ρ = %.2f", spearman_rho)),
