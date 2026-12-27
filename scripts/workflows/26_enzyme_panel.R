@@ -552,6 +552,11 @@ run_enzyme_panel <- function(args = commandArgs(TRUE)) {
   for (p in names(src)) utils::write.csv(src[[p]], file.path(staging, "source_data", paste0("FigureS11", p, ".csv")), row.names = FALSE, na = "")
   utils::write.csv(tab, file.path(staging, "tables", "TableS15_enzyme_panel.csv"), row.names = FALSE, na = "")
   utils::write.csv(st, file.path(staging, "tables", "enzyme_panel_statistics.csv"), row.names = FALSE, na = "")
+  # `check` always scores the ORIGINAL 97-enzyme panel, whichever panel was requested (see the
+  # comment above `tab <- ep_table(fits, "original")`), because it reproduces the values cited in
+  # the manuscript. So the 97 / 89 / 26 / 53 in this file under enzyme_panel_expanded/ are not a
+  # stale copy of the expanded panel's 366 / 324 / 97 / 148: the expanded counts live in
+  # enzyme_panel_statistics.csv and TableS15_enzyme_panel.csv beside it.
   utils::write.csv(check, file.path(staging, "tables", "enzyme_panel_cited_values.csv"), row.names = FALSE, na = "")
   paths <- c(unique(c(EP_PANEL_FILES[[panel_id]], EP_PANEL)), EP_REFERENCE, EP_TRACKED, EP_GH,
     unlist(lapply(c("fcg_cell_types", "gdx_cell_types"),
