@@ -333,6 +333,120 @@ sbd_zone_colours <- function() {
     "Lipids" = sbd_sex_colours())
 }
 
+# The page Figure 7G occupies: 212 x 157 pt. It gave 20 pt of width to 7H on 27 December 2026, and the plot
+# itself is drawn into the lower 113.121 pt, which is the 130 pt page it had less the 16.879 pt the two deleted
+# header lines took, so the plotted rectangle keeps exactly the height and the measurements it had. The 43.879 pt
+# band left above the plot holds the three lobule cartoons that now name the columns.
+SBD_7G_PAGE <- c(width = 212, height = 157, plot = 113.121)
+
+# The slice of the lobule drawn over each column, in points: 46 pt long with the 3.84 : 1 proportions of the
+# Figure 6D key, the two sexes 4.051 pt apart at the central vein, and 8.5 pt of air above the pair. 46 pt is
+# the shortest slice that holds "M PC" inside its pericentral zone at 7 pt, which sbd_label_fits() asserts,
+# and it leaves 4.3 pt of the column clear on either side.
+SBD_7G_WEDGE <- c(length = 46, width = 11.974, gap = 4.051, top = 8.5, label_size = 7)
+
+# Where ggplot2 puts the pieces of a plot on a page this size, in points from its top left corner. The gtable's
+# fixed widths and heights convert straight to points and the null ones share what is left, so a facet panel's
+# place on the page is known before it is drawn and the cartoon over it can be centred on it rather than guessed.
+# Measured with a cairo_pdf device open, as msp_width_pt() measures a label: the axis column is a grobwidth, and
+# without a device the conversion uses the default device's font rather than Arial.
+sbd_gtable_pt <- function(plot, width, height) {
+  file <- tempfile(fileext = ".pdf")
+  grDevices::cairo_pdf(file, width = width / 72, height = height / 72, family = manuscript_panel_font)
+  on.exit({ grDevices::dev.off(); unlink(file) }, add = TRUE)
+  g <- ggplot2::ggplotGrob(plot)
+  share <- function(units, total, convert) {
+    fixed <- convert(units, "bigpts", valueOnly = TRUE)
+    free <- ifelse(grid::unitType(units) == "null", as.numeric(units), 0)
+    stopifnot(sum(free) > 0, total > sum(fixed))
+    fixed + (total - sum(fixed)) * free / sum(free)
+  }
+  panels <- g$layout[grepl("^panel", g$layout$name), c("l", "t")]
+  list(widths = share(g$widths, width, grid::convertWidth),
+    heights = share(g$heights, height, grid::convertHeight), panels = panels)
+}
+
+# The centre of each facet panel, in points from the left edge of a page this wide.
+sbd_facet_centres <- function(plot, width, height) {
+  measured <- sbd_gtable_pt(plot, width, height)
+  edges <- c(0, cumsum(measured$widths))
+  columns <- sort(unique(measured$panels$l))
+  list(centres = (edges[columns] + edges[columns + 1L]) / 2,
+    panel_width = unname(measured$widths[columns[1L]]),
+    panel_height = unname(measured$heights[sort(unique(measured$panels$t))[1L]]))
+}
+
+# Where a polygon reaches, along the slice, at one position across it: the two crossings of that level.
+sbd_crossing <- function(along, across, level) {
+  after <- c(seq_along(along)[-1L], 1L)
+  from <- across; to <- across[after]
+  hit <- (from - level) * (to - level) <= 0 & from != to
+  stopifnot(any(hit))
+  step <- (level - from[hit]) / (to[hit] - from[hit])
+  range(along[hit] + step * (along[after][hit] - along[hit]))
+}
+
+# A name written in a wedge has to fit the zone it is written in, at the type size it is set. The wedge is
+# borrowed geometry: a longer name, or a larger type size, would print over its curved edge instead of failing.
+sbd_label_fits <- function(label, size, length, width, boundary, zones, at, across = .53) {
+  shape <- msp_lobule_wedge_zones(0, 0, length, width, "right", "bottom", boundary, zones = zones)
+  shape <- shape[shape$zone == utils::tail(zones, 1L), ]
+  # x runs along the slice and y across it, negative because long_side = "bottom" measures upwards.
+  span <- sbd_crossing(shape$x, -shape$y, across * width)
+  half <- msp_width_pt(label, size) / 2
+  at * length - half >= span[1L] && at * length + half <= span[2L] && .716 * size + 1 <= width
+}
+
+# The lobule key of Figure 6D laid on its side over each column of 7G, in place of the two header lines the
+# column carried (James, 27 December 2026: the 6D cartoon rotated to the right, with "M PC", "M PP" and the
+# rest written inside the wedges, one cartoon centred over each column). The female slice sits above the male
+# one and the two meet at the central vein, as they do in 6D; each is that key's slice turned a quarter turn,
+# so the vein is at the left and the portal end at the right, the lying form Figures 5C and 7L use. The zone
+# the column is measured in is filled in that column's own colour and named inside the wedge; the other zone
+# is the grey 7L gives a zone it is not naming. The lipid column is whole liver and not zone-resolved, so
+# neither zone is picked out: both carry the plain gonadal red and blue of its points, which leaves the slice
+# undivided, and the name written across it says liver rather than a zone.
+sbd_7g_wedges <- function(centres, panel_width) {
+  zone <- get_color_palette("zonation_gonad")
+  grey <- "#BBBBBB"
+  columns <- list(
+    list(zone = "PC", name = "PC", at = .29,
+      fill = c(female = unname(zone[["OPC"]]), male = unname(zone[["TPC"]]))),
+    list(zone = "PP", name = "PP", at = .745,
+      fill = c(female = unname(zone[["OPP"]]), male = unname(zone[["TPP"]]))),
+    list(zone = NA, name = "liver", at = .5, fill = sbd_sex_colours()))
+  # The two slices keep the boundaries 6D measured for each of them; the lift puts the female one above the
+  # vein and the male one below it, and the side says which edge of the lying slice carries the vein.
+  sexes <- list(list(sex = "female", letter = "F", side = "bottom", boundary = c(.551, .424), lift = -1),
+    list(sex = "male", letter = "M", side = "top", boundary = c(.551, .362), lift = 1))
+  len <- SBD_7G_WEDGE[["length"]]; wide <- SBD_7G_WEDGE[["width"]]
+  gap <- SBD_7G_WEDGE[["gap"]]; size <- SBD_7G_WEDGE[["label_size"]]
+  vein <- SBD_7G_WEDGE[["top"]] + wide + gap / 2
+  stopifnot("A lobule cartoon of Figure 7G is wider than the column it names" = len <= panel_width,
+    "The lobule cartoons of Figure 7G are deeper than the band left above the plot" =
+      SBD_7G_WEDGE[["top"]] + 2 * wide + gap < SBD_7G_PAGE[["height"]] - SBD_7G_PAGE[["plot"]])
+  grobs <- list()
+  for (index in seq_along(columns)) {
+    column <- columns[[index]]
+    drawn <- if (is.na(column$zone)) "PP" else column$zone
+    for (one in sexes) {
+      colour <- unname(column$fill[[one$sex]])
+      fill <- if (is.na(column$zone)) c(PC = colour, PP = colour) else
+        stats::setNames(ifelse(c("PC", "PP") == column$zone, colour, grey), c("PC", "PP"))
+      label <- paste(one$letter, column$name)
+      spot <- c(PC = .30, PP = .745)
+      spot[[drawn]] <- column$at
+      stopifnot("A zonation name of Figure 7G does not fit the wedge it is written in" =
+        sbd_label_fits(label, size, len, wide, one$boundary,
+          if (is.na(column$zone)) c("PC", "PP") else drawn, column$at))
+      grobs <- c(grobs, list(msp_lobule_wedge(centres[index] - len / 2, vein + one$lift * gap / 2,
+        len, wide, fill, towards = "right", long_side = one$side, boundary = one$boundary,
+        labels = ifelse(c("PC", "PP") == drawn, label, NA_character_), label_at = spot, label_size = size)))
+    }
+  }
+  grobs
+}
+
 # SD open and WD filled: mean male-minus-female difference of the features that are male- or female-biased in FCG. A
 # third plot, the number of lipids that differ between the sexes, was dropped on 24 December 2026 (James): it repeated
 # the lipid plot, as a count that depends on the q cut-off and carries no test. Its numbers are in the text.
@@ -354,14 +468,11 @@ sbd_panel_6g <- function(result) {
   tests <- result$main[result$main$set %in% sets & result$main$quantity == "half the gap", ]
   tests$set <- factor(tests$set, sets)
   tests$label <- sprintf("italic(p) == '%s'", ifelse(tests$p < .001, "<0.001", formatC(tests$p, digits = 2, format = "g", flag = "#")))
-  # The zone first and the count beneath it, in plain type (James, 24 December 2026: "dont bold the
-  # gene/lipid numbers at the top. and put them below the pericentral/periportal/whole liver"). Two lines
-  # because on one line "Pericentral, 4,087 genes" is half as wide again as its panel and runs into the
-  # strip beside it; strips are unboxed, so nothing would clip it.
-  heads <- stats::setNames(sprintf("%s\n%s %s",
-    c("Pericentral", "Periportal", "Whole liver")[match(tests$set, sets)],
-    format(tests$features, big.mark = ",", trim = TRUE),
-    c("genes", "genes", "lipids")[match(tests$set, sets)]), as.character(tests$set))
+  # The columns carried three header lines until 27 December 2026: the zone, the number of features, and the
+  # p value. The first two are gone (James: "you can delete the first two lines of text above each column"),
+  # and a lobule cartoon over each column now says which zone and which sex colours it is drawn in. The zone
+  # name and the counts are no longer printed anywhere on the panel; both stay in main.csv and belong to the
+  # legend, which has to say that the first two columns count genes and the third counts lipids.
   range <- c(-1.05, 1.5)
   stopifnot("A value of Figure 7G is outside its axis" = min(points$low) > range[1L] && max(points$high) < 1.2)
   # No "Male-biased" / "Female-biased" key in the panel since 24 December 2026 (James: "drop the male
@@ -374,12 +485,12 @@ sbd_panel_6g <- function(result) {
   # as Figure S25D already sets its own. The diet is mapped only to raise the guide; both values are
   # shape 21 and the fill stays the identity fill the points already carry.
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = manuscript_panel_font)
-  ggplot2::ggplot(points, ggplot2::aes(x, y, colour = colour)) +
+  plot <- ggplot2::ggplot(points, ggplot2::aes(x, y, colour = colour)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .2, linetype = "dashed") +
     ggplot2::geom_line(ggplot2::aes(group = sex), linewidth = .35) +
     ggplot2::geom_linerange(ggplot2::aes(ymin = low, ymax = high), linewidth = .35) +
     ggplot2::geom_point(ggplot2::aes(fill = fill, shape = diet), size = 2, stroke = .45) +
-    ggplot2::facet_wrap(~set, nrow = 1, labeller = ggplot2::as_labeller(heads)) +
+    ggplot2::facet_wrap(~set, nrow = 1) +
     text(data = tests, ggplot2::aes(1.5, 1.37, label = label), parse = TRUE, inherit.aes = FALSE, colour = "black") +
     ggplot2::scale_fill_identity() + ggplot2::scale_colour_identity() +
     ggplot2::scale_shape_manual(values = c(SD = 21, WD = 21), name = NULL,
@@ -387,8 +498,11 @@ sbd_panel_6g <- function(result) {
     ggplot2::scale_x_discrete(expand = ggplot2::expansion(add = .5)) +
     ggplot2::scale_y_continuous(limits = range, breaks = c(-1, -.5, 0, .5, 1), labels = msp_sparse_labels(-1:1), expand = c(0, 0)) +
     ggplot2::labs(x = NULL, y = "Male \u2212 female<br>(log2)") +
-    msp_theme(8) + msp_markdown_titles("y") + msp_plain_strips(7) +
+    msp_theme(8) + msp_markdown_titles("y") +
     ggplot2::theme(legend.position = "bottom", legend.text = ggplot2::element_text(size = 7),
+      # No strip at all now that the two header lines are gone: an empty strip would still hold its
+      # 16.879 pt open, and that height is exactly what the plot gives up to the band of cartoons.
+      strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_blank(),
       # Set to the left and low in the panel rather than centred under it, so that it sits over
       # Figure 7I, which is drawn directly below on the same left edge (7G left 13.039, 7I left
       # 12.566) and carries no key of its own. The open-for-SD, filled-for-WD encoding is shared
@@ -396,6 +510,16 @@ sbd_panel_6g <- function(result) {
       legend.justification = "left",
       legend.margin = ggplot2::margin(0, 0, 0, 0), legend.box.spacing = grid::unit(3.2, "mm"),
       legend.key.spacing.x = grid::unit(1, "mm"), legend.key.size = grid::unit(2.6, "mm"))
+  # The plot keeps the whole width of the page and its lower 113.121 pt; the cartoons are drawn on the page
+  # above it, each centred on the facet panel ggplot2 reports for that column.
+  region <- c(0, SBD_7G_PAGE[["height"]] - SBD_7G_PAGE[["plot"]], SBD_7G_PAGE[["width"]], SBD_7G_PAGE[["plot"]])
+  facets <- sbd_facet_centres(plot, SBD_7G_PAGE[["width"]], SBD_7G_PAGE[["plot"]])
+  stopifnot("Figure 7G no longer draws three columns" = length(facets$centres) == length(sets),
+    # The plotted rectangle is the one the panel had at 130 pt with its two header lines: 75.552 pt.
+    "Figure 7G's plotted rectangle is no longer the height it had before the header lines went" =
+      abs(facets$panel_height - 75.552) < .05)
+  msp_page(SBD_7G_PAGE[["width"]], SBD_7G_PAGE[["height"]],
+    sbd_7g_wedges(facets$centres, facets$panel_width), plot, region)
 }
 
 sbd_panel_s19d <- function(result) {
@@ -450,7 +574,9 @@ sbd_panel_s19c <- function(result) {
 # are higher in females and blue where they are higher in males; SD open and WD filled, as in S25D. Stars mark the
 # chain lengths whose mean sex difference changes with diet (diet x sex term, BH q <= 0.05 over the chain lengths).
 # No shape key: Figure 7G sets open SD against filled WD in the row above, and the panel gains the 10 pt of
-# plot rectangle the key would have taken.
+# plot rectangle the key would have taken. Nothing else is written in the panel either: the bold "C16" and "C22"
+# beside those two chain lengths went on 27 December 2026 (James), so which chain lengths matter is read off the
+# axis and from the stars, and the two the text singles out are named in the legend instead.
 sbd_panel_7i <- function(result) {
   colours <- sbd_sex_colours()
   d <- result$chain_axis[result$chain_axis$contrast != "sex_diet", ]
@@ -458,22 +584,29 @@ sbd_panel_7i <- function(result) {
   d$colour <- unname(colours[ifelse(d$median_t > 0, "male", "female")])
   d$fill <- ifelse(d$diet == "SD", "white", d$colour)
   tests <- result$chain_lengths[result$chain_lengths$in_bh_family, ]
-  # One row of stars along the top: beside the points a star would fall on the zero line or on a curve.
+  # The star marks a chain length, not one point: it says that the sex difference at that chain length is
+  # not the same on the two diets, which is a statement about the pair of points standing one above the
+  # other at that x. It was set in a row along the top of the panel until 27 December 2026; it is now
+  # brought down to its own pair (James: "move the significance stars closer to their points and make them
+  # more obvious") and set below the lower of the two, where no line of either diet passes. All three
+  # starred chain lengths sit below zero, so below the pair is also away from the dashed zero line.
+  # 0.66 of a chain-length unit is 3.2 pt on the 95.56 pt plotted rectangle this page draws, which clears
+  # the 2.1 pt radius of a point; the asterisk's ink sits at the top of its line box, so vjust = 1 drops
+  # it just under that gap. 11 pt bold, up from 9 pt plain, is the "more obvious" half.
   stars <- tests[tests$q <= .05, ]
-  stars$y <- rep(8.3, nrow(stars))
-  named <- data.frame(C = c(16, 22), label = c("C16", "C22"),
-    y = c(min(d$median_t[d$C == 16]) - 1.6, max(d$median_t[d$C == 22]) + 1.5))
+  lowest <- vapply(stars$C, function(c) min(d$median_t[d$C == c]), 0)
+  stars$y <- lowest - .66
   range <- c(-10.5, 9)
-  stopifnot("A value of Figure 7I is outside its axis" = min(d$median_t, named$y) > range[1L] + 1 && max(d$median_t, named$y) < 7.8,
-    "A star of Figure 7I would sit on the C22 label" = !22 %in% stars$C)
+  stopifnot("A value of Figure 7I is outside its axis" = min(d$median_t) > range[1L] + 1 && max(d$median_t) < 7.8,
+    "A star of Figure 7I falls off the foot of its axis" = all(stars$y - 1.4 > range[1L]),
+    # Below the pair only works while the pair is below zero; above zero the star would meet the dashed line.
+    "A starred chain length of Figure 7I is no longer below the zero line" = all(lowest < -.5))
   ggplot2::ggplot(d, ggplot2::aes(C, median_t)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .2, linetype = "dashed") +
     ggplot2::geom_line(ggplot2::aes(group = diet, linetype = diet), colour = "grey45", linewidth = .3, show.legend = FALSE) +
     ggplot2::geom_point(ggplot2::aes(colour = colour, fill = fill, shape = diet), size = 1.5, stroke = .4) +
-    ggplot2::geom_text(data = stars, ggplot2::aes(C, y, label = "*"), size = 9, size.unit = "pt", vjust = .75,
-      family = manuscript_panel_font) +
-    ggplot2::geom_text(data = named, ggplot2::aes(C, y, label = label), size = 7, size.unit = "pt", fontface = "bold",
-      family = manuscript_panel_font) +
+    ggplot2::geom_text(data = stars, ggplot2::aes(C, y, label = "*"), size = 11, size.unit = "pt", vjust = 1,
+      fontface = "bold", family = manuscript_panel_font) +
     ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +
     ggplot2::scale_linetype_manual(values = c(SD = "22", WD = "solid")) +
     ggplot2::scale_shape_manual(values = c(SD = 21, WD = 21), guide = "none") +
@@ -481,7 +614,9 @@ sbd_panel_7i <- function(result) {
     ggplot2::scale_y_continuous(limits = range, breaks = c(-10, -5, 0, 5), labels = scales::label_number(style_negative = "minus"),
       expand = c(0, 0)) +
     ggplot2::labs(x = "**N-acyl chain length** (carbons)", y = "**Male \u2212 female** (median t)") +
-    msp_theme(7) + msp_markdown_titles(c("x", "y"))
+    # msp_theme() and not msp_theme(7), from 27 December 2026: at 7 pt the ticks came to 5.6 pt, below the
+    # 6-6.4 pt the first submission sets, and Figure 6I draws the same quantity against the same axis at 8.
+    msp_theme() + msp_markdown_titles(c("x", "y"))
 }
 
 # Two significant figures, and plain exponent notation below 0.001, as the phenotype panels of Figure 6 print theirs.
@@ -526,10 +661,13 @@ sbd_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(output, "tables"), recursive = TRUE)
   dir.create(file.path(output, "panels"))
   for (name in names(result)) utils::write.csv(result[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
-  # 232 x 130 pt since 24 December 2026, when the gene plot was drawn once for each zone and needed a third
-  # panel's width. The row keeps the 572 pt it already had: 6H gives back the 60 pt (400 -> 340 pt).
+  # 212 x 157 pt since 27 December 2026 (SBD_7G_PAGE), placed at 13.039, 270.0. It was 232 x 130 pt at
+  # 13.039, 299.5314: 20 pt of width went to Figure 7H, whose right edge did not move, and the page grew
+  # upwards into the band that now carries the three lobule cartoons. The plotted rectangle itself is
+  # unchanged, because the band is paid for by the two deleted header lines and by the 10 per cent the
+  # panel came down. The row keeps the right edge the rest of the figure shares.
   manuscript_panel_graphics(sbd_panel_6g(result), file.path(output, "panels/Figure7G"),
-    msp_page_mm(232), msp_page_mm(130))
+    msp_page_mm(SBD_7G_PAGE[["width"]]), msp_page_mm(SBD_7G_PAGE[["height"]]))
   manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS25D"), 101, 46)
   manuscript_panel_graphics(sbd_panel_s19c(result), file.path(output, "panels/FigureS25C"), 62, 70)
   # The middle row of Figure 7 is 12.5655 to 598.5767 pt since 28 December 2026, when 7K came left 8.447 pt
