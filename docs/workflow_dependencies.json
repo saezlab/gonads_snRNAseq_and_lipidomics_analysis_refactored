@@ -1212,7 +1212,7 @@
           "mode": "--cohort=gdx: generated under the selected fresh --output"
         },
         {
-          "name": "Figure S22F: Cers6 by gonadal sex inside each zone, with its tables",
+          "name": "Figure 6H: Cers6 by gonadal sex inside each zone, with its tables",
           "paths": [
             "results/current/04_pericentral_and_periportal_hepatocyte_bias/enzyme_zone_by_sex/"
           ],
@@ -5989,12 +5989,12 @@
     },
     {
       "id": "enzyme_panel_zonation",
-      "name": "Figure 6H: the chain-length and saturation enzyme panel, in zonation",
+      "name": "Figure 6G: the chain-length and saturation enzyme panel, in zonation",
       "entrypoints": [
         "scripts/reports/enzyme_panel_zonation.R"
       ],
       "plan": "docs/workflow_plans/05_zonation_analysis.md",
-      "purpose": "Draw Figure 6H at its slot size: every hepatocyte-expressed enzyme of the a priori chain-length and saturation panel placed on Figure 6A's axes, at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, coloured by the gene's own hepatocyte gonadal sex bias and ringed where Figure 6 selects it.",
+      "purpose": "Draw Figure 6G at its slot size: every hepatocyte-expressed enzyme of the a priori chain-length and saturation panel placed on Figure 6A's axes, at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, coloured by the four sex-and-zone classes of Figure 6A-B where the enzyme is zonated in one gonadal sex and not the other, ringed where Figure 6 selects it, and with Cers6 drawn large and in black.",
       "status": "Plot-only entry for Figure 6",
       "inputs": [
         {
@@ -6025,7 +6025,7 @@
           ],
           "producer": "curated",
           "mode": "plot-only",
-          "role": "The Fig6H row gives the page its width and height, so the drawn page and the assembled figure cannot disagree",
+          "role": "The Fig6G row gives the page its width and height, so the drawn page and the assembled figure cannot disagree",
           "availability_note": "Shipped in Git."
         }
       ],
@@ -6033,17 +6033,17 @@
         {
           "name": "One Figure 6 panel page",
           "paths": [
-            "results/figure_panels/Figure6/Figure6H.pdf"
+            "results/figure_panels/Figure6/Figure6G.pdf"
           ],
           "mode": "plot-only"
         }
       ],
       "calls": [],
       "validation": "Re-fits nothing. Checks that the drawn points are exactly the hepatocyte-expressed rows of the enzyme panel, that every one of them is present in the zonation fit, that the ringed enzymes are the ones whose interaction t passes Figure 6's own threshold, that every selected enzyme is named on the page, that no enzyme falls outside the drawn square or stands under a placed name or the colour key, and that the page matches its row of main_figure_layout.csv. No gene count or gene name is written into the file except the two names the page places by hand.",
-      "overwrite": "Writes only Figure6H.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
+      "overwrite": "Writes only Figure6G.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
       "commands": [
         {
-          "command": "Rscript scripts/reports/enzyme_panel_zonation.R --output=results/runs/figure6h_panel",
+          "command": "Rscript scripts/reports/enzyme_panel_zonation.R --output=results/runs/figure6g_panel",
           "effect": "Draw the panel into a scratch directory"
         }
       ],
@@ -6825,7 +6825,7 @@
           ],
           "producer": "00c",
           "mode": "all",
-          "role": "Paired pericentral/periportal pseudobulks of the 22 vehicle mice, 44 profiles. Supplies the two rule-B sham-versus-gonadectomy rows of Figure 6G and their sham sex axis.",
+          "role": "Paired pericentral/periportal pseudobulks of the 22 vehicle mice, 44 profiles. Supplies the two rule-B sham-versus-gonadectomy rows of Figure S8F and their sham sex axis.",
           "availability_note": "Tracked; exported and round-trip verified by scripts/maintenance/export_cell_type_counts.R. The original alignment of the cohort, as gdx_cell_types."
         },
         {
@@ -6883,7 +6883,7 @@
         {
           "name": "Panels",
           "paths": [
-            "<output>/panels/Figure6G.pdf",
+            "<output>/panels/FigureS8F.pdf",
             "<output>/panels/FigureS8E.pdf"
           ],
           "mode": "--output (skipped by --no-panels)"

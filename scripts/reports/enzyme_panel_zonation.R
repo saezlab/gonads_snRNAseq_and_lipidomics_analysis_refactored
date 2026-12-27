@@ -1,4 +1,4 @@
-# Figure 6H: the lipid-structure enzyme panel of Figure 3, read in the zonation fit Figure 6 is
+# Figure 6G: the lipid-structure enzyme panel of Figure 3, read in the zonation fit Figure 6 is
 # built on.
 #
 #   Rscript scripts/reports/enzyme_panel_zonation.R                 # to results/figure_panels/Figure6/
@@ -9,9 +9,10 @@
 # gonadal sexes. This panel puts the first question's genes on the second question's axes: every
 # hepatocyte-expressed enzyme of the panel (Table S15), each at its periportal minus pericentral t
 # inside ovary-bearing mice (x) and inside testis-bearing mice (y), which are the axes of Figure 6A.
-# Colour is Figure 6G's: the four sex-and-zone classes, carried by the enzymes that are zonated in
-# one gonadal sex and not the other. Everything else is the grey ground and is drawn behind them.
-# The page writes no key, because 6G stands beside it in the same row and already carries one.
+# Colour is the four sex-and-zone classes of Figure 6A-B, carried by the enzymes that are zonated
+# in one gonadal sex and not the other. Everything else is the grey ground and is drawn behind
+# them. The page writes no key: 6H stands beside it in the same row and draws the same four
+# colours against named sexes and named zones, so the colours are read off it directly.
 #
 # Nothing is fitted here. Every value is read at run time from the saved release tables of Workflows
 # 26 and 05, so a change to the enzyme panel reaches this page without an edit here. No count or
@@ -44,11 +45,11 @@ EPZ_THRESHOLD <- 4.4
 # The drawn square. Wide enough that no enzyme is clamped, which is asserted below.
 EPZ_BOUND <- 27
 EPZ_LAYOUT <- "results/figure_panels/main_figure_layout.csv"
-# Figure 6G's four sex-and-zone classes, in 6G's own colours. The values are HZ_CLASS_COLS in
-# scripts/core/hormone_zonation_panels.R. They are repeated here rather than sourced, because that
-# file draws 6G, and checked against it at run time so the two panels of the bottom row cannot drift
-# apart. 6G carries the key for both: this page writes none.
-EPZ_SOURCE_6G <- "scripts/core/hormone_zonation_panels.R"
+# The four sex-and-zone classes of Figure 6A-B. The values are HZ_CLASS_COLS in
+# scripts/core/hormone_zonation_panels.R, which draws Figure S8F on the same classes. They are
+# repeated here rather than sourced, and checked against that file at run time so the two pages
+# cannot drift apart. This page writes no key; 6H beside it names the same four colours.
+EPZ_SOURCE_CLASSES <- "scripts/core/hormone_zonation_panels.R"
 EPZ_CLASS_COLS <- c("Ovaries pericentral" = "#bf2e2e", "Ovaries periportal" = "#ff6969",
   "Testes pericentral" = "#205cbc", "Testes periportal" = "#7ba7ff")
 # The enzyme Figure 3 follows, drawn large and in black so it can be found at a glance in a cloud of
@@ -57,9 +58,9 @@ EPZ_CLASS_COLS <- c("Ovaries pericentral" = "#bf2e2e", "Ovaries periportal" = "#
 EPZ_LEAD <- "Cers6"
 
 epz_check_palette <- function() {
-  src <- paste(readLines(EPZ_SOURCE_6G, warn = FALSE), collapse = "\n")
+  src <- paste(readLines(EPZ_SOURCE_CLASSES, warn = FALSE), collapse = "\n")
   named <- sprintf('"%s" = "%s"', names(EPZ_CLASS_COLS), unname(EPZ_CLASS_COLS))
-  stopifnot("Figure 6G's sex-and-zone palette has changed; 6H no longer matches it" =
+  stopifnot("The shared sex-and-zone palette has changed; Figure 6G no longer matches it" =
     all(vapply(named, function(pair) grepl(pair, src, fixed = TRUE), logical(1L))))
 }
 
@@ -67,9 +68,9 @@ epz_check_palette <- function() {
 # here, so the drawn page and the assembled figure can never disagree. Placed at 100%.
 epz_page <- function() {
   layout <- utils::read.csv(EPZ_LAYOUT, stringsAsFactors = FALSE)
-  slot <- layout[layout$reference == "Fig6H", ]
-  stopifnot("Figure 6H has no single row in main_figure_layout.csv" = nrow(slot) == 1L,
-    "Figure 6H is not placed at 100%" = slot$scale == 1)
+  slot <- layout[layout$reference == "Fig6G", ]
+  stopifnot("Figure 6G has no single row in main_figure_layout.csv" = nrow(slot) == 1L,
+    "Figure 6G is not placed at 100%" = slot$scale == 1)
   c(width = slot$width_pt, height = slot$height_pt)
 }
 
@@ -111,7 +112,7 @@ epz_data <- function() {
     "Figure 6 rings an enzyme that does not clear its own interaction threshold" =
       all(abs(d$interaction_t[d$selected]) > EPZ_THRESHOLD))
   # Colour marks an enzyme that is zonated in one gonadal sex and not in the other, in the class
-  # Figure 6G names: the sex it is zonated in, and the end of the lobule it favours there.
+  # Figure 6A-B name: the sex it is zonated in, and the end of the lobule it favours there.
   #
   # Workflow 05 publishes no per-sex significance call of its own. What it publishes is the class of
   # the 173 genes it selects, and that class is a composite: zonated past this threshold in one sex,
@@ -129,7 +130,7 @@ epz_data <- function() {
     ifelse(zonated_testes & !zonated_ova,
       ifelse(d$y < 0, "Testes pericentral", "Testes periportal"), NA_character_))
   published <- selected$category[match(d$gene, selected$gene)]
-  stopifnot("A class drawn here is not one of Figure 6G's four" =
+  stopifnot("A class drawn here is not one of Figure 6's four sex-and-zone classes" =
       all(stats::na.omit(d$class) %in% names(EPZ_CLASS_COLS)),
     "Figure 6 classifies an enzyme and this page gives it another colour" =
       all(is.na(published) | (!is.na(d$class) & d$class == published)))
@@ -176,10 +177,10 @@ epz_panel <- function(d, square) {
     left <- place$label_x[i] - if (place$hjust[i] == 1) span[i] else 0
     !any(d$x > left - .8 & d$x < left + span[i] + .8 & abs(d$y - place$label_y[i]) < room + .8)
   }, logical(1L))
-  stopifnot("A gene name of Figure 6H sits on an enzyme" = all(clear))
-  # No key is written on this page. Figure 6G stands immediately to its left in the same row and
-  # carries the four sex-and-zone classes in the same colours; the position of a coloured marker on
-  # these axes says the same thing its colour does, so a second key here would only repeat it.
+  stopifnot("A gene name of Figure 6G sits on an enzyme" = all(clear))
+  # No key is written on this page. Figure 6H stands immediately to its right in the same row and
+  # draws the same four colours over named sexes and named zones; the position of a coloured marker
+  # on these axes says the same thing its colour does, so a second key here would only repeat it.
   ggplot2::ggplot(d, ggplot2::aes(x, y)) +
     # The identity line is the panel's question: an enzyme on it is zonated the same way in both
     # gonadal sexes. Dashed, so msp_reference_lines_on_top() carries it above the points.
@@ -208,7 +209,7 @@ epz_write <- function(output) {
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   page <- epz_page()
   d <- epz_data()
-  manuscript_panel_graphics(epz_panel(d, epz_square_pt(page)), file.path(output, "Figure6H"),
+  manuscript_panel_graphics(epz_panel(d, epz_square_pt(page)), file.path(output, "Figure6G"),
     msp_page_mm(page[["width"]]), msp_page_mm(page[["height"]]))
   message(sprintf(paste("%d enzymes; %d zonated at |t| > %.1f in at least one gonadal sex;",
     "r = %.3f between the two gonadal sexes; largest |t| %.2f; %d selected by Figure 6 (%s)"),
@@ -222,7 +223,7 @@ epz_write <- function(output) {
   lead <- d[d$gene == EPZ_LEAD, ]
   message(sprintf("%s: ovaries t %.2f, testes t %.2f, interaction t %.2f, class %s", EPZ_LEAD,
     lead$x, lead$y, lead$interaction_t, ifelse(is.na(lead$class), "none (zonated in both)", lead$class)))
-  invisible(file.path(output, "Figure6H.pdf"))
+  invisible(file.path(output, "Figure6G.pdf"))
 }
 
 if (sys.nframe() == 0L) {

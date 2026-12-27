@@ -142,5 +142,5 @@ sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
   message(sprintf("6I: C16 median t %.2f pericentral, %.2f periportal; C22 %.2f, %.2f",
     d$median_t[d$zone == "PC" & d$C == 16], d$median_t[d$zone == "PP" & d$C == 16],
     d$median_t[d$zone == "PC" & d$C == 22], d$median_t[d$zone == "PP" & d$C == 22]))
-  msp_panel(plot, result, 62, 54)
+  msp_panel(plot, result, 62, 61.74)
 }

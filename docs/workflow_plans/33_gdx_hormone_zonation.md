@@ -131,7 +131,7 @@ the zonation restoration above.
   zonation equivalent of 1C and 2D"), then cut them to one: "delete 5I. think about how to make 5G
   and 5H less redundant (same X axis....)", "could we rotate the plots and stack them, such that
   there is a single right axis (FCG) and two bottom axes (GDX and GDX+T)", "and then put them in one
-  panel G". The row is now **Figure 6G alone**: two scatters side by side, the FCG sex x zone
+  panel G". The panel is now **Figure S8F**: two scatters side by side, the FCG sex x zone
   interaction as one vertical axis and a zonation axis under each, GDX on the left and GDX + T on
   the right. `hz_side()` prepares one scatter and `hz_scatter()` puts the pair on a page.
 - Four further changes the same evening, after James saw it ("5g definitely going in right
@@ -175,7 +175,7 @@ the zonation restoration above.
 - `hz_fig5`, `hz_amplitude` and `hz_programme` are hormone questions and stay on
   the 38-mouse fit entirely, including their `zon_m_gdx` and `zon_f_gdx` rows,
   which are therefore **not** the `zonation_restoration.csv` numbers. Only that table carries the
-  rule-B values; Figure 6G's left-hand scatter reads its own `hz_fig5()` run on the vehicle fit,
+  rule-B values; Figure S8F's left-hand scatter reads its own `hz_fig5()` run on the vehicle fit,
   published as `fig5_zonation_genes_vehicle.csv`.
 - `HZ_REGRESSION` holds this run's own values, not values the documents cite. If the
   fit changes, update it, this plan and `docs/corrections/` together.

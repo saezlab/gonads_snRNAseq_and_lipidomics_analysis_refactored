@@ -2507,7 +2507,7 @@ Orthologues: the repository's existing babelgene/homologene resolution
 (`data/external/GSE210077/human_rahman_orthologs_resolved.csv`) gives 16,515
 one-to-one pairs; 12,625 of those are measured in both cohorts. **202 of the 312**
 Figure 5 anchor genes map and are measured in both, and **18 of the 35** genes
-drawn in Figure 6H.
+drawn in Figure 6G.
 
 ## Power warning
 
@@ -2544,7 +2544,7 @@ that passes — anchors beat background by 0.069 (CI excludes 0) — so the anch
 set is not arbitrary, but the absolute level of agreement is indistinguishable
 from chance.
 
-Figure 6H's narrower 18-gene panel subset is likewise null: ρ = 0.162
+Figure 6G's narrower 18-gene panel subset is likewise null: ρ = 0.162
 (−0.377 to 0.690), concordance 0.556 (10 of 18, CI 0.308 to 0.785).
 
 Panel: [`panels/Task14A_anchor_genes.pdf`](task14_human_fig6/panels/Task14A_anchor_genes.pdf).
@@ -2644,7 +2644,7 @@ one-to-one orthologue level, essentially orthogonal.
 
 ## What could not be checked, and why
 
-- **Zonation in human.** Figure 6H is about sex-polarised **zonation** shifting
+- **Zonation in human.** Figure 6G is about sex-polarised **zonation** shifting
   with diet. GSE202379 carries no zone annotation, and reconstructing one would
   have been a new analysis with its own assumptions, so the human test is on
   whole hepatocytes and asks only whether the anchor genes move at all. The
@@ -2661,7 +2661,7 @@ one-to-one orthologue level, essentially orthogonal.
 ## Disagreements with the manuscript and the repository
 
 - The Figure 5 counts reproduce exactly: 357 anchor selections, 312 unique genes,
-  **299 of 357** retained, 35 genes drawn in Figure 6H. These match
+  **299 of 357** retained, 35 genes drawn in Figure 6G. These match
   `figure6_summary.csv` and the memory of the published figure.
 - No disagreement with any saved mouse number was found. The one thing this
   control contradicts is not a number but a framing: **the task brief assumed a

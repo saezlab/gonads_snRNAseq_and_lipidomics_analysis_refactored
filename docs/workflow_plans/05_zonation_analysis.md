@@ -206,7 +206,7 @@ audit refresh against saved models and archived references. It can rewrite
 presentation/audit outputs and must not be confused with read-only validation.
 Runtime adaptations, source/fit hashes, execution logs and warnings are retained.
 
-## Figure S22F: Cers6 by gonadal sex inside each zone
+## Figure 6H: Cers6 by gonadal sex inside each zone
 
 `scripts/reports/enzyme_zone_by_sex.R` reads the scaled expression this workflow's FCG model was
 fitted to (`data/RNA/zonation/current/fcg/`, one pericentral and one periportal profile for each of
@@ -227,15 +227,15 @@ Rscript scripts/reports/enzyme_zone_by_sex.R --validate-only
 Rscript scripts/reports/enzyme_zone_by_sex.R --output=results/runs/NEW_DIR
 ```
 
-## Figure 6H: the chain-length enzyme panel, in zonation
+## Figure 6G: the chain-length enzyme panel, in zonation
 
-`scripts/reports/enzyme_panel_zonation.R` draws Figure 6's eighth panel, which puts
+`scripts/reports/enzyme_panel_zonation.R` draws the first panel of Figure 6's bottom row, which puts
 Figure 3's question on this workflow's axes: every hepatocyte-expressed enzyme of the a priori
 chain-length and saturation panel (`TableS15_enzyme_panel.csv`, Workflow 26) is placed at its
 periportal minus pericentral t inside ovary-bearing mice (`portalova_vs_centralova`) against the
 same inside testis-bearing mice (`portaltestes_vs_centraltestes`), both read from
-`fcg05/t_table_zonation.csv`. Colour is the gene's own hepatocyte gonadal sex bias, as in Figure 3B,
-and a ring marks the enzymes this workflow selects, read from
+`fcg05/t_table_zonation.csv`. Colour is the four sex-and-zone classes of Figure 6A-B, carried by the enzymes zonated in one
+gonadal sex and not the other, and a ring marks the enzymes this workflow selects, read from
 `fcg05/sex_specific_zonation_genes_summary.csv`. Nothing is refitted.
 
 The enzyme panel and the zonation tables are read at run time and no gene list or count is written

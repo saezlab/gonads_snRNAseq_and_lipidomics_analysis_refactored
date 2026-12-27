@@ -4282,7 +4282,7 @@
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv",
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/sex_specific_zonation_genes_summary.csv"
       ],
-      "note": "The a priori chain-length and saturation enzyme panel of Figure 3, read in the zonation fit Figure 6 is built on. Every hepatocyte-expressed enzyme of Table S15 is drawn at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, which are Figure 6A's axes, coloured by the four sex-and-zone classes of Figure 6A-B when the enzyme is zonated in one gonadal sex and not the other, and grey otherwise. Enzymes Figure 6 selects are ringed, as Figure 3C rings Cers6, and Cers6 itself is drawn large and in black, because it is the C16 ceramide synthase the panel beside it and Figure 3 both follow. Nothing is fitted: the panel reads the enzyme panel and the zonation fit at run time, so a change to either reaches the page without an edit to the producer, and its assertions are expressed against those tables rather than against a recorded count. First of the three panels of Figure 6’s bottom row, which is centred on the artboard. Page 175 x 155 pt, placed at 100%, the common height of the row."
+      "note": "The a priori chain-length and saturation enzyme panel of Figure 3, read in the zonation fit Figure 6 is built on. Every hepatocyte-expressed enzyme of Table S15 is drawn at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, which are Figure 6A's axes, coloured by the four sex-and-zone classes of Figure 6A-B when the enzyme is zonated in one gonadal sex and not the other, and grey otherwise. Enzymes Figure 6 selects are ringed, as Figure 3C rings Cers6, and Cers6 itself is drawn large and in black, because it is the C16 ceramide synthase the panel beside it and Figure 3 both follow. Nothing is fitted: the panel reads the enzyme panel and the zonation fit at run time, so a change to either reaches the page without an edit to the producer, and its assertions are expressed against those tables rather than against a recorded count. First of the three panels of Figure 6’s bottom row, which is centred on the artboard. Page 175 x 175 pt, placed at 100%, the common height of the row, which is the height at which its drawn square stops growing and becomes limited by the page's width instead."
     },
     {
       "refs": [
@@ -4302,7 +4302,7 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/enzyme_zone_by_sex/tables/enzyme_zone_by_sex_expression.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_differential_results.csv"
       ],
-      "note": "Scaled expression of the pericentral and the periportal profile of each of the 43 FCG mice (21 with ovaries, 22 with testes), with the saved Workflow 05 contrasts of Table S24; nothing is refitted. Testes minus ovaries: −1.73 SD pericentrally (FDR 5.1 × 10−20) and −1.47 SD periportally (FDR 1.6 × 10−16). Their difference (+0.26 SD, p = 0.020) does not pass BH over the genes (FDR 0.13). Centre panel of Figure 6’s bottom row, between the enzyme cloud it names an enzyme of and the sphingolipid chain axis that enzyme sets. Its four box fills are the sex-and-zone colours 6G draws, over named sexes and named zones, so the row needs no separate key. Page 141 x 155 pt, placed at 100%."
+      "note": "Scaled expression of the pericentral and the periportal profile of each of the 43 FCG mice (21 with ovaries, 22 with testes), with the saved Workflow 05 contrasts of Table S24; nothing is refitted. Testes minus ovaries: −1.73 SD pericentrally (FDR 5.1 × 10−20) and −1.47 SD periportally (FDR 1.6 × 10−16). Their difference (+0.26 SD, p = 0.020) does not pass BH over the genes (FDR 0.13). Centre panel of Figure 6’s bottom row, between the enzyme cloud it names an enzyme of and the sphingolipid chain axis that enzyme sets. Its four box fills are the sex-and-zone colours 6G draws, over named sexes and named zones, so the row needs no separate key. Page 141 x 175 pt, placed at 100%."
     },
     {
       "refs": [
@@ -4325,7 +4325,7 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure6I_chain_axis_vs_fcg.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv"
       ],
-      "note": "Workflow 19 fits each chain-resolved sphingolipid inside one zone (limma, male against female, five mice per sex; sample-median-centred log2 raw areas, both ion modes) and draws the median t of the species of each N-acyl chain length. C16 (9 species): −6.90 pericentral, −3.06 periportal; C22 (15 species): +6.37, +4.42. With one mean per mouse and zone, C16 is lower in males in both zones (−1.21 and −0.94 log2; BH q = 1.9 × 10−4 and 1.0 × 10−3 over the eight chain lengths) and C22 higher (+1.10, +0.95); no sex × zone interaction passes BH (C16 p = 0.023, q = 0.18). Workflow 07 contributes the FCG curve that each zone is compared with (Spearman rho 0.86 and 0.95). Last of the three panels of Figure 6’s bottom row. Page 175 x 155 pt, placed at 100%."
+      "note": "Workflow 19 fits each chain-resolved sphingolipid inside one zone (limma, male against female, five mice per sex; sample-median-centred log2 raw areas, both ion modes) and draws the median t of the species of each N-acyl chain length. C16 (9 species): −6.90 pericentral, −3.06 periportal; C22 (15 species): +6.37, +4.42. With one mean per mouse and zone, C16 is lower in males in both zones (−1.21 and −0.94 log2; BH q = 1.9 × 10−4 and 1.0 × 10−3 over the eight chain lengths) and C22 higher (+1.10, +0.95); no sex × zone interaction passes BH (C16 p = 0.023, q = 0.18). Workflow 07 contributes the FCG curve that each zone is compared with (Spearman rho 0.86 and 0.95). Last of the three panels of Figure 6’s bottom row. Page 175 x 175 pt, placed at 100%."
     },
     {
       "refs": [
@@ -4890,7 +4890,7 @@
       "02": "ea11e33fbf4724615fbe45927701a19cfe710cc6580ece8d55476c93bdf22268",
       "03": "2049b794fa73ec4ec1a75af9b4b83319b683497fd7a46ffe07c8dabe7f96f067",
       "04": "4a71874b5a4fc74f8a330fc8f60565ec26ed2e050592206bbbfd217f51962567",
-      "05": "7cd46a0abe1475e48556ff68e00f2015cf80f8c3e79402c7b79a9689820eb503",
+      "05": "88e230f89b5a1233cbc30631e2354128d8c114d62eea1e6961157675ecc1eb3a",
       "05b": "de6b1377dd87c7c97c22dabe5d69a81b770a53e81426de3eb306159b0ba01f47",
       "05c": "f93a88764859555115e81cb898d25d511f24d2fdcc2fc81f562251f11bdc53d7",
       "06": "688028fd9d479d95b2c49adf11f4fbac05550ae226c974676e970f5e566e51b0",
@@ -4903,22 +4903,22 @@
       "11": "10393292c3fc4edb932b2b3e90e6857f38d50d222a4fa9ea9e3067fd934dc6ae",
       "12": "f2cb7a2cc5dff92666fa5e7531c926d6071301c2c40c0f74c2ad5aed92c4edde",
       "14": "56909e01997fca175909de46b6d7c80567fde53efac046827407f00fbebfe18d",
-      "15": "04cdc0c8b7cda577754cd59d1779560325aad6d187ceb251aade5d9a90be5f94",
-      "16": "a4eaa9bde32191da50094f3f4fdfcaa3486608644a31cf3f2677abb13b3cd4c4",
+      "15": "14afe79c79a8c984b5b5bffee71d4cfc99ca8e89a9c5fcc6f822e8957a0abf4c",
+      "16": "3f9ddd5945ec5591092e6bb6b1fc992d7a808ebb875f7506b78e67836e881190",
       "17": "f53e062055639eab971d52753962f3095982c161abca48f8f23baab8987dfe20",
       "18": "ff8463b8ceb207d1945c0239bba23fae22f11e65aa5f8b48c48381c51202f35a",
-      "19": "311e4427e5395725de4ccc1bba48556969729bd43ea285a3bf154f5c76268767",
+      "19": "5c2a562a738a291215beee5fd06ed7ac23129a7298a07492601ca11a54584481",
       "23": "79337f0d22ac7f6a19862c88db10e93ef2f7e2c95f09dc8abab027a0f5860871",
       "24": "2058094a318dae46b6a89a2a8a3e7f711fc521c1aa3e6ce69716ac9faf93b6dc",
       "25": "c98bfc6312e8e35c8edfd6f9fe948d3e04a261fd1e218ee1453d052b36c5b76f",
-      "26": "be36941d392b4a2fc060fb5b8a938c7bac5c40fd6281920e428944e445603966",
+      "26": "c8bfcdd20f07f9c1d40ec503a36907cfb9b051b2c48cc7183035494a8ac54e3a",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "45e0d6cf5af742f47704ef6b94b88ec34845eeb0c14ac33b0fcd49288972eb42",
       "29": "e57747831dfd7d4270f2c3c7b25947f4ae19e05287136bb5725ec584079e6269",
-      "30": "e11488735623417750db5388c5f08163695b367f844ddb5c19fa66e8e52b8c78",
+      "30": "7f5c7377a2c9f253f69e39d46af8d3a06f63d62bce1473e6a4408dd20c963937",
       "31": "4aaad50ef2125ad52827755c67c493290aedf4474fe1485384e44d4ffe674aee",
-      "32": "ea1c65761548dd7c6989b24633510942a95386db830b4d40fd9a43dd1d2578e3",
-      "33": "e0f335f13ac24123c6ba768b085f8287beaf6600efe23909754389870c50deb6",
+      "32": "ed69768904bdf8868f2b4136eccdd5cfa8f91d6dd5bd06b4b02c5c505e4c67b0",
+      "33": "f85aba17b1cc5ebecd1f67f114ebed0925bc6441787fc15fb5b9e40d0ead9da9",
       "34": "f7efee0bbaf90c7360eb6628cb38eaa771def0325320a4572bd42dae9c9d7092",
       "35": "3f4f53205783f2d1b24acebd4852cfec12c550734fef386656df05018ce7247c",
       "35b": "72743c98597010306da67ad0e2698ebf1c35cc4c549391af0e5254d1e7044be1",
@@ -4933,8 +4933,8 @@
       "43": "efff266c7e4a5cb013090d9e4a8bf0198fd01e5c52b62e2e5f09a28eec0f99f6",
       "44": "9b96d7eaee4570949a8197e037fb4f7a2c11d6fcc27300a82a5856c338e55002",
       "45": "88352d45ee3fa812dec5d7cb4e5d59aefaf5f86625900f54a9e52d4787aee2da",
-      "46": "b7273c28db790f2d8d101008e8a919379002ff4c5d9c46aa131ac7a0ff020c99",
-      "47": "398d680712ffab42479e5835ad834407dba5971d573596209eb02e4a3f727844",
+      "46": "820398388018e47a1b74d34b37c8b0811a890d13a40497beb1cf163eb7c0175e",
+      "47": "988426702421ba5e2c98274a71a1d68fcfa618203c90d448a9eaf3b208fcf334",
       "48": "1fa95270c62a89866bf75b50048154ba05b1bb7aa6e6100a0d278824fa1fa785",
       "49": "2eb7873d9f3496555e6d82161d72a0fc0a7e7f93aeececbda22ef36cc367dd4d",
       "50": "4a374f64d3185723593f3bb0ba74b1604e7dd8814ae82e5fd59baf819a3815f8",
@@ -4949,9 +4949,9 @@
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "ccc4f324b8845460d11d3a0df345a3ebdef4f79fe8fce041b1a514e5f5d2ffd7",
       "enzyme_knockdown_design_schematic": "a8372a09912f8a6553b0852c81963eedffb1d3fa4c164a9988b53c5e3fe010a0",
-      "enzyme_panel_zonation": "604a3ce9ff1d7de55242bf46a0f765995f104c11c88835d89984e76f994b9852",
+      "enzyme_panel_zonation": "c50a8f036da0303dc39530b2d472d54979c252b3618a802ace2adcb03da2a437",
       "saved_manuscript_panels": "be7ac615027e5d2e832875f735e5a009ba17f60654cb408c8fd8b325593cb279",
-      "sphingolipid_chain_length_panels": "522cd5b0e0b9a22466d7bffb144e08b7ffdb87baced92e0c8befd0aac200f9cc"
+      "sphingolipid_chain_length_panels": "4d67a8a7a5d26d2cdb471db339c495eb3943fdce736f6da95598316e82ce7c97"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4965,14 +4965,14 @@
       "scripts/core": "d5bc1c54a4ff99839992075e9fbc17748b4d86eb031726527e93b68f6886bc3f",
       "scripts/core/maldi_msi": "8223bdd56463c252c79cb31d3700daac9382cf575b45ebf2d4e3769c93f8d33e",
       "scripts/core/sorted_hepatocytes": "f4f71b32a98f4d2d470f951f493b8b38c1ae573723488380f8ed9d7dd3f4a35a",
-      "scripts/figures": "14a4e5c651d7f0de9e9e25c3d76776d20497292ebab65ab43d154082c3c804ab",
+      "scripts/figures": "d39806646f5779b5e85bbe7d4c0fd15fc8b2a500a7a4f85cfdc8aae31c4e7cc1",
       "scripts/figures/assemble": "68708413a8247707ebe5cc4d76726a401a13ff4e14da2bdcfcd5c66ee402f818",
       "scripts/maintenance": "dbc9f0f96e6c95d313cadda0aac78cc6a2a3d37eab28a8f9a5c214190c4c8ccf",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "f15d68ea83d8882a1ae5cbf8bd4d18c60dc410a5d6e60b9892968cce22c5da35",
-      "scripts/runners": "3339109085f9d9ed38c3f7213dd754a085025e2caffe32063e656f10b3726263",
+      "scripts/reports": "9a4508c494700ad3722c80d0728cee4225cacf6a94f543a1af361c9dda486888",
+      "scripts/runners": "7cb79102e400e920be3617b1b6a0d4a9cda572575dc5dd4422c4cd97b91a982b",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
       "tests": "485fdf7f14e2ab9788c38c1f44d6d2626955c15e83d80af31ff6fa9d534bdc62"
