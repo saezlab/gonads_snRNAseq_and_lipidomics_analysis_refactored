@@ -47,7 +47,6 @@ import io
 import json
 import os
 from pathlib import Path
-import shutil
 import tempfile
 
 from pypdf import PdfReader, PdfWriter, Transformation
@@ -272,7 +271,13 @@ def main():
     FONTS.update(register_fonts())
     try:
         layout = read_layout()
-        with tempfile.TemporaryDirectory(prefix=".full-main-", dir=PANEL_ROOT.parent) as scratch:
+        # Build into a staging directory beside the output, then swap it in with two renames.
+        # The old code emptied OUTPUT with rmtree() before it had anything to put back, so a run
+        # that died in between — or a second run of this script racing the first — left
+        # full_main_figures/ empty, or failed with Errno 39 after the other run had already
+        # claimed the name. Here OUTPUT is moved aside atomically first and is put straight back
+        # if the swap fails, so no failed or racing run can destroy the figures that are there.
+        with tempfile.TemporaryDirectory(prefix=".full-main-", dir=PANEL_ROOT) as scratch:
             staging = Path(scratch) / "ready"
             staging.mkdir()
             digests = checksums()
@@ -282,9 +287,16 @@ def main():
                     raise ValueError(f"main_figure_layout.csv has no rows for Figure {figure}")
                 placements.extend(assemble(figure, layout[figure], digests, staging))
             off_scale, hand, clashes = write_index(staging, placements, spec)
+            superseded = None
             if OUTPUT.exists():
-                shutil.rmtree(OUTPUT)
-            staging.rename(OUTPUT)
+                superseded = Path(scratch) / "superseded"
+                OUTPUT.rename(superseded)
+            try:
+                staging.rename(OUTPUT)
+            except OSError:
+                if superseded is not None and not OUTPUT.exists():
+                    superseded.rename(OUTPUT)
+                raise
     except (OSError, ValueError) as error:
         parser.error(str(error))
     face = pdfmetrics.getFont(FONTS["letter"]).face.name
