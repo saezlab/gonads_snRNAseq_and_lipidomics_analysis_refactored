@@ -51,6 +51,7 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [3C](../current_panels.md#fig3c) | [PDF](Figure3/Figure3C.pdf) | [sphingolipid_chain_length_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-sphingolipid_chain_length_panels) |
 | [3D](../current_panels.md#fig3d) | [PDF](Figure3/Figure3D.pdf) | [enzyme_knockdown_design_schematic](../../docs/WORKFLOW_REFERENCE.md#workflow-enzyme_knockdown_design_schematic) |
 | [3E](../current_panels.md#fig3e) | [PDF](Figure3/Figure3E.pdf) | [enzyme_knockdown_arm_grid](../../docs/WORKFLOW_REFERENCE.md#workflow-enzyme_knockdown_arm_grid) |
+| [3F](../current_panels.md#fig3f) | [PDF](Figure3/Figure3F.pdf) | [enzyme_knockdown_arm_grid](../../docs/WORKFLOW_REFERENCE.md#workflow-enzyme_knockdown_arm_grid) |
 | [4A](../current_panels.md#fig4a) | [PDF](Figure4/Figure4A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [4B](../current_panels.md#fig4b) | [PDF](Figure4/Figure4B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [4C](../current_panels.md#fig4c) | [PDF](Figure4/Figure4C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
@@ -150,6 +151,7 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [S10G](../current_panels.md#figs10g) | [PDF](FigureS10/FigureS10G.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
 | [S10H](../current_panels.md#figs10h) | [PDF](FigureS10/FigureS10H.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
 | [S11A](../current_panels.md#figs11a) | [PDF](FigureS11/FigureS11A.pdf) | [26](../../docs/WORKFLOW_REFERENCE.md#workflow-26) |
+| [S11B](../current_panels.md#figs11b) | [PDF](FigureS11/FigureS11B.pdf) | [sphingolipid_chain_length_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-sphingolipid_chain_length_panels) |
 | [S12A](../current_panels.md#figs12a) | [PDF](FigureS12/FigureS12A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S12B](../current_panels.md#figs12b) | [PDF](FigureS12/FigureS12B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S12C](../current_panels.md#figs12c) | [PDF](FigureS12/FigureS12C.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
