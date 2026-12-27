@@ -333,17 +333,19 @@ sbd_zone_colours <- function() {
     "Lipids" = sbd_sex_colours())
 }
 
-# The page Figure 7G occupies: 212 x 157 pt. It gave 20 pt of width to 7H on 27 December 2026, and the plot
-# itself is drawn into the lower 113.121 pt, which is the 130 pt page it had less the 16.879 pt the two deleted
-# header lines took, so the plotted rectangle keeps exactly the height and the measurements it had. The 43.879 pt
-# band left above the plot holds the three lobule cartoons that now name the columns.
-SBD_7G_PAGE <- c(width = 212, height = 157, plot = 113.121)
+# The page Figure 7G occupies: 216 x 157 pt, placed at 8.8308, 270.0 so that its ink left edge sits on
+# 14.4108 pt, the left boundary of the art span that 7A, 7I and 7L share. The plot is drawn into the lower
+# 113.121 pt, which is the 130 pt page it had less the 16.879 pt the two deleted header lines took, so the
+# plotted rectangle keeps exactly the height and the measurements it had. The 43.879 pt band left above the
+# plot holds the three lobule cartoons that name the columns.
+SBD_7G_PAGE <- c(width = 216, height = 157, plot = 113.121)
 
-# The slice of the lobule drawn over each column, in points: 46 pt long with the 3.84 : 1 proportions of the
-# Figure 6D key, the two sexes 4.051 pt apart at the central vein, and 8.5 pt of air above the pair. 46 pt is
-# the shortest slice that holds "M PC" inside its pericentral zone at 7 pt, which sbd_label_fits() asserts,
-# and it leaves 4.3 pt of the column clear on either side.
-SBD_7G_WEDGE <- c(length = 46, width = 11.974, gap = 4.051, top = 8.5, label_size = 7)
+# The slice of the lobule drawn over each column, in points: 46 pt long, each sex's half 11.974 pt across, so
+# that a half keeps the 3.84 : 1 proportions of the Figure 6D key. The two halves meet with no gap, so the
+# cartoon is one slice and the strip is one row of them (James, 27 December 2026: "i dont want two zonation x
+# sex cartoon rows at the top. one, with both sides labelled"). 9.96 pt of air above puts the slice in the
+# middle of the band, with as much white under it as over it.
+SBD_7G_WEDGE <- c(length = 46, width = 11.974, top = 9.96, label_size = 7)
 
 # Where ggplot2 puts the pieces of a plot on a page this size, in points from its top left corner. The gtable's
 # fixed widths and heights convert straight to points and the null ones share what is left, so a facet panel's
@@ -386,11 +388,12 @@ sbd_crossing <- function(along, across, level) {
   range(along[hit] + step * (along[after][hit] - along[hit]))
 }
 
-# A name written in a wedge has to fit the zone it is written in, at the type size it is set. The wedge is
-# borrowed geometry: a longer name, or a larger type size, would print over its curved edge instead of failing.
-sbd_label_fits <- function(label, size, length, width, boundary, zones, at, across = .53) {
-  shape <- msp_lobule_wedge_zones(0, 0, length, width, "right", "bottom", boundary, zones = zones)
-  shape <- shape[shape$zone == utils::tail(zones, 1L), ]
+# A name written in a slice has to fit inside it, at the type size it is set. The slice is borrowed geometry:
+# a longer name, or a larger type size, would print over its curved edge instead of failing here.
+sbd_label_fits <- function(label, size, length, width, boundary, at, across = .53) {
+  shape <- msp_lobule_wedge_zones(0, 0, length, width, "right", "bottom", boundary)
+  # With both zones the periportal piece is the whole slice, so it is the outline the name has to stay inside.
+  shape <- shape[shape$zone == "PP", ]
   # x runs along the slice and y across it, negative because long_side = "bottom" measures upwards.
   span <- sbd_crossing(shape$x, -shape$y, across * width)
   half <- msp_width_pt(label, size) / 2
@@ -398,50 +401,42 @@ sbd_label_fits <- function(label, size, length, width, boundary, zones, at, acro
 }
 
 # The lobule key of Figure 6D laid on its side over each column of 7G, in place of the two header lines the
-# column carried (James, 27 December 2026: the 6D cartoon rotated to the right, with "M PC", "M PP" and the
-# rest written inside the wedges, one cartoon centred over each column). The female slice sits above the male
-# one and the two meet at the central vein, as they do in 6D; each is that key's slice turned a quarter turn,
-# so the vein is at the left and the portal end at the right, the lying form Figures 5C and 7L use. The zone
-# the column is measured in is filled in that column's own colour and named inside the wedge; the other zone
-# is the grey 7L gives a zone it is not naming. The lipid column is whole liver and not zone-resolved, so
-# neither zone is picked out: both carry the plain gonadal red and blue of its points, which leaves the slice
-# undivided, and the name written across it says liver rather than a zone.
+# column carried. It is that key's slice turned a quarter turn, so the central vein is at the left and the
+# portal end at the right, the lying form Figures 5C and 7L use. One slice to a column (James, 27 December
+# 2026: "i dont want two zonation x sex cartoon rows at the top. one, with both sides labelled. no grey. and
+# the last column can be M PC+PP and F PC+PP instead of liver"): the female half above the male half, meeting
+# along the middle with no gap between them, and a name written inside each half. The slice carries the two
+# colours its column's points carry and nothing else - no zone is greyed out, because the name says which
+# zone the column is, and where the name sits along the slice says it again: at the vein end for pericentral,
+# at the portal end for periportal, and across the whole slice for the whole-liver lipids, which are not
+# zone-resolved and are named "PC+PP".
 sbd_7g_wedges <- function(centres, panel_width) {
   zone <- get_color_palette("zonation_gonad")
-  grey <- "#BBBBBB"
   columns <- list(
-    list(zone = "PC", name = "PC", at = .29,
-      fill = c(female = unname(zone[["OPC"]]), male = unname(zone[["TPC"]]))),
-    list(zone = "PP", name = "PP", at = .745,
-      fill = c(female = unname(zone[["OPP"]]), male = unname(zone[["TPP"]]))),
-    list(zone = NA, name = "liver", at = .5, fill = sbd_sex_colours()))
-  # The two slices keep the boundaries 6D measured for each of them; the lift puts the female one above the
-  # vein and the male one below it, and the side says which edge of the lying slice carries the vein.
-  sexes <- list(list(sex = "female", letter = "F", side = "bottom", boundary = c(.551, .424), lift = -1),
-    list(sex = "male", letter = "M", side = "top", boundary = c(.551, .362), lift = 1))
+    list(name = "PC", at = .29, fill = c(female = unname(zone[["OPC"]]), male = unname(zone[["TPC"]]))),
+    list(name = "PP", at = .745, fill = c(female = unname(zone[["OPP"]]), male = unname(zone[["TPP"]]))),
+    list(name = "PC+PP", at = .5, fill = sbd_sex_colours()))
+  # Each half keeps the boundary 6D measured for that sex; the side says which edge of the lying half carries
+  # the vein, and so which way it grows from the middle line the two share.
+  sexes <- list(list(sex = "female", letter = "F", side = "bottom", boundary = c(.551, .424)),
+    list(sex = "male", letter = "M", side = "top", boundary = c(.551, .362)))
   len <- SBD_7G_WEDGE[["length"]]; wide <- SBD_7G_WEDGE[["width"]]
-  gap <- SBD_7G_WEDGE[["gap"]]; size <- SBD_7G_WEDGE[["label_size"]]
-  vein <- SBD_7G_WEDGE[["top"]] + wide + gap / 2
+  size <- SBD_7G_WEDGE[["label_size"]]
+  middle <- SBD_7G_WEDGE[["top"]] + wide
   stopifnot("A lobule cartoon of Figure 7G is wider than the column it names" = len <= panel_width,
     "The lobule cartoons of Figure 7G are deeper than the band left above the plot" =
-      SBD_7G_WEDGE[["top"]] + 2 * wide + gap < SBD_7G_PAGE[["height"]] - SBD_7G_PAGE[["plot"]])
+      SBD_7G_WEDGE[["top"]] + 2 * wide < SBD_7G_PAGE[["height"]] - SBD_7G_PAGE[["plot"]])
   grobs <- list()
   for (index in seq_along(columns)) {
     column <- columns[[index]]
-    drawn <- if (is.na(column$zone)) "PP" else column$zone
     for (one in sexes) {
       colour <- unname(column$fill[[one$sex]])
-      fill <- if (is.na(column$zone)) c(PC = colour, PP = colour) else
-        stats::setNames(ifelse(c("PC", "PP") == column$zone, colour, grey), c("PC", "PP"))
       label <- paste(one$letter, column$name)
-      spot <- c(PC = .30, PP = .745)
-      spot[[drawn]] <- column$at
-      stopifnot("A zonation name of Figure 7G does not fit the wedge it is written in" =
-        sbd_label_fits(label, size, len, wide, one$boundary,
-          if (is.na(column$zone)) c("PC", "PP") else drawn, column$at))
-      grobs <- c(grobs, list(msp_lobule_wedge(centres[index] - len / 2, vein + one$lift * gap / 2,
-        len, wide, fill, towards = "right", long_side = one$side, boundary = one$boundary,
-        labels = ifelse(c("PC", "PP") == drawn, label, NA_character_), label_at = spot, label_size = size)))
+      stopifnot("A zonation name of Figure 7G does not fit the slice it is written in" =
+        sbd_label_fits(label, size, len, wide, one$boundary, column$at))
+      grobs <- c(grobs, list(msp_lobule_wedge(centres[index] - len / 2, middle, len, wide,
+        c(PC = colour, PP = colour), towards = "right", long_side = one$side, boundary = one$boundary,
+        labels = c(NA_character_, label), label_at = c(PC = column$at, PP = column$at), label_size = size)))
     }
   }
   grobs
@@ -661,11 +656,13 @@ sbd_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(output, "tables"), recursive = TRUE)
   dir.create(file.path(output, "panels"))
   for (name in names(result)) utils::write.csv(result[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
-  # 212 x 157 pt since 27 December 2026 (SBD_7G_PAGE), placed at 13.039, 270.0. It was 232 x 130 pt at
-  # 13.039, 299.5314: 20 pt of width went to Figure 7H, whose right edge did not move, and the page grew
-  # upwards into the band that now carries the three lobule cartoons. The plotted rectangle itself is
-  # unchanged, because the band is paid for by the two deleted header lines and by the 10 per cent the
-  # panel came down. The row keeps the right edge the rest of the figure shares.
+  # 216 x 157 pt since 27 December 2026 (SBD_7G_PAGE), placed at 8.8308, 270.0. It was 232 x 130 pt at
+  # 13.039, 299.5314: it lost 16 pt of width and moved 4.2082 pt further left, Figure 7H took 17 pt of
+  # that and the gutter between them took the remaining 3.2 pt, 7H's right edge did not move, the page grew
+  # upwards into the band that now carries the three lobule cartoons, and the left edge went out to put
+  # the panel's ink on 14.4108 pt with the rest of the figure's left column. The plotted rectangle itself
+  # is unchanged in height, because the band is paid for by the two deleted header lines and by the 10 per
+  # cent the panel came down.
   manuscript_panel_graphics(sbd_panel_6g(result), file.path(output, "panels/Figure7G"),
     msp_page_mm(SBD_7G_PAGE[["width"]]), msp_page_mm(SBD_7G_PAGE[["height"]]))
   manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS25D"), 101, 46)
