@@ -21,18 +21,30 @@
 # threshold is written into the panel: the assertions below are expressed against the tables as they
 # are read, and the one gene list in the file is the set of names the page places by hand.
 #
-# The ring means one thing only: the gene is among the sex-polarised genes Figure 6A selects. That
-# membership is read from Workflow 05's own summary and is never recomputed from a cut on the
-# interaction t, because Workflow 05's selection is stricter than that cut — across this panel 16
-# enzymes cross |t| > 4.4 and 2 of them are selected. The guards below check the ringed set against
-# the names this page places, in both directions, so a gene entering or leaving Figure 6's selection
-# fails here rather than being drawn unnamed or named without a ring.
+# MEMBERSHIP OF FIGURE 6A'S SEX-POLARISED SET IS NO LONGER DRAWN. Until 27 December 2026 a black ring
+# was put round every enzyme Workflow 05 selects, a second drawn encoding on top of colour and name.
+# James asked for it to go, so the ring is gone and nothing replaced it: the selected enzymes are
+# exactly the ones this page already colours and names, so a reader loses no mark, only a redundant
+# one. The membership itself is still read from Workflow 05's own summary and is still never
+# recomputed from a cut on the interaction t, because Workflow 05's selection is stricter than that
+# cut — across this panel 16 enzymes cross |t| > 4.4 and 2 of them are selected. The guards below
+# still check that selected set against the names this page places, so a gene entering Figure 6's
+# selection fails here rather than being drawn unnamed.
+#
+# NAMES ARE PLACED BY HAND, NOT BY ggrepel, and each one is joined to its own point by a long leader.
+# The short leaders this page used until 27 December 2026 were the real readability problem the ring
+# was covering for: a name a few points from a cluster does not say which member of the cluster it
+# belongs to. Every name now sits in empty ground four to six t-units from its enzyme, with a leader
+# that crosses the gap, and the clearance of both the name and its leader is asserted below. Hand
+# placement is kept rather than handed to ggrepel because this page is a committed PDF: ggrepel
+# solves the layout afresh on every run, so the artwork would move whenever the data or the font
+# metrics shifted, and the first submission places names this way in any case.
 #
 # What it shows, from those tables as they stand: the machinery is zonated, but it sits on the
 # identity line, so the zonation is the same in both gonadal sexes; the exceptions are the enzymes
-# Figure 6 itself selects, which are ringed, as Figure 3B rings Cers6; and Cers6, the enzyme
-# Figure 3 follows, is periportal in both gonadal sexes and is not among them, so the chain-length
-# result of Figure 3 is a gonadal result and not a zonal one.
+# Figure 6 itself selects, which are the coloured and named ones; and Cers6, the enzyme Figure 3
+# follows, is periportal in both gonadal sexes and is not among them, so the chain-length result of
+# Figure 3 is a gonadal result and not a zonal one.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 suppressPackageStartupMessages(library(ggplot2))
 source("scripts/config/analysis_release.R")
@@ -42,12 +54,12 @@ source("scripts/reports/manuscript_panel_io.R")
 EPZ_ENZYMES <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel_expanded/tables/TableS15_enzyme_panel.csv"
 EPZ_ZONE <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05"
 # The interaction t Workflow 05 screens on. Its selection is stricter than this cut, so the cut is
-# used only to check that nothing is ringed which does not clear it, never to decide the ring.
+# used only to check that nothing Figure 6 selects fails it, never to decide the selection.
 EPZ_THRESHOLD <- 4.4
 # The drawn square, and the frame drawn around it. Both are Figure 6A's: that panel plots the same
 # two axes over every gene, draws them to +/- 15 with the frame .8 wider, and sets any gene beyond
 # the bound on the bound rather than dropping it. The enzyme panel reaches |t| 23.46, so the crop
-# puts a handful of the grey ground on the limit; it is asserted below that no coloured, ringed or
+# puts a handful of the grey ground on the limit; it is asserted below that no coloured, selected or
 # named enzyme is ever among them, and the count is printed on every run.
 EPZ_BOUND <- 15
 EPZ_FRAME <- EPZ_BOUND + .8
@@ -61,7 +73,7 @@ EPZ_CLASS_COLS <- c("Ovaries pericentral" = "#bf2e2e", "Ovaries periportal" = "#
   "Testes pericentral" = "#205cbc", "Testes periportal" = "#7ba7ff")
 # The enzyme Figure 3 follows, drawn large and in black so it can be found at a glance in a cloud of
 # several hundred. Black is not one of the four classes and not the ground's grey, so the mark reads
-# as "the gene this figure is about" and nothing else; the ring keeps its own single meaning.
+# as "the gene this figure is about" and nothing else.
 EPZ_LEAD <- "Cers6"
 
 epz_check_palette <- function() {
@@ -116,12 +128,13 @@ epz_data <- function() {
     interaction_t = zone$testes_effect_zonation[index],
     bias = ifelse(enzymes$sex_biased, paste0(enzymes$direction, "-biased"), "not biased"),
     stringsAsFactors = FALSE)
-  # The ring is membership of Figure 6A's own sex-polarised gene set, read from Workflow 05's
-  # summary. It is not the threshold: Workflow 05 selects a subset of the genes that clear the cut,
-  # so recomputing it here would ring genes Figure 6 does not pick.
+  # Membership of Figure 6A's own sex-polarised gene set, read from Workflow 05's summary. It is not
+  # the threshold: Workflow 05 selects a subset of the genes that clear the cut, so recomputing it
+  # here would mark genes Figure 6 does not pick. Nothing on the page is drawn from this column now
+  # that the ring is gone; it is what the naming guards below are measured against.
   d$selected <- d$gene %in% selected$gene
   stopifnot("Figure 6's sex-polarised gene list is empty" = nrow(selected) > 0L,
-    "Figure 6 rings an enzyme that does not clear its own interaction threshold" =
+    "Figure 6 selects an enzyme that does not clear its own interaction threshold" =
       all(abs(d$interaction_t[d$selected]) > EPZ_THRESHOLD))
   # Colour marks an enzyme that is zonated in one gonadal sex and not in the other, in the class
   # Figure 6A-B name: the sex it is zonated in, and the end of the lobule it favours there.
@@ -130,7 +143,7 @@ epz_data <- function() {
   # the 173 genes it selects, and that class is a composite: zonated past this threshold in one sex,
   # under |t| = 1 in the other, and a sex-by-zone interaction past the same threshold. Taking that
   # column as the rule would colour two enzymes of this panel and leave 322 grey, which says nothing
-  # the rings do not already say. The rule drawn here is therefore derived, and stated: an enzyme is
+  # the selected set does not already say. The rule drawn here is therefore derived, and stated: an enzyme is
   # coloured when |t| > EPZ_THRESHOLD in exactly one gonadal sex, in the class of that sex and the
   # sign of that t. It is the same cut Workflow 05 screens on, without the second sex's |t| < 1 and
   # without the interaction term, so it is strictly weaker; every gene Workflow 05 does classify is
@@ -166,7 +179,7 @@ epz_named_genes <- function(d) {
 }
 
 epz_panel <- function(d, square) {
-  # Nothing the panel says may sit on the limit: a coloured, ringed or named enzyme growing past the
+  # Nothing the panel says may sit on the limit: a coloured, selected or named enzyme growing past the
   # bound in a future release fails here rather than being drawn against the frame.
   stopifnot("A coloured or named enzyme now lies outside the drawn square" =
     !any(d$clamped & (!is.na(d$class) | d$selected | d$gene %in% epz_named_genes(d))))
@@ -181,30 +194,31 @@ epz_panel <- function(d, square) {
   front <- d[!is.na(d$class), ]
   stopifnot("The grey cloud is not behind the coloured points" =
     nrow(back) + nrow(front) == nrow(d) && !any(!is.na(back$class)) && !anyNA(front$class))
-  # The lead enzyme is drawn over everything, in black. It carries no ring, because the ring means
-  # membership of Figure 6's sex-polarised set and this gene is not in it; if it ever were, the two
-  # marks would have to be told apart and the page redrawn, so that is checked rather than assumed.
+  # The lead enzyme is drawn over everything, in black. Black is not one of the four classes, and
+  # the gene is not one Figure 6 selects; if it ever were, the panel's own sentence - that the
+  # chain-length result is gonadal and not zonal - would no longer hold, so that is checked rather
+  # than assumed. The check outlived the ring it was first written for.
   lead <- d[d$gene == EPZ_LEAD, ]
   stopifnot("The enzyme Figure 3 follows is not drawn on this page" = nrow(lead) == 1L,
-    "The lead enzyme is now one Figure 6 selects; its black mark and the ring would collide" =
+    "The lead enzyme is now one Figure 6 selects; this page no longer reads as a gonadal result" =
       !lead$selected)
-  # Five names, placed in the empty ground beside their points and joined by a leader, as the first
-  # submission places names: one enzyme for each of the four colour groups, by the rule in
+  # Five names, placed in the empty ground away from their points and joined by a long leader, as
+  # the first submission places names: one enzyme for each of the four colour groups, by the rule in
   # epz_named_genes(), and the enzyme Figure 3 follows. Which genes those are is derived from the
   # tables; only where their names sit on the page is written here, so a change in the data fails
-  # the assertion below instead of printing a name beside the wrong point.
+  # the assertion below instead of printing a name beside the wrong point. Each anchor is chosen so
+  # that the leader runs out of the cloud into open ground, which is what tells the reader which
+  # point of a cluster the name belongs to.
   named <- data.frame(gene = c("Abhd12", "Abca3", "Elovl3", "Serinc5", "Cers6"),
-    label_x = c(-8.6, 11.4, .6, -1.8, 6.2), label_y = c(-2.2, 5.4, -11, 6.2, 11.4),
+    label_x = c(-9, 9, 4, -5.5, 1), label_y = c(1.8, -2.5, -11, 7.8, 13),
     hjust = c(1, 1, 0, 1, 1), stringsAsFactors = FALSE)
-  named$ringed <- named$gene %in% d$gene[d$selected]
+  named$selected <- named$gene %in% d$gene[d$selected]
   place <- merge(named, d[c("gene", "plot_x", "plot_y", "category")], by = "gene")
   stopifnot("A name this page places is not an enzyme of the panel" = nrow(place) == nrow(named),
     "The enzymes this page names are no longer the four group exemplars and the lead enzyme" =
       setequal(named$gene, epz_named_genes(d)),
     "Figure 6 selects an enzyme this page leaves unnamed; place its name" =
-      all(d$gene[d$selected] %in% named$gene[named$ringed]),
-    "This page rings a name Figure 6 no longer selects; take the ring off it" =
-      all(named$gene[named$ringed] %in% d$gene[d$selected]))
+      all(d$gene[d$selected] %in% named$gene[named$selected]))
   # A name has to stand clear of every point over its whole length, not only at its anchor.
   span <- epz_text_units(place$gene, square)
   room <- epz_units(7, square) * .45
@@ -213,7 +227,25 @@ epz_panel <- function(d, square) {
     !any(d$plot_x > left[i] - .8 & d$plot_x < left[i] + span[i] + .8 &
       abs(d$plot_y - place$label_y[i]) < room + .8)
   }, logical(1L))
+  # The leader itself has to cross open ground, and it has to be long enough to read as a leader
+  # rather than as a tick on the marker. Both are measured here, because the leader is now what
+  # carries the name to its point: msp_placed_labels() draws it from the gap beside the name to the
+  # enzyme, so the same two end points are reconstructed.
+  lead_x <- place$label_x + ifelse(place$hjust == 1, .4, -.4)
+  leader <- vapply(seq_len(nrow(place)), function(i) {
+    others <- d[d$gene != place$gene[i], ]
+    dx <- place$plot_x[i] - lead_x[i]
+    dy <- place$plot_y[i] - place$label_y[i]
+    along <- pmax(0, pmin(1, ((others$plot_x - lead_x[i]) * dx +
+      (others$plot_y - place$label_y[i]) * dy) / (dx^2 + dy^2)))
+    min(sqrt((others$plot_x - lead_x[i] - along * dx)^2 +
+      (others$plot_y - place$label_y[i] - along * dy)^2))
+  }, numeric(1L))
+  length_units <- sqrt((place$plot_x - lead_x)^2 + (place$plot_y - place$label_y)^2)
   stopifnot("A gene name of Figure 6G sits on an enzyme" = all(clear),
+    "A leader of Figure 6G passes over an enzyme that is not its own" = all(leader > .5),
+    "A leader of Figure 6G is too short to say which enzyme its name belongs to" =
+      all(length_units > 3),
     "A gene name of Figure 6G runs off the frame" =
       all(left > -EPZ_FRAME & left + span < EPZ_FRAME & abs(place$label_y) < EPZ_FRAME))
   # No key is written on this page. Figure 6H stands immediately to its right in the same row and
@@ -225,12 +257,10 @@ epz_panel <- function(d, square) {
     # gonadal sexes. Dashed, so msp_reference_lines_on_top() carries it above the points.
     ggplot2::geom_abline(slope = 1, intercept = 0, linetype = "dashed", linewidth = .23, colour = "grey36") +
     # Point sizes, the ground's grey and the sparse axes are Figure 6A's, so the two scatters of the
-    # same two axes read as one pair. The ring and the lead marker are this page's own and are set
-    # one step above 6A's foreground, which is the largest mark that panel carries.
+    # same two axes read as one pair. The lead marker is this page's own and is set one step above
+    # 6A's foreground, which is the largest mark that panel carries.
     ggplot2::geom_point(data = back, ggplot2::aes(colour = category), size = .7, stroke = 0) +
     ggplot2::geom_point(data = front, ggplot2::aes(colour = category), size = 1.05, stroke = 0) +
-    ggplot2::geom_point(data = d[d$selected, ], shape = 21, size = 1.9, stroke = .3,
-      colour = "black", fill = NA) +
     ggplot2::geom_point(data = lead, size = 2.0, stroke = 0, colour = "black") +
     # msp_placed_labels() colours each name from a "category" column of the points, so a name carries
     # the colour of its own marker; the unclassified ones are set in black rather than in the ground's
