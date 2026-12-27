@@ -33,8 +33,7 @@ the assembly below is already the repository's version.
 | --- | --- | --- |
 | 2G | 256.6, 375.0 | 334.2 × 176.3 |
 | 4D | 34.0, 232.0 | 157.0 × 92.0 |
-| 5E | 224.0, 256.0 | 168.2 × 166.1 |
-| 5F | 423.0, 256.0 | 168.2 × 166.1 |
+| 5G | 423.0, 264.8 | 168.2 × 166.1 |
 
 ## Links the artwork does not place at 100%
 

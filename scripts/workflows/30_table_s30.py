@@ -693,7 +693,7 @@ SPECIAL = {  # per-panel overrides on top of the cohort join
  ("S18", "B"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
  ("S5", "C"): dict(n_add=VEHICLE_22), ("S5", "D"): dict(n_add=VEHICLE_22),
 }
-SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("4", "D"), ("4", "I"), ("5", "G"), ("6", "I"),
+SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("4", "D"), ("4", "I"), ("5", "D"), ("6", "I"),
          ("7", "A")}
 
 idx = json.load(open(track("docs/manuscript_index.json", "panel -> workflow/asset map")))
@@ -1007,7 +1007,7 @@ KEY_DS = {
 # points to the panels that show their lipids.
 PICK = {
  "GDX_HR": {"csb177_rna": "S5C", "csb177_lip": "S5D"},
- "SORT": {"tfn29_lip": "S1G 6I 6J S16E S16F", "tfn29_met": "S16D", "tfn29_rna": "S16D S17E"},
+ "SORT": {"tfn29_lip": "5H S1G 6I 6J S16E S16F", "tfn29_met": "S16D", "tfn29_rna": "S16D S17E"},
  "KO": {"csb327_lip": "4I 4K 4L S2B S2C", "csb327_prot": "4I 4J"},
  "KD_CSB334": {"k334_rna": "3C 3D", "k334_lip": "3C 3E 3F S8C"},
  "LIPTREAT": {"t335_rna": "4D 4H S11B S11A S17E", "t335_lip": "4D 4F S11D"},
