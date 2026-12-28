@@ -414,6 +414,30 @@ msp_width_pt <- function(label, size, face = "plain") {
   max(graphics::strwidth(label, units = "inches")) * 72
 }
 
+# Where ggplot2 will put the plotting rectangle of a single-panel plot on a page of this size, and what
+# data range it carries: the left edge, the top edge, the width and the height in page points, and the two
+# axis ranges. The gtable's fixed rows and columns convert straight to points and the panel takes what is
+# left, so a mark can be placed a measured number of POINTS above a data value - the panel's own scale -
+# instead of as a guessed fraction of the axis. Measured with a cairo_pdf device open, as msp_width_pt()
+# measures a label, because without one the axis furniture is sized in the default device's font.
+# scripts/reports/sphingolipid_chain_length_panels.R has the same measurement as panel_geometry() for the
+# Figure 3 scatters, which place every name in page points; this is the shared copy for panels that need
+# only the rectangle and the ranges.
+msp_panel_rect_pt <- function(plot, width_pt, height_pt) {
+  file <- tempfile(fileext = ".pdf")
+  grDevices::cairo_pdf(file, width = width_pt / 72, height = height_pt / 72, family = manuscript_panel_font)
+  on.exit({ grDevices::dev.off(); unlink(file) }, add = TRUE)
+  g <- ggplot2::ggplotGrob(plot)
+  at <- g$layout[g$layout$name == "panel", ]
+  stopifnot(nrow(at) == 1L)
+  w <- grid::convertWidth(g$widths, "bigpts", valueOnly = TRUE)
+  h <- grid::convertHeight(g$heights, "bigpts", valueOnly = TRUE)
+  ranges <- ggplot2::ggplot_build(plot)$layout$panel_params[[1L]]
+  list(width = width_pt - sum(w[-seq(at$l, at$r)]), height = height_pt - sum(h[-seq(at$t, at$b)]),
+    left = sum(w[seq_len(at$l - 1L)]), top = sum(h[seq_len(at$t - 1L)]),
+    x_range = ranges$x.range, y_range = ranges$y.range)
+}
+
 msp_panel <- function(plot, data, width, height, bg = "white") {
   if (is.data.frame(data)) data <- list(points = data)
   list(plot = plot, data = data, width = width, height = height, bg = bg)
