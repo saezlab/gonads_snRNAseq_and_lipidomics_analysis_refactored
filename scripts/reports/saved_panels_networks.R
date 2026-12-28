@@ -39,6 +39,24 @@ msp_text_pt <- function(x, y, label, size = 8, hjust = .5, angle = 0, ...) {
     angle = angle, family = manuscript_panel_font, ...)
 }
 
+# The same, for a line that carries a superscript or an italic word: ggtext markdown rather than
+# plain text, drawn by gridtext so the exponent of a p value is raised and reduced rather than
+# written inline. This is how Figure 7 already sets its p values (msp_p_markdown), and it is the
+# only way to set one here: the Arial this repository renders with carries superscript one, two and
+# three and NO other superscript digit and no superscript minus, so a value such as 8.8 x 10^-7
+# written in Unicode superscripts comes out of cairo as tofu boxes.
+#
+# The box is drawn with no fill, no border and no padding, so the label occupies exactly the space
+# plain text would and the vjust = 0 of msp_text_pt() still means the same thing.
+msp_richtext_pt <- function(x, y, label, size = 8, hjust = .5, colour = "black", ...) {
+  d <- data.frame(x = x, y = y, label = label, ink = colour, stringsAsFactors = FALSE)
+  ggtext::geom_richtext(data = d,
+    ggplot2::aes(x = x, y = y, label = label, colour = I(ink)), inherit.aes = FALSE,
+    size = size / ggplot2::.pt, hjust = hjust, vjust = 0, family = manuscript_panel_font,
+    fill = NA, label.colour = NA, label.padding = grid::unit(rep(0, 4L), "pt"),
+    label.r = grid::unit(0, "pt"), ...)
+}
+
 msp_line_pt <- function(x, y, xend, yend, pt, ...) {
   ggplot2::annotate("segment", x = x, y = y, xend = xend, yend = yend, linewidth = msp_pt_to_linewidth(pt), ...)
 }

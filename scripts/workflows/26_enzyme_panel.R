@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Workflow 26: chain-length and saturation enzyme panel (Figures 3B, 3C, S7B and the
+# Workflow 26: chain-length and saturation enzyme panel (Figures 3B, S7A, S7B and the
 # panel component of Table S15).
 #
 # Two panels can be scored, and `--panel` chooses between them. The default,
@@ -44,6 +44,11 @@ EP_GROUPS_EXPANDED <- c(EP_GROUPS, "Head group and backbone", "Storage and mobil
   "Phospholipid remodelling")
 ep_groups_of <- function(panel_id) if (identical(panel_id, "expanded")) EP_GROUPS_EXPANDED else EP_GROUPS
 EP_CELL_TYPES <- c("Hepatocytes", "Endothelial cells", "Stellate cells", "Immune cells", "Cholangiocytes")
+# The enzymes named on the face of Figure S7A, and the first nine of the names Figure 3B carries.
+# Every one of them is sex-biased, because Figure 3B draws only the sex-biased half of the panel and
+# asserts that it can name them all. Figure 3B names more than these (B_NAMED in
+# sphingolipid_chain_length_panels.R): it has 26 markers in a 240 pt page where S7A has 89 in 180,
+# and the measured placement will not take a tenth name in S7A.
 EP_NAMED <- c("Elovl3", "Elovl1", "Scd1", "Elovl5", "Hacd2", "Hacd3", "Cers6", "Acot3", "Acot4")
 EP_FDR <- 0.05
 EP_PERMUTATIONS <- 100000L
@@ -567,7 +572,7 @@ run_enzyme_panel <- function(args = commandArgs(TRUE)) {
     file.path(staging, "input_provenance.csv"), row.names = FALSE)
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staging, "session_info.txt"))
   if (file.exists(output) || !file.rename(staging, output)) stop("Could not publish to fresh directory: ", output)
-  message("Wrote the enzyme panels (Figures 3B, 3C and S7B) and the Table S15 enzyme panel to ", output)
+  message("Wrote the enzyme panels (Figures 3B, S7A and S7B) and the Table S15 enzyme panel to ", output)
 }
 
 if (sys.nframe() == 0L) run_enzyme_panel()

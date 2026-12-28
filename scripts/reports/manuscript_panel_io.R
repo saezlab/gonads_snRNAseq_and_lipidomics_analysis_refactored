@@ -102,6 +102,14 @@ msp_reference_lines_on_top <- function(plot, type_rules = TRUE) {
 # Text drawn by grobs outside ggplot (annotation_custom) is not reached; the font audit catches it.
 MSP_TEXT_PT <- c(7, 9)
 MSP_AXIS_PT <- 0.2
+
+# The neutral emphasis colour for the enzyme this paper follows, Cers6, wherever a panel marks it apart from
+# the colour scheme it is drawn in rather than inside it. Figure 6G drew that marker in black until
+# 28 December 2026, when James asked for a dark grey instead; it is named here rather than written into one
+# script because Cers6 is marked out in Figure 3B and in the knockdown read-outs too, and the three must not
+# drift apart. It is deliberately not one of the gonadal or zonation colours, and not black: a panel that
+# needs "this is the gene the figure is about" and nothing else uses this.
+MSP_LEAD_ENZYME_GREY <- "grey25"
 msp_pt_to_linewidth <- function(pt) pt / (ggplot2::.pt * 72.27 / 96)
 
 # Points of stroke per ggplot2 linewidth unit, exactly: ggplot2 passes lwd = linewidth * .pt and R's
@@ -363,11 +371,16 @@ msp_p_plotmath <- function(p) {
 
 # The same values as ggtext markdown, with a power of ten below 0.001: "p = 0.0010", "p = 4.1 x 10^-8" with the exponent
 # raised. Draw with ggtext::geom_richtext().
-msp_p_markdown <- function(p) vapply(p, function(x) {
+# bare_mantissa drops the trailing zero of a one-figure mantissa, so that "2.0 x 10^-11" is written
+# "2 x 10^-11" (James, 28 December 2026, of Figure 3G's column of four: "no trailing zero on the
+# mantissa"). It is an argument rather than the behaviour because Figure 7's brackets were set with
+# the trailing zero and are not this batch's to change; the two should be brought to one convention.
+msp_p_markdown <- function(p, bare_mantissa = FALSE) vapply(p, function(x) {
   stopifnot(is.finite(x), x > 0)
   if (x >= .001) return(paste("*p* =", formatC(signif(x, 2), digits = 2, format = "fg", flag = "#")))
   parts <- strsplit(formatC(x, digits = 1, format = "e"), "e", fixed = TRUE)[[1L]]
-  sprintf("*p* = %s \u00d7 10<sup>\u2212%d</sup>", parts[1L], abs(as.integer(parts[2L])))
+  mantissa <- if (bare_mantissa) format(as.numeric(parts[1L]), trim = TRUE) else parts[1L]
+  sprintf("*p* = %s \u00d7 10<sup>\u2212%d</sup>", mantissa, abs(as.integer(parts[2L])))
 }, "")
 
 # Facet strips as plain centred text, without the theme_classic box. strip.clip is turned off with the
