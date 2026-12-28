@@ -284,6 +284,15 @@ msp_zone_classes <- function(io, paths) {
   msp_panel(plot, list(proportions = p, species = d), 92, 72)
 }
 
+# Figure 6D's page and the region the four networks are drawn into, in points. The page was 276 pt wide while a
+# lobule cartoon stood in its first 26 pt; with the cartoon dropped the networks move to the page's own left
+# margin and the page loses exactly those 26 pt. Nothing is scaled: the region keeps its 247.58 x 150.45 pt and
+# only its left edge moves, so every box, leader and name keeps the size it had.
+# The 2 pt left margin is the one the cartoon used to leave: with the region hard against x = 0 the key's first
+# rule lands on the page edge itself, which is the one place a renderer can clip.
+MSP_6D_PAGE <- c(width = 252, height = 152)
+MSP_6D_REGION <- c(2, 0, 247.58, 150.45)
+
 msp_zonal_boxes <- function(io, paths) {
   genes <- data.frame(gene = c("Fmo3", "Mtmr11", "Sult3a1", "Kitl"), context = c("OPP", "TPP", "OPC", "TPC"),
     # Units of .95 mm (2.691 pt): the 92 x 55.9 mm layout at the 95.2% it had been placed at in Figure 5. Rows 4 mm
@@ -333,14 +342,20 @@ msp_zonal_boxes <- function(io, paths) {
     ggplot2::scale_fill_identity() + ggplot2::scale_colour_identity() +
     ggplot2::coord_fixed(xlim = c(0, 92), ylim = c(0, 55.9), expand = FALSE, clip = "off") +
     ggplot2::theme_void(base_family = manuscript_panel_font)
-  # The female slice of the lobule above the male one, meeting at the central vein: the key to the four colours.
-  wedges <- list(
-    msp_lobule_wedge(15.95, 70.14, 53.7, 13.98, msp_wedge_colours("Ovaries"), boundary = c(.551, .424),
-      label_at = c(PC = .305, PP = .76), vein = c(5.32, 8.16)),
-    msp_lobule_wedge(15.95, 74.87, 53.7, 13.98, msp_wedge_colours("Testes"), towards = "down", boundary = c(.551, .362),
-      label_at = c(PC = .236, PP = .67), vein = c(5.32, 8.16)))
-  msp_panel(msp_page(276, 152, wedges, plot, c(26, 0, 247.58, 150.45)), list(pairs = nodes, representative_genes = genes),
-    msp_page_mm(276), msp_page_mm(152), "transparent")
+  # THE LOBULE CARTOON IS GONE, 28 December 2026. Until today a female slice of the lobule stood above a male
+  # one at the left of this page, meeting at the central vein, and carried the four PC / PP zone names that
+  # keyed the four network colours. James asked for it to be dropped and the rest of the panel moved left, and
+  # for no replacement zone labels: "they are in A just above and that should be obvious enough". Figure 6A
+  # stands directly over this panel on the same four sex-and-zone colours and names both zones on its own axes,
+  # so the key is read there. The drawing occupied the first 26 pt of the page; the networks now start where it
+  # did and the page is 26 pt narrower, which is the width Figure 6E grows into.
+  stopifnot("The networks of Figure 6D no longer start at the page's own left margin" = MSP_6D_REGION[1L] <= 2,
+    "Figure 6D's region no longer fits its page" =
+      MSP_6D_REGION[1L] + MSP_6D_REGION[3L] <= MSP_6D_PAGE[["width"]] &&
+      MSP_6D_REGION[2L] + MSP_6D_REGION[4L] <= MSP_6D_PAGE[["height"]])
+  msp_panel(msp_page(MSP_6D_PAGE[["width"]], MSP_6D_PAGE[["height"]], list(), plot, MSP_6D_REGION),
+    list(pairs = nodes, representative_genes = genes),
+    msp_page_mm(MSP_6D_PAGE[["width"]]), msp_page_mm(MSP_6D_PAGE[["height"]]), "transparent")
 }
 
 msp_zonal_heatmap <- function(panel, io, paths) {
