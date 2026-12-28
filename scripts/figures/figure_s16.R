@@ -99,7 +99,10 @@ s7_read_csb <- function(id) {
 s7g_raw <- s7_read_csb("csb335")
 s7g_meta <- read.csv(fcgl_path("oskar/For_James/20261024_RNASEQ_JC/data/coldata_JC_20261024.csv"))
 stopifnot(all(colnames(s7g_raw$counts) %in% s7g_meta$sample))
-s7g_fit <- s7_fit_limma(s7g_raw$counts, s7g_raw$gene_name, s7g_raw$condition, s7g_raw$block, control = "VO")
+# Cyp2c38 is force-kept here for the same reason as in cohort_panels_assays.R: the arms were
+# chosen from its network, so it must be in the fit even though filterByExpr would drop it.
+s7g_fit <- s7_fit_limma(s7g_raw$counts, s7g_raw$gene_name, s7g_raw$condition, s7g_raw$block,
+  control = "VO", keep_genes = "Cyp2c38")
 write.csv(s7g_fit$tab,
           fcgl_path("fcgl_paper/figure_source_data/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv"),
           row.names = FALSE)

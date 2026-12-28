@@ -147,7 +147,14 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
   if ("S11A" %in% panels) {
     rna <- assay_csb_counts(paths[["csb335"]], "CSB335", c("VO", "C16-Cer", "C18-Cer", "C22-Cer", "C24-Cer", "SM", "LPS"),
       paths[["csb335-metadata"]])
-    lipid_treatment <- assay_lipid_treatment_panel(assay_csb_fit(rna, "VO"))
+    # Cyp2c38 is held in the fit whether or not filterByExpr would keep it, as every other
+    # assay_csb_fit() call holds the genes its arm is about (see cohort_panels_sirna.R). The
+    # lipid arms were chosen FROM the Cyp2c38 network, so whether the applied ceramides move
+    # Cyp2c38 is the question the experiment exists to answer, and it cannot be answered by a
+    # gene that was filtered out. It sits near the floor in cultured hepatocytes (median 2.0
+    # counts over the 28 wells, AveExpr -3.47 log2 CPM), so it is a low-powered null, reported
+    # the way TableS19 reports the knockdown rounds rather than as a strong null.
+    lipid_treatment <- assay_lipid_treatment_panel(assay_csb_fit(rna, "VO", "Cyp2c38"))
     result$panels[["S11A"]] <- lipid_treatment$panel
     result$tables$TableS21_csb335_lipid_treatments_limma <- lipid_treatment$table
   }
