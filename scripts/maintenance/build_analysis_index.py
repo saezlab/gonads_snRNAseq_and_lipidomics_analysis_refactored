@@ -40,6 +40,10 @@ def anchor(reference):
 
 def label(reference):
     if reference.startswith("Fig"):
+        # A continuation page is not a panel letter, and must not read as one in a reference list.
+        panel, _, suffix = reference.removeprefix("Fig").partition("_")
+        if suffix and suffix != "connectors":
+            return f"Figure {panel} (continued)"
         return "Figure " + reference.removeprefix("Fig")
     return "Table " + reference.removeprefix("Table")
 
@@ -86,6 +90,21 @@ def check_panel_shelf(recorded):
         sorted(linked ^ recorded))
 
 
+def continuation_panels(spec, panels):
+    """The second page of a panel that does not fit on one.
+
+    Declared in the index spec rather than inferred, so that a stray file cannot invent one. The
+    name is the panel's own reference and a suffix, which keeps the pair together wherever
+    references are sorted, and ties the page to a letter that must itself exist.
+    """
+    declared = set(spec.get("continuation_panels", []))
+    for reference in sorted(declared):
+        parent, _, suffix = reference.partition("_")
+        assert suffix and parent in panels, (
+            "A continuation page must be named after a panel that exists", reference)
+    return declared
+
+
 def check_main_figure_layout(spec, inventory):
     """Check the measured main-figure layout: every panel once, on the artboard, at 100%."""
     ledger = f"{CANON}/{MAIN_LAYOUT}"
@@ -94,6 +113,9 @@ def check_main_figure_layout(spec, inventory):
     expected = {f"Fig{figure}{letter}" for figure, letters in spec["figures"].items()
                 if not figure.startswith("S") for letter in letters}
     expected |= {f"Fig{figure}_connectors" for figure in "1245"}
+    # A panel too tall for one page is laid out as two: the letter goes on the first, and the
+    # second is a continuation page, which carries no letter of its own and names no new panel.
+    expected |= continuation_panels(spec, expected)
     seen = set()
     with (ROOT / ledger).open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
@@ -119,6 +141,11 @@ def check_canonical_panels(spec, inventory):
     entries = {ref: entry for entry in spec["entries"] for ref in entry["refs"]}
     stems = {f"Fig{figure}{letter}": f"Figure{figure}/Figure{figure}{letter}"
              for figure, letters in spec["figures"].items() for letter in letters}
+    # A continuation page sits on the shelf beside the panel it continues, under the same name and
+    # the suffix that distinguishes it, so the two cannot be separated by a rename of either.
+    for reference in continuation_panels(spec, set(stems)):
+        parent, _, suffix = reference.partition("_")
+        stems[reference] = f"{stems[parent]}_{suffix}"
     ledger = f"{CANON}/panel_manifest.csv"
     recorded = set()
     panels = {}
@@ -188,6 +215,7 @@ def build_manuscript_index(workflows, current_root, inventory=None):
     )
 
     expected = {f"Fig{num}{letter}" for num, letters in spec["figures"].items() for letter in letters}
+    expected |= continuation_panels(spec, expected)
     expected.update(f"TableS{num}" for num in range(1, spec["table_count"] + 1))
     components = set()
     for entry in spec["entries"]:

@@ -28,6 +28,9 @@
     "S18": "ABCDE",
     "S19": "ABCDEFG"
   },
+  "continuation_panels": [
+    "Fig5D_images"
+  ],
   "table_count": 33,
   "sections": [
     {
@@ -4383,7 +4386,7 @@
         "04",
         "05"
       ],
-      "role": "Xenium tables rebuilt from the public BioImage Archive deposit S-BIAD3448 and checked against the retained assay exports. The tissue images (Figures 2G, 5E, 5F, S13C, S13D, S17C) are Xenium Explorer exports placed by script."
+      "role": "Xenium tables rebuilt from the public BioImage Archive deposit S-BIAD3448 and checked against the retained assay exports. The tissue images (Figures 2G, 5D, S13C, S13D, S13E, S17C) are Xenium Explorer exports placed by script."
     },
     {
       "workflows": [
@@ -4727,23 +4730,23 @@
       "07c": "138aa1aea86b405e9eaeac474ee40978e10d36f3d0f22ce98fc02596539c85c2",
       "08": "0c41fb7939bdee1b4085183bf14aff984a7c8ec99272e15276ebfbe439bf9237",
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
-      "10": "8f77caed9f58a22954238228f4fd3f26ce69e59391db0f53819a171d280e7d41",
+      "10": "b8863a950b2b6c2824ab8c3a8b5651b2f20934d761f1a7b38be3b14562309c99",
       "11": "10393292c3fc4edb932b2b3e90e6857f38d50d222a4fa9ea9e3067fd934dc6ae",
       "12": "5311c38479bf24ee5e26246da4b8b48b900e13e635337a2b53338cba6040d65b",
       "14": "56909e01997fca175909de46b6d7c80567fde53efac046827407f00fbebfe18d",
-      "15": "c3e14472729843066285c3d6da65524e3c9da9030e85c71726697abf103b1c82",
-      "16": "ce88283f655ae78e1c426360614f714d1a693c4312aa79a35599e932580226d4",
+      "15": "e62e9d79996502b4ceb60d160ebfd8e55c887f1f9f027092854ed63b62bceb17",
+      "16": "2cf256c82bf5079bacbc20e38b6c0534a766a763908c04484739028ec84b05ba",
       "17": "4ceb172fea737ffdeee7cf782063496eee6c35f3f2e8f688d0f4885bdbc2b321",
       "18": "82862e2b0ad125f291f1b99b5e7eeae769bab15aaba686c9ac34a35c91fcd1ad",
-      "19": "5eb99dbafad57397f8c803d99b3d10585e1052a926f70ce14959f4d7a59eb486",
+      "19": "6e78f7fe51df5cdcc17470bbd887bde58ca7dc5704ced78a4eac8f9a77389e3f",
       "23": "3622f27ec4f299124c82aa9574a71cf2ec2c1c94e0ac02bcbb7b93b7a55aa02b",
-      "24": "3242067a97695e921c2e9b47f76223c6777e184f617e20c466c24039f4df51dc",
+      "24": "3a08b69aa8dc2967c317d5a0eee1c4e08e35ada103fe9aaa382afbf250e4c97c",
       "25": "3232628295c3ee76d5d3d802e4ad6c7859c21879c3ae78c14e37d407e26ab708",
       "26": "467ba2d18dfc3aef2fcc6459d1cd2f90cc5e39443076cb5166d970e66a967bf4",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "4252085c5818b0675482b7bcfc11f0451a1d17bb4ffd7f85ab182b100992b2a3",
       "29": "a78bb21b8a3ba1da8b445516c991d8a12936d9fa7bd97be304d5aac4ea927e03",
-      "30": "7d081374f0c31836275f74cf2685ee69b789f2c8681c65e4ba985e409a9c0d17",
+      "30": "ec460b3525dadeffb24110f63be741f338cbe95e799f9f199affbb995110f9de",
       "31": "4aaad50ef2125ad52827755c67c493290aedf4474fe1485384e44d4ffe674aee",
       "32": "7e64b8f80cde1d67393af78c04487c30b41fd7113aafad400c5b53f1b9c9f82b",
       "33": "80d6a4d59ca065236b34678def435310e713cd6f33e4fbb71c89fd46ec0c9a46",
@@ -4757,7 +4760,7 @@
       "39b": "779fa76dae88fe54904577c301e1bfa1ee6742c6fa5abacd38ff6cfa48f563bc",
       "40": "71f14d743bba552e4e4d8be509273f52c99703950d15ce1198902c65902fee8b",
       "41": "855d1f0bf28251d56b33a30e2459e9ab6d649041e5b15d265be81beaaef2aed9",
-      "42": "bb9d5ebece746ec4e1c06a1b37931d768051b9a7549efa08cfcb379cd4ff5a15",
+      "42": "902f8c1946abb30910be3ce4a6a9fe54657dc9b43d41c3f362bc265cd5da4821",
       "43": "efff266c7e4a5cb013090d9e4a8bf0198fd01e5c52b62e2e5f09a28eec0f99f6",
       "44": "9b96d7eaee4570949a8197e037fb4f7a2c11d6fcc27300a82a5856c338e55002",
       "45": "244fe54feba569e7c5b0ac958e076c8841fc561afe6c5a556bb29de9a0d43fc9",
@@ -4777,12 +4780,12 @@
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "ccc4f324b8845460d11d3a0df345a3ebdef4f79fe8fce041b1a514e5f5d2ffd7",
-      "enzyme_knockdown_arm_grid": "0041857e99d42b896983cf40c2bc0ee4aae9d0af7e7d7559d12b4b826188db41",
+      "enzyme_knockdown_arm_grid": "0b50277fa761804a6ffe372ff5258364218eb42617f86e31c4f80a483f220fbf",
       "enzyme_knockdown_class_survey": "523ebcff478fc56a098cbc5e89dfa832ee1232339bb6404f1e6a410fb1fe4934",
-      "enzyme_knockdown_design_schematic": "0246c1459f84a259af1137be507966fdb1e750fa33e3ec816f4943849848ab9f",
+      "enzyme_knockdown_design_schematic": "a27e86b31c7ff102d8552f5b1e66766411c0e6ba51b8ec99872ed6f4e045a824",
       "enzyme_panel_zonation": "15cb589144503b044063dea0cca3f8b90592f6b8d4f48c2d930d14113c083d0f",
-      "saved_manuscript_panels": "9ef04fb7b576e2175c02664181d26a90c9d5810e3602d1f6622cf900ed72ab45",
-      "spatial_sorting_design_schematic": "8e8fb39a6b596bf403c013f78c771c3378083091fe518f4aeacdfe4099c10cf0",
+      "saved_manuscript_panels": "3078f302ab12b6c041da738c940e1fe63b2ce2f70b255b6f86806ad5876124f4",
+      "spatial_sorting_design_schematic": "456b848499fc799c9f246a6d21db286da29902c9475cd9ff460fff85be6affa8",
       "sphingolipid_chain_length_panels": "cbc7514661304972ab300c13ae65a5347c8e17b57dba3732671d633d1844d9ae"
     },
     "shared_directories": {
@@ -4795,19 +4798,19 @@
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
       "scripts/config": "c2bdd03e4204308cebbfe202e1ddf6ec34e4a69ad7aa5915872291ca32753508",
       "scripts/core": "667ce057a5b4d3d11ab4555fc58bd88308a73fd9f205ac786966ed48bb05d7d0",
-      "scripts/core/maldi_msi": "1a2c1d1c10f6a3e748b6379cd2882f01c6a8b6e3184c60ba9d8c250cfc1ee87d",
+      "scripts/core/maldi_msi": "5c1dd3390fbece5a17819d2c835b104ab75a4c88b4320c62f1c3f517ba964871",
       "scripts/core/sorted_hepatocytes": "f4f71b32a98f4d2d470f951f493b8b38c1ae573723488380f8ed9d7dd3f4a35a",
       "scripts/figures": "541d75158d07d9609984b807f47c151071cf562b6cf2e448ae80a2fed698973b",
       "scripts/figures/assemble": "9b80c26838cce7554ee11d5e6e49f557a185115af473d16b5816884be97cf237",
-      "scripts/maintenance": "94d8f3b706dc9e02699b3a9b5ea5032ddeb3c9752e25eaa466c1a0bf92bbba8d",
+      "scripts/maintenance": "f3f1b3df7c5311cbe9c2db7070d1375c248cf4af7df9ccd6b75b29a8c88ec319",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "62ec6fd3bded8bec4cb4364207502d4686eb0114f0e523d211d9f33df373792f",
+      "scripts/reports": "c9d9c1e6b2b672e1f6a2b42d7e8afa7012e6f184def698ae7aa056fcc7f10a2a",
       "scripts/runners": "2b86b7a1ad950350a50da3b22f69e6a38b44ff3f63b6b6b43858e8ad40971d9d",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "614ca7a275dcadef53c5b0587e388385b202070fa9715fa94f1c042ab359ca45"
+      "tests": "7a77fee3de91a562d193018f1182137f60f15cdd52f6e194045df1f23962d2c2"
     }
   }
 }

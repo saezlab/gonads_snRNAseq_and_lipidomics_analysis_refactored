@@ -20,7 +20,7 @@ python3 scripts/reports/assemble_main_figures.py
 | [Figure 2](Figure2.pdf) | ABCDEFGHIJK | yes | 612 × 792 |
 | [Figure 3](Figure3.pdf) | ABCDEF | — | 612 × 792 |
 | [Figure 4](Figure4.pdf) | ABCDEFGHIJKL | yes | 612 × 792 |
-| [Figure 5](Figure5.pdf) | ABCDEFGHIJ | yes | 612 × 792 |
+| [Figure 5](Figure5.pdf) | ABCDEFGHI | yes | 612 × 792 |
 | [Figure 6](Figure6.pdf) | ACBDEFGHIJ | — | 612 × 792 |
 | [Figure 7](Figure7.pdf) | ABCDEFGHIJKLM | — | 612 × 792 |
 
@@ -33,7 +33,6 @@ the assembly below is already the repository's version.
 | --- | --- | --- |
 | 2G | 256.6, 375.0 | 334.2 × 176.3 |
 | 4D | 34.0, 232.0 | 157.0 × 92.0 |
-| 5G | 423.0, 264.8 | 168.2 × 166.1 |
 
 ## Links the artwork does not place at 100%
 
