@@ -392,10 +392,19 @@ sclp_panels <- function(output, supp_output) {
   ## that argument weaker rather than stronger, so the ring layer and the fill scale that served
   ## only it are gone.
   sb <- ep_points[ep_points$sex_biased, ]
+  ## 28 December 2026: the gonadectomy axis reads **sham - GDX**, as Figure 1C and Figure S1D
+  ## already do, so the relationship is drawn as the positive one it is - r = +0.86 where the
+  ## panel used to print -0.86. Only the sign of the axis changes: every gene keeps its distance
+  ## from zero, the fit keeps its slope magnitude, and the names keep their neighbours. Negated
+  ## here, before `named` is cut from `sb`, so the two can never disagree.
+  sb$gdx_t <- -sb$gdx_t
   named <- sb[sb$gene %in% B_NAMED, ]
   named$face <- face_of(named$gene)
   stopifnot(all(FOLLOWED %in% named$gene))
   r <- stats::cor.test(sb$sex_t, sb$gdx_t, method = "pearson")
+  ## The flip is only a sign: a negative r here would mean the axis had been flipped twice, or not
+  ## at all, and the panel would again say the opposite of Figures 1C and S1D.
+  stopifnot("Figure 3B's gonadectomy axis no longer reads sham minus GDX" = r$estimate > 0)
   ## The p value is set as the Results text sets it, which is how Figure 3G sets its four
   ## (James, 28 December 2026: "show the pvalues with the same format as in the results text").
   ## One figure carries one convention, so this subtitle follows even though the request named 3F.
@@ -412,7 +421,7 @@ sclp_panels <- function(output, supp_output) {
       expand = ggplot2::expansion(mult = .17), labels = msp_minus) +
     ggplot2::scale_y_continuous(n.breaks = 5, expand = ggplot2::expansion(mult = .17), labels = msp_minus) +
     ggplot2::labs(x = "**Hepatocyte** gonadal sex bias t<br>(male \u2212 female)",
-      y = "**Male gonadectomy** t (GDX \u2212 sham)", subtitle = subtitle_C) +
+      y = "**Male gonadectomy** t (sham \u2212 GDX)", subtitle = subtitle_C) +
     msp_theme(8) + msp_markdown_titles(c("x", "y")) +
     ## 7 pt, as the enzyme survey's subtitle and as every other statistic printed inside these panels.
     ggplot2::theme(plot.subtitle = ggtext::element_markdown(size = 7, hjust = .5))
