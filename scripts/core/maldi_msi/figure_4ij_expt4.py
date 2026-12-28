@@ -59,8 +59,14 @@ import matplotlib.patheffects as patheffects
 
 NPZ, OUT = sys.argv[1:3]
 COLOURS = {"Female": ("#bf2e2e", "#ff6969"), "Male": ("#205cbc", "#7ba7ff")}   # pericentral, periportal (Figure 5)
-SYMBOL = {"Female": "\u2640", "Male": "\u2642"}
-SYMBOL_STROKE_PT = 0.26
+# The two gene names that labelled the FISH tiles and the sex symbols that labelled the rows BOTH went on
+# 28 December 2026, at James's request, and ONE label replaces them: each row is keyed by its own two
+# sex-by-zone colours, written as coloured words. They are the four colours of ZONATION_GONAD_COLORS_FULL in
+# scripts/config/plotting_themes.R, which Figure 5A already uses and which the zonation plot beside this panel
+# now uses too, so the whole of Figure 5 reads off one key. They are also exactly the colours the FISH tiles
+# are drawn in, so the key says what the tile shows without a word of it sitting on the tissue.
+ROW_KEY = {"Female": (("F PC", "#bf2e2e"), ("F PP", "#ff6969")),
+           "Male": (("M PC", "#205cbc"), ("M PP", "#7ba7ff"))}
 MZ = {"CerP 40:1;O2": "700.56", "SM 40:1;O2": "771.64", "PI 36:2": "861.55", "PI 40:6": "909.55"}
 PANELS = {"Figure5H": ["CerP 40:1;O2", "SM 40:1;O2"], "Figure5I": ["PI 36:2", "PI 40:6"]}
 # As in the legend. SEX-INVERTED, not SEX-DEPENDENT: James, 28 December 2026. PI 40:6 is pericentral in females and
@@ -74,20 +80,20 @@ CAPTION = {"Figure5H": "SEX AND ZONATION BIAS", "Figure5I": "SEX-INVERTED ZONATI
 # from 470.41 pt (where this panel's ink has started since 28 December 2026) to 738.66 pt (where Figure 5F, 5G
 # and this panel all end, and where the outer box is measured), which is 268.25 pt for two panels and the gap
 # between them. With a 10 pt gap each panel gets 129.13 pt of ink, and the chain below spends it as
-#   5.01 heading cap + 7.70 leading + 2.50 + 2 x TILE_PT + GAP_PT + 3.00 + 6.44 caption cap = 129.13,
+#   5.01 heading cap + 2.50 + 2 x TILE_PT + GAP_PT + 3.00 + 6.44 caption cap = 129.13,
 # which is what sets TILE_PT. Changing any line of that chain changes the tile.
-PAGE_W, PAGE_H = 169.22, 134.0       # points
-LEFT_PT = 11.0                       # the sex-symbol column, left of the tiles
-TILE_PT = 50.74                      # one square tile
+PAGE_W, PAGE_H = 191.77, 134.0       # points
+LEFT_PT = 22.0                       # the zone-key column, left of the tiles
+TILE_PT = 54.59                      # one square tile
 GAP_PT = 3.0                         # between tiles, the same across and down
-HEAD_BASELINE_PT = (7.0, 14.7)       # the two heading lines, baselines from the page top
-TILES_TOP_PT = 17.2                  # top of the first tile row, from the page top
+HEAD_BASELINE_PT = 7.0               # the ion heading, baseline from the page top
+TILES_TOP_PT = 9.5                   # top of the first tile row, from the page top
 CAPTION_BASELINE_PT = 131.12         # the caption's baseline, from the page top
+ROW_LEADING_PT = 7.7                 # between the two lines of a row's zone key
 # 7 pt is the paper's floor for in-panel type (MSP_TEXT_PT in scripts/reports/manuscript_panel_io.R) and 9 pt the
-# ceiling. The headings, the gene labels and the m/z lines are at the floor; the caption and the sex symbols at
-# the ceiling. Nothing here may go below 7 pt: a label that does not fit is wrapped or shortened instead.
+# ceiling. The headings and the zone keys are at the floor; the caption at the ceiling. Nothing here may go below
+# 7 pt: a label that does not fit is wrapped or shortened instead.
 LABEL_PT, CAPTION_PT = 7, 9
-HEAD_LEADING_PT = HEAD_BASELINE_PT[1] - HEAD_BASELINE_PT[0]
 LIPID_QUANTILE, FISH_QUANTILE, GAMMA, CYP2E1_BRIGHTNESS, BAR_UM = 99.5, 90, 0.45, 0.65, 500
 plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans"], "font.size": LABEL_PT, "pdf.fonttype": 42})
 
@@ -168,28 +174,28 @@ def page_text(fig, x, baseline, label, size, **kwargs):
     return fig.text(x / PAGE_W, 1 - baseline / PAGE_H, label, fontsize=size, **kwargs)
 
 
-def check_labels_fit(fig, axes, headings):
+def check_labels_fit(fig, axes, headings, keys):
     """The grid above is absolute page points, so the type has to fit inside it.
 
-    A longer lipid name, another m/z or a larger LABEL_PT fails here instead of printing over a tile, off the
-    edge of the page or into its neighbour. Measured on the renderer, so it is the real set text.
+    A longer lipid name, a longer zone key or a larger LABEL_PT fails here instead of printing over a tile, off
+    the edge of the page or into its neighbour. Measured on the renderer, so it is the real set text.
     """
     fig.draw_without_rendering()
     renderer = fig.canvas.get_renderer()
-    for row in axes:
-        for ax in row:
-            tile = ax.get_window_extent()
-            for text in ax.texts:                   # the two gene labels on a FISH tile
-                box = text.get_window_extent(renderer)
-                assert tile.x0 <= box.x0 and box.x1 <= tile.x1 and tile.y0 <= box.y0 and box.y1 <= tile.y1, \
-                    f"{text.get_text()!r} runs over its tile at {LABEL_PT} pt"
-    for column, texts in enumerate(headings):       # each heading line, inside its own tile column
-        left = axes[0][column].get_window_extent().x0
-        right = axes[0][column].get_window_extent().x1
+    for column, text in enumerate(headings):        # each heading, inside its own tile column
+        tile = axes[0][column].get_window_extent()
+        box = text.get_window_extent(renderer)
+        assert tile.x0 - 1e-6 <= box.x0 and box.x1 <= tile.x1 + 1e-6, \
+            f"the heading {text.get_text()!r} runs outside its column at {LABEL_PT} pt"
+    left = axes[0][0].get_window_extent().x0       # the zone keys, inside the left column and on their row
+    for row, texts in enumerate(keys):
+        tile = axes[row][0].get_window_extent()
         for text in texts:
             box = text.get_window_extent(renderer)
-            assert left - 1e-6 <= box.x0 and box.x1 <= right + 1e-6, \
-                f"the heading {text.get_text()!r} runs outside its column at {LABEL_PT} pt"
+            assert box.x0 >= 0 and box.x1 <= left + 1e-6, \
+                f"the zone key {text.get_text()!r} runs off the page or into the tiles at {LABEL_PT} pt"
+            assert tile.y0 - 1e-6 <= box.y0 and box.y1 <= tile.y1 + 1e-6, \
+                f"the zone key {text.get_text()!r} runs past its row at {LABEL_PT} pt"
     caption, bottom = fig.texts[0].get_window_extent(renderer), axes[-1][0].get_window_extent()
     assert 0 <= caption.x0 and caption.x1 <= fig.bbox.x1 and caption.y0 >= 0 and caption.y1 <= bottom.y0, \
         f"the caption runs off the page or into the tiles at {CAPTION_PT} pt"
@@ -215,27 +221,24 @@ for panel, lipids in PANELS.items():
     headings = []
     for j, column in enumerate(columns):
         centre = LEFT_PT + j * (TILE_PT + GAP_PT) + TILE_PT / 2
-        lines = ["RNA FISH", ""] if column == "FISH" else [column, f"m/z {MZ[column]}"]
-        headings.append([page_text(fig, centre, HEAD_BASELINE_PT[k], line, LABEL_PT, ha="center", va="baseline")
-                         for k, line in enumerate(lines) if line])
+        # The m/z lines went on 28 December 2026 at James's request; the masses are in the legend and in
+        # source_data/Figure4IJ_display.csv, and dropping them is what buys the heading row back to one line.
+        label = "RNA FISH" if column == "FISH" else column
+        headings.append(page_text(fig, centre, HEAD_BASELINE_PT, label, LABEL_PT, ha="center", va="baseline"))
+    keys = []
     for i, (core, sex) in enumerate(zip(cores, sexes)):
-        # The sex symbol is the row label now, upright in the left column, vertically centred on its row.
-        page_text(fig, LEFT_PT / 2, TILES_TOP_PT + i * (TILE_PT + GAP_PT) + TILE_PT / 2 + 0.358 * CAPTION_PT,
-                  SYMBOL[sex], CAPTION_PT, ha="center", va="baseline", color=COLOURS[sex][0],
-                  path_effects=[patheffects.withStroke(linewidth=SYMBOL_STROKE_PT, foreground=COLOURS[sex][0])])
+        # The row label is the row's own two sex-by-zone colours, written as coloured words: it replaces both
+        # the sex symbol that labelled the row and the two gene names that sat on the FISH tile.
+        middle = TILES_TOP_PT + i * (TILE_PT + GAP_PT) + TILE_PT / 2
+        keys.append([page_text(fig, LEFT_PT - 2.0, middle + (k - 0.5) * ROW_LEADING_PT + 0.358 * LABEL_PT,
+                               label, LABEL_PT, ha="right", va="baseline", color=colour)
+                     for k, (label, colour) in enumerate(ROW_KEY[sex])])
         for j, column in enumerate(columns):
             ax = axes[i][j]
             if column == "FISH":
                 tile = fish_tile(core, sex)
                 ax.imshow(tile, interpolation="none")
                 scale_bar(ax, tile.shape[0], pixel_um / up, "white")
-                # The two gene names are a colour key, and the key cannot go in the column heading because the
-                # colours are the sex's. They sat at the top left and the top right of the 71.58 pt tile; on a
-                # 50.74 pt tile at the 7 pt floor they would meet in the middle, so they are STACKED at the top
-                # left instead, one leading apart. Shrinking them was not an option.
-                for k, (gene, colour) in enumerate((("Cyp2e1", COLOURS[sex][0]), ("Cyp2f2", COLOURS[sex][1]))):
-                    ax.text(0.03, 1 - (0.02 + k * HEAD_LEADING_PT / TILE_PT), gene, color=colour,
-                            transform=ax.transAxes, va="top", ha="left", fontsize=LABEL_PT, fontstyle="italic")
             else:
                 tile = lipid_tile(core, column)
                 ax.imshow(tile, cmap="gray", vmin=0, vmax=1, interpolation="none")
@@ -252,13 +255,14 @@ for panel, lipids in PANELS.items():
                             display_high="; ".join(f"{k} {v[1]:.6g}" for k, v in limits.items()) if limits else f"{lipid_limits[column]:.6g}",
                             display_gamma=f"{GAMMA:g}" if limits else "1",
                             channel_brightness=f"Cyp2e1 {CYP2E1_BRIGHTNESS:g}; Cyp2f2 1" if limits else "1",
+                            mz=MZ.get(column, ""),
                             square_origin_row=int(d[f"origin_{core}"][0]), square_origin_column=int(d[f"origin_{core}"][1]),
                             square_maldi_pixels=int(d["square"]),
                             crop_origin_row=origin[0], crop_origin_column=origin[1], crop_maldi_pixels=CROP_SIDE_PX,
                             image_pixels=tile.shape[0],
                             um_per_image_pixel=pixel_um / up if column == "FISH" else pixel_um,
                             tile_pt=TILE_PT, um_per_pt=CROP_SIDE_PX * pixel_um / TILE_PT))
-    check_labels_fit(fig, axes, headings)
+    check_labels_fit(fig, axes, headings, keys)
     fig.savefig(os.path.join(OUT, "panels", f"{panel}.pdf"), transparent=True)   # never hides the panel letter
     plt.close(fig)
     print("wrote", panel)
