@@ -17,6 +17,31 @@
 #               constants are still in scripts/reports/spatial_sorting_design_schematic.R and are
 #               sourced here, so the two can never draw different cells, beads, tubes or magnets.
 #
+# THE TWO ROWS WERE JOINED THE SAME EVENING, and that is what the panel now says. James: "put a
+# single arrow going from PC+PP to Lipidomics and RNAseq, then another single arrow going from them
+# to PC lipids and PP lipids above... move that top row to the right a little bit so the arrow going
+# up is straight vertical". So PC lipids and PP lipids are the read-outs of BOTH assays: the sorting
+# chain ends on Lipidomics and RNA-seq, and a riser carries those straight up to the two lipid
+# read-outs that the MALDI chain already ends on. The MALDI row moved right by FIG5E_MALDI_DX so
+# that the two read-out columns share one x and the riser is vertical.
+#
+# THE FORK OUT OF THE FRACTIONS IS ONE ARROW NOW, and the note that defended two is withdrawn rather
+# than contradicted. It read "that fork is the result of the experiment and one arrow would read as
+# a split". It would not: both fractions go to both read-outs, which is what the sorted cohort did,
+# and two arrows each ending on one word say the opposite of that.
+#
+# ONE CARTOON THROUGHOUT THE BOTTOM ROW. James: "use the same hepatocyte cartoon throughout the
+# bottom row instead of the grey and black hexagons... the green dots are the distinguishing feature
+# between PC and PP". Until then the row said pericentral and periportal by SHADE - grey25 against
+# grey62, the paper-wide "pericentral dark, periportal light" convention - and asserted that ordering
+# by measured luminance. Every cell of the row is now drawn in the colours of the cartoon the
+# isolation stage places (SSD_CELL_FILL and SSD_CELL_NUCLEUS, measured from the PNG), and only the
+# beads say which cells the magnet held. That is truer to the experiment, because only the
+# periportal cells carry beads. IT ALSO MEANS THE LEGEND MUST SAY SO: every other panel of the paper
+# still uses dark against light for the two zones, so a reader who is not told will take the two
+# fraction cartoons for the two zones by shade and find them identical. The luminance assertion is
+# replaced below by one that the beads read on the cartoon and one that the cartoon is the PNG's.
+#
 # The heading over the panel is SPATIAL LIPIDOMICS, which replaces MALDI-MS IMAGING on the Figure 5
 # connector page: one cartoon covers both assays, so the heading must stop naming only one. It is not
 # drawn here - it is a connector, not a panel, and figure_connectors.R sets it with XENIUM.
@@ -37,8 +62,8 @@
 #       antibody and its bead are now ON a cell inside the tube, where the magnet holds it, so the
 #       step is still drawn and still says that only the periportal cells carry beads; it is one
 #       stage rather than two.
-#   the fork out of the magnet keeps BOTH arms, because that fork is the result of the experiment and
-#       one arrow would read as a split.
+#   the fork out of the fractions - two arrows until the evening of 28 December 2026, one since;
+#       see "THE FORK OUT OF THE FRACTIONS IS ONE ARROW NOW" above.
 # Four strings are left in the bottom row and four in the top. The isolation step is named in the
 # LEGEND, as it had to be when the perfusion unit went: three freshly isolated cells do not say where
 # they came from.
@@ -83,7 +108,18 @@ source("scripts/reports/spatial_sorting_design_schematic.R")
 
 # The page hugs the drawing, as every design schematic in this paper does: the ink runs x 1.80 to
 # 154.07 and y 3.55 to 72.50, measured with gs -sDEVICE=bbox on the rendered page.
-FIG5E_PAGE <- c(width = 156, height = 74)
+FIG5E_PAGE <- c(width = 156, height = 94)
+# How far the sorting row stands below where it stood in the 74 pt page. The height came from Figure
+# 5F moving down its share of the F-G gap and from the panel taking the white above it, which James
+# asked for on 28 December 2026 ("5f: move the letter F down a bit to give E more space"); the whole
+# of it is spent on the gap between the two rows, where the riser arrow now runs. Nothing in either
+# row is scaled: the sorting row's own geometry is the geometry it had, moved down as one piece.
+FIG5E_SORTING_DY <- 22
+# How far the MALDI row stands right of where it stood. James: "move that top row to the right a
+# little bit so the arrow going up is straight vertical". The riser leaves the sorting read-outs at
+# x 121 and has to end on the lipid read-outs above them, which were set at x 112; 9 pt is the
+# difference and the whole row moves by it, so the chain keeps its own spacing.
+FIG5E_MALDI_DX <- 9
 FIG5E_TEXT_PT <- 7              # every label in the panel; the paper's floor
 FIG5E_RULE_PT <- .4             # slide rule and outline, and the MALDI chain's arrows
 FIG5E_HEAD_PT <- 3.99           # arrowhead side, from the head corners in FCGL_Fig4.ai
@@ -93,7 +129,7 @@ FIG5E_DESCENDER <- .212
 # The slide, laid on its side: the frosted label band at the left, the clear body to its right. The
 # proportions are the artwork's own - a 12.642 x 34.547 pt slide whose frosted band is 9.646 of the
 # 34.547, that is 27.9% of the length - at the length this page gives it.
-FIG5E_SLIDE <- c(left = 2, top = 2, length = 42, thickness = 14)
+FIG5E_SLIDE <- c(left = 2 + FIG5E_MALDI_DX, top = 2, length = 42, thickness = 14)
 FIG5E_FROST_SHARE <- 9.646 / 34.547
 FIG5E_SLIDE_EDGE <- "#808c9b"
 FIG5E_SLIDE_FROST <- "#b0bac8"
@@ -101,15 +137,20 @@ FIG5E_SLIDE_BODY <- "#d0d6df"
 # Three cores across and two down, female above male, which is the order Figure 5H and 5I read in
 # since their landscape rebuild. The artwork set them two across and three down with the male column
 # on the left; the grid turns with the slide and the order follows the rest of the figure.
-FIG5E_CORE_X <- c(21, 29, 37)
+FIG5E_CORE_X <- c(21, 29, 37) + FIG5E_MALDI_DX
 FIG5E_CORE_Y <- c(female = 6.3, male = 11.7)
 FIG5E_CORE_R <- 1.9
 
 # The MALDI chain: three arrows on one baseline, the two machines between them, and the read-outs.
-FIG5E_ARROWS <- data.frame(x = c(47, 72, 99.5), xend = c(57, 82, 109.5), y = 9, yend = 9)
-FIG5E_STEPS <- data.frame(label = c("lipids", "RNA"), x = c(64.37, 90.82), baseline = 24,
-  stringsAsFactors = FALSE)
-FIG5E_READOUT_X <- 112
+FIG5E_ARROWS <- data.frame(x = c(47, 72, 99.5) + FIG5E_MALDI_DX,
+  xend = c(57, 82, 109.5) + FIG5E_MALDI_DX, y = 9, yend = 9)
+FIG5E_STEPS <- data.frame(label = c("lipids", "RNA"), x = c(64.37, 90.82) + FIG5E_MALDI_DX,
+  baseline = 24, stringsAsFactors = FALSE)
+# PC lipids and PP lipids are the read-outs of BOTH chains since 28 December 2026: the sorting row
+# below ends on Lipidomics and RNA-seq, and a riser carries those up to these two words, which is
+# what makes the panel one experiment in two parts rather than two stacked cartoons. The x is the
+# sorting row's own read-out x, so that the riser is vertical.
+FIG5E_READOUT_X <- 121
 FIG5E_READOUT_Y <- c(7, 15)
 
 # The two machines, each under the word that names it. The aspect ratio of each is the file's own and
@@ -120,40 +161,53 @@ FIG5E_PICTURES <- data.frame(
   step = c("lipids", "RNA"),
   file = c("data/artwork/instruments/fig4g_maldi_source.png",
     "data/RNA_FISH/gdx_csb177/artwork/slide_scanner.png"),
-  x = c(60, 84.5), y = c(1.5, 2.5), width = c(8.74, 12.64), height = c(15.5, 13.5),
-  stringsAsFactors = FALSE)
+  x = c(60, 84.5) + FIG5E_MALDI_DX, y = c(1.5, 2.5), width = c(8.74, 12.64),
+  height = c(15.5, 13.5), stringsAsFactors = FALSE)
 
 # The sorting chain. Each stage has its own band so that a change to one does not push another off
 # the page, and the bands are checked against the page and against each other below.
 FIG5E_SORTING <- list(
   # The isolation: Figure 4D's cluster of three cartoon hepatocytes, at 4D's own size and offsets.
-  isolation = c(x = 3, y = 38),
-  label_hepatocytes = c(x = 2, baseline = 69),
-  arrow1 = c(x = 31, y = 47, xend = 41, yend = 47),
+  isolation = c(x = 3, y = 38 + FIG5E_SORTING_DY),
+  label_hepatocytes = c(x = 2, baseline = 69 + FIG5E_SORTING_DY),
+  arrow1 = c(x = 31, y = 47 + FIG5E_SORTING_DY, xend = 41, yend = 47 + FIG5E_SORTING_DY),
   # The magnet step: the tube, the cells in it, the antibody on one bead-bound cell, and the magnet
   # at the tube's right-hand wall. It writes one word, the antigen the sort is run on.
-  tube = c(tube_left = 46, tube_right = 66, tube_top = 37, tube_shoulder = 51.5),
-  magnet = c(magnet_x = 71.5, magnet_y = 50, magnet_outer = 7, magnet_inner = 4, magnet_arm = 2.6),
-  label_antigen = c(x = 70, baseline = 69),
-  arrow2 = c(x = 81, y = 50, xend = 91, yend = 50),
+  tube = c(tube_left = 46, tube_right = 66, tube_top = 37 + FIG5E_SORTING_DY,
+    tube_shoulder = 51.5 + FIG5E_SORTING_DY),
+  magnet = c(magnet_x = 71.5, magnet_y = 50 + FIG5E_SORTING_DY, magnet_outer = 7,
+    magnet_inner = 4, magnet_arm = 2.6),
+  label_antigen = c(x = 70, baseline = 69 + FIG5E_SORTING_DY),
+  arrow2 = c(x = 81, y = 50 + FIG5E_SORTING_DY, xend = 91, yend = 50 + FIG5E_SORTING_DY),
   # The two fractions, stacked because this page is wide and shallow: pericentral above, periportal
   # below, the periportal one still carrying its beads.
-  fractions = c(x = 99.5, pc_y = 43.5, pp_y = 58.5, radius = 5.5),
-  # Both fractions are measured, so two arrows leave the step and converge on the read-outs, one
-  # ending on the middle of each word.
-  arrow3 = c(x = 107, y = 43.5, xend = 118, yend = 47),
-  arrow4 = c(x = 107, y = 58.5, xend = 118, yend = 56),
-  readout = c(x = 121, baseline1 = 49.5, baseline2 = 58.5))
+  fractions = c(x = 99.5, pc_y = 43.5 + FIG5E_SORTING_DY, pp_y = 58.5 + FIG5E_SORTING_DY,
+    radius = 5.5),
+  # ONE ARROW, from the two fractions to the two read-outs (James, 28 December 2026: "put a single
+  # arrow going from PC+PP to Lipidomics and RNAseq"). It was two, one leaving each fraction, and
+  # the note that defended the fork - "that fork is the result of the experiment and one arrow would
+  # read as a split" - is withdrawn with it: BOTH fractions go to BOTH read-outs, which is what the
+  # sorted cohort actually did, and two arrows that each end on one word say the opposite. It leaves
+  # on the line midway between the fractions and ends midway between the two words.
+  arrow3 = c(x = 107, y = 51 + FIG5E_SORTING_DY, xend = 118, yend = 51 + FIG5E_SORTING_DY),
+  readout = c(x = 121, baseline1 = 49.5 + FIG5E_SORTING_DY, baseline2 = 58.5 + FIG5E_SORTING_DY))
 FIG5E_READOUTS <- c("Lipidomics", "RNA-seq")
+# THE RISER, the second of the two single arrows James asked for: "then another single arrow going
+# from them to PC lipids and PP lipids above". It runs straight up the page from above Lipidomics to
+# below PP lipids, which is why the MALDI row moved right by FIG5E_MALDI_DX. Its x is inside both
+# read-out blocks, and the two ends are asserted below to clear the type at either end.
+FIG5E_RISER <- c(x = 126.5, y = 49.5 + FIG5E_SORTING_DY - FIG5E_CAP * FIG5E_TEXT_PT - 2.5,
+  yend = 15 + FIG5E_DESCENDER * FIG5E_TEXT_PT + 2.5)
 FIG5E_TUBE_CELL_R <- 2.3
 # Where the cells stand inside the tube. The bead-bound ones are held against the wall the magnet is
 # at, which is the right-hand one; the unbound ones stay in suspension away from it.
-FIG5E_BOUND_CELLS <- data.frame(x = c(60.6, 60.6, 59.6), y = c(41.5, 46.5, 51.5), beads = 3L)
-FIG5E_FREE_CELLS <- data.frame(x = c(50.3, 49, 51), y = c(41.2, 46.2, 51.2))
+FIG5E_BOUND_CELLS <- data.frame(x = c(60.6, 60.6, 59.6),
+  y = c(41.5, 46.5, 51.5) + FIG5E_SORTING_DY, beads = 3L)
+FIG5E_FREE_CELLS <- data.frame(x = c(50.3, 49, 51), y = c(41.2, 46.2, 51.2) + FIG5E_SORTING_DY)
 # The antibody that holds a bead, drawn on the uppermost bead-bound cell. Its stem, arms and bead are
 # the retired Figure 6I's, at the size this cell takes.
-FIG5E_ANTIBODY <- c(cell_x = 60.6, cell_y = 41.5, cell_r = FIG5E_TUBE_CELL_R, stem = 2.4, arm = 1.8,
-  spread = 40, bead_at = 4.3, bead_r = 1.3)
+FIG5E_ANTIBODY <- c(cell_x = 60.6, cell_y = 41.5 + FIG5E_SORTING_DY, cell_r = FIG5E_TUBE_CELL_R,
+  stem = 2.4, arm = 1.8, spread = 40, bead_at = 4.3, bead_r = 1.3)
 
 ## ---- the cohorts, and what must still be true of them -----------------------
 
@@ -241,9 +295,18 @@ fig5e_panel <- function(sections, cohort) {
   magnet <- ssd_magnet(tube)
   ab <- ssd_antibody(FIG5E_ANTIBODY)
   fr <- at$fractions
+  # ONE CARTOON THROUGHOUT THE BOTTOM ROW (James, 28 December 2026: "use the same hepatocyte cartoon
+  # throughout the bottom row instead of the grey and black hexagons... the green dots are the
+  # distinguishing feature between PC and PP"). Every cell of the sorting chain - the three in the
+  # tube at the magnet's wall, the three in suspension, and the two fractions - is drawn in the
+  # colours of the cartoon the isolation stage places as a picture, so the row reads as one cell
+  # type throughout, and only the beads say which cells the magnet held. The two zone greys are
+  # gone from this panel; every OTHER panel of the paper still uses them for pericentral and
+  # periportal, which is why the legend has to say so of this one.
   fraction <- function(y, zone, beads) {
-    parts <- c(ssd_hepatocyte(fr[["x"]], y, fr[["radius"]], zone, nucleus = FALSE),
-      list(ssd_centred_text(zone, fr[["x"]], y, SSD_ZONE_LABEL_PT, if (zone == "PC") "white" else "black")))
+    parts <- c(ssd_hepatocyte(fr[["x"]], y, fr[["radius"]], zone, nucleus = FALSE,
+        fill = SSD_CELL_FILL),
+      list(ssd_centred_text(zone, fr[["x"]], y, SSD_ZONE_LABEL_PT, "white")))
     if (beads) {
       angle <- seq(0, 2 * pi, length.out = 7L)[-7L]
       parts <- c(parts, lapply(angle, function(a) ssd_disc(fr[["x"]] + fr[["radius"]] * cos(a),
@@ -251,21 +314,25 @@ fig5e_panel <- function(sections, cohort) {
     }
     parts
   }
-  flow <- as.data.frame(do.call(rbind, list(at$arrow1, at$arrow2, at$arrow3, at$arrow4)))
+  flow <- as.data.frame(do.call(rbind, list(at$arrow1, at$arrow2, at$arrow3)))
   rownames(flow) <- NULL
   flow$length <- sqrt((flow$xend - flow$x)^2 + (flow$yend - flow$y)^2)
+  riser <- FIG5E_RISER
   sorting <- c(
     list(ssd_tube(tube)), magnet$grobs,
     unlist(lapply(seq_len(nrow(FIG5E_FREE_CELLS)), function(i)
-      ssd_cell(FIG5E_FREE_CELLS$x[i], FIG5E_FREE_CELLS$y[i], FIG5E_TUBE_CELL_R, "PC", nucleus = FALSE)),
-      recursive = FALSE),
+      ssd_cell(FIG5E_FREE_CELLS$x[i], FIG5E_FREE_CELLS$y[i], FIG5E_TUBE_CELL_R, "PC",
+        nucleus = FALSE, fill = SSD_CELL_FILL)), recursive = FALSE),
     unlist(lapply(seq_len(nrow(FIG5E_BOUND_CELLS)), function(i)
       ssd_cell(FIG5E_BOUND_CELLS$x[i], FIG5E_BOUND_CELLS$y[i], FIG5E_TUBE_CELL_R, "PP",
-        beads = FIG5E_BOUND_CELLS$beads[i], nucleus = FALSE)), recursive = FALSE),
+        beads = FIG5E_BOUND_CELLS$beads[i], nucleus = FALSE, fill = SSD_CELL_FILL)),
+      recursive = FALSE),
     ab$grobs,
     fraction(fr[["pc_y"]], "PC", FALSE), fraction(fr[["pp_y"]], "PP", TRUE),
     lapply(seq_len(nrow(flow)), function(i) msp_page_arrow(c(flow$x[i], flow$xend[i]),
       c(flow$y[i], flow$yend[i]), line = SSD_ARROW_PT, head = SSD_HEAD_PT, half = SSD_HALF_PT)),
+    list(msp_page_arrow(c(riser[["x"]], riser[["x"]]), c(riser[["y"]], riser[["yend"]]),
+      line = SSD_ARROW_PT, head = SSD_HEAD_PT, half = SSD_HALF_PT)),
     list(msp_page_text("1\u02da hepatocytes", at$label_hepatocytes[["x"]],
         at$label_hepatocytes[["baseline"]], size = type, hjust = 0),
       msp_page_text("E-cadherin", at$label_antigen[["x"]], at$label_antigen[["baseline"]],
@@ -359,7 +426,27 @@ fig5e_panel <- function(sections, cohort) {
       min(isolation$x) >= 1 && max(isolation$x + isolation$width) <= width - 1,
     # The sorting chain runs left to right, each arrow leaving one stage and entering the next.
     "An arrow of Figure 5E's sorting chain does not run to the right" = all(flow$xend > flow$x),
-    "Figure 5E's sorting chain no longer draws four arrows" = nrow(flow) == 4L,
+    # Three, not four: the fork out of the fractions is one arrow since 28 December 2026.
+    "Figure 5E's sorting chain no longer draws three arrows" = nrow(flow) == 3L,
+    # The riser: straight up the page, leaving the sorting read-outs and ending under the lipid
+    # read-outs, with type clear at both ends. "Straight vertical" is the whole reason the MALDI row
+    # moved right, so it is asserted and not eyeballed.
+    "Figure 5E's two read-out columns are no longer on one x, so the riser cannot be vertical" =
+      FIG5E_READOUT_X == at$readout[["x"]],
+    "Figure 5E's riser does not run up the page" = riser[["yend"]] < riser[["y"]],
+    "Figure 5E's riser does not stand inside both read-out blocks" =
+      riser[["x"]] > max(FIG5E_READOUT_X, at$readout[["x"]]) &&
+      riser[["x"]] < min(FIG5E_READOUT_X + min(labels$width[3:4]),
+        at$readout[["x"]] + min(labels$width[7:8])),
+    "Figure 5E's riser runs into the type at either end" =
+      riser[["y"]] < at$readout[["baseline1"]] - cap &&
+      riser[["yend"]] > FIG5E_READOUT_Y[2L] + FIG5E_DESCENDER * type,
+    # It leaves from inside the sorting row's own band, so what has to be true is that nothing but
+    # white stands in the column it rises through: it is right of every drawn stage of either chain
+    # and of the arrow that ends on the read-outs.
+    "Figure 5E's riser rises through a stage of a chain" =
+      riser[["x"]] > max(magnet$right, fr[["x"]] + fr[["radius"]] + SSD_FRACTION_BEAD_PT,
+        flow$xend, FIG5E_ARROWS$xend, FIG5E_PICTURES$x + FIG5E_PICTURES$width),
     "An arrow of Figure 5E is not drawn at the paper's one connector thickness" = SSD_ARROW_PT == .4,
     "The magnet of Figure 5E does not stand clear of the tube, at its wall" =
       magnet$left > tube[["tube_right"]] && magnet$right <= width - 1 &&
@@ -382,17 +469,25 @@ fig5e_panel <- function(sections, cohort) {
     "A fraction of Figure 5E runs off its page" =
       fr[["pc_y"]] - fr[["radius"]] - SSD_FRACTION_BEAD_PT >= 0 &&
       fr[["pp_y"]] + fr[["radius"]] + SSD_FRACTION_BEAD_PT <= height,
-    # The beads are the fluoro green James asked for, and it reads on both zone greys.
-    "The Figure 5E beads are no longer fluoro green" =
-      fig5e_luminance(SSD_BEAD_COLOUR) > .55 &&
-      grDevices::col2rgb(SSD_BEAD_COLOUR)["green", 1L] > 200,
-    # 1.9, not 2, and the number is a fact about green rather than a slack threshold: the lightest
-    # green there is, #00FF00, carries a relative luminance of 0.715 and so 1.95 against grey62, and
-    # only a yellow-green such as #7CFC00 passes 2. The bead is 1.98 against grey62 and 7.6 against
-    # grey25, which is as far as a green can be pushed without ceasing to be one.
-    "The Figure 5E beads do not read on the zone greys" =
-      all((fig5e_luminance(SSD_BEAD_COLOUR) + .05) /
-        (vapply(SSD_ZONE_GREYS, fig5e_luminance, numeric(1L)) + .05) > 1.9),
+    # THE BEADS ARE WHAT TELLS THE TWO FRACTIONS APART, now that both are drawn as one cartoon
+    # (James, 28 December 2026: "the green dots are the distinguishing feature between PC and PP").
+    # Three things have to hold for that to be true of the drawing and not only of the intention.
+    "The Figure 5E beads are no longer the green James named" =
+      identical(tolower(SSD_BEAD_COLOUR), "#37e616"),
+    "The Figure 5E beads do not read on the cartoon cell they are drawn on" =
+      (fig5e_luminance(SSD_BEAD_COLOUR) + .05) / (fig5e_luminance(SSD_CELL_FILL) + .05) > 2.5,
+    # One cartoon throughout: the vector cells of this row are the colours of the picture the
+    # isolation stage places, measured from the PNG itself, so the two cannot drift apart. The zone
+    # greys that used to tell PC from PP are no longer drawn anywhere on this page.
+    "Figure 5E's vector cells are not the colours of the cartoon its isolation stage places" = {
+      pixels <- png::readPNG(hepatocyte_path)
+      opaque <- if (dim(pixels)[3L] == 4L) pixels[, , 4L] > .99 else array(TRUE, dim(pixels)[1:2])
+      hex <- grDevices::rgb(pixels[, , 1L][opaque], pixels[, , 2L][opaque], pixels[, , 3L][opaque])
+      modal <- names(sort(table(toupper(hex)), decreasing = TRUE))[1:2]
+      setequal(modal, toupper(c(SSD_CELL_FILL, SSD_CELL_NUCLEUS)))
+    },
+    "Figure 5E still tells its two fractions apart by shade rather than by beads" =
+      !any(vapply(SSD_ZONE_GREYS, identical, logical(1L), SSD_CELL_FILL)),
     # The magnet keeps its own near-black; it is not a bead.
     "The magnet of Figure 5E has been coloured like a bead" =
       SSD_MAGNET_COLOUR != SSD_BEAD_COLOUR && fig5e_luminance(SSD_MAGNET_COLOUR) < .1,

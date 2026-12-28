@@ -141,10 +141,21 @@ SSD_AXIS_PT <- 52         # the column's axis, a little right of centre: the mag
 # answer 21: "a fluoro green for the E-cadherin beads, chosen to read clearly on the zone greys". The
 # bead colour and the magnet's body were ONE constant until then, which is why the magnet now has its
 # own: a magnet is not a bead and must not turn green with them. figure_5e_design_schematic.R asserts
-# that this green carries more than twice the relative luminance of either zone grey, which is what
-# "reads on them" has to mean at print size.
-SSD_BEAD_COLOUR <- "#39FF14"
+# that this green stands clear of the cartoon cell it is drawn on, which is what "reads on it" has to
+# mean at print size; it was asserted against the two zone greys until that panel stopped using them.
+# #39FF14 until the evening of 28 December 2026, when James named the green he wanted: "5E: change
+# green to #37e616". It is a little deeper and reads the same way on the cartoon cell.
+SSD_BEAD_COLOUR <- "#37e616"
 SSD_MAGNET_COLOUR <- "grey15"
+# THE CARTOON HEPATOCYTE'S OWN TWO COLOURS, measured from data/artwork/instruments/fig3d_hepatocyte.png
+# as the modal opaque pixel of its body and of its nucleus. They exist because James asked on
+# 28 December 2026 that Figure 5E "use the same hepatocyte cartoon throughout the bottom row instead
+# of the grey and black hexagons... the green dots are the distinguishing feature between PC and PP".
+# A cell drawn in these colours is the cartoon that the isolation stage places as a picture, drawn as
+# a vector at whatever size the stage needs; figure_5e_design_schematic.R asserts that the two
+# numbers below are still the PNG's own, so the vector and the picture cannot drift apart.
+SSD_CELL_FILL <- "#B04545"
+SSD_CELL_NUCLEUS <- "#942C2C"
 SSD_BEAD_PT <- .9         # a bead on a cell in the tube
 SSD_FRACTION_BEAD_PT <- 1.6
 SSD_CELL_PT <- 2.6        # a cell in the tube
@@ -252,15 +263,21 @@ ssd_hex_radius <- function(r, theta) {
   r * cos(pi / 6) / cos((theta %% (pi / 3)) - pi / 6)
 }
 
-# The nucleus's grey: the cell's own, darkened in the ratio the artwork darkens its nucleus.
-ssd_nucleus_colour <- function(fill)
+# The nucleus's grey: the cell's own, darkened in the ratio the artwork darkens its nucleus. The one
+# exception is the cartoon cell itself, whose nucleus is not derived but measured: the PNG darkens it
+# to 0.84 of the body rather than to the 0.72 the grey cells use, and a vector copy of that cartoon
+# has to be the cartoon.
+ssd_nucleus_colour <- function(fill) {
+  if (identical(fill, SSD_CELL_FILL)) return(SSD_CELL_NUCLEUS)
   grDevices::rgb(t(SSD_NUCLEUS_KEEP * grDevices::col2rgb(fill)), maxColorValue = 255)
+}
 
 # A hepatocyte: the paper's cartoon cell, drawn as a vector in its zone's grey - a six-sided cell with
 # a nucleus. The nucleus is dropped when the cell is too small to show one, or when it carries its
 # zone's name in the middle, where a nucleus would print under the word.
-ssd_hepatocyte <- function(x, y, r, zone, nucleus = TRUE) {
-  fill <- SSD_ZONE_GREYS[[zone]]
+# fill overrides the zone's grey, for a caller that draws every cell as one cartoon and tells the
+# zones apart by their beads instead of by their shade. Figure 5E does; this schematic does not.
+ssd_hepatocyte <- function(x, y, r, zone, nucleus = TRUE, fill = SSD_ZONE_GREYS[[zone]]) {
   angle <- seq(0, 2 * pi, length.out = 7L)[-7L]
   cell <- grid::polygonGrob(msp_x(x + r * cos(angle)), msp_y(y - r * sin(angle)),
     gp = grid::gpar(fill = fill, col = NA))
@@ -270,8 +287,8 @@ ssd_hepatocyte <- function(x, y, r, zone, nucleus = TRUE) {
 
 # A cell in the tube: a hepatocyte of its zone's grey, with beads on its rim where it carries them.
 # The beads face the magnet, so they sit on the arc that looks towards it.
-ssd_cell <- function(x, y, r, zone, beads = 0L, nucleus = TRUE) {
-  parts <- ssd_hepatocyte(x, y, r, zone, nucleus)
+ssd_cell <- function(x, y, r, zone, beads = 0L, nucleus = TRUE, fill = SSD_ZONE_GREYS[[zone]]) {
+  parts <- ssd_hepatocyte(x, y, r, zone, nucleus, fill)
   if (beads > 0L) {
     angle <- seq(-45, 45, length.out = beads) * pi / 180
     parts <- c(parts, lapply(angle, function(a) ssd_disc(x + ssd_hex_radius(r, a) * cos(a),
