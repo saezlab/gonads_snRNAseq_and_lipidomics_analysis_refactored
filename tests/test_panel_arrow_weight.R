@@ -16,9 +16,33 @@
 # constants - and requires 0.4. A call whose shaft it cannot resolve is a failure too: a new way of
 # writing the width has to be taught to this test rather than slipping past it.
 #
-# WHAT IS NOT COVERED, and why that is not a hole. Figure 7A draws its flow with ggplot2::annotate()
-# and grid::arrow() rather than with a helper; it is at 0.4 pt with the same head and is checked by
-# its own script's assertions. A panel that starts drawing arrows another way should be added here.
+# WHAT IS NOT COVERED. This test reads msp_arrow_pt() and msp_page_arrow() ONLY. Arrows drawn with
+# ggplot2's own arrow() are invisible to it, and that IS a hole - an earlier version of this comment
+# claimed otherwise, on the strength of Figure 7A's own assertions, and was wrong about the rest of
+# the repository.
+#
+# James, 28 December 2026, of Figure 2B: "the arrows under the B symbol have inconsistent thickness.
+# i feel like this is happening alot. can you pls check all figures for such an issue, and also make
+# a general rule that such arrows should always have the same thickness (pick one)." A sweep that
+# day found NINE ggplot arrow() call sites outside the helpers, at widths from 0.12 to 1.2 ggplot
+# linewidth units - 0.26 to 2.56 pt, since pt = linewidth x 2.134 - against the 0.4 pt standard:
+#
+#   scripts/figures/figure_3.R:124                     0.12   ~0.26 pt
+#   scripts/figures/figure_6.R:431                     0.25   ~0.53 pt
+#   scripts/figures/figure_s12.R:196                   lwd    variable
+#   scripts/figures/figure_s12.R:233                   0.7    ~1.49 pt
+#   scripts/reports/cf453_study_design_panel.R:106,110 msp_linewidth(.4)   0.40 pt - correct
+#   scripts/workflows/02_fcg_pseudobulk_analysis.R:945,1385   1.2   ~2.56 pt
+#   scripts/workflows/03_fcg_lipidomic_analysis.R:561  default
+#
+# Line numbers are as of 28 December 2026 and will move. Before fixing one, check it still produces
+# a committed panel - scripts/figures/ is partly superseded, so some of these may draw nothing that
+# reaches the paper - and record the dead ones so the next sweep does not re-find them.
+#
+# EXTENDING THIS TEST to cover arrow() is the remaining work. It was deliberately NOT done on
+# 28 December because six agents were rewriting those same scripts at the time, and a migration list
+# keyed on file and line would have been stale before it was committed. Write it once the batch has
+# landed, keyed on the file and the literal width rather than on a line number.
 #
 # THE MIGRATION LIST. The rule was agreed on 27 December 2026 and applied the same day to the arrows
 # it was raised about and to the schematics that shared their geometry. Six scripts were still at
