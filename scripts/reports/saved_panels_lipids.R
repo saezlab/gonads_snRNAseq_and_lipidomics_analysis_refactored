@@ -167,8 +167,8 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
     ggplot2::scale_x_continuous(breaks = c(-20, 0, 20), labels = msp_minus) +
     ggplot2::scale_y_continuous(breaks = c(-6, 0, 6), labels = msp_minus) +
     ggplot2::coord_cartesian(xlim = c(-20.5, 20.5), ylim = c(-7.4, 11), expand = FALSE, clip = "off") +
-    ggplot2::labs(x = msp_axis_title("Four Core Genotypes", "gonadal sex bias (t-value)", second_line = TRUE),
-      y = msp_axis_title("GDX", "gonadal sex bias (t-value, sham \u2212 GDX)", second_line = TRUE)) +
+    ggplot2::labs(x = msp_axis_title("Four Core Genotypes", "gonadal sex bias (t-statistic)", second_line = TRUE),
+      y = msp_axis_title("GDX", "gonadal sex bias (t-statistic, sham \u2212 GDX)", second_line = TRUE)) +
     ggplot2::theme_classic(base_size = 9, base_family = manuscript_panel_font) +
     ggplot2::theme(
       axis.title.x = ggtext::element_markdown(size = 9, family = manuscript_panel_font,
@@ -237,7 +237,7 @@ msp_lipid_class_strip <- function(io, paths) {
     ggplot2::scale_y_discrete(labels = class_names) +
     ggplot2::scale_x_continuous(breaks = c(-20, 0, 20), labels = msp_minus) +
     ggplot2::coord_cartesian(xlim = c(-23.6, 29.5), ylim = c(.35, 20.65), expand = FALSE) +
-    ggplot2::labs(x = "Gonadal sex bias<br>(t-value)", y = NULL) +
+    ggplot2::labs(x = "Gonadal sex bias<br>(t-statistic)", y = NULL) +
     ggplot2::theme_classic(base_size = 9, base_family = manuscript_panel_font) +
     ggplot2::theme(
       axis.text.y = ggtext::element_markdown(size = 7.4, colour = "black",

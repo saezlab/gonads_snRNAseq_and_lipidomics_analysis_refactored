@@ -690,7 +690,7 @@ msp_lipid_validation <- function(panel, io, paths) {
       sum(points$t != points$plot_t) == stats$n_capped_for_display, all(points$gene == gene))
     labels <- if (letter == "F") "PC(18:0_20:4)" else c("PI(36:3)", "PC(16:0_16:1)", "PE(16:0_16:1)",
       "HexCer(18:0;O2/24:1)", "SM(18:1;O2/16:0)", "SM(18:0;O2/16:0)")
-    y_axis <- c("in vitro", "knockdown effect (t-value)")
+    y_axis <- c("in vitro", "knockdown effect (t-statistic)")
     placement <- if (letter == "G") data.frame(lipid = labels, label_x = c(-.60, -.44, -.44, .22, .06, .06),
       label_y = c(11.1, 9.5, 7.9, -7.6, -9.0, -10.4), hjust = c(0, 0, 0, 1, 1, 1)) else
       data.frame(lipid = labels, label_x = -.66, label_y = 11.2, hjust = 0)
@@ -712,7 +712,7 @@ msp_lipid_validation <- function(panel, io, paths) {
     # gives it its FCG name, SM 17:1;O2/22:0 (22 December 2026)
     labels <- if (sex == "female") c("Cer(18:0;O2/19:0)", "Cer(18:0;O2/16:0)", "PS(20:4_22:6)") else
       c("Cer(18:1;O2/26:4)", "SM(17:1;O2/22:0)", "TG(16:0_18:1_24:5)")
-    y_axis <- c("in vivo hetKO", sprintf("effect in %ss (t-value)", sex))
+    y_axis <- c("in vivo hetKO", sprintf("effect in %ss (t-statistic)", sex))
     placement <- if (sex == "female") data.frame(lipid = labels, label_x = c(.70, .98, -.95),
       label_y = c(-4.45, -5.15, 3.1), hjust = c(1, 1, 0), lead_x = c(.44, .95, -.42), lead_y = c(-4.2, -4.9, 2.85)) else
       data.frame(lipid = labels, label_x = c(.70, -.95, .98), label_y = c(-3.8, 3.6, -4.6), hjust = c(1, 0, 1),
@@ -731,7 +731,7 @@ msp_lipid_validation <- function(panel, io, paths) {
     limits <- c(-.75, .75, -19, 17)
     ticks <- list(x = c(-.7, 0, .7), y = c(-15, 0, 15))
     labels <- c("BMP(22:6_22:6)", "PC(18:0_18:1)", "PI(18:0_18:1)", "PI(36:1)", "PS(18:0_18:1)")
-    y_axis <- c("in vitro", "knockdown effect (t-value)")
+    y_axis <- c("in vitro", "knockdown effect (t-statistic)")
     # The three PI/PS points sit together at the lower cap, so their labels are spread down the left and
     # right margins instead of stacking on top of one another as they did in the revised draft.
     placement <- data.frame(lipid = labels, label_x = c(-.70, .74, -.18, .74, -.18), label_y = c(15.5, -13.3, -18.4, -16.2, -16.6),
@@ -806,16 +806,23 @@ msp_lipid_validation <- function(panel, io, paths) {
   # spend: their row's other column is 4I stacked over 4J, and that stack - 4I's ink, the 12.78 pt its
   # letter leaves clear below it, 4J's letter and 4J's ink - is 204.40 pt from the cap of the row's
   # letters to the foot of 4J, which leaves the two scatters 196.73 pt of ink, a 207.93 pt page. They are
-  # drawn 207 pt, so 4J now sets the foot of the row and the row is 12.07 pt shorter. 4G keeps the
-  # 220 pt page: its row is set by 4D stacked over 4E and 4F, which is 224.63 pt whatever 4G does, so
-  # cutting 4G would only put white inside the row.
+  # drawn 207 pt, so 4J now sets the foot of the row and the row is 12.07 pt shorter. 4G takes the
+  # same 207 pt page since the evening of 28 December 2026 (James: "4g: make formatwise the same as
+  # l-k", "4h: make the same height as g"), so the three scatters of Figure 4 are one format and 4H
+  # is drawn to match them. The earlier reasoning for keeping 4G at 220 - that its row is set by 4D
+  # over 4E and 4F at 224.63 pt whatever 4G does, so cutting 4G would only put white inside the row -
+  # no longer holds: 4E and 4F were shortened the same evening to bring their ink bottoms level with
+  # 4G's and 4H's, which takes the 4D stack under 207 pt, so row 2's band is now set by G and H at
+  # 207 and there is no loose white to put anywhere.
   # THE FLOOR IS MEASURED, not guessed. msp_assert_labels_clear() below reads each species name's printed
   # rectangle off the drawn panel. Stepping the page down, 4G is the first to crowd - the HexCer and SM
   # names on its lower right close to the 1 pt of white the assertion demands at a 158 pt page and clear
   # it at 160 pt. 4K trips at 135 pt (it clears at 136) and 4L between 125 and 120. So 160 pt is the floor
   # for all three, and the 207 pt page here stands 47 pt above it: the tightest pair of names on a 207 pt
   # page, the two ceramides of 4K, are 5.4 pt of white apart.
-  height_pt <- if (panel == "4G") 220 else 207
+  # One page for all three Figure 4 scatters. 4G shared 4K and 4L's width and letter format already;
+  # the only difference left was this height, and it is gone.
+  height_pt <- 207
   msp_assert_labels_clear(p, points, placement, "lipid", "x", "plot_t", 59 * 1.162 / 25.4 * 72, height_pt,
     paste0("Figure ", panel))
   msp_panel(p, tables, 59 * 1.162, msp_page_mm(height_pt))

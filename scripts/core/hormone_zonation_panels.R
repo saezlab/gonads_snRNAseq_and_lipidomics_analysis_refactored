@@ -198,8 +198,8 @@ hz_scatter <- function(sides, breaks, labelled, font) {
   # that does not depend on how much room the y axis happens to take, because the plotting area can
   # only start further right than the page does, never further left. Asserted from the real Arial
   # widths, so a longer wording of either fails now rather than overprinting in the figure.
-  x_title <- "zonation (t-value)"
-  y_title <- "**FCG** sex \u00d7 zone interaction (t-value)"
+  x_title <- "zonation (t-statistic)"
+  y_title <- "**FCG** sex \u00d7 zone interaction (t-statistic)"
   plain <- function(s) gsub("<[^>]*>|\\*\\*", "", s)
   wide <- function(s, pt) systemfonts::string_width(plain(s), family = font, size = pt) +
     # string_width does not count the em spaces of the key, so they are added at their nominal width.

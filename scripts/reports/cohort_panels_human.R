@@ -319,7 +319,7 @@ human_agreement_cloud <- function(pairs, summary, age_test) {
       expand = ggplot2::expansion(add = 0)) +
     ggplot2::scale_y_continuous(breaks = c(-4, -2, 0, 2, 4), labels = msp_minus,
       expand = ggplot2::expansion(mult = c(.04, .10))) +
-    ggplot2::labs(x = "Donor age", y = "**Human** sex bias (t-value)<br>in the mouse direction") +
+    ggplot2::labs(x = "Donor age", y = "Human sex bias (t-statistic)<br>in the mouse direction") +
     msp_theme() + msp_markdown_titles("y")
   msp_panel(plot, list(points = d, agreement = s, age_difference = test),
     msp_page_mm(HUMAN_PAGE_CLOUD_PT[["width"]]), msp_page_mm(HUMAN_PAGE_CLOUD_PT[["height"]]))
@@ -504,9 +504,9 @@ human_scatter_plot <- function(pairs, summary, mode = c("2J", "S6E")) {
     ggplot2::scale_x_continuous(breaks = c(-20, 0, 20)) +
     ggplot2::scale_y_continuous(breaks = if (by_age) c(-5, 0, 5) else c(-6, 0, 6)) +
     ggplot2::coord_cartesian(xlim = c(-25, 25), ylim = if (by_age) c(-6, 6) else c(-7.5, 7.5)) +
-    ggplot2::labs(x = if (by_age) msp_axis_title("Mouse", "gonadal sex bias (t-value)") else
-        msp_axis_title("Mouse", "gonadal or chromosomal sex bias (t-value)"),
-      y = msp_axis_title("Human", "sex bias (t-value)")) + msp_theme() +
+    ggplot2::labs(x = if (by_age) msp_axis_title("Mouse", "gonadal sex bias (t-statistic)") else
+        msp_axis_title("Mouse", "gonadal or chromosomal sex bias (t-statistic)"),
+      y = msp_axis_title("Human", "sex bias (t-statistic)")) + msp_theme() +
       (if (by_age) msp_plain_strips(10, "bold") else msp_plain_strips())
   plot_data <- list(points = d, coefficients = stats)
   if (!by_age) {

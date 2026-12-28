@@ -32,7 +32,7 @@ msp_zone_scatter <- function(panel, io, paths) {
     annotations <- list(
       ggplot2::geom_vline(xintercept = c(-1, 1) * counts$zonation_boundary_t, linetype = "dashed", linewidth = .23, colour = "grey36"),
       ggplot2::geom_hline(yintercept = c(-1, 1) * counts$sex_boundary_t, linetype = "dashed", linewidth = .23, colour = "grey36"))
-    axis_names <- list(msp_axis_title("Zonation", "bias (t-value)"), msp_axis_title("Gonadal sex", "bias (t-value)"))
+    axis_names <- list(msp_axis_title("Zonation", "bias (t-statistic)"), msp_axis_title("Gonadal sex", "bias (t-statistic)"))
     output_tables <- list(counts = counts)
   } else {
     data <- io$csv(file.path(paths$zone, "t_table_zonation.csv"))
@@ -57,7 +57,7 @@ msp_zone_scatter <- function(panel, io, paths) {
       ggplot2::annotate("rect", xmin = -1, xmax = 1, ymin = -16, ymax = 16, fill = ZONATION_GONAD_COLORS[["TPP"]], alpha = .16),
       ggplot2::geom_hline(yintercept = c(-1, 1), linetype = "dotted", linewidth = .2, colour = ZONATION_GONAD_COLORS[["OPC"]]),
       ggplot2::geom_vline(xintercept = c(-1, 1), linetype = "dotted", linewidth = .2, colour = ZONATION_GONAD_COLORS[["TPC"]]))
-    axis_names <- list(msp_axis_title("Female", "zonation bias (t-value)"), msp_axis_title("Male", "zonation bias (t-value)"))
+    axis_names <- list(msp_axis_title("Female", "zonation bias (t-statistic)"), msp_axis_title("Male", "zonation bias (t-statistic)"))
     output_tables <- list(selected = selected, threshold = data.frame(interaction_t = threshold, opposing_abs_t = 1))
   }
   msp_require(d, c("x", "y", "category"), "gene")
@@ -99,14 +99,21 @@ msp_zone_scatter <- function(panel, io, paths) {
   tables <- c(list(points = d), output_tables)
   if (panel == "5C") {
     # Along the y axis the female slice above the male one, each with its sex; under the x axis the two zones in grey,
-    # pericentral to the left and periportal to the right of zero. The heading is 12 pt bold, like the other headings
-    # that name an assay in Figure 4 (XENIUM, MALDI-MS IMAGING); it is the one text here above the 9 pt of the paper.
+    # pericentral to the left and periportal to the right of zero.
+    #
+    # THE SCI-RNA-SEQ HEADING LEFT THIS PAGE ON 28 DECEMBER 2026. James: "5C: drop the SCI-RNA-SEQ
+    # heading". It is not deleted: the row it named - Figures 5A, 5B and 5C - would otherwise be the
+    # only row of the figure without an assay name, while 5D keeps XENIUM and 5E keeps SPATIAL
+    # LIPIDOMICS at 12 pt. It is drawn by connectors_4() in scripts/reports/figure_connectors.R
+    # instead, at the START of the row beside the panel letter A, which is where the other two assay
+    # headings of this figure stand relative to their own rows. So it is off this panel, as asked,
+    # and the row is still named.
     grey <- c(PC = "#666666", PP = "#BBBBBB")
     # Everything on the page stands 4.98 pt right of where the artwork had it (25 December 2026), so that the ink of
     # 4C ends where that of 4F below it does, at 590.24 pt of the artboard (measured at 600 dpi; it ended at 585.26).
     # The drawing moves and the page does not, so main_figure_layout.csv and the panel letter stay as they are.
     dx <- 4.98
-    furniture <- list(msp_page_text("SCI-RNA-SEQ", dx + 99.31, 10.49, 12, face = "bold"),
+    furniture <- list(
       msp_lobule_wedge(dx + 29.02, 103.16, 57.5, 14.88, msp_wedge_colours("Ovaries"), labels = NA_character_),
       msp_lobule_wedge(dx + 29.02, 104.98, 57.4, 14.88, msp_wedge_colours("Testes"), towards = "down",
         boundary = c(.53, .35), labels = NA_character_),

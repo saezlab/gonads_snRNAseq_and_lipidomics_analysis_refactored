@@ -500,9 +500,9 @@ sclp_panels <- function(output, supp_output) {
   ## The two axes are worded as Figures 1C and 2D word the same pair (James, 28 December 2026:
   ## "make clear in the X axis of 3B that it's FCG... like in 2D and 1C"): the COHORT is spelled out
   ## and carries the bold, and the measure follows it. Measured from the committed panels, 1C and 2D
-  ## print "Four Core Genotypes / gonadal sex bias (t-value)" against "GDX gonadal sex bias
-  ## (t-value, sham - GDX)"; "t-value" becomes "t-statistic" here under the 28 December decision
-  ## ("statistic, also in figures"), and "Male" is kept on the gonadectomy axis because that cohort
+  ## print "Four Core Genotypes / gonadal sex bias (t-statistic)" against "GDX gonadal sex bias
+  ## (t-statistic, sham - GDX)" since the 28 December decision ("statistic, also in figures")
+  ## was applied to the renderers, and "Male" is kept on the gonadectomy axis because that cohort
   ## is male-only. Bold on the cohort is what James's bold rule asks for - both axes are hepatocyte
   ## pseudobulk contrasts, so "Hepatocyte" never was the word that told them apart. The tissue is
   ## now the legend's to state. The widths are asserted below rather than eyeballed, because
