@@ -72,9 +72,9 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [5F](../current_panels.md#fig5f) | [PDF](Figure5/Figure5F.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [5G](../current_panels.md#fig5g) | [PDF](Figure5/Figure5G.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [5H](../current_panels.md#fig5h) | [PDF](Figure5/Figure5H.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
-| [5H (plot)](../current_panels.md#fig5h_zonation) | [PDF](Figure5/Figure5H_zonation.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [5J](../current_panels.md#fig5j) | [PDF](Figure5/Figure5J.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [5I](../current_panels.md#fig5i) | [PDF](Figure5/Figure5I.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
-| [5I (plot)](../current_panels.md#fig5i_zonation) | [PDF](Figure5/Figure5I_zonation.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [5K](../current_panels.md#fig5k) | [PDF](Figure5/Figure5K.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [6A](../current_panels.md#fig6a) | [PDF](Figure6/Figure6A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [6B](../current_panels.md#fig6b) | [PDF](Figure6/Figure6B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [6C](../current_panels.md#fig6c) | [PDF](Figure6/Figure6C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |

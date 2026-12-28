@@ -342,11 +342,11 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
   panel_keys <- list(S16D = c(keys[["S16D"]], if (render) c(extras, "zone-markers")), S16E = keys[["S16E"]],
     S16F = c(keys[["S16E"]], "maldi-expt4", "maldi-expt2"), `6I` = c(keys[["S16E"]], "fcg-chain-axis"),
     S16G = c("s16f-ions", "sorted-sex-bias", "maldi-expt4"), `5F` = "s16f-ions",
-    `5H_zonation` = keys[["S16E"]], `5I_zonation` = keys[["S16E"]])
+    `5J` = keys[["S16E"]], `5K` = keys[["S16E"]])
   required <- unique(unlist(panel_keys[panels], use.names = FALSE))
   # The two Figure 5H/5I zonation plots read the sorted lipid delivery itself, as S16E and S16F do, so they
   # need S16E's handoff archive even when S16E is not among the panels asked for.
-  needs_sorted_lipids <- any(c("S16F", "6I", "5H_zonation", "5I_zonation") %in% panels)
+  needs_sorted_lipids <- any(c("S16F", "6I", "5J", "5K") %in% panels)
   data_keys <- unique(unname(keys[intersect(c(panels, if (needs_sorted_lipids) "S16E"), names(keys))]))
   paths <- stats::setNames(files[data_keys], data_keys)
   if ("S16F" %in% panels) paths <- c(paths, files[c("maldi-expt4", "maldi-expt2")])
@@ -382,7 +382,7 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
   if ("5F" %in% panels) {
     rendered[["5F"]] <- sorted_maldi_zonation_panel(paths[["s16f-ions"]])
   }
-  for (panel in intersect(c("5H_zonation", "5I_zonation"), panels)) {
+  for (panel in intersect(c("5J", "5K"), panels)) {
     rendered[[panel]] <- fig5hi_zonation_panel(paths[[keys[["S16E"]]]], sub("_zonation$", "", panel))
   }
   panel_inputs <- dplyr::bind_rows(lapply(panels, function(panel) {
@@ -398,7 +398,7 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
       "The S16E source tables also keep the lipidome-wide fits on sample-median-centred log2 raw areas, independently in each ion mode; these describe relative abundance.",
       "The S16D RNA benchmark uses the executed TFN29 paired contrast.",
       "S16F compares, ion by ion, the sex x zone interaction (female minus male log2 PC / PP) in the sorted fractions (TIC-normalised, both ion modes, tested as in S16E) with the Workflow 24 MALDI-MSI ion tables (Experiment 4 interaction test, FISH zones; Experiment 2 sign check), matching sorted species to MALDI ions by m/z ([M-H]- primary; [M+Cl]- or [M-CH3]- tentative).",
-      "5H_zonation and 5I_zonation plot, for each mouse, the negative-ion TIC-normalised log2 PC / PP of the two ions imaged in Figure 5H and in Figure 5I, split by sex, computed exactly as S16E computes it; CerP 40:1;O2 has no sorted measurement because the sorted lipidome contains no ceramide-phosphate species, and its facet says so.",
+      "5J and 5K plot, for each mouse, the negative-ion TIC-normalised log2 PC / PP of the two ions imaged in Figure 5H and in Figure 5I, split by sex, computed exactly as S16E computes it; CerP 40:1;O2 has no sorted measurement because the sorted lipidome contains no ceramide-phosphate species, and its facet says so.",
       "5F asks whether the two spatial assays agree about zonation itself, over the same 126 sorted-to-MALDI matches as S16F: one point per matched ion, the mean of the two sexes' log2 PC / PP in each assay, with the female and the male correlations printed beside the overall one.",
       "S16G sets the bulk FCG liver sex bias, the sorted-hepatocyte sex bias and zonation, and the MALDI-MSI Experiment 4 sex bias and zonation against one another, species by species, over the 97 sorted-to-MALDI matches of S16F that also have a bulk FCG measurement; the sorted cohort is the bridge because it shares names with the bulk lipidome and masses with MALDI.",
       "6I draws one curve for each gonadal sex and zone: the mean relative abundance of the chain-resolved sphingolipids of each N-acyl chain length (sample-median-centred log2 raw areas, both ion modes, one mean per mouse and fraction), with the median male-minus-female limma t of every length kept as a source table. It tests the mean of each chain length per mouse for sex inside each zone, zonation inside each sex and their interaction."))

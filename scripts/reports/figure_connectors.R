@@ -407,8 +407,12 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
     # left side of D" means, and it fails here if a letter is added, moved or relettered without the boxes
     # being measured again. It is a point-in-polygon test now, because the old rectangle test is exactly the
     # thing James rejected - a rectangle round E to I necessarily holds D as well.
-    "The L of Figure 5 does not hold exactly E to I" =
-      identical(sort(letters$letter[held]), c("E", "F", "G", "H", "I")),
+    # E to K since 28 December 2026, when the two sorted-hepatocyte abundance plots stopped being
+    # continuations of 5H and 5I and took letters of their own (James: "5H-I: make the two plots J
+    # (top) and K (bottom)"). They are inside the L exactly as the image pages beside them are; the
+    # L itself has not moved, and what this tests is still that D is outside and the rest inside.
+    "The L of Figure 5 does not hold exactly E to K" =
+      identical(sort(letters$letter[held]), c("E", "F", "G", "H", "I", "J", "K")),
     "The L of Figure 5 still holds D" = !any(letters$letter[held] == "D"),
     # Figure 5D's images have no letter of their own, so they are checked as a page: they must sit in the
     # notch with D, above the L's underside, or the rule would cross them.

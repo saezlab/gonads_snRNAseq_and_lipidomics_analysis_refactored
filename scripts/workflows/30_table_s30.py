@@ -557,6 +557,13 @@ PANELS = [
  ("5", "G", "MALDI lipid sex bias vs zonation bias, experiment 4", ["MALDI4"], "497 lipid ions; three mice per sex", "Fig5G"),
  ("5", "H", "MALDI + Cyp2e1/Cyp2f2 FISH images: sex and zonation bias (CerP 40:1;O2, SM 40:1;O2), experiment 4, one core per sex on shared scales", ["MALDI4"], "one core per sex shown (female core 05, male core 02) of three mice per sex", "Fig5H"),
  ("5", "I", "MALDI + Cyp2e1/Cyp2f2 FISH images: sex-inverted zonation (PI 36:2, PI 40:6), experiment 4, one core per sex on shared scales", ["MALDI4"], "one core per sex shown (female core 05, male core 02) of three mice per sex", "Fig5I"),
+ # J and K are the two sorted-hepatocyte abundance plots beside 5H and 5I. They were drawn from
+ # 28 December 2026 as unlettered second pages of those panels and became panels of their own that
+ # evening (James: "5H-I: make the two plots J (top) and K (bottom)"); their panel references are
+ # still Fig5J and Fig5K, which is what the shelf and the index call the files.
+ # CerP 40:1;O2 has no facet in J because the sorted lipidome holds no ceramide-phosphate species.
+ ("5", "J", "Sorted-hepatocyte abundance of SM 40:1;O2 by sex and zone, per mouse", ["SORT"], "5 female, 5 male; two fractions each", "Fig5J"),
+ ("5", "K", "Sorted-hepatocyte abundance of PI 36:2 and PI 40:6 by sex and zone, per mouse", ["SORT"], "5 female, 5 male; two fractions each", "Fig5K"),
  ("6", "A", "PP vs PC t in females vs males; 173 sex-polarised genes", ["FCG_ZON"], "-", "Fig6A"),
  ("6", "B", "Sex-polarised gene counts + gene-lipid correlation design", ["FCG_ZON", "FCG_LIP"], "21 female, 22 male", "Fig6B"),
  ("6", "C", "Zonal RNA associations by lipid class", ["FCG_ZON", "FCG_LIP"], "-", "Fig6C"),
