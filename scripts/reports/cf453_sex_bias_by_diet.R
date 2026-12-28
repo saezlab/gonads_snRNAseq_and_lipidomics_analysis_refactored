@@ -33,7 +33,7 @@
 #   sex are the zone-averaged contrasts of that fit, so their difference is the diet x sex contrast of Table S33, which
 #   is checked on every run. BH over the modelled genes within each contrast. One point per mouse: the mean of its two
 #   zone profiles. The same contrasts are saved for the other enzymes of the knockdown experiment (Table S15).
-# 7K. The Scd1 lipid set of Figure 3F in this cohort: chain-resolved TG and DG carrying a 16:1 or 18:1 chain, beside the
+# 7K. The Scd1 lipid set of Figure 3G in this cohort: chain-resolved TG and DG carrying a 16:1 or 18:1 chain, beside the
 #   other chain-resolved TG and DG (scripts/core/validation_enzyme_kd.R::ekd_chains, the rule of the knockdown test).
 #   One point per mouse: mean over the set of log2 abundance, each lipid measured from its standard-diet mean over both
 #   sexes. The test is that of S19C. The numbers the panel prints, the Western-diet shift of each sex and the
@@ -275,7 +275,7 @@ sbd_enzyme_cpm <- function(counts, mice) {
   groups[c("gene", "sex", "diet", "mice", "mean_cpm")]
 }
 
-# The Scd1 lipid set of Figure 3F and its comparison set, one mean for each mouse. label and lipid_class describe the
+# The Scd1 lipid set of Figure 3G and its comparison set, one mean for each mouse. label and lipid_class describe the
 # rows of lipid. The third test asks whether the change of the sex difference is the same in the two sets, from the
 # difference between them in each mouse: it is the three-way set x diet x sex contrast, and its change column is the
 # quantity the Results quote as the extra growth of the gap in the species without a 16:1 or 18:1 chain.
