@@ -659,8 +659,8 @@ sbd_panel_levels <- function(result) {
     ggplot2::scale_fill_identity() + ggplot2::scale_colour_identity() +
     ggplot2::scale_x_continuous(limits = range(SBD_LEVELS_X) + c(-.7, .7), breaks = unname(pairs), labels = unname(SBD_LEVELS_PAIRS), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(limits = range, breaks = seq(-.5, .5, .25), labels = msp_sparse_labels(c(-.5, 0, .5)), expand = c(0, 0)) +
-    ggplot2::labs(x = NULL, y = "**Standard-diet** centered (log2)") +
-    msp_theme(8) + msp_markdown_titles("y") +
+    ggplot2::labs(x = NULL, y = "Standard-diet centered (log2)") +
+    msp_theme(8) +
     # The headings and the cartoons name the columns, so there is no strip. The x labels name a pair of segments and
     # not a position, so they carry no tick mark.
     ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_blank(),
@@ -705,7 +705,7 @@ sbd_panel_s19d <- function(result) {
       guide = ggplot2::guide_legend(override.aes = list(colour = "black", fill = c("black", "white")))) +
     ggplot2::scale_x_continuous(breaks = d$x, labels = sprintf("%s (%d)", d$lipid_class, d$lipids), expand = ggplot2::expansion(add = .6)) +
     ggplot2::scale_y_continuous(labels = scales::label_number(style_negative = "minus")) +
-    ggplot2::labs(x = NULL, y = "**Male − female**<br>(log2)") + msp_theme(7) + msp_markdown_titles("y") +
+    ggplot2::labs(x = NULL, y = "Male − female<br>(log2)") + msp_theme(7) + msp_markdown_titles("y") +
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1, vjust = 1, size = 6.5),
       legend.position = "top", legend.margin = ggplot2::margin(0, 0, 0, 0), legend.box.spacing = grid::unit(.5, "mm"))
 }
@@ -726,6 +726,12 @@ sbd_panel_s19c <- function(result) {
     ggplot2::scale_x_continuous(labels = scales::label_number(style_negative = "minus")) +
     ggplot2::scale_y_continuous(labels = scales::label_number(style_negative = "minus")) +
     ggplot2::coord_fixed(xlim = c(-limit, limit), ylim = c(-limit, limit)) +
+    # The BOLD STAYS HERE, and in this figure only. James narrowed the rule on 28 December 2026 -
+    # bold "should only be done for plots like 3B and 2D which show two similar measures and
+    # bolding one word helps to distinguish them" - and this panel is exactly that case: both axes
+    # are the same diet x sex effect in the same log2 units, on a coord_fixed square against the
+    # identity line, and only "Diet x sex effect" against "Adjusted for body weight" tells the
+    # reader which is which. 7F, 7H, 7K and S19C lost their bold the same day.
     ggplot2::labs(x = "**Diet × sex effect**<br>(log2)", y = "**Adjusted for body weight**<br>(log2)") +
     msp_theme(8) + msp_markdown_titles(c("x", "y")) +
     ggplot2::theme(legend.position = "top", legend.direction = "vertical", legend.margin = ggplot2::margin(0, 0, 0, 0),
@@ -774,8 +780,8 @@ sbd_panel_chain <- function(result) {
     ggplot2::scale_x_continuous(limits = c(15, 27), breaks = seq(16, 26, 2), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(limits = range, breaks = c(-10, -5, 0, 5), labels = scales::label_number(style_negative = "minus"),
       expand = c(0, 0)) +
-    ggplot2::labs(x = "**N-acyl chain length** (carbons)", y = "**Male \u2212 female**<br>(median t)") +
-    msp_theme() + msp_markdown_titles(c("x", "y")) +
+    ggplot2::labs(x = "N-acyl chain length (carbons)", y = "Male \u2212 female<br>(median t)") +
+    msp_theme() + msp_markdown_titles("y") +
     # The x title is wider than the axis: set a little to the left, it stays on the page.
     ggplot2::theme(axis.title.x = ggtext::element_markdown(hjust = .8))
 }
@@ -886,7 +892,7 @@ sbd_panel_scd1_lipids <- function(result) {
     ggplot2::scale_x_continuous(limits = c(.35, 2.65), breaks = NULL, expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = -1:2, labels = msp_minus, expand = c(0, 0)) +
     ggplot2::coord_cartesian(ylim = range, clip = "off") +
-    ggplot2::labs(x = NULL, y = "**Western-diet response**<br>(log2, from own-sex SD)") +
+    ggplot2::labs(x = NULL, y = "Western-diet response<br>(log2, from own-sex SD)") +
     msp_theme() + msp_plain_strips() + msp_markdown_titles("y") +
     ggplot2::theme(strip.text = ggplot2::element_blank(), panel.spacing.x = grid::unit(1.5, "mm"),
       plot.margin = ggplot2::margin(2, 2, 5.4, 2, "mm"))

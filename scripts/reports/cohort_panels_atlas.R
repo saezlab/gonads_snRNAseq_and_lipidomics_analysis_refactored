@@ -173,7 +173,7 @@ atlas_composition_panel <- function(d) {
     ggplot2::scale_x_continuous(breaks = c(1, 2, 3.4, 4.4), labels = c("Gonadal female", "Gonadal male", "XX", "XY"),
       expand = ggplot2::expansion(add = .55)) +
     ggplot2::scale_y_continuous(breaks = scales::breaks_pretty(4)) +
-    ggplot2::labs(x = NULL, y = "**% of nuclei** per mouse") + msp_theme() + msp_markdown_titles("y") + msp_plain_strips(7) +
+    ggplot2::labs(x = NULL, y = "% of nuclei per mouse") + msp_theme() + msp_plain_strips(7) +
     ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, hjust = 1, vjust = .5), panel.spacing.x = grid::unit(1, "mm"))
   msp_panel(plot, list(proportions = pooled, per_mouse = per_mouse), 100, 55)
 }
