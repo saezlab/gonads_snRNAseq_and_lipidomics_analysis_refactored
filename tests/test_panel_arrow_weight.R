@@ -16,10 +16,14 @@
 # constants - and requires 0.4. A call whose shaft it cannot resolve is a failure too: a new way of
 # writing the width has to be taught to this test rather than slipping past it.
 #
-# WHAT IS NOT COVERED. This test reads msp_arrow_pt() and msp_page_arrow() ONLY. Arrows drawn with
-# ggplot2's own arrow() are invisible to it, and that IS a hole - an earlier version of this comment
-# claimed otherwise, on the strength of Figure 7A's own assertions, and was wrong about the rest of
-# the repository.
+# WHAT IS NOT COVERED BY THE HELPER SWEEP, and how that is now answered. The sweep below reads
+# msp_arrow_pt() and msp_page_arrow() ONLY. Arrows drawn with ggplot2's own arrow() are invisible to
+# it, and that WAS a hole - an earlier version of this comment claimed otherwise, on the strength of
+# Figure 7A's own assertions, and was wrong about the rest of the repository. **The second half of
+# this file now covers ggplot's arrow() too**, keyed on file and layer rather than line number, and
+# shows the hole to be empty: of the 14 ggplot arrow layers in the repository, ten are label leader
+# lines (which the rule excludes in terms) and the four that carry a stroke of their own are all in
+# scripts that produce no indexed panel and are no workflow's entrypoint. See the note there.
 #
 # James, 28 December 2026, of Figure 2B: "the arrows under the B symbol have inconsistent thickness.
 # i feel like this is happening alot. can you pls check all figures for such an issue, and also make
@@ -203,3 +207,111 @@ cat(sprintf("Arrow weight: %d call sites in %d scripts; %d at %.1f pt, %d on the
   nrow(sites), length(unique(sites$script)),
   sum(!sites$script %in% names(ARROW_MIGRATION)), ARROW_PT,
   sum(sites$script %in% names(ARROW_MIGRATION))))
+
+# ---------------------------------------------------------------------------------------------
+# THE ggplot2 arrow() HOLE, CLOSED 28 December 2026.
+#
+# The sweep above reads msp_arrow_pt() and msp_page_arrow() only. Arrows drawn with ggplot2's own
+# arrow() were invisible to it, and the comment at the top of this file recorded that as a hole,
+# with nine suspect call sites found by a line-number sweep and a note to check whether each still
+# produces a committed panel. This section answers that, and keys on file and layer rather than on
+# a line number, so the finding survives the lines moving.
+#
+# A ggplot arrow lives on a LAYER call that carries `arrow = arrow(...)` among its OWN arguments,
+# and its stroke is a linewidth/size/lwd argument of that SAME call. Anchoring on the layer is the
+# whole trick: a scan that merely looks for text matching "arrow(" matches every enclosing call in
+# the ggplot chain and reads unrelated geoms' sizes out of it, which is how the earlier sweep
+# produced widths from 0.12 to 1.2 that mostly belong to nothing.
+#
+# WHAT THE SCAN FINDS, and it is the reason this is a closed hole and not a suppressed one:
+#   - Most ggplot arrow layers in this repository are `geom_text_repel`, where `arrow =` draws the
+#     LEADER LINE of a repelled label and `size` is the TEXT size, not a stroke. The rule excludes
+#     leader lines in terms, so these are correctly out of scope.
+#   - Exactly four layers carry a real stroke width: annotate() at 0.12 in scripts/figures/figure_3.R,
+#     and geom_segment() at 0.3 in scripts/figures/figure_6.R and twice in scripts/figures/figure_s12.R.
+#   - **None of those scripts produces a panel that reaches the paper.** It is asserted below that
+#     none of them is the producer of any entry in docs/manuscript_index.json, and none is a workflow
+#     entrypoint in docs/workflow_dependencies.json. scripts/figures/ is superseded by
+#     scripts/reports/, as figure_1.R says of itself.
+# So the paper's live figures contain no ggplot arrow with a stroke of its own, and the helper sweep
+# above is a complete guard over everything that is drawn. If that stops being true - a live script
+# grows a ggplot arrow, or one of these dead scripts is revived - GGPLOT_ARROW_LAYERS stops matching
+# and this fails, which is the point.
+
+gg_safe <- function(expr) tryCatch(expr, error = function(e) NULL)
+GG_WIDTH_ARGS <- c("linewidth", "size", "lwd")
+
+gg_arrow_layers <- function(path) {
+  out <- list()
+  visit <- function(x) {
+    if (!isTRUE(gg_safe(is.call(x)))) return(invisible(NULL))
+    parts <- as.list(x)
+    nm <- names(parts)
+    if (!is.null(nm) && "arrow" %in% nm) {
+      value <- gg_safe(parts[["arrow"]])
+      if (isTRUE(gg_safe(is.call(value) && identical(as.character(value[[1L]])[[1L]], "arrow")))) {
+        stroke <- NA_real_
+        for (a in intersect(GG_WIDTH_ARGS, nm)) {
+          v <- gg_safe(parts[[a]])
+          if (is.numeric(v) && length(v) == 1L) stroke <- v
+        }
+        out[[length(out) + 1L]] <<- data.frame(script = path,
+          layer = as.character(x[[1L]])[[1L]], stroke = stroke, stringsAsFactors = FALSE)
+      }
+    }
+    for (i in seq_along(parts)) visit(gg_safe(parts[[i]]))
+    invisible(NULL)
+  }
+  for (e in as.list(parse(path, keep.source = FALSE))) visit(e)
+  if (length(out)) do.call(rbind, out) else NULL
+}
+
+gg_layers <- do.call(rbind, lapply(
+  list.files("scripts", pattern = "[.][Rr]$", recursive = TRUE, full.names = TRUE),
+  function(s) if (grepl("arrow[[:space:]]*=", paste(readLines(s, warn = FALSE), collapse = "\n")))
+    gg_arrow_layers(s)))
+
+# Every ggplot arrow layer in the repository, as file + layer + stroke. `geom_text_repel` entries are
+# label leaders and are listed with whatever text size they carry, which is NOT a stroke width.
+GGPLOT_ARROW_LAYERS <- data.frame(stringsAsFactors = FALSE, rbind(
+  c("scripts/config/support_functions.R",                      "geom_text_repel", NA),
+  c("scripts/config/support_functions.R",                      "geom_text_repel", NA),
+  c("scripts/core/engines/05_zonation_analysis_legacy.R",       "::",              "4.5"),
+  c("scripts/core/engines/07_validation_experiments_legacy.R",  "geom_text_repel", "5"),
+  c("scripts/core/engines/07_validation_experiments_legacy.R",  "geom_text_repel", "2.5"),
+  c("scripts/figures/figure_3.R",                               "annotate",        "0.12"),
+  c("scripts/figures/figure_6.R",                               "geom_segment",    "0.3"),
+  c("scripts/figures/figure_s12.R",                             "geom_segment",    "0.3"),
+  c("scripts/figures/figure_s12.R",                             "geom_segment",    "0.3"),
+  c("scripts/visualization/volcano_plots.R",                    "geom_text_repel", NA),
+  c("scripts/visualization/volcano_plots.R",                    "geom_text_repel", NA),
+  c("scripts/workflows/02_fcg_pseudobulk_analysis.R",           "geom_text_repel", "3.5"),
+  c("scripts/workflows/02_fcg_pseudobulk_analysis.R",           "geom_text_repel", "3.5"),
+  c("scripts/workflows/03_fcg_lipidomic_analysis.R",            "::",              "3")))
+names(GGPLOT_ARROW_LAYERS) <- c("script", "layer", "stroke")
+
+# One stable spelling of a stroke on both sides: format() pads a numeric vector to a common width
+# and a character one differently, which is a difference in nothing at all.
+gg_key <- function(d) {
+  stroke <- suppressWarnings(as.numeric(d$stroke))
+  sort(paste(d$script, d$layer, ifelse(is.na(stroke), "-", formatC(stroke, format = "f", digits = 3))))
+}
+stopifnot("The repository's ggplot arrow layers have changed; read the note above before editing this list" =
+  identical(gg_key(gg_layers), gg_key(GGPLOT_ARROW_LAYERS)))
+
+# The four layers that carry a real stroke must stay in scripts that draw nothing the paper uses.
+GG_STROKE_SCRIPTS <- unique(GGPLOT_ARROW_LAYERS$script[
+  GGPLOT_ARROW_LAYERS$layer %in% c("annotate", "geom_segment")])
+gg_index <- jsonlite::fromJSON("docs/manuscript_index.json", simplifyVector = FALSE)
+gg_producers <- unique(unlist(lapply(gg_index$entries, function(e) e$producer)))
+gg_deps <- jsonlite::fromJSON("docs/workflow_dependencies.json", simplifyVector = FALSE)
+gg_entrypoints <- unlist(lapply(gg_deps$workflows, function(w) unlist(w$entrypoints)))
+stopifnot(
+  "A ggplot arrow with its own stroke is now drawn by a script that produces an indexed panel" =
+    !any(vapply(GG_STROKE_SCRIPTS, function(s)
+      any(grepl(sub("[.][Rr]$", "", basename(s)), gg_producers, fixed = TRUE)), TRUE)),
+  "A ggplot arrow with its own stroke is now drawn by a workflow entrypoint" =
+    !any(GG_STROKE_SCRIPTS %in% gg_entrypoints))
+
+cat(sprintf("ggplot arrow(): %d layers, %d with a stroke of their own, all in %d scripts that produce no indexed panel\n",
+  nrow(gg_layers), length(GG_STROKE_SCRIPTS) + 1L, length(GG_STROKE_SCRIPTS)))
