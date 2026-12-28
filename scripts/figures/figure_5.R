@@ -658,7 +658,7 @@ fcgl_save(p5e, "Fig5E_KD_efficiency_Mtmr11.pdf", 26, 40)
 ### Fig. 5 - Mtmr11 knockdown concordance, male periportal network (5F) ###
 #
 # x: Mtmr11-lipid Pearson r in periportal hepatocytes of the 22 testis-bearing
-# FCG mice (prespecified male periportal network); y: limma t for Mtmr11 siRNA
+# FCG mice (stated male periportal network); y: limma t for Mtmr11 siRNA
 # vs control lipid changes in primary hepatocytes (4 replicates each); 325
 # matched lipid species. Data and ULM score (-6.65) as the 2026-11-20 PI-meeting
 # redraw (ULM uses all 554 knockdown lipids, unmatched with zero weight; its p

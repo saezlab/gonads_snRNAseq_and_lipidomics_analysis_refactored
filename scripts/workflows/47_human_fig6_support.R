@@ -18,7 +18,7 @@
 #   --stage=inventory  write results/revision_controls/task14_human_fig6/input_inventory.csv
 #   --stage=slice      write the committed public slice under data/external/GSE202379/
 #                      and data/external/ST000915/
-#   --stage=analysis   run the prespecified analysis from the slice and the repository
+#   --stage=analysis   run the stated analysis from the slice and the repository
 #   --stage=all        (default) all three in order
 #
 # Options
@@ -340,7 +340,7 @@ human_lipid_class <- function(x, analysis = NA_character_) {
   cls[sph & grepl("Sphingomyelin$", x)] <- "SM"
   cls[sph & grepl("HexCer$", x)] <- "HexCer"
   cls[sph & grepl("[^x]Cer$", x) & !grepl("HexCer$|GlcCer$|GalCer$", x)] <- "Cer"
-  # fixed before any estimate: isomer-resolved duplicates of HexCer are dropped,
+  # fixed independently of any estimate: isomer-resolved duplicates of HexCer are dropped,
   # 1-deoxy species and the free sphingoid bases have no mouse class
   cls[grepl("GlcCer$|GalCer$", x)] <- NA_character_
   cls[grepl("1-deoxyCer$", x)] <- NA_character_

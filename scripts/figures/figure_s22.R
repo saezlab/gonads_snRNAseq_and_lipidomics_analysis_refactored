@@ -148,7 +148,7 @@ write.csv(res_s22d, fcgl_path("fcgl_paper/figure_source_data/FigS22D_sorted_hepa
 # PP fractions are enriched for the intended zones. Paired within mouse
 # (PC - PP per mouse), on raw areas centred on each sample's median (internal
 # standards removed; see Data 1), so the loading difference between fractions
-# does not enter. Pre-specified checks:
+# does not enter. Stated checks:
 #   Glutamine     - glutamine synthetase (Glul) is exclusively pericentral: expect PC > PP
 #   Cholic acid   - primary bile acid synthesis (Cyp7a1, Cyp8b1) is pericentral: expect PC > PP
 #   Taurocholic acid - its conjugate, same expectation

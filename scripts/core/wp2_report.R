@@ -137,7 +137,7 @@ wp2_write_package_report <- function(output_root = analysis_path("historical_wf1
     "## 4. Shared cohort, processing, QC and sensitivity analyses", "",
     wp2_report_subsection("Cohort, processing and QC", zsec("Cohort, processing and QC")),
     wp2_report_subsection("Pooled molecular mapping and analytical-quality sensitivities", psec("Molecular mapping and analytical-quality sensitivities")),
-    wp2_report_subsection("Zonation quality-field and RNA-layer sensitivities", zsec("Prespecified sensitivities")),
+    wp2_report_subsection("Zonation quality-field and RNA-layer sensitivities", zsec("Stated sensitivities")),
     "## 5. Interpretation and remaining input limitations", "",
     before_limitations(pooled_interpretation), "", before_limitations(zonal_interpretation), "",
     "Recorded input limitations:", "", paste0("- ", limitations), "",

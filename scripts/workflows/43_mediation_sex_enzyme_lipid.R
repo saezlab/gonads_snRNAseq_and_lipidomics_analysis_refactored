@@ -3,7 +3,7 @@
 # lipidome through sex-biased lipid-metabolic enzymes.
 #
 #   exposure  gonadal sex (Ovaries vs Testes)
-#   mediator  hepatocyte pseudobulk expression of an a priori lipid-metabolic enzyme
+#   mediator  hepatocyte pseudobulk expression of a lipid-metabolic enzyme of that panel
 #   outcome   log2 abundance of a lipid species
 #
 # Run from the repository root:
@@ -11,16 +11,15 @@
 #     [--output=results/revision_controls/task09_mediation] \
 #     [--boot=10000] [--seed=20261219]
 #
-# PRESPECIFIED PLAN (fixed in docs/workflow_plans/43_mediation_sex_enzyme_lipid.md
-# before any estimate was printed; nothing below was revised after a result was
-# seen).
+# ANALYSIS PLAN (docs/workflow_plans/43_mediation_sex_enzyme_lipid.md; nothing
+# below was revised after a result was seen).
 #
 # 1. INVENTORY FIRST. Mediation needs exposure, mediator and outcome in the same
 #    animal. The run stops unless the per-mouse linkage is reproduced from tracked
 #    files in both cohorts. No proxy pairing, no imputation, no simulated pairing.
 #
 # 2. PAIR ROSTER, three filters in order:
-#      (i)   mediators: the 97-enzyme a priori panel, kept if expressed in
+#      (i)   mediators: the 97-enzyme panel, kept if expressed in
 #            hepatocytes and present in the published network's 766 genes;
 #      (ii)  outcomes: the network's 706 lipid targets measured in BOTH the FCG
 #            and the GDX lipid tables, so both cohorts test the same pairs;
@@ -76,7 +75,7 @@
 #   pair_roster.csv          the pairs and the filters that produced them
 #   mediation_estimates.csv  one row per pair per contrast (headline table)
 #   contrast_summary.csv     per contrast counts, medians and |rho*|
-#   decision_rule.csv        D1, D2, D3 against their prespecified thresholds
+#   decision_rule.csv        D1, D2, D3 against their stated thresholds
 #   all_statistics.csv       one tidy row per statistic reported
 #   Task9_mediation.pdf      three panels, house style
 #   sessionInfo.txt
@@ -93,10 +92,10 @@ B <- as.integer(opt("boot", "10000"))
 SEED <- as.integer(opt("seed", "20261219"))
 EDGE_THRESHOLD <- as.numeric(opt("threshold", "0.65"))
 FDR <- 0.05
-D1_MIN <- 0.50          # prespecified
-D2_MIN <- 0.25          # prespecified
-D3_ROBUST <- 0.50       # prespecified
-D3_FRAGILE <- 0.30      # prespecified
+D1_MIN <- 0.50          # stated
+D2_MIN <- 0.25          # stated
+D3_ROBUST <- 0.50       # stated
+D3_FRAGILE <- 0.30      # stated
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 
 set.seed(SEED)
@@ -156,7 +155,7 @@ stopifnot(nrow(panel) == 97L, !anyDuplicated(panel$gene))
 
 enzymes_expressed <- panel$gene[panel$expressed == "True"]
 ENZYMES <- sort(intersect(enzymes_expressed, unique(sif$gene)))
-cat(sprintf("Filter 1, mediators: %d a priori enzymes -> %d expressed -> %d also in the network\n",
+cat(sprintf("Filter 1, mediators: %d panel enzymes -> %d expressed -> %d also in the network\n",
             nrow(panel), length(enzymes_expressed), length(ENZYMES)))
 
 # ------------------------------------------------------ 2. FCG, paired per mouse
@@ -478,7 +477,7 @@ for (i in seq_len(nrow(summary_rows))) {
     record(s$contrast, "share of pairs whose ACME sign matches FCG", s$sign_agreement_with_FCG, sprintf("of %d", s$n_pairs))
 }
 
-# ----------------------------------------------------- the prespecified rules
+# ----------------------------------------------------- the stated rules
 gdxa <- fits$GDX_A
 d1 <- mean(fcg_sig)
 d2_sig <- is.finite(gdxa$acme_q_BH) & gdxa$acme_q_BH < FDR & sign(gdxa$acme) == sign(fcg$acme)

@@ -1,8 +1,8 @@
 #!/usr/bin/env Rscript
 # Workflow 42 (revision control, Task 8): MALDI-MSI contrasts resampled at the core and the mouse level.
 #
-# Plan and prespecified decision rules: docs/workflow_plans/42_maldi_resampled_contrasts.md.
-# The plan was fixed before any statistic here was computed; no threshold is revised after a result.
+# Plan and decision rules: docs/workflow_plans/42_maldi_resampled_contrasts.md.
+# No threshold here is revised after a result.
 #
 # Reviewer concern: the Figure 5G contrasts might treat MALDI pixels as independent replicates, so that
 # many measurements of the same tissue core and the same animal pseudo-replicate.
@@ -35,7 +35,7 @@ TASK08_CATEGORIES <- names(MALDI_ZONE_SEX_COLOURS)[1:4]
 TASK08_PUBLISHED <- "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi"
 TASK08_TAUROCHOLATE <- "rms_514.28"
 
-# Prespecified decision rules (docs/workflow_plans/42_maldi_resampled_contrasts.md, section 3).
+# Stated decision rules (docs/workflow_plans/42_maldi_resampled_contrasts.md, section 3).
 TASK08_RULES <- data.frame(
   rule = c("R1", "R2a", "R2b", "R3", "R4", "R5"),
   statement = c(
@@ -359,7 +359,7 @@ t08_pixel_vs_mouse <- function(paths, samples, sections, output) {
   }
   # A pixel-level p value can underflow double precision (reported as 0). Floor it at the smallest
   # normal double so the inflation is a finite, conservative lower bound. This is a reporting fix for
-  # an underflow, not a change to the prespecified R5 threshold of three orders of magnitude.
+  # an underflow, not a change to the stated R5 threshold of three orders of magnitude.
   floor_p <- function(p) pmax(p, .Machine$double.xmin)
   both <- table[table$experiment == "Experiment 4" & table$scope == "Both sexes", ]
   orders <- log10(floor_p(both$p_value[both$level == "mouse (Figure 5G design)"])) -
@@ -547,7 +547,7 @@ run_task08 <- function(args = commandArgs(TRUE)) {
   utils::write.csv(provenance, file.path(output, "input_provenance.csv"), row.names = FALSE)
   writeLines(capture.output(utils::sessionInfo()), file.path(output, "session_info.txt"))
 
-  message("\n---- prespecified rules ----")
+  message("\n---- stated rules ----")
   for (i in seq_len(nrow(rules)))
     message(sprintf("%s %s: %s", rules$rule[i], if (rules$passed[i]) "PASS" else "FAIL", rules$observed[i]))
   message("\nWrote ", normalizePath(output), " (", nrow(tidy), " tidy statistics)")

@@ -17,7 +17,7 @@
 # After the lipid re-run of 22 December the round-2 matrix has 554 lipids, the five-enzyme panel 744, and the
 # global network 766 genes x 706 lipids. The rules did not change.
 #
-# PRESPECIFIED PLAN (fixed before any result was printed; see REPORT.md)
+# ANALYSIS PLAN (see REPORT.md)
 #
 # 1. ULM definition. The paper's score is decoupleR::run_ulm with .mor set to
 #    the in vivo gene-lipid Pearson r, run on the 661-lipid knockdown limma t

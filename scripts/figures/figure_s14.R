@@ -1,6 +1,6 @@
 ### Figure S14 panels ###
 #
-# Primary hepatocyte markers and prespecified knockdown efficiency.
+# Primary hepatocyte markers and stated knockdown efficiency.
 #
 # Sections in this file:
 #   S14A
@@ -175,7 +175,7 @@ ggsave(
 )
 
 
-### Fig. S14 - Knockdown efficiency of prespecified siRNAs (S14B) ###
+### Fig. S14 - Knockdown efficiency of stated siRNAs (S14B) ###
 #
 # Primary hepatocyte siRNA round CSB336 (bulk RNA-seq, Nov 2026): Neg2 control
 # and Pld1, Pld1 + Pld2, Rxra, Cebpb and Pla2g4a siRNAs, 4 replicates each.

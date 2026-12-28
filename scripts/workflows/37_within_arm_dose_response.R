@@ -4,14 +4,14 @@
 # A knockdown arm's lipid effect can always be blamed on the shared transfection
 # response. A CONTINUOUS dependence on knockdown depth cannot: the shared
 # response does not vary with how deeply a given well was knocked down. This
-# script asks whether each enzyme arm's prespecified lipid set tracks that arm's
+# script asks whether each enzyme arm's stated lipid set tracks that arm's
 # own target expression, well by well.
 #
 # Run from the repository root:
 #   Rscript scripts/workflows/37_within_arm_dose_response.R \
 #     [--output=results/revision_controls/task03_within_arm_dose_response]
 #
-# PRESPECIFIED PLAN (fixed before any result was printed; see REPORT.md)
+# ANALYSIS PLAN (see REPORT.md)
 #
 # 1. One experiment only: CSB334, the five-enzyme panel, because it is the only
 #    knockdown round whose RNA-seq wells and lipidomics wells are THE SAME wells.
@@ -29,7 +29,7 @@
 # 3. Lipid set score per well: each lipid's log2 TIC is standardised across all
 #    24 wells, then
 #        score(well) = mean z over the set - mean z over the reference set
-#    with set and reference taken from the repository's own prespecified
+#    with set and reference taken from the repository's own stated
 #    definitions (scripts/core/validation_enzyme_kd.R, ekd_tests):
 #        Cers6  C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids
 #        Sgms1  SM vs all other lipids
@@ -37,7 +37,7 @@
 #    and, for the Elovl1 arm, from the pairing fixed in the task brief itself
 #    ("Elovl1 and Elovl3 -> C22-C26 species"): species carrying a C22-C26 chain
 #    versus other chain-resolved species.
-#    ELOVL6 IS SKIPPED. Neither the repository nor the task brief prespecifies a
+#    ELOVL6 IS SKIPPED. Neither the repository nor the task brief states a
 #    lipid set for it, and ground rule 1 forbids substituting a proxy. Its target
 #    expression is still reported, so the omission is visible.
 #
@@ -64,7 +64,7 @@
 #    (iv)  random-effects meta-analysis (DerSimonian-Laird) of the per-arm
 #          within_arm slopes, as a sensitivity that does not pool the wells.
 #
-#    POWER CAVEAT, stated before the result: a within-arm slope can only be
+#    POWER CAVEAT: a within-arm slope can only be
 #    estimated if knockdown depth actually varies between the four wells of an
 #    arm. The spread of target log2 CPM within each arm is therefore reported
 #    beside every within-arm estimate, and a null with almost no spread means
@@ -110,7 +110,7 @@ ARM_TARGET <- c(Cers6 = "Cers6", Elovl3 = "Elovl1", Elovl6 = "Elovl6",
                 Scd1 = "Scd1", Sgms1 = "Sgms1")
 ARM_LABEL <- c(Cers6 = "Cers6", Elovl3 = "Elovl1 (siElovl3)", Elovl6 = "Elovl6",
                Scd1 = "Scd1", Sgms1 = "Sgms1")
-# Arms with a prespecified lipid set. Elovl6 is deliberately absent.
+# Arms with a stated lipid set. Elovl6 is deliberately absent.
 ARM_SET <- c("Cers6", "Elovl3", "Scd1", "Sgms1")
 
 inventory <- list()
@@ -384,5 +384,5 @@ w(do.call(rbind, lapply(names(SETS), function(a) data.frame(
   stringsAsFactors = FALSE))), "set_definitions.csv")
 w(do.call(rbind, stats_rows), "all_statistics.csv")
 writeLines(utils::capture.output(utils::sessionInfo()), file.path(OUT, "sessionInfo.txt"))
-cat("\nElovl6 has no prespecified lipid set in the repository or the task brief and was skipped.\n")
+cat("\nElovl6 has no stated lipid set in the repository or the task brief and was skipped.\n")
 cat("Wrote Task 3 outputs to ", OUT, "\n", sep = "")

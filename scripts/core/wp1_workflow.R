@@ -120,7 +120,7 @@ wp1_run <- function(args = commandArgs(trailingOnly = TRUE)) {
     })
     do.call(rbind, ans)
   }
-  cat("Fitting fixed primary weighted model and prespecified sensitivities...\n")
+  cat("Fitting fixed primary weighted model and stated sensitivities...\n")
   primary <- wp1_fit(y, meta)
   unweighted <- wp1_fit(y, meta, weighted = FALSE)
   qc30 <- wp1_fit(y[ledger$feature_id[ledger$keep_qc30], , drop = FALSE], meta)

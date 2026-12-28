@@ -702,8 +702,8 @@ utils::write.csv(do.call(rbind, SPECIES), file.path(OUT, "species_level_results.
 utils::write.csv(do.call(rbind, OFFSETS), file.path(OUT, "internal_standard_offsets.csv"), row.names = FALSE)
 utils::write.csv(do.call(rbind, STANDARD_QC), file.path(OUT, "internal_standards.csv"), row.names = FALSE)
 
-# ---- the decision rule, applied exactly as prespecified. IS_global vs pipeline is the primary arm; the
-# same rule is also tabulated for every prespecified sensitivity arm, with no threshold changed.
+# ---- the decision rule, applied exactly as stated. IS_global vs pipeline is the primary arm; the
+# same rule is also tabulated for every stated sensitivity arm, with no threshold changed.
 rule_rows <- all_statistics[all_statistics$endpoint %in%
                               c("class_ulm_pearson_r", "class_ulm_sign_kept",
                                 "class_ulm_opposite_sign_new_significant") &
@@ -722,11 +722,11 @@ verdict <- do.call(rbind, lapply(split(rule_rows, paste(rule_rows$cohort, rule_r
 verdict$survives <- verdict$P1_pass & verdict$P2_pass & verdict$P3_pass
 verdict <- verdict[order(!verdict$prespecified_primary, verdict$cohort), ]
 utils::write.csv(verdict, file.path(OUT, "decision_rule.csv"), row.names = FALSE)
-say("\n==== decision rule (prespecified: P1 r >= 0.90, P2 = 1, P3 = 0) ====")
+say("\n==== decision rule (stated: P1 r >= 0.90, P2 = 1, P3 = 0) ====")
 say("Primary arm (IS_global vs pipeline):")
 print(verdict[verdict$prespecified_primary, setdiff(names(verdict), "prespecified_primary")],
       row.names = FALSE)
-say("\nThe same rule on the prespecified sensitivity arms:")
+say("\nThe same rule on the stated sensitivity arms:")
 print(verdict[!verdict$prespecified_primary, setdiff(names(verdict), "prespecified_primary")],
       row.names = FALSE)
 

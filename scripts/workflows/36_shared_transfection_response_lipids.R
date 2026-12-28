@@ -16,14 +16,14 @@
 # After the lipid re-run of 22 December the round-2 matrix has 554 lipids, the five-enzyme panel 744, and the
 # global network 766 genes x 706 lipids. The rules did not change.
 #
-# PRESPECIFIED PLAN (fixed before any result was printed; see REPORT.md)
+# ANALYSIS PLAN (see REPORT.md)
 #
 # 1. Two readout matrices, both already tracked, neither recomputed here.
 #    Round 2:  661 lipids x 5 knockdowns, limma moderated t versus Neg2
 #              (knockdown_t_table.csv; the readout Task 1 and Figures 4G/6F use).
 #    Enzymes:  890 lipids x 5 siRNAs, limma moderated t versus Neg2, blocked on
 #              replicate set (TableS15_enzyme_knockdown_lipid_effects.csv, column
-#              t; the readout Figures 3G and S8C and Table S15 use).
+#              t; the readout Figures 3F and S8C and Table S15 use).
 #              [Note added 24 Dec 2026, plan text left as written: that table now
 #              holds 744 lipids x 5 siRNAs. The count fell from 890 when Workflow 49
 #              took over the ion-mode merge (22 Dec 2026); the matrix read here is the
@@ -57,7 +57,7 @@
 #    residualised readout. Raw, PC1-residual and mean-residual verdicts are all
 #    reported, for all five arms, whatever the outcome.
 #
-# 6. DECISION RULE FOR (c), FIXED NOW. The prespecified set tests of the
+# 6. DECISION RULE FOR (c), FIXED NOW. The stated set tests of the
 #    five-enzyme panel are rebuilt with the repository's own definitions
 #    (scripts/core/validation_enzyme_kd.R, ekd_chains and ekd_tests): a two-sided
 #    Wilcoxon rank-sum test of the set against its reference set. A test
@@ -65,10 +65,10 @@
 #    the same side of the reference median as in the published test. The raw
 #    recomputation must reproduce the tracked p values or the run aborts.
 #
-#    NOTE ON COUNT. The task asks for "the three prespecified set tests". The
-#    repository records FOUR prespecified (siRNA, test) pairs: Cers6 -> C16:0
+#    NOTE ON COUNT. The task asks for "the three stated set tests". The
+#    repository records FOUR stated (siRNA, test) pairs: Cers6 -> C16:0
 #    N-acyl sphingolipids, Sgms1 -> SM, Sgms1 -> C16:0 N-acyl sphingolipids (a
-#    prespecified negative control, published p = 0.581) and Scd1 -> 16:1/18:1
+#    stated negative control, published p = 0.581) and Scd1 -> 16:1/18:1
 #    glycerolipids. All four are reported.
 #
 # 7. Every negative is reported in full. All three readouts' complete 5 x 769
@@ -78,7 +78,7 @@
 # Outputs, in --output:
 #   input_inventory.csv                  every file read, with size
 #   reproduction_check.csv               ULM against tracked decoupleR; the
-#                                        raw prespecified tests against tracked
+#                                        raw chain tests against tracked
 #   round2_arm_correlations.csv          (a) pairwise r, round 2
 #   round2_pca.csv                       (a) variance per PC and PC1 loadings
 #   enzyme_arm_correlations.csv          (a) pairwise r, five-enzyme panel
@@ -374,7 +374,7 @@ for (i in seq_len(nrow(decision))) {
            decision$own_gene_residual[i], decision$BH_q_one_sided[i], decision$gene_specific_by_rule[i]))
 }
 
-# ------------------------------------- 7. (c) prespecified tests per readout
+# ------------------------------------- 7. (c) stated tests per readout
 source("scripts/core/validation_enzyme_kd.R", local = TRUE)
 chains <- ekd_chains(EKD_LIPID)
 tests_for <- function(readout) {
@@ -402,7 +402,7 @@ check_rows[[3L]] <- data.frame(
   max_abs_difference = max(abs(log10(raw_tests$p_ranksum) - log10(published$p_ranksum[m]))),
   stringsAsFactors = FALSE)
 if (check_rows[[3L]]$max_abs_difference > 1e-8) {
-  stop("The raw prespecified tests do not reproduce the tracked p values; refusing to continue.")
+  stop("The raw chain tests do not reproduce the tracked p values; refusing to continue.")
 }
 
 tests$direction_set_below_reference <- tests$median_t_set < tests$median_t_reference
@@ -411,7 +411,7 @@ tests$same_direction_as_raw <- tests$direction_set_below_reference == raw_direct
 tests$survives <- tests$p_ranksum < 0.05 & tests$same_direction_as_raw
 tests$survives[tests$readout == "raw"] <- NA
 
-cat("\n(c) prespecified set tests, the four prespecified pairs:\n")
+cat("\n(c) set tests, the four named pairs:\n")
 pre <- tests[tests$prespecified, c("readout", "sirna", "test", "n_set", "n_reference",
                                    "median_t_set", "median_t_reference", "p_ranksum", "survives")]
 pre$test <- substr(pre$test, 1L, 44L)
@@ -475,7 +475,7 @@ p_c <- ggplot2::ggplot(pre_plot, ggplot2::aes(x = readout_label, y = -log10(p_ra
   ggplot2::geom_hline(yintercept = -log10(.05), linetype = "dashed", colour = "grey60", linewidth = .25) +
   ggplot2::geom_line(linewidth = .4) + ggplot2::geom_point(size = 1.6) +
   ggplot2::labs(x = NULL, y = expression(-log[10]~"rank-sum p"), colour = NULL,
-                title = "Task 2c: prespecified set tests of the five-enzyme panel") +
+                title = "Task 2c: stated set tests of the five-enzyme panel") +
   msp(7)
 ggplot2::ggsave(file.path(OUT, "Task2_prespecified_tests.pdf"), p_c, width = 150, height = 72,
                 units = "mm", device = grDevices::cairo_pdf)

@@ -1,8 +1,8 @@
 #!/usr/bin/env Rscript
-# Did the PRESPECIFIED lipid targets move in the predicted direction? (CSB336, Exp4)
+# Did the STATED lipid targets move in the predicted direction? (CSB336, Exp4)
 #
-# The prespecified panels are fixed in docs/cosmos_factor1_ko_validation_targets.md
-# ("Prespecified lipid readouts") and were written before the experiment:
+# The stated panels are fixed in docs/cosmos_factor1_ko_validation_targets.md
+# ("Stated lipid readouts") and were written before the experiment:
 #   PA3   PA(16:0_18:2), PA(16:1_18:2), PA(18:1_18:2)   PC->PA products, the PLD readout
 #   DG2   DG(16:0_22:6), DG(18:0_20:4)                  PLPP1-associated PA->DG products
 #   DG3   DG2 plus DG(18:0_22:6)                        PLC-associated DG readouts
@@ -18,14 +18,14 @@
 # keeping the higher-QC ion where a lipid was measured twice, so nothing here is counted
 # twice.
 #
-# PA3 can therefore be tested at last - but only in part. Of its three prespecified species,
+# PA3 can therefore be tested at last - but only in part. Of its three stated species,
 # TWO are in the table this script reads:
 #   PA(18:1_18:2)  present, annotated so in this experiment and in the FCG panel
 #   PA(16:0_18:2)  present since 22 December 2026 under the FCG name: the delivery assigns its
 #                  PA 34:2 to PA 16:1_18:1, and Workflow 50 matches that peak to the FCG lipid
 #                  PA 16:0_18:2 by formula and aligned retention time (0.003 min apart)
 #   PA(16:1_18:2)  absent - no PA 34:3 feature at all
-# So PA3 is a two-of-three test, not the three-species panel that was prespecified, and it
+# So PA3 is a two-of-three test, not the three-species panel that was stated, and it
 # should be reported that way. Both carry the usual isomer caveat: MS1 sum composition plus
 # MS/MS does not always resolve which acyl pair is present, and for PA(16:0_18:2) the two
 # experiments were annotated differently.

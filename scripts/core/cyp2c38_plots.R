@@ -76,7 +76,7 @@ wp1_make_plots <- function(out, y, meta, feature_ledger, fit_primary,
   contrast_titles <- c("Pooled KO - WT (equal sexes)", "Female KO - WT",
                        "Male KO - WT", "Interaction: male - female effect")
   if (!all(contrast_names %in% differential$contrast)) {
-    stop("Differential plots require all four prespecified contrasts.")
+    stop("Differential plots require all four stated contrasts.")
   }
   plot_dir <- file.path(out, "plots")
   dir.create(plot_dir, recursive = TRUE, showWarnings = FALSE)
@@ -164,7 +164,7 @@ wp1_make_plots <- function(out, y, meta, feature_ledger, fit_primary,
     graphics::barplot(meta$precision_weight, names.arg = animal_labels,
                       col = point_colors, border = NA, las = 2, cex.names = 0.62,
                       ylab = "Sample precision weight",
-                      main = "Prespecified sex-group precision weights")
+                      main = "Stated sex-group precision weights")
     graphics::abline(h = 1, col = "#6c7a86", lty = 2)
     graphics::mtext("These weights affect precision, not the equal-sex pooled contrast",
                     side = 3, line = 0.2, cex = 0.72)
@@ -292,7 +292,7 @@ wp1_make_plots <- function(out, y, meta, feature_ledger, fit_primary,
       draw_concordance_panel(main_edges[[i]], main_contrasts[i],
                              main_references[i], main_titles[i], TRUE)
     }
-    graphics::mtext("Cyp2c38 in vivo validation: prespecified main comparisons",
+    graphics::mtext("Cyp2c38 in vivo validation: stated main comparisons",
                     side = 3, outer = TRUE, line = 1.3, font = 2, cex = 1.1)
     graphics::mtext("Negative r and positive signed concordance support the predicted perturbation direction; the fitted line is descriptive.",
                     side = 3, outer = TRUE, line = 0, cex = 0.83)

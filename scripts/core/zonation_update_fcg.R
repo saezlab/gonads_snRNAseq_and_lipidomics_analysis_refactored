@@ -224,7 +224,7 @@ zmu_run07 <- function(output_root, checkpoint = NULL,
         unique(fixed$n_animals),nrow(fixed),ulm$score[1],ulm$p_value[1]),
       x="In-vivo gene-lipid correlation (Pearson r)",
       y="Mtmr11 knockdown lipid effect (t-statistic)",
-      caption=sprintf("Prespecified male-periportal context. Native ULM uses all %d knockdown lipids; unmatched network weights are zero.",nrow(kd)))+
+      caption=sprintf("Fixed male-periportal context. Native ULM uses all %d knockdown lipids; unmatched network weights are zero.",nrow(kd)))+
     ggplot2::theme_classic(base_size=11,base_family="Helvetica")+
     ggplot2::theme(plot.title=ggplot2::element_text(face="bold",size=12),
       plot.subtitle=ggplot2::element_text(size=8.3),plot.caption=ggplot2::element_text(size=7.3,hjust=0))
@@ -551,7 +551,7 @@ zmu_fig5f_panel <- function(output_root) {
   data.frame(panel_id = "Fig6F",
     generated_file = normalizePath(file.path(base, "Fig5F_Mtmr11_male_PP_prespecified.pdf"), mustWork = TRUE),
     source_table = normalizePath(file.path(base, "Mtmr11_male_PP_prespecified_source.csv"), mustWork = TRUE),
-    note = "Prespecified male-periportal reference; unchanged knockdown fit.")
+    note = "Fixed male-periportal reference; unchanged knockdown fit.")
 }
 
 zmu_append_panel <- function(path, entry) {
@@ -626,7 +626,7 @@ zmu_science_finish <- function(output_root, checkpoint = readRDS(file.path(outpu
 zmu_patch_manifest <- function(output_root, include_validation = TRUE) {
   m<-data.frame(scope=c("WF05","WF05","WF05","WF05","WF05","WF07","WF07","WF07"),
     adaptation=c("Versioned output paths","Versioned input paths","Explicit condition order",
-      "Fresh pathway ULM","Zero-frequency category scalar","Reuse knockdown fit","Zonation-only branch","Prespecified Mtmr11 context"),
+      "Fresh pathway ULM","Zero-frequency category scalar","Reuse knockdown fit","Zonation-only branch","Fixed Mtmr11 context"),
     detail=c("All results/zonation paths redirected into fcg05, preserving original outputs.",
       "FCG zonation uses the supplied scaled pseudobulk profiles through the compatibility CSV pair.",
       "Pericentral_Ovaries, Periportal_Ovaries, Pericentral_Testes, Periportal_Testes; exact old-input model replay verified.",

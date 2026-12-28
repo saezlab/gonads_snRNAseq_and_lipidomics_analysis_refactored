@@ -163,7 +163,7 @@ ekd_fit <- function(y, samples) {
   }))
 }
 
-#' The prespecified chain tests behind the Figure S8 text: two-sided Wilcoxon
+#' The stated chain tests behind the Figure S8 text: two-sided Wilcoxon
 #' rank-sum test of the knockdown t of a species set against a reference set.
 #' Each test is also applied to every other siRNA (prespecified = FALSE), so that
 #' a gene-specific effect can be told apart from a shared transfection response:

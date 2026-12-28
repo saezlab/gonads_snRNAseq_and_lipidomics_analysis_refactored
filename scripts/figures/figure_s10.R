@@ -21,7 +21,7 @@
 ### Fig. S10 - Chain-length enzyme gonadal sex bias (S10A) ###
 #
 # Hepatocyte gonadal sex bias (Testes - Ovaries t; positive = male-biased) of
-# the a priori panel of chain-length / saturation enzymes (Table S15; 97 genes,
+# the 97-enzyme panel of chain-length / saturation enzymes (Table S15; 97 genes,
 # figure_source_data/enzyme_panel_97_list.csv). One point per expressed enzyme
 # (89 = genes passing filterByExpr in hepatocytes), grouped by enzyme group;
 # red / blue = female- / male-biased (BH FDR < 0.05), grey = not biased.

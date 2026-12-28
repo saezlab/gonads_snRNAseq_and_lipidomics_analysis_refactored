@@ -2,7 +2,7 @@
 # Does the size of an animal's lipid response to Western diet follow its liver pathology?
 #
 # CF453: 7 mice per sex and diet, so 14 Western-diet animals. Sex drives both measures, so every test is
-# stratified by sex. The scores and tests were fixed before any result was seen (15 December 2026).
+# stratified by sex. The scores and tests are those recorded on 15 December 2026.
 #
 # axis       (primary) position on the WD-minus-SD axis of the animal's own sex, 0 = SD mean, 1 = average WD
 #            response; the axis is computed without the animal itself

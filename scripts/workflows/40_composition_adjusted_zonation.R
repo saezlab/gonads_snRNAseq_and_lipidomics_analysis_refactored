@@ -13,7 +13,7 @@
 #   Rscript scripts/workflows/40_composition_adjusted_zonation.R \
 #     [--output=results/revision_controls/task06_composition_adjusted_zonation]
 #
-# PRESPECIFIED PLAN (fixed before any result was printed; see REPORT.md)
+# ANALYSIS PLAN (see REPORT.md)
 #
 # 1. REPRODUCE FIRST. The published t table is refitted from the tracked zone
 #    matrix with the published model (limma, ~0 + condition, duplicateCorrelation

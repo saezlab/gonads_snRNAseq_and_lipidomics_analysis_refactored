@@ -130,7 +130,7 @@ wp2_pooled_specifications <- function(context, focus_genes) {
 #' vectors across all 14 SD animals. Rejection may result from shared gonadal
 #' sex structure; it does not isolate within-sex correspondence. The conditional
 #' null independently rearranges/resamples vectors within sex, retaining the
-#' between-sex margins. Its prespecified upper tail asks whether positive FCG
+#' between-sex margins. Its stated upper tail asks whether positive FCG
 #' alignment exceeds that produced by the shared sex structure alone. Each draw
 #' is shared by every feature and edge. Monte Carlo p-values use +1 correction.
 #'

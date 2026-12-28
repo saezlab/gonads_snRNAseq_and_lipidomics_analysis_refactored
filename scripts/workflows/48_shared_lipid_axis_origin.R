@@ -27,7 +27,7 @@
 #      enriched (Fisher one-sided p < 0.05, same universe as Workflow 45) for
 #      the other duplex's 7mer-m8 3'UTR site.
 #   Q2 decides against biology if the si-Mtmr11 / si-Cyp2d9 lipid correlation
-#      collapses - prespecified as falling below r = 0.5, i.e. losing more than
+#      collapses - stated as falling below r = 0.5, i.e. losing more than
 #      two thirds of its explained variance - when the replicate/plate block is
 #      taken out, either by fitting within replicate or by blocking in limma.
 #   Q3 is informative only if the two rounds used DIFFERENT duplexes. If they
@@ -432,13 +432,13 @@ cat(sprintf("      replicate means removed per lipid   : r = %.3f\n", r_centred)
 record("Q2", "r, si-Mtmr11 vs si-Cyp2d9, published unblocked fit", r_unblocked, "", P_LIP2)
 record("Q2", "r, same, with the replicate block in the model", r_blocked, "", P_LIP2)
 record("Q2", "r, same, replicate means removed per lipid", r_centred, "", P_LIP2)
-# The prespecified threshold (r = 0.5) did not say whether the within-replicate
+# The stated threshold (r = 0.5) did not say whether the within-replicate
 # arm is summarised by its minimum or its median. Both are reported, and the
 # ambiguity is declared rather than resolved silently after seeing the numbers.
 q2_min <- min(within$pearson_r); q2_med <- stats::median(within$pearson_r)
 cat(sprintf("\nWithin-replicate r: median %.3f, minimum %.3f (replicate %s)\n",
             q2_med, q2_min, within$replicate[which.min(within$pearson_r)]))
-cat("The prespecified rule did not fix minimum against median. Both are reported:\n")
+cat("The stated rule did not fix minimum against median. Both are reported:\n")
 cat(sprintf("  median within replicate below 0.5 : %s\n", q2_med < 0.5))
 cat(sprintf("  minimum within replicate below 0.5: %s\n", q2_min < 0.5))
 cat(sprintf("  either block-removed fit below 0.5: %s\n", min(r_blocked, r_centred) < 0.5))
@@ -460,7 +460,7 @@ mt_id <- dup$sirna_id[dup$gene_symbol == "Mtmr11"]
 cat(sprintf("Mtmr11 duplex %s, rounds used: %s\n", mt_id, mt_rounds))
 same_duplex <- grepl("2025-03-25", mt_rounds) && grepl("2025-04-23", mt_rounds)
 cat(sprintf("The two rounds used the SAME duplex: %s\n", same_duplex))
-cat("Under the prespecified rule, round-to-round agreement is therefore a\n")
+cat("Under the stated rule, round-to-round agreement is therefore a\n")
 cat("reproducibility statement and NOT evidence against a seed artefact.\n")
 record("Q3", "the two Mtmr11 rounds used the same duplex (1 = yes)", as.integer(same_duplex),
        sprintf("%s, rounds %s", mt_id, mt_rounds), P_DUP)

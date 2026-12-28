@@ -20,7 +20,7 @@
 #     [--downloads=~/public_data_downloads/task11_waxman_dhs] \
 #     [--stage=all|inventory] [--flank=10000]
 #
-# PRESPECIFIED PLAN: docs/workflow_plans/46_waxman_dhs_sex_chromatin.md.
+# ANALYSIS PLAN: docs/workflow_plans/46_waxman_dhs_sex_chromatin.md.
 # The inventory and the genome-build determination (stage "inventory") were run
 # first, as the plan requires; the plan and its decision rule were then written
 # in full before any estimand below was computed or printed, and no threshold was
@@ -394,7 +394,7 @@ uni$zonation_cat <- sel$category[match(uni$gene, sel$gene)]
 uni$zonation_gonad <- ifelse(is.na(uni$zonation_cat), NA_character_,
                              ifelse(grepl("^Testes", uni$zonation_cat), "testes", "ovaries"))
 uni$enzyme97 <- uni$gene %in% panel97$gene
-cat(sprintf("Sex-polarised zonation genes: %d of %d in the universe; a priori enzyme panel: %d of %d.\n",
+cat(sprintf("Sex-polarised zonation genes: %d of %d in the universe; enzyme panel: %d of %d.\n",
             sum(uni$zonation), nrow(sel), sum(uni$enzyme97), nrow(panel97)))
 
 # ========================================================== 6. ESTIMATORS
@@ -461,7 +461,7 @@ enr$P0 <- fisher_row("P0 negative control", "sex-biased genes carry a sex-INDEPE
                      uni$bias != "none", uni$dhs_sexindep,
                      "the 66,116 sex-independent DHS; a specificity control, not a decision")
 
-# locus-width adjustment, prespecified sensitivity
+# locus-width adjustment, stated sensitivity
 for (nm in c("male", "female")) {
   y <- if (nm == "male") uni$dhs_male else uni$dhs_female
   x <- uni$bias == nm
@@ -503,7 +503,7 @@ enr$P3h <- fisher_row("P3 GH-responsiveness (gene level)", "genes carrying a STA
                       uni$dhs_male_stat, uni$bias == "male")
 
 ## ---- POST-HOC DIAGNOSTICS (added 2026-12-19, recorded in section 12 of the
-## plan, AFTER the prespecified R2 came out inverted). These carry no decision
+## plan, AFTER the stated R2 came out inverted). These carry no decision
 ## and change no threshold. They ask the one question an inverted R2 demands:
 ## is it an artefact of the +/- 10 kb window rule, or is it in the data?
 cat("--- Post-hoc diagnostics for the inverted R2 (no decision attached).\n")
@@ -650,7 +650,7 @@ enr_tab <- do.call(rbind, enr)
 enr_tab$test_id <- names(enr)
 w(enr_tab[, c("test_id", setdiff(names(enr_tab), "test_id"))], "enrichment_tests.csv")
 
-# exactly the seven prespecified primaries of section 6 of the plan, no others
+# exactly the seven stated primaries of section 6 of the plan, no others
 PRIMARY_QUANTITY <- c(
   "male-biased genes carry a male-biased DHS | odds ratio",
   "female-biased genes carry a female-biased DHS | odds ratio",
@@ -676,7 +676,7 @@ dec <- data.frame(
     "Within the sex-biased DHS, is the association carried by the GH-responsive subset?",
     "Are the sex-polarised zonation genes at sex-biased chromatin beyond their own sex bias?",
     "Is the GH/STAT5 chromatin association stronger than the published AR / ERalpha cistromes?"),
-  prespecified = c(
+  stated = c(
     "supported if BOTH P1 and P2 have OR > 1 with the 95% CI lower bound > 1",
     "supported if >= 2 of the 3 DHS-level contrasts (dynamic vs static, STAT5-bound vs not, hypox-responsive vs not) have OR > 1 with the 95% CI lower bound > 1; 'no GH specificity' if none does; mixed if exactly 1",
     "supported if the adjusted OR (Z2) > 1 with the 95% CI excluding 1",

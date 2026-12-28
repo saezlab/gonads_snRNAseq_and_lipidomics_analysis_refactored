@@ -167,7 +167,7 @@ def inventory(body: dict[int, str], document: Path) -> list[dict]:
                        ("genes_male_PC", "30"), ("genes_male_PP", "25"),
                        ("genes_female_PC", "11"), ("genes_female_PP", "12")]:
         add(101, claim, old, fcg, panel="Figure6A-B / S5A / TableS13")
-    add(101, "opposite_sex_gate", "|t|<1", "Retain prespecified descriptive selection gate", "PRESERVE_ANALYSIS_PARAMETER",
+    add(101, "opposite_sex_gate", "|t|<1", "Retain stated descriptive selection gate", "PRESERVE_ANALYSIS_PARAMETER",
         "A weak opposite-sex statistic is not proof of absence/equivalence. Do not describe selected genes as proven biologically exclusive.")
     add(101, "male_gene_count_interpretation", "many more male-polarized genes;testosterone amplification", fcg, "REASSESS_AFTER_NEW_COUNTS",
         "Retain only if new category counts and interpretation support it; the mechanism remains a hypothesis.")
@@ -219,7 +219,7 @@ def inventory(body: dict[int, str], document: Path) -> list[dict]:
     add(281, "caption_4B_axes_and_signs", "male vs female contrast but positive values labelled female", fcg,
         "VERIFY_AXIS_SIGN_CONVENTION", "Ensure the actual contrast orientation and prose agree; do not infer signs from label wording.", "Figure5B")
     add(291, "caption_5A_gene_total", "78", fcg, panel="Figure6A")
-    add(292, "caption_5B_correlation_cutoff", "|r|>=0.65", "Retain prespecified display/association rule", "PRESERVE_ANALYSIS_PARAMETER", panel="Figure6B")
+    add(292, "caption_5B_correlation_cutoff", "|r|>=0.65", "Retain stated display/association rule", "PRESERVE_ANALYSIS_PARAMETER", panel="Figure6B")
     add(292, "caption_5B_strongest_category_definition", "assign lipids to strongest category", network,
         "RESOLVE_CATEGORY_DEFINITION", "Caption strongest-category wording conflicts with explicit shared/multiple category assignments in body paragraph103. Also, the faithful5C butterfly groups lipids by abundance gonad_bias (lipid logFC sign), not by sex of correlated genes.", "Figure6B-C")
     add(294, "caption_5D_partner_count", "four subnetworks;six lipids each;24 edges", network,
@@ -432,7 +432,7 @@ def populate_saved_results(report: Path, rows: list[dict], edge_rows: list[dict]
         put("Mtmr11_six_display_partners", ";".join(r["lipid"] for r in top6 if r["gene"] == "Mtmr11"), examples_source,
             status="Update partners if retaining top-six rank rule")
         put("network_representatives", "Historical Fmo3/Sult3a1/Mtmr11/Kitl contexts all retained" if all(r["selected_new"] == "TRUE" for r in examples) else "See historical-example eligibility audit",
-            base / "comparisons/fcg_historical_four_examples_audit.csv", status="Retain prespecified examples; refresh edges",
+            base / "comparisons/fcg_historical_four_examples_audit.csv", status="Retain stated examples; refresh edges",
             note="Do not claim these are now the highest-degree genes without comparing new degree ranks.")
         put("caption_5D_partner_count", "Four examples;six top partners each;24 displayed edges", examples_source,
             status="Retain display size; refresh selected partners")

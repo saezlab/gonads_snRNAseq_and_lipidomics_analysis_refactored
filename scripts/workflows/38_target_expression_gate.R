@@ -16,7 +16,7 @@
 #   Rscript scripts/workflows/38_target_expression_gate.R \
 #     [--output=results/revision_controls/task04_target_expression_gate] [--gate=5]
 #
-# PRESPECIFIED PLAN (fixed before any result was printed; see REPORT.md)
+# ANALYSIS PLAN (see REPORT.md)
 #
 # 1. Arms. All 27 rows of Table S19, which covers five transfection rounds. The
 #    eleven round-1 (19 and 25 March 2025) and five round-2 (23 April 2025) arms
@@ -49,7 +49,7 @@
 #
 # 3. DECISION RULE, FIXED NOW.
 #    GATE: an arm is INTERPRETABLE if its control-well CPM is >= 5. The threshold
-#    is fixed here, before any hit rate is computed, and applies to every arm
+#    is fixed here, independently of any hit rate, and applies to every arm
 #    whatever its outcome. The manuscript's own threshold for "not expressed"
 #    (0.1 CPM) is reported beside it as a sensitivity, unchanged after the fact.
 #    HIT: an arm is a HIT if its matched-lipid ULM against its own gene's set is
@@ -132,7 +132,7 @@ P_MET <- c("2025-03-19" = "data/RNA/primary_hepatocytes/20250319transfections/me
 CONTEXT <- c("Ovaries pericentral" = "ova_central", "Ovaries periportal" = "Ovaries_portal",
              "Testes pericentral" = "testes_central", "Testes periportal" = "testes_portal")
 INTERFERON <- c("Ifit1", "Ifit3", "Isg15", "Irf7", "Oasl1", "Rsad2")
-# Which network each round's candidates were picked from (prespecified, see 2).
+# Which network each round's candidates were picked from (stated, see 2).
 ROUND_NETWORK <- c("2025-03-19" = "global", "2025-03-25" = "zonal")
 APRIL_NETWORK <- c(Cyp2b9 = "global", Cyp2c38 = "global", Cyp2d9 = "global",
                    Mtmr11 = "zonal", Sult3a1 = "zonal")
@@ -149,7 +149,7 @@ for (r in names(P_RNA)) need(P_RNA[[r]], paste("round-1 RNA-seq counts,", r))
 for (r in names(P_MET)) need(P_MET[[r]], paste("round-1 sample sheet,", r))
 need(P_S19, "Table S19: control-well CPM and knockdown efficiency, every arm")
 need(P_KDT, "tracked round-2 lipid t-table")
-need(P_FIG, "tracked Figure 4F / 3G matched-lipid ULM, for reproduction")
+need(P_FIG, "tracked Figure 4F / 3F matched-lipid ULM, for reproduction")
 need(P_GLOB, "global (Figure 4) gene-lipid network")
 need(P_T13, "the sex-polarised zonation-biased genes and their contexts")
 need(P_PB, "FCG hepatocyte zonal pseudobulk counts, for in vivo CPM")

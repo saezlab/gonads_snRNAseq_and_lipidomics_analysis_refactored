@@ -3,7 +3,7 @@
 # correlation network identify on top of it?
 #
 # WHY THIS EXISTS. Task 5 (Workflow 39) showed that the Figure 3 edges largely
-# vanish inside each gonad type, and its prespecified decision rule labelled the
+# vanish inside each gonad type, and its stated decision rule labelled the
 # network "shared sex bias". That label answers a narrower question than it
 # sounds like it does. Two readings survive Task 5:
 #
@@ -24,7 +24,7 @@
 #   (ii) how much within-gonad variation in G there was to detect coupling with.
 #
 # Both readings are reported in full. Nothing here revises Task 5's verdict; its
-# decision rule was fixed before its numbers were seen and stands as recorded.
+# decision rule stands as recorded.
 # This is a labelled post-hoc extension, prompted on 19 December 2026 by the
 # observation that co-regulation may be the biology rather than the confound.
 #
@@ -32,7 +32,7 @@
 #   Rscript scripts/workflows/39b_sex_axis_rank_and_identifiability.R \
 #     [--output=results/revision_controls/task05b_sex_axis_rank]
 #
-# PRESPECIFIED PLAN (fixed before any result was printed; see REPORT.md)
+# ANALYSIS PLAN (see REPORT.md)
 #
 # 0. CORRECTION OF RECORD. Task 5 recorded a repository gap: that the Figure 5
 #    zonal networks were built from data/RNA/scaled_RNA_zonation.csv, which is

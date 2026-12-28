@@ -108,8 +108,8 @@ wp1_pairing_join <- function(meta, protein) {
 #' CYP2C38 after losing one allele to stay above the level a normal male liver
 #' carries, so the lipid phenotype appears only in males. That premise is a
 #' statement about protein amount, and the pairing lets it be measured. The
-#' comparisons are reported as a set and are exploratory: there is no single
-#' pre-registered test here.
+#' comparisons are reported as a set and are exploratory, not a single
+#' confirmatory test.
 #'
 #' Undetected values are excluded, so male hetKO means are upper bounds.
 wp1_pairing_levels <- function(d) {
@@ -406,7 +406,7 @@ wp1_pairing_readme <- function(out, d, protein, ulm, concordance, score_cor, dis
     "|---|---:|---:|---:|---:|---:|---:|",
     cross_rows,
     "",
-    sprintf("Losing one allele costs females %.2f log2, against the %.0f expected if the remaining allele is not up-regulated, so there is no compensation at the locus itself. The comparisons are a set of four on one protein and are exploratory; no single test here was pre-registered. See `plots/CYP2C38_protein_by_group.pdf`.",
+    sprintf("Losing one allele costs females %.2f log2, against the %.0f expected if the remaining allele is not up-regulated, so there is no compensation at the locus itself. The comparisons are a set of four on one protein and are exploratory, not a single confirmatory test. See `plots/CYP2C38_protein_by_group.pdf`.",
             cs$difference_log2[cs$comparison == "F_KO_minus_F_WT"], -1),
     "",
     "## Does another arachidonate enzyme compensate?",

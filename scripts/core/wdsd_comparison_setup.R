@@ -227,7 +227,7 @@ wp2_contexts_qc30 <- function(contexts, lipid_ledger) {
   retained <- lipid_ledger$feature_id[lipid_ledger$keep_qc30]
   lapply(contexts, function(x) {
     x$edges <- x$edges[x$edges$feature_id %in% retained, , drop = FALSE]
-    x$eligibility_policy <- paste(x$eligibility_policy, "; prespecified QC-CV <=30% subset")
+    x$eligibility_policy <- paste(x$eligibility_policy, "; stated QC-CV <=30% subset")
     x
   })
 }

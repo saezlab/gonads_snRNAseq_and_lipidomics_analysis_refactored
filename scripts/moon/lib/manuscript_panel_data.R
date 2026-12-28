@@ -209,7 +209,7 @@ moon_ms_grid <- function(replays) {
 moon_ms_kd_arm <- c(Pld1 = "Pld1", Pld2 = "Pld1_Pld2", Pla2g4a = "Pla2g4a",
   Rxra = "Rxra", Cebpb = "Cebpb")
 
-# Join each reviewed enzyme-to-lipid edge to its CSB336 prespecified readout. An edge counts as
+# Join each reviewed enzyme-to-lipid edge to its CSB336 stated readout. An edge counts as
 # tested only when an arm silenced that enzyme AND the lipid was measured in that experiment;
 # "supported" additionally requires significance in the predicted direction.
 moon_ms_attach_knockdown <- function(wanted, knockdown) {

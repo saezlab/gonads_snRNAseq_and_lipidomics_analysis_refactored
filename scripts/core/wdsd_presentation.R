@@ -551,7 +551,7 @@ wp2_make_report <- function(out) {
       label <- switch(name, QC_CV_le30 = "QC CV <=30%", supplied_fill_ge50 = "Supplied Fill % >=0.5", name)
       c("", paste0("### ", label, ": original displayed pairs"), "", baseline_table(x))
     }), use.names = FALSE)
-  } else "No eligible prespecified sensitivity rows were available."
+  } else "No eligible stated sensitivity rows were available."
   fill <- tables$lipid_ledger[["Fill %"]]
   if (is.null(fill) || !is.numeric(fill) || !any(is.finite(fill))) stop("Missing supplied Fill % audit.")
   fill_note <- paste0("The supplied `Fill %` field ranges from ", wp2_format_number(min(fill, na.rm = TRUE)),
@@ -667,10 +667,10 @@ wp2_make_report <- function(out) {
     "", mt_change_note,
     "", "### Displayed Mtmr11 species and analytical quality", "", mt_species_table,
     "", mt_fill_note,
-    "", "Mtmr11 was specified before examining WDSD results. Its coefficient plots compare full and displayed species without requiring their new correlations to exceed the original cutoff. Up to six species are illustrated using actual scaled RNA and log2 whole-liver lipid values from seven mice per diet, prioritizing original displayed membership and then descriptive omission stability/change. The source identities and selection rule are in [the figure ledger](plots/selected_edges_for_figures.csv).",
+    "", "Mtmr11's displayed-species set is carried over unchanged from the original analysis. Its coefficient plots compare full and displayed species without requiring their new correlations to exceed the original cutoff. Up to six species are illustrated using actual scaled RNA and log2 whole-liver lipid values from seven mice per diet, prioritizing original displayed membership and then descriptive omission stability/change. The source identities and selection rule are in [the figure ledger](plots/selected_edges_for_figures.csv).",
     "", if (nrow(mt_edges)) "[Mtmr11 coefficient comparison](plots/Mtmr11_coefficients.pdf) and [individual mouse measurements](plots/Mtmr11_selected_pairs.pdf) support visual inspection; they do not measure enzyme activity, lipid flux or zonal lipid abundance." else "Mtmr11 was unavailable for the paired measurement figures.",
-    "", "## Prespecified sensitivities", "",
-    "The QC-CV <=30% feature restriction was prespecified, and the supplied Fill % >=0.5 restriction was added after input inspection before association analysis. Both rerun native ULM, exact pairings and the independent-marginal null bootstrap on the explicitly restricted original pairs. Neither is independent biological validation. Different denominators can themselves change coefficient-vector statistics; outcomes do not choose the preferred filter. The supplied RNA data layer is an affine replay of the scaled layer, documented in [RNA layer sensitivity](RNA_data_layer_sensitivity.csv), rather than independent normalization evidence.",
+    "", "## Stated sensitivities", "",
+    "The QC-CV <=30% feature restriction was stated, and the supplied Fill % >=0.5 restriction was added after input inspection before association analysis. Both rerun native ULM, exact pairings and the independent-marginal null bootstrap on the explicitly restricted original pairs. Neither is independent biological validation. Different denominators can themselves change coefficient-vector statistics; outcomes do not choose the preferred filter. The supplied RNA data layer is an affine replay of the scaled layer, documented in [RNA layer sensitivity](RNA_data_layer_sensitivity.csv), rather than independent normalization evidence.",
     "", sensitivity_text,
     "", "The [complete sensitivity table](sensitivities.csv) records retained universes and statistics. No confidence interval, reversed concordance score or multiplicity-adjusted discovery claim is needed for this exploratory report.",
     "", "## Interpretation limits and manuscript use", "",
