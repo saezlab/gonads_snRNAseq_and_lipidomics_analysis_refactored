@@ -3151,7 +3151,7 @@
           ],
           "producer": "external",
           "mode": "human",
-          "role": "GSE210077 hepatocyte counts by donor and zone, orthologue matching, S6F nucleus assignments and the 36-to-35 donor reconciliation.",
+          "role": "GSE210077 hepatocyte counts by donor and zone, orthologue matching, S6G nucleus assignments and the 36-to-35 donor reconciliation.",
           "availability_note": "Supplied in 5_human_snrnaseq. The workflow compares its calculated donor membership with the fitted roster when available."
         },
         {
@@ -3268,8 +3268,8 @@
             "data/metabolomics/sorted_hepatocytes_exp1_20261106/raw"
           ],
           "producer": "curated",
-          "mode": "assays S1G and sorted S16D/S16E/S16F/6J",
-          "role": "Curated MS-DIAL areas for paired PC and PP fractions. S1G uses negative-mode lipid raw areas. S16D uses the negative-mode small molecules. S16E plots negative-mode TIC areas of PI 36:2 and PI 40:6 and fits both lipid ion modes' raw areas. Figure 6J fits the raw areas of the chain-resolved sphingolipids of both ion modes inside each zone.",
+          "mode": "assays S1G and sorted S16D/S16E/S16F/6I",
+          "role": "Curated MS-DIAL areas for paired PC and PP fractions. S1G uses negative-mode lipid raw areas. S16D uses the negative-mode small molecules. S16E plots negative-mode TIC areas of PI 36:2 and PI 40:6 and fits both lipid ion modes' raw areas. Figure 6I fits the raw areas of the chain-resolved sphingolipids of both ion modes inside each zone.",
           "availability_note": "Tracked curated exports from the November core-facility archives, with LF line endings (archive checksums in the folder README)."
         },
         {
@@ -3278,7 +3278,7 @@
             "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv"
           ],
           "producer": "07",
-          "mode": "sorted 6J",
+          "mode": "sorted 6I",
           "role": "The FCG curve of Figures 4H and S7C, with which the curve of each sorted zone is compared."
         },
         {
@@ -3440,7 +3440,7 @@
           "mode": "p14"
         },
         {
-          "name": "Human 2I–K, S6E, S6F–G and Table S14",
+          "name": "Human 2I–J, S6E–H and Table S14",
           "paths": [
             "<cohort-output>/02_gonadal_sex_and_hepatocyte_gene_expression/",
             "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/"
@@ -3533,11 +3533,11 @@
           "mode": "sirna"
         },
         {
-          "name": "Figure S16D, sorting benchmark data, S16E lipid source data, S16F sorted vs MALDI-MSI comparison and the Figure 6J N-acyl chain axis",
+          "name": "Figure S16D, sorting benchmark data, S16E lipid source data, S16F sorted vs MALDI-MSI comparison and the Figure 6I N-acyl chain axis",
           "paths": [
             "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS16D.pdf",
             "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS16F.pdf",
-            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/Figure6J.pdf",
+            "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/Figure6I.pdf",
             "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/source_data/"
           ],
           "mode": "sorted"
@@ -6112,7 +6112,7 @@
       ],
       "plan": "docs/workflow_plans/05_zonation_analysis.md",
       "purpose": "Draw Figure 6G at its slot size: every hepatocyte-expressed enzyme of the a priori chain-length and saturation panel placed on Figure 6A's axes, at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, coloured by the four sex-and-zone classes of Figure 6A-B where the enzyme is zonated in one gonadal sex and not the other, ringed where Figure 6 selects it, and with Cers6 drawn large and in black.",
-      "status": "Plot-only entry for Figure 6",
+      "status": "Plot-only entry; its artwork moves into Figure 5E",
       "inputs": [
         {
           "name": "Chain-length and saturation enzyme panel",
@@ -6176,13 +6176,13 @@
     },
     {
       "id": "spatial_sorting_design_schematic",
-      "name": "Figure 6I: the spatial sorting approach",
+      "name": "The spatial sorting approach (was Figure 6I)",
       "entrypoints": [
         "scripts/reports/spatial_sorting_design_schematic.R"
       ],
       "plan": "docs/workflow_plans/19_manuscript_cohort_panels.md",
-      "purpose": "Draw the cartoon of the sorted-hepatocyte experiment that Figure 6's bottom row is read against: a wild-type liver, magnetic sorting, the pericentral-enriched and periportal-enriched fraction of each mouse, and the lipidomics they were taken for, flowing top to bottom on the page the row gives it.",
-      "status": "Plot-only entry for Figure 6",
+      "purpose": "Draw the cartoon of the sorted-hepatocyte experiment the sorted-fraction panels are read against: a wild-type liver, magnetic sorting, the pericentral-enriched and periportal-enriched fraction of each mouse, and the lipidomics they were taken for, flowing top to bottom on its page. It was Figure 6I until 28 December 2026, when James asked for its key elements to be folded into Figure 5E and the panel dropped from Figure 6; it draws no committed panel until Figure 5E names it as its producer.",
+      "status": "Plot-only entry; its artwork moves into Figure 5E",
       "inputs": [
         {
           "name": "Sorted-hepatocyte lipidomics sample sheet",
@@ -6197,19 +6197,17 @@
       ],
       "outputs": [
         {
-          "name": "One Figure 6 panel page",
-          "paths": [
-            "results/figure_panels/Figure6/Figure6I.pdf"
-          ],
+          "name": "One cartoon page, into the directory given",
+          "paths": [],
           "mode": "plot-only"
         }
       ],
       "calls": [],
       "validation": "Draws nothing from a fit. Reads the sorted-hepatocyte sample sheet and stops unless the delivery is still a pericentral and a periportal fraction of every mouse, with the zone named in the sample id agreeing with the zone named in its class, and the mice balanced between the gonadal sexes. Also checks that every label fits the page, that the stages run in order down it and that the two fractions neither overlap each other nor run off the page.",
-      "overwrite": "Writes only Figure6I.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
+      "overwrite": "Writes only Figure6I.pdf, into the --output directory, which is now required: the default used to be the committed panel shelf, where a run would overwrite Figure 6I, which since 28 December 2026 is the N-acyl chain panel. The script refuses to write into results/figure_panels/Figure6 at all.",
       "commands": [
         {
-          "command": "Rscript scripts/reports/spatial_sorting_design_schematic.R --output=results/runs/figure6i_panel",
+          "command": "Rscript scripts/reports/spatial_sorting_design_schematic.R --output=results/runs/spatial_sorting_cartoon",
           "effect": "Draw the cartoon into a scratch directory"
         }
       ],

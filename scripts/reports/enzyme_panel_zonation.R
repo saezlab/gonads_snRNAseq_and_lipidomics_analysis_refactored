@@ -71,10 +71,19 @@ EPZ_LAYOUT <- "results/figure_panels/main_figure_layout.csv"
 EPZ_SOURCE_CLASSES <- "scripts/core/hormone_zonation_panels.R"
 EPZ_CLASS_COLS <- c("Ovaries pericentral" = "#bf2e2e", "Ovaries periportal" = "#ff6969",
   "Testes pericentral" = "#205cbc", "Testes periportal" = "#7ba7ff")
-# The enzyme Figure 3 follows, drawn large and in black so it can be found at a glance in a cloud of
-# several hundred. Black is not one of the four classes and not the ground's grey, so the mark reads
-# as "the gene this figure is about" and nothing else.
+# The enzyme Figure 3 follows, drawn large and in a dark grey so it can be found at a glance in a cloud
+# of several hundred. That grey is not one of the four classes and not the ground's grey, so the mark
+# reads as "the gene this figure is about" and nothing else.
 EPZ_LEAD <- "Cers6"
+# The colour of that mark and of its name, dark grey since 28 December 2026 (James: "colour Cers6 dark grey
+# instead of black"). Taken from the one named constant so the paper's other emphases of this gene follow it.
+EPZ_LEAD_COLOUR <- MSP_LEAD_ENZYME_GREY
+# The three marker sizes of the page, in ggplot's point units: the grey ground, the four coloured classes and
+# the lead enzyme over them. Raised together on 28 December 2026 - James, "make points in g a bit bigger" -
+# from .7 / 1.05 / 2.0, which were Figure 6A's two sizes and one step above them. The ratios between the three
+# are unchanged, so the page still reads as ground, classes and lead; it no longer matches 6A mark for mark,
+# which is the one thing this change gives up.
+EPZ_POINT_PT <- c(ground = .9, class = 1.35, lead = 2.4)
 
 epz_check_palette <- function() {
   src <- paste(readLines(EPZ_SOURCE_CLASSES, warn = FALSE), collapse = "\n")
@@ -194,14 +203,25 @@ epz_panel <- function(d, square) {
   front <- d[!is.na(d$class), ]
   stopifnot("The grey cloud is not behind the coloured points" =
     nrow(back) + nrow(front) == nrow(d) && !any(!is.na(back$class)) && !anyNA(front$class))
-  # The lead enzyme is drawn over everything, in black. Black is not one of the four classes, and
-  # the gene is not one Figure 6 selects; if it ever were, the panel's own sentence - that the
-  # chain-length result is gonadal and not zonal - would no longer hold, so that is checked rather
-  # than assumed. The check outlived the ring it was first written for.
+  # The lead enzyme is drawn over everything, in a dark grey. It was black until 28 December 2026, when
+  # James asked for "dark grey instead of black"; the grey is MSP_LEAD_ENZYME_GREY, named once in
+  # manuscript_panel_io.R because Cers6 is marked out in Figure 3B and in the knockdown read-outs too and
+  # the three must not drift apart. The colour is still none of the four classes and none of the ground's
+  # grey, so the mark says "the gene this figure is about" and nothing else, and both of those are asserted
+  # rather than assumed. The gene is also not one Figure 6 selects; if it ever were, the panel's own
+  # sentence - that the chain-length result is gonadal and not zonal - would no longer hold, so that is
+  # checked too. The check outlived the ring it was first written for.
   lead <- d[d$gene == EPZ_LEAD, ]
+  lead_hex <- grDevices::rgb(t(grDevices::col2rgb(EPZ_LEAD_COLOUR)), maxColorValue = 255)
   stopifnot("The enzyme Figure 3 follows is not drawn on this page" = nrow(lead) == 1L,
     "The lead enzyme is now one Figure 6 selects; this page no longer reads as a gonadal result" =
-      !lead$selected)
+      !lead$selected,
+    "Figure 6G's lead enzyme is drawn in a colour the panel already uses for something else" =
+      !toupper(lead_hex) %in% toupper(unname(colours)),
+    "Figure 6G's lead enzyme is drawn in black again, not the dark grey James asked for" =
+      !toupper(lead_hex) %in% c("#000000", "BLACK"),
+    "Figure 6G's lead enzyme no longer stands out against the panel's grey ground" =
+      sum(grDevices::col2rgb(EPZ_LEAD_COLOUR)) < sum(grDevices::col2rgb("#CECECE")) - 300)
   # Five names, placed in the empty ground away from their points and joined by a long leader, as
   # the first submission places names: one enzyme for each of the four colour groups, by the rule in
   # epz_named_genes(), and the enzyme Figure 3 follows. Which genes those are is derived from the
@@ -256,18 +276,21 @@ epz_panel <- function(d, square) {
     # The identity line is the panel's question: an enzyme on it is zonated the same way in both
     # gonadal sexes. Dashed, so msp_reference_lines_on_top() carries it above the points.
     ggplot2::geom_abline(slope = 1, intercept = 0, linetype = "dashed", linewidth = .23, colour = "grey36") +
-    # Point sizes, the ground's grey and the sparse axes are Figure 6A's, so the two scatters of the
-    # same two axes read as one pair. The lead marker is this page's own and is set one step above
-    # 6A's foreground, which is the largest mark that panel carries.
-    ggplot2::geom_point(data = back, ggplot2::aes(colour = category), size = .7, stroke = 0) +
-    ggplot2::geom_point(data = front, ggplot2::aes(colour = category), size = 1.05, stroke = 0) +
-    ggplot2::geom_point(data = lead, size = 2.0, stroke = 0, colour = "black") +
+    # The ground's grey and the sparse axes are Figure 6A's, so the two scatters of the same two axes
+    # read as one pair. The three marker sizes were 6A's two until 28 December 2026 and are now a step
+    # larger; see EPZ_POINT_PT.
+    ggplot2::geom_point(data = back, ggplot2::aes(colour = category), size = EPZ_POINT_PT[["ground"]], stroke = 0) +
+    ggplot2::geom_point(data = front, ggplot2::aes(colour = category), size = EPZ_POINT_PT[["class"]], stroke = 0) +
+    ggplot2::geom_point(data = lead, size = EPZ_POINT_PT[["lead"]], stroke = 0, colour = EPZ_LEAD_COLOUR) +
     # msp_placed_labels() colours each name from a "category" column of the points, so a name carries
-    # the colour of its own marker; the unclassified ones are set in black rather than in the ground's
-    # grey, which would be too pale to read. The lead enzyme's name is set bold, as Figure 3 sets it.
-    msp_placed_labels(transform(d, category = ifelse(is.na(class), "named", category),
+    # the colour of its own marker: the four exemplars take their class colour, the lead enzyme takes
+    # its dark grey, and any other unclassified name is set in black rather than in the ground's grey,
+    # which would be too pale to read. The lead enzyme's name is set bold, as Figure 3 sets it.
+    msp_placed_labels(transform(d, category = ifelse(d$gene == EPZ_LEAD, "lead",
+        ifelse(is.na(class), "named", category)),
       face = ifelse(d$gene == EPZ_LEAD, "bold.italic", "italic")), named,
-      "gene", "plot_x", "plot_y", c(colours, named = "black"), gap = .4, size = 7, face = "italic") +
+      "gene", "plot_x", "plot_y", c(colours, named = "black", lead = EPZ_LEAD_COLOUR),
+      gap = .4, size = 7, face = "italic") +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::scale_x_continuous(breaks = c(-1, -.5, 0, .5, 1) * EPZ_BOUND,
       labels = msp_sparse_labels(c(-EPZ_BOUND, 0, EPZ_BOUND))) +
