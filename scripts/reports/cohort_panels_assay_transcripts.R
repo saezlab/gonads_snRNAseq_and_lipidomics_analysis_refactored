@@ -20,8 +20,14 @@ assay_april_counts <- function(path) {
 # width is carried here rather than changed in assay_scaled_box()'s default because Figure 4E and the Cyp2d9
 # efficiency panel are drawn by the same function and keep the 30 mm the three of them shared.
 ASSAY_FIG6E_WIDTH_PT <- 109
+# Figure 6E's page height, in points, carried here for the same reason the width is. It was 119 pt (42 mm) until
+# 28 December 2026, when James asked for the panel to be "a bit taller". Figure 6's middle row ends on F's ink at
+# 416.21 pt and E's page ran to 375.99, so E can grow 40.2 pt before it reaches that edge; at 155 pt it ends at
+# 411.99, which leaves the row's bottom edge and the G/H/I row below it exactly where they were. The panel grows
+# DOWNWARD, so its letter stays on the row's common baseline.
+ASSAY_FIG6E_HEIGHT_PT <- 155
 
-assay_april_efficiency <- function(input, genes, width_mm = NULL) {
+assay_april_efficiency <- function(input, genes, width_mm = NULL, height_mm = NULL) {
   stopifnot(all(genes %in% rownames(input$counts)))
   points <- dplyr::bind_rows(lapply(genes, function(gene) {
     selected <- input$condition %in% c("neg2", tolower(gene))
@@ -38,7 +44,8 @@ assay_april_efficiency <- function(input, genes, width_mm = NULL) {
   colours <- c(Cyp2d9 = "#526FB1", Cyp2c38 = "#D54D48", Mtmr11 = unname(get_color_palette("zonation_gonad")[["TPP"]]))
   single <- length(genes) == 1L
   assay_scaled_box(points, tests, colours[genes], if (single) "expression\n(max-normalised)" else "Gene expression\n(max-normalised)",
-    if (!is.null(width_mm)) width_mm else if (single) 30 else 44, 42, italic = TRUE, fold_gene = single)
+    if (!is.null(width_mm)) width_mm else if (single) 30 else 44,
+    if (!is.null(height_mm)) height_mm else 42, italic = TRUE, fold_gene = single)
 }
 
 assay_april_markers <- function(input, zone_markers = NULL) {
