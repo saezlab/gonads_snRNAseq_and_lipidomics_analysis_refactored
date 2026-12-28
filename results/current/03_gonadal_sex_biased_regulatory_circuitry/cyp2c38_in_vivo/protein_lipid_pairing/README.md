@@ -29,7 +29,7 @@ The manuscript reads Figure 4H-K as saturation: a female liver that loses one al
 | M KO minus M WT | -0.52 | 0.70 | 0.0096 | 0.0082 | 0 of 6 | 0 of 6 |
 | F KO minus M WT | +0.46 | 1.38 | 0.0073 | 0.0093 | 8 of 8 | 5 of 8 |
 
-Losing one allele costs females -0.86 log2, against the -1 expected if the remaining allele is not up-regulated, so there is no compensation at the locus itself. The comparisons are a set of four on one protein and are exploratory; no single test here was pre-registered. See `plots/CYP2C38_protein_by_group.pdf`.
+Losing one allele costs females -0.86 log2, against the -1 expected if the remaining allele is not up-regulated, so there is no compensation at the locus itself. The comparisons are a set of four on one protein and are exploratory, not a single confirmatory test. See `plots/CYP2C38_protein_by_group.pdf`.
 
 ## Does another arachidonate enzyme compensate?
 

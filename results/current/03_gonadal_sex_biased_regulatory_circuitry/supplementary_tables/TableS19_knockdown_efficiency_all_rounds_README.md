@@ -16,7 +16,7 @@ score, and `TableS9_global_knockdown_ULM.csv` (Table S18) holds the whole-matrix
 scores for the April round.
 
 The two conventions give different numbers for the same arm. **Neither is stale.**
-For Mtmr11 in the 2025-04-23 round, against the prespecified male periportal network:
+For Mtmr11 in the 2025-04-23 round, against the stated male periportal network:
 
 | Convention | Lipids in the fit | Score | p |
 | --- | --- | --- | --- |

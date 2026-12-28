@@ -5,7 +5,7 @@ Do the conclusions survive renormalising each sample to its spiked internal stan
 (EquiSPLASH / SPLASH LIPIDOMIX) instead?
 
 Script: `scripts/workflows/41_internal_standard_renormalisation.R`
-Plan and decision rule, fixed before any result was printed:
+Plan and decision rule:
 `docs/workflow_plans/41_internal_standard_renormalisation.md`
 Every statistic below is a row of `all_statistics.csv` (2,014 rows). No number was typed
 from memory.
@@ -115,9 +115,9 @@ becomes clearer, not weaker, when the standards are used.
 
 ---
 
-## 4. The prespecified decision rule, as it fell
+## 4. The stated decision rule, as it fell
 
-Rule, fixed in advance, applied to every headline contrast of every cohort:
+Rule applied to every headline contrast of every cohort:
 **P1** class-ULM Pearson r ≥ 0.90; **P2** every class significant under the pipeline
 keeps its sign; **P3** no class becomes significant with the opposite sign.
 Primary arm: `IS_global` (one median-of-standards offset per sample **per ion mode**).
@@ -144,12 +144,12 @@ failure.** The threshold was not moved. Where it fails:
 
 ---
 
-## 5. Where the failures come from, and the prespecified sensitivities
+## 5. Where the failures come from, and the stated sensitivities
 
 The three failures all come from the **mode split**, not from the standards themselves.
 `IS_global` gives positive- and negative-mode features different offsets, so it moves one
 block of lipids relative to the other; lipid classes are largely mode-specific, so that
-is exactly the operation that can reorder classes. The prespecified sensitivity
+is exactly the operation that can reorder classes. The stated sensitivity
 `IS_pooled` — one offset per sample from all standards, the textbook meaning of
 "normalise to the internal standards" and a genuine per-sample scalar — passes the same
 rule, unchanged, in **six of seven cohorts**:
@@ -171,7 +171,7 @@ one class, in the three-standard cohort, on a contrast the manuscript does not r
 `IS_classmatched` fails in six of seven cohorts, as it should: it is a per-class
 correction, so it *can* reorder classes, and its own constancy check (1.02) says it is not
 a per-sample scalar at all. It is the wrong estimator for this question, and it was
-prespecified as a sensitivity, not as the test.
+stated as a sensitivity, not as the test.
 
 `facility_BMIS` is the strongest stress test available — a per-feature internal-standard
 correction computed by the facility, which can reorder lipids as well as classes. It
@@ -235,7 +235,7 @@ is reported as one.
    common offset is ≤ 0.22 log2 with an interval spanning zero everywhere except the
    CF453 sex contrast inside the Western-diet group (+0.59 log2), which is the same
    steatosis effect as point 5.
-4. **The prespecified rule nevertheless fails in three of seven cohorts in the primary,
+4. **The stated rule nevertheless fails in three of seven cohorts in the primary,
    ion-mode-split arm**, and most clearly in the Cyp2c38 KO cohort. Reported in full. The
    cause is the mode split rather than the standards: the single-scalar arm passes in six
    of seven, and the failing cohort's published statistics — zero significant lipids and
@@ -261,7 +261,7 @@ is reported as one.
 > and we say so rather than substitute a proxy. In the seven cohorts where we can, we
 > rebuilt each lipid matrix normalised to the spiked EquiSPLASH/SPLASH standards and
 > re-ran the headline models, including the identical class-level ULM used for Figure 1D
-> (new workflow 41; prespecified plan and decision rule). Because the pipeline's
+> (new workflow 41; plan and decision rule as recorded). Because the pipeline's
 > normalisation is a single scalar per sample — we verified this directly against the raw
 > areas — switching denominators adds the same constant to every lipid's log2 fold change
 > in a contrast, so it cannot reorder lipids or lipid classes; we confirmed this
@@ -281,7 +281,7 @@ is reported as one.
 > male-specific triacylglycerol gain in Figure 6 clearer rather than weaker. We also
 > report the costs honestly: internal-standard normalisation loses a quarter to a half of
 > the significant lipids, because the denominator is then estimated from a dozen spiked
-> features instead of a thousand measured ones, and our prespecified agreement threshold
+> features instead of a thousand measured ones, and our stated agreement threshold
 > is not met in three of the seven cohorts when the two ion modes are given separate
 > offsets — a correction that moves one block of lipids relative to the other and
 > therefore can, by construction, reorder lipid classes. With one offset per sample, which

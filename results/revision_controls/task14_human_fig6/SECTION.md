@@ -8,7 +8,7 @@ file in this directory.
 
 ## Headline
 
-**The human data do not support Figure 6.** Under the prespecified rule, none of
+**The human data do not support Figure 6.** Under the stated rule, none of
 the three primaries is supported: P1 (transcriptome) not supported, P2
 (zonation) partial, P3 (lipidome) not supported. Overall verdict: *no human
 support for Figure 6*, 0 of 3 primaries supported
@@ -40,7 +40,7 @@ used, none missing. The substantive skips:
   Seurat object is used instead.
 - **ST000915 study download archive** (29 MB). Not used: it contains bulk liver
   RNA-seq counts for the same NAFLD cohort, not the lipidomics. The transcriptome
-  arm of this task is prespecified on GSE202379 and was not substituted.
+  arm of this task is stated on GSE202379 and was not substituted.
 - **Figure 7M's 24 gene–lipid pairs**. Not testable in human and skipped, not
   proxied: GSE202379 and ST000915 are different cohorts, so no human sample
   carries both a transcriptome and a lipidome.
@@ -109,7 +109,7 @@ drawn in Figure 7G.
 By patient, steatosis grade against sex is S0 1 M / 0 F, S1 11 M / 6 F, S2
 12 M / 6 F, S3 2 M / 2 F; healthy controls are 3 M / 1 F. **A sex × steatosis
 interaction is underpowered and the healthy arm is too thin to anchor a baseline
-sex contrast.** The steatosis main effect was prespecified as primary and
+sex contrast.** The steatosis main effect was stated as primary and
 everything sex-specific is secondary and descriptive. One sex-stratified number
 below is nominally positive (anchor ρ = 0.150, 95% CI 0.003 to 0.293, in the 26
 male samples); it rests on 26 samples, carries no decision, and must not become a
@@ -168,7 +168,7 @@ it should be described as weak and provisional, not as human validation.
 ### P3 — lipidome. Not supported.
 
 ST000915: 88 samples (Normal 31, Steatosis 17, NASH 20, Cirrhosis 20), 542 named
-species, 433 assigned to a mouse lipid class, 407 passing the prespecified 70%
+species, 433 assigned to a mouse lipid class, 407 passing the stated 70%
 presence and 5-per-group filter. 16 classes have at least 5 species on both
 sides: BMP, CE, Cer, DG, FA, HexCer, LPC, LPE, PA, PC, PE, PI, PS, SM, ST, TG.
 
@@ -187,7 +187,7 @@ effects near zero and scatter in rank, and Cer, HexCer, FA, LPC, LPE, PI, PC and
 ST all point the wrong way. One class deserves a caveat: the mouse ST class is
 dominated by sterol **sulfates** (`ST(27:0;O;S)` and relatives) while the human
 ST class is free sterols and oxysterols, so the −4.41 against +0.37 disagreement
-there is chemical, not biological. The class was kept because the prespecified
+there is chemical, not biological. The class was kept because the stated
 ≥ 5-species rule admits it; removing it was not an option available after the
 fact.
 

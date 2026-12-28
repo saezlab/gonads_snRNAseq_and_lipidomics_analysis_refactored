@@ -22,7 +22,7 @@ neither read nor written.
 Pixels averaged into each Experiment 4 FISH-zone mean (`A_unit_audit_pixels_per_mean.csv`):
 30,414–48,843 per core and zone; 477,404 zoned tissue pixels in all.
 
-### Two gaps, declared in the plan before any result and not worked around
+### Two gaps, declared in the plan and not worked around
 
 1. **Per-pixel intensities of the 564 Experiment 4 ions are not in the repository.** A pixel-level
    recomputation of the Figure 5H contrasts across all ions is therefore impossible from tracked
@@ -72,7 +72,7 @@ show, survive mouse-level resampling. The exact counts do not: read them as the 
 
 ## 4. Negatives, reported in full
 
-**Rule R3 failed.** The prespecified rule was that removing any one mouse must not change any of the
+**Rule R3 failed.** The stated rule was that removing any one mouse must not change any of the
 four category counts by more than 25 % of its published value. The largest relative change over the
 six leave-one-mouse-out refits is **0.409** (FISH zones; 0.320 with Leiden zones), so the rule fails
 and is not rewritten. Where it fails:

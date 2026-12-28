@@ -6,7 +6,7 @@ run whichever is scored.
 
 | File | Rows | Role |
 | --- | --- | --- |
-| `enzyme_panel_97_list.csv` | 97 | The a priori panel of chain-length and saturation enzymes that the manuscript and the reviewer letter report, with the as-run t, FDR and calls of the November 2026 analysis kept for comparison. Default of `--panel=original`. |
+| `enzyme_panel_97_list.csv` | 97 | The 97-enzyme panel of chain-length and saturation enzymes that the manuscript and the reviewer letter report, with the as-run t, FDR and calls of the November 2026 analysis kept for comparison. Default of `--panel=original`. |
 | `enzyme_panel_expanded_list.csv` | 366 | The expanded lipid-structure panel, built by [`build_enzyme_panel_expanded.R`](../../../scripts/maintenance/build_enzyme_panel_expanded.R) from Gene Ontology. Selected with `--panel=expanded`. |
 | `enzyme_panel_expanded_go_terms.csv` | 37 process terms, 79 activity terms | The terms the rule reads, the Figure 1 feature each process term serves, the group it assigns and the size of each term in the release used. |
 
@@ -14,7 +14,7 @@ run whichever is scored.
 
 It was defined in December 2026, after the results of the original panel were known, to cover
 lipid-structure genes the 97 leave out — among them *Sgms1*, one of the five knockdown arms of
-Figure 3, which the original panel does not contain. It is therefore **not a prespecified list**,
+Figure 3, which the original panel does not contain. It is therefore **not a stated list**,
 and nothing in the repository, the tables or the manuscript may describe it as one. The
 `in_original_97` column separates the two halves, so any statistic can be read for the original
 panel, for the 269 genes added here, or for the union, and `enzyme_panel_statistics.csv` reports

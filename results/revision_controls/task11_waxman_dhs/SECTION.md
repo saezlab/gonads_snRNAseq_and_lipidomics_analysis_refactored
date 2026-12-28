@@ -78,7 +78,7 @@ windows, same chain, same test — only the peak set changes. 108,356 unique
 
 Universe: **19,584** of the 20,123 hepatocyte pseudobulk genes match a GENCODE
 vM23 `gene_name`; **2,694** male-biased, **1,348** female-biased (adj.P < 0.05),
-**170** of the 173 sex-polarised zonation genes, **94** of the 97 a priori enzymes.
+**170** of the 173 sex-polarised zonation genes, **94** of the 97 panel enzymes.
 DHS: **2,729** male-biased (834 GH-pulse dynamic / 1,895 static), **1,366**
 female-biased (7 / 1,359), **66,116** sex-independent.
 
@@ -86,7 +86,7 @@ female-biased (7 / 1,359), **66,116** sex-independent.
 
 ## Result
 
-All seven prespecified primaries survive Benjamini–Hochberg
+All seven stated primaries survive Benjamini–Hochberg
 (`multiplicity_primary.csv`); the largest adjusted p is 5.3 × 10⁻⁵.
 
 ### R1 — our gonadal-sex programme does sit at sex-biased liver chromatin. **SUPPORTED.**
@@ -124,8 +124,8 @@ one of our male-biased genes more often than the rest?
 | GH-injection-responsive vs not (no rule) | 0.88 | 0.73–1.07 | 0.21 | 198/858 (23.1%) vs 474/1,871 (25.3%) |
 | female-biased DHS, hypox-responsive vs not (no rule) | 1.36 | 0.89–2.04 | 0.14 | 41/122 (33.6%) vs 338/1,243 (27.2%) |
 
-Zero of the three prespecified contrasts qualify, and all three point **below 1**
-with intervals excluding 1. The prespecified verdict is "no GH specificity
+Zero of the three stated contrasts qualify, and all three point **below 1**
+with intervals excluding 1. The stated verdict is "no GH specificity
 detected"; the honest description is an **inverse** association.
 
 **Post-hoc diagnostics** (added 2026-12-19 after the inverted result, recorded in
@@ -210,7 +210,7 @@ peak set changes.
 | sex-**independent** DHS (specificity control) | 94.4% vs 72.2% | 1.31 (1.29–1.32) | 6.53 (5.68–7.53) | 2.5 × 10⁻²⁴³ |
 
 The fold-enrichment lower bound for sex-biased DHS (2.04) clears both steroid
-point estimates, so R4 is supported as prespecified; the odds-ratio scale, which
+point estimates, so R4 is supported as stated; the odds-ratio scale, which
 has no ceiling, agrees with non-overlapping intervals.
 
 **Two things about this table must be said plainly.**
@@ -250,14 +250,14 @@ gene-level statistic above, is the **FCG** cohort, not the F1 Western-diet cohor
 
 ### Secondary, no decision rule
 
-The a priori 97-enzyme lipid-metabolic panel: 22 of the 94 in the universe (23.4%)
+The 97-enzyme lipid-metabolic panel: 22 of the 94 in the universe (23.4%)
 carry a sex-biased DHS vs 10.1% of the rest, OR 2.72 (1.60–4.44), p = 1.9 × 10⁻⁴.
 
 ---
 
 ## The decision rule, evaluated
 
-| Rule | Prespecified threshold | Value | Verdict |
+| Rule | Stated threshold | Value | Verdict |
 |---|---|---|---|
 | **R1** sex-bias alignment | both P1 and P2 OR > 1 with CI lower bound > 1 | P1 2.68 (2.35–3.07); P2 5.97 (5.04–7.05) | **SUPPORTED** |
 | **R2** GH-responsiveness | ≥ 2 of 3 DHS-level contrasts OR > 1 with CI lower bound > 1 | 0 of 3; all three below 1 (0.62, 0.57, 0.69) | **NO GH SPECIFICITY DETECTED** |
@@ -318,7 +318,7 @@ say that the GH-pulse-responsive fraction is what carries it.
 > sex bias, and we have tested our programme against it directly. Using the
 > Rampersaud et al. (2023) reference set of 70,211 mouse liver DNase-hypersensitive
 > sites and the same gene-assignment rule we used for the AR and ERα cistromes
-> (plan and decision rule fixed before any estimate; Workflow 46,
+> (plan and decision rule as recorded; Workflow 46,
 > `results/revision_controls/task11_waxman_dhs/`), our gonadal-sex-biased
 > hepatocyte genes are strongly enriched for correspondingly sex-biased liver
 > chromatin — male-biased genes for male-biased DHS, odds ratio 2.68 (95% CI
@@ -351,9 +351,9 @@ say that the GH-pulse-responsive fraction is what carries it.
 | `gene_level_table.csv` | 19,584 rows: our t statistics, zonation category, locus width, every DHS indicator and the four chromatin scores |
 | `sex_biased_dhs_annotated.csv` | the 4,095 sex-biased DHS, every annotation used, and whether each landed at one of our genes |
 | `enrichment_tests.csv` | 25 two-by-two tests with OR, fold, both intervals, p and all counts |
-| `multiplicity_primary.csv` | BH over exactly the seven prespecified primaries |
+| `multiplicity_primary.csv` | BH over exactly the seven stated primaries |
 | `strain_b6_cast.csv` | the B6/CAST strain check with Wilson intervals |
-| `decision_rule.csv` | R1–R4 against their prespecified thresholds |
+| `decision_rule.csv` | R1–R4 against their stated thresholds |
 | `all_statistics.csv` | 84 rows, one per statistic: estimate, interval, p, n, note |
 | `Task11_waxman_dhs.pdf` | four panels: head-to-head enrichment, the GH-responsiveness contrasts, the decile relationship, the zonation tests |
 | `sessionInfo.txt` | R and package versions |

@@ -32,11 +32,11 @@ The `mediation` package is **not installed** in this R library. The bootstrap an
 the Imai sensitivity analysis are implemented directly in the workflow; nothing was
 installed system-wide.
 
-## The pairs tested — fixed before estimation
+## The pairs tested
 
 Three filters, in this order (`pair_roster.csv`):
 
-1. **Mediators** — the a priori 97-enzyme lipid-metabolic panel
+1. **Mediators** — the 97-enzyme lipid-metabolic panel
    (`data/RNA/enzyme_panel/enzyme_panel_97_list.csv`, the Figure S7 / Table S15
    panel): 97 → **89** expressed in hepatocytes → **64** also among the published
    network's 766 genes.
@@ -54,7 +54,7 @@ Oxsm, Pla2g6, Scd1, Slc27a2, Slc27a4.
 **Declared before results:** filter 3 selects on a correlation computed in the FCG
 animals, so the FCG estimates are post-selection and their nominal significance is
 optimistic. The GDX cohort is independent of that selection and is the out-of-sample
-test. This is why the prespecified rule does not let FCG alone license a claim.
+test. This is why the stated rule does not let FCG alone license a claim.
 
 ## Model and inference
 
@@ -163,9 +163,9 @@ FCG sign, exact binomial p = 0.0014 against 0.5 — better than chance, but a 55
 match is not replication of a mediation model. The GDX cohort is small (n = 11–12),
 so this is a **null with wide intervals**, not a demonstration of absence.
 
-### The prespecified decision rule, evaluated
+### The stated decision rule, evaluated
 
-| Rule | Prespecified threshold | Value | Verdict |
+| Rule | Stated threshold | Value | Verdict |
 |---|---|---|---|
 | **D1** FCG: share BH-significant with ACME sign == total-effect sign | ≥ 0.50 | **0.275** | **not supported** |
 | **D2** GDX_A: share BH-significant with the FCG sign | ≥ 0.25 | **0.000** | **not replicated** |
@@ -184,7 +184,7 @@ lipidome *through* these enzymes on the strength of this analysis.
 * It **does not** show that the enzymes carry the bulk of the effect. The median
   pair has ~16% of the gonadal-sex effect running through the enzyme, and the
   direct effect remains non-zero for 85% of pairs.
-* It **does not** replicate in the gonadectomy cohort at the prespecified level.
+* It **does not** replicate in the gonadectomy cohort at the stated level.
 * The single-mediator model assumes no unmeasured mediator–outcome confounding.
   With a transcriptome in which thousands of genes move together with gonadal sex,
   a competing enzyme correlated with both would be exactly such a confounder, and
@@ -200,13 +200,13 @@ lipidome *through* these enzymes on the strength of this analysis.
 > animals in which transcriptome and lipidome were measured in the same liver,
 > adjusting for sex-chromosome complement, with 10,000 bootstrap resamples and an
 > Imai-type sensitivity analysis, and repeated it in the 22 gonadectomy-cohort
-> animals (plan and decision rule fixed before any estimate; Workflow 43,
+> animals (plan and decision rule as recorded; Workflow 43,
 > `results/revision_controls/task09_mediation/`). Across the 867 enzyme–lipid pairs
-> that the a priori lipid-metabolic enzyme panel contributes to the Figure 3 network,
+> that the lipid-metabolic enzyme panel contributes to the Figure 3 network,
 > 238 show an indirect effect whose bootstrap confidence interval excludes zero, but
 > the median proportion of the gonadal-sex effect carried by any single enzyme is
 > 0.16, the direct effect remains non-zero for 740 of the 867 pairs, the model does
-> not replicate at our prespecified level in the gonadectomy cohort (0 of 867 pairs
+> not replicate at our stated level in the gonadectomy cohort (0 of 867 pairs
 > significant after correction; sign agreement 55%, p = 0.0014), and the sensitivity
 > analysis shows the typical indirect effect is abolished by a mediator–outcome
 > error correlation of only 0.44. We therefore now describe these enzymes as
@@ -225,7 +225,7 @@ lipidome *through* these enzymes on the strength of this analysis.
 | `pair_roster.csv` | the 867 pairs and their network coefficients |
 | `mediation_estimates.csv` | 3,468 rows = 867 pairs × 4 contrasts, every path, interval, p, q, ρ\*, R² product and resample count |
 | `contrast_summary.csv` | per-contrast counts and medians |
-| `decision_rule.csv` | D1, D2, D3 against their prespecified thresholds |
+| `decision_rule.csv` | D1, D2, D3 against their stated thresholds |
 | `sensitivity_curve_example.csv` | ACME(ρ) over ρ ∈ [−0.9, 0.9] for Elovl3 → SM(18:1;O2/24:4) |
 | `all_statistics.csv` | 61 rows, one per statistic reported |
 | `Task9_mediation.pdf` | three panels: ACME vs total effect (FCG), the \|ρ\*\| distribution, FCG vs GDX replication |

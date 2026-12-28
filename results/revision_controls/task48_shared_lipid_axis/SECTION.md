@@ -90,7 +90,7 @@ carry an annotated 3'UTR) and its arm-specific-down definition [^2]:
 
 Each arm is enriched for its **own** seed and, if anything, **depleted** for the
 other's — both cross odds ratios are below 1 and neither CI reaches 1.3. The
-prespecified decision rule is not met on either limb. The off-target gene
+stated decision rule is not met on either limb. The off-target gene
 signatures of these two duplexes are as unrelated as their seeds.
 
 > **Repository defect found and fixed.** `data/RNA/primary_hepatocytes/sirna_duplexes.csv`
@@ -128,7 +128,7 @@ of the four replicates — so arm cannot be confounded with replicate [^3].
 Removing the block does not weaken the correlation; it strengthens it very slightly.
 Replicate 4 alone falls to 0.416 — one replicate of four, against a median of 0.793.
 
-> **Prespecification note.** The fixed rule said the correlation must fall below
+> **Note on the rule.** The fixed rule said the correlation must fall below
 > r = 0.5 "when the replicate block is taken out" without saying whether the
 > within-replicate arm is summarised by its minimum or its median. Both are reported
 > [^3]; the verdict is taken on the median together with the two block-removed fits,
@@ -144,7 +144,7 @@ not. Only the facility can close that.
 ## 3. The two Mtmr11 rounds — **the same duplex, so non-discriminating**
 
 `s101451` was used in **both** the 25 March and the 23 April rounds [^11]. Under the
-rule fixed before the result was seen, round-to-round agreement therefore **cannot**
+rule as stated, round-to-round agreement therefore **cannot**
 be evidence against a seed artefact, and is reported as reproducibility only:
 297 lipids in common, Pearson r = 0.541, Spearman rho = 0.477, and 97.8% direction
 agreement (44/45) where \|t\| > 2 in both [^11].

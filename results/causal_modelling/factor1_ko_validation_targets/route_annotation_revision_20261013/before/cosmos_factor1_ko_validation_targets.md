@@ -56,7 +56,7 @@ layer**; no Cebpa/Ppara score is transferred to a corrected paralog. This
 revision neither refits the PKN nor establishes that these extended paths
 explain the observed Factor 1 pattern.
 
-## Prespecified lipid readouts
+## Stated lipid readouts
 
 | Panel | Exact measured features | Interpretation |
 |---|---|---|
@@ -224,7 +224,7 @@ Current exports are in
 `results/causal_modelling/factor1_ko_validation_targets/alternating_prioritization/`:
 
 - `ranked_target_sets.csv`: ranks, categories, compensation rationales and gates.
-- `expected_lipid_directions.csv`: prespecified set/readout expectations.
+- `expected_lipid_directions.csv`: stated set/readout expectations.
 - `audited_paths.csv` and `path_audit.json`: signed paths, separating frozen
   support from source-corrected unscored prefixes.
 - `source_corrected_hypothesis_edges.csv`: literature-derived candidate edges.
