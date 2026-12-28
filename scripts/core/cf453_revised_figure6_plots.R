@@ -110,7 +110,11 @@ cf6_revised_plot_c <- function(data) {
   limits <- c(-23, 23)
   stopifnot("A zonation t of Figure 7G is outside its axis" = max(abs(points$y)) < 22.5)
   middle <- tapply(genes$column, factor(genes$context, cf6_revised_contexts), mean)
-  classes <- data.frame(column = as.numeric(middle), label = c("Female PC", "Female PP", "Male PC", "Male PP"),
+  # SYMBOLS, 28 December 2026 (James: "throughout all figures in the paper... use the male and
+  # female symbols instead of writing Male and Female"). These column heads read "Female PC" ...
+  # "Male PP" until then, while the row labels below and 7J's own column heads already carried the
+  # glyphs, so one figure printed both. The glyph is narrower than the word, so nothing widens.
+  classes <- data.frame(column = as.numeric(middle), label = c("\u2640 PC", "\u2640 PP", "\u2642 PC", "\u2642 PP"),
     colour = unname(cf6_revised_colours[cf6_revised_contexts]), sex = factor("Female", sexes))
   # Gene names: italic in the class colour, bold for a direct diet x sex x zone interaction. These asterisks are
   # markdown, not glyphs: one pair is italic and three pairs are bold italic. Nothing of them is printed.
@@ -122,7 +126,7 @@ cf6_revised_plot_c <- function(data) {
   stars <- data.frame(column = genes$column[genes$labelled], sex = factor("Female", sexes))
   stopifnot("Figure 7G marks a number of genes other than the ten with a direct interaction" = nrow(stars) == 10L)
   # The row each gene is MEASURED in, named in the top left corner of that row. The columns are headed by the sex and
-  # zone a gene was SELECTED in ("Female PC" ... "Male PP"), so without this the two readings of sex collide. The base
+  # zone a gene was SELECTED in ("\u2640 PC" ... "\u2642 PP"), so without this the two readings of sex collide. The base
   # sex red and blue of 7E, not one of the four class shades. The corner is empty in both rows, because the leftmost
   # genes are the strongly pericentral ones and all of their points sit below zero. Positioned at -Inf / Inf: an
   # infinite position does not train the scale, so the glyph does not widen the x range.
@@ -147,7 +151,7 @@ cf6_revised_plot_c <- function(data) {
       labels = sprintf("<span style='color:%s'>%s%s%s</span>", cf6_revised_colours[genes$context], star, genes$gene, star)) +
     ggplot2::scale_y_continuous(breaks = c(-20, -10, 0, 10, 20), labels = msp_sparse_labels(c(-20, 0, 20)), expand = c(0, 0)) +
     ggplot2::coord_cartesian(ylim = limits, clip = "off") +
-    ggplot2::labs(x = NULL, y = "Zonation bias (t-value)") +
+    ggplot2::labs(x = NULL, y = "Zonation bias (t-statistic)") +
     msp_theme(8) +
     ggplot2::theme(axis.text.x = ggtext::element_markdown(size = 7, angle = 90, hjust = 1, vjust = .5),
       strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_blank(),

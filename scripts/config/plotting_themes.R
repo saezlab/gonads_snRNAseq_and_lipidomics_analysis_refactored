@@ -36,14 +36,20 @@ GONADAL_COLORS <- c(
 # Gonadal Type Display Labels
 # ---------------------------
 # No figure may print "Testes" or "Ovaries": a reader sees
-# "Gonadal male" / "Gonadal female", or plain "male" / "female" where the panel has
-# already said "gonadal". This is a DISPLAY layer only - the internal factor levels,
+# "Gonadal \u2640" / "Gonadal \u2642", or the bare symbol where the panel has already
+# said "gonadal". This is a DISPLAY layer only - the internal factor levels,
 # column names, contrast names ("Testes vs Ovaries") and file names all stay as they
 # are, so no result, test or saved object changes. Pass gonad_labels to a scale's
 # `labels` argument; it leaves any other level ("Other", "Remodelled", ...) untouched.
+#
+# 28 December 2026 (James: "throughout all figures in the paper... use the male and
+# female symbols instead of writing Male and Female"): the words became the Unicode
+# symbols. The word "Gonadal" stays, because it is the paper's distinction from
+# chromosomal sex and no glyph carries it. Arial has both symbols, so this needs no
+# plotmath - which would open in Illustrator as loose pieces.
 GONADAL_LABELS <- c(
-  "Ovaries" = "Gonadal female",
-  "Testes" = "Gonadal male"
+  "Ovaries" = "Gonadal \u2640",
+  "Testes" = "Gonadal \u2642"
 )
 
 gonad_labels <- function(x) {
