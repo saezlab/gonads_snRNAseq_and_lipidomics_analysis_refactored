@@ -480,7 +480,11 @@ SBD_LEVELS_X <- c("FCG male-biased SD" = 1, "FCG male-biased WD" = 1.8,
 # The sex of the feature set is named by its symbol alone on the first line, with "biased" centred under it on the
 # second, so no hyphen is needed. The symbols stay black: red and blue inside this panel mean the sex that was
 # measured, and a coloured symbol here would read as data rather than as the name of a feature set.
-SBD_LEVELS_PAIRS <- c("FCG male-biased" = "\u2642\nbiased", "FCG female-biased" = "\u2640\nbiased")
+# The symbol is set bold and the word under it is not (James, 28 December 2026: "make the male/female symbols a bit
+# thicker"), so the labels are ggtext markdown and the axis text is drawn by element_markdown. Bold is Arial Bold,
+# not a second typeface: the two glyphs keep their width class, and the assertion below holds the bold symbol inside
+# the space the plain one had.
+SBD_LEVELS_PAIRS <- c("FCG male-biased" = "**\u2642**<br>biased", "FCG female-biased" = "**\u2640**<br>biased")
 
 # Where the p value is written, in the units of the y axis: above every interval, and clear of the top of the axis.
 SBD_LEVELS_P_AT <- .715
@@ -636,6 +640,13 @@ sbd_panel_levels <- function(result) {
   higher <- ifelse(bars$level_male > bars$level_female, "FCG male-biased", "FCG female-biased")
   stopifnot("A pair of Figure 7F is named for the sex that is lower in it" = all(higher == bars$quantity))
   pairs <- vapply(names(SBD_LEVELS_PAIRS), function(q) mean(SBD_LEVELS_X[paste(q, c("SD", "WD"))]), 0)
+  # The sex symbols are set bold from 28 December 2026. A bold glyph is wider than its plain one, so the widest
+  # line of a label is measured here rather than assumed: the two labels stand 2.2 x-units apart at their nearest
+  # edges, which is 2.2/4.8 of a facet panel, and the facet panel is at least a third of the page.
+  symbols <- c("\u2642", "\u2640")
+  label_width <- max(vapply(symbols, msp_width_pt, 0, size = 7, face = "bold"), msp_width_pt("biased", 7))
+  stopifnot("A bold sex symbol of Figure 7F is wider than the space between its two x labels" =
+    label_width < 2.2 / 4.8 * (SBD_LEVELS_PAGE[["width"]] / 3))
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = manuscript_panel_font)
   plot <- ggplot2::ggplot(points, ggplot2::aes(x, level, colour = colour)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .2, linetype = "dashed") +
@@ -653,7 +664,8 @@ sbd_panel_levels <- function(result) {
     # The headings and the cartoons name the columns, so there is no strip. The x labels name a pair of segments and
     # not a position, so they carry no tick mark.
     ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_blank(),
-      axis.ticks.x = ggplot2::element_blank(), axis.text.x = ggplot2::element_text(size = 7, lineheight = .85))
+      axis.ticks.x = ggplot2::element_blank(),
+      axis.text.x = ggtext::element_markdown(size = 7, lineheight = .85, colour = "black", halign = .5))
   # The plot keeps the whole width of the page; the cartoons, the headings and the rules are drawn on the page above it,
   # each placed on the facet panels ggplot2 reports for its columns.
   facets <- sbd_facet_centres(plot, page[["width"]], page[["plot"]])
@@ -755,7 +767,10 @@ sbd_panel_chain <- function(result) {
     ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +
     ggplot2::scale_linetype_manual(values = c(SD = "solid", WD = "22")) +
     ggplot2::scale_shape_manual(values = c(SD = 21, WD = 21), guide = "none") +
-    msp_diet_key(3, 4.5, line = TRUE) +
+    # The SD/WD key stood here until 28 December 2026. James: "drop the SD/WD key at the top because F one is very
+    # close". 7F carries "Standard diet (SD)" and "Western diet (WD)" in full, and the filled/open and solid/dashed
+    # convention is the same in every panel of this figure. 7F is 186 pt up the page, not in this row, so the legend
+    # and not the layout is what now tells the reader which diet is which: the 7H legend sentence says it in words.
     ggplot2::scale_x_continuous(limits = c(15, 27), breaks = seq(16, 26, 2), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(limits = range, breaks = c(-10, -5, 0, 5), labels = scales::label_number(style_negative = "minus"),
       expand = c(0, 0)) +
@@ -768,7 +783,14 @@ sbd_panel_chain <- function(result) {
 # 7I and 7J in the box format of Figures 7B and 7C: one facet for each sex, standard against Western diet, one point per
 # mouse, filled on SD and open on WD. The p value above each pair is the diet effect in that sex in the Workflow 14 gene
 # model. page is the size the panel is drawn at, against which the width of the p values is checked.
-sbd_panel_enzyme <- function(result, gene, page) {
+#
+# from_zero says whether the y axis starts at zero. It does for 7J and it does not for 7I (James, 28 December 2026:
+# "change y axis range to better emphasise differences"). Truncating is legitimate in this panel and would not be in a
+# bar plot: the unit is the natural log of normalised expression, where zero is one normalised count and not an origin
+# the differences are read against, and the panel draws boxes and one point per mouse, so there is no area whose length
+# a cut axis would misstate. The limits are taken from the data with a small expansion rather than typed, so a data
+# change moves the axis with the points instead of pushing one off the panel, and the assertion below says so.
+sbd_panel_enzyme <- function(result, gene, page, from_zero = TRUE) {
   points <- result$enzyme_expression[result$enzyme_expression$gene == gene, ]
   points$facet <- factor(ifelse(points$sex == "female", "Female", "Male"), levels = c("Female", "Male"))
   points$diet <- factor(points$diet, levels = c("SD", "WD"))
@@ -777,12 +799,22 @@ sbd_panel_enzyme <- function(result, gene, page) {
   tests <- tests[match(c("diet_female", "diet_male"), tests$contrast), ]
   tests$facet <- factor(c("Female", "Male"), levels = c("Female", "Male"))
   colours <- stats::setNames(unname(sbd_sex_colours()[c("female", "male")]), c("Female", "Male"))
-  top <- max(points$zone_mean)
+  top <- max(points$zone_mean); bottom <- min(points$zone_mean)
+  # The axis, in the units of the data. From zero the span is the top value itself; truncated it is the span of the
+  # mice, opened by a tenth of itself below the lowest mouse and by three tenths above the highest, which is where the
+  # bracket and its p value go. Both forms put the bracket at the same fraction of the span above the data.
+  span <- if (from_zero) top else top - bottom
+  floor_y <- if (from_zero) 0 else bottom - .10 * span
+  bracket_y <- if (from_zero) top * 1.12 else top + .13 * span
+  ceiling_y <- if (from_zero) top * 1.28 else top + .32 * span
+  stopifnot("A mouse of an enzyme panel of Figure 7 is outside its axis" =
+    bottom > floor_y && top < bracket_y - .02 * span,
+    "The bracket of an enzyme panel of Figure 7 runs off the top of its axis" = bracket_y + .07 * span < ceiling_y)
   plot <- ggplot2::ggplot(points, ggplot2::aes(diet, zone_mean, fill = facet)) +
     ggplot2::geom_boxplot(width = .55, outlier.shape = NA, linewidth = .2, median.linewidth = .2) +
     msp_diet_points() +
-    msp_box_bracket(tests$facet, msp_p_markdown(tests$p), y = top * 1.12, drop = top * .04, markdown = TRUE) +
-    ggplot2::coord_cartesian(ylim = c(0, top * 1.28), clip = "off") +
+    msp_box_bracket(tests$facet, msp_p_markdown(tests$p), y = bracket_y, drop = .04 * span, markdown = TRUE) +
+    ggplot2::coord_cartesian(ylim = c(floor_y, ceiling_y), clip = "off") +
     ggplot2::scale_y_continuous(expand = c(0, 0)) +
     ggplot2::labs(x = NULL, y = sprintf("***%s*** expression<br>(ln normalized counts)", gene)) +
     msp_theme() + msp_box_format(colours) + msp_markdown_titles("y")
@@ -793,44 +825,71 @@ sbd_panel_enzyme <- function(result, gene, page) {
   plot
 }
 
-# 7K. The four boxes of a lipid set stand in two pairs, the two sexes side by side on each diet, because the panel
-# compares the sexes. The sex is named under each box in its colour and the diet under each pair.
+# 7K. The Western-diet response of each lipid set, one box for each sex, in two facets.
+#
+# Redrawn on 28 December 2026 (James: "come up with a way to show that data that better emphasises significant group
+# differences", and "remove text from top of each column except p values"). It drew four raw group positions before -
+# both sexes on both diets, in two facets - and both printed p values are diet x sex interactions, so the reader had
+# to subtract two differences by eye to see the quantity that was tested. The axis had to run from -1 to 3 to hold the
+# one group that moves far (the "with 16:1 or 18:1" pair under Western diet), which pressed the other six groups into
+# a band around zero.
+#
+# What is drawn now is the tested quantity itself. Every mouse is measured from the mean of the standard-diet mice of
+# its own sex in its own set, so a Western-diet mouse carries that set's diet response in that sex, the dashed zero
+# line is the standard diet, and the distance between the two boxes of a facet IS the diet x sex interaction the p
+# value above them tests. The standard-diet mice are not drawn: they are the origin. That halves the groups, so the
+# set without a 16:1 or 18:1 chain is no longer crushed - its two sexes stand 0.83 log2 apart, a quarter of the axis,
+# where the panel they replace showed a 0.60 log2 gap on a taller axis.
+#
+# The class names and the species counts have left the column heads for the legend; only the p value stays, as asked.
 sbd_panel_scd1_lipids <- function(result) {
   points <- result$scd1_lipid_sets
-  points$y <- points$mean_log2_from_standard_diet
   sets <- unique(points[c("set", "lipids")])
-  sets$facet <- factor(sprintf("%s\n(n = %d)", sets$set, sets$lipids), sprintf("%s\n(n = %d)", sets$set, sets$lipids))
+  sets$facet <- factor(sets$set, sets$set)
   points$facet <- sets$facet[match(points$set, sets$set)]
-  points$x <- unname(c(female.SD = 1, male.SD = 2, female.WD = 3.4, male.WD = 4.4)[paste(points$sex, points$diet, sep = ".")])
-  stopifnot("Figure 7K expects seven mice per sex and diet" = all(table(points$set, points$x) == 7L))
+  stopifnot("Figure 7K expects seven mice per sex and diet" =
+    all(table(points$set, paste(points$sex, points$diet)) == 7L))
+  # The standard-diet mean of a sex within a set is this panel's zero for that sex and set.
+  origin <- tapply(points$mean_log2_from_standard_diet[points$diet == "SD"],
+    paste(points$set, points$sex)[points$diet == "SD"], mean)
+  points$y <- points$mean_log2_from_standard_diet - origin[paste(points$set, points$sex)]
+  response <- points[points$diet == "WD", ]
+  response$x <- unname(c(female = 1, male = 2)[response$sex])
   tests <- result$scd1_lipid_set_tests
   tests <- tests[match(sets$set, tests$set), ]
   tests$facet <- sets$facet
   tests$label <- paste0("diet × sex<br>", msp_p_markdown(tests$p))
-  range <- c(-1.1, 4.1)
-  stopifnot("A mouse of Figure 7K is outside its axis or behind the p value" = min(points$y) > range[1L] && max(points$y) < 2.7)
+  # The mean of each box has to be the Western-diet shift the committed table carries, because that is what the
+  # printed interaction is the difference of. Subtracting one number per sex and set cannot change it; if it ever
+  # does, the panel and the table have parted and the build stops here.
+  drawn <- tapply(response$y, list(response$set, response$sex), mean)
+  stopifnot("Figure 7K no longer draws the Western-diet shifts of the committed table" =
+    max(abs(drawn[tests$set, "female"] - tests$diet_female), abs(drawn[tests$set, "male"] - tests$diet_male)) < 1e-10,
+    "The two boxes of a facet of Figure 7K are no longer what its interaction tests" =
+      max(abs((drawn[tests$set, "male"] - drawn[tests$set, "female"]) - tests$change)) < 1e-10)
+  range <- c(-1.25, 3.3)
+  stopifnot("A mouse of Figure 7K is outside its axis or behind the p value" =
+    min(response$y) > range[1L] && max(response$y) < 2.6)
   colours <- sbd_sex_colours()
-  under <- unique(points[c("facet", "sex", "x")])
-  diets <- data.frame(facet = rep(sets$facet, each = 2L), x = rep(c(1.5, 3.9), 2L), label = rep(c("SD", "WD"), 2L))
+  under <- unique(response[c("facet", "sex", "x")])
   low <- function(data, points_down, size, ...) ggplot2::geom_text(data = data, ..., y = -Inf, vjust = 1 + points_down / size,
     inherit.aes = FALSE, size = size, size.unit = "pt", family = manuscript_panel_font)
-  ggplot2::ggplot(points, ggplot2::aes(x, y, group = x, fill = sex)) +
+  ggplot2::ggplot(response, ggplot2::aes(x, y, group = x, fill = sex)) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed", linewidth = .2) +
-    ggplot2::geom_boxplot(width = .7, outlier.shape = NA, linewidth = .2, median.linewidth = .2) +
+    ggplot2::geom_boxplot(width = .62, outlier.shape = NA, linewidth = .2, median.linewidth = .2) +
     msp_diet_points() +
-    ggtext::geom_richtext(data = tests, ggplot2::aes(2.7, range[2L], label = label), inherit.aes = FALSE, vjust = 1, lineheight = 1.05,
+    ggtext::geom_richtext(data = tests, ggplot2::aes(1.5, range[2L], label = label), inherit.aes = FALSE, vjust = 1, lineheight = 1.05,
       fill = NA, label.colour = NA, label.padding = grid::unit(0, "pt"), size = 7 / ggplot2::.pt, family = manuscript_panel_font) +
     low(under, 2, 9, ggplot2::aes(x, label = ifelse(sex == "female", "\u2640", "\u2642")), colour = unname(colours[under$sex])) +
-    low(diets, 15.5, 7, ggplot2::aes(x, label = label)) +
     ggplot2::facet_wrap(~facet, nrow = 1) +
     ggplot2::scale_fill_manual(values = colours, guide = "none") +
-    ggplot2::scale_x_continuous(limits = c(.3, 5.1), breaks = NULL, expand = c(0, 0)) +
-    ggplot2::scale_y_continuous(breaks = -1:3, labels = msp_minus, expand = c(0, 0)) +
+    ggplot2::scale_x_continuous(limits = c(.35, 2.65), breaks = NULL, expand = c(0, 0)) +
+    ggplot2::scale_y_continuous(breaks = -1:2, labels = msp_minus, expand = c(0, 0)) +
     ggplot2::coord_cartesian(ylim = range, clip = "off") +
-    ggplot2::labs(x = NULL, y = "**Glycerolipids**<br>(log2, SD centered)") +
+    ggplot2::labs(x = NULL, y = "**Western-diet response**<br>(log2, from own-sex SD)") +
     msp_theme() + msp_plain_strips() + msp_markdown_titles("y") +
-    ggplot2::theme(strip.text = ggplot2::element_text(lineheight = .95), panel.spacing.x = grid::unit(1.5, "mm"),
-      plot.margin = ggplot2::margin(2, 2, 9.2, 2, "mm"))
+    ggplot2::theme(strip.text = ggplot2::element_blank(), panel.spacing.x = grid::unit(1.5, "mm"),
+      plot.margin = ggplot2::margin(2, 2, 5.4, 2, "mm"))
 }
 
 # The pages of Figures 7H to 7K in points: one row of the figure.
@@ -856,7 +915,7 @@ sbd_run <- function(args = commandArgs(TRUE)) {
     msp_page_mm(page[["width"]]), msp_page_mm(page[["height"]]))
   draw(sbd_panel_levels(result), "Figure7F", SBD_LEVELS_PAGE)
   draw(sbd_panel_chain(result), "Figure7H", SBD_CHAIN_PAGE)
-  draw(sbd_panel_enzyme(result, "Cers6", SBD_CERS6_PAGE), "Figure7I", SBD_CERS6_PAGE)
+  draw(sbd_panel_enzyme(result, "Cers6", SBD_CERS6_PAGE, from_zero = FALSE), "Figure7I", SBD_CERS6_PAGE)
   draw(sbd_panel_enzyme(result, "Scd1", SBD_SCD1_PAGE), "Figure7J", SBD_SCD1_PAGE)
   draw(sbd_panel_scd1_lipids(result), "Figure7K", SBD_SCD1_LIPIDS_PAGE)
   manuscript_panel_graphics(sbd_panel_s19d(result), file.path(output, "panels/FigureS19C"), 101, 46)

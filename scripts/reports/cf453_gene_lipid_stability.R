@@ -138,12 +138,29 @@ gls_change <- function(data) {
 }
 
 # The diet-sensitive links are the saved Workflow 16 examples. Stable links have an uncorrected p <= 0.05 (|r| >= 0.75)
-# on both diets in the same direction. Per block, the gene with the most stable links is shown with up to gls_max_links of them,
-# strongest first (smaller |r| of the two diets), and the diet-sensitive examples are cut at the same number by their
-# saved display_rank. stable_link_counts gives the number expected by chance.
+# on both diets in the same direction. Per block, the gene with the most stable links is shown, and the diet-sensitive
+# examples are cut by their saved display_rank. stable_link_counts gives the number expected by chance.
+#
+# Every network shows exactly gls_max_links edges from 28 December 2026, so that the eight blocks read as one grid
+# (James: "can we show 5 edges per gene, even if it means loosening the thresholds, to have a nice symmetry like in
+# 6d"; and, asked what to do where fewer than five qualify, "always top five"). Two of the eight were short before:
+# Rapgef4os1 had two edges and Gabbr2 four, while the other six had more candidates than places.
+#
+# So the display is a ranking and a cut, not a threshold. The gene is still chosen on the edges that pass the test -
+# the hub is the gene with the most of them - and the five drawn are that gene's five strongest, whether or not each
+# one passes. Strength is the SMALLER of the two diets' |r|, which is what "the same on both diets" means: an edge
+# that is 0.95 on one diet and 0.45 on the other is not stable, and ranking by the mean of the two would promote it.
+# Two things the rank cannot be allowed to do, and neither can happen here:
+# - an edge whose r changes sign between diets is never drawn in this block, whatever its size, because the block
+#   claims agreement and a sign flip is the opposite of agreement. Rapgef4os1's strongest non-qualifying edge is
+#   exactly that, CL(18:2_18:2_18:2_22:5) at +0.88 on SD and -0.79 on WD, and it is excluded by the same-sign rule
+#   rather than by its p value;
+# - the five are not described as significant. The legend says they are the five strongest, because three of
+#   Rapgef4os1's and one of Gabbr2's sit just under the p <= 0.05 line (|r| about 0.73 to 0.75 on the weaker diet)
+#   rather than over it. below_threshold in network_links.csv marks each of them.
 gls_max_links <- 5L
 gls_links <- function(data, paths) {
-  stable <- list()
+  blocks <- list()
   for (b in seq_len(nrow(gls_blocks))) {
     v <- gls_block(data, b)
     r <- function(d) c(tcrossprod(gls_unit(v$x[, v$western == d]), gls_unit(v$y[, v$western == d])))
@@ -151,23 +168,38 @@ gls_links <- function(data, paths) {
     at <- match(paste(e$context, e$gene, e$lipid), paste(data$edges$context, data$edges$gene, data$edges$lipid))
     stopifnot(!anyNA(at), max(abs(e$r_SD - data$edges$r_SD[at]), abs(e$r_WD - data$edges$r_WD[at])) < 1e-8)
     p <- data$edges[at, c("p_SD", "p_WD")]
-    stable[[b]] <- e[p$p_SD <= .05 & p$p_WD <= .05 & e$r_SD * e$r_WD > 0, ]
+    e$agrees <- e$r_SD * e$r_WD > 0
+    e$passes <- p$p_SD <= .05 & p$p_WD <= .05 & e$agrees
+    e$strength <- pmin(abs(e$r_SD), abs(e$r_WD))
+    blocks[[b]] <- e
   }
-  stable <- do.call(rbind, stable)
-  stable$strength <- pmin(abs(stable$r_SD), abs(stable$r_WD))
+  names(blocks) <- gls_blocks$context
+  stable <- do.call(rbind, lapply(blocks, function(e) e[e$passes, ]))
   totals <- as.data.frame(table(context = factor(stable$context, gls_blocks$context)), responseName = "stable")
   totals$diet_sensitive <- vapply(gls_blocks$context, function(b) sum(data$edges$network_eligible[data$edges$context == b]), 0L)
-  shown <- do.call(rbind, lapply(split(stable, stable$context), function(e) {
+  shown <- do.call(rbind, lapply(gls_blocks$context, function(context) {
+    e <- stable[stable$context == context, ]
     n <- sort(table(e$gene), decreasing = TRUE); best <- vapply(names(n), function(g) max(e$strength[e$gene == g]), 0)
-    e <- e[e$gene == names(n)[order(-n, -best)][1L], ]; utils::head(e[order(-e$strength, e$lipid), ], gls_max_links)
+    hub <- names(n)[order(-n, -best)][1L]
+    candidates <- blocks[[context]]; candidates <- candidates[candidates$gene == hub & candidates$agrees, ]
+    stopifnot("A gene of Figure 7M has fewer than five edges that agree between the diets" =
+      nrow(candidates) >= gls_max_links)
+    utils::head(candidates[order(-candidates$strength, candidates$lipid), ], gls_max_links)
   }))
+  shown$below_threshold <- !shown$passes
   sensitive <- utils::read.csv(paths[["network"]]); sensitive <- sensitive[!is.na(sensitive$lipid) & nzchar(sensitive$lipid), ]
   sensitive <- sensitive[order(sensitive$context, sensitive$display_rank), ]
   sensitive <- sensitive[sensitive$display_rank <= gls_max_links, ]
   columns <- c("context", "gene", "lipid", "r_SD", "r_WD")
-  out <- rbind(cbind(kind = "stable", shown[columns]), cbind(kind = "sensitive", sensitive[columns]))
+  # The diet-sensitive block already carried five examples for every gene, so only the stable block needed topping
+  # up; a sensitive edge is drawn because Workflow 16 selected it, and none of them is below a threshold here.
+  stopifnot("A diet-sensitive network of Figure 7M no longer holds five examples" =
+    all(table(sensitive$context) == gls_max_links))
+  out <- rbind(cbind(kind = "stable", shown[columns], below_threshold = shown$below_threshold),
+    cbind(kind = "sensitive", sensitive[columns], below_threshold = FALSE))
   out$lipid_label <- data$described$lipid_label[match(out$lipid, data$described$lipid)]
-  list(shown = out, totals = totals, stable = stable)
+  # stable_links.csv keeps the columns it always had; agrees and passes are working columns of the selection above.
+  list(shown = out, totals = totals, stable = stable[c("context", "gene", "lipid", "r_SD", "r_WD", "strength")])
 }
 
 gls_fcg <- function(data, paths, draws = 4999L, seed = 1L) {
@@ -265,33 +297,41 @@ gls_classes_cap <- 15
 gls_triangle <- function(x, y, up, id, ink, half, tall) data.frame(id = rep(id, each = 3L), ink = rep(ink, each = 3L),
   x = rep(x, each = 3L) + rep(c(-half, half, 0), length(x)),
   y = rep(y, each = 3L) + rep(ifelse(up, 1, -1), each = 3L) * rep(c(-tall, -tall, tall) / 2, length(x)))
-# The class name is set vertically, as Figure 6C sets the same list of classes, and carries no species count:
-# both keep the panel low. Figure S19C, which draws the same
-# 18 classes of the same cohort, still names a class with its species count.
-# width and height are the panel's page in points. Everything outside the plot rectangle - the class names
-# below it, the colour bar and key beside it, and the 1 mm margins - is fixed by this theme at gls_classes_frame
-# points, so one cell of the grid is the rest of the page divided by the grid.
-gls_classes_frame <- c(54.7, 29.9)
+# The class name is set horizontally from 28 December 2026 (James: "rotate column labels 90 degrees to the left, so
+# that e.g. HexCer is horizontal with H on the left and r on the right"). It carries no species count, as Figure 6C
+# sets the same list; Figure S19C, which draws the same 18 classes of the same cohort, still names a class with its
+# species count. Eighteen classes across 581 pt leave about 30 pt of pitch and the longest name, HexCer, is about
+# 20.5 pt at 7 pt Arial, so they fit upright with room to spare, and the depth the turned names used goes back to the
+# grid: the cells grow from 10.9 to about 14 pt.
+# width and height are the panel's page in points. Everything outside the plot rectangle - the class names below it
+# and the 1 mm margins - is measured from the built plot by gls_classes_fixed_pt() rather than written down, because
+# turning the names changed it and a hard-coded frame would have gone quietly stale.
 # Cells of the grid that the row-label strip takes, left of the first column. The labels are set right-aligned
 # 0.2 cells clear of the grid, so they have gls_classes_strip - 0.2 cells; narrower columns need more of them to hold
 # the same 17.2 pt label, which is why the strip is counted in cells here and asserted in points below.
 gls_classes_strip <- .9
-# The page Figure 7L occupies: the full width of the figure. The grid takes whatever is left of the page after the fixed
-# gls_classes_frame furniture, and the assertions below say a cell still holds its number and its triangle.
-# The page is 73.4 pt deep rather than the 92 it was drawn at first, so that a cell is 10.875 pt rather than
-# 15.525 - 70% of its old height - and the page shrinks with the cells instead of leaving them floating in it.
+# The page Figure 7L occupies: the full width of the figure. The grid takes whatever is left of the page after the
+# measured furniture and the key column, and the assertions below say a cell still holds its number and its triangle.
+# The page is 73.4 pt deep rather than the 92 it was drawn at first, so that the page shrinks with the cells instead
+# of leaving them floating in it.
 GLS_CLASSES_PAGE <- c(width = 581, height = 73.4)
-# The colour bar, in millimetres, and where the two triangles of the key sit below the top of the grid, in points.
-# Both follow the shorter page: the bar and the key together are now deeper than the grid itself and hang into the
-# white beside the class names, which is empty because the names stand under the columns only.
-# The column right of the grid is the most crowded part of the panel, because the page lost 30% of its depth while
-# the furniture in that column did not: the bar is 19.8 pt deep, so four tick labels stood 6.6 pt apart at 7 pt type
-# and the bottom one ran into the key below it. The bar is now labelled at its two ends only - the shade is a key to
-# the sign and size of a change whose exact value is printed in every cell, so the intermediate stops carried nothing
-# the reader could not already read off the grid - and the key sits 3 pt lower, which puts 10.4 pt between "0" and
-# "WD higher". The key still clears the class names, which are the ink at the foot of the page.
-gls_classes_bar_mm <- 7
-gls_classes_key_pt <- c(53, 63.5)
+
+# The key, drawn by this script rather than by a ggplot2 guide, and every element of it centred on one x.
+#
+# James, 28 December 2026: "the colour key on the right, centre the different elements and move WD higher and WD lower
+# down a bit to avoid being too close to 0". Measured on the panel this replaces, the six elements' centres ran from
+# 552.13 to 558.76 - a 6.6 pt spread - because the guide ranged them from two different left edges at four different
+# widths, and "WD higher" (y 48.31 to 56.12) actually overlapped "0" (42.05 to 49.86) by 1.55 pt.
+#
+# A guide cannot be made to line up that way: its labels stand beside the bar, so their centres can never be the
+# bar's. The bar is therefore drawn here as a column of gradient slices in the panel's own coordinates, with "≥ 15"
+# above it and "0" below it, and every element - both title lines, both end labels, and each triangle with its words -
+# is centred on the bar's own centre x, which is computed below and never typed.
+#
+# All seven measures are in points and the layout is built from them in order down the page, so the gap between "0"
+# and "WD higher" is a number in this list (air) rather than an accident of two independent placements. line is the
+# printed height of one 7 pt line, as measured with pdftotext -bbox on the panel this replaces.
+GLS_CLASSES_KEY <- c(line = 7.81, gap = 1.1, bar = 12, air = 4, grid_gap = 7.4, triangle = 3.4, space = 1.6)
 gls_panel_classes <- function(classes, class_order, width = GLS_CLASSES_PAGE[["width"]], height = GLS_CLASSES_PAGE[["height"]]) {
   order <- unique(class_order$lipid_class)
   order <- order[order %in% classes$lipid_class[classes$n_lipids >= lipid_class_min_species]]
@@ -303,8 +343,17 @@ gls_panel_classes <- function(classes, class_order, width = GLS_CLASSES_PAGE[["w
   grey <- grDevices::col2rgb(scales::seq_gradient_pal("white", "black")(pmin(d$shade / gls_classes_cap, 1)))[1L, ] / 255
   luminance <- ifelse(grey <= .04045, grey / 12.92, ((grey + .055) / 1.055)^2.4)
   d$ink <- ifelse(1.05 / (luminance + .05) > (luminance + .05) / .05, "white", "black")
-  # Points of one cell of the grid, to draw triangles of a fixed size in data units.
-  cell <- c((width - gls_classes_frame[1L]) / (length(order) + gls_classes_strip), (height - gls_classes_frame[2L]) / 4)
+  # The key column, in points: the widest of its elements, plus the triangle and its space where there is one.
+  key <- GLS_CLASSES_KEY
+  key_words <- c("WD higher", "WD lower")
+  key_width <- max(msp_width_pt("|WD \u2212 SD|", 7), msp_width_pt("(% points)", 7), msp_width_pt("\u2265 15", 7),
+    key[["triangle"]] + key[["space"]] + max(vapply(key_words, msp_width_pt, 0, size = 7)))
+  # Points of one cell of the grid, to draw triangles of a fixed size in data units. The furniture outside the plot
+  # rectangle is measured from the built plot rather than written down; the key column is reserved in points and the
+  # rest of the width is the grid, so neither depends on the other.
+  fixed <- gls_classes_fixed_pt(gls_classes_frame_plot(order), width, height)
+  cell <- c((width - fixed[1L] - key[["grid_gap"]] - key_width) / (length(order) + gls_classes_strip),
+    (height - fixed[2L]) / 4)
   half <- 2; tall <- 3.8; air <- 1.6; digits <- 3.9 * nchar(abs(d$value))
   # The triangle sits beside the number, on the same line, with air between them: a cell then has to be one line
   # of type deep rather than two, which is where most of the 30% comes from. The number keeps the middle of its
@@ -322,42 +371,104 @@ gls_panel_classes <- function(classes, class_order, width = GLS_CLASSES_PAGE[["w
     moved$value > 0, seq_len(nrow(moved)), moved$ink)
   points_up <- tapply(marks$y, marks$id, function(y) y[3L] > y[1L])
   stopifnot("A triangle of Figure 7L points against the sign of its change" = all(points_up == (moved$delta_percentage_points > 0)))
-  # The key sits beside the grid, under the colour bar: the vertical class names fill the strip below it.
-  # 7.4 pt clear of the grid and 3.4 pt of air before the words, in points rather than cells, so the key keeps
-  # its distance from the grid whatever the column width is.
-  key_x <- length(order) + .5 + 7.4 / cell[1L]; key_y <- 4.5 - gls_classes_key_pt / cell[2L]
-  stopifnot("The key of Figure 7L runs off the foot of its page" = max(gls_classes_key_pt) + 3.5 < height - 2.835)
-  key <- triangle(rep(key_x, 2L), key_y, c(TRUE, FALSE), 1:2, "black")
+  # The key stands right of the grid, every element centred on the colour bar's own centre x. The bar is key_width/2
+  # into the key column, which itself starts grid_gap points clear of the grid, so the centre follows the column
+  # width if a longer word ever widens it; nothing here is a typed page coordinate.
+  centre_x <- length(order) + .5 + (key[["grid_gap"]] + key_width / 2) / cell[1L]
+  # Down the key column, in points from the top of the plot rectangle, in the order the elements are read.
+  line <- key[["line"]]; at <- cumsum(c(.5 * line, line, key[["gap"]] + line, 0))
+  bar_top <- 3 * line + 2 * key[["gap"]]; bar_bottom <- bar_top + key[["bar"]]
+  at <- c(title = at[1L], title2 = at[2L], high = at[3L], low = bar_bottom + key[["gap"]] + .5 * line)
+  at <- c(at, higher = unname(at[["low"]] + line + key[["air"]]), lower = unname(at[["low"]] + 2 * line + key[["air"]] + key[["gap"]]))
+  # The ink of the key: the top of its first line and the foot of its last, against the page's 1 mm margins.
+  stopifnot("The key of Figure 7L runs off the foot of its page" = at[["lower"]] + .5 * line < height - 2 * 2.835,
+    "The air between 0 and WD higher in the key of Figure 7L is less than 4 pt" =
+      at[["higher"]] - at[["low"]] - line >= 4 - 1e-9)
+  y_at <- function(name) 4.5 - at[[name]] / cell[2L]
+  # The bar as a column of slices of the same scale the cells use, with a hairline round it so that its white end
+  # reads as part of the bar and not as page.
+  steps <- 64L
+  bar <- data.frame(x = centre_x, shade = (seq_len(steps) - .5) / steps * gls_classes_cap,
+    y = 4.5 - (bar_bottom - (seq_len(steps) - .5) / steps * key[["bar"]]) / cell[2L])
+  frame <- data.frame(xmin = centre_x - 3.12 / cell[1L], xmax = centre_x + 3.12 / cell[1L],
+    ymin = 4.5 - bar_bottom / cell[2L], ymax = 4.5 - bar_top / cell[2L])
+  # Each triangle sits left of its words, and the pair is centred as one piece on centre_x.
+  key_group <- key[["triangle"]] + key[["space"]] + vapply(key_words, msp_width_pt, 0, size = 7)
+  key_marks <- triangle(centre_x + (key[["triangle"]] / 2 - key_group / 2) / cell[1L],
+    c(y_at("higher"), y_at("lower")), c(TRUE, FALSE), 1:2, "black")
+  key_text <- data.frame(x = centre_x + (key[["triangle"]] + key[["space"]] - key_group / 2) / cell[1L],
+    y = c(y_at("higher"), y_at("lower")), label = key_words)
+  key_lines <- data.frame(x = centre_x, y = vapply(c("title", "title2", "high", "low"), y_at, 0),
+    label = c("|WD \u2212 SD|", "(% points)", if (max(d$shade) > gls_classes_cap) "\u2265 15" else "15", "0"))
   rows <- data.frame(y = 4:1, label = c("♀ PC", "♀ PP", "♂ PC", "♂ PP"), colour = unname(gls_colours()))
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = manuscript_panel_font)
   ggplot2::ggplot(d, ggplot2::aes(x, y)) +
     ggplot2::geom_tile(ggplot2::aes(fill = shade), colour = "black", linewidth = msp_linewidth(.2)) +
     text(ggplot2::aes(y = label_y, label = abs(value)), colour = d$ink) +
     ggplot2::geom_polygon(data = marks, ggplot2::aes(x, y, group = id), fill = marks$ink) +
-    ggplot2::geom_polygon(data = key, ggplot2::aes(x, y, group = id), fill = "black") +
-    text(data = data.frame(x = key_x + 3.4 / cell[1L], y = key_y, label = c("WD higher", "WD lower")), ggplot2::aes(label = label), hjust = 0) +
+    ggplot2::geom_tile(data = bar, ggplot2::aes(x, y, fill = shade), width = 6.24 / cell[1L],
+      height = key[["bar"]] / steps / cell[2L]) +
+    ggplot2::geom_rect(data = frame, ggplot2::aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
+      inherit.aes = FALSE, fill = NA, colour = "black", linewidth = msp_linewidth(.2)) +
+    ggplot2::geom_polygon(data = key_marks, ggplot2::aes(x, y, group = id), fill = "black") +
+    text(data = key_text, ggplot2::aes(x, y, label = label), hjust = 0) +
+    text(data = key_lines, ggplot2::aes(x, y, label = label), hjust = .5) +
     text(data = rows, ggplot2::aes(.3, y, label = label), colour = rows$colour, hjust = 1) +
-    ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, gls_classes_cap), oob = scales::squish, breaks = c(0, gls_classes_cap),
-      labels = c("0", if (max(d$shade) > gls_classes_cap) "≥ 15" else "15"), name = "|WD − SD|\n(% points)") +
+    ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, gls_classes_cap), oob = scales::squish,
+      guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq_along(order), labels = order, expand = c(0, 0)) +
     ggplot2::scale_y_continuous(expand = c(0, 0), breaks = NULL) +
-    ggplot2::coord_cartesian(xlim = c(.5 - gls_classes_strip, length(order) + .5), ylim = c(.5, 4.5), clip = "off") +
+    ggplot2::coord_cartesian(xlim = c(.5 - gls_classes_strip,
+      length(order) + .5 + (key[["grid_gap"]] + key_width) / cell[1L]), ylim = c(.5, 4.5), clip = "off") +
     ggplot2::labs(x = NULL, y = NULL) +
-    ggplot2::guides(fill = ggplot2::guide_colourbar(display = "gradient", barwidth = grid::unit(2.2, "mm"),
-      barheight = grid::unit(gls_classes_bar_mm, "mm"))) +
     ggplot2::theme_minimal(base_size = 7, base_family = manuscript_panel_font) +
-    # The class names are turned 90 degrees to the right, so each reads downwards from the grid with the
-    # first letter against the axis (James, 27 December 2026). ggplot measures the angle anticlockwise, so
-    # that is -90 with hjust = 0; the earlier +90 with hjust = 1 read upwards from the foot of the page.
-    # The strings are unchanged, so the panel's ink is the same depth either way and the row gaps hold.
-    ggplot2::theme(panel.grid = ggplot2::element_blank(), axis.text.x = ggplot2::element_text(colour = "black", angle = -90, hjust = 0, vjust = .5, size = 7),
-      # The top tick label is centred on the bar's top edge, so the title needs room below it or the two overprint.
-      # hjust is set because the save-time type rule otherwise centres the labels, which runs "≥ 15" into the bar.
-      legend.title = ggplot2::element_text(size = 7, margin = ggplot2::margin(b = 2, unit = "mm")),
-      legend.text = ggplot2::element_text(hjust = 0, margin = ggplot2::margin(l = .8, unit = "mm")), legend.justification = "top",
-      legend.ticks = ggplot2::element_blank(),  # they are drawn in white across the bar
+    # The class names stand upright from 28 December 2026 (James: "rotate column labels 90 degrees to the left, so
+    # that e.g. HexCer is horizontal with H on the left and r on the right"). They were turned -90 with hjust = 0
+    # until then, reading downwards from the grid.
+    ggplot2::theme(panel.grid = ggplot2::element_blank(),
+      axis.text.x = ggplot2::element_text(colour = "black", size = 7),
+      plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"))
+}
 
-      legend.box.spacing = grid::unit(2.4, "mm"), plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"))
+# The plot rectangle of Figure 7L on a page this size, measured rather than assumed: the same gtable arithmetic
+# sbd_gtable_pt() does for Figure 7F. Returns the page minus the panel, in points, across and down - the margins
+# and the class names below the grid. The plot it measures carries the same theme and the same axis labels as the
+# panel itself and nothing else, because only those decide the furniture.
+gls_classes_frame_plot <- function(order) {
+  ggplot2::ggplot(data.frame(x = seq_along(order), y = 1), ggplot2::aes(x, y)) + ggplot2::geom_blank() +
+    ggplot2::scale_x_continuous(breaks = seq_along(order), labels = order, expand = c(0, 0)) +
+    ggplot2::scale_y_continuous(expand = c(0, 0), breaks = NULL) + ggplot2::labs(x = NULL, y = NULL) +
+    ggplot2::theme_minimal(base_size = 7, base_family = manuscript_panel_font) +
+    ggplot2::theme(panel.grid = ggplot2::element_blank(),
+      axis.text.x = ggplot2::element_text(colour = "black", size = 7),
+      plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"))
+}
+
+gls_classes_fixed_pt <- function(plot, width, height) {
+  file <- tempfile(fileext = ".pdf")
+  grDevices::cairo_pdf(file, width = width / 72, height = height / 72, family = manuscript_panel_font)
+  on.exit({ grDevices::dev.off(); unlink(file) }, add = TRUE)
+  g <- ggplot2::ggplotGrob(plot)
+  fixed <- function(units, convert) sum(convert(units[grid::unitType(units) != "null"], "bigpts", valueOnly = TRUE))
+  out <- c(fixed(g$widths, grid::convertWidth), fixed(g$heights, grid::convertHeight))
+  stopifnot("The furniture of Figure 7L leaves no room for its grid" = out[1L] < width - 100 && out[2L] < height - 20)
+  out
+}
+
+# A lipid name on two lines, broken where the name itself already divides: after a chain separator, a semicolon, a
+# slash or an opening bracket, as Figure 6D sets Cer(18:0; over O3/23:0). Of those places the one that leaves the two
+# lines most nearly equal is taken, so the wrapped name is as narrow as it can be made without inventing a hyphen.
+# The type size never changes: 7 pt is the floor for in-panel text throughout the paper.
+gls_wrap_name <- function(label) {
+  glyphs <- strsplit(label, "")[[1L]]
+  breaks <- which(glyphs %in% c("_", ";", "/"))
+  # Breaking straight after the head group's bracket leaves a first line of "FAHFA(" and is only used when the name
+  # divides nowhere else.
+  if (!length(breaks)) breaks <- which(glyphs == "(")
+  stopifnot("A lipid name of Figure 7M has nowhere to break" = length(breaks) > 0)
+  lines <- lapply(breaks, function(i) c(substr(label, 1L, i), substr(label, i + 1L, nchar(label))))
+  widest <- vapply(lines, function(two) max(msp_width_pt(two, 7)), 0)
+  paste(lines[[which.min(widest)]], collapse = "\n")
 }
 
 # The page Figure 7M occupies, in millimetres: 581 x 164 pt.
@@ -373,23 +484,46 @@ GLS_LINKS_PAGE <- c(width = 205, height = msp_page_mm(164))
 # Every network is centred on its gene: the gene is level with the middle of its links, whatever their number, on a
 # grid gls_max_links rows tall. The SD and WD headings stand directly over the first cell of their own network.
 gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = GLS_LINKS_PAGE[["height"]]) {
-  content <- 49.2; step <- 4.15; colours <- gls_colours()
-  sd <- 40.7; wd <- 46.35;  # cells are 5.55 mm: a triangle and ".78" at 7 pt are 4.9 mm wide
+  content <- 48.5; step <- 4.15; colours <- gls_colours()
+  sd <- 40.4; wd <- 45.7; cell_width <- 5.2
   # label_end is where a gene label ends in its block: .8 mm in, its italic name, and geom_label's two margins.
   networks <- unique(shown[c("context", "kind", "gene")])
-  mm <- function(label, face = "plain") msp_width_pt(label, 7, face) * 25.4 / 72
+  # The widest line of a label, in millimetres; a wrapped name carries a newline, so its lines are measured apart.
+  mm <- function(label, face = "plain")
+    max(vapply(strsplit(label, "\n", fixed = TRUE), function(lines) msp_width_pt(lines, 7, face), 0)) * 25.4 / 72
   networks$label_end <- .8 + vapply(networks$gene, mm, 0, face = "italic") + 2 * .8
+  networks$least <- pmax(14.9, networks$label_end + 2.3)
+  room <- sd - cell_width / 2 - .6
+  # A lipid name that will not fit between its network's names column and its SD cell is set on two lines, in the way
+  # Figure 6D already sets Cer(18:0; / O3/23:0). That is what pays for the wider gaps between the blocks (James,
+  # 28 December 2026: "make the four columns slightly further apart from eachother, make the text in the grey/black
+  # boxes smaller if necessary"): the boxes cannot get smaller, because their 7 pt type is the floor the whole paper
+  # keeps, so the one over-long name in each of three blocks is wrapped instead and the block stops being widened to
+  # hold it. Only the names that do not fit are wrapped: a second line costs vertical room, which a 4.15 mm row has
+  # barely any of, so it is spent where it buys a narrower block and nowhere else.
+  budget <- stats::setNames(room - networks$least, paste(networks$context, networks$kind))
+  shown$lipid_label <- mapply(function(label, key) if (mm(label) <= budget[[key]]) label else gls_wrap_name(label),
+    shown$lipid_label, paste(shown$context, shown$kind))
   networks$name_width <- mapply(function(context, kind) mm(shown$lipid_label[shown$context == context & shown$kind == kind]),
     networks$context, networks$kind)
-  networks$least <- pmax(14.9, networks$label_end + 2.3)
-  room <- sd - 5.55 / 2 - .6
   extra <- vapply(gls_blocks$context, function(b) max(0, (networks$least + networks$name_width)[networks$context == b] - room), 0)
   networks$name_at <- ifelse(networks$least > 14.9,
     pmin(networks$label_end + 4.5, room + extra[networks$context] - networks$name_width), 14.9)
   gap <- (width - 4 * content - sum(extra)) / 3
-  stopifnot("The blocks of Figure 7M stand too close together" = gap >= .9)
+  # The four columns stood 0.97 mm apart before 28 December 2026, which is 2.75 pt on the page and reads as no gap at
+  # all. Wrapping the three names that were widening their blocks takes every extra to zero, so the four blocks are
+  # the same width and the pitch is even, and the 0.35 mm taken off each cell pays for the rest.
+  stopifnot("The blocks of Figure 7M stand too close together" = gap >= 3,
+    "The blocks of Figure 7M are no longer of one width, so their pitch is uneven" = max(extra) == 0)
   lefts <- stats::setNames(cumsum(c(0, (content + extra + gap)[-4L])), gls_blocks$context)
-  tops <- c(stable = height - 12, sensitive = height - 12 - gls_max_links * step - 6)
+  # The two blocks stood 6 mm apart until 28 December 2026. A wrapped name is about 3.7 mm of ink against a 4.15 mm
+  # row, so the bottom row of the lower block reached the foot of the page once the long names were set on two
+  # lines; the blocks are 4.5 mm apart now, which lifts that row clear and takes nothing from either heading.
+  tops <- c(stable = height - 12, sensitive = height - 12 - gls_max_links * step - 4.5)
+  # Ink of a name on two lines at 7 pt and lineheight 0.78: ascender of the first line to descender of the second.
+  wrapped_height <- (.78 * 7 + .72 * 7) * 25.4 / 72
+  stopifnot("A wrapped lipid name of Figure 7M runs off the foot of its page" =
+    tops[["sensitive"]] - (gls_max_links - 1) * step - wrapped_height / 2 > .5)
   d <- do.call(rbind, lapply(split(shown, list(shown$context, shown$kind), drop = TRUE), function(e) {
     e$left <- lefts[[e$context[1L]]]
     e$sd <- e$left + sd + extra[[e$context[1L]]]; e$wd <- e$left + wd + extra[[e$context[1L]]]
@@ -421,8 +555,8 @@ gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = G
   marks <- gls_triangle(signed$x - (digits + space) / 2, signed$y, signed$r > 0, seq_len(nrow(signed)), signed$ink, half, tall)
   points_up <- tapply(marks$y, marks$id, function(y) y[3L] > y[1L])
   stopifnot("A triangle of Figure 7M points against the sign of its r" = all(points_up == (signed$r > 0)),
-    "The triangle and number of Figure 7M are wider than their cell" = 2 * half + space + digits < 5.55,
-    "A lipid name of Figure 7M runs into its SD cell" = all(d$name_at + d$name_width < d$sd - 5.55 / 2 - .5))
+    "The triangle and number of Figure 7M are wider than their cell" = 2 * half + space + digits < cell_width,
+    "A lipid name of Figure 7M runs into its SD cell" = all(d$name_at + d$name_width < d$sd - cell_width / 2 - .5))
   heads <- unique(d[c("left", "sd", "wd", "kind", "first")]); heads$y <- tops[heads$kind] + 3.9
   heads$label <- ifelse(heads$kind == "stable", "Same on both diets", "Different between diets")
   # The two row headings are written once, over the leftmost block, because all four blocks of a row share it. The
@@ -464,10 +598,10 @@ gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = G
   text <- function(...) ggplot2::geom_text(..., size.unit = "pt", family = manuscript_panel_font)
   ggplot2::ggplot() +
     ggplot2::geom_segment(data = d, ggplot2::aes(fan, hub, xend = name_at - .5, yend = y, linetype = direction), colour = d$colour, linewidth = .35) +
-    ggplot2::geom_tile(data = cells, ggplot2::aes(x, y, fill = abs(r)), width = 5.55, height = step - .25) +
+    ggplot2::geom_tile(data = cells, ggplot2::aes(x, y, fill = abs(r)), width = cell_width, height = step - .25) +
     text(data = cells, ggplot2::aes(text_x, y, label = text), colour = cells$ink, size = 7) +
     ggplot2::geom_polygon(data = marks, ggplot2::aes(x, y, group = id), fill = marks$ink) +
-    text(data = d, ggplot2::aes(name_at, y, label = lipid_label), hjust = 0, size = 7) +
+    text(data = d, ggplot2::aes(name_at, y, label = lipid_label), hjust = 0, size = 7, lineheight = .78) +
     ggplot2::geom_label(data = hubs, ggplot2::aes(left + .8, hub, label = gene), colour = "white", hjust = 0, fill = hubs$colour, border.colour = "black", fontface = "italic", size = 7, size.unit = "pt",
       family = manuscript_panel_font, linewidth = .2, label.r = grid::unit(1.6, "mm"), label.padding = grid::unit(.8, "mm")) +
     ggplot2::geom_polygon(data = wedges, ggplot2::aes(x, y, group = part), fill = wedges$fill) +
