@@ -782,7 +782,25 @@ msp_lipid_validation <- function(panel, io, paths) {
   # assembled by script and never placed in Illustrator, so it keeps the 59 x 67 mm page it was
   # drawn at on 18 December rather than the 1.162 x frame the Figure 3 scatters need.
   if (panel == "S9C") return(msp_panel(p, tables, 59, 67))
-  if (fig3) msp_panel(p, tables, 59 * 1.162, 67 * 1.162) else msp_panel(p, tables, msp_page_mm(178), msp_page_mm(186))
+  if (!fig3) return(msp_panel(p, tables, msp_page_mm(178), msp_page_mm(186)))
+  # HEIGHT, 28 December 2026. James: "the rows feel a bit tall. pls make them slightly shorter without
+  # making them overly crowded." 4K and 4L are the only panels of Figure 4 whose height the figure can
+  # spend: their row's other column is 4I stacked over 4J, and that stack - 4I's ink, the 12.78 pt its
+  # letter leaves clear below it, 4J's letter and 4J's ink - is 204.40 pt from the cap of the row's
+  # letters to the foot of 4J, which leaves the two scatters 196.73 pt of ink, a 207.93 pt page. They are
+  # drawn 207 pt, so 4J now sets the foot of the row and the row is 12.07 pt shorter. 4G keeps the
+  # 220 pt page: its row is set by 4D stacked over 4E and 4F, which is 224.63 pt whatever 4G does, so
+  # cutting 4G would only put white inside the row.
+  # THE FLOOR IS MEASURED, not guessed. msp_assert_labels_clear() below reads each species name's printed
+  # rectangle off the drawn panel. Stepping the page down, 4G is the first to crowd - the HexCer and SM
+  # names on its lower right close to the 1 pt of white the assertion demands at a 158 pt page and clear
+  # it at 160 pt. 4K trips at 135 pt (it clears at 136) and 4L between 125 and 120. So 160 pt is the floor
+  # for all three, and the 207 pt page here stands 47 pt above it: the tightest pair of names on a 207 pt
+  # page, the two ceramides of 4K, are 5.4 pt of white apart.
+  height_pt <- if (panel == "4G") 220 else 207
+  msp_assert_labels_clear(p, points, placement, "lipid", "x", "plot_t", 59 * 1.162 / 25.4 * 72, height_pt,
+    paste0("Figure ", panel))
+  msp_panel(p, tables, 59 * 1.162, msp_page_mm(height_pt))
 }
 
 msp_networks <- function(panel, io, paths) {

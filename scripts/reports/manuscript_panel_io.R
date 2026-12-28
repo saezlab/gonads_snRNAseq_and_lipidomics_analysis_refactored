@@ -237,6 +237,66 @@ msp_placed_labels <- function(points, placement, key, x, y, colour, gap, size = 
       fontface = faces, family = manuscript_panel_font, size = size, size.unit = "pt"))
 }
 
+# A panel whose names are placed by msp_placed_labels() holds them at fixed DATA coordinates, so the names
+# keep their place in the data when the page changes shape but move closer together on the paper: a shorter
+# page is a tighter panel, and nothing in ggplot notices when two names meet. This measures the crowding
+# instead of trusting it. The plot is measured as it is drawn - after msp_type_rules(), on a device of the
+# page's own size, so the Arial metrics are the printed ones - and the panel's own area is whatever the page
+# has left once the gtable's fixed rows and columns are taken off, which is how msp_page_x_of_data() in
+# saved_panels_expression.R reads the same gtable. Each name's printed rectangle and each marker is then put
+# into data units and compared. clearance_pt is the white that must remain between two pieces of ink.
+# This is what sets the floor under a page height: step the height down until this stops.
+msp_assert_labels_clear <- function(plot, points, placement, key, x, y, page_width_pt, page_height_pt,
+                                    what, size = MSP_TEXT_PT[1L], marker_pt = 1.4, clearance_pt = .5) {
+  file <- tempfile(fileext = ".pdf")
+  grDevices::cairo_pdf(file, width = page_width_pt / 72, height = page_height_pt / 72, family = manuscript_panel_font)
+  on.exit({ grDevices::dev.off(); unlink(file) }, add = TRUE)
+  drawn <- msp_type_rules(plot)
+  g <- ggplot2::ggplotGrob(drawn)
+  elastic <- list(w = which(grid::unitType(g$widths) == "null"), h = which(grid::unitType(g$heights) == "null"))
+  stopifnot(length(elastic$w) == 1L, length(elastic$h) == 1L)
+  fixed_w <- sum(vapply(seq_along(g$widths)[-elastic$w],
+    function(i) grid::convertWidth(g$widths[i], "bigpts", valueOnly = TRUE), 0))
+  fixed_h <- sum(vapply(seq_along(g$heights)[-elastic$h],
+    function(i) grid::convertHeight(g$heights[i], "bigpts", valueOnly = TRUE), 0))
+  inner <- c(page_width_pt - fixed_w, page_height_pt - fixed_h)
+  range <- ggplot2::ggplot_build(drawn)$layout$panel_params[[1L]]
+  span <- c(diff(range$x.range), diff(range$y.range))
+  stopifnot(all(inner > 0), all(span > 0))
+  per_pt <- span / inner
+  d <- merge(points[c(key, x, y)], placement, by = key)
+  stopifnot(nrow(d) == nrow(placement), all(d$hjust %in% c(0, 1)))
+  gp <- grid::gpar(fontfamily = manuscript_panel_font, fontsize = size)
+  w <- vapply(d[[key]], function(s) grid::convertWidth(grid::grobWidth(grid::textGrob(s, gp = gp)), "bigpts", TRUE), 0)
+  h <- vapply(d[[key]], function(s) grid::convertHeight(grid::grobHeight(grid::textGrob(s, gp = gp)), "bigpts", TRUE), 0)
+  pad <- clearance_pt * per_pt
+  box <- data.frame(x0 = ifelse(d$hjust == 1, d$label_x - w * per_pt[1L], d$label_x) - pad[1L],
+    y0 = d$label_y - h * per_pt[2L] / 2 - pad[2L])
+  box$x1 <- box$x0 + w * per_pt[1L] + 2 * pad[1L]
+  box$y1 <- box$y0 + h * per_pt[2L] + 2 * pad[2L]
+  # Overlap of two rectangles, in printed points of the axis that separates them least; negative is clear.
+  overlap <- function(i, x0, y0, x1, y1) min((min(box$x1[i], x1) - max(box$x0[i], x0)) / per_pt[1L],
+    (min(box$y1[i], y1) - max(box$y0[i], y0)) / per_pt[2L])
+  names <- vapply(seq_len(nrow(box)), function(i) max(c(-Inf, vapply(setdiff(seq_len(nrow(box)), i),
+    function(j) overlap(i, box$x0[j], box$y0[j], box$x1[j], box$y1[j]), 0))), 0)
+  radius <- marker_pt / 2 * per_pt
+  markers <- vapply(seq_len(nrow(box)), function(i) {
+    own <- abs(points[[x]] - d[[x]][i]) < 1e-12 & abs(points[[y]] - d[[y]][i]) < 1e-12
+    if (all(own)) return(-Inf)
+    max(vapply(which(!own), function(j) overlap(i, points[[x]][j] - radius[1L], points[[y]][j] - radius[2L],
+      points[[x]][j] + radius[1L], points[[y]][j] + radius[2L]), 0))
+  }, 0)
+  # stopifnot() takes its message from the name of the argument, so the three sentences, which name the
+  # panel they are about, are attached as argument names.
+  do.call(stopifnot, stats::setNames(list(all(names < 0), all(markers < 0),
+    all(box$x0 >= range$x.range[1L] & box$x1 <= range$x.range[2L] &
+      box$y0 >= range$y.range[1L] & box$y1 <= range$y.range[2L])),
+    sprintf(c("Two names of %s stand on one another", "A name of %s stands on a marker",
+      "A name of %s runs off the panel"), what)))
+  invisible(c(inner_width_pt = inner[1L], inner_height_pt = inner[2L],
+    closest_names_pt = -max(names), closest_marker_pt = -max(markers)))
+}
+
 # Female or male symbol drawn as a circle and strokes, centred at x, y (grid units of the panel). Cairo PDFs
 # rotate a lone symbol character on some panels, so it is not set as text.
 msp_sex_symbol <- function(sex, x, y, colour, size = 1.1) {
