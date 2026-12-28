@@ -20,7 +20,7 @@ drawn: the manuscript legend carries it.
 | Figure | Panels | Manuscript panels | Page (mm) | Scale |
 | --- | --- | --- | --- | --- |
 | [Figure S1](FigureS1.pdf) | ABCDEFGH | S1 | 216 × 298 | 100% |
-| [Figure S2](FigureS2.pdf) | ABCDE | S2 | 216 × 393 | 100% |
+| [Figure S2](FigureS2.pdf) | ABCDE | S2 | 216 × 309 | 100% |
 | [Figure S3](FigureS3.pdf) | ABCDEFGHI | S3 | 216 × 311 | 100% |
 | [Figure S4](FigureS4.pdf) | ABCDE | S4 | 216 × 276 | 100% |
 | [Figure S5](FigureS5.pdf) | ACBDEFGH | S5 | 216 × 315 | 100% |
@@ -34,7 +34,7 @@ drawn: the manuscript legend carries it.
 | [Figure S13](FigureS13.pdf) | ABCDE | S13 | 216 × 289 | 100% |
 | [Figure S14](FigureS14.pdf) | ABCDEF | S14 | 216 × 314 | 100% |
 | [Figure S15](FigureS15.pdf) | ABCD | S15 | 216 × 289 | 100% |
-| [Figure S16](FigureS16.pdf) | ABCDEFG | S16 | 216 × 400 | 100% |
+| [Figure S16](FigureS16.pdf) | ABCDEFG | S16 | 216 × 325 | 85% |
 | [Figure S17](FigureS17.pdf) | ABCDE | S17 | 216 × 311 | 100% |
 | [Figure S18](FigureS18.pdf) | ABCDE | S18 | 216 × 274 | 100% |
 | [Figure S19](FigureS19.pdf) | ABCDEFG | S19 | 216 × 267 | 100% |
