@@ -29,8 +29,8 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     "cyp2d9_knockdown_efficiency" = "april", "4J" = c("ko-intensities", "ko-limma"), "6E" = "april",
     S1G = c("sorted-lipids", "fcg-lipids"), S4C = "fcg", S4D = c("fcg", "gdx"),
     S9B = "april", prespecified_knockdown_efficiency = "csb336", S10C = "csb336", S10A = c("april", "csb336"),
-    S11A = "csb335", S17D = c("april", "markers"))
-  for (panel in c("prespecified_knockdown_efficiency", "S10C", "S10A", "S11A")) {
+    S11A = "csb335", S11E = "csb335", S17D = c("april", "markers"))
+  for (panel in c("prespecified_knockdown_efficiency", "S10C", "S10A", "S11A", "S11E")) {
     optional <- paste0(intersect(required[[panel]], c("csb334", "csb335", "csb336")), "-metadata")
     required[[panel]] <- c(required[[panel]], intersect(optional, names(paths)))
   }
@@ -154,7 +154,7 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     }
     rm(rna)
   }
-  if ("S11A" %in% panels) {
+  if (any(c("S11A", "S11E") %in% panels)) {
     rna <- assay_csb_counts(paths[["csb335"]], "CSB335", c("VO", "C16-Cer", "C18-Cer", "C22-Cer", "C24-Cer", "SM", "LPS"),
       paths[["csb335-metadata"]])
     # Cyp2c38 is held in the fit whether or not filterByExpr would keep it, as every other
@@ -165,9 +165,16 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     # on the C22:0 contrast: logFC +0.003, p 0.997, BH q 0.999. That is the answer, and it is
     # reported as the null it is - no low-expression flag anywhere (James, 28 December 2026:
     # "please dont flag lowly expressed genes"). The counts stay in the source data.
-    lipid_treatment <- assay_lipid_treatment_panel(assay_csb_fit(rna, "VO", "Cyp2c38"))
-    result$panels[["S11A"]] <- lipid_treatment$panel
-    result$tables$TableS21_csb335_lipid_treatments_limma <- lipid_treatment$table
+    csb335_fit <- assay_csb_fit(rna, "VO", "Cyp2c38")
+    if ("S11A" %in% panels) {
+      lipid_treatment <- assay_lipid_treatment_panel(csb335_fit)
+      result$panels[["S11A"]] <- lipid_treatment$panel
+      result$tables$TableS21_csb335_lipid_treatments_limma <- lipid_treatment$table
+    }
+    # Figure S11E, 28 December 2026: the Cyp2c family's own answer to the question the paragraph's
+    # opening sentence raises, drawn from the same fit (cohort_panels_assay_transcripts.R).
+    if ("S11E" %in% panels) result$panels[["S11E"]] <- assay_cyp2c_family_panel(csb335_fit)
+    rm(csb335_fit, rna)
   }
   result$panels <- result$panels[panels]
   result$description <- c(
