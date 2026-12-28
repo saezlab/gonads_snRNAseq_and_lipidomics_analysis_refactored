@@ -226,7 +226,7 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
     all$n_sorted_significant, SORTED_MALDI_ALPHA))
   msp_panel(plot, list(sorted_maldi_ions = result$ions, sorted_maldi_summary = result$summary,
     sorted_maldi_zonation = result$zonation, sorted_maldi_species = result$species,
-    sorted_maldi_expt2_ions = result$expt2_ions), 75, 56)
+    sorted_maldi_expt2_ions = result$expt2_ions), 68, 56)  # 95 + 68 mm, with S16G: the three share a row of Figure S16 (28 Dec 2026)
 }
 
 # ---------------------------------------------------------------------------------

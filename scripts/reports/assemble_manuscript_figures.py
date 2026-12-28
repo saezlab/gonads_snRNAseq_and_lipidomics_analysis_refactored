@@ -26,6 +26,13 @@ from index_manuscript_replays import INDEX, ROOT, RUNS
 ROWS = {
     # A and B, and C and D, are pairs of one width that stand one above the other.
     "S5": ("AC", "BD", "EFG", "H"),
+    # Figure S16 packs into five rows on its own and reaches 1133.91 pt, over the 946.45 pt that
+    # fits one page of the manuscript Doc. E, F and G are the three narrow panels, so putting them
+    # in one row takes a whole row out; they are drawn smaller (95 and 68 mm, and G 210 pt tall)
+    # so that the row scales by 0.854 rather than the 0.742 the panels at their old sizes would
+    # need, which keeps their 7 pt type at 5.98 pt. The assembled page is 922.48 pt. A, B, C and D
+    # are untouched and sit at 100%. See tests/test_supplementary_figure_pages.py.
+    "S16": ("AB", "C", "D", "EFG"),
 }
 MARGIN = 14 * mm
 LETTER_GUTTER = 5.5 * mm

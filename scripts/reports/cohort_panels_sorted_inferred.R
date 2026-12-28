@@ -168,7 +168,10 @@ sorted_inferred_zone_plot <- function(result) {
     startsWith(result$summary$level, "gene"), ]
   primary$group <- factor(ifelse(primary$level == "gene", "All", sub("^gene_", "", primary$level)),
     levels = c("All", "OPC", "OPP", "TPC", "TPP"))
-  primary$label <- sprintf("%d/%d", primary$n_agree, primary$n)
+  # Two lines, not one: the five counts sit over five categories, and on the narrower S16E of
+  # 28 December 2026 a one-line "37/107" is wider than the category it names, so neighbouring
+  # labels ran into each other ("37/1072/10"). Stacked, each label is at most three glyphs wide.
+  primary$label <- sprintf("%d/\n%d", primary$n_agree, primary$n)
   colours <- c(All = "black", ZONATION_GONAD_COLORS[c("OPC", "OPP", "TPC", "TPP")])
   ggplot2::ggplot(primary, ggplot2::aes(group, pct_agree, colour = group)) +
     ggplot2::geom_errorbar(ggplot2::aes(ymin = null_lo_pct, ymax = null_hi_pct), colour = "grey70", width = 0, linewidth = 2.2) +

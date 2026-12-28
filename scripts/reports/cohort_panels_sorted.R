@@ -187,7 +187,7 @@ sorted_lipid_zonation_panel <- function(path) {
   msp_panel(combined, list(sorted_lipid_zonation_points = points, sorted_lipid_zonation_stats = stats,
     inferred_zone_summary = inferred$summary, inferred_zone_per_gene = inferred$per_gene,
     inferred_zone_per_edge = inferred$per_edge, inferred_zone_per_lipid = inferred$per_lipid,
-    sorted_lipidome_zonation = inferred$sorted_zonation, sorted_lipidome_ledger = inferred$ledger), 122, 56)  # 122 + 75 mm: S16E and S16F share a row
+    sorted_lipidome_zonation = inferred$sorted_zonation, sorted_lipidome_ledger = inferred$ledger), 95, 56)  # 95 + 68 mm, with S16G: the three share a row of Figure S16 (28 Dec 2026)
 }
 
 sorted_cohort_panels <- function(input, panels, overrides = character()) {

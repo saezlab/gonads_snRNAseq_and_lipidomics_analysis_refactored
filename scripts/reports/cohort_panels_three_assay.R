@@ -147,18 +147,29 @@ three_assay_correlations <- function(species, comparisons = THREE_ASSAY_COMPARIS
 # Everything below is in points on the 612 x 792 artboard, y down. The panel was laid out for the
 # bottom left of Figure 5 and moved to the supplement as Figure S16G on 28 December 2026, when James
 # asked for a main-figure panel carrying the positive cross-assay result instead (now Figure 5G).
-# The coordinates are kept exactly as they were, so the published page is byte-for-byte the one that
-# was drawn and reviewed: a supplementary panel is placed at 100% from its own page, so the window
-# these numbers describe no longer has to correspond to anything in main_figure_layout.csv.
-THREE_ASSAY_PAGE <- c(left = 11, top = 533, width = 176, height = 220)
+# A supplementary panel is placed from its own page, so the window these numbers describe no longer
+# has to correspond to anything in main_figure_layout.csv; the panel keeps the Figure 5 corner's
+# geometry, 10 pt shorter since the one-page fit of 28 December 2026 (see THREE_ASSAY_PAGE).
+THREE_ASSAY_PAGE <- c(left = 11, top = 528, width = 176, height = 210)
 THREE_ASSAY_AXIS <- c(left = 102, right = 178, low = -.45, high = .80)
 THREE_ASSAY_LABEL_X <- c(quantity = 13, assays = 52)
 THREE_ASSAY_ROWS <- c(541.0,                                      # heading of the first block
-  554.5, 568.0, 581.5, 595.0, 608.5, 622.0,                       # its six correlations
-  639.0,                                                          # heading of the second block
-  652.5, 666.0, 679.5, 693.0)                                     # its four correlations
-THREE_ASSAY_AXIS_Y <- c(line = 706.5, tick = 709.0, labels = 716.5, title = 727.0,
-  note = 738.36, note2 = 746.36)   # the second line's descender ends at 747.36 pt, the ink bottom 5I and 5J share
+  553.5, 566.0, 578.5, 591.0, 603.5, 616.0,                       # its six correlations
+  631.0,                                                          # heading of the second block
+  643.5, 656.0, 668.5, 681.0)                                     # its four correlations
+THREE_ASSAY_AXIS_Y <- c(line = 692.0, tick = 694.5, labels = 702.0, title = 712.5,
+  note = 723.86, note2 = 731.86)   # the second line's descender ends at 732.86 pt, 5.14 pt above the page
+# TIGHTENED 28 December 2026, from 220 pt to 210 pt. Figure S16 ran to 1133.91 pt assembled, over
+# the 946.45 pt that fits one page of the manuscript Doc, so S16E, S16F and S16G now share a row
+# (ROWS["S16"] in assemble_manuscript_figures.py) and the row's height is this panel's. The only
+# thing that changed is leading: the row step is 12.5 pt instead of 13.5 (1.95x the 6.4 pt row
+# labels, so still open), the gap before the second block's heading 15 pt instead of 17, and the
+# gap from the last row to the axis 11 pt instead of 13.5. No type size moved.
+# The window also starts 5 pt higher (top 528, not 533) while the drawing stays where it was, so
+# the first heading has 13 pt of headroom instead of 8. The assembler sets the 12 pt panel letter
+# at the panel's top-left corner with its baseline 1 mm inside the panel, and at 100% the heading's
+# capitals cleared that baseline by 0.16 pt; in a scaled row they would not. The headroom is
+# asserted below against the letter, not against the page edge.
 # Minor ticks every 0.2, named every 0.4: at 6.4 pt "\u22120.4" is wider than the 0.2 step on a
 # 72 pt axis, so naming every tick would overprint.
 THREE_ASSAY_TICKS <- seq(-.4, .8, by = .2)
@@ -228,6 +239,21 @@ three_assay_panel <- function(tables = THREE_ASSAY_TABLES) {
   stopifnot("A Figure S16G provenance line runs off the page" =
     max(vapply(note, msp_width_pt, numeric(1L), size = 6)) <
       THREE_ASSAY_PAGE[["left"]] + THREE_ASSAY_PAGE[["width"]] - THREE_ASSAY_LABEL_X[["quantity"]] - 8)
+  # The page was shortened to 205 pt on 28 December 2026 so that S16E, S16F and S16G fit one row of
+  # Figure S16's assembled page. These three say the drawing still fits the shorter window: the first
+  # heading's capital stands inside the top, the last provenance line's descender inside the bottom,
+  # and the rows stay clear of the axis they sit above. A further trim fails here instead of printing
+  # type that runs off the panel.
+  stopifnot(
+    # 2.83465 pt is the 1 mm the assembler drops the panel letter's baseline below the panel's top.
+    "Figure S16G's first heading runs into the panel letter" =
+      THREE_ASSAY_ROWS[1L] - .716 * 7 > THREE_ASSAY_PAGE[["top"]] + 2.83465 + 2,
+    "Figure S16G's provenance lines run below its page" =
+      THREE_ASSAY_AXIS_Y[["note2"]] + .22 * 6 < THREE_ASSAY_PAGE[["top"]] + THREE_ASSAY_PAGE[["height"]],
+    "A Figure S16G row runs into its axis" =
+      max(THREE_ASSAY_ROWS) + 7 < THREE_ASSAY_AXIS_Y[["line"]],
+    "Figure S16G's rows are set tighter than their 6.4 pt type" =
+      min(diff(THREE_ASSAY_ROWS)) >= 9)
 
   # The axis title is centred under the axis, not under the label columns, so it reads as the axis's
   # own title; its left end is found from the measured width of both pieces.
