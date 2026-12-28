@@ -72,10 +72,18 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     counts <- assay_april_counts(paths[["april"]])
     # Figure 4E is the Cyp2c38 knockdown alone. The Cyp2d9 knockdown is in Figure S10B and Table S19,
     # and is drawn by itself as cyp2d9_knockdown_efficiency.
-    if ("4E" %in% panels) result$panels[["4E"]] <- assay_april_efficiency(counts, "Cyp2c38")
+    # HEIGHT, 28 December 2026. James: "4E-F: please make the plots a bit shorter so that their
+    # bottom can be aligned with the bottom of G-H". 4G came down to 4K and 4L's 207 pt page the
+    # same evening and 4H followed it, which puts 4G's ink foot at page y 444.866 on the assembled
+    # figure. 4E's own bottom margin is 9.117 pt, so a 99 pt page reaches that foot from a page top
+    # of 354.983 (354.983 + 99 - 9.117 = 444.866). The page was 42 mm (119 pt); the width is
+    # untouched, so only the plot's height gives way. The default single-gene page is unchanged
+    # and is still what cyp2d9_knockdown_efficiency draws on.
+    if ("4E" %in% panels) result$panels[["4E"]] <- assay_april_efficiency(counts, "Cyp2c38",
+      height_mm = msp_page_mm(99))
     if ("cyp2d9_knockdown_efficiency" %in% panels) result$panels[["cyp2d9_knockdown_efficiency"]] <- assay_april_efficiency(counts, "Cyp2d9")
     if ("6E" %in% panels) result$panels[["6E"]] <- assay_april_efficiency(counts, "Mtmr11",
-      width_mm = msp_page_mm(ASSAY_FIG6E_WIDTH_PT))
+      width_mm = msp_page_mm(ASSAY_FIG6E_WIDTH_PT), height_mm = msp_page_mm(ASSAY_FIG6E_HEIGHT_PT))
     if ("S9B" %in% panels) result$panels[["S9B"]] <- assay_april_markers(counts)
     if ("S17D" %in% panels) result$panels[["S17D"]] <- assay_april_markers(counts, cohort_csv(paths[["markers"]]))
     if ("S10A" %in% panels) april_response <- counts
@@ -151,9 +159,10 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     # assay_csb_fit() call holds the genes its arm is about (see cohort_panels_sirna.R). The
     # lipid arms were chosen FROM the Cyp2c38 network, so whether the applied ceramides move
     # Cyp2c38 is the question the experiment exists to answer, and it cannot be answered by a
-    # gene that was filtered out. It sits near the floor in cultured hepatocytes (median 2.0
-    # counts over the 28 wells, AveExpr -3.47 log2 CPM), so it is a low-powered null, reported
-    # the way TableS19 reports the knockdown rounds rather than as a strong null.
+    # gene that was filtered out. Held in the fit it is measured in all 28 wells and does not move
+    # on the C22:0 contrast: logFC +0.003, p 0.997, BH q 0.999. That is the answer, and it is
+    # reported as the null it is - no low-expression flag anywhere (James, 28 December 2026:
+    # "please dont flag lowly expressed genes"). The counts stay in the source data.
     lipid_treatment <- assay_lipid_treatment_panel(assay_csb_fit(rna, "VO", "Cyp2c38"))
     result$panels[["S11A"]] <- lipid_treatment$panel
     result$tables$TableS21_csb335_lipid_treatments_limma <- lipid_treatment$table

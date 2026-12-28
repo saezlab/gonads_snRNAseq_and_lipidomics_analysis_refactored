@@ -365,7 +365,7 @@ stopifnot(
 ## What is recovered and what is not. The design is recovered; every number is recomputed
 ## from the current saved tables. On 18 December this panel read the pre-deduplication
 ## lipid table; it now reads the table repaired on 24 December, which restored 61 BMP
-## species. The gene counts it prints are unaffected by that repair (1,726 against 2, 0
+## species. The gene counts it prints are unaffected by that repair (1,749 against 2, 0
 ## and 0), and so are the chain curve and C22's median t.
 ##
 ## The panel is 18 December's and nothing is added to it. A single computed line naming the
@@ -383,7 +383,7 @@ stopifnot("Figure 4H expects the four ceramide arms" = nrow(applied) == 4L,
             all(chain$median_t[chain$C >= x_lim[1] & chain$C <= x_lim[2]] > -18 &
                 chain$median_t[chain$C >= x_lim[1] & chain$C <= x_lim[2]] < 8),
           ## Each gene count is centred on its own chain length. Two carbons of the lower
-          ## block's axis print 20.3 pt wide and the widest count, "1,726", 17.5 pt, so arms
+          ## block's axis print 20.3 pt wide and the widest count, "1,749", 17.5 pt, so arms
           ## one carbon apart would overprint each other's labels.
           "Two Figure 4H arms are too close for their gene counts" =
             min(diff(applied$C)) >= 2)
@@ -401,9 +401,13 @@ p_top <- ggplot(chain, aes(C, median_t)) +
   scale_x_continuous(limits = x_lim, breaks = x_brk) +
   scale_y_continuous(limits = c(-18, 8), breaks = c(-15, -10, -5, 0, 5),
                      labels = sparse(c(-15, 0, 5))) +
-  ## First-submission axis titles set the defining word in bold; Figure 3F, which draws this
-  ## same reference curve behind each arm's own chain response, words its titles the same way.
-  labs(x = NULL, y = "**Sex** effect in vivo<br>(median t)") +
+  ## PLAIN since 28 December 2026. Both titles of this panel carried a bold defining word, as
+  ## Figure 3F's chain titles did. James narrowed the rule that day: bold "should only be done
+  ## for plots like 3B and 2D which show two similar measures and bolding one word helps to
+  ## distinguish them". This panel's two blocks set a median t against a gene count - different
+  ## quantities in different units, which no reader can confuse - so neither needs the bold.
+  ## The markdown renderer stays because both titles still break with <br>.
+  labs(x = NULL, y = "Sex effect in vivo<br>(median t)") +
   msp_theme() + msp_markdown_titles("y") +
   theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(),
         axis.line.x = element_blank(), plot.margin = margin(2, 2, 0.5, 2, "mm"))
@@ -423,7 +427,7 @@ stopifnot("The delivery control would misreport an arm" = all(is.finite(delivery
 ## format() pads a numeric vector to a common width, so the three small counts carried four
 ## leading spaces each and geom_text centred the padded string: "2", "0" and "0" printed
 ## 3.89 pt (two Arial spaces at 7 pt) to the right of their own points, while the widest
-## label, "1,726", sat correctly. trim = TRUE drops the padding and centres every count on
+## label, "1,749", sat correctly. trim = TRUE drops the padding and centres every count on
 ## its chain length. The zero line of the lower block is the x axis itself, which the panel
 ## clips to, so the three zero-count points were drawn as half discs; clip = "off" lets them
 ## print whole, centred on the rule, without moving anything.
@@ -437,7 +441,7 @@ p_bot <- ggplot(applied, aes(C, total)) +
   scale_y_continuous(limits = c(0, 2200), breaks = c(0, 1000, 2000), labels = sparse(c(0, 2000)),
                      expand = expansion(mult = c(0, 0))) +
   coord_cartesian(clip = "off") +
-  labs(x = "N-acyl chain length (carbons)", y = "**Genes** changed<br>in vitro") +
+  labs(x = "N-acyl chain length (carbons)", y = "Genes changed<br>in vitro") +
   msp_theme() + msp_markdown_titles("y") +
   theme(plot.margin = margin(0.5, 2, 2, 2, "mm"))
 
@@ -449,7 +453,13 @@ p_3h <- p_top / p_bot + plot_layout(heights = c(1.3, 1))
 ## 24 December for exactly this reason (saved_panels_networks.R), and this panel takes the
 ## same frame, so a 100% link prints what the clamp promises and the printed area is
 ## unchanged.
-manuscript_panel_graphics(p_3h, file.path(panel_fig4, "Figure4H"), 59 * 1.162, 67 * 1.162)
+## HEIGHT, 28 December 2026. James: "4h: make the same height as g", and 4G came down to the
+## 207 pt page 4K and 4L already use (saved_panels_networks.R), so the three scatters and this
+## panel are one format. 67 * 1.162 mm was 220.63 pt; the page is now 207 pt, redrawn at that
+## size and never scaled. The panel keeps its own internal margin, which is 11.05 pt from the
+## foot against G/K/L's 5.67, so its ink is about 2 pt shorter than G's on the same page; the
+## assembly takes the ink bottoms level by placing the page, not by changing the margin.
+manuscript_panel_graphics(p_3h, file.path(panel_fig4, "Figure4H"), 59 * 1.162, 207 / 72 * 25.4)
 
 ## ---- the delivery control, kept as a table only -----------------------------
 
@@ -467,7 +477,7 @@ resp <- resp[!is.na(resp$fold_change), ]
 ## points that made this panel an argument: C18:0 Cer was delivered 39.8-fold against
 ## C22:0's 23.8-fold and changed no genes, and SM was delivered 23.6-fold and changed
 ## none either. Without them the panel holds C16 (5.2-fold, 2 genes), C22 (23.8-fold,
-## 1,726) and C24 (6.2-fold, 0), in which response simply tracks delivery.
+## 1,749) and C24 (6.2-fold, 0), in which response simply tracks delivery.
 resp$in_figure <- resp$contrast %in% FIG3_ARMS
 write.csv(resp, file.path(out_tab, "delivery_versus_response.csv"), row.names = FALSE)
 

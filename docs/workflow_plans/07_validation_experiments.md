@@ -265,7 +265,7 @@ refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
   C20 is marginally positive (+0.44, n = 8) and every other length with n >= 3 is
   female-biased, as `fcg_sex_effect_by_nacyl_chain.csv` and the panel caption both record.
   C22 is also the only applied chain that
-  changed transcription: 1,726 genes against 2 for C16:0, 0 for C18:0 and 0 for C24:1. The
+  changed transcription: 1,749 genes against 2 for C16:0, 0 for C18:0 and 0 for C24:1. The
   range of delivery across the four arms was printed on the panel from 24 December and cut
   on 25 December (James: "3g drop the delivery 5-40x in every arm"); the control it carried
   is now made in the Results from Table S31 alone, and is what keeps those three zeros from
@@ -282,7 +282,7 @@ refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
   sentence moves to its legend. The matrix is still computed over every applied species and
   every arm, written to `applied_species_loading_matrix.csv` and asserted on every run.
 - **No panel.** Delivery does not explain the specificity: C18:0 ceramide reached 39.8-fold
-  over vehicle and changed no genes, against 23.8-fold and 1,726 genes for C22:0. The
+  over vehicle and changed no genes, against 23.8-fold and 1,749 genes for C22:0. The
   delivery-against-response panel was dropped on 20 December 2026; the numbers are still
   computed and asserted on every run, and stay in `delivery_versus_response.csv` and
   Table S31.
