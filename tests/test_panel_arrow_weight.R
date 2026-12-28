@@ -173,13 +173,14 @@ stopifnot("The arrow-weight migration list has grown; it is empty and may only s
   length(ARROW_MIGRATION) == 0L)
 
 # The two schematics swept on 27 December 2026, named so that a revert is caught by name and not
-# only by the sweep above: Figure 6I's own constant, and Figure 4D's pair, which Figure 3D reads.
+# only by the sweep above: the spatial sorting schematic's own constant (it was Figure 6I until
+# 28 December 2026 and is now unplaced, bound for Figure 5E), and Figure 4D's pair, which 3D reads.
 source("scripts/reports/manuscript_panel_io.R")
 stopifnot("msp_page_arrow()'s default shaft is no longer the paper's one connector weight" =
     formals(msp_page_arrow)$line == ARROW_PT,
   "msp_page_arrow()'s head is no longer 2.76 pt deep and 1.6 pt either side" =
     formals(msp_page_arrow)$head == 2.76 && formals(msp_page_arrow)$half == 1.6,
-  "Figure 6I no longer draws its arrows at the paper's one connector weight" =
+  "The spatial sorting schematic no longer draws its arrows at the paper's one connector weight" =
     resolve("SSD_ARROW_PT") == ARROW_PT,
   "Figures 3D and 4D no longer draw their arrows at the paper's one connector weight" =
     resolve("FIG3D_ARROW_PT") == ARROW_PT && resolve("EKDS_ARROW_PT") == ARROW_PT,

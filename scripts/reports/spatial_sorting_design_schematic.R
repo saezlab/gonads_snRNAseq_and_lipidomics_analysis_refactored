@@ -510,13 +510,13 @@ sorting_design_panel <- function(cohort) {
     # James asked on 27 December 2026 for the three arrows on the column's axis to be "a bit longer".
     # They were 4.5, 4.8 and 5.5 pt. Holding them at 7 pt keeps that, and makes a future tightening of
     # a stage fail here instead of quietly eating the arrows again.
-    "A short arrow of Figure 6I has been shortened again" =
+    "A short arrow of the spatial sorting schematic has been shortened again" =
       all(flow$length[flow$from_stage %in% 1:3] >= 7),
     # The shaft is the paper's one connector-arrow weight, not a weight of this panel's own.
-    "Figure 6I does not draw its arrows at the paper's one connector thickness" = SSD_ARROW_PT == .4,
+    "The spatial sorting schematic does not draw its arrows at the paper's one connector thickness" = SSD_ARROW_PT == .4,
     # The anti-E-cadherin words sit BELOW the centre of the cell they name, which is what James asked
     # for, and clear of the arrow that leaves the stage. The cell itself must not have moved with them.
-    "The anti-E-cadherin label of Figure 6I is no longer below the cell it names" =
+    "The anti-E-cadherin label of the spatial sorting schematic is no longer below the cell it names" =
       at$label_step[["baseline1"]] - .5 * SSD_CAP * type > at$label_step[["cell_y"]] &&
       identical(unname(at$label_step[c("cell_x", "cell_y", "cell_r", "bead_at", "bead_r")]),
         c(15, 77, 5.5, 8.95, 2.6)),
@@ -619,11 +619,11 @@ ssd_run <- function(args = commandArgs(TRUE)) {
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   cohort <- sorting_design_cohort()
   panel <- sorting_design_panel(cohort)
-  manuscript_panel_graphics(panel$plot, file.path(output, "Figure6I"), panel$width, panel$height, panel$bg)
-  message(sprintf("Figure6I  %g x %g pt; %d mice, %d per gonadal sex, %d fractions each (%s)",
+  manuscript_panel_graphics(panel$plot, file.path(output, "SpatialSortingDesign"), panel$width, panel$height, panel$bg)
+  message(sprintf("SpatialSortingDesign  %g x %g pt; %d mice, %d per gonadal sex, %d fractions each (%s)",
     SSD_PAGE_PT[["width"]], SSD_PAGE_PT[["height"]], cohort$mice, cohort$per_sex,
     cohort$fractions_per_mouse, cohort$zones))
-  cat(sprintf("Figure6I drawn ink: x %.2f to %.2f, y %.2f to %.2f of a %g x %g pt page\n",
+  cat(sprintf("SpatialSortingDesign drawn ink: x %.2f to %.2f, y %.2f to %.2f of a %g x %g pt page\n",
     panel$ink[["left"]], panel$ink[["right"]], panel$ink[["top"]], panel$ink[["bottom"]],
     SSD_PAGE_PT[["width"]], SSD_PAGE_PT[["height"]]))
   invisible(panel)
