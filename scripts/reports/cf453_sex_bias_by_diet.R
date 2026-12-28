@@ -489,10 +489,13 @@ SBD_LEVELS_PAIRS <- c("FCG male-biased" = "**\u2642**<br>biased", "FCG female-bi
 # Where the p value is written, in the units of the y axis: above every interval, and clear of the top of the axis.
 SBD_LEVELS_P_AT <- .715
 
-# The slice of the lobule over each column, in points, and the shape Figure 5C draws under its x axis:
-# 48 pt long by 12.912 pt deep, which is 5C's 55.24 x 14.86 at 0.869, with 5C's own boundary, short side and
-# its two greys.
-SBD_LEVELS_WEDGE <- c(length = 48, width = 12.912, top = 1)
+# The slice of the lobule over each column, in points, and the shape Figure 5C draws under its x axis, with 5C's
+# own boundary, short side and two greys. It was 48 x 12.912 pt - 5C's 55.24 x 14.86 at 0.869 - with the vein side
+# at the TOP, until 28 December 2026, when James asked for "the same height and orientation as in M": the size is
+# now MSP_COLUMN_SLICE_MM, the one slice Figures 7F and 7M share (38.83 x 10.20 pt), and the vein side is at the
+# bottom, as 7M lays it. Only the cartoon changes; the colouring and the three zone names stay, and the names
+# still fit, which is the measurement recorded beside that constant.
+SBD_LEVELS_WEDGE <- c(msp_column_slice_pt(), top = 1)
 SBD_LEVELS_WEDGE_SHAPE <- list(boundary = c(.554, .403), short = .848,
   colours = c(PC = "#666666", PP = "#BBBBBB"))
 
@@ -503,20 +506,9 @@ SBD_LEVELS_WEDGE_SHAPE <- list(boundary = c(.554, .403), short = .848,
 SBD_LEVELS_WEDGE_LABEL <- list(names = c("PC", "PP", "PC+PP"), size = 7,
   ink = c(PC = "white", PP = "black"))
 
-# The centre of area of a closed outline along x, where a name written on it looks centred. A slice is wider at
-# its long side than at its short one, so the middle of its extent is not the middle of the shape.
-sbd_centroid_x <- function(x, y) {
-  after <- c(seq_along(x)[-1L], 1L)
-  cross <- x * y[after] - x[after] * y
-  sum((x + x[after]) * cross) / (3 * sum(cross))
-}
-
-# Where a closed outline begins and ends along x at one height.
-sbd_outline_ends <- function(x, y, at) {
-  after <- c(seq_along(x)[-1L], 1L)
-  crosses <- (y - at) * (y[after] - at) < 0
-  range((x + (x[after] - x) * (at - y) / (y[after] - y))[crosses])
-}
+# The centre of area of an outline, where a name written on it looks centred, and where the outline begins and
+# ends at one height, are msp_outline_centroid_x() and msp_outline_ends_x() in manuscript_panel_io.R from
+# 28 December 2026: Figure 7M writes a zone name on the same slice and has to measure it the same way.
 
 # Where ggplot2 puts the pieces of a plot on a page this size, in points from its top left corner. The gtable's
 # fixed widths and heights convert straight to points and the null ones share what is left, so a facet panel's
@@ -563,32 +555,34 @@ sbd_levels_wedges <- function(centres, panel_width) {
     # A zone alone does not reach both ends of the slice, so each piece is centred on the ink it actually
     # draws rather than on the slice it is cut from. The slice is borrowed geometry: a wider one, or a
     # narrower column, fails here instead of printing over the column next to it.
-    piece <- msp_lobule_wedge_zones(0, 0, len, wide, "right", "top", shape$boundary, shape$short, drawn)
+    # The vein side is at the BOTTOM from 28 December 2026, as Figure 7M lays the same slice, so the helper
+    # measures DOWNWARDS from a corner that is now the slice's own foot: the piece's y values run from 0 to
+    # -wide, and the corner the cartoon is drawn from is top + wide rather than top.
+    piece <- msp_lobule_wedge_zones(0, 0, len, wide, "right", "bottom", shape$boundary, shape$short, drawn)
     span <- range(piece$x)
     stopifnot("A zone cartoon of Figure 7F is wider than the column it names" = diff(span) <= panel_width)
-    grobs <- c(grobs, list(msp_lobule_wedge(centres[index] - mean(span), top, len, wide, shape$colours,
-      towards = "right", long_side = "top", boundary = shape$boundary, short = shape$short,
+    grobs <- c(grobs, list(msp_lobule_wedge(centres[index] - mean(span), top + wide, len, wide, shape$colours,
+      towards = "right", long_side = "bottom", boundary = shape$boundary, short = shape$short,
       zones = drawn, labels = rep(NA_character_, length(drawn)))))
     # With both zones the periportal piece is the whole slice, so its outline is the one the name is centred on.
     outline <- piece[piece$zone == if (length(drawn) == 2L) "PP" else drawn, ]
     label <- SBD_LEVELS_WEDGE_LABEL$names[index]; size <- SBD_LEVELS_WEDGE_LABEL$size
-    at <- centres[index] - mean(span) + sbd_centroid_x(outline$x, outline$y)
     # The name has to stay inside both slanted ends of its cartoon, at the foot and at the head of its capitals.
-    ends <- vapply(wide / 2 + c(-.358, .358) * size, function(y) sbd_outline_ends(outline$x, outline$y, y), numeric(2L))
-    reach <- sbd_centroid_x(outline$x, outline$y) + c(-.5, .5) * msp_width_pt(label, size)
-    stopifnot("A zone name of Figure 7F runs over the edge of its cartoon" =
-      reach[1L] > max(ends[1L, ]) + 1 && reach[2L] < min(ends[2L, ]) - 1)
+    # Figure 7M writes its own zone names with the same measurement, on the same slice.
+    fit <- msp_wedge_label_fit(outline, wide, label, size, depth = -1)
+    at <- centres[index] - mean(span) + fit$centre
+    stopifnot("A zone name of Figure 7F runs over the edge of its cartoon" = all(fit$clear > 1))
     # Where the dark wedge gives way to the light one at the height the name is set: the whole name is over one
     # zone on the first two cartoons and crosses this edge on the fused one.
     edge <- if (length(drawn) == 2L)
-      sbd_outline_ends(piece$x[piece$zone == "PC"], piece$y[piece$zone == "PC"], wide / 2)[2L] else
+      msp_outline_ends_x(piece$x[piece$zone == "PC"], piece$y[piece$zone == "PC"], -wide / 2)[2L] else
       if (identical(drawn, "PC")) Inf else -Inf
     glyphs <- strsplit(label, "")[[1L]]
     # Letter by letter the widths add up to a shade more than the measured name, so they are scaled back onto it
     # and the runs sit where the single string would have sat.
     starts <- c(0, cumsum(vapply(glyphs, msp_width_pt, 0, size)))
     starts <- starts / starts[length(starts)] * msp_width_pt(label, size)
-    middles <- sbd_centroid_x(outline$x, outline$y) - msp_width_pt(label, size) / 2 +
+    middles <- fit$centre - msp_width_pt(label, size) / 2 +
       (starts[-length(starts)] + starts[-1L]) / 2
     ink <- unname(SBD_LEVELS_WEDGE_LABEL$ink[ifelse(middles < edge, "PC", "PP")])
     runs <- cumsum(c(TRUE, ink[-1L] != ink[-length(ink)]))
@@ -847,11 +841,22 @@ sbd_panel_enzyme <- function(result, gene, page, from_zero = TRUE) {
 # set without a 16:1 or 18:1 chain is no longer crushed - its two sexes stand 0.83 log2 apart, a quarter of the axis,
 # where the panel they replace showed a 0.60 log2 gap on a taller axis.
 #
-# The class names and the species counts have left the column heads for the legend; only the p value stays, as asked.
+# The class names left the column heads for the legend when the heads were cleared that morning, and the set name and
+# its species count came back to them the same evening (see the heading below); the p value stays, as asked.
 sbd_panel_scd1_lipids <- function(result) {
   points <- result$scd1_lipid_sets
   sets <- unique(points[c("set", "lipids")])
-  sets$facet <- factor(sets$set, sets$set)
+  # THE COLUMNS ARE NAMED AGAIN, 28 December 2026. James: "fig. 7K: its not clear what the two
+  # columns/m vs f comparisons represent so please put some concise headings above each". The class
+  # names and counts went to the legend on the morning of the same day, when the heads were cleared of
+  # everything but the p value - which left two unlabelled columns of boxes that the reader could only
+  # tell apart by the legend. The heading is the set and its species count and nothing else, so the
+  # head carries the set, its count and the interaction tested in it.
+  # The count goes on its own line and "or" becomes a solidus, because the column is about 56 pt wide and the
+  # name has to fit it: "With 16:1 or 18:1 (n = 183)" is 85 pt on one line and ran into the heading beside it.
+  # Measured against the facet's own width below rather than left to the eye.
+  sets$facet <- factor(sets$set, sets$set,
+    labels = sprintf("%s<br>(n = %d)", sub(" or ", "/", sets$set, fixed = TRUE), sets$lipids))
   points$facet <- sets$facet[match(points$set, sets$set)]
   stopifnot("Figure 7K expects seven mice per sex and diet" =
     all(table(points$set, paste(points$sex, points$diet)) == 7L))
@@ -880,7 +885,7 @@ sbd_panel_scd1_lipids <- function(result) {
   under <- unique(response[c("facet", "sex", "x")])
   low <- function(data, points_down, size, ...) ggplot2::geom_text(data = data, ..., y = -Inf, vjust = 1 + points_down / size,
     inherit.aes = FALSE, size = size, size.unit = "pt", family = manuscript_panel_font)
-  ggplot2::ggplot(response, ggplot2::aes(x, y, group = x, fill = sex)) +
+  plot <- ggplot2::ggplot(response, ggplot2::aes(x, y, group = x, fill = sex)) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed", linewidth = .2) +
     ggplot2::geom_boxplot(width = .62, outlier.shape = NA, linewidth = .2, median.linewidth = .2) +
     msp_diet_points() +
@@ -892,10 +897,20 @@ sbd_panel_scd1_lipids <- function(result) {
     ggplot2::scale_x_continuous(limits = c(.35, 2.65), breaks = NULL, expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = -1:2, labels = msp_minus, expand = c(0, 0)) +
     ggplot2::coord_cartesian(ylim = range, clip = "off") +
-    ggplot2::labs(x = NULL, y = "Western-diet response<br>(log2, from own-sex SD)") +
+    # "Western diet" and not "Western-diet" (James, 28 December 2026): the diet is a noun here, not a
+    # compound modifier. The prose in the Doc still hyphenates it where it modifies a noun.
+    ggplot2::labs(x = NULL, y = "Western diet response<br>(log2, from own-sex SD)") +
     msp_theme() + msp_plain_strips() + msp_markdown_titles("y") +
-    ggplot2::theme(strip.text = ggplot2::element_blank(), panel.spacing.x = grid::unit(1.5, "mm"),
-      plot.margin = ggplot2::margin(2, 2, 5.4, 2, "mm"))
+    ggplot2::theme(strip.text = ggtext::element_markdown(size = 7, colour = "black", lineheight = 1.05,
+      margin = ggplot2::margin(0, 0, 1, 0, "mm")),
+      panel.spacing.x = grid::unit(1.5, "mm"), plot.margin = ggplot2::margin(2, 2, 5.4, 2, "mm"))
+  # A heading names one column, so it has to fit inside it: the two stand 4.25 pt apart and a name wider than its
+  # own facet runs into its neighbour, which is what one line of "With 16:1 or 18:1 (n = 183)" did.
+  columns <- sbd_facet_centres(plot, SBD_SCD1_LIPIDS_PAGE[["width"]], SBD_SCD1_LIPIDS_PAGE[["height"]])
+  widest <- max(vapply(strsplit(levels(sets$facet), "<br>", fixed = TRUE),
+    function(lines) max(vapply(lines, msp_width_pt, 0, size = 7)), 0))
+  stopifnot("A heading of Figure 7K is wider than the column it names" = widest < columns$panel_width)
+  plot
 }
 
 # The pages of Figures 7H to 7K in points: one row of the figure.
