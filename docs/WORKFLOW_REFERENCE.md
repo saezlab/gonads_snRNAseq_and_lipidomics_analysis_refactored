@@ -2565,7 +2565,7 @@ Draw the knockdown block of Figure 3 as three pages whose four rows are level: t
 
 **Validation:** Re-fits nothing but the two-sided Wilcoxon test of each gene’s own depletion. Asserts the N-acyl chain lengths drawn, the species count of each, four wells per condition, and that every knockdown minus control difference in Figure 3E is the mean logFC of the same species in Table S15. Checks that fewer than one species in a hundred is drawn on the display limit of Figure 3F, and that no label is wider than its place. Point jitter is drawn under a fixed seed.
 
-**Writes / overwrite behavior:** Writes Figure3D.pdf, Figure3E.pdf, Figure3F.pdf and Figure3E_points.csv. The default output is the committed panel shelf and the knockdown source data; pass --output=DIRECTORY to write all four into a scratch directory instead.
+**Writes / overwrite behavior:** Writes Figure3D.pdf, Figure3E.pdf, Figure3F.pdf and Figure3F_points.csv. The default output is the committed panel shelf and the knockdown source data; pass --output=DIRECTORY to write all four into a scratch directory instead.
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
@@ -2576,7 +2576,7 @@ Draw the knockdown block of Figure 3 as three pages whose four rows are level: t
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Three Figure 3 panel pages and the values Figure 3E draws | `results/figure_panels/Figure3/Figure3D.pdf`<br>`results/figure_panels/Figure3/Figure3E.pdf`<br>`results/figure_panels/Figure3/Figure3F.pdf`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3E_points.csv` | plot-only |
+| Three Figure 3 panel pages and the values Figure 3F draws | `results/figure_panels/Figure3/Figure3D.pdf`<br>`results/figure_panels/Figure3/Figure3E.pdf`<br>`results/figure_panels/Figure3/Figure3F.pdf`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3F_points.csv` | plot-only |
 
 **Command examples** (not executed by this documentation audit):
 

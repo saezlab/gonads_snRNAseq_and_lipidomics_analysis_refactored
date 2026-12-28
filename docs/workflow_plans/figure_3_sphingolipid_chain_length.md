@@ -50,7 +50,7 @@ outside a gene's own set in 3F.
   well: the mean log2 TIC-normalised abundance of the species of that length, over the lengths with at
   least three species. `fkb_abundance()` reads the lipid matrix through `ekd_merge()`, so the lipids
   are those Table S15 was fitted on. The values are saved in
-  `in_vitro_validation/enzyme_knockdown/source_data/Figure3E_points.csv`.
+  `in_vitro_validation/enzyme_knockdown/source_data/Figure3F_points.csv`.
 - **3F** The knockdown t of every species by lipid set, with the prespecified rank-sum tests
   (Workflow 07).
 
