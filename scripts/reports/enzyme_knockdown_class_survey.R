@@ -145,8 +145,8 @@ ekcs_panel <- function(width_pt = 577, height_pt = 300) {
     ggplot2::scale_x_continuous(limits = c(0, EKCS_SPAN), breaks = unname(centre_u),
                                 labels = classes, expand = c(0, 0)) +
     ggplot2::scale_y_continuous(labels = msp_minus) +
-    ggplot2::labs(x = NULL, y = "**Knockdown** effect (t, siRNA \u2212 Neg2)") +
-    msp_theme(8) + msp_markdown_titles("y") +
+    ggplot2::labs(x = NULL, y = "Knockdown effect (t, siRNA \u2212 Neg2)") +
+    msp_theme(8) +
     ggplot2::theme(strip.background = ggplot2::element_blank(),
       strip.text.y = ggtext::element_markdown(size = 7, angle = 0, hjust = 0, halign = 0,
         lineheight = 1.2, margin = ggplot2::margin(0, 0, 0, 1.6, "mm")),
