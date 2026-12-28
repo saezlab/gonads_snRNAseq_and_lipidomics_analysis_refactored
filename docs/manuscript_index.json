@@ -29,7 +29,9 @@
     "S19": "ABCDEFG"
   },
   "continuation_panels": [
-    "Fig5D_images"
+    "Fig5D_images",
+    "Fig5H_zonation",
+    "Fig5I_zonation"
   ],
   "table_count": 33,
   "sections": [
