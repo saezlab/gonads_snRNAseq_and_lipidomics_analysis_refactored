@@ -162,9 +162,25 @@ def page_height(sized):
 
 
 def place(sized, height_of_page):
+    """Every row centred on the page, with one gap between its panels.
+
+    Rows were flush left against MARGIN until 28 December 2026, so a row of narrow panels left
+    the whole of its slack in one block at the right-hand edge: Figure S6's second row ran out
+    125 pt short of its right margin while its left margin was 17. James, 28 December 2026:
+    "space all panels within each row evenly, here and elsewhere" - equal gaps between
+    neighbouring panels and equal white either side of the row. The gap is still COLUMN_GAP and
+    the row's height and scale are untouched, so no page in this folder changes height; only the
+    x of every panel that is not in a row that already fills the text block.
+
+    The gaps are equal between panel PAGES, not between the ink inside them, which is as near as
+    this packer can come: a panel's own margins are its script's business and are not measured
+    here. A main figure, whose panels are placed by hand in main_figure_layout.csv, is evened on
+    the ink itself.
+    """
     top = height_of_page - MARGIN - LETTER_RISE
     for row_number, (row, scale, height) in enumerate(sized, 1):
-        left = MARGIN
+        span = sum(slot.width * scale for slot in row) + (len(row) - 1) * COLUMN_GAP
+        left = (PAGE_WIDTH - span) / 2
         for column, slot in enumerate(row, 1):
             yield row_number, column, slot, left, top, scale
             left += slot.width * scale + COLUMN_GAP

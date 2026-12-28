@@ -26,7 +26,8 @@ time, and nothing is traced or typed in by eye.
   * every panel is placed at 100%, because type must print at more than 7 pt with sufficient
     white space between panels: a link at 94.9% prints 7 pt type at 6.6 pt, so scaling at
     placement is what breaks that rule. Five links were off 100% in the artwork
-    (1J 99.71%, 2I 102.42%, 2J 104.17%, 3F 94.86%, 5G 96.42%); rather than let the artwork
+    (1J 99.71%, 2I 102.42%, the gene-agreement cloud 104.17%, 3F 94.86%, 5G 96.42%; the cloud was
+    2J then and is Figure S6F since 28 December 2026); rather than let the artwork
     scale, each of those five scripts was changed to draw its page at the slot size.
     artwork_scale is now 1 for all 66 rows, as
     scale always was, so every panel prints the type size its own script sets.
@@ -246,7 +247,8 @@ def write_index(staging, placements, spec):
                        f"{item[8] * item[11]:.1f} × {item[9] * item[11]:.1f} |"
                        for item in sorted(off_scale, key=lambda item: item[2])]
                     if off_scale else
-                    ["None: every link is at 100% since 25 December 2026, when 1J, 2I, 2J, 3F and 5G were redrawn at",
+                    ["None: every link is at 100% since 25 December 2026, when 1J, 2I, the gene-agreement cloud (2J then,",
+                     "Figure S6F now), 3F and 5G were redrawn at",
                      "their slot sizes. A row appearing here again means a panel's script no longer draws it at the size",
                      "the artwork gives it, and its type will not print at the size the script sets."]))
     lines.extend(["", "## Panels whose rectangles overlap", "",

@@ -1,4 +1,4 @@
-# Figure 3D: the CSB334 enzyme-knockdown design, drawn from the repository.
+# Figure 3C: the CSB334 enzyme-knockdown design, drawn from the repository.
 #
 #   Rscript scripts/reports/enzyme_knockdown_design_schematic.R                 # to results/figure_panels/Figure3/
 #   Rscript scripts/reports/enzyme_knockdown_design_schematic.R --output=DIR    # to a scratch directory
@@ -51,7 +51,7 @@
 # through a right angle, so the stem runs down from the cells, the bar runs across, and one arrowhead
 # drops to each instrument. EKDS_FORK_SHARE is Figure 1A's own ratio of stem to arrowhead leg,
 # measured from that panel's coordinates at load time rather than typed in here. Both arms are black,
-# which is what 3D's arrows already were. The shaft weight and head size stay 3D's own.
+# which is what 3C's arrows already were. The shaft weight and head size stay 3C's own.
 #
 # DRAWN AND PLACED. Text, arrows and the two siRNA duplexes are vector shapes drawn here. The
 # perfusion unit, the six-well plate, the hepatocyte, the mass spectrometer and the sequencer are the
@@ -83,7 +83,7 @@ EKDS_DESCENDER <- .212
 # The height is set so that the two flow gaps come out at about the length of the arrows Figure 4D
 # draws across its own; the width is what the column needs with the read-outs forked apart, and the
 # two result panels of the row are laid out around it.
-EKDS_PAGE <- c(0, 0, 96, 190)
+EKDS_PAGE <- c(0, 0, 116, 190)
 
 # Figure 4D's own page, which the base geometry below is measured from.
 EKDS_BASE_PAGE <- FIG3D_PAGE
@@ -99,7 +99,7 @@ EKDS_STATION_SHARE <- c(.48, .52)   # into gap row 0 -> row 1, then into gap row
 
 # The clear points between the two read-outs. This is the width the page has over the column the
 # rest of the flow needs, and it is what makes the fork a fork rather than a crease.
-EKDS_READOUT_GAP_PT <- 20
+EKDS_READOUT_GAP_PT <- 40
 
 # The clear points an arrow keeps from the ink of the station it leaves and the station it enters.
 # Figure 4D leaves 2.87 pt behind its plate and 3.33 pt in front of its cells.
@@ -452,12 +452,12 @@ ekds_run <- function(args = commandArgs(TRUE)) {
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   numbers <- ekds_numbers()
   panel <- ekds_panel(numbers)
-  manuscript_panel_graphics(panel$plot, file.path(output, "Figure3D"), panel$width, panel$height,
+  manuscript_panel_graphics(panel$plot, file.path(output, "Figure3C"), panel$width, panel$height,
     panel$bg)
-  message(sprintf("Figure3D  %.2f x %.2f mm (%g x %g pt); %d arms, %d wells, %d libraries, %d lipids",
+  message(sprintf("Figure3C  %.2f x %.2f mm (%g x %g pt); %d arms, %d wells, %d libraries, %d lipids",
     panel$width, panel$height, EKDS_PAGE[3L], EKDS_PAGE[4L], numbers$arms, numbers$total_wells,
     numbers$rna_libraries, numbers$lipids))
-  cat(sprintf("Figure3D ink: x %.2f to %.2f, y %.2f to %.2f of a %g x %g pt page\n",
+  cat(sprintf("Figure3C ink: x %.2f to %.2f, y %.2f to %.2f of a %g x %g pt page\n",
     panel$ink[["left"]], panel$ink[["right"]], panel$ink[["top"]], panel$ink[["bottom"]],
     EKDS_PAGE[3L], EKDS_PAGE[4L]))
   print(numbers)

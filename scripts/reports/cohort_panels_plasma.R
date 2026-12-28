@@ -63,11 +63,7 @@ plasma_scatter_plot <- function(data, palette, supplementary = FALSE) {
 # than the highest bin outright. The human maximum is still C24, now 12 species against 2.
 plasma_sphingolipid_classes <- c("Cer", "SM", "HexCer", "Hex2Cer", "Hex3Cer", "GM3")
 
-# point_size is an argument rather than a constant because Figure 3A and the supplementary copy of
-# this panel are the same drawing at two sizes: James asked for Figure 3A's points to be bigger
-# (28 December 2026, "3a: make the points bigger") and the supplementary copy, which is smaller
-# again, is not his to change here. Raising the size in this function would move both.
-plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE, point_size = 1.1) {
+plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE) {
   species <- matched[matched$class %in% plasma_sphingolipid_classes,
     c("lipid", "class", "fcg_log2FC", "human_sex_log2", "human_meno_log2")]
   stopifnot(nrow(species) == 70L, all(grepl("^[A-Za-z0-9-]+ [0-9]+:[0-9]+;O2$", species$lipid)))
@@ -102,7 +98,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE, p
   plot <- ggplot2::ggplot(long, ggplot2::aes(n_acyl, log2FC)) +
     # The zero line is 0.2 pt; the supplementary form keeps its own weight.
     ggplot2::geom_hline(yintercept = 0, linewidth = if (supplementary) .25 else msp_pt_to_linewidth(MSP_AXIS_PT)) +
-    ggplot2::geom_point(ggplot2::aes(colour = ifelse(log2FC > 0, "positive", "negative")), size = point_size, stroke = 0,
+    ggplot2::geom_point(ggplot2::aes(colour = ifelse(log2FC > 0, "positive", "negative")), size = 1.1, stroke = 0,
       alpha = .9, position = ggplot2::position_jitter(width = .14, height = 0, seed = 1)) +
     ggplot2::facet_wrap(~contrast, ncol = 1, scales = "free_y", labeller = ggplot2::as_labeller(contrasts)) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +

@@ -2,18 +2,18 @@
   "revision": "3 December 2026",
   "figures": {
     "1": "ABCDEFGHIJ",
-    "2": "ABCDEFGHIJK",
+    "2": "ABCDEFGHIJ",
     "3": "ABCDEF",
     "4": "ABCDEFGHIJKL",
     "5": "ABCDEFGHI",
-    "6": "ABCDEFGHIJ",
+    "6": "ABCDEFGHI",
     "7": "ABCDEFGHIJKLM",
     "S1": "ABCDEFGH",
     "S2": "ABCDE",
     "S3": "ABCDEFGHI",
     "S4": "ABCDE",
     "S5": "ABCDEFGH",
-    "S6": "ABCDEFG",
+    "S6": "ABCDEFGH",
     "S7": "ABC",
     "S8": "ABC",
     "S9": "ABC",
@@ -521,8 +521,7 @@
     {
       "refs": [
         "Fig2I",
-        "Fig2J",
-        "Fig2K"
+        "Fig2J"
       ],
       "sections": [
         "02"
@@ -546,7 +545,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_le50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_gt50_min20.csv"
       ],
-      "note": "The fitted roster has 13 donors aged ≤50 and 22 aged >50. The current 05 reference supplies 2J. The whole-hepatocyte 02 reference supplies 2I and 2K. The workflow plan records the November 2J p-value discrepancy."
+      "note": "The fitted roster has 13 donors aged ≤50 and 22 aged >50. The whole-hepatocyte 02 reference supplies 2I and 2J. The gene-agreement cloud that was 2J moved to Figure S6F on 28 December 2026 and the scatter that was 2K is 2J, so Figure 2 ends at J. The workflow plan records the November p-value discrepancy of the cloud."
     },
     {
       "refs": [
@@ -2184,12 +2183,40 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_le50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_gt50_min20.csv"
       ],
-      "note": "Uses the same human donor-zone fit and separately labelled mouse contrasts as Figure 2I–K and Table S14."
+      "note": "Uses the same human donor-zone fit and separately labelled mouse contrasts as Figures 2I, 2J, S6F and Table S14."
     },
     {
       "refs": [
-        "FigS6F",
-        "FigS6G"
+        "FigS6F"
+      ],
+      "sections": [
+        "02"
+      ],
+      "title": "Human hepatocyte direction agreement by donor age",
+      "state": "output",
+      "producer": "19",
+      "workflows": [
+        "02",
+        "05"
+      ],
+      "assets": [
+        "docs/provenance/human_gse210077_snapshot.json",
+        "docs/workflow_plans/19_manuscript_cohort_panels.md",
+        "data/external/GSE210077/human_rahman_fitted_donors.csv",
+        "data/external/GSE210077/human_rahman_orthologs_resolved.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_le50_min20.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_limma_all_contrasts_age_gt50_min20.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mouse_human_sexbias_age_le50_min20.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/README.md",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_le50_min20.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_gt50_min20.csv"
+      ],
+      "note": "One point is one mouse sex-biased gene at its human sex t re-signed by the mouse direction, with the share above zero printed over each cloud and an exact McNemar test between the age groups. It was Figure 2J until 28 December 2026, when it moved to the supplement. The current 05 reference supplies it."
+    },
+    {
+      "refs": [
+        "FigS6G",
+        "FigS6H"
       ],
       "sections": [
         "04",
@@ -2211,7 +2238,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_in_pp_age_le50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_in_pp_age_gt50_min20.csv"
       ],
-      "note": "S6F uses the human nucleus assignments. S6G uses the donor-zone sex contrasts and paired mouse zonal reference. Both use deposited age intervals."
+      "note": "S6G uses the human nucleus assignments. S6H uses the donor-zone sex contrasts and paired mouse zonal reference. Both use deposited age intervals."
     },
     {
       "refs": [
@@ -4171,25 +4198,6 @@
       "sections": [
         "04"
       ],
-      "title": "Design: spatial sorting of pericentral and periportal hepatocyte fractions",
-      "state": "output",
-      "producer": "spatial_sorting_design_schematic",
-      "workflows": [
-        "19"
-      ],
-      "assets": [
-        "scripts/reports/spatial_sorting_design_schematic.R",
-        "data/metabolomics/sorted_hepatocytes_exp1_20261106/sorted_hepatocytes_exp1_20261106_samples.csv"
-      ],
-      "note": "The experiment the last two panels of this row are read against, as a cartoon flowing top to bottom on a transparent 91 x 175 pt page: a wild-type liver, magnetic sorting, the pericentral-enriched and periportal-enriched fraction of each mouse, and the lipidomics they were taken for. The lobule slice is msp_lobule_wedge(), the cartoon Figures 5A, 5C, 6A, 6D and 7F all carry, laid on its side with the central vein at the left; its two zones and the two fractions below the arrow keep the greys that named the zones of 6J until that panel took the four sex × zonation colours on the same day. No number is printed — the n belongs in the legend, as it does in Figures 3C and 5G — but the lipidomics sample sheet is read on every run and the script stops unless the delivery is still two fractions of each mouse, balanced between the gonadal sexes: ten mice, five per sex, twenty fractions. Added on 27 December 2026, when the bottom row went from three panels to four; the chain-length plot it stands before was 6I until that day. Later the same day the anti-E-cadherin label was dropped below the cell it names, the three short arrows down the column’s axis were lengthened from 4.5, 4.8 and 5.5 pt to 7.3, 7.3 and 7.1 pt, every arrow went to the paper’s one connector weight of 0.4 pt, and the page was REDRAWN 96 to 91 pt wide — never scaled — so that the row could be distributed evenly. On 28 December 2026 James asked for cartoon hepatocytes in place of the grey circles, and for the perfusion device and the words beside it to become “the same 3 cartoon hepatocytes as in 4D”. Every cell — the two fractions, the labelled cell and the eight in the tube — is now the paper’s hepatocyte cartoon, drawn as a vector in its zone’s own grey (shape and nucleus measured off data/artwork/instruments/fig3d_hepatocyte.png) rather than as that file’s red raster, because the column’s whole logic is one zone followed down it and red means ovaries everywhere else in the paper. The isolation stage IS the red artwork: three copies at Figure 4D’s size and in 4D’s cluster, centred on the column’s axis, in almost exactly the band the perfusion unit held. With them go the words “Hepatocyte isolation”, so THE LEGEND MUST NAME THE ISOLATION STEP; three strings are left on the page. fig3d_perfusion.png stays in the repository — Figure 4D still places it. Page 91 x 175 pt, placed at 100%."
-    },
-    {
-      "refs": [
-        "Fig6J"
-      ],
-      "sections": [
-        "04"
-      ],
       "title": "Sphingolipid abundance by N-acyl chain length in each gonadal sex and zone of sorted hepatocytes",
       "state": "output",
       "producer": "19",
@@ -4199,13 +4207,13 @@
       "assets": [
         "scripts/reports/cohort_panels_sorted_chain.R",
         "scripts/core/n_acyl_chain.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure6J_chain_axis.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure6J_chain_set_group_means.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure6J_chain_set_tests.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure6J_chain_axis_vs_fcg.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure6I_chain_axis.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure6I_chain_set_group_means.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure6I_chain_set_tests.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure6I_chain_axis_vs_fcg.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv"
       ],
-      "note": "Workflow 19 fits each chain-resolved sphingolipid inside one zone (limma, male against female, five mice per sex; sample-median-centred log2 raw areas, both ion modes). The panel draws one curve for each gonadal sex and zone — the mean relative abundance of the species of each N-acyl chain length, one mean per mouse and fraction — in the four sex × zonation colours the paper uses throughout, and the median male-minus-female t of every length is kept as a source table. It was two curves of male minus female t until 27 December 2026; drawing four means reading each group on its own, so the y axis is now the quantity and no longer a contrast, and the producer asserts that the distance between the two curves of a zone is exactly the sex effect tested beside it. C16: females 1.96 pericentral and 1.97 periportal, males 0.75 and 1.03 log2; C22: females 0.82 and 0.87, males 1.92 and 1.82. C16 is lower in males in both zones (−1.21 and −0.94 log2; BH q = 1.9 × 10−4 and 1.0 × 10−3 over the eight chain lengths) and C22 higher (+1.10, +0.95); no sex × zone interaction passes BH (C16 p = 0.023, q = 0.18), which is why the two zone curves of a sex run close together. The median t of each zone still follows the FCG curve Workflow 07 contributes (Spearman rho 0.86 and 0.95). The panel writes no key: 6H names the same four colours on its own x axis two panels to the left, and the legend carries them. C16 — the chain length Cers6 makes, the C16:0 N-acyl set the knockdown experiments test that enzyme on — is the half-interval of the x axis carried by a pale tint, in the style of Figure 1J; every mark on the axis is one size and at full strength. A single significance star stands over the middle of that tint, and the enzyme’s name just to its right: the star says that the sex effect at C16 is significant in BOTH zones (q = 1.9 × 10−4 pericentral, 1.0 × 10−3 periportal) and nothing else. It is NOT a sex × zone interaction — no chain length passes BH on that term — and it does not say C16 is the only length whose sex effect is significant; six of the eight are. The star is defined in the legend, there is no in-panel key, and the producer asserts both the starred q values and the absence of any significant interaction on every run. Last of the four panels of Figure 6’s bottom row; it was 6I, and narrowed from 175 to 158 pt, until the sorting cartoon was inserted before it on 27 December 2026, then REDRAWN at 150 pt wide later the same day when James asked for it to be a bit narrower and the row distributed evenly. Page 150 x 175 pt, placed at 100%."
+      "note": "Workflow 19 fits each chain-resolved sphingolipid inside one zone (limma, male against female, five mice per sex; sample-median-centred log2 raw areas, both ion modes). The panel draws one curve for each gonadal sex and zone — the mean relative abundance of the species of each N-acyl chain length, one mean per mouse and fraction — in the four sex × zonation colours the paper uses throughout, and the median male-minus-female t of every length is kept as a source table. It was two curves of male minus female t until 27 December 2026; drawing four means reading each group on its own, so the y axis is now the quantity and no longer a contrast, and the producer asserts that the distance between the two curves of a zone is exactly the sex effect tested beside it. C16: females 1.96 pericentral and 1.97 periportal, males 0.75 and 1.03 log2; C22: females 0.82 and 0.87, males 1.92 and 1.82. C16 is lower in males in both zones (−1.21 and −0.94 log2; BH q = 1.9 × 10−4 and 1.0 × 10−3 over the eight chain lengths) and C22 higher (+1.10, +0.95); no sex × zone interaction passes BH (C16 p = 0.023, q = 0.18), which is why the two zone curves of a sex run close together. The median t of each zone still follows the FCG curve Workflow 07 contributes (Spearman rho 0.86 and 0.95). The panel writes no key: 6H names the same four colours on its own x axis two panels to the left, and the legend carries them. TWO STRETCHES OF THE X AXIS ARE TINTED, each in the gonadal colour of the enzyme's own measured sex bias and in the style of Figure 1J; every mark on the axis is one size and at full strength. Cers6 (female, red) over C16, the C16:0 N-acyl set the knockdown experiments test it on; Elovl1 (male, blue) over C24-C26, the C24+ N-acyl set Figure 3F reports for it. A tint says that an enzyme THIS WORK KNOCKED DOWN acts on that stretch, coloured by its own sex bias in hepatocytes - not that the enzyme explains the lipid values drawn over it; the chain-length specificities are prior knowledge from the literature and the legend cites them as such. Note that the colour is the enzyme's bias and not the lipids': Elovl1 is male-biased (t = 5.31, FDR 5.4 × 10−5) while the C24-C26 lipids under its band are female-biased here. N18 and N22 are NOT tinted - Cers1 is not expressed in hepatocytes, Cers4 is flat (t = −0.02) and Cers2 is not sex-biased (FDR 0.155) - and Elovl3, the strongest male-biased elongase, is left out entirely because it was never a knockdown arm (James, 28 December 2026). One significance star stands over the middle of each tint, with the enzyme's name just outside it: to the right for Cers6, whose band ends at C17, and mirrored to the left for Elovl1, whose band runs to the axis's own limit. A star says that the sex effect is significant in BOTH zones at every drawn length of its band (C16: q = 1.9 × 10−4 pericentral, 1.0 × 10−3 periportal; C24, C25 and C26: q from 1.4 × 10−4 to 0.034) and nothing else. It is NOT a sex × zone interaction - no chain length passes BH on that term - and it does not say these are the only lengths whose sex effect is significant; six of the eight are. The stars are defined in the legend, there is no in-panel key, and the producer asserts the starred q values, the absence of any significant interaction, that each band holds exactly its enzyme's own lengths and that both tints stay paler than every curve. The panel carries the heading \"Spatially sorted hepatocytes\", 12 pt Arial Bold like Figure 5's XENIUM, in a 15 pt strip at the top of its own page; the page stays 175 pt tall because the row shares one bottom edge, so the heading is paid for out of the PLOT (James: \"make the pannel a bit shorter to accomodate it\"). Last of the THREE panels of Figure 6's bottom row. It was 6I and 175 pt wide until a sorting cartoon was inserted before it on 27 December 2026, then 158 and 150 pt and 6J; on 28 December 2026 that cartoon left Figure 6 for Figure 5E, this panel became 6I again and was REDRAWN at 199 pt so that the row's two ink gaps could be levelled at 29.7974 pt. Page 199 x 175 pt, placed at 100%."
     },
     {
       "refs": [
@@ -4302,6 +4310,15 @@
     }
   ],
   "support": [
+    {
+      "workflows": [
+        "spatial_sorting_design_schematic"
+      ],
+      "sections": [
+        "04"
+      ],
+      "role": "The spatial-sorting cartoon. It was Figure 6I until 28 December 2026, when James asked for its key elements to be folded into Figure 5E - which becomes one cartoon covering MALDI-MS imaging and spatial sorting together - and for the panel to be dropped from Figure 6. It is recorded here, with no figure of its own, until Figure 5E names it as its producer; it is not drawn into any committed panel in the meantime, and the script now refuses to write into Figure 6, whose I is the N-acyl chain panel."
+    },
     {
       "workflows": [
         "enzyme_knockdown_class_survey"

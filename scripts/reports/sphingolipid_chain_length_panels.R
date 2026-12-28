@@ -4,11 +4,9 @@
 #   Rscript scripts/reports/sphingolipid_chain_length_panels.R                 # to results/figure_panels/
 #   Rscript scripts/reports/sphingolipid_chain_length_panels.R --output=DIR    # to a scratch directory
 #
-# The rest of Figure 3 is drawn elsewhere: panel C, the expression of the four arm genes in the two
-# gonadal designs, by scripts/reports/arm_gene_expression_panel.R; panel D, the design schematic of
-# the knockdown round the figure follows, by scripts/reports/enzyme_knockdown_design_schematic.R;
-# and panels E, F and G, the three read-outs of that round, by
-# scripts/reports/enzyme_knockdown_arm_grid.R.
+# The rest of Figure 3 is drawn elsewhere: panel C, the design schematic of the knockdown round the
+# figure follows, by scripts/reports/enzyme_knockdown_design_schematic.R, and panels D, E and F,
+# the three read-outs of that round, by scripts/reports/enzyme_knockdown_arm_grid.R.
 #
 # WHAT THE PANELS SAY.
 #   Fig 3A    The gonadal sex effect on human plasma sphingolipids by inferred N-acyl chain length.
@@ -56,6 +54,7 @@ hexof <- function(name) toupper(grDevices::rgb(t(grDevices::col2rgb(name)), maxC
 ## survey sets these genes in bold, so the panels agree on which enzymes the round tests. The arm ordered against Elovl3
 ## depletes Elovl1 and is reported as an Elovl1 knockdown.
 ARMS_ORDER <- c(Cers6 = "Cers6", Elovl1 = "Elovl3", Sgms1 = "Sgms1", Scd1 = "Scd1")
+LEAD <- "Cers6"
 
 ## gridtext collapses every whitespace run and whitespace entity to one space and ignores padding on
 ## an inline span, so a gap between key words is a space set larger.
@@ -253,21 +252,16 @@ sclp_panels <- function(output, supp_output) {
   matched <- utils::read.csv(file.path(S01, "supplementary_tables",
     "TableS3b_human_plasma_lipidome_comparison.csv"), stringsAsFactors = FALSE)
   colors <- get_color_palette("gonadal")
-  ## The marker size is passed in rather than raised in the producer, which still draws the
-  ## supplementary copy of this panel at its own smaller size (James, 28 December 2026: "3a: make
-  ## the points bigger").
-  A_POINT <- 1.5
   A <- plasma_sphingolipid_panel(matched,
-    c(positive = colors[["Testes"]], negative = colors[["Ovaries"]], post_menopause = "#8c1c1c"),
-    point_size = A_POINT)
+    c(positive = colors[["Testes"]], negative = colors[["Ovaries"]], post_menopause = "#8c1c1c"))
   ## Minus signs on the y breaks, and Figure 3's type rather than Figure 1's. The producer sets
   ## this panel at base size 9, which was Figure 1's size when the panel was Figure 1K: 9 pt axis
   ## titles, 7.2 pt breaks, a 7.5 pt facet title. Every other panel of Figure 3 titles its axes at
   ## 8 pt and sets everything else at 7, so A is re-themed here rather than in its producer, which
   ## still draws the supplementary copy at its own size. At 8 pt the x title fits on one line, as
-  ## it does in Figure 3F, which plots the same axis; the assertion holds it inside the plotting area.
+  ## it does in Figure 3E, which plots the same axis; the assertion holds it inside the plotting area.
   ## Values, breaks, jitter seed and colours are the producer's and are untouched.
-  A_W <- 166; A_H <- 209
+  A_W <- 180; A_H <- 209
   A_X_TITLE <- "N-acyl chain length (carbons)"
   pA <- A$plot +
     ggplot2::scale_y_continuous(n.breaks = 3, labels = msp_minus) +
@@ -306,17 +300,6 @@ sclp_panels <- function(output, supp_output) {
               length(panel_genes)))
   face_of <- function(gene) ifelse(gene %in% FOLLOWED, "bold.italic", "italic")
 
-  ## James, 28 December 2026: "label a few more points". The extra names are Figure 3B's alone.
-  ## Figure S7A draws all 89 expressed enzymes in a 180 pt page and its measured placement will not
-  ## take a tenth name; Figure 3B draws only the 26 sex-biased ones in a 240 pt page, so it has the
-  ## room. Every added name must be sex-biased, because 3B plots that half of the panel and asserts
-  ## that it can name every gene on the list. They are the largest |t| of the 26 that were unnamed.
-  B_EXTRA_NAMED <- c("Acss3", "Acnat2", "Cyb5a", "Oxsm", "Hsd17b12", "Sptlc1")
-  B_NAMED <- c(EP_NAMED, B_EXTRA_NAMED)
-  stopifnot("a name added to Figure 3B is not a sex-biased enzyme of the panel" =
-              all(B_NAMED %in% ep_tab$gene[!is.na(ep_tab$sex_biased) & ep_tab$sex_biased]),
-            "a name is listed twice for Figure 3B" = !anyDuplicated(B_NAMED))
-
   B <- enzyme_gonadal_panel(ep_points, ep_colours)
   b_points <- B$data$points
   b_points$face <- face_of(b_points$gene)
@@ -337,7 +320,7 @@ sclp_panels <- function(output, supp_output) {
               !any(diff(b_points$direction != "not biased") < 0))
   B$plot$data <- b_points     # the point layer inherits it; the names are placed below
   stopifnot(identical(class(B$plot$layers[[3]]$geom)[1], "GeomTextRepel"))
-  B$plot$layers[[3]] <- NULL  # ggrepel out; the names are placed by measurement
+  B$plot$layers[[3]] <- NULL  # ggrepel out; the nine names are placed by measurement
   ## The group names are set at 45 degrees. Upright they
   ## needed a 41 pt pitch - the two longest wrapped lines measure 40.9 and 39.7 pt at 7 pt - which
   ## which would make B 261 pt wide. Angled, two lines each - the group counts are carried by the
@@ -366,7 +349,7 @@ sclp_panels <- function(output, supp_output) {
       axis.ticks.x = ggplot2::element_blank(),
       plot.subtitle = ggtext::element_markdown(size = 7, hjust = .5))
 
-  ## The names, placed against all 89 markers.
+  ## The nine names, placed against all 89 markers.
   B_W <- 180; B_H <- 199
   B_DOT_R <- dot_r(1.4)
   geo_B <- panel_geometry(pB_base, B_W, B_H)
@@ -384,29 +367,24 @@ sclp_panels <- function(output, supp_output) {
     ifelse(b_named$leader, " +leader", "")), collapse = "; ")))
   save_panel(pB, "FigureS7A", B_W, B_H)
 
-  ## C: every point and the fit are kept; the 26 labels come down to the EP_NAMED ones, of which the
-  ## followed genes are bold italic. NO POINT CARRIES A BORDER. The lead gene used to be drawn a
-  ## second time as a black-ringed marker, on the argument that with three bold names beside it
-  ## weight alone did not say which gene the rest of the figure is about. James settled it on
-  ## 28 December 2026 - "no black borders around points, like for Cers6" - and more plain names make
-  ## that argument weaker rather than stronger, so the ring layer and the fill scale that served
-  ## only it are gone.
+  ## C: every point and the fit are kept; the 26 labels come down to the nine EP_NAMED ones, of which
+  ## the followed genes are bold italic. The lead gene also carries a black ring - with three bold
+  ## names beside it, weight alone no longer says which one the rest of the figure is about.
   sb <- ep_points[ep_points$sex_biased, ]
-  named <- sb[sb$gene %in% B_NAMED, ]
+  named <- sb[sb$gene %in% EP_NAMED, ]
   named$face <- face_of(named$gene)
   stopifnot(all(FOLLOWED %in% named$gene))
+  lead_pt <- sb[sb$gene == LEAD, ]; stopifnot(nrow(lead_pt) == 1L)
   r <- stats::cor.test(sb$sex_t, sb$gdx_t, method = "pearson")
-  ## The p value is set as the Results text sets it, which is how Figure 3G sets its four
-  ## (James, 28 December 2026: "show the pvalues with the same format as in the results text").
-  ## One figure carries one convention, so this subtitle follows even though the request named 3F.
-  subtitle_C <- sprintf("Pearson r = %s, %s",
-    sub("-", "\u2212", sprintf("%.2f", r$estimate), fixed = TRUE),
-    msp_p_markdown(r$p.value, bare_mantissa = TRUE))
+  subtitle_C <- sub("-", "\u2212", sprintf("Pearson r = %.2f, p = %.2g", r$estimate, r$p.value), fixed = TRUE)
   pC_base <- ggplot2::ggplot(sb, ggplot2::aes(sex_t, gdx_t)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .24, colour = "grey68") +
     ggplot2::geom_vline(xintercept = 0, linewidth = .24, colour = "grey68") +
     ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "grey40", linewidth = .35) +
     ggplot2::geom_point(ggplot2::aes(colour = direction), size = 1.35) +
+    ggplot2::geom_point(data = lead_pt, ggplot2::aes(fill = direction), shape = 21,
+                        size = 1.9, stroke = .45, colour = "black") +
+    ggplot2::scale_fill_manual(values = ep_colours, guide = "none") +
     ggplot2::scale_colour_manual(values = ep_colours, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(-10, 10, by = 5),
       expand = ggplot2::expansion(mult = .17), labels = msp_minus) +
@@ -415,24 +393,26 @@ sclp_panels <- function(output, supp_output) {
       y = "**Male gonadectomy** t (GDX \u2212 sham)", subtitle = subtitle_C) +
     msp_theme(8) + msp_markdown_titles(c("x", "y")) +
     ## 7 pt, as the enzyme survey's subtitle and as every other statistic printed inside these panels.
-    ggplot2::theme(plot.subtitle = ggtext::element_markdown(size = 7, hjust = .5))
+    ggplot2::theme(plot.subtitle = ggplot2::element_text(size = 7, hjust = .5))
 
-  ## The names, placed against all 26 markers and, where it can be managed, off the fit line.
+  ## The nine names, placed against all 26 markers and, where it can be managed, off the fit line.
   ## The page is wide because the design schematic beside it is a column: Figure 3's top row runs to
   ## the right ink edge every main figure shares, and this panel takes the width left between its two
   ## neighbours. The nine names are placed in the page's own points, so they take the extra width
   ## rather than being stretched into it.
-  C_W <- 240; C_H <- 199
+  C_W <- 254; C_H <- 199
   C_DOT_R  <- dot_r(1.35)
+  C_LEAD_R <- dot_r(1.9, .45)
   geo_C <- panel_geometry(pC_base, C_W, C_H)
-  c_obs <- data.frame(x = sb$sex_t, y = sb$gdx_t, r = C_DOT_R)
+  c_obs <- data.frame(x = sb$sex_t, y = sb$gdx_t,
+                      r = ifelse(sb$gene == LEAD, C_LEAD_R, C_DOT_R))
   fit <- stats::lm(gdx_t ~ sex_t, data = sb)
   c_line <- data.frame(sex_t = seq(min(sb$sex_t), max(sb$sex_t), length.out = 200))
   c_line <- data.frame(x = c_line$sex_t, y = unname(stats::predict(fit, c_line)), r = 0.8)
   c_named <- named
   c_named$x <- c_named$sex_t; c_named$y <- c_named$gdx_t; c_named$label <- c_named$gene
-  c_named$own_r <- C_DOT_R
-  stopifnot(nrow(c_named) == length(B_NAMED))
+  c_named$own_r <- ifelse(c_named$gene == LEAD, C_LEAD_R, C_DOT_R)
+  stopifnot(nrow(c_named) == length(EP_NAMED))
   c_named <- place_labels(geo_C, c_named, hard = c_obs, soft = c_line)
   stopifnot("a name in Figure 3B sits on a marker or another name" =
               all(label_overlaps(geo_C, c_named, c_obs) == 0L))

@@ -4,7 +4,7 @@
 #   A, B  Hepatocyte sex effect per zone: our FCG gonadal male versus female t (Table S10;
 #         centraltestes_vs_centralova, portaltestes_vs_portalova) against the Sarker young
 #         male versus female t in the same zone (re-zoned with this repository's workflow;
-#         scripts/reports/ncb_young_multiome_crossval.R). Genes with |our t| > 5.4 (the Figure 2J
+#         scripts/reports/ncb_young_multiome_crossval.R). Genes with |our t| > 5.4 (the Figure S6F
 #         cut) are coloured by the sex they are biased to here; the text gives the share of those
 #         genes with the same sign there, and Spearman rho over all matched genes.
 #   C     Figure 3 TF layer against Sarker hepatocyte eRegulons (scATAC-supported): share of our

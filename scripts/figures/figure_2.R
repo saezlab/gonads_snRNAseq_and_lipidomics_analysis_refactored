@@ -482,6 +482,13 @@ ggsave(fcgl_path("fcgl_paper/figure_panels/Fig2F_Xenium_hepatocyte_sex_DE.pdf"),
 #   2J  fraction of mouse sex-biased genes keeping their direction in human
 #   2K  mouse gonadal bias against human sex bias, in younger and older donors
 #
+# THE LETTERS ABOVE ARE THE ONES THIS FILE WAS WRITTEN WITH, not the manuscript's.
+# This block has been reference-only since the saved route took these panels over; the
+# canonical producer is scripts/reports/cohort_panels_human.R under Workflow 19. On
+# 28 December 2026 the direction-agreement panel left Figure 2 for Figure S6F and the
+# scatter that was 2K became 2J, so Figure 2 ends at J. Nothing here was renamed,
+# because nothing here reaches the paper.
+#
 # NOTE ON THE COHORTS. These are age bands, not menopausal groups: each band
 # holds men and women, and the contrast within it is male vs female. The
 # deposit gives banded age only - menopausal status was never recorded - so

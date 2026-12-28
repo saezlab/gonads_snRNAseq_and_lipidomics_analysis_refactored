@@ -33,6 +33,13 @@ ROWS = {
     # need, which keeps their 7 pt type at 5.98 pt. The assembled page is 922.48 pt. A, B, C and D
     # are untouched and sit at 100%. See tests/test_supplementary_figure_pages.py.
     "S16": ("AB", "C", "D", "EFG"),
+    # Figure S6 took the gene-agreement cloud from Figure 2 on 28 December 2026, as its new F. On
+    # its own row the figure would have reached 1074.80 pt against the 946.45 pt that fits one page
+    # of the manuscript Doc, so it shares E's row: E was redrawn three millimetres narrower (439 ->
+    # 431 pt) and 431 + 17.01 + 126 = 574.01 pt fits the 577.98 pt text block with every panel at
+    # 100%. The packer would reach these four rows on its own; they are written down so that a
+    # later width change fails visibly instead of quietly moving F onto a fifth row.
+    "S6": ("AB", "CD", "EF", "GH"),
 }
 MARGIN = 14 * mm
 LETTER_GUTTER = 5.5 * mm

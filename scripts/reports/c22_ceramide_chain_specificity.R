@@ -302,7 +302,7 @@ p_3h <- ggplot(kd_chain, aes(C, median_t)) +
   labs(x = "N-acyl chain length (carbons)", y = "Knockdown effect (median t)") +
   msp_theme()
 
-## The chain curve is now drawn into main Figure 3F by scripts/reports/enzyme_knockdown_arm_grid.R,
+## The chain curve is now drawn into main Figure 3E by scripts/reports/enzyme_knockdown_arm_grid.R,
 ## from the same saved tables; it is kept here as the source of those tables and of the guards above.
 
 ## ---- The loading matrix: the evidence, no longer a panel --------------------
@@ -401,7 +401,7 @@ p_top <- ggplot(chain, aes(C, median_t)) +
   scale_x_continuous(limits = x_lim, breaks = x_brk) +
   scale_y_continuous(limits = c(-18, 8), breaks = c(-15, -10, -5, 0, 5),
                      labels = sparse(c(-15, 0, 5))) +
-  ## First-submission axis titles set the defining word in bold; Figure 3F, which draws this
+  ## First-submission axis titles set the defining word in bold; Figure 3E, which draws this
   ## same reference curve behind each arm's own chain response, words its titles the same way.
   labs(x = NULL, y = "**Sex** effect in vivo<br>(median t)") +
   msp_theme() + msp_markdown_titles("y") +

@@ -529,8 +529,7 @@ PANELS = [
  ("2", "G", "Representative Xenium images (Cyp2b9, Nipal1, C8a, Slco1a1)", ["XEN"], "representative; n not stated", "Fig2G"),
  ("2", "H", "Schematic: cross-species comparison with human snRNA-seq", ["HUMAN"], "12,421 orthologues", "Fig2H"),
  ("2", "I", "Spearman of human sex bias vs mouse gonadal/chromosomal contrasts, by donor age (<=50 y black, >50 y grey)", ["FCG_RNA", "HUMAN"], "no donor n in legend; Methods: <=50 9 women/4 men; >50 22 (11/11)", "Fig2I"),
- ("2", "J", "Direction agreement of mouse sex-biased genes in human, by age group; McNemar test between ages", ["FCG_RNA", "HUMAN"], "as 2I", "Fig2J"),
- ("2", "K", "Human vs mouse gonadal contrast scatter by age group", ["FCG_RNA", "HUMAN"], "as 2I", "Fig2K"),
+ ("2", "J", "Human vs mouse gonadal contrast scatter by age group", ["FCG_RNA", "HUMAN"], "as 2I", "Fig2J"),
  ("3", "A", "Sphingolipid sex bias by N-acyl chain length, mouse liver vs human plasma", ["FCG_LIP", "PLASMA"], "-", "Fig3A"),
  ("3", "B", f"Male GDX effect on the {n_biased} sex-biased enzymes", ["FCG_RNA", "GDX_RNA_M"], "-", "Fig3B"),
  ("3", "C", "Design: primary hepatocyte siRNA transfection against five lipid enzymes", ["KD_CSB334"], "5 siRNA + control, 4 wells per arm", "Fig3C"),
@@ -566,8 +565,9 @@ PANELS = [
  ("6", "F", "Mtmr11: male PP in vivo r vs in vitro KD lipid t", ["FCG_ZON", "FCG_LIP", "KD_MTMR11_LIP"], "22 male FCG mice; n = 4 per group", "Fig6F"),
  ("6", "G", f"Zonation of the {n_enzymes} chain-length/saturation enzymes in each gonadal sex", ["FCG_ZON", "FCG_RNA"], "-", "Fig6G"),
  ("6", "H", "Cers6 by gonadal sex inside each hepatocyte zone", ["FCG_ZON"], "21 gonadal female, 22 gonadal male", "Fig6H"),
- ("6", "I", "Design: spatial sorting of pericentral and periportal hepatocyte fractions", ["SORT"], "-", "Fig6I"),
- ("6", "J", "Sphingolipid abundance by N-acyl chain length in each gonadal sex and zone of sorted hepatocytes", ["SORT"], "n = 5 mice per sex", "Fig6J"),
+ # The spatial-sorting design cartoon was 6I until 28 December 2026, when it was folded into Figure 5E
+ # and dropped from Figure 6; the chain panel that was 6J took the letter back.
+ ("6", "I", "Sphingolipid abundance by N-acyl chain length in each gonadal sex and zone of sorted hepatocytes", ["SORT"], "n = 5 mice per sex", "Fig6I"),
  ("7", "A", "Western diet study design", ["WD"], "n = 7 per sex and diet", "Fig7A"),
  ("7", "B", "Body weight by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig7B"),
  ("7", "C", "Composite liver pathology score by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig7C"),
@@ -621,8 +621,9 @@ PANELS = [
  ("S6", "C", "Odds ratio for GH-pulse responsiveness by expression decile", ["FCG_RNA", "GHPUB"], "-", "FigS6C"),
  ("S6", "D", "Sex-biased genes responsive to STAT5ca", ["FCG_RNA", "GHPUB"], "-", "FigS6D"),
  ("S6", "E", "Spearman human vs mouse contrasts incl. chromosomal, <=50", ["FCG_RNA", "HUMAN"], "-", "FigS6E"),
- ("S6", "F", "Human hepatocyte zonation assignment", ["HUMAN"], "-", "FigS6F"),
- ("S6", "G", "Zone-resolved human direction agreement by age", ["FCG_ZON", "HUMAN"], "-", "FigS6G"),
+ ("S6", "F", "Direction agreement of mouse sex-biased genes in human, by age group; McNemar test between ages", ["FCG_RNA", "HUMAN"], "as 2I", "FigS6F"),
+ ("S6", "G", "Human hepatocyte zonation assignment", ["HUMAN"], "-", "FigS6G"),
+ ("S6", "H", "Zone-resolved human direction agreement by age", ["FCG_ZON", "HUMAN"], "-", "FigS6H"),
  ("S7", "A", f"Gonadal sex bias of {n_enzymes} chain-length/saturation enzymes", ["FCG_RNA"], "-", "FigS7A"),
  ("S7", "B", "Enzyme expression across liver cell types", ["FCG_RNA"], "-", "FigS7B"),
  ("S7", "C", "Sex bias by sphingolipid N-acyl chain length, FCG and an independent wild-type cohort on standard diet", ["FCG_LIP", "WD"], "-", "FigS7C"),
@@ -694,7 +695,9 @@ SPECIAL = {  # per-panel overrides on top of the cohort join
  ("S18", "B"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
  ("S5", "C"): dict(n_add=VEHICLE_22), ("S5", "D"): dict(n_add=VEHICLE_22),
 }
-SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("4", "D"), ("4", "I"), ("5", "D"), ("6", "I"),
+# ("6", "I") was here while 6I was the spatial-sorting design cartoon; it left Figure 6 for Figure 5E on
+# 28 December 2026 and Figure 6I is now the N-acyl chain panel, which is not a schematic.
+SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("4", "D"), ("4", "I"), ("5", "D"),
          ("7", "A")}
 
 idx = json.load(open(track("docs/manuscript_index.json", "panel -> workflow/asset map")))
@@ -1008,7 +1011,7 @@ KEY_DS = {
 # points to the panels that show their lipids.
 PICK = {
  "GDX_HR": {"csb177_rna": "S5C S2E", "csb177_lip": "S5D"},
- "SORT": {"tfn29_lip": "5G S1G 6I 6J S16E S16F S16G", "tfn29_met": "S16D", "tfn29_rna": "S16D S17E"},
+ "SORT": {"tfn29_lip": "5G S1G 6I S16E S16F S16G", "tfn29_met": "S16D", "tfn29_rna": "S16D S17E"},
  "KO": {"csb327_lip": "4I 4K 4L S2B S2C", "csb327_prot": "4I 4J"},
  "KD_CSB334": {"k334_rna": "3C 3D", "k334_lip": "3C 3E 3F S8C"},
  "LIPTREAT": {"t335_rna": "4D 4H S11B S11A S17E", "t335_lip": "4D 4F S11D"},
