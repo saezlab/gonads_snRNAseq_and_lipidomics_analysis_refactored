@@ -2594,9 +2594,9 @@ Rscript scripts/reports/enzyme_knockdown_design_schematic.R --output=results/run
 
 ## Workflow enzyme_knockdown_arm_grid
 
-**Figures 3D, 3E and 3F: the enzyme-knockdown read-outs, one row per depleted gene — Plot-only entry for the revised Figure 3**
+**Figures 3E, 3F and 3G: the enzyme-knockdown read-outs, one row per depleted gene — Plot-only entry for the revised Figure 3**
 
-Draw the knockdown block of Figure 3 as three pages whose four rows are level: the depletion of each gene, the abundance of sphingolipids by N-acyl chain length in control and knockdown wells, and the effect on each prespecified lipid set against all other lipids.
+Draw the knockdown block of Figure 3 as three pages whose four rows are level: the depletion of each gene, the change of its sphingolipids from the control well by N-acyl chain length, and the effect on its own prespecified lipid set against the comparison set of that test.
 
 **Entry:** `scripts/reports/enzyme_knockdown_arm_grid.R`
 
@@ -2604,20 +2604,20 @@ Draw the knockdown block of Figure 3 as three pages whose four rows are level: t
 
 **Manuscript references** — [Figure 3E](../results/current_panels.md#fig3e), [Figure 3F](../results/current_panels.md#fig3f), [Figure 3G](../results/current_panels.md#fig3g).
 
-**Validation:** Re-fits nothing but the two-sided Wilcoxon test of each gene’s own depletion. Asserts the N-acyl chain lengths drawn, the species count of each, four wells per condition, and that every knockdown minus control difference in Figure 3E is the mean logFC of the same species in Table S15. Checks that fewer than one species in a hundred is drawn on the display limit of Figure 3F, and that no label is wider than its place. Point jitter is drawn under a fixed seed.
+**Validation:** Re-fits nothing but the two-sided Wilcoxon test of each gene’s own depletion. Asserts the N-acyl chain lengths drawn, the species count of each, four wells per condition, that every knockdown well has a control well of its own replicate block, and that every knockdown minus control difference in Figure 3F is the mean logFC of the same species in Table S15. Checks that fewer than one species in a hundred is drawn on the display limit of Figure 3G, that each row of Figure 3G draws the two groups of its own prespecified test, and that no label is wider than its place. Point jitter is drawn under a fixed seed.
 
-**Writes / overwrite behavior:** Writes Figure3D.pdf, Figure3E.pdf, Figure3F.pdf and Figure3F_points.csv. The default output is the committed panel shelf and the knockdown source data; pass --output=DIRECTORY to write all four into a scratch directory instead.
+**Writes / overwrite behavior:** Writes Figure3E.pdf, Figure3F.pdf, Figure3G.pdf and Figure3F_points.csv. The default output is the committed panel shelf and the knockdown source data; pass --output=DIRECTORY to write all four into a scratch directory instead.
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
 | CSB334 gene count matrix<br>Control and knocked-down wells of each arm, for the depletion sub-panel and its Wilcoxon test | `data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv` | curated<br>plot-only | Shipped in Git<br>Shipped in Git. |
 | Hepatocyte pseudobulk gonadal contrasts<br>Sign of each arm's own gonadal effect, which colours its name | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv` | 02<br>plot-only | Shipped in Git<br>Shipped in Git. |
-| CSB334 lipid abundances and wells<br>The abundance of every lipid in the control and knockdown wells, averaged by N-acyl chain length | `data/metabolomics/enzyme_kd_csb334_exp2_20261111/enzyme_kd_csb334_exp2_20261111_lipids.csv`<br>`data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv`<br>`data/metabolomics/lipid_crosswalk.csv` | curated<br>plot-only | Shipped in Git<br>Shipped in Git. |
+| CSB334 lipid abundances and wells<br>The abundance of every lipid in the control and knockdown wells, averaged by N-acyl chain length, each knockdown well read against the control well of its own replicate block | `data/metabolomics/enzyme_kd_csb334_exp2_20261111/enzyme_kd_csb334_exp2_20261111_lipids.csv`<br>`data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv`<br>`data/metabolomics/lipid_crosswalk.csv` | curated<br>plot-only | Shipped in Git<br>Shipped in Git. |
 | Enzyme knockdown lipid effects and the prespecified chain tests<br>Every fitted species with its class and chains, and the saved rank-sum tests the panel prints | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv` | 07<br>plot-only | Shipped in Git<br>Shipped in Git. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Three Figure 3 panel pages and the values Figure 3E draws | `results/figure_panels/Figure3/Figure3D.pdf`<br>`results/figure_panels/Figure3/Figure3E.pdf`<br>`results/figure_panels/Figure3/Figure3F.pdf`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3F_points.csv` | plot-only |
+| Three Figure 3 panel pages and the well-level values Figure 3F draws | `results/figure_panels/Figure3/Figure3E.pdf`<br>`results/figure_panels/Figure3/Figure3F.pdf`<br>`results/figure_panels/Figure3/Figure3G.pdf`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3F_points.csv` | plot-only |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -2632,6 +2632,8 @@ Rscript scripts/reports/enzyme_knockdown_arm_grid.R --output=results/runs/figure
 - Replaces the three knockdown panels that stood here, the efficiency box, the chain-length pair and the class survey; the class survey is now enzyme_knockdown_class_survey.
 - Reads TableS15_enzyme_knockdown_lipid_effects.csv rather than the saved enzyme_knockdown_class_survey_points.csv, which carries only four of the five arms.
 - Each page is drawn in absolute page points at the size it occupies on the artboard and is placed at 100%.
+- The rows run Cers6, Sgms1, Elovl1, Scd1 - female-biased in hepatocytes first, then male-biased - and all three panels share them.
+- Figure 3F draws the knockdown minus control difference, not the two abundance traces it replaced on 27 December 2026.
 - The in vivo sex effect by chain length, which the panel this replaced drew above its own curve, is not on the page: Figure 3A carries the same pattern per species, two rows above.
 
 **Code checked:** [scripts/reports/enzyme_knockdown_arm_grid.R](../scripts/reports/enzyme_knockdown_arm_grid.R), [scripts/reports/figure3_knockdown_block_common.R](../scripts/reports/figure3_knockdown_block_common.R), [scripts/core/validation_enzyme_kd.R](../scripts/core/validation_enzyme_kd.R), [scripts/reports/saved_panels_networks.R](../scripts/reports/saved_panels_networks.R), [scripts/reports/cohort_panels_assay_transcripts.R](../scripts/reports/cohort_panels_assay_transcripts.R), [scripts/reports/manuscript_panel_io.R](../scripts/reports/manuscript_panel_io.R).

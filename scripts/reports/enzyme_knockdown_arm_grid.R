@@ -4,10 +4,10 @@
 #   Rscript scripts/reports/enzyme_knockdown_arm_grid.R --output=DIR    # to a scratch directory
 #
 # WHAT IT SAYS. A row is one knocked-down gene and reads left to right as one sentence: the gene,
-# named at the far left; its transcript was depleted (D); the sphingolipids of its own N-acyl lengths
-# moved away from the control (E); and its own lipid set moved and the comparison set did not (F).
+# named at the far left; its transcript was depleted (E); the sphingolipids of its own N-acyl lengths
+# moved away from the control (F); and its own lipid set moved and the comparison set did not (G).
 # The gene is named once, in the color of its gonadal bias in hepatocytes, and that color marks its
-# knockdown in all three panels. Gray is the control in D and the comparison set in F.
+# knockdown in all three panels. Gray is the control in E and the comparison set in G.
 #
 # THE ROW ORDER IS THE BIAS. Cers6 and Sgms1 are female-biased in hepatocytes, Elovl1 and Scd1
 # male-biased, and the rows run in that order (James, 27 December 2026). E, F and G share FKA_ARMS,
@@ -69,8 +69,8 @@ FKA_REFERENCE_LABEL <- c("Other N-acyl", "All other lipids", "Other glycerolipid
 names(FKA_REFERENCE_LABEL) <- FKB_TEST
 
 FKA_SOURCE_DATA <- file.path(FKB_KD, "source_data/Figure3F_points.csv")
-FKA_YLIM <- 25            # F draws a species beyond +/- this t on the limit
-FKA_CHANGE <- c(-1.6, 1.6)       # E's y axis, knockdown minus control in log2
+FKA_YLIM <- 25            # G draws a species beyond +/- this t on the limit
+FKA_CHANGE <- c(-1.6, 1.6)       # F's y axis, knockdown minus control in log2
 FKA_SEED <- 11L
 
 ## ---- the pages, in points ----------------------------------------------------
@@ -82,11 +82,11 @@ FKA_BLOCK <- c(FKA_ROW_TOP[1L], max(FKA_ROW_TOP) + FKA_ROW_HEIGHT)
 FKA_HEIGHT_PT <- 232
 FKA_WIDTH_PT <- c(E = 101, F = 173, G = 155)
 FKA_RIGHT_X <- FKA_WIDTH_PT - c(3, 3, 3)          # the right end of each x axis
-FKA_NAME_X <- 11.5                                # baseline of the turned gene names, on D
+FKA_NAME_X <- 11.5                                # baseline of the turned gene names, on E
 FKA_NAME_LEAD <- 8.6                              # from the gene name's baseline to the "KD" under it
 
 # The white space Figure 3's second row leaves between the ink of one panel and the ink of the next
-# (main_figure_layout.csv: 25.31 pt). Panel D's plot keeps the same clearance from the gene names on
+# (main_figure_layout.csv: 25.31 pt). Panel E's plot keeps the same clearance from the gene names on
 # its own left, so that the plot has equal white space either side of it.
 FKA_PLOT_CLEAR_PT <- 25.31
 
@@ -135,7 +135,7 @@ FKA_CONTROL <- "grey55"
 FKA_ZERO <- "grey70"
 FKA_REFERENCE <- "grey45"                         # the comparison group of F
 
-# D's plot, placed rather than chosen. The turned gene names end at FKA_NAME_RIGHT; the plot's own
+# E's plot, placed rather than chosen. The turned gene names end at FKA_NAME_RIGHT; the plot's own
 # leftmost ink is the cap of its turned y axis title, and it is set FKA_PLOT_CLEAR_PT to the right of
 # the names - the same white space the figure leaves on the plot's other side. The distance from that
 # title to the axis line is the one the panel has always used.
@@ -456,9 +456,11 @@ fka_run <- function(args = commandArgs(TRUE)) {
                               panel$height, panel$bg)
     message(sprintf("Figure3%s  %g x %g pt", letter, FKA_WIDTH_PT[[letter]], FKA_HEIGHT_PT))
   }
-  ## The values E draws go beside the knockdown tables, or into the scratch directory of a trial run.
+  ## The well-level abundances F draws go beside the knockdown tables, or into the scratch
+  ## directory of a trial run. They hang off panel F, which read them - not off E.
   source_data <- if (length(args)) file.path(output, basename(FKA_SOURCE_DATA)) else FKA_SOURCE_DATA
-  utils::write.csv(panels$E$source, source_data, row.names = FALSE)
+  stopifnot("Figure 3F's source data is empty" = NROW(panels$F$source) > 0L)
+  utils::write.csv(panels$F$source, source_data, row.names = FALSE)
   invisible(panels)
 }
 
