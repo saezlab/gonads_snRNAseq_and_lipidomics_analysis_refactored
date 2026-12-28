@@ -33,7 +33,7 @@
 # same in every row. The well-level abundances are written to FKA_SOURCE_DATA, and fkb_abundance()
 # asserts that the mean of the four differences is the mean logFC of the same species in Table S15.
 #
-# F IS THE TEST, AND ONLY THE TEST. Each row draws the two groups of its own prespecified rank-sum
+# F IS THE TEST, AND ONLY THE TEST. Each row draws the two groups of its own named rank-sum
 # test - the gene's expected lipids and the comparison lipids that test was run against - and prints
 # that one p value. The comparison group differs by row, so each row says which it was.
 #
@@ -57,8 +57,8 @@ source("scripts/reports/figure3_knockdown_block_common.R")
 # The four genes the figure follows: female-biased in hepatocytes first, then male-biased.
 FKA_ARMS <- c("Cers6", "Sgms1", "Elovl1", "Scd1")
 
-# The one prespecified set each row is about, and the short name its column carries. The C16:0 set is
-# a target of two arms - Cers6 makes those species and Sgms1 was prespecified to leave them alone -
+# The one named set each row is about, and the short name its column carries. The C16:0 set is
+# a target of two arms - Cers6 makes those species and Sgms1 was expected to leave them alone -
 # so the row's set is named here rather than taken as "whichever own cell the table holds".
 FKA_OWN_SET <- c(Cers6 = "C16:0 N-acyl sphingolipid", Sgms1 = "Sphingomyelin",
                  Elovl1 = "C24+ N-acyl sphingolipid", Scd1 = "Glycerolipid with 16:1 or 18:1")
@@ -378,7 +378,7 @@ fka_change <- function(colour_of) {
 
 ## ---- F: the two groups of the row's own test, and its p value ---------------------
 
-# Two columns in a row and one p value: the gene's expected lipids and the lipids its prespecified
+# Two columns in a row and one p value: the gene's expected lipids and the lipids its named
 # rank-sum test compared them with. The membership of both groups is rebuilt from the predicates the
 # test was written over and checked against the size, median and p the saved table records, so a
 # column can never be a different group from the one the printed p belongs to.
@@ -398,7 +398,7 @@ fka_sets <- function(colour_of) {
   members$gene <- as.character(members$reported)
   own <- pre[pre$gene %in% FKA_ARMS & pre$set == FKA_OWN_SET[pre$gene], ]
   own <- own[match(FKA_ARMS, own$gene), ]
-  stopifnot("a row of Figure 3F has no prespecified test of its own gene's lipids" =
+  stopifnot("a row of Figure 3F has no named test of its own gene's lipids" =
               nrow(own) == length(FKA_ARMS) && !anyNA(own$gene),
             "a row of Figure 3F draws a test whose target is not that row's gene" = all(own$own),
             "Figure 3F still carries the Sgms1 C16:0 cell the panel dropped" =

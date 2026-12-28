@@ -4,7 +4,7 @@
 #   Rscript scripts/reports/figure3_knockdown_block_matrix.R --output=DIR    # to a scratch directory
 #
 # WHAT IT SHOWS. Five rows, one per siRNA arm, over twenty-two columns: the eighteen lipid classes
-# the knockdown lipidomics measured, then the four prespecified sets. A cell is one marker whose
+# the knockdown lipidomics measured, then the four named sets. A cell is one marker whose
 # area is the size of that arm's median knockdown t in that class or set, filled where the median
 # is below zero and open where it is above. The cell where an arm meets the set it targets is drawn
 # in the gonadal colour of the gene it depletes; every other cell is grey. The strip beside each row
@@ -79,7 +79,7 @@ fkm_key <- function() {
 # rank-sum p. An arm that targets no set says so, so an empty strip is never read as an omission.
 fkm_strip <- function(arm, colour, own) {
   head <- sprintf("<span style='color:%s'>*%s*</span> siRNA", colour, arm)
-  if (!nrow(own)) return(paste0(head, "<br>no prespecified set"))
+  if (!nrow(own)) return(paste0(head, "<br>no target set"))
   lines <- sprintf("%s, *p* = %s%s", FKM_SET_SHORT[own$set], fkm_p(own$p_ranksum),
                    ifelse(own$prespecified, "", "*"))
   paste(c(head, lines), collapse = "<br>")

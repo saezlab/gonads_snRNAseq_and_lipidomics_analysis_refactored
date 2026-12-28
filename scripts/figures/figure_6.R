@@ -893,7 +893,7 @@ cat("control passed: the published anchor correlations reproduce exactly\n\n")
 ## ---- the validated genes ---------------------------------------------------
 
 GENES <- c(Cyp2c38 = "validated (global network + in vivo hetKO)",
-           Mtmr11  = "validated (prespecified male PP network)",
+           Mtmr11  = "validated (fixed male PP network)",
            Cyp2d9  = "negative control (knocked down, no concordance)")
 missing <- setdiff(names(GENES), rownames(a$modeled_rna))
 if (length(missing)) {

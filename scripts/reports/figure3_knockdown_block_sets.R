@@ -1,9 +1,9 @@
-# Figure 3 knockdown block, candidate "sets": every arm against every prespecified lipid set.
+# Figure 3 knockdown block, candidate "sets": every arm against every named lipid set.
 #
 #   Rscript scripts/reports/figure3_knockdown_block_sets.R                 # to _candidates/
 #   Rscript scripts/reports/figure3_knockdown_block_sets.R --output=DIR    # to a scratch directory
 #
-# WHAT IT SHOWS. A five by five grid: one row per siRNA arm, one column per prespecified lipid set,
+# WHAT IT SHOWS. A five by five grid: one row per siRNA arm, one column per named lipid set,
 # and a fifth column holding every lipid in none of the sets. A cell carries the knockdown t of each
 # species of that set in that arm, its median, and - dashed - the median of the reference group the
 # set's rank-sum test was run against. The cell where an arm meets the set it targets is drawn in the
@@ -57,7 +57,7 @@ fks_panel <- function(width_pt = 576, height_pt = 206) {
 
   n_set <- tapply(d$lipid[d$reported == levels(d$reported)[1L]],
                   d$set[d$reported == levels(d$reported)[1L]], function(x) length(unique(x)))
-  stopifnot("a prespecified set is drawn with no species" = all(n_set > 0),
+  stopifnot("a named set is drawn with no species" = all(n_set > 0),
             "the set columns do not cover every drawn species once over" =
               sum(n_set) >= attr(effects, "species"))
   labels <- sprintf("%s\nn = %d", sub("\n$", "", FKS_WRAP[levels(d$set)]), n_set[levels(d$set)])

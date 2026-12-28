@@ -869,7 +869,7 @@ for (gene in names(fg_panels)) {
 # (one scale for the experiment), so the female-male difference stays visible.
 # Statistics are the
 # pipeline's weighted limma results (KO vs WT within each sex); the nominal
-# p-value is shown because Cyp2c38 is a single pre-specified target.
+# p-value is shown because Cyp2c38 is a single named target.
 
 library(ggplot2)
 library(dplyr)

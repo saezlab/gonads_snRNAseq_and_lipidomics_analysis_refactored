@@ -7,8 +7,8 @@
 # WHAT THIS FILE PROVIDES.
 #   fkb_arms()        the siRNA arms, the gene each one depletes, and that gene's gonadal colour.
 #   fkb_effects()     the per-lipid knockdown t of every arm, over the lipid classes the figure
-#                     draws, with the prespecified set memberships attached.
-#   fkb_tests()       the prespecified rank-sum tests, as the release table saves them.
+#                     draws, with the named set memberships attached.
+#   fkb_tests()       the named rank-sum tests, as the release table saves them.
 #   fkb_efficiency()  the target-expression read-out behind the knockdown efficiency panel.
 #   fkb_chain()       the median knockdown effect by N-acyl chain length, per arm.
 #   fkb_abundance()   the abundance of the sphingolipids of each N-acyl length, per well.
@@ -40,7 +40,7 @@ FKB_MIN_SPECIES <- 5L       # a lipid class is drawn when it carries at least th
 FKB_ARMS <- c(Cers6 = "Cers6", Elovl3 = "Elovl1", Sgms1 = "Sgms1", Scd1 = "Scd1",
               Elovl6 = "Elovl6")
 
-# The prespecified sets, named exactly as prespecified_chain_tests.csv names their tests.
+# The lipid sets, named exactly as prespecified_chain_tests.csv names their tests.
 FKB_TEST <- c(
   "C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",
   "SM vs all other lipids",
@@ -79,7 +79,7 @@ fkb_arms <- function(arms = FKB_ARMS, dir_S02 = FKB_S02) {
 # membership is asserted against the set size the same row records.
 fkb_members <- function(text, n_set) {
   members <- trimws(strsplit(text, "; ", fixed = TRUE)[[1L]])
-  stopifnot("a prespecified member list does not hold the number of members its row records" =
+  stopifnot("a set member list does not hold the number of members its row records" =
               length(members) == n_set)
   members
 }
@@ -87,20 +87,22 @@ fkb_members <- function(text, n_set) {
 # The table tests every arm against every set, and the C16:0 set is claimed by two targets -
 # Cers6, which makes that species, and Sgms1, which does not and is expected to leave it alone. So
 # the table is five arms by five (set, target) cells, not by four sets. A cell is "own" where the
-# arm is the set's target; of the five own cells four were prespecified and the C24+ set of the
-# Elovl1 arm is post hoc, and the table's own prespecified column says which is which.
+# arm is the set's target; of the five own cells four were named with the design and the C24+ set
+# of the Elovl1 arm came later, and the table's own `prespecified` column says which is which. That
+# column is the saved table's own field name and is left as it stands; the prose does not repeat the
+# claim, because several of this paper's choices were revised once the results were in.
 fkb_tests <- function(dir_kd = FKB_KD, model = "primary_blocked") {
   pre <- utils::read.csv(file.path(dir_kd, "tables/prespecified_chain_tests.csv"),
                          stringsAsFactors = FALSE)
   pre <- pre[pre$model == model, ]
   cells <- unique(pre[c("test", "test_target")])
-  stopifnot("the prespecified test table is not every arm by every set" =
+  stopifnot("the chain-test table is not every arm by every set" =
               nrow(pre) == length(FKB_ARMS) * nrow(cells),
-            "the prespecified test table names a test this file does not know" =
+            "the chain-test table names a test this file does not know" =
               setequal(pre$test, FKB_TEST),
-            "an arm of the prespecified test table is not one of the knockdown arms" =
+            "an arm of the chain-test table is not one of the knockdown arms" =
               setequal(pre$sirna, names(FKB_ARMS)),
-            "a set of the prespecified test table has no target among the arms" =
+            "a set of the chain-test table has no target among the arms" =
               all(cells$test_target %in% names(FKB_ARMS)))
   pre$reported <- factor(unname(FKB_ARMS[pre$sirna]), levels = unname(FKB_ARMS))
   pre$target <- factor(unname(FKB_ARMS[pre$test_target]), levels = unname(FKB_ARMS))
@@ -111,7 +113,7 @@ fkb_tests <- function(dir_kd = FKB_KD, model = "primary_blocked") {
 }
 
 # Every arm's per-lipid knockdown t over the classes the figure draws, with one logical column per
-# prespecified set. Table S15 is the fit; the classes drawn are those carrying FKB_MIN_SPECIES
+# named set. Table S15 is the fit; the classes drawn are those carrying FKB_MIN_SPECIES
 # species or more, which is the rule the saved enzyme_knockdown_class_survey point file already follows.
 fkb_effects <- function(dir_kd = FKB_KD) {
   s15 <- utils::read.csv(file.path(dir_kd, "tables/TableS15_enzyme_knockdown_lipid_effects.csv"),
@@ -194,7 +196,7 @@ fkb_memberships <- function(dir_kd = FKB_KD) {
   out
 }
 
-# The drawn species arranged by prespecified set: one row per species per set it belongs to, per
+# The drawn species arranged by named set: one row per species per set it belongs to, per
 # arm, and a pooled column for the species in none of the sets. A species in two sets appears in
 # both, which is what the tests do with it.
 FKB_POOLED <- "All other lipids"

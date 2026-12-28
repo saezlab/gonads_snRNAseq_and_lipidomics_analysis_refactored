@@ -4,7 +4,7 @@
 #   Rscript scripts/reports/figure3_knockdown_block_forest.R                 # to _candidates/
 #   Rscript scripts/reports/figure3_knockdown_block_forest.R --output=DIR    # to a scratch directory
 #
-# WHAT IT SHOWS. Four blocks, one per prespecified lipid set, each holding the five siRNA arms. A
+# WHAT IT SHOWS. Four blocks, one per named lipid set, each holding the five siRNA arms. A
 # row is the Hodges-Lehmann shift of that arm's knockdown t for that set against the reference the
 # set's rank-sum test used, with its 95% confidence interval: the location shift the test is a test
 # of. The arm that targets the set is drawn in the gonadal colour of the gene it depletes and

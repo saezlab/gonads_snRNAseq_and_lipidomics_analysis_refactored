@@ -120,7 +120,7 @@ SIRNA_ULM_CONVENTION_NOTE <- c(
   "scores for the April round.",
   "",
   "The two conventions give different numbers for the same arm. **Neither is stale.**",
-  "For Mtmr11 in the 2025-04-23 round, against the prespecified male periportal network:",
+  "For Mtmr11 in the 2025-04-23 round, against the fixed male periportal network:",
   "",
   "| Convention | Lipids in the fit | Score | p |",
   "| --- | --- | --- | --- |",

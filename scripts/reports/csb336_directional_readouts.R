@@ -31,7 +31,7 @@
 # experiments were annotated differently.
 #
 # Panel features are written in the canonical naming wp1_canonical_lipid() produces, which
-# is also the naming the prespecification itself uses; a name that does not match is
+# is also the naming the design table itself uses; a name that does not match is
 # reported as not measured rather than silently dropped.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 suppressPackageStartupMessages(library(dplyr))
@@ -82,7 +82,7 @@ out <- panels |>
 
 utils::write.csv(out, OUT, row.names = FALSE)
 
-cat("\nPrespecified readouts, both ion modes merged and deduplicated\n")
+cat("\nDirectional readouts, both ion modes merged and deduplicated\n")
 missing <- out |> filter(!measured) |> distinct(panel, feature)
 if (nrow(missing)) {
   cat("\nNOT MEASURED (absent from the merged table):\n")
