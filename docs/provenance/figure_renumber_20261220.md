@@ -7,9 +7,9 @@ different seam, C|D, inference versus perturbation).
 
 ## Why
 
-The enzyme-panel arm of the paper has **no main figure**. Its results sit in Figures S10A, S11A-B and
+The lipid enzyme panel arm of the paper has **no main figure**. Its results sit in Figures S10A, S11A-B and
 S12A-B, while the data-driven arm — MOFA, the gene-lipid-TF network, the Cyp2c38 perturbations — owns
-the whole of Figure 3. The enzyme-panel results are the cleaner ones and they are in the
+the whole of Figure 3. The lipid enzyme panel results are the cleaner ones and they are in the
 supplement.
 
 ## The map
