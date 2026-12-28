@@ -532,11 +532,10 @@ PANELS = [
  ("2", "J", "Human vs mouse gonadal contrast scatter by age group", ["FCG_RNA", "HUMAN"], "as 2I", "Fig2J"),
  ("3", "A", "Sphingolipid sex bias by N-acyl chain length, mouse liver vs human plasma", ["FCG_LIP", "PLASMA"], "-", "Fig3A"),
  ("3", "B", f"Male GDX effect on the {n_biased} sex-biased enzymes", ["FCG_RNA", "GDX_RNA_M"], "-", "Fig3B"),
- ("3", "C", "Hepatocyte expression of the four knockdown-arm enzymes, in both gonadal designs", ["FCG_RNA", "GDX_RNA_M"], "FCG 21 ovaries, 22 testes; GDX males 6 sham, 5 gonadectomised", "Fig3C"),
- ("3", "D", "Design: primary hepatocyte siRNA transfection against five lipid enzymes", ["KD_CSB334"], "5 siRNA + control, 4 wells per arm", "Fig3D"),
- ("3", "E", "Knockdown efficiency: target RNA level, control vs knockdown, one row per arm", ["KD_CSB334"], "4 control and 4 target wells per arm; 24 wells, four replicate sets", "Fig3E"),
- ("3", "F", "Knockdown effect by N-acyl chain length, one row per arm", ["KD_CSB334", "FCG_LIP"], "as 3E; FCG n = 43", "Fig3F"),
- ("3", "G", "Knockdown effect on each prespecified lipid set, one row per arm", ["KD_CSB334", "FCG_LIP"], "as 3E; FCG n = 43", "Fig3G"),
+ ("3", "C", "Design: primary hepatocyte siRNA transfection against five lipid enzymes", ["KD_CSB334"], "5 siRNA + control, 4 wells per arm", "Fig3C"),
+ ("3", "D", "Knockdown efficiency: target RNA level, control vs knockdown, one row per arm", ["KD_CSB334"], "4 control and 4 target wells per arm; 24 wells, four replicate sets", "Fig3D"),
+ ("3", "E", "Knockdown effect by N-acyl chain length, one row per arm", ["KD_CSB334", "FCG_LIP"], "as 3D; FCG n = 43", "Fig3E"),
+ ("3", "F", "Knockdown effect on each stated lipid set, one row per arm", ["KD_CSB334", "FCG_LIP"], "as 3D; FCG n = 43", "Fig3F"),
  ("4", "A", "MOFA variance explained + gonadal factor enrichment", ["FCG_RNA", "FCG_LIP"], "-", "Fig4A"),
  ("4", "B", "Hepatocyte gene-lipid-TF network (MOFA factor)", ["FCG_RNA", "FCG_LIP"], "-", "Fig4B"),
  ("4", "C", "Cyp subnetwork", ["FCG_RNA", "FCG_LIP"], "-", "Fig4C"),
@@ -761,14 +760,14 @@ DISC = []
 def disc(panel, quote, data_value, issue, sev):
     DISC.append([panel, quote, data_value, issue, sev])
 if veh_nopump:
-    disc("Fig 1C, 2D, 3C, S1D, S4D, Tables S2/S11 (GDX vehicle arms)", "leaving 38 mice (Table S10)",
+    disc("Fig 1C, 2D, 3B, S1D, S4D, Tables S2/S11 (GDX vehicle arms)", "leaving 38 mice (Table S10)",
          "Vehicle-only analyses use 22 mice",
          "Matches the stated rule: hormone-supplementation comparisons exclude every mouse without a pump (38 mice); sham versus gonadectomy among vehicle-treated mice uses all 22, since no hormone was intended for them. Methods state both.", "info")
 disc("Fig 5B", "6 female sham, 6 male sham and 5 male GDX mice", C["FISH"]["n"],
      "n matches. Legend does not mention the no-pump mice or the pump-only sensitivity test.", "low")
 disc("Fig 2F, 2G, 5D-F, S13C, S13D, S17C, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
      "Legends give no sample n. Unit = TMA cores, one core per mouse, 10 mice; tests treat cells as replicates.", "medium")
-disc("Fig 3D-F, 4E-H, 6E-F, S8C, S9B, S17D", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
+disc("Fig 3C-E, 4E-H, 6E-F, S8C, S9B, S17D", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
      "n = 4 are technical wells from one preparation; the biological n is 1 preparation (pooled from 2 mice). Stated in the legends of Fig 4E, 4F, 6E and S8C; the legends of S9B and S17D give no n.", "low")
 disc("Fig S10B / Table S19", "no samples were excluded", C["KD_ALL"]["n"],
      "Consistent (no exclusions). n differs between rounds; the panel prints it for every target, the legend does not.", "low")
@@ -1014,7 +1013,7 @@ PICK = {
  "GDX_HR": {"csb177_rna": "S5C S2E", "csb177_lip": "S5D"},
  "SORT": {"tfn29_lip": "5G S1G 6I S16E S16F S16G", "tfn29_met": "S16D", "tfn29_rna": "S16D S17E"},
  "KO": {"csb327_lip": "4I 4K 4L S2B S2C", "csb327_prot": "4I 4J"},
- "KD_CSB334": {"k334_rna": "3D 3E", "k334_lip": "3D 3F 3G S8C"},
+ "KD_CSB334": {"k334_rna": "3C 3D", "k334_lip": "3C 3E 3F S8C"},
  "LIPTREAT": {"t335_rna": "4D 4H S11B S11A S17E", "t335_lip": "4D 4F S11D"},
  "WD": {"cf453_lip": "7A 7E 7F 7H 7K 7L 7M S2B S2C S7C S18A S19A S19B S19C S19D S19E S19F S19G",
         "cf453_rna": "7A 7F 7G 7I 7J 7L 7M S18A S18D S18E S19D S19E",

@@ -372,7 +372,7 @@ msp_p_plotmath <- function(p) {
 # The same values as ggtext markdown, with a power of ten below 0.001: "p = 0.0010", "p = 4.1 x 10^-8" with the exponent
 # raised. Draw with ggtext::geom_richtext().
 # bare_mantissa drops the trailing zero of a one-figure mantissa, so that "2.0 x 10^-11" is written
-# "2 x 10^-11" (James, 28 December 2026, of Figure 3G's column of four: "no trailing zero on the
+# "2 x 10^-11" (James, 28 December 2026, of Figure 3F's column of four: "no trailing zero on the
 # mantissa"). It is an argument rather than the behaviour because Figure 7's brackets were set with
 # the trailing zero and are not this batch's to change; the two should be brought to one convention.
 msp_p_markdown <- function(p, bare_mantissa = FALSE) vapply(p, function(x) {

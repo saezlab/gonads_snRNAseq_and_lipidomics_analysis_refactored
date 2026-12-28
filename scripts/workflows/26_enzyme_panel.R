@@ -2,14 +2,16 @@
 # Workflow 26: chain-length and saturation enzyme panel (Figures 3B, S7A, S7B and the
 # panel component of Table S15).
 #
-# Two panels can be scored, and `--panel` chooses between them. The default,
-# `original`, is the a priori panel of 97 enzymes that the manuscript reports.
-# `expanded` is the 366-gene lipid-structure panel of
-# data/RNA/enzyme_panel/enzyme_panel_expanded_list.csv, which was defined from
-# Gene Ontology after the results were known and is not a prespecified list; it
-# marks which of its genes were in the original 97 so that either set can be
-# read off. Whichever panel is run, the cited values of the original panel are
-# checked on the original panel alone.
+# Two panels can be scored, and `--panel` chooses between them. `expanded` is
+# the 366-gene lipid-structure panel of
+# data/RNA/enzyme_panel/enzyme_panel_expanded_list.csv, drawn from Gene Ontology
+# (release 2026.1.Mm) and, since 28 December 2026, the panel the manuscript
+# reports: Figures 3B, S7A and S7B and Table S15 are all the expanded panel.
+# `original`, still the function default so that the published 97-enzyme values
+# can be reproduced on demand, is the 97-gene list the November 2026 analysis
+# used; the expanded list marks which of its genes were among those 97 so that
+# either set can be read off. Whichever panel is run, the 97-gene list's cited
+# values are checked on that list alone.
 #
 # The panel (data/RNA/enzyme_panel/) is scored on
 # limma-voom fits of the raw-count cell-type pseudobulks
@@ -44,12 +46,15 @@ EP_GROUPS_EXPANDED <- c(EP_GROUPS, "Head group and backbone", "Storage and mobil
   "Phospholipid remodelling")
 ep_groups_of <- function(panel_id) if (identical(panel_id, "expanded")) EP_GROUPS_EXPANDED else EP_GROUPS
 EP_CELL_TYPES <- c("Hepatocytes", "Endothelial cells", "Stellate cells", "Immune cells", "Cholangiocytes")
-# The enzymes named on the face of Figure S7A, and the first nine of the names Figure 3B carries.
-# Every one of them is sex-biased, because Figure 3B draws only the sex-biased half of the panel and
-# asserts that it can name them all. Figure 3B names more than these (B_NAMED in
-# sphingolipid_chain_length_panels.R): it has 26 markers in a 240 pt page where S7A has 89 in 180,
-# and the measured placement will not take a tenth name in S7A.
-EP_NAMED <- c("Elovl3", "Elovl1", "Scd1", "Elovl5", "Hacd2", "Hacd3", "Cers6", "Acot3", "Acot4")
+# The enzymes named on the face of Figure S7A. Every one of them is sex-biased, because the two
+# scatters name only genes they draw as sex-biased. Figure 3B names FEWER than these - just the four
+# genes the knockdown round follows (B_NAMED in sphingolipid_chain_length_panels.R) - because at 97
+# sex-biased markers a complete set of names cannot be placed clear of the markers, and James asked
+# on 28 December 2026 for "maybe even just the four genes of interest", each with a leader line.
+# Sgms1 joined this list on 28 December 2026: it is one of the four followed genes and it enters the
+# panel with the expanded list.
+EP_NAMED <- c("Elovl3", "Elovl1", "Scd1", "Sgms1", "Elovl5", "Hacd2", "Hacd3", "Cers6", "Acot3",
+  "Acot4")
 EP_FDR <- 0.05
 EP_PERMUTATIONS <- 100000L
 
@@ -207,8 +212,8 @@ ep_statistics <- function(tab, fits, panel_id = "original") {
   add("gdx_reversal_pearson_r_tracked_sex_t", nrow(sb), unname(rt$estimate), rt$p.value, "sensitivity: Workflow 02 scaled-data sex t")
   add("highest_in_hepatocytes", nrow(ex), sum(ex$highest_cell_type == "Hepatocytes"))
   if (!is.null(ex$in_original_97)) {
-    # The expanded panel is reported as two halves as well as a whole, because only the original
-    # 97 were fixed before the results were known.
+    # The expanded panel is reported as two halves as well as a whole, so that the 97-gene list the
+    # November 2026 analysis used can still be read off the panel that replaced it.
     for (part in c(original = TRUE, added = FALSE)) {
       d <- ex[ex$in_original_97 == part, ]
       label <- if (part) "original_97" else "added_genes"
@@ -540,8 +545,8 @@ run_enzyme_panel <- function(args = commandArgs(TRUE)) {
   st <- ep_statistics(tab, fits, "original")
   check <- ep_check(st, tab)
   if (!identical(panel_id, "original")) {
-    message("The original 97-enzyme panel still reproduces its published values; now scoring the ",
-      "expanded panel, which was defined after the results were known and is not prespecified.")
+    message("The 97-enzyme list still reproduces the values of the November 2026 analysis; now ",
+      "scoring the expanded Gene Ontology panel, which is what the manuscript reports.")
     tab <- ep_table(fits, panel_id)
     st <- ep_statistics(tab, fits, panel_id)
   }

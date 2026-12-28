@@ -153,7 +153,7 @@ ALIGNMENT_BLUR = 1.8
 #   real small edits    the two changes this tool was built to catch, compared
 #                       across the same re-encoding the Doc applies: Figure 3B
 #                       losing its "(n = ...)" axis counts scores 0.0289, and
-#                       Figure 3D's RNA-seq read-out moving 8.584 pt scores
+#                       Figure 3C's RNA-seq read-out moving 8.584 pt scores
 #                       0.2997.
 #   different figures   the five figures the Doc was genuinely showing an
 #                       older, differently shaped build of: -0.5115 to

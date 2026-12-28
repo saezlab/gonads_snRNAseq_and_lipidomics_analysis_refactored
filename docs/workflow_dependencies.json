@@ -5871,68 +5871,8 @@
       ]
     },
     {
-      "id": "arm_gene_expression_panel",
-      "name": "Figure 3C: hepatocyte expression of the four knockdown-arm enzymes",
-      "entrypoints": [
-        "scripts/reports/arm_gene_expression_panel.R"
-      ],
-      "plan": "docs/workflow_plans/figure_3_sphingolipid_chain_length.md",
-      "purpose": "Draw the four arm genes' hepatocyte expression in the two gonadal designs the figure rests on: Four Core Genotypes ovaries against testes above, the gonadectomy cohort's males sham against gonadectomised below. Not restricted to the 97-enzyme panel, which lacks Sgms1, so all four arms can be shown without changing the panel's definition.",
-      "status": "Plot-only entry for the revised Figure 3",
-      "inputs": [
-        {
-          "name": "Counts-only FCG and GDX cell-type pseudobulks",
-          "paths": [
-            "data/RNA/cell_type_counts/fcg_cell_types/",
-            "data/RNA/cell_type_counts/gdx_cell_types/"
-          ],
-          "producer": "curated",
-          "mode": "plot-only",
-          "role": "Raw hepatocyte counts read with ctc_read(), for the same edgeR filterByExpr, TMM and voom the panel's fits are built on: 43 FCG mice and the gonadectomy cohort's 11 males",
-          "availability_note": "Shipped in Git."
-        },
-        {
-          "name": "Enzyme list and figure-script Table S15 reference",
-          "paths": [
-            "data/RNA/enzyme_panel/enzyme_panel_97_list.csv"
-          ],
-          "producer": "curated",
-          "mode": "plot-only",
-          "role": "Read through ep_fits() from Workflow 26, whose limma-voom fits over all 13,827 expressed genes supply the BH q-values the asterisks use",
-          "availability_note": "Shipped in Git."
-        }
-      ],
-      "outputs": [
-        {
-          "name": "One Figure 3 panel page and the values it draws",
-          "paths": [
-            "results/figure_panels/Figure3/Figure3C.pdf",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3C_source_data.csv"
-          ],
-          "mode": "plot-only"
-        }
-      ],
-      "calls": [],
-      "validation": "Every group is drawn as its mice with a mean rule, never as a bar. Significance is a single asterisk at BH q < 0.05 over the whole expressed transcriptome; the q-values go into the source data rather than onto the panel face, which at this column width would not hold them at the 7 pt type floor.",
-      "overwrite": "Writes Figure3C.pdf to the panel shelf and Figure3C_source_data.csv under results/current; pass --output=DIRECTORY to draw both into a scratch directory instead.",
-      "commands": [
-        {
-          "command": "Rscript scripts/reports/arm_gene_expression_panel.R --output=results/runs/figure3_panels",
-          "effect": "Draw the panel into a scratch directory"
-        }
-      ],
-      "notes": [
-        "The arm ordered against Elovl3 depletes Elovl1 and is reported, here as everywhere in Figure 3, as an Elovl1 knockdown."
-      ],
-      "evidence": [
-        "scripts/reports/arm_gene_expression_panel.R",
-        "scripts/reports/manuscript_panel_io.R",
-        "scripts/core/cell_type_counts.R"
-      ]
-    },
-    {
       "id": "enzyme_knockdown_design_schematic",
-      "name": "Figure 3D: primary hepatocyte siRNA transfection design",
+      "name": "Figure 3C: primary hepatocyte siRNA transfection design",
       "entrypoints": [
         "scripts/reports/enzyme_knockdown_design_schematic.R"
       ],
@@ -5991,14 +5931,14 @@
         {
           "name": "One Figure 3 panel page",
           "paths": [
-            "results/figure_panels/Figure3/Figure3D.pdf"
+            "results/figure_panels/Figure3/Figure3C.pdf"
           ],
           "mode": "plot-only"
         }
       ],
       "calls": [],
       "validation": "Every number on the page is recounted at draw time and the script stops if the sample sheet, the count matrix and Table S15 disagree about arms, wells, replicate sets or lipids. Also checks that no pictogram is distorted, that no label is an arm name and that Elovl3 is never drawn.",
-      "overwrite": "Writes only Figure3D.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
+      "overwrite": "Writes only Figure3C.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
       "commands": [
         {
           "command": "Rscript scripts/reports/enzyme_knockdown_design_schematic.R --output=results/runs/figure3_panels",
@@ -6016,7 +5956,7 @@
     },
     {
       "id": "enzyme_knockdown_arm_grid",
-      "name": "Figures 3E, 3F and 3G: the enzyme-knockdown read-outs, one row per depleted gene",
+      "name": "Figures 3D, 3E and 3F: the enzyme-knockdown read-outs, one row per depleted gene",
       "entrypoints": [
         "scripts/reports/enzyme_knockdown_arm_grid.R"
       ],
@@ -6070,19 +6010,19 @@
       ],
       "outputs": [
         {
-          "name": "Three Figure 3 panel pages and the well-level values Figure 3F draws",
+          "name": "Three Figure 3 panel pages and the well-level values Figure 3E draws",
           "paths": [
+            "results/figure_panels/Figure3/Figure3D.pdf",
             "results/figure_panels/Figure3/Figure3E.pdf",
             "results/figure_panels/Figure3/Figure3F.pdf",
-            "results/figure_panels/Figure3/Figure3G.pdf",
-            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3F_points.csv"
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3E_points.csv"
           ],
           "mode": "plot-only"
         }
       ],
       "calls": [],
-      "validation": "Re-fits nothing but the two-sided Wilcoxon test of each gene’s own depletion. Asserts the N-acyl chain lengths drawn, the species count of each, four wells per condition, that every knockdown well has a control well of its own replicate block, and that every knockdown minus control difference in Figure 3F is the mean logFC of the same species in Table S15. Checks that fewer than one species in a hundred is drawn on the display limit of Figure 3G, that each row of Figure 3G draws the two groups of its own stated test, and that no label is wider than its place. Point jitter is drawn under a fixed seed.",
-      "overwrite": "Writes Figure3E.pdf, Figure3F.pdf, Figure3G.pdf and Figure3F_points.csv. The default output is the committed panel shelf and the knockdown source data; pass --output=DIRECTORY to write all four into a scratch directory instead.",
+      "validation": "Re-fits nothing but the two-sided Wilcoxon test of each gene’s own depletion. Asserts the N-acyl chain lengths drawn, the species count of each, four wells per condition, that every knockdown well has a control well of its own replicate block, and that every knockdown minus control difference in Figure 3E is the mean logFC of the same species in Table S15. Checks that fewer than one species in a hundred is drawn on the display limit of Figure 3F, that each row of Figure 3F draws the two groups of its own stated test, and that no label is wider than its place. Point jitter is drawn under a fixed seed.",
+      "overwrite": "Writes Figure3D.pdf, Figure3E.pdf, Figure3F.pdf and Figure3E_points.csv. The default output is the committed panel shelf and the knockdown source data; pass --output=DIRECTORY to write all four into a scratch directory instead.",
       "commands": [
         {
           "command": "Rscript scripts/reports/enzyme_knockdown_arm_grid.R --output=results/runs/figure3_panels",
@@ -6094,7 +6034,7 @@
         "Reads TableS15_enzyme_knockdown_lipid_effects.csv rather than the saved enzyme_knockdown_class_survey_points.csv, which carries only four of the five arms.",
         "Each page is drawn in absolute page points at the size it occupies on the artboard and is placed at 100%.",
         "The rows run Cers6, Sgms1, Elovl1, Scd1 - female-biased in hepatocytes first, then male-biased - and all three panels share them.",
-        "Figure 3F draws the knockdown minus control difference, not the two abundance traces it replaced on 27 December 2026.",
+        "Figure 3E draws the knockdown minus control difference, not the two abundance traces it replaced on 27 December 2026.",
         "The in vivo sex effect by chain length, which the panel this replaced drew above its own curve, is not on the page: Figure 3A carries the same pattern per species, two rows above."
       ],
       "evidence": [

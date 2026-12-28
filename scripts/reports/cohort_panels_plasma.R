@@ -108,7 +108,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE, p
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(14, 28, 2)) +  # every second bin, now that each point is a species
     ggplot2::scale_y_continuous(n.breaks = 3) +
-    # The same axis is titled the same way in Figures 3F and S7C (20 December 2026). In Figure 3A
+    # The same axis is titled the same way in Figures 3E and S7C (20 December 2026). In Figure 3A
     # the same words are wrapped onto two lines: at the 9 pt title size they run 41 mm on one line,
     # wider than the plotting area, so a single line would reach the page edge.
     ggplot2::labs(x = if (supplementary) "N-acyl chain length (carbons)" else "N-acyl chain length\n(carbons)",

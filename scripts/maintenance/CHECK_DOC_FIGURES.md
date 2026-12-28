@@ -166,7 +166,7 @@ across the same re-encoding the Doc applies:
 | Change | Worst-tile SSIM | Verdict |
 | --- | --- | --- |
 | Figure 3B loses its `(n = …)` axis counts | **0.0289** | STALE |
-| Figure 3D's RNA-seq read-out moves 8.584 pt | **0.2997** | STALE |
+| Figure 3C's RNA-seq read-out moves 8.584 pt | **0.2997** | STALE |
 | Neither — the same build, re-encoded | 0.9368 | CURRENT |
 
 So identical content never fell below 0.7519 and the quietest edit that matters

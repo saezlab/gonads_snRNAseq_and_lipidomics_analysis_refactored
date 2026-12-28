@@ -15,13 +15,13 @@
 #
 # WHAT IT DRAWS, AND WHY IT IS THE PROTOCOL AND NOT A SPLIT. Until 27 December 2026 this panel was text
 # and flat shapes - a heading, a wedge, two arrows, two grey discs - which is why it did not read like
-# Figures 3D and 7A. It follows those cartoons now, reusing the hepatocyte cells and adding a magnetic
+# Figures 3C and 7A. It follows those cartoons now, reusing the hepatocyte cells and adding a magnetic
 # bead. It is now drawn as the Methods
 # describe the sort, in the pictorial register of Oskar's thesis Figure 4a, which draws the same
 # experiment left to right: liver -> semi-automated perfusion -> a periportal hepatocyte carrying the
 # biotinylated anti-E-cadherin antibody and a streptavidin Dynabead -> a tube on a magnet, the
 # bead-bound cells held against the wall while the free cells stay in suspension. The column runs
-# downwards here, because Figures 3D and 7A do.
+# downwards here, because Figures 3C and 7A do.
 #
 # FEWER WORDS, AND THE READOUT REACHED FROM BOTH FRACTIONS. The 27 December redraw described above
 # left seven strings on the page. James asked the same day for less text and for the single short
@@ -93,7 +93,7 @@
 # repository on every run, not written here: the lipidomics sample sheet of the sorted-hepatocyte
 # experiment supplies the mice, their gonadal sexes and the two fractions of each. NO NUMBER IS PRINTED
 # on the page - no bead count, no cell count, no n; the n belongs in the legend, as it does in Figures
-# 3D and 5G - but a delivery that is no longer ten mice in two fractions, balanced between the sexes,
+# 3C and 5G - but a delivery that is no longer ten mice in two fractions, balanced between the sexes,
 # fails in sorting_design_cohort() below.
 #
 # DRAWN AND PLACED. The lobule slice is msp_lobule_wedge(), the cartoon Figures 5A, 5C, 6A, 6D and 7F
@@ -124,15 +124,15 @@ SSD_SAMPLES <- paste0("data/metabolomics/sorted_hepatocytes_exp1_20261106/",
 # page could follow it. The page hugs the drawing throughout.
 SSD_PAGE_PT <- c(width = 91, height = 175)   # the Fig6I row of results/figure_panels/main_figure_layout.csv
 SSD_ZONE_GREYS <- c(PC = "grey25", PP = "grey62")
-SSD_TEXT_PT <- 8          # Figure 3D's type, read from FIG3D_TEXT_PT in the artwork
+SSD_TEXT_PT <- 8          # Figure 3C's type, read from FIG3D_TEXT_PT in the artwork
 SSD_ZONE_LABEL_PT <- 7    # the zone names, as every other lobule slice in the paper sets them
 # 0.4 pt since 27 December 2026, when James asked that connector arrows be one thickness across every
 # figure ("make this a rule across the figures that such arrows should always have the same
-# thickness"). It was 0.3 pt, Figure 3D's shaft; 0.4 pt is msp_page_arrow()'s own default and the
+# thickness"). It was 0.3 pt, Figure 3C's shaft; 0.4 pt is msp_page_arrow()'s own default and the
 # weight the majority of the paper's flow arrows already carried. tests/test_panel_arrow_weight.R
 # holds every arrow-helper call site in the repository to it. The head is unchanged.
 SSD_ARROW_PT <- .4        # the paper's one connector-arrow shaft
-SSD_HEAD_SIDE_PT <- 2.99  # Figure 3D's arrowhead, as the side of an equilateral triangle
+SSD_HEAD_SIDE_PT <- 2.99  # Figure 3C's arrowhead, as the side of an equilateral triangle
 SSD_CAP <- .716           # Arial capital height, as a share of the type size
 SSD_DESCENDER <- .212
 SSD_AXIS_PT <- 52         # the column's axis, a little right of centre: the magnet stands at the
@@ -161,7 +161,7 @@ SSD_NUCLEUS_MIN_PT <- 4   # below this a nucleus prints as a smudge, so the cell
 SSD_ISOLATION <- list(file = "fig3d_hepatocyte.png", width = 12.035, height = 11.796,
   dx = c(0, 7.476, 13.196), dy = c(.326, 5.895, 0))
 
-# The head msp_page_arrow() takes, from the equilateral side Figure 3D draws.
+# The head msp_page_arrow() takes, from the equilateral side Figure 3C draws.
 SSD_HEAD_PT <- SSD_HEAD_SIDE_PT * sqrt(3) / 2
 SSD_HALF_PT <- SSD_HEAD_SIDE_PT / 2
 

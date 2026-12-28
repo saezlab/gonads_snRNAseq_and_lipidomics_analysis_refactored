@@ -91,7 +91,7 @@ assay_april_markers <- function(input, zone_markers = NULL) {
   msp_panel(plot, list(points = points, dot_values = summary), 76, max(90, 23 + 2.8 * length(genes)))
 }
 
-# Figure 3E: how deep each enzyme knockdown actually went, in the format
+# Figure 3D: how deep each enzyme knockdown actually went, in the format
 # of Figure 4E (rotated; see below). CSB334 has one well per siRNA in each of four replicate sets; the points are
 # library-size CPM scaled by each gene's maximum well, and the test is the same two-sided
 # Wilcoxon. Elovl1 is the gene MEASURED: the siRNA was ordered against Elovl3, which is not
@@ -126,7 +126,7 @@ assay_csb334_dosage <- function(input, genes = c(Cers6 = "Cers6", Elovl1 = "Elov
   ## expression along the bottom, so this panel reads sideways: Ctrl and KD are rows, expression runs along
   ## the bottom, and the two genes are stacked rather than side by side. Drawn here rather
   ## than through assay_scaled_box() because that helper draws every other dosage panel in the
-  ## paper (3E, prespecified_knockdown_efficiency, S10C, S10A, S11A, 5E) and none of those turns.
+  ## paper (3D, prespecified_knockdown_efficiency, S10C, S10A, S11A, 5E) and none of those turns.
   colours <- colours[names(genes)]
   p_label <- ifelse(tests$p_value < .001, msp_p_plotmath(tests$p_value),
     sprintf('italic(p) == "%s"', sub("^p = ", "", tests$label)))

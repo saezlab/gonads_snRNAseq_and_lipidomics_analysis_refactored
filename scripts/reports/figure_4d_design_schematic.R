@@ -41,7 +41,7 @@ FIG3D_TEXT_PT <- 8               # measured in FCGL_Fig3.ai
 # kind be the same thickness across every figure. It was 0.3 pt with a 2.99 pt arrowhead side, measured
 # in FCGL_Fig3.ai; it is now msp_page_arrow()'s own 0.4 pt shaft and its head, whose depth is 2.76 pt
 # and whose half-width is 1.6 pt - an equilateral side of 3.2 pt reproduces that head to within 0.01 pt.
-# Figure 3D reads both constants out of this file at load time, so the two schematics move together.
+# Figure 3C reads both constants out of this file at load time, so the two schematics move together.
 # tests/test_panel_arrow_weight.R holds every arrow-helper call site in the repository to the shaft.
 FIG3D_ARROW_PT <- .4             # arrow shaft
 FIG3D_HEAD_PT <- 3.2             # arrowhead side; depth 2.771 pt, half-width 1.6 pt
@@ -101,7 +101,7 @@ FIG3D_LIPID_WEIGHT <- 23
 ## ---- the numbers, and what must still be true of them -----------------------
 
 # The siRNA arm: the April 2025 primary-hepatocyte round, which is the round behind Figures 4E and
-# 3F. Its arms are the contrasts of Table S20c, each fitted against the negative-control siRNA, and
+# 3E. Its arms are the contrasts of Table S20c, each fitted against the negative-control siRNA, and
 # its well count is Table S19's for the same round. Both are tracked outputs, so this schematic does
 # not need the external count matrix that Workflow 19 reads.
 fig3d_sirna <- function(
