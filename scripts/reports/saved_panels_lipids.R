@@ -102,30 +102,40 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
   d$contrast <- factor(d$contrast, levels = names(titles))
   line$contrast <- factor(line$contrast, levels = names(titles))
   s$contrast <- factor(s$contrast, levels = names(titles))
+  # 28 December 2026: BOTH panels now draw the y axis as **sham - GDX**, so the relationship reads
+  # positive (James: "make y axis sham-GDX so that there is a positive relationship"). Figure 1C was
+  # flipped first and Figure S1D was left behind, which put r = +0.72 in 1C and r = -0.718 in S1D for
+  # the same comparison, in the same Results sentence. The saved statistics keep the GDX - sham sign
+  # the analysis computed, so the negation happens here, after the cor.test assertions above have
+  # checked each panel against them, and nothing upstream changes.
+  d$gdx_t <- -d$gdx_t
+  line[c("fit", "lwr", "upr")] <- -line[c("fit", "lwr", "upr")]
   if (supplementary) {
-    s$label <- sprintf("r = %.3f\np = %s", s$r, msp_format_p(s$p_value))
+    # Each panel is the mirror image of what it was, so the r value moves from the top-right corner
+    # to the bottom-right: with the sign flipped that corner is exactly as empty as the one it left.
+    # U+2212 for the minus, in the r value and on both axes, as every other panel does.
+    s$label <- sprintf("r = %s\np = %s", msp_minus(sprintf("%.3f", -s$r)), msp_format_p(s$p_value))
+    stopifnot("Figure S1D's r is no longer the saved statistic with its sign flipped" =
+      max(abs(vapply(split(d, d$contrast), function(g) stats::cor(g$fcgl, g$gdx_t), 0) +
+        s$r[match(levels(d$contrast), s$contrast)])) < 1e-12)
     p <- ggplot2::ggplot(d, ggplot2::aes(plot_t, gdx_t)) +
       ggplot2::geom_ribbon(data = line, ggplot2::aes(x = fcgl, ymin = lwr, ymax = upr), inherit.aes = FALSE,
         fill = "grey70", alpha = .58) +
       ggplot2::geom_point(ggplot2::aes(colour = group), size = .69, stroke = 0) +
       ggplot2::geom_line(data = line, ggplot2::aes(fcgl, fit), inherit.aes = FALSE, linewidth = .26) +
-      ggplot2::geom_text(data = s, ggplot2::aes(label = label), x = Inf, y = Inf, inherit.aes = FALSE,
-        hjust = 1.10, vjust = 1.2, family = manuscript_panel_font, size = 7, size.unit = "pt") +
+      ggplot2::geom_text(data = s, ggplot2::aes(label = label), x = Inf, y = -Inf, inherit.aes = FALSE,
+        hjust = 1.10, vjust = -0.2, family = manuscript_panel_font, size = 7, size.unit = "pt") +
       ggplot2::scale_colour_manual(values = GONADAL_COLORS, guide = "none") +
-      ggplot2::labs(x = "FCG gonadal sex bias (t)", y = "Gonadectomy vs intact (t)") + msp_theme() +
+      ggplot2::scale_x_continuous(labels = msp_minus) +
+      ggplot2::scale_y_continuous(labels = msp_minus) +
+      ggplot2::labs(x = "FCG gonadal sex bias (t)", y = "Intact vs gonadectomy (t, sham \u2212 GDX)") + msp_theme() +
       ggplot2::facet_wrap(~contrast, labeller = ggplot2::as_labeller(titles)) +
       ggplot2::theme(strip.background = ggplot2::element_blank())
     return(msp_panel(p, list(points = d, correlation = s, display_trend = line), 98, 66))
   }
-  # Figure 1C, as figure_1.R draws it. 28 December 2026: the y axis is drawn as **sham - GDX**, so
-  # the relationship reads positive (James: "make y axis sham-GDX so that there is a positive
-  # relationship"). The saved statistics keep the GDX - sham sign the analysis computed, so the
-  # negation happens here, after msp_lipid_gdx()'s cor.test assertions above have checked the panel
-  # against them, and nothing upstream changes. Figure S1D is untouched and keeps GDX - sham.
+  # Figure 1C, as figure_1.R draws it. Its y axis is the shared **sham - GDX** of the negation above.
   # The whole panel is therefore the mirror image of what it was: ylim, the r corner and the label
   # escape angles are all reflected about y = 0 below, so the layout James approved is preserved.
-  d$gdx_t <- -d$gdx_t
-  line[c("fit", "lwr", "upr")] <- -line[c("fit", "lwr", "upr")]
   # The six labelled lipids are placed by msp_place_labels(), so that no label or leader touches a
   # point, another label or the panel edge; the leader directions keep the ovary labels in the lower
   # half and the testis labels in the upper half, which is what stops the two colours reaching
