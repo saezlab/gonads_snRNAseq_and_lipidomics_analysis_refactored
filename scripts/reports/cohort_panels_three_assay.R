@@ -146,7 +146,7 @@ three_assay_correlations <- function(species, comparisons = THREE_ASSAY_COMPARIS
 
 # Everything below is in points on the 612 x 792 artboard, y down. The panel was laid out for the
 # bottom left of Figure 5 and moved to the supplement as Figure S16G on 28 December 2026, when James
-# asked for a main-figure panel carrying the positive cross-assay result instead (now Figure 5G).
+# asked for a main-figure panel carrying the positive cross-assay result instead (now Figure 5F).
 # A supplementary panel is placed from its own page, so the window these numbers describe no longer
 # has to correspond to anything in main_figure_layout.csv; the panel keeps the Figure 5 corner's
 # geometry, 10 pt shorter since the one-page fit of 28 December 2026 (see THREE_ASSAY_PAGE).

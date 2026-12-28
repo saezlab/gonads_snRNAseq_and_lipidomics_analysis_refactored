@@ -284,19 +284,52 @@ connectors_3 <- function() {
 #
 #   inner, round the merged Xenium panel D     x 213.579 (letter D) to 590.572 (the Cyp2c38 images)
 #                                              y 256.110 (the cap of letter D) to 443.738 (the scatter)
-#   outer, round D to I                        x  12.157 (letter E) to 590.572
+#   outer, round E to I                        x  12.157 (letter E) to 590.572
 #                                              y 256.110 to 738.662 (the two MALDI image panels)
 #
-# The padding is 2 pt on the inner box and 7 pt on the outer, so the two rules stand 5 pt apart where they
-# run together on the right and at the top. The Xenium pair is therefore boxed twice, which is what was
-# asked for and reads as a group inside a group. The outer box reaches 597.57 pt, past the 590.64 pt that
-# Figure 5's panel ink shares with the other main figures; Figure 1's frames already run to 601.35 pt, so a
-# frame is allowed out there where a panel is not, and the artboard's art span ends at 598.92 pt.
+# THE OUTER BOX IS AN L SINCE 28 DECEMBER 2026. James: "fig5: i dont want a rectangle around the entire
+# E-I... i want one around D (leave as is) and a second, L-shaped one curving around the left side of D".
+# So the outer ring is the same rectangle with its top-right corner cut away where D sits: it runs down the
+# left column, turns under D and carries on along the foot of the figure, and D is outside it. The Xenium
+# pair is no longer boxed twice; it stands in the notch, with the two rules 5 pt apart on both of the
+# notch's edges, which is the clearance they already keep elsewhere on this page.
+#
+# The notch is DERIVED from the Xenium box rather than written down, so that moving Figure 5D moves the
+# notch with it and the 5 pt clearance cannot go stale: FIG5_NOTCH_CLEARANCE_PT out from the padded Xenium
+# box on its left and its underside. The Xenium box itself moved on the same day - James, answer 17: "move
+# Figure 5D right into the white space ... and loosen the Xenium box, which is too tight around its content
+# today" - so its left edge follows 5D's letter from 213.579 to 233.579 and its pad goes from 2 pt to 6 pt.
+# Its right edge and top are now the only places where it comes near the outer rule, and the notch keeps
+# them apart: the L has no ink at all out there, because its top arm stops at the notch.
+#
+# The padding is 6 pt on the inner box and 7 pt on the outer. The outer box reaches 597.57 pt, past the
+# 590.64 pt that Figure 5's panel ink shares with the other main figures; Figure 1's frames already run to
+# 601.35 pt, so a frame is allowed out there where a panel is not, and the artboard's art span ends at
+# 598.92 pt.
 FIG5_BOXES <- data.frame(
   box = c("xenium", "outer"),
-  left = c(213.579, 12.157), top = c(256.110, 256.110),
+  left = c(233.579, 12.157), top = c(256.110, 256.110),
   right = c(590.572, 590.572), bottom = c(443.738, 738.662),
-  pad = c(2, 7), stringsAsFactors = FALSE)
+  pad = c(6, 7), stringsAsFactors = FALSE)
+
+# How far the L's notch stands off the Xenium box, on both of the notch's edges.
+FIG5_NOTCH_CLEARANCE_PT <- 5
+
+# Ray casting on the ring itself, so that the test and the drawn path can never drift apart: a letter is
+# inside the L if the polygon actually drawn encloses it. x and y are the ring's vertices, open (the drawing
+# closes it); the ring is rectilinear here but nothing below assumes that.
+fig5_point_in_ring <- function(px, py, x, y) {
+  vapply(seq_along(px), function(k) {
+    j <- length(x); inside <- FALSE
+    for (i in seq_along(x)) {
+      if ((y[i] > py[k]) != (y[j] > py[k]) &&
+          px[k] < (x[j] - x[i]) * (py[k] - y[i]) / (y[j] - y[i]) + x[i])
+        inside <- !inside
+      j <- i
+    }
+    inside
+  }, logical(1L))
+}
 
 connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv") {
   # 12 pt bold, as the headings SCI-RNA-SEQ and XENIUM that Figures 5A and 5D carry in their own pages. Drawn
@@ -307,8 +340,13 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
   # that heading is drawn at page y 10.51 inside Figure 5D's own page, and 5D goes on at top_pt 257.1.
   # Both are Arial Bold 12 pt, so one baseline is one cap line; gs puts XENIUM's cap top at 259.00 pt and
   # 267.61 - 0.716 x 12 = 259.02.
-  heading <- data.frame(x = 49.679, baseline = 267.61, label = "MALDI-MS IMAGING")
+  # RENAMED on 28 December 2026, when the Figure 5E cartoon absorbed the sorting cartoon that was 6I and so
+  # came to cover both assays. James: "perhaps you can write SPATIAL LIPIDOMICS above it to cover both".
+  # MALDI-MS IMAGING measured 114.34 pt; SPATIAL LIPIDOMICS measures 124.67 pt, so the heading grew by
+  # 10.33 pt and the assertion that it stays inside the L's top arm is re-run below rather than assumed.
+  heading <- data.frame(x = 49.679, baseline = 267.61, label = "SPATIAL LIPIDOMICS")
   text <- msp_page_text(heading$label, heading$x, heading$baseline, 12, face = "bold")
+  heading_width <- msp_width_pt(heading$label, 12, face = "bold")
   letters <- utils::read.csv(layout)
   letters <- letters[letters$figure == "5" & nzchar(trimws(letters$letter)), ]
   boxes <- FIG5_BOXES
@@ -316,30 +354,58 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
   boxes$top <- connector_snap_pt(boxes$top - boxes$pad)
   boxes$right <- connector_snap_pt(boxes$right + boxes$pad)
   boxes$bottom <- connector_snap_pt(boxes$bottom + boxes$pad)
-  inside <- function(i, x, baseline) x > boxes$left[i] & x < boxes$right[i] &
-    baseline - .716 * 12 > boxes$top[i] & baseline < boxes$bottom[i]
+  xenium <- which(boxes$box == "xenium")
   outer <- which(boxes$box == "outer")
-  letters_in_box <- inside(outer, letters$letter_x_pt, letters$letter_baseline_pt)
+
+  # The L, clockwise from its top left corner, open; connector_path() closes it. The notch's two edges are
+  # the Xenium box's left edge and underside, each moved FIG5_NOTCH_CLEARANCE_PT out, and the corner between
+  # them is square and mitred - answer 14, matching the box round D and every other rule in the paper.
+  notch_x <- connector_snap_pt(boxes$left[xenium] - FIG5_NOTCH_CLEARANCE_PT)
+  notch_y <- connector_snap_pt(boxes$bottom[xenium] + FIG5_NOTCH_CLEARANCE_PT)
+  ring_x <- c(boxes$left[outer], notch_x, notch_x, boxes$right[outer], boxes$right[outer], boxes$left[outer])
+  ring_y <- c(boxes$top[outer], boxes$top[outer], notch_y, notch_y, boxes$bottom[outer], boxes$bottom[outer])
+
+  # A letter counts as held by the L when both the foot and the cap top of its first glyph are inside the
+  # ring; the letters are set in their own sizes, so the cap line is taken from the layout.
+  cap <- .716 * letters$letter_size_pt
+  held <- fig5_point_in_ring(letters$letter_x_pt, letters$letter_baseline_pt, ring_x, ring_y) &
+    fig5_point_in_ring(letters$letter_x_pt, letters$letter_baseline_pt - cap, ring_x, ring_y)
+  pages <- utils::read.csv(layout)
+  images <- pages[pages$reference == "Fig5D_images", ]
   stopifnot(
     "A box of Figure 5 is wider than the artboard's art span" = all(boxes$right < 598.92),
     "A box of Figure 5 runs off the page" = all(boxes$left > 0 & boxes$top > 0 & boxes$bottom < 792),
-    "The Xenium box of Figure 5 is not inside the box round D to I" =
-      boxes$left[1L] > boxes$left[outer] & boxes$right[1L] < boxes$right[outer] &
-      boxes$top[1L] > boxes$top[outer] & boxes$bottom[1L] < boxes$bottom[outer],
-    "A box of Figure 5 clips the MALDI-MS IMAGING heading" =
-      inside(outer, heading$x, heading$baseline) &&
-      inside(outer, heading$x + 114.34, heading$baseline),
+    # The notch is cut out of the ring, so the Xenium box now stands OUTSIDE the L, in the cut-out, and the
+    # two rules run alongside each other only on the notch's two edges. 5 pt there, as everywhere else on
+    # this page, and the Xenium box must not reach past the cut-out into the L's own ground.
+    "The Figure 5 notch does not clear the Xenium box by 5 pt on both edges" =
+      isTRUE(all.equal(boxes$left[xenium] - notch_x, FIG5_NOTCH_CLEARANCE_PT, tolerance = .2)) &&
+      isTRUE(all.equal(notch_y - boxes$bottom[xenium], FIG5_NOTCH_CLEARANCE_PT, tolerance = .2)),
+    "The Xenium box of Figure 5 leaves the notch the L cuts for it" =
+      boxes$top[xenium] > boxes$top[outer] & boxes$right[xenium] < boxes$right[outer],
+    "A box of Figure 5 clips the SPATIAL LIPIDOMICS heading" =
+      all(fig5_point_in_ring(heading$x + c(0, heading_width), rep(heading$baseline, 2L), ring_x, ring_y)) &&
+      all(fig5_point_in_ring(heading$x + c(0, heading_width), rep(heading$baseline - .716 * 12, 2L),
+        ring_x, ring_y)),
     # The boxes are drawn from measurements, so the thing that moves them is a panel moving in the layout.
-    # D to I must all be inside the outer box and nothing else of Figure 5 may be: that is what "a box
-    # around D to I" means, and it fails here if a letter is added, moved or relettered without the boxes
-    # being measured again.
-    "The box round Figure 5D to 5I does not hold exactly those letters" =
-      identical(sort(letters$letter[letters_in_box]), c("D", "E", "F", "G", "H", "I")))
-  rects <- lapply(seq_len(nrow(boxes)), function(i)
-    ggplot2::annotate("rect", xmin = boxes$left[i], xmax = boxes$right[i], ymin = boxes$top[i],
-      ymax = boxes$bottom[i], fill = NA, colour = "black", linewidth = msp_linewidth(.2), linejoin = "mitre"))
-  msp_artboard_panel(c(list(ggplot2::annotation_custom(text)), rects),
-    list(heading = heading, boxes = boxes), CONNECTOR_PAGE, bg = "transparent")
+    # E to I must all be inside the L and D must be outside it: that is what "L-shaped, curving around the
+    # left side of D" means, and it fails here if a letter is added, moved or relettered without the boxes
+    # being measured again. It is a point-in-polygon test now, because the old rectangle test is exactly the
+    # thing James rejected - a rectangle round E to I necessarily holds D as well.
+    "The L of Figure 5 does not hold exactly E to I" =
+      identical(sort(letters$letter[held]), c("E", "F", "G", "H", "I")),
+    "The L of Figure 5 still holds D" = !any(letters$letter[held] == "D"),
+    # Figure 5D's images have no letter of their own, so they are checked as a page: they must sit in the
+    # notch with D, above the L's underside, or the rule would cross them.
+    "Figure 5D's images hang below the L's underside" =
+      nrow(images) == 1L && images$top_pt + images$height_pt < notch_y)
+  rect <- ggplot2::annotate("rect", xmin = boxes$left[xenium], xmax = boxes$right[xenium],
+    ymin = boxes$top[xenium], ymax = boxes$bottom[xenium], fill = NA, colour = "black",
+    linewidth = msp_linewidth(.2), linejoin = "mitre")
+  msp_artboard_panel(list(ggplot2::annotation_custom(text), rect,
+      connector_path(c(ring_x, ring_x[1L]), c(ring_y, ring_y[1L]), .2)),
+    list(heading = heading, boxes = boxes, ring = data.frame(x = ring_x, y = ring_y)),
+    CONNECTOR_PAGE, bg = "transparent")
 }
 
 ## ---- run ----------------------------------------------------------------------

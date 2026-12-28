@@ -172,8 +172,12 @@ else
   $RUNPY code/figure_4b_gdx.py segment_maps "$ROOT/$SAMPLES" tables/segment_per_slide.csv \
     tables/segment_tests.csv work/figure5b/Figure5B "$ROOT/$DATA/artwork" > logs/figure4b_stdout.txt
   mv work/figure5b/Figure5B.pdf panels/
-  mv work/figure5b/Figure4B_plot.pdf figures/Figure4B_dotplot_only.pdf
-  mv work/figure5b/Figure4B_points.csv work/figure5b/Figure4B_summary.csv work/figure5b/Figure4B_fields.csv source_data/
+  # Figure5B_* since the panel was relettered; these three lines still said Figure4B_* and the run
+  # stopped on them (28 December 2026). Figure5B_effects.csv is new with the effect-and-interval
+  # brackets of the same day.
+  mv work/figure5b/Figure5B_plot.pdf figures/Figure5B_dotplot_only.pdf
+  mv work/figure5b/Figure5B_points.csv work/figure5b/Figure5B_summary.csv \
+     work/figure5b/Figure5B_fields.csv work/figure5b/Figure5B_effects.csv source_data/
 fi
 [ -z "$(ls -A qc_segment)" ] && rmdir qc_segment
 

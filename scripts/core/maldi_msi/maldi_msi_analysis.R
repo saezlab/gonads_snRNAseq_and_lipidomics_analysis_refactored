@@ -21,7 +21,7 @@ MALDI_FIG4 <- data.frame(
   expt4_id = c("3653", "3735", "3827", "3936"),
   expt2_id = c("9680", "9937", "10046", "10287"),
   expt2_pixel_column = c("rms_700.56", "rms_771.63", "rms_861.54", "rms_909.54"),
-  panel = c("5I", "5I", "5J", "5J"), stringsAsFactors = FALSE)
+  panel = c("5H", "5H", "5I", "5I"), stringsAsFactors = FALSE)   # relettered 28 December 2026
 MALDI_ZONE_SEX_COLOURS <- c(
   "Female pericentral" = "#bf2e2e", "Female periportal" = "#ff6969",
   "Male pericentral" = "#205cbc", "Male periportal" = "#7ba7ff",
@@ -286,7 +286,7 @@ maldi_scatter <- function(table, title_n, label_ids, main_figure = FALSE) {
     ggplot2::geom_point(size = 1.05) +
     maldi_scatter_labels(labels, main_figure) +
     ggplot2::scale_colour_manual(values = MALDI_ZONE_SEX_COLOURS, guide = "none") +
-    # Axis titles follow Figure 5D and first-submission 4G. The main-figure panel (now 5F) also drops the
+    # Axis titles follow Figure 5D and first-submission 4G. The main-figure panel (now 5G) also drops the
     # in-panel title, which its legend states, and uses first-submission 4G's ticks and bold lipid names; maldi_whole_section_ions keeps its title to tell
     # Experiment 2 from Experiment 4 and default ticks to reach its outlying ion.
     (if (main_figure) list(
@@ -365,7 +365,7 @@ maldi_image_panel <- function(pixels, sections, panel) {
       value <- pmin(pmax((part$fish_cyp2f2 - lim[1]) / diff(lim), 0), 1)
     } else {
       # Contrast is set per section (0 to the section's 99.5th percentile) so that the zonal pattern is visible
-      # in both sexes; the sex difference in abundance is quantified in Figure 5F and S15D, not read from colour.
+      # in both sexes; the sex difference in abundance is quantified in Figure 5G and S15D, not read from colour.
       column <- ions$expt2_pixel_column[ions$lipid == channel]
       lim <- stats::quantile(part[[column]], .995)
       value <- pmin(part[[column]] / lim, 1)

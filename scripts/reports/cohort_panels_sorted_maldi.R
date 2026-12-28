@@ -230,7 +230,26 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
 }
 
 # ---------------------------------------------------------------------------------
-# Figure 5G: do the two SPATIAL assays agree about zonation itself?
+# Figure 5F: do the two SPATIAL assays agree about zonation itself?
+#
+# IT WAS FIGURE 5G UNTIL 28 DECEMBER 2026. James: "swap f and g, because sex-agnostic (g) should come
+# before sex-biased (f)". This panel is the sex-agnostic one, so it comes first and is Figure 5F now;
+# the MALDI zonation x sex scatter it used to sit under is Figure 5G and has moved below it. The panels
+# exchanged letters AND places in the left column, so that F still reads before G down the page.
+#
+# SQUARED TO 175 x 175 pt THE SAME DAY. James: "5g: can you make it format-wise as close as possible
+# to 5f", answered 18: "5G becomes shorter, like 5F". The page was 176 x 204 pt; it is redrawn at the
+# square of the panel it is matched to, not scaled to it. The 29 pt of height that frees is what pays
+# for the merged Figure 5E cartoon above (see figure_5e_design_schematic.R). What else was brought into
+# line with that panel: one-line bold-keyword axis titles instead of two-line markdown ones, and the
+# four Figure 5 ions named on their points in 7 pt bold with a leader, by hand-placed spots, exactly as
+# maldi_scatter_labels() names them in Figure 5G.
+#
+# ONLY THREE OF THE FOUR ION NAMES CAN BE DRAWN, and that is a fact about the sorted lipidome, not a
+# choice. CerP 40:1;O2 (m/z 700.56, imaged in Figure 5H) has no sorted measurement at all - the sorted
+# lipidome contains no ceramide-phosphate species - so it is not among the 126 matched ions and has no
+# point here to label, for the same reason its facet left the Figure 5H zonation plot. The legend says
+# so. The other three - SM 40:1;O2, PI 36:2 and PI 40:6 - are named, and the set is asserted below.
 #
 # S16F above asks the hard question - whether the sex x zone INTERACTION replicates
 # between magnetically sorted hepatocytes and MALDI-MS imaging. This panel asks the
@@ -249,11 +268,20 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
 # two panels cannot drift apart. Nothing here is recomputed from the deliveries.
 #
 # Axes are log2 PC / PP, pericentral over periportal, in both assays and in the saved
-# table - NOT negated as Figure 5F negates its zonation axis and not male minus female
+# table - NOT negated as Figure 5G negates its zonation axis and not male minus female
 # as S16F draws its interaction, because both axes here are the same quantity in two
 # assays and the panel is read as a 45 degree agreement plot.
 SORTED_MALDI_ZONATION_RHO <- c(mean = .299, female = .251, male = .324)
 SORTED_MALDI_ZONATION_N <- 126L
+# The four ions Figure 5H and Figure 5I image, and where each name is set on this panel. text_x,
+# text_y is the end of the name the leader does NOT leave from, in data units; hjust says which end
+# that is, as in maldi_scatter_labels(). CerP 40:1;O2 carries no spot because the sorted lipidome has
+# no ceramide-phosphate species and the ion is therefore not among the 126 matches (see above).
+SORTED_MALDI_ZONATION_IONS <- c("CerP 40:1;O2", "SM 40:1;O2", "PI 36:2", "PI 40:6")
+SORTED_MALDI_ZONATION_SPOTS <- utils::read.csv(text = "label,text_x,text_y,hjust
+SM 40:1;O2,.38,.310,0
+PI 40:6,.47,.418,0
+PI 36:2,.06,-.285,0")
 # The envelope the panel was laid out for, a hundredth of a unit outside the data as it stands
 # (sorted -.533 to .750, MALDI -.300 to .431). The axes are left to ggplot's expansion rather than
 # fixed to these numbers, so this is an assertion and not a clipping rule: a point that leaves the
@@ -287,11 +315,11 @@ sorted_maldi_zonation_panel <- function(path) {
   # The three correlations and the match count are the panel's whole claim, so a change in the
   # matching, the flagging or the source table fails here instead of printing a new number quietly.
   stopifnot(
-    "Figure 5G no longer has the 126 sorted-to-MALDI matches of Figure S16F" =
+    "Figure 5F no longer has the 126 sorted-to-MALDI matches of Figure S16F" =
       nrow(ions) == SORTED_MALDI_ZONATION_N,
-    "A Figure 5G Spearman correlation moved by more than 0.005" =
+    "A Figure 5F Spearman correlation moved by more than 0.005" =
       all(abs(drawn - SORTED_MALDI_ZONATION_RHO) < .005),
-    "A Figure 5G point lies outside the axis range it was laid out for" =
+    "A Figure 5F point lies outside the axis range it was laid out for" =
       all(ions$sorted_zonation >= SORTED_MALDI_ZONATION_LIMITS$sorted[1L] - 1e-6 &
         ions$sorted_zonation <= SORTED_MALDI_ZONATION_LIMITS$sorted[2L] + 1e-6 &
         ions$maldi_zonation >= SORTED_MALDI_ZONATION_LIMITS$maldi[1L] - 1e-6 &
@@ -301,23 +329,77 @@ sorted_maldi_zonation_panel <- function(path) {
     mean_row$spearman_rho, formatC(mean_row$spearman_p, digits = 2, format = "g"),
     mean_row$n_same_sign, mean_row$n_ions, drawn[["female"]], drawn[["male"]])
   ions <- ions[order(ions$same_sign_zonation), ]   # the agreeing ions on top, as S16F stacks its own
+  # The Figure 5 ions, named on their own points as Figure 5G names them. The leader leaves the end of
+  # the name that hjust does not set, so the words never cross the line that points at the marker.
+  named <- ions[!is.na(ions$maldi_figure4_lipid) & nzchar(ions$maldi_figure4_lipid), , drop = FALSE]
+  named$label <- named$maldi_figure4_lipid
+  spots <- SORTED_MALDI_ZONATION_SPOTS
+  stopifnot(
+    "The Figure 5 ions this panel can name are no longer the three with a sorted measurement" =
+      setequal(named$label, spots$label) && nrow(named) == nrow(spots),
+    "A Figure 5H/5I ion is no longer one of the four the MALDI panels image" =
+      all(named$label %in% SORTED_MALDI_ZONATION_IONS),
+    "CerP 40:1;O2 has appeared in the sorted-to-MALDI matches and now needs a spot of its own" =
+      !"CerP 40:1;O2" %in% ions$maldi_figure4_lipid)
+  named <- merge(named, spots, by = "label")
+  named$segment_x <- named$text_x + ifelse(named$hjust == 1, .01, -.01)
+  # A name must not be set on top of a marker. The box each name covers is measured in data units from
+  # the real Arial metrics and the axis spans the panel was laid out for, and no point may fall in it.
+  x_range <- range(ions$sorted_zonation) + c(-.05, .05) * diff(range(ions$sorted_zonation))
+  y_range <- range(c(ions$maldi_zonation, spots$text_y))
+  y_range <- y_range + c(-.05, .30) * diff(y_range)
+  span <- c(diff(x_range), diff(y_range))
+  per_pt <- span / c(140, 140)   # the plotting area of a 175 x 175 pt page, less axes and titles
+  named$width <- vapply(named$label, msp_width_pt, numeric(1L), size = 7, face = "bold") * per_pt[1L]
+  named$left <- named$text_x - named$hjust * named$width
+  named$half <- .716 * 7 * per_pt[2L] / 2
+  covered <- vapply(seq_len(nrow(named)), function(i) any(
+    ions$sorted_zonation > named$left[i] - .004 & ions$sorted_zonation < named$left[i] + named$width[i] + .004 &
+      abs(ions$maldi_zonation - named$text_y[i]) < named$half[i] + .004), logical(1L))
+  stopifnot("A Figure 5F ion name is set on top of a marker" = !any(covered))
+  # The statistics block, by the corner it covers: the widest of its three lines by the height of all
+  # three, held off the axes by a tenth of a line. Neither a point nor an ion name may fall inside it.
+  note_box <- c(left = x_range[1L], top = y_range[2L],
+    right = x_range[1L] + (max(vapply(strsplit(note, "\n")[[1L]], msp_width_pt, numeric(1L), size = 7)) + 4) *
+      per_pt[1L],
+    bottom = y_range[2L] - (3 * .95 * 7 + 4) * per_pt[2L])
+  stopifnot(
+    "The Figure 5F statistics block covers a point" =
+      !any(ions$sorted_zonation < note_box[["right"]] & ions$maldi_zonation > note_box[["bottom"]]),
+    "The Figure 5F statistics block runs into an ion name" =
+      !any(named$left < note_box[["right"]] & named$text_y + named$half > note_box[["bottom"]]))
   plot <- ggplot2::ggplot(ions, ggplot2::aes(sorted_zonation, maldi_zonation)) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_point(ggplot2::aes(colour = same_sign_zonation), size = 1.05) +
+    ggplot2::geom_segment(data = named, ggplot2::aes(x = segment_x, y = text_y, xend = sorted_zonation,
+      yend = maldi_zonation), colour = "black", linewidth = .25, inherit.aes = FALSE) +
+    ggplot2::geom_text(data = named, ggplot2::aes(x = text_x, y = text_y, label = label, hjust = hjust),
+      colour = "black", size = 7, size.unit = "pt", fontface = "bold", family = manuscript_panel_font,
+      inherit.aes = FALSE) +
+    # The statistics block stays in the top left corner, where no ion reaches: its widest line is 85 pt
+    # against a 140 pt plotting area, so there is no other corner it fits in, and squaring the panel is
+    # what pushed the two upper ion names out to the right of it. The block is asserted above to cover
+    # no point and no name.
     ggplot2::annotate("text", x = -Inf, y = Inf, label = note, hjust = -.06, vjust = 1.2,
-      size = 7 / ggplot2::.pt, family = manuscript_panel_font, lineheight = .95) +
+      size = 7, size.unit = "pt", family = manuscript_panel_font, lineheight = .95) +
     ggplot2::scale_colour_manual(values = c(`TRUE` = "black", `FALSE` = "grey72"), guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(-.5, .75, .25), labels = msp_sparse_labels(c(-.5, 0, .5))) +
-    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.05, .20)),
+    # The head room went from .20 to .30 of the data range when the panel was squared: the topmost ion
+    # (0.226, 0.431) printed through the third line of the statistics block at .20, which the block's
+    # own assertion above catches.
+    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.05, .30)),
       breaks = seq(-.25, .5, .25), labels = msp_sparse_labels(c(-.25, 0, .25, .5))) +
-    ggplot2::labs(x = msp_axis_title("Sorted hepatocytes", "zonation, log2 PC / PP", second_line = TRUE),
-      y = msp_axis_title("MALDI-MSI", "zonation, log2 PC / PP", second_line = TRUE)) +
-    msp_theme() + msp_markdown_titles()
-  message(sprintf("Figure 5G: %d matched ions; zonation rho %.3f (p %.2g), female %.3f, male %.3f; %d agree in sign",
-    nrow(ions), drawn[["mean"]], mean_row$spearman_p, drawn[["female"]], drawn[["male"]], mean_row$n_same_sign))
+    # One line each, with the defining word in bold, as Figure 5G sets its two (James, 28 December 2026:
+    # "format-wise as close as possible"). The quantity is the same; it is said in fewer words.
+    ggplot2::labs(x = msp_axis_title("Sorted hepatocytes", "(log2 PC / PP)"),
+      y = msp_axis_title("MALDI-MSI", "(log2 PC / PP)")) +
+    msp_theme()
+  message(sprintf("Figure 5F: %d matched ions; zonation rho %.3f (p %.2g), female %.3f, male %.3f; %d agree in sign; named %s",
+    nrow(ions), drawn[["mean"]], mean_row$spearman_p, drawn[["female"]], drawn[["male"]], mean_row$n_same_sign,
+    paste(sort(named$label), collapse = ", ")))
   msp_panel(plot, list(sorted_maldi_zonation_ions = ions[, c("species", "class", "tier", "maldi_id", "maldi_mz",
     "sorted_female_log2_PC_PP", "sorted_male_log2_PC_PP", "sorted_zonation", "maldi_log2_PC_PP_female",
-    "maldi_log2_PC_PP_male", "maldi_zonation", "same_sign_zonation")],
-    sorted_maldi_zonation_rho = rho), 62.1, 72.3)
+    "maldi_log2_PC_PP_male", "maldi_zonation", "same_sign_zonation", "maldi_figure4_lipid")],
+    sorted_maldi_zonation_rho = rho), 61.8, 61.8)
 }

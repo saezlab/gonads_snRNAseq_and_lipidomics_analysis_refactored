@@ -137,7 +137,14 @@ SSD_CAP <- .716           # Arial capital height, as a share of the type size
 SSD_DESCENDER <- .212
 SSD_AXIS_PT <- 52         # the column's axis, a little right of centre: the magnet stands at the
                           # tube's right-hand wall and the labelled cell at the far left
-SSD_BEAD_COLOUR <- "grey15"
+# FLUORO GREEN SINCE 28 DECEMBER 2026, when this cartoon became the bottom row of Figure 5E. James,
+# answer 21: "a fluoro green for the E-cadherin beads, chosen to read clearly on the zone greys". The
+# bead colour and the magnet's body were ONE constant until then, which is why the magnet now has its
+# own: a magnet is not a bead and must not turn green with them. figure_5e_design_schematic.R asserts
+# that this green carries more than twice the relative luminance of either zone grey, which is what
+# "reads on them" has to mean at print size.
+SSD_BEAD_COLOUR <- "#39FF14"
+SSD_MAGNET_COLOUR <- "grey15"
 SSD_BEAD_PT <- .9         # a bead on a cell in the tube
 SSD_FRACTION_BEAD_PT <- 1.6
 SSD_CELL_PT <- 2.6        # a cell in the tube
@@ -321,7 +328,7 @@ ssd_magnet <- function(at) {
     grid::unit(outer - inner, "bigpts"), just = c("left", "top"),
     gp = grid::gpar(fill = SSD_ZONE_GREYS[["PP"]], col = NA))
   list(grobs = list(grid::polygonGrob(msp_x(x), msp_y(y),
-        gp = grid::gpar(fill = SSD_BEAD_COLOUR, col = NA)),
+        gp = grid::gpar(fill = SSD_MAGNET_COLOUR, col = NA)),
       pole(cy - outer), pole(cy + inner)),
     left = cx - arm, right = cx + outer, top = cy - outer, bottom = cy + outer)
 }
