@@ -11,25 +11,25 @@
         2524,
         3147
       ],
-      "png_sha256": "5264d2631b08009dc3f70f15008d76588d9cf21c317cc18fe424474910eabd95",
-      "pushed_at": "2026-12-28T10:09:27+01:00",
-      "pushed_revision": "AIABs5-H7stJaQeOoD8bUpVKYcmCtCoK62-CyzX4MlfBe7BL_uS5x3vFZZ_FpYjNjDnLzU3X_lXc950tv9aVx7-3iPVW6NjoJ91MWP74jIBU",
+      "png_sha256": "0affd7fc3a13143b6fa11a5b413eb2a61fb1cb0d23462d966afd01f96939c760",
+      "pushed_at": "2026-12-28T12:28:02+01:00",
+      "pushed_revision": "AIABs5-Lkpab-iv3-ylAh4lpHMym_LifDCGE_6bkybV0LflXWUy97IVgOKOrRRXaPFwPfF5UALUqDqAWTp2hjhXoIejsvlZn-Kuyc6Hg_jU0",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/cgmw9w38ea9alqomrmkce/FCGL_Fig1.png?rlkey=dc91nggaibpatd9x0i2laxy5h&raw=1",
       "width_pt": 451.2755
     },
     "2": {
-      "height_pt": 575.1,
+      "height_pt": 567.77,
       "legend": "Figure 2: Gonadal hormones shape sex differences in hepatocyte gene expression",
-      "objectId": "kix.e504rmxpb8xn",
+      "objectId": "kix.2bldf7ce1tg8",
       "png": "FCGL_Fig2.png",
       "png_px": [
-        2460,
-        3135
+        2487,
+        3129
       ],
-      "png_sha256": "a69840146a1c0ebd1ca181f10f21f242387dff0fe04dc7727ac4b417259a5d3d",
-      "pushed_at": "2026-12-28T01:08:23+01:00",
-      "pushed_revision": "AIABs58a1ohmEkScHj6gWpAYr527mma9bjYj0Ac-o_vGdBzUXi6RBSIsMhwUW8vG3hm-Fom_lM5qESgg91S4U9l8fqYVmm0BRHWSGgiOBTkv",
+      "png_sha256": "24951ef257c0f638e065fb09bc349ab7ccea6804784fdb975d053babd01df5c1",
+      "pushed_at": "2026-12-28T12:28:02+01:00",
+      "pushed_revision": "AIABs5-Lkpab-iv3-ylAh4lpHMym_LifDCGE_6bkybV0LflXWUy97IVgOKOrRRXaPFwPfF5UALUqDqAWTp2hjhXoIejsvlZn-Kuyc6Hg_jU0",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/uwfzwp6p9226dvjuqt98p/FCGL_Fig2.png?rlkey=olww4x9st0mzcdjml6pqxmg3g&raw=1",
       "width_pt": 451.2756
@@ -40,12 +40,12 @@
       "objectId": "kix.rlmf1ee8pk2a",
       "png": "FCGL_Fig3.png",
       "png_px": [
-        2441,
+        2447,
         1852
       ],
-      "png_sha256": "5dc9b60c38b521a385f30106188873de6d684a0d79c493da9a60f0f9014ece81",
-      "pushed_at": "2026-12-28T01:08:24+01:00",
-      "pushed_revision": "AIABs58a1ohmEkScHj6gWpAYr527mma9bjYj0Ac-o_vGdBzUXi6RBSIsMhwUW8vG3hm-Fom_lM5qESgg91S4U9l8fqYVmm0BRHWSGgiOBTkv",
+      "png_sha256": "b0084adfd92faa0403b44df7853f615161b3fca45ccd5740b6df4bea30deb51c",
+      "pushed_at": "2026-12-28T12:28:03+01:00",
+      "pushed_revision": "AIABs5-Lkpab-iv3-ylAh4lpHMym_LifDCGE_6bkybV0LflXWUy97IVgOKOrRRXaPFwPfF5UALUqDqAWTp2hjhXoIejsvlZn-Kuyc6Hg_jU0",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/6veq4oqf6oq0ahhw7g7kh/FCGL_Fig3.png?rlkey=vmbhi8xssxsuz8pjtc4t23uwi&raw=1",
       "width_pt": 451.2755
@@ -57,11 +57,11 @@
       "png": "FCGL_Fig4.png",
       "png_px": [
         2453,
-        2892
+        2887
       ],
-      "png_sha256": "3dcf47c443ffa13d9b1a3d396fbab2eb49422ec065ef710c04321e1f8e78739e",
-      "pushed_at": "2026-12-28T01:08:25+01:00",
-      "pushed_revision": "AIABs58a1ohmEkScHj6gWpAYr527mma9bjYj0Ac-o_vGdBzUXi6RBSIsMhwUW8vG3hm-Fom_lM5qESgg91S4U9l8fqYVmm0BRHWSGgiOBTkv",
+      "png_sha256": "0ad298573fede5c977680879e7a253bb1d1d4f68f97d4d486da6c10fa6e4718e",
+      "pushed_at": "2026-12-28T12:28:04+01:00",
+      "pushed_revision": "AIABs5-Lkpab-iv3-ylAh4lpHMym_LifDCGE_6bkybV0LflXWUy97IVgOKOrRRXaPFwPfF5UALUqDqAWTp2hjhXoIejsvlZn-Kuyc6Hg_jU0",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/5hbtxfv1iv8gpuztrfhvv/FCGL_Fig4.png?rlkey=sa1ni1b0pgcych9eo3ibftp5t&raw=1",
       "width_pt": 451.2755
@@ -75,9 +75,9 @@
         2515,
         3112
       ],
-      "png_sha256": "da5a7e138975c53bcc5efe20fb96a0c3e69deda41ca77318f9761fbc3bbb34c4",
-      "pushed_at": "2026-12-28T01:08:25+01:00",
-      "pushed_revision": "AIABs58a1ohmEkScHj6gWpAYr527mma9bjYj0Ac-o_vGdBzUXi6RBSIsMhwUW8vG3hm-Fom_lM5qESgg91S4U9l8fqYVmm0BRHWSGgiOBTkv",
+      "png_sha256": "b2bbb4bc6921d77a70bbe94a135e78c946c046386757ae6f065dea92f7926821",
+      "pushed_at": "2026-12-28T12:28:04+01:00",
+      "pushed_revision": "AIABs5-Lkpab-iv3-ylAh4lpHMym_LifDCGE_6bkybV0LflXWUy97IVgOKOrRRXaPFwPfF5UALUqDqAWTp2hjhXoIejsvlZn-Kuyc6Hg_jU0",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/j3xx523yo0r9jm3w352wb/FCGL_Fig5.png?rlkey=orvcw94ahayjxqmc6xw80aicr&raw=1",
       "width_pt": 451.2755
@@ -89,27 +89,27 @@
       "png": "FCGL_Fig6.png",
       "png_px": [
         2455,
-        2486
+        2485
       ],
-      "png_sha256": "2e7372d01b1d13503bf55022dc76d2648ab7e540b978493380ef78cb7117ce78",
-      "pushed_at": "2026-12-28T01:08:26+01:00",
-      "pushed_revision": "AIABs58a1ohmEkScHj6gWpAYr527mma9bjYj0Ac-o_vGdBzUXi6RBSIsMhwUW8vG3hm-Fom_lM5qESgg91S4U9l8fqYVmm0BRHWSGgiOBTkv",
+      "png_sha256": "eb58621a996d1071818596547097c6809c6df2f4634932a9e0f19de0279652c8",
+      "pushed_at": "2026-12-28T12:28:05+01:00",
+      "pushed_revision": "AIABs5-Lkpab-iv3-ylAh4lpHMym_LifDCGE_6bkybV0LflXWUy97IVgOKOrRRXaPFwPfF5UALUqDqAWTp2hjhXoIejsvlZn-Kuyc6Hg_jU0",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/ig1pxjwhkit0at5pt3luc/FCGL_Fig6.png?rlkey=wfwyxfg9whw7oz4zdyattqru9&raw=1",
       "width_pt": 451.2756
     },
     "7": {
-      "height_pt": 567.73,
+      "height_pt": 565.37,
       "legend": "Figure 7: Chronic Western diet remodels lipids and gene expression in a sex-specific manne",
-      "objectId": "kix.7njwppn627i0",
+      "objectId": "kix.msh3l4k3xu6m",
       "png": "FCGL_Fig7.png",
       "png_px": [
         2488,
-        3133
+        3117
       ],
-      "png_sha256": "d4399ed7983ad4f1bee7868070d2d71c909aaa15889daa63e1feb0f451ff09c8",
-      "pushed_at": "2026-12-28T01:08:26+01:00",
-      "pushed_revision": "AIABs58a1ohmEkScHj6gWpAYr527mma9bjYj0Ac-o_vGdBzUXi6RBSIsMhwUW8vG3hm-Fom_lM5qESgg91S4U9l8fqYVmm0BRHWSGgiOBTkv",
+      "png_sha256": "f46971ac82f9d30c7c8f900d6655b83a534a1aeaac64af092a75241eeba98f90",
+      "pushed_at": "2026-12-28T12:28:06+01:00",
+      "pushed_revision": "AIABs5-Lkpab-iv3-ylAh4lpHMym_LifDCGE_6bkybV0LflXWUy97IVgOKOrRRXaPFwPfF5UALUqDqAWTp2hjhXoIejsvlZn-Kuyc6Hg_jU0",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/22rquhlj7rrlxbq95ievt/FCGL_Fig7.png?rlkey=ldornb8i2sq6zrp3iwyjauivc&raw=1",
       "width_pt": 451.2788
