@@ -42,6 +42,9 @@ GONADLESS <- "grey62"   # the gonadectomised males: the gonadal colour is what t
 AGE_GENES <- c("Cers6", "Elovl1", "Scd1", "Sgms1")
 AGE_FDR <- 0.05
 
+AGE_SOURCE_DIR <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry",
+  "in_vitro_validation/enzyme_knockdown/source_data")
+
 AGE_W <- 142          # pt, the page this panel is drawn on
 AGE_COLUMN_GAP_PT <- 6   # pt between one gene's column and the next
 AGE_H <- 199          # pt, Figure 3B's height, so the top row's three pages end together
@@ -211,9 +214,13 @@ age_run <- function(args = commandArgs(TRUE)) {
   plot <- age_plot(points, q)
   manuscript_panel_graphics(plot, file.path(output, "Figure3C"),
     msp_page_mm(AGE_W), msp_page_mm(AGE_H))
+  ## The source data does NOT go beside the panel: every other panel's values live under
+  ## results/current, and a CSV in the panel shelf is read as a canonical panel of its own.
+  source_dir <- if (length(args)) output else AGE_SOURCE_DIR
+  dir.create(source_dir, recursive = TRUE, showWarnings = FALSE)
   utils::write.csv(merge(points, q[c("gene", "contrast", "q", "t")],
       by = c("gene", "contrast"), all.x = TRUE),
-    file.path(output, "Figure3C_source_data.csv"), row.names = FALSE)
+    file.path(source_dir, "Figure3C_source_data.csv"), row.names = FALSE)
   message(sprintf("Figure3C  %d x %d pt", AGE_W, AGE_H))
 }
 

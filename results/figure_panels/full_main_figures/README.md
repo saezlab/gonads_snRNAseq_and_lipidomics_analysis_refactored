@@ -17,11 +17,11 @@ python3 scripts/reports/assemble_main_figures.py
 | Figure | Panels | Connector page | Page (pt) |
 | --- | --- | --- | --- |
 | [Figure 1](Figure1.pdf) | ABCDEFGHIJ | yes | 612 × 792 |
-| [Figure 2](Figure2.pdf) | ABCDEFGHIJK | yes | 612 × 792 |
-| [Figure 3](Figure3.pdf) | ABCDEF | — | 612 × 792 |
+| [Figure 2](Figure2.pdf) | ABCDEFGHIJ | yes | 612 × 792 |
+| [Figure 3](Figure3.pdf) | ABCDEFG | — | 612 × 792 |
 | [Figure 4](Figure4.pdf) | ABCDEFGHIJKL | yes | 612 × 792 |
 | [Figure 5](Figure5.pdf) | ABCDEFGHI | yes | 612 × 792 |
-| [Figure 6](Figure6.pdf) | ACBDEFGHIJ | — | 612 × 792 |
+| [Figure 6](Figure6.pdf) | ACBDEFGHI | — | 612 × 792 |
 | [Figure 7](Figure7.pdf) | ABCDEFGHIJKLM | — | 612 × 792 |
 
 ## Panels the artwork does not link yet
@@ -32,7 +32,7 @@ the assembly below is already the repository's version.
 | Panel | Top left (pt) | Size (pt) |
 | --- | --- | --- |
 | 2G | 256.6, 375.0 | 334.2 × 176.3 |
-| 4D | 34.0, 232.0 | 157.0 × 92.0 |
+| 4D | 34.0, 237.1 | 157.0 × 92.0 |
 
 ## Links the artwork does not place at 100%
 
@@ -40,7 +40,8 @@ Placed here at 100%: the script has to
 draw the panel at the slot size, because scaling at placement shrinks the type below 7 pt.
 Until each script is changed, the panel on this page is its own size, not the artwork's.
 
-None: every link is at 100% since 25 December 2026, when 1J, 2I, 2J, 3F and 5G were redrawn at
+None: every link is at 100% since 25 December 2026, when 1J, 2I, the gene-agreement cloud (2J then,
+Figure S6F now), 3F and 5G were redrawn at
 their slot sizes. A row appearing here again means a panel's script no longer draws it at the size
 the artwork gives it, and its type will not print at the size the script sets.
 

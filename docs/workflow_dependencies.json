@@ -5871,6 +5871,66 @@
       ]
     },
     {
+      "id": "arm_gene_expression_panel",
+      "name": "Figure 3C: hepatocyte expression of the four knockdown-arm enzymes",
+      "entrypoints": [
+        "scripts/reports/arm_gene_expression_panel.R"
+      ],
+      "plan": "docs/workflow_plans/figure_3_sphingolipid_chain_length.md",
+      "purpose": "Draw the four arm genes' hepatocyte expression in the two gonadal designs the figure rests on: Four Core Genotypes ovaries against testes above, the gonadectomy cohort's males sham against gonadectomised below. Not restricted to the a priori 97-enzyme panel, which lacks Sgms1, so all four arms can be shown without changing the panel's definition.",
+      "status": "Plot-only entry for the revised Figure 3",
+      "inputs": [
+        {
+          "name": "Counts-only FCG and GDX cell-type pseudobulks",
+          "paths": [
+            "data/RNA/cell_type_counts/fcg_cell_types/",
+            "data/RNA/cell_type_counts/gdx_cell_types/"
+          ],
+          "producer": "curated",
+          "mode": "plot-only",
+          "role": "Raw hepatocyte counts read with ctc_read(), for the same edgeR filterByExpr, TMM and voom the panel's fits are built on: 43 FCG mice and the gonadectomy cohort's 11 males",
+          "availability_note": "Shipped in Git."
+        },
+        {
+          "name": "Enzyme list and figure-script Table S15 reference",
+          "paths": [
+            "data/RNA/enzyme_panel/enzyme_panel_97_list.csv"
+          ],
+          "producer": "curated",
+          "mode": "plot-only",
+          "role": "Read through ep_fits() from Workflow 26, whose limma-voom fits over all 13,827 expressed genes supply the BH q-values the asterisks use",
+          "availability_note": "Shipped in Git."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "One Figure 3 panel page and the values it draws",
+          "paths": [
+            "results/figure_panels/Figure3/Figure3C.pdf",
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3C_source_data.csv"
+          ],
+          "mode": "plot-only"
+        }
+      ],
+      "calls": [],
+      "validation": "Every group is drawn as its mice with a mean rule, never as a bar. Significance is a single asterisk at BH q < 0.05 over the whole expressed transcriptome; the q-values go into the source data rather than onto the panel face, which at this column width would not hold them at the 7 pt type floor.",
+      "overwrite": "Writes Figure3C.pdf to the panel shelf and Figure3C_source_data.csv under results/current; pass --output=DIRECTORY to draw both into a scratch directory instead.",
+      "commands": [
+        {
+          "command": "Rscript scripts/reports/arm_gene_expression_panel.R --output=results/runs/figure3_panels",
+          "effect": "Draw the panel into a scratch directory"
+        }
+      ],
+      "notes": [
+        "The arm ordered against Elovl3 depletes Elovl1 and is reported, here as everywhere in Figure 3, as an Elovl1 knockdown."
+      ],
+      "evidence": [
+        "scripts/reports/arm_gene_expression_panel.R",
+        "scripts/reports/manuscript_panel_io.R",
+        "scripts/core/cell_type_counts.R"
+      ]
+    },
+    {
       "id": "enzyme_knockdown_design_schematic",
       "name": "Figure 3D: primary hepatocyte siRNA transfection design",
       "entrypoints": [

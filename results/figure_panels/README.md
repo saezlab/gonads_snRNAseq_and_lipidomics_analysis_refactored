@@ -47,10 +47,11 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [2J](../current_panels.md#fig2j) | [PDF](Figure2/Figure2J.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [3A](../current_panels.md#fig3a) | [PDF](Figure3/Figure3A.pdf) | [sphingolipid_chain_length_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-sphingolipid_chain_length_panels) |
 | [3B](../current_panels.md#fig3b) | [PDF](Figure3/Figure3B.pdf) | [sphingolipid_chain_length_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-sphingolipid_chain_length_panels) |
-| [3C](../current_panels.md#fig3c) | [PDF](Figure3/Figure3C.pdf) | [enzyme_knockdown_design_schematic](../../docs/WORKFLOW_REFERENCE.md#workflow-enzyme_knockdown_design_schematic) |
-| [3D](../current_panels.md#fig3d) | [PDF](Figure3/Figure3D.pdf) | [enzyme_knockdown_arm_grid](../../docs/WORKFLOW_REFERENCE.md#workflow-enzyme_knockdown_arm_grid) |
+| [3C](../current_panels.md#fig3c) | [PDF](Figure3/Figure3C.pdf) | [arm_gene_expression_panel](../../docs/WORKFLOW_REFERENCE.md#workflow-arm_gene_expression_panel) |
+| [3D](../current_panels.md#fig3d) | [PDF](Figure3/Figure3D.pdf) | [enzyme_knockdown_design_schematic](../../docs/WORKFLOW_REFERENCE.md#workflow-enzyme_knockdown_design_schematic) |
 | [3E](../current_panels.md#fig3e) | [PDF](Figure3/Figure3E.pdf) | [enzyme_knockdown_arm_grid](../../docs/WORKFLOW_REFERENCE.md#workflow-enzyme_knockdown_arm_grid) |
 | [3F](../current_panels.md#fig3f) | [PDF](Figure3/Figure3F.pdf) | [enzyme_knockdown_arm_grid](../../docs/WORKFLOW_REFERENCE.md#workflow-enzyme_knockdown_arm_grid) |
+| [3G](../current_panels.md#fig3g) | [PDF](Figure3/Figure3G.pdf) | [enzyme_knockdown_arm_grid](../../docs/WORKFLOW_REFERENCE.md#workflow-enzyme_knockdown_arm_grid) |
 | [4A](../current_panels.md#fig4a) | [PDF](Figure4/Figure4A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [4B](../current_panels.md#fig4b) | [PDF](Figure4/Figure4B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [4C](../current_panels.md#fig4c) | [PDF](Figure4/Figure4C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
