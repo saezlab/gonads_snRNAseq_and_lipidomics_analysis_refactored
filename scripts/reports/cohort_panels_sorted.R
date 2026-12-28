@@ -319,7 +319,7 @@ fig5hi_zonation_panel <- function(path, panel) {
     ggplot2::scale_x_discrete(labels = key) +
     ggplot2::scale_y_continuous(labels = minus) +
     ggplot2::scale_colour_manual(values = colours) +
-    ggplot2::labs(x = NULL, y = "**Abundance** in sorted<br>hepatocytes (log2, TIC)") + theme
+    ggplot2::labs(x = NULL, y = "Abundance in sorted<br>hepatocytes (log2, TIC)") + theme
   message(sprintf("Figure %s zonation plot: %s sex x zone p = %.3g (exact %.3g)", panel, stats$lipid,
     stats$interaction_p, stats$interaction_exact_p))
   msp_panel(plot, list(zonation_points = points, zonation_stats = stats),
