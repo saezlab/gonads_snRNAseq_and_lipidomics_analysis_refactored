@@ -407,7 +407,7 @@ gls_panel_classes <- function(classes, class_order, width = GLS_CLASSES_PAGE[["w
   key_text <- data.frame(x = centre_x + (key[["triangle"]] + key[["space"]] - key_left) / cell[1L],
     y = c(y_at("higher"), y_at("lower")), label = key_words)
   stopifnot("The two rows of Figure 7L's key no longer start on one left edge" =
-      diff(range(key_marks$x)) < 1e-9 && diff(range(key_text$x)) < 1e-9,
+      diff(range(tapply(key_marks$x, key_marks$id, mean))) < 1e-9 && diff(range(key_text$x)) < 1e-9,
     "A row of Figure 7L's key runs outside the key column" =
       max(key_group) <= key_width + 1e-9)
   key_lines <- data.frame(x = centre_x, y = vapply(c("title", "title2", "high", "low"), y_at, 0),
