@@ -137,7 +137,7 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
   # 27f13731 the same way. No geometry moves; only the page's fill goes.
   save(maldi_scatter(expt4, label(sum(!expt4$flagged), "Experiment 4: 3 mice per sex"), MALDI_FIG4$expt4_id, main_figure = TRUE), "Figure5G", 62, 62,
     list(points = expt4[!expt4$flagged, c("id", "mz", "zonation_log2fc_combined", "sex_log2fc_combined", "category")],
-      counts = summary[1, ]))
+      counts = summary[1, ]), bg = "transparent")
   # maldi_whole_section_zones, S16A and S16B are pixel images of the tracked Experiment 2 pixel table
   # (data/maldi_msi/expt2/pixels.csv.gz). Their source data give the plotted
   # pixel counts per zone and the per-section display limits, with the pixel

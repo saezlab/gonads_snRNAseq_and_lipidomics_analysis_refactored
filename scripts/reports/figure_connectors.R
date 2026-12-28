@@ -429,6 +429,25 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
       row_heading$baseline - .716 * 12 > 0,
     "Figure 5 no longer names the assay of every row it draws" =
       setequal(c(heading$label, row_heading$label), c("SPATIAL LIPIDOMICS", "SCI-RNA-SEQ")))
+  # THE SAME CHECK FIGURE 1 HAS, extended to Figure 5 on 28 December 2026, because Figure 5 had the
+  # same fault and nobody was looking: the L's bottom rule at 745.66 pt sits inside Figure 5G's page
+  # (571.024 to 746.02) and 5G's opaque white page painted it out, which is exactly what James saw
+  # ("5G: the box is cropped below the plot"). 5G's page is transparent now (24_maldi_msi.R), so it
+  # is exempt by name as Figure 1D is; every other panel of the figure must keep clear of the rules.
+  # The ring and the Xenium box are sampled on a fine grid, as Figure 1's brackets are.
+  edge <- function(x0, y0, x1, y1) {
+    n <- max(2L, ceiling(max(abs(x1 - x0), abs(y1 - y0))))
+    data.frame(x = seq(x0, x1, length.out = n), y = seq(y0, y1, length.out = n))
+  }
+  closed_x <- c(ring_x, ring_x[1L]); closed_y <- c(ring_y, ring_y[1L])
+  box_x <- boxes[xenium, c("left", "right", "right", "left", "left")]
+  box_y <- boxes[xenium, c("top", "top", "bottom", "bottom", "top")]
+  ink <- do.call(rbind, c(
+    lapply(seq_len(length(closed_x) - 1L), function(i)
+      edge(closed_x[i], closed_y[i], closed_x[i + 1L], closed_y[i + 1L])),
+    lapply(1:4, function(i)
+      edge(box_x[[i]], box_y[[i]], box_x[[i + 1L]], box_y[[i + 1L]]))))
+  connector_assert_not_painted_over(ink, figure = 5L, exempt = c("5D", "5D_images", "5G"))
   rect <- ggplot2::annotate("rect", xmin = boxes$left[xenium], xmax = boxes$right[xenium],
     ymin = boxes$top[xenium], ymax = boxes$bottom[xenium], fill = NA, colour = "black",
     linewidth = msp_linewidth(.2), linejoin = "mitre")

@@ -294,7 +294,16 @@ maldi_scatter <- function(table, title_n, label_ids, main_figure = FALSE) {
       ggplot2::scale_y_continuous(breaks = seq(-1.5, 1.5, .75), labels = msp_sparse_labels(c(-1.5, 0, 1.5))))) +
     ggplot2::labs(x = msp_axis_title("Zonation", "bias (logFC)"), y = msp_axis_title("Sex", "bias (logFC)"),
       title = if (!main_figure) title_n) +
-    msp_theme() + ggplot2::theme(plot.title = ggplot2::element_text(size = 7, hjust = .5))
+    msp_theme() + ggplot2::theme(plot.title = ggplot2::element_text(size = 7, hjust = .5)) +
+    # THE MAIN-FIGURE PANEL'S PAGE IS SEE-THROUGH (James, 28 December 2026: "5G: the box is cropped
+    # below the plot... sending the plot to the back or using a transparent background should fix
+    # it"). The outer L of connectors_4() has its bottom rule at 745.66 pt and Figure 5G's page runs
+    # 571.024 to 746.02, so the rule falls inside the page and an opaque page paints it out.
+    # theme_classic() fills plot.background white over the WHOLE page and strokes its border white
+    # too, so a transparent save device is not enough on its own: the plot background has to go as
+    # well. Exactly the cure Figure 1D was given in 27f13731, and for the same reason.
+    # panel.background is untouched, so the data region looks as it did.
+    (if (main_figure) ggplot2::theme(plot.background = ggplot2::element_blank()))
 }
 
 maldi_per_mouse_panel <- function(stats4, samples) {
