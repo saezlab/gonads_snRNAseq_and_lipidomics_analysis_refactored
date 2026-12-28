@@ -124,11 +124,17 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
     c("id", "mz", "log2fc_pericentral_vs_periportal_female", "log2fc_pericentral_vs_periportal_male", "pval_interaction")],
     "tables/S15D_interaction_statistics_leiden.csv")
 
-  save <- function(plot, name, width, height, data = list()) {
-    manuscript_panel_graphics(plot, file.path(output, "panels", name), width, height)
+  save <- function(plot, name, width, height, data = list(), bg = "white") {
+    manuscript_panel_graphics(plot, file.path(output, "panels", name), width, height, bg)
     for (key in names(data)) write(data[[key]], file.path("source_data", paste0(name, "_", key, ".csv")))
   }
   label <- function(n, experiment) sprintf("%s, %d ions", experiment, n)
+  # FIGURE 5G IS DRAWN ON A TRANSPARENT PAGE (James, 28 December 2026: "5G: the box is cropped below
+  # the plot... sending the plot to the back or using a transparent background should fix it"). The
+  # outer L of connectors_4() has its bottom rule at 738.662 + 7 pt of pad = 745.66 pt, and this
+  # panel's page runs 571.024 to 746.02 pt, so the rule falls INSIDE the page rectangle and an opaque
+  # white page paints over it. Identical to Figure 1D hiding Figure 1's class brackets, fixed in
+  # 27f13731 the same way. No geometry moves; only the page's fill goes.
   save(maldi_scatter(expt4, label(sum(!expt4$flagged), "Experiment 4: 3 mice per sex"), MALDI_FIG4$expt4_id, main_figure = TRUE), "Figure5G", 62, 62,
     list(points = expt4[!expt4$flagged, c("id", "mz", "zonation_log2fc_combined", "sex_log2fc_combined", "category")],
       counts = summary[1, ]))
