@@ -207,6 +207,8 @@ if (sys.nframe() == 0L) {
   utils::write.csv(rows[, c("gene", "contrast", "sex", "fit", "n_mice", "logFC", "t",
     "P.Value", "adj.P.Val", "sign_test_p")],
     file.path(PTS2_SOURCE_DIR, "FigureS2E_pts2_contrasts.csv"), row.names = FALSE)
-  manuscript_panel_graphics(pts2_panel(rows), file.path(PTS2_PANEL_DIR, "FigureS2E"), 120, 76)
+  # 96 mm wide so the panel shares the bottom row of the assembled Figure S2 with S2D (101 mm)
+  # inside the assembler's 197.9 mm of panel, at 100% scale: every type size here is as drawn.
+  manuscript_panel_graphics(pts2_panel(rows), file.path(PTS2_PANEL_DIR, "FigureS2E"), 96, 104)
   message("Wrote ", file.path(PTS2_PANEL_DIR, "FigureS2E.pdf"), ".")
 }

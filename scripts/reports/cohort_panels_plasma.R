@@ -577,14 +577,17 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
   if ("S2D" %in% panels) {
     sex <- plasma_scatter_data(matched, "sex", supplementary = TRUE)
     meno <- plasma_scatter_data(matched, "meno", supplementary = TRUE)
+    # The panel stands in a row with Figure S2E, so it is drawn narrow and tall rather than wide:
+    # the two scatters sit side by side above the class bars instead of stacked beside them.
+    # One supplementary figure has to fit one page of the manuscript Doc (28 December 2026).
     scatters <- patchwork::wrap_plots(plasma_scatter_plot(sex, palette, TRUE),
-      plasma_scatter_plot(meno, palette, TRUE), ncol = 1)
-    plot <- patchwork::wrap_plots(scatters, classes$plot, nrow = 1, widths = c(46, 92))
+      plasma_scatter_plot(meno, palette, TRUE), nrow = 1)
+    plot <- patchwork::wrap_plots(scatters, classes$plot, ncol = 1, heights = c(44, 88))
     audit <- cbind(fcg$audit, data.frame(beyene_measures = nrow(human), harmonized_measures = sum(!is.na(human$lipid)),
       matched_beyene_measures = sum(matched$n_beyene), matched_fcg_features = sum(matched$n_fcg_features)))
     result$panels[["S2D"]] <- msp_panel(plot, c(list(points = rbind(sex$points, meno$points),
       statistics = rbind(sex$statistics, meno$statistics)), classes$data,
-      list(fcg_roster = fcg$roster, match_audit = audit)), 139, 102)
+      list(fcg_roster = fcg$roster, match_audit = audit)), 101, 134)
   }
   result
 }

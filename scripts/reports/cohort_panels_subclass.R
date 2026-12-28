@@ -55,10 +55,12 @@ SUBCLASS_COHORT_GREY <- c(FCG = "black", `B6 38 wk` = "grey25", `CF453 SD` = "gr
   `Cyp2c38 controls` = "grey58", AusDiab = "black")
 
 # Panel geometry, in millimetres, chosen against the page the assembler builds. Figure S2's text
-# block is 612 - 2 x 6 mm = 577.98 pt wide and the two panels replaced four that stood two to a row
-# at 246 x 110 pt. 139 mm is 394 pt, so each takes a row of its own, as the old pairs did.
-SUBCLASS_WIDTH <- c(S2B = 139, S2C = 139)
-SUBCLASS_HEIGHT <- c(S2B = 44, S2C = 45)
+# block is 612 - 2 x 6 mm = 577.98 pt wide. The two panels stood a row each at 139 mm until
+# 28 December 2026; they now share one row, which leaves 197.9 mm of panel once the 17.01 pt
+# column gap is taken off, so the two widths sum to 196 mm and Figure S2 fits one page of the
+# manuscript Doc. S2B keeps the larger share: its three columns carry the wider strip headings.
+SUBCLASS_WIDTH <- c(S2B = 108, S2C = 88)
+SUBCLASS_HEIGHT <- c(S2B = 58, S2C = 54)
 
 # Axis room, asserted against the data so a rerun that moves a point off its axis fails loudly
 # rather than drawing over the frame.
@@ -97,9 +99,12 @@ subclass_ether_decomposition <- function(mouse, human_species, palette) {
   human_species$row <- factor(row_of(human_species$headgroup, human_species$form), levels = levels_row)
   stopifnot(!anyNA(mouse$row), !anyNA(human_species$row))
 
-  contrasts <- c(fcg_log2FC = "Mouse liver\nmale / female\n(all features)",
-    human_sex_log2 = "Human plasma\nmale / female\n(matched species)",
-    human_meno_log2 = "Human females\nafter / before\nmenopause")
+  # Each strip line is kept under the width of one facet column: the panel shares a row of the
+  # assembled supplementary page with Figure S2C (28 December 2026), so it is drawn at 108 mm
+  # rather than 139 and the longest heading needs one more break. The wording is unchanged.
+  contrasts <- c(fcg_log2FC = "Mouse liver\nmale /\nfemale\n(all features)",
+    human_sex_log2 = "Human\nplasma\nmale /\nfemale\n(matched\nspecies)",
+    human_meno_log2 = "Human\nfemales\nafter /\nbefore\nmenopause")
   long <- rbind(
     data.frame(row = mouse$row, value = mouse$value, contrast = "fcg_log2FC"),
     data.frame(row = human_species$row, value = human_species$human_sex_log2, contrast = "human_sex_log2"),
@@ -300,10 +305,11 @@ subclass_panel_s2c <- function(cohorts, human) {
     nlevels(droplevels(slopes$row)), " rows; AusDiab has no row for ",
     paste(setdiff(SUBCLASS_SLOPE_ROWS, as.character(ausdiab$row)), collapse = ", "), ".")
 
-  labels <- c(`per 2 carbons|Mouse liver cohorts` = "Chain length\nmouse, per 2 carbons",
-    `per double bond|Mouse liver cohorts` = "Double bonds\nmouse, per bond",
-    `per 2 carbons|AusDiab` = "Chain length\nAusDiab, per 2 carbons",
-    `per double bond|AusDiab` = "Double bonds\nAusDiab, per bond")
+  # Broken over more lines than the two the 139 mm panel used; see the note in Figure S2B.
+  labels <- c(`per 2 carbons|Mouse liver cohorts` = "Chain\nlength\nmouse, per\n2 carbons",
+    `per double bond|Mouse liver cohorts` = "Double\nbonds\nmouse,\nper bond",
+    `per 2 carbons|AusDiab` = "Chain\nlength\nAusDiab,\nper 2\ncarbons",
+    `per double bond|AusDiab` = "Double\nbonds\nAusDiab,\nper bond")
   # AusDiab is named by its own two strips and drawn as an open diamond, so it is left out of the
   # word key: FCG and it would otherwise be the same black word.
   key_names <- SUBCLASS_SLOPE_COHORTS
