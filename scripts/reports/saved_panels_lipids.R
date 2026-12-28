@@ -117,18 +117,28 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
       ggplot2::theme(strip.background = ggplot2::element_blank())
     return(msp_panel(p, list(points = d, correlation = s, display_trend = line), 98, 66))
   }
-  # Figure 1C, as figure_1.R draws it. The six labelled lipids are placed by msp_place_labels(), so
-  # that no label or leader touches a point, another label or the panel edge; the leader directions
-  # keep the ovary labels in the upper half and the testis labels in the lower half, which is what
-  # stops the two colours reaching across each other. The r value sits in
-  # the empty top-right corner - the correlation is negative, so no point is there - on its own: with
-  # one series and one line a leader would only cross the white space it was moved into.
+  # Figure 1C, as figure_1.R draws it. 28 December 2026: the y axis is drawn as **sham - GDX**, so
+  # the relationship reads positive (James: "make y axis sham-GDX so that there is a positive
+  # relationship"). The saved statistics keep the GDX - sham sign the analysis computed, so the
+  # negation happens here, after msp_lipid_gdx()'s cor.test assertions above have checked the panel
+  # against them, and nothing upstream changes. Figure S1D is untouched and keeps GDX - sham.
+  # The whole panel is therefore the mirror image of what it was: ylim, the r corner and the label
+  # escape angles are all reflected about y = 0 below, so the layout James approved is preserved.
+  d$gdx_t <- -d$gdx_t
+  line[c("fit", "lwr", "upr")] <- -line[c("fit", "lwr", "upr")]
+  # The six labelled lipids are placed by msp_place_labels(), so that no label or leader touches a
+  # point, another label or the panel edge; the leader directions keep the ovary labels in the lower
+  # half and the testis labels in the upper half, which is what stops the two colours reaching
+  # across each other. The r value sits in the empty bottom-right corner - the correlation is
+  # positive, so no point is there - on its own: with one series and one line a leader would only
+  # cross the white space it was moved into.
   r <- stats::cor(d$fcgl, d$gdx_t)
-  stopifnot(nrow(s) == 1L, abs(r - s$r) < 1e-12, sum(d$labelled) == length(labels),
+  stopifnot(nrow(s) == 1L, "Figure 1C's r is no longer the saved statistic with its sign flipped" =
+      abs(r + s$r) < 1e-12, sum(d$labelled) == length(labels),
     all((d$group[d$labelled] == "Testes") == (d$fcgl[d$labelled] > 0)))
   # The y axis and the corner of the r value are fixed, so the lipids have to stay inside them.
-  stopifnot("A lipid of Figure 1C lies outside its y axis" = all(d$gdx_t > -11 & d$gdx_t < 7.4),
-    "A lipid of Figure 1C lies under the r value" = !any(d$plot_t > 5 & d$gdx_t > 4.3))
+  stopifnot("A lipid of Figure 1C lies outside its y axis" = all(d$gdx_t > -7.4 & d$gdx_t < 11),
+    "A lipid of Figure 1C lies under the r value" = !any(d$plot_t > 5 & d$gdx_t < -4.3))
   marked <- d[d$labelled, ]
   p <- ggplot2::ggplot(d, ggplot2::aes(plot_t, gdx_t)) +
     ggplot2::geom_point(ggplot2::aes(colour = group), size = .75, shape = 16) +
@@ -138,15 +148,17 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
     # printed points rather than through the type rules' own conversion
     ggplot2::geom_line(data = line, ggplot2::aes(fcgl, fit), inherit.aes = FALSE, colour = "black",
       linewidth = msp_linewidth(MSP_AXIS_PT)) +
-    ggplot2::annotate("text", x = 20, y = 7, hjust = 1, vjust = 1, size = 8 / ggplot2::.pt,
+    # Two decimals, as Figures 2D and 3B set theirs, and msp_minus() so a future negative value is
+    # typeset with U+2212 rather than a hyphen.
+    ggplot2::annotate("text", x = 20, y = -7, hjust = 1, vjust = 0, size = 8 / ggplot2::.pt,
       family = manuscript_panel_font, parse = TRUE,
-      label = sprintf("italic(r)~'= %s'", msp_minus(sprintf("%.3f", r)))) +
+      label = sprintf("italic(r)~'= %s'", msp_minus(sprintf("%.2f", r)))) +
     ggplot2::scale_colour_manual(values = GONADAL_COLORS, guide = "none") +
     ggplot2::scale_x_continuous(breaks = c(-20, 0, 20), labels = msp_minus) +
     ggplot2::scale_y_continuous(breaks = c(-6, 0, 6), labels = msp_minus) +
-    ggplot2::coord_cartesian(xlim = c(-20.5, 20.5), ylim = c(-11, 7.4), expand = FALSE, clip = "off") +
+    ggplot2::coord_cartesian(xlim = c(-20.5, 20.5), ylim = c(-7.4, 11), expand = FALSE, clip = "off") +
     ggplot2::labs(x = msp_axis_title("Four Core Genotypes", "gonadal sex bias (t-value)", second_line = TRUE),
-      y = msp_axis_title("Gonadectomy", "gonadal sex bias (t-value)", second_line = TRUE)) +
+      y = msp_axis_title("GDX", "gonadal sex bias (t-value, sham \u2212 GDX)", second_line = TRUE)) +
     ggplot2::theme_classic(base_size = 9, base_family = manuscript_panel_font) +
     ggplot2::theme(
       axis.title.x = ggtext::element_markdown(size = 9, family = manuscript_panel_font,
@@ -162,9 +174,12 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
     width = FIG1C_PAGE_MM[1L] / 25.4, height = FIG1C_PAGE_MM[2L] / 25.4, fontsize = 7.5,
     r_in = .008, pad_in = .008, seg_pad_in = .004,
     seg_pts = data.frame(x = 1e6, y = 1e6),   # leaders may cross points: the cloud is dense
-    angles = lapply(marked$group, function(g) if (g == "Ovaries")
+    # Mirrored about the horizontal with the data on 28 December 2026: the preference order is the
+    # one that was tuned on the GDX - sham panel, reflected, so each label leaves its point in the
+    # same direction relative to the cloud as it did before the flip.
+    angles = lapply(marked$group, function(g) (360 - (if (g == "Ovaries")
       c(seq(25, 115, 5), seq(120, 160, 5), seq(0, 20, 5)) else
-      c(seq(205, 295, 5), seq(300, 340, 5), seq(185, 200, 5))))
+      c(seq(205, 295, 5), seq(300, 340, 5), seq(185, 200, 5)))) %% 360))
   placed$group <- marked$group[match(placed$label, marked$ID)]
   p <- p + ggplot2::geom_segment(data = placed, ggplot2::aes(x = x, y = y, xend = sx, yend = ly,
       colour = group), inherit.aes = FALSE, linewidth = .3) +
@@ -224,10 +239,27 @@ msp_lipid_class_strip <- function(io, paths) {
       # furniture, so it keeps its own weight.
       axis.line = ggplot2::element_line(linewidth = msp_pt_to_linewidth(MSP_AXIS_PT)),
       axis.ticks = ggplot2::element_line(linewidth = msp_pt_to_linewidth(MSP_AXIS_PT), colour = "black"),
+      # theme_classic() paints plot.background white over the WHOLE page and strokes its border in
+      # white as well, so a transparent save device is not enough on its own to let the Figure 1E-1H
+      # class brackets through 1D's right margin: the plot background has to go too. panel.background
+      # stays as it is - it covers only x 92.41-179.0 of the 183 pt page, well clear of the bracket
+      # column at 180.0-182.2 - so the data region looks exactly as it did.
+      plot.background = ggplot2::element_blank(),
       plot.margin = ggplot2::margin(4, 4, 4, 2))
   # Drawn at the size FCGL_Fig1.ai places it, so the 7.4, 7.5 and 9 pt above are printed points.
+  #
+  # TRANSPARENT page, 28 December 2026. assemble_main_figures.py lays the connector page down first
+  # and the panels over it, and 1D's page spans x 225.40-408.40 on the artboard while the four class
+  # brackets of Figure 1E-1H stand at x 405.44-407.60. An opaque white page painted them out from
+  # the day they were drawn. James wants the brackets kept tight to 1D's data ("the idea is to have
+  # them relatively close to the D data points, so keep them tight to D by giving them a transparent
+  # background"), so the page gives way rather than the brackets moving. 1D's own ink ends at 404.56,
+  # so nothing of this panel is behind them, and the brackets are the only connector ink inside its
+  # rectangle. The exported PNG is unaffected: the connector pages are already transparent and the
+  # export flattens onto white.
   msp_panel(msp_reference_lines_under(p), list(points = d, classes = classes),
-    FIG1D_PAGE_MM[1L] * FIG1D_LINK_SCALE, FIG1D_PAGE_MM[2L] * FIG1D_LINK_SCALE)
+    FIG1D_PAGE_MM[1L] * FIG1D_LINK_SCALE, FIG1D_PAGE_MM[2L] * FIG1D_LINK_SCALE,
+    bg = "transparent")
 }
 
 # patchwork draws the wrapper's own plot.margin outside each sub-plot's, and the wrapper takes its

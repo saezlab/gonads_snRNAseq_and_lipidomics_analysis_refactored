@@ -55,6 +55,36 @@ connector_path <- function(x, y, pt = .5) {
 CONNECTOR_DOC_DPI <- 200
 connector_snap_pt <- function(v) (floor(v * CONNECTOR_DOC_DPI / 72) + .5) * 72 / CONNECTOR_DOC_DPI
 
+# PAINTED OVER, 28 December 2026. assemble_main_figures.py merges the connector page first and the
+# panels on top of it ("connectors underneath"), so any connector ink that falls inside the PAGE
+# rectangle of a panel - not its ink, its whole rectangle, blank margins included - is hidden the
+# moment that panel's background is opaque. Figure 1's four class brackets were lost this way from
+# the day they were drawn: the spine at x 407.58 is 0.8 pt inside Figure 1D's page, which ends at
+# 408.40, and 1D's blank right margin painted the column out. The cure was to give 1D a transparent
+# page (saved_panels_lipids.R), and this is the check that would have caught it.
+#
+# A panel may be exempted BY NAME, and 1D is: its bracket column is deliberately inside 1D's page
+# and shows through it. An exemption that has to be written down is what makes the next instance of
+# this visible rather than silent.
+connector_assert_not_painted_over <- function(ink, figure, exempt = character(),
+                                              layout = "results/figure_panels/main_figure_layout.csv") {
+  if (!file.exists(layout)) return(invisible(NULL))
+  rows <- utils::read.csv(layout, stringsAsFactors = FALSE)
+  rows <- rows[rows$figure == figure & rows$kind != "connectors", ]
+  rows$panel <- sub("^Fig", "", rows$reference)
+  rows <- rows[!rows$panel %in% paste0(figure, exempt) & !rows$panel %in% exempt, ]
+  hidden <- vapply(seq_len(nrow(rows)), function(i) {
+    r <- rows[i, ]
+    any(ink$x > r$left_pt & ink$x < r$left_pt + r$width_pt &
+      ink$y > r$top_pt & ink$y < r$top_pt + r$height_pt)
+  }, logical(1L))
+  if (any(hidden)) stop("Connector ink of Figure ", figure, " falls inside the page of ",
+    paste(rows$reference[hidden], collapse = ", "),
+    ", which the assembler draws over it; move the connector, give that panel a transparent page, ",
+    "or exempt it by name here.", call. = FALSE)
+  invisible(NULL)
+}
+
 ## ---- Figure 1 ----------------------------------------------------------------
 
 FIG1D_AT <- c(left = 225.40, top = 19.69)              # the link of Figure 1D on the artboard
@@ -167,6 +197,33 @@ connectors_1 <- function(io, paths) {
     list(ggplot2::annotate("rect", xmin = frame_left, xmax = frame_right,
       ymin = frame_top, ymax = frame_bottom, fill = NA, colour = "black",
       linewidth = msp_linewidth(.2), linejoin = "mitre")))
+  # Every segment above, sampled densely enough that a segment crossing a panel's page cannot slip
+  # between two samples: the narrowest panel of Figure 1 is 109 pt wide, and no sample is more than
+  # a point from the next.
+  #
+  # Two panels are exempt, and a panel qualifies ONLY when its saved page is transparent, so that
+  # connector ink under it still reaches the reader. 1D: given a transparent page on 28 December
+  # 2026 precisely so the four class brackets show through its right margin. 1A: its page carries no
+  # background fill at all (checked in Figure1A.pdf - the content stream opens straight on the
+  # schematic's rectangles), and the two column connectors start 2.56 pt inside its lower edge at
+  # y 144.704, at the schematic's own ink; both are visible in the assembled figure from y 145.5
+  # down. Any other panel named here would be hiding ink, which is the bug this check exists for.
+  segment <- function(x, y) {
+    n <- max(2L, ceiling(max(abs(diff(x)), abs(diff(y)))))
+    data.frame(x = stats::approx(seq_along(x), x, n = n * length(x))$y,
+      y = stats::approx(seq_along(y), y, n = n * length(y))$y)
+  }
+  ink <- do.call(rbind, c(
+    lapply(seq_len(nrow(FIG1_COLUMNS)), function(i)
+      segment(c(FIG1_COLUMNS$x[i], FIG1_COLUMNS$xend[i]), c(FIG1_COLUMNS$y[i], FIG1_COLUMNS$yend[i]))),
+    lapply(seq_len(nrow(d)), function(i) segment(c(bracket_arm, bracket_x, bracket_x, bracket_arm),
+      c(d$bracket_top[i], d$bracket_top[i], d$bracket_bottom[i], d$bracket_bottom[i]))),
+    lapply(seq_len(nrow(d)), function(i) segment(c(bracket_x, bus_x, bus_x, frame_left),
+      c(d$row[i], d$row[i], d$entry[i], d$entry[i]))),
+    lapply(seq_along(frame_top), function(i) segment(
+      c(frame_left, frame_right, frame_right, frame_left, frame_left),
+      c(frame_top[i], frame_top[i], frame_bottom[i], frame_bottom[i], frame_top[i])))))
+  connector_assert_not_painted_over(ink, figure = 1L, exempt = c("1A", "1D"))
   msp_artboard_panel(layers, list(brackets = d), CONNECTOR_PAGE, bg = "transparent")
 }
 

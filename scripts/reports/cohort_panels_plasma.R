@@ -174,8 +174,16 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # The column titles name the comparison rather than the jargon. The order is kept as
   # after / before, because the value plotted is log2(post / pre) and the two columns beside it
   # are ratios; writing "before / after" would invert what the points mean.
+  #
+  # ROTATED, 28 December 2026 (James, for the matching request on Figure 7L: "rotate column labels
+  # 90 degrees to the left"). Turned a quarter turn to the left the titles read bottom to top, and
+  # the strip's depth is then the length of the LONGEST LINE rather than the number of lines. The
+  # menopause title's second line, "after / before menopause", is 88 pt long and would have taken
+  # 88 pt out of a 208 pt page on its own, so it is broken into three short lines instead: every
+  # title now has a longest line of about 13 characters and the strip costs about 55 pt, which the
+  # row pitch below is re-measured against.
   contrasts <- c(fcg_log2FC = "Mouse liver\nmale / female", human_sex_log2 = "Human plasma\nmale / female",
-    human_meno_log2 = "Human females\nafter / before menopause")
+    human_meno_log2 = "Human females\nafter / before\nmenopause")
   # Rows run from the most female-biased class in mouse liver (top) to the most male-biased (bottom). A
   # discrete y axis fills from the bottom, hence decreasing = TRUE.
   #
@@ -447,14 +455,22 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     ticks[[column]]$labels
   }
 
-  # Spread. The fourteen class rows print 10.77 pt apart on the 208 pt page and a size 1.1 point is
+  # Spread. The fourteen class rows print 8.05 pt apart on the 208 pt page and a size 1.1 point is
   # drawn 3.36 pt across, both measured on the rendered panel. A tint band is exactly one row deep,
-  # so the jitter has to keep every point inside its own row: at a quarter of a row the points of a
-  # class occupy 8.75 pt of the 10.77, leaving a point of clear paper above and below. The dense
-  # classes - PC with 58 species, PE with 47 - hid a twentieth of their ink under their own points
-  # at a fifth of a row.
-  jitter_rows <- .25
-  row_pitch_pt <- 10.77
+  # so the jitter has to keep every point inside its own row.
+  #
+  # RE-MEASURED 28 December 2026, when the column titles were turned a quarter turn to the left.
+  # Rotated, the strip is as deep as the longest LINE of a title rather than as deep as two lines of
+  # type: it went from 18.4 pt to 55.1 pt, and the fourteen rows lost that height between them -
+  # the pitch was 10.77 pt and is now 8.05 (measured as the depth of the three-row Cer/HexCer/SM
+  # tint band, 24.12 pt, and of the four-row LPE/PE/PI/TG band, 32.40 pt). A quarter of a row no
+  # longer fits: 2 x .25 x 8.05 + 3.36 + 1.5 = 8.89 pt against an 8.05 pt row. The jitter therefore
+  # drops to .18 of a row, which puts the points of a class in 6.26 pt of the 8.05 and keeps the
+  # point of clear paper above and below that the band needs. The dense classes - PC with 59
+  # species, PE with 47 - overlap more than they did; that is the cost of the rotation, not a
+  # separate choice, and it is the reason to look at the panel before keeping it.
+  jitter_rows <- .18
+  row_pitch_pt <- 8.05
   point_pt <- 3.36
   stopifnot("Figure 1J's jittered points reach outside their own class row" =
     2 * jitter_rows * row_pitch_pt + point_pt + 1.5 < row_pitch_pt)
@@ -474,11 +490,16 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     # rather than left to the save-time clamp.
     # The defining word of the axis is bold, as the first-submission axis titles set theirs.
     ggplot2::labs(x = msp_axis_title("Species", "log2 ratio"), y = NULL) + msp_theme(9) +
-    # The menopause column is the widest so that its title fits on two lines and stands clear of the
-    # middle one while staying centred over its own axis.
+    # The menopause column is the widest so that its title stands clear of the middle one while
+    # staying centred over its own axis.
+    #
+    # The column titles are turned a quarter turn to the LEFT, so each reads bottom to top, and
+    # hjust = 0 sets them from the foot of the strip upward: the start of each title sits against
+    # the top of its own column rather than floating in the middle of a strip sized by the longest
+    # of the three. vjust = .5 keeps each centred over its own axis.
     ggplot2::theme(axis.text = ggplot2::element_text(size = 7), axis.text.y = ggtext::element_markdown(size = 7),
       strip.background = ggplot2::element_blank(), strip.clip = "off",
-      strip.text = ggplot2::element_text(size = 7.5, lineheight = .95),
+      strip.text = ggplot2::element_text(size = 7.5, lineheight = .95, angle = 90, hjust = 0, vjust = .5),
       panel.widths = grid::unit(column_ratio, "null"), panel.spacing.x = grid::unit(1.4, "mm"),
       plot.margin = ggplot2::margin(2, 2, 2, 1, "mm"))
   msp_panel(plot, list(species = species, class_means = means, class_tests = class_tests),
