@@ -45,7 +45,7 @@
 #    coefficient and each within-sex coefficient across all edges; and the share
 #    of edges whose within-sex coefficient lies within +/- 0.2 of zero.
 #
-# 5. (c) The ULM validation scores of Figures 4G and 5G recomputed against the
+# 5. (c) The ULM validation scores of Figures 4G and 6F recomputed against the
 #    female, male and partial networks, using the repository's own matched-lipid
 #    function so that the only thing that changes is the weight vector. All five
 #    round-2 arms are reported, not only the two the figures show.

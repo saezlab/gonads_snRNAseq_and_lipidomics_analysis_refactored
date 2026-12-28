@@ -167,7 +167,7 @@ sirna_matched_ulm <- function(inputs, genes) {
   fig3fg_check_inputs(round2, global, april, "Table S19")
   matched <- allround_concordance(t_tables, global, zonal, gene_context, genes)
 
-  # The two genes Figures 4G and 5G plot must come out at the saved panel values.
+  # The two genes Figures 4G and 6F plot must come out at the saved panel values.
   figure <- cohort_csv(inputs[["fig3fg"]])
   msp_require(figure, c("gene", "n_matched_lipids", "ULM_score", "nominal_ULM_p"), "gene")
   shared <- match(paste("2025-04-23", figure$gene), paste(matched$round, matched$gene))
@@ -261,7 +261,7 @@ sirna_efficiency_table <- function(summary, inputs) {
   # reports the matched-lipid fit of each arm against the network its round was
   # drawn from, so the three lipid columns of every lipidomics round differ from
   # the handoff by design. They are checked in sirna_matched_ulm() against the
-  # saved Figures 4G/5G panel values and against Workflow 38, so they are
+  # saved Figures 4G/6F panel values and against Workflow 38, so they are
   # skipped here; every other column of every row is still compared.
   rescored <- table$round %in% SIRNA_NETWORK_ROUNDS
   stopifnot(sum(rescored) == nrow(matched), all(is.na(table$ulm_score[!rescored])),
@@ -432,5 +432,5 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
     panel_inputs = data.frame(panel = panels, input = names(paths), path = unname(paths)),
     section = "03_gonadal_sex_biased_regulatory_circuitry", title = "Primary-hepatocyte knockdown efficiency",
     description = c("Five RNA-seq rounds supply the blocked limma-voom contrasts and TMM CPM ratios.",
-      "Table S19 verifies all targets and reports the matched-lipid ULM of Figures 4G and 5G."))
+      "Table S19 verifies all targets and reports the matched-lipid ULM of Figures 4G and 6F."))
 }
