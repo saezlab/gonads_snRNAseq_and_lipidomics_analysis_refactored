@@ -392,12 +392,24 @@ gls_panel_classes <- function(classes, class_order, width = GLS_CLASSES_PAGE[["w
     y = 4.5 - (bar_bottom - (seq_len(steps) - .5) / steps * key[["bar"]]) / cell[2L])
   frame <- data.frame(xmin = centre_x - 3.12 / cell[1L], xmax = centre_x + 3.12 / cell[1L],
     ymin = 4.5 - bar_bottom / cell[2L], ymax = 4.5 - bar_top / cell[2L])
-  # Each triangle sits left of its words, and the pair is centred as one piece on centre_x.
+  # Each triangle sits left of its words, and the two rows are left-aligned on the WIDER of them, which is
+  # what puts the two triangles on one vertical (James, 28 December 2026: "fig. 7L: pull the WD lower line
+  # slightly to the left so the arrows are vertically aligned"). Until then each row was centred on
+  # centre_x independently, so a row's triangle started half its own width left of centre and "WD higher",
+  # being the wider of the two, began further left than "WD lower". The fix is structural rather than a
+  # nudge: one left edge, max(key_group) / 2 from the centre, for both rows. It cannot overflow, because
+  # key_width is already the maximum over key_words and the narrower row only moves inward - the leftward
+  # move of "WD lower" is exactly half the difference in the two words' widths, computed and never typed.
   key_group <- key[["triangle"]] + key[["space"]] + vapply(key_words, msp_width_pt, 0, size = 7)
-  key_marks <- triangle(centre_x + (key[["triangle"]] / 2 - key_group / 2) / cell[1L],
+  key_left <- max(key_group) / 2
+  key_marks <- triangle(centre_x + (key[["triangle"]] / 2 - key_left) / cell[1L],
     c(y_at("higher"), y_at("lower")), c(TRUE, FALSE), 1:2, "black")
-  key_text <- data.frame(x = centre_x + (key[["triangle"]] + key[["space"]] - key_group / 2) / cell[1L],
+  key_text <- data.frame(x = centre_x + (key[["triangle"]] + key[["space"]] - key_left) / cell[1L],
     y = c(y_at("higher"), y_at("lower")), label = key_words)
+  stopifnot("The two rows of Figure 7L's key no longer start on one left edge" =
+      diff(range(key_marks$x)) < 1e-9 && diff(range(key_text$x)) < 1e-9,
+    "A row of Figure 7L's key runs outside the key column" =
+      max(key_group) <= key_width + 1e-9)
   key_lines <- data.frame(x = centre_x, y = vapply(c("title", "title2", "high", "low"), y_at, 0),
     label = c("|WD \u2212 SD|", "(% points)", if (max(d$shade) > gls_classes_cap) "\u2265 15" else "15", "0"))
   rows <- data.frame(y = 4:1, label = c("♀ PC", "♀ PP", "♂ PC", "♂ PP"), colour = unname(gls_colours()))
@@ -483,6 +495,42 @@ GLS_LINKS_PAGE <- c(width = 205, height = msp_page_mm(164))
 # Each column is named by a lobule slice over it rather than in words; see the wedge block below.
 # Every network is centred on its gene: the gene is level with the middle of its links, whatever their number, on a
 # grid gls_max_links rows tall. The SD and WD headings stand directly over the first cell of their own network.
+# White or black, whichever has the higher contrast (WCAG) on the colour under it: the rule Figure 7F uses for the
+# zone written on its wedges and this panel's own heat cells use for their numbers.
+gls_ink <- function(fill) {
+  channel <- grDevices::col2rgb(fill)[, 1L] / 255
+  linear <- ifelse(channel <= .04045, channel / 12.92, ((channel + .055) / 1.055)^2.4)
+  luminance <- sum(c(.2126, .7152, .0722) * linear)
+  if (1.05 / (luminance + .05) > (luminance + .05) / .05) "white" else "black"
+}
+
+# The sex symbol as plain coordinates in millimetres, so that it can stand in a panel drawn in millimetres rather
+# than on a page: the circle and the strokes of msp_page_sex(), which draws the same glyph on a page, at the same
+# 7.5 pt and with y turned over because this panel's y runs upwards. The glyph is centred on its own ink box, not
+# on the ring, so the female's tail and the male's arrow do not push it off the line it stands on.
+GLS_SEX_PT <- 7.5
+GLS_SEX_GAP_MM <- 1
+gls_sex_strokes <- function(sex) {
+  female <- sex == "female"
+  circle <- seq(0, 2 * pi, length.out = 65L)
+  radius <- if (female) 1.92 else 1.985
+  strokes <- if (female) list(x = c(0, 0, -1.9, 1.9), y = c(1.92, 5.5, 3.69, 3.69), id = c(1L, 1L, 2L, 2L)) else
+    list(x = c(.79, 2.35, -.08, 2.35, 3.01), y = c(-1.83, -5.3, -4.11, -5.3, -2.67), id = c(1L, 1L, 2L, 2L, 2L))
+  rbind(data.frame(x = radius * cos(circle), y = -radius * sin(circle), id = 0L),
+    data.frame(x = strokes$x, y = -strokes$y, id = strokes$id))
+}
+# Half the width of the widest symbol, in millimetres, so that one can be set a known distance clear of a cartoon.
+gls_sex_half_mm <- function() {
+  max(vapply(c("female", "male"), function(sex) diff(range(gls_sex_strokes(sex)$x)), 0)) / 2 * 25.4 / 72
+}
+gls_sex_symbol <- function(sex, x, y, block, colour) {
+  marks <- gls_sex_strokes(sex)
+  pt <- 25.4 / 72
+  marks$x <- (marks$x - mean(range(marks$x))) * pt + x
+  marks$y <- (marks$y - mean(range(marks$y))) * pt + y
+  data.frame(x = marks$x, y = marks$y, piece = paste(block, marks$id), block = block, colour = colour)
+}
+
 gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = GLS_LINKS_PAGE[["height"]]) {
   content <- 48.5; step <- 4.15; colours <- gls_colours()
   sd <- 40.4; wd <- 45.7; cell_width <- 5.2
@@ -572,12 +620,10 @@ gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = G
   # 3.8 to 1, the proportions of the slice in 6D, but smaller than any other slice in the paper: it is a label, and
   # the band the four written names left behind has to hold it and still leave more white space over the panel than
   # the names did. The slice ends 1.3 mm above the panel's top edge, which is 5.1 pt of the gap to the row above.
-  wedge <- c(length = 13.7, width = 3.6, base = height - 5.4)
+  # The size is MSP_COLUMN_SLICE_MM, the one slice Figure 7F now draws too; 7M's own 13.7 x 3.6 mm became that
+  # constant on 28 December 2026 and is unchanged by it.
+  wedge <- c(MSP_COLUMN_SLICE_MM, base = height - 5.4)
   centres <- unname(lefts) + (content + extra) / 2
-  stopifnot("A lobule slice of Figure 7M runs outside the column it names" =
-      all(centres - wedge[["length"]] / 2 >= unname(lefts) & centres + wedge[["length"]] / 2 <= unname(lefts) + content + extra),
-    "A lobule slice of Figure 7M runs into the row heading under it" = wedge[["base"]] > max(heads$y) + 1.3,
-    "A lobule slice of Figure 7M runs off the top of the page" = wedge[["base"]] + wedge[["width"]] <= height)
   wedges <- do.call(rbind, lapply(seq_len(nrow(gls_blocks)), function(b) {
     fill <- c(PC = "#BBBBBB", PP = "#BBBBBB")
     fill[[if (gls_blocks$zone[b] == "Pericentral") "PC" else "PP"]] <- unname(colours[gls_blocks$context[b]])
@@ -590,6 +636,47 @@ gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = G
     data.frame(x = piece$x, y = wedge[["base"]] - piece$y, zone = piece$zone, fill = unname(fill[piece$zone]),
       part = 2L * b - as.integer(piece$zone == "PP"))
   }))
+  # THE COLUMN IS NAMED IN TWO PIECES, 28 December 2026. James first asked for "F PC, F PP, M PC, M PP" beside
+  # each cartoon and then overrode it: "i want PC or PP written inside the coloured region exactly as in [7F].
+  # and then a male or female symbol to the left (PC) or right (PP) in the same colour as the lobule".
+  #   THE ZONE goes INSIDE its own coloured region, exactly as Figure 7F writes PC, PP and PC+PP on its wedges,
+  #     including 7F's ink rule: the name takes whichever of white and black has the higher contrast on the
+  #     colour under it (WCAG), so it is white on the two pericentral tones and black on the two periportal
+  #     ones. Only the coloured zone is named; the grey one is the zone this column is not about.
+  #   THE SEX stands OUTSIDE the slice, in the lobule's own colour, at the end of the zone its block is about:
+  #     the slice is drawn towards the right with the central vein at the left, so left is the pericentral end
+  #     and right the periportal one. It is drawn in strokes rather than set as a character, for the reason
+  #     msp_page_sex() gives: cairo rotates a lone symbol glyph on some panels.
+  # Both are asserted below - the name against the slanted ends of its own region, with 7F's guard ported over,
+  # and the symbol against the column it stands in.
+  zone_names <- do.call(rbind, lapply(seq_len(nrow(gls_blocks)), function(b) {
+    drawn <- if (gls_blocks$zone[b] == "Pericentral") "PC" else "PP"
+    colour <- unname(colours[gls_blocks$context[b]])
+    outline <- msp_lobule_wedge_zones(centres[b] - wedge[["length"]] / 2, 0, wedge[["length"]],
+      wedge[["width"]], towards = "right", long_side = "bottom", zones = drawn)
+    fit <- msp_wedge_label_fit(outline, wedge[["width"]], drawn, 7, unit_pt = 72 / 25.4, depth = -1)
+    stopifnot("A zone name of Figure 7M runs over the edge of its cartoon" = all(fit$clear > 1))
+    # The baseline sits .358 of the type size below the middle of the slice, as Figure 7F sets the same name,
+    # so the capitals and not the text box are centred across it.
+    data.frame(x = fit$centre, y = wedge[["base"]] + wedge[["width"]] / 2 - .358 * 7 * 25.4 / 72,
+      label = drawn, colour = gls_ink(colour))
+  }))
+  sexes <- do.call(rbind, lapply(seq_len(nrow(gls_blocks)), function(b) {
+    left <- gls_blocks$zone[b] == "Pericentral"
+    at <- centres[b] + (if (left) -1 else 1) * (wedge[["length"]] / 2 + GLS_SEX_GAP_MM + gls_sex_half_mm())
+    gls_sex_symbol(if (gls_blocks$male[b]) "male" else "female", at,
+      wedge[["base"]] + wedge[["width"]] / 2, b, unname(colours[gls_blocks$context[b]]))
+  }))
+  stopifnot("A lobule slice of Figure 7M runs outside the column it names" =
+      all(centres - wedge[["length"]] / 2 >= unname(lefts) & centres + wedge[["length"]] / 2 <= unname(lefts) + content + extra) &&
+      all(tapply(sexes$x, sexes$block, min) >= unname(lefts)) &&
+      all(tapply(sexes$x, sexes$block, max) <= unname(lefts) + content + extra),
+    "A lobule slice of Figure 7M runs into the row heading under it" = wedge[["base"]] > max(heads$y) + 1.3,
+    "A lobule slice of Figure 7M runs off the top of the page" = wedge[["base"]] + wedge[["width"]] <= height,
+    "A sex symbol of Figure 7M stands on the slice it names" =
+      all(abs(sexes$x - centres[sexes$block]) > wedge[["length"]] / 2),
+    "A sex symbol of Figure 7M runs off the top or the foot of its band" =
+      min(sexes$y) > max(heads$y) + 1.3 && max(sexes$y) <= height)
   stopifnot("A lobule slice of Figure 7M would paint its periportal zone over its pericentral one" =
       all(wedges$part[wedges$zone == "PP"] %% 2L == 1L),
     "A lobule slice of Figure 7M is not two-toned" =
@@ -605,6 +692,9 @@ gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = G
     ggplot2::geom_label(data = hubs, ggplot2::aes(left + .8, hub, label = gene), colour = "white", hjust = 0, fill = hubs$colour, border.colour = "black", fontface = "italic", size = 7, size.unit = "pt",
       family = manuscript_panel_font, linewidth = .2, label.r = grid::unit(1.6, "mm"), label.padding = grid::unit(.8, "mm")) +
     ggplot2::geom_polygon(data = wedges, ggplot2::aes(x, y, group = part), fill = wedges$fill) +
+    text(data = zone_names, ggplot2::aes(x, y, label = label), colour = zone_names$colour, size = 7, vjust = 0) +
+    ggplot2::geom_path(data = sexes, ggplot2::aes(x, y, group = piece), colour = sexes$colour,
+      linewidth = msp_linewidth(.5), lineend = "square", linejoin = "mitre") +
     text(data = heads, ggplot2::aes(left + 1, y, label = row_label), hjust = 0, size = 7) +
     text(data = diet, ggplot2::aes(x, y, label = label), size = 7) +
     ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, 1), guide = "none") +
@@ -630,7 +720,7 @@ gls_panel_s19e <- function(fcg) {
     ggplot2::scale_y_continuous(breaks = 3:1, labels = sub(", ", ",\n", name), limits = c(.5, 3.5), expand = c(0, 0)) +
     # As in S19D: the axis line stops at the last tick and the p labels sit beside it, not over it.
     ggplot2::guides(x = ggplot2::guide_axis(cap = "upper")) +
-    ggplot2::labs(x = "**Agreement with the FCG cohort**<br>(*r* of correlations)", y = NULL) + msp_theme(7) + msp_markdown_titles("x") +
+    ggplot2::labs(x = "Agreement with the FCG cohort<br>(*r* of correlations)", y = NULL) + msp_theme(7) + msp_markdown_titles("x") +
     ggplot2::theme(legend.position = "top", legend.margin = ggplot2::margin(0, 0, 0, 0), legend.box.spacing = grid::unit(.5, "mm"), axis.ticks.y = ggplot2::element_blank())
 }
 
