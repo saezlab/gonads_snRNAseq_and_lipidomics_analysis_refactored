@@ -15,13 +15,7 @@ assay_april_counts <- function(path) {
   list(counts = counts, condition = condition)
 }
 
-# Figure 6E's page width, in points. It was 85 pt until 28 December 2026, when the lobule cartoon was dropped
-# from Figure 6D and the 24 pt it freed in that row went to this panel, which James asked to be bigger. The
-# width is carried here rather than changed in assay_scaled_box()'s default because Figure 4E and the Cyp2d9
-# efficiency panel are drawn by the same function and keep the 30 mm the three of them shared.
-ASSAY_FIG6E_WIDTH_PT <- 109
-
-assay_april_efficiency <- function(input, genes, width_mm = NULL) {
+assay_april_efficiency <- function(input, genes) {
   stopifnot(all(genes %in% rownames(input$counts)))
   points <- dplyr::bind_rows(lapply(genes, function(gene) {
     selected <- input$condition %in% c("neg2", tolower(gene))
@@ -38,7 +32,7 @@ assay_april_efficiency <- function(input, genes, width_mm = NULL) {
   colours <- c(Cyp2d9 = "#526FB1", Cyp2c38 = "#D54D48", Mtmr11 = unname(get_color_palette("zonation_gonad")[["TPP"]]))
   single <- length(genes) == 1L
   assay_scaled_box(points, tests, colours[genes], if (single) "expression\n(max-normalised)" else "Gene expression\n(max-normalised)",
-    if (!is.null(width_mm)) width_mm else if (single) 30 else 44, 42, italic = TRUE, fold_gene = single)
+    if (single) 30 else 44, 42, italic = TRUE, fold_gene = single)
 }
 
 assay_april_markers <- function(input, zone_markers = NULL) {
@@ -91,7 +85,7 @@ assay_april_markers <- function(input, zone_markers = NULL) {
   msp_panel(plot, list(points = points, dot_values = summary), 76, max(90, 23 + 2.8 * length(genes)))
 }
 
-# Figure 3E: how deep each enzyme knockdown actually went, in the format
+# Figure 3D: how deep each enzyme knockdown actually went, in the format
 # of Figure 4E (rotated; see below). CSB334 has one well per siRNA in each of four replicate sets; the points are
 # library-size CPM scaled by each gene's maximum well, and the test is the same two-sided
 # Wilcoxon. Elovl1 is the gene MEASURED: the siRNA was ordered against Elovl3, which is not

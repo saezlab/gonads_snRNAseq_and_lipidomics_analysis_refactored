@@ -13,20 +13,6 @@
 #
 # Supplementary panels are in figure_s*.R. Each section loads its own libraries
 # and data, so every section can be run on its own. There is no shared preamble.
-#
-# THIS FILE PRODUCES NO COMMITTED PANEL, checked on 28 December 2026 against the producer column of
-# results/figure_panels/README.md. Every panel of Figure 6 is written by saved_manuscript_panels,
-# Workflow 19, enzyme_panel_zonation or enzyme_zone_by_sex; the diet panels this file draws moved to
-# Figure 7 and are produced there by Workflows 15 and 16 and by cf453_revised_figure6.R. The file is
-# kept as James's own source block for those layouts and for the validated-gene CSVs, nothing else.
-#
-# WHY THAT MATTERS TO THE ARROW SWEEP. The paper's one arrow weight is 0.4 pt however an arrow is
-# drawn, and tests/test_panel_arrow_weight.R guards msp_arrow_pt() call sites only; ggplot's own
-# arrow() is invisible to it. The December 2026 sweep for `arrow(` finds exactly one site in this
-# file, the geom_segment of the 6C anchor-zonation section below, at linewidth 0.3 (0.64 pt). It is
-# NOT fixed, because fixing it would change no page the manuscript carries and would put a weight
-# the reader never sees under test. Leave it; this note is here so the next sweep does not re-find
-# it and wonder.
 
 
 ### Fig. 6 - Direct diet x sex effects on whole-liver lipids (6B) ###

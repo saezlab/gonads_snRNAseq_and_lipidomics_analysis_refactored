@@ -167,6 +167,12 @@ msp_expression_pca <- function(panel, io, paths) {
 # in bold, ticks every ten and every five with only the ends and nought labelled, and the correlation on a leader
 # down to the fitted line. Its page is the footprint of that artwork. S4E, drawn by the same function, is unchanged.
 MSP_AGREEMENT_PAGE <- c(width = 197, height = 178)
+# The y title of 2D runs along the panel's height, and the page is 178 pt tall. Measured on
+# 28 December 2026 from the rendered panel: the title is centred 73.3 pt below the page top and the
+# x tick labels start 145.2 pt below it, so no line of it may be longer than 2 * min(73.3 - 1.5,
+# 145.2 - 73.3) = 143.4 pt. The whole wording on one line is 144.07 pt and loses its closing
+# bracket off the top of the page, which is why the title is broken after "bias".
+MSP_2D_Y_TITLE_PT <- 143.4
 
 msp_expression_agreement <- function(panel, io, paths) {
   gdx <- panel == "2D"
@@ -178,6 +184,13 @@ msp_expression_agreement <- function(panel, io, paths) {
     msp_require(g, "testes_gonadosectomy", "ID")
     d <- merge(data.frame(ID = f$ID, RNA = f[["Testes vs Ovaries_tval_Hepatocytes"]]),
       data.frame(ID = g$ID, reference = g$testes_gonadosectomy), by = "ID")
+    # 28 December 2026: the panel has to read as a positive relationship. The saved contrast is
+    # signed GDX - sham, which is the only reason the correlation came out negative; negating it
+    # gives sham - GDX, the direction the y title now names in full. Nothing but the sign moves:
+    # r is the same number with the opposite sign (-0.54 -> 0.54) and its p value is untouched,
+    # so the test has not changed. Every hand-placed y below is mirrored with the data, so each
+    # gene name stays on its own point and the panel is the vertical mirror of the one it replaces.
+    d$reference <- -d$reference
   } else {
     d <- io$csv(file.path(paths$rna, "proteomics_rna_concordance.csv"))
     msp_require(d, c("RNA", "proteo"), "ID")
@@ -205,20 +218,28 @@ msp_expression_agreement <- function(panel, io, paths) {
     placement <- data.frame(
       ID = label_genes,
       label_x = c(-20.945, -20.945, -26.917, 25.297, 12.448, 27.196),
-      label_y = c(9.877, 8.563, 1.408, -1.396, -8.692, -8.715),
+      # Mirrored in y with the contrast on 28 December 2026, so each name keeps its own point.
+      label_y = c(-9.877, -8.563, -1.408, 1.396, 8.692, 8.715),
       hjust = c(0, 0, 0, 1, 1, 1),
-      lead_x = c(NA, NA, -25.293, NA, NA, 24.120), lead_y = c(NA, NA, 1.939, NA, NA, -9.215))
+      lead_x = c(NA, NA, -25.293, NA, NA, 24.120), lead_y = c(NA, NA, -1.939, NA, NA, 9.215))
     trend <- stats::coef(stats::lm(plot_y ~ plot_x, data = d))
+    y_title_lines <- c("GDX gonadal sex bias", "(t\u2212value, sham \u2212 GDX)")
     stopifnot(setequal(placement$ID, d$ID[d$labelled]),
-      "The leader of r in Figure 2D misses the fitted line" = abs(trend[[1L]] + trend[[2L]] * 13.82 + 3.37) < .3,
-      "Genes of Figure 2D lie under the r value" = !any(d$plot_x > 15 & d$plot_y > 2.9 & d$plot_y < 5))
+      "Figure 2D no longer reads as a positive relationship" = summary$r > 0,
+      "A line of Figure 2D's y title is longer than the page is tall" =
+        max(vapply(y_title_lines, msp_width_pt, numeric(1), 8.93)) < MSP_2D_Y_TITLE_PT,
+      "The leader of r in Figure 2D misses the fitted line" = abs(trend[[1L]] + trend[[2L]] * 13.82 - 3.37) < .3,
+      "Genes of Figure 2D lie over the r value" = !any(d$plot_x > 15 & d$plot_y < -2.9 & d$plot_y > -5))
     p <- p + msp_placed_labels(transform(d, category = group), placement, "ID", "plot_x", "plot_y",
       GONADAL_COLORS, gap = .25, size = 7.93, face = "italic", line = msp_pt_to_linewidth(.258)) +
-      # The correlation sits in the empty upper right, on a leader down to the fitted line.
-      ggplot2::annotate("segment", x = 16.53, y = 2.89, xend = 13.82, yend = -3.37, colour = "black",
+      # The correlation sits in the empty lower right, on a leader up to the fitted line: the corner
+      # it stood in before the contrast was flipped, mirrored with everything else the panel draws.
+      ggplot2::annotate("segment", x = 16.53, y = -2.89, xend = 13.82, yend = 3.37, colour = "black",
         linewidth = msp_pt_to_linewidth(.258)) +
-      ggplot2::annotate("text", x = 15.82, y = 3.56, hjust = 0, parse = TRUE,
-        label = sprintf("italic(r)*\" = %s\"", formatC(summary$r, digits = 2L, format = "f")),
+      # A typographic minus, not a hyphen, in the FORMAT and not only in today's value: r is
+      # positive now, so nothing prints it, and the house rule has to survive the next sign change.
+      ggplot2::annotate("text", x = 15.82, y = -3.56, hjust = 0, parse = TRUE,
+        label = sprintf("italic(r)*\" = %s\"", sub("^-", "\u2212", formatC(summary$r, digits = 2L, format = "f"))),
         family = manuscript_panel_font, size = 8.93, size.unit = "pt") +
       ggplot2::scale_x_continuous(breaks = seq(-20, 20, 10), labels = msp_sparse_labels(c(-20, 0, 20))) +
       ggplot2::scale_y_continuous(breaks = seq(-10, 10, 5), labels = msp_sparse_labels(c(-10, 0, 10))) +
@@ -226,7 +247,15 @@ msp_expression_agreement <- function(panel, io, paths) {
       # the names cannot stretch the axes. Every name is drawn inwards, so none of them is cut.
       ggplot2::coord_cartesian(xlim = c(-25, 25), ylim = c(-10, 10)) +
       ggplot2::labs(x = msp_axis_title("Four Core Genotypes", "gonadal sex bias (t\u2212value)", second_line = TRUE),
-        y = msp_axis_title("Gonadectomy", "gonadal sex bias (t\u2212value)", second_line = TRUE)) +
+        # GDX, not "Gonadectomy" (28 December 2026): the title now has to name the direction of the
+        # contrast as well, and the abbreviation buys back the width that costs. It is defined on
+        # first use in the figure legend. 3B says the same thing the same way.
+        # The break comes after "bias" and not after the bold word, as it does on x: the whole
+        # wording on the x form is 144.07 pt and the title has only about 143.4 pt of panel height
+        # to run along, so it loses the closing bracket off the top of the page. Broken here the
+        # two lines are 79.61 and 81.81 pt, and the wording is unchanged. MSP_2D_Y_TITLE_PT holds
+        # the measurement so that a longer wording fails the build instead of being cut in print.
+        y = "**GDX** gonadal sex bias<br>(t\u2212value, sham \u2212 GDX)") +
       msp_markdown_titles(lineheight = 1.2) +
       ggplot2::theme(plot.margin = ggplot2::margin(), axis.ticks.length = grid::unit(1.794, "bigpts"),
         axis.text = ggplot2::element_text(size = 7.93), axis.title = ggplot2::element_text(size = 8.93),
@@ -356,10 +385,10 @@ msp_xenium <- function(panel, io, paths) {
     examples$face <- ifelse(examples$gene %in% c("Cyp2b9", "Nipal1", "C8a", "Slco1a1"), "bold.italic", "italic")
     p <- ggplot2::ggplot(d, ggplot2::aes(plot_logq, plot_effect, colour = group)) +
       # The curved gate, in the weight and colour Figures 2B and 2C draw theirs (msp_volcano's
-      # first_submission branch: solid black at 70 per cent, 0.6 pt), so the three volcanoes of
-      # Figure 2 carry one line.
+      # first_submission branch: solid black at 70 per cent, and 0.2 pt since 28 December 2026),
+      # so the three volcanoes of Figure 2 carry one line at the house rule weight.
       ggplot2::geom_line(data = gate_curve, ggplot2::aes(x, y, group = side), inherit.aes = FALSE,
-        colour = "black", alpha = .7, linewidth = msp_pt_to_linewidth(.6)) +
+        colour = "black", alpha = .7, linewidth = msp_pt_to_linewidth(.2)) +
       ggplot2::geom_point(size = 1.1) +
       ggplot2::geom_segment(data = examples, ggplot2::aes(x = 145, y = label_effect, xend = plot_logq, yend = plot_effect), linewidth = .23) +
       ggplot2::geom_text(data = examples, ggplot2::aes(x = 141, y = label_effect, label = gene, fontface = face), size = 7,

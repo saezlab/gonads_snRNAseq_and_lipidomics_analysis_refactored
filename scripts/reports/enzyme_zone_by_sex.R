@@ -80,13 +80,10 @@ ezs_analysis <- function(paths) {
 # brackets cross the break and are drawn at two heights. That is why the blocks are laid out on one pair of axes
 # and not as facets, which a bracket cannot cross.
 EZS_SOURCE_6G <- "scripts/reports/enzyme_panel_zonation.R"
-# The page, in points. Narrowed from 141 to 129 pt on 27 December 2026, when a cartoon of the sorting
-# approach was added to this row as its own panel, and WIDENED to 170 pt on 28 December 2026, when that
-# cartoon left Figure 6 for Figure 5E and the row came down from four panels to three. The row's three
-# pages, its gutter and its margins are recorded in the Fig6H row of
-# results/figure_panels/main_figure_layout.csv. It is REDRAWN at 170 pt, never scaled: the type, the
-# ticks and the points keep their own sizes and the four columns are simply laid across more paper.
-EZS_PAGE_PT <- c(width = 170, height = 175)
+# The page, in points. Narrowed from 141 pt on 27 December 2026, when a cartoon of the sorting approach
+# was added to this row as its own panel; the row's four pages, its gutter and its margins are recorded
+# in the Fig6H row of results/figure_panels/main_figure_layout.csv.
+EZS_PAGE_PT <- c(width = 129, height = 175)
 # From the axis down to the top of the sex names, in points.
 EZS_NAME_DROP_PT <- 13
 EZS_COLUMNS <- data.frame(

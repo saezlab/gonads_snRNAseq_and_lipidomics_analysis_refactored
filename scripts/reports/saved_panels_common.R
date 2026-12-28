@@ -133,7 +133,11 @@ msp_volcano <- function(data, x_title, colours, probability = "adj.P.Val", direc
     start <- if (first_submission) minimum * (top - threshold + 1) / (top - threshold) else minimum + .001
     xs <- seq(start, x_limit, length.out = 500L)
     curves <- data.frame(x = c(-rev(xs), xs), y = c(gate(rev(xs)), gate(xs)), side = rep(c("left", "right"), each = length(xs)))
-    gate_line <- if (first_submission) list(linetype = "solid", colour = "black", alpha = .7, linewidth = msp_pt_to_linewidth(.6)) else
+    # The gate is a reference line, so it takes the house rule weight, 0.2 pt (28 December 2026).
+    # It was 0.6 pt, a weight the artwork left behind and that this paper uses nowhere else; the
+    # eight distinct stroke widths on Figure 2B's page were how that showed. 2C and
+    # cell_type_pseudobulk_pca are the only other panels that take this branch and move with it.
+    gate_line <- if (first_submission) list(linetype = "solid", colour = "black", alpha = .7, linewidth = msp_pt_to_linewidth(.2)) else
       list(linetype = "dashed", colour = "grey46", alpha = 1, linewidth = .22)
     if (!first_submission) curves <- subset(curves, y <= y_limit)
     p <- p + do.call(ggplot2::geom_line, c(list(data = curves, mapping = ggplot2::aes(x, y, group = side),
@@ -162,7 +166,9 @@ msp_volcano <- function(data, x_title, colours, probability = "adj.P.Val", direc
     stopifnot(setequal(placement$ID, data$ID[data$labelled]))
     p <- p + msp_placed_labels(transform(data, category = display_group), placement, "ID", "plot_effect", "plot_logp",
       c(colours, Other = "#A6A7AA"), gap = x_limit / 100, size = 7.5,
-      face = if (italic) "italic" else "plain", line = msp_pt_to_linewidth(.359))
+      # A label leader is a connector, so it takes the paper's one connector weight, 0.4 pt
+      # (28 December 2026). It was 0.359 pt, which matched nothing else on the page.
+      face = if (italic) "italic" else "plain", line = msp_pt_to_linewidth(.4))
   }
   # Gene names above the top of the plot are part of the design of 2B and 2C, so nothing is cut there.
   clip <- if (first_submission) "off" else "on"

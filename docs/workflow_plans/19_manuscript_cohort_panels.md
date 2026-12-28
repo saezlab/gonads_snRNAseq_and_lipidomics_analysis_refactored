@@ -368,25 +368,21 @@ direction agreement and zero genes meeting P14 BH q < 0.05 in that set.
 
 ## Human liver snRNA-seq
 
-[2I–J](../../results/current_panels.md#fig2i),
-[S6E–F](../../results/current_panels.md#figs6e) and
+[2I–K](../../results/current_panels.md#fig2i),
+[S6E](../../results/current_panels.md#figs6e) and
 [Table S14](../../results/current_panels.md#tables14) connect to the
-hepatocyte gene-expression section. [S6G–H](../../results/current_panels.md#figs6g)
+hepatocyte gene-expression section. [S6F–G](../../results/current_panels.md#figs6f)
 connects to the zonation section. [Workflow 02](02_fcg_pseudobulk_analysis.md)
-supplies the whole-hepatocyte gonadal and chromosome contrasts for 2I, 2J and
+supplies the whole-hepatocyte gonadal and chromosome contrasts for 2I, 2K and
 S6E. [Workflow 05](05_zonation_analysis.md) provides the paired-zone average
-sex contrast for S6F and the `human_direction_agreement` panel, and the zone-specific contrasts for S6H.
-On 28 December 2026 the gene-agreement cloud left Figure 2 for the supplement: it was 2J and is
-S6F, the mouse-human scatter that was 2K is 2J, and S6's old F and G moved down to G and H.
-Letters written below in paragraphs dated before that day are the letters of the day they
-describe.
+sex contrast for 2J and the `human_direction_agreement` panel, and the zone-specific contrasts for S6G.
 The 05 interaction t is reversed on import to report PC sex bias minus PP.
 
 | Filename under `--input` | Override |
 | --- | --- |
 | `human_rahman_zone_pseudobulk.rds` | `--pseudobulk` |
 | `human_rahman_orthologs_resolved.csv` | `--orthologs` |
-| `human_rahman_cells.csv.gz` for S6G | `--cells` |
+| `human_rahman_cells.csv.gz` for S6F | `--cells` |
 | `human_rahman_fitted_donors.csv`, automatically used when present | `--donors` |
 
 The entry reproduces the donor-zone limma-voom design with
@@ -786,7 +782,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels
   --output=results/runs/sorted_maldi_20261219_v2
 ```
 
-Figure 6I (`scripts/reports/cohort_panels_sorted_chain.R`) draws the N-acyl chain
+Figure 6J (`scripts/reports/cohort_panels_sorted_chain.R`) draws the N-acyl chain
 axis of Figures 4H and S7C inside each gonadal sex and zone. Profiles are the
 sample-median-centred log2 raw areas of the S16E lipid fits, both ion modes,
 reduced to the chain-resolved sphingolipids of `scripts/core/n_acyl_chain.R`
@@ -800,22 +796,11 @@ five mice of a group. C16: females 1.96 pericentral and 1.97 periportal, males
 0.75 and 1.03 log2. C22: females 0.82 and 0.87, males 1.92 and 1.82. The
 difference between the two curves of a zone is the sex effect tested below,
 which the producer asserts on every run. It was two curves of male minus
-female t until 27 December 2026.
-
-This panel was Figure 6J from 27 to 28 December 2026, while a cartoon of the
-sorting approach stood before it in the row. On 28 December that cartoon left
-Figure 6 for Figure 5E, Figure 6's bottom row came down to G, H and I, and the
-chain panel took the letter I back. It was REDRAWN at 199 pt wide (from 150) so
-that the row's two ink gaps could be levelled at 29.7974 pt, and it now carries
-the heading "Spatially sorted hepatocytes" at 12 pt Arial Bold in a 15 pt strip
-at the top of its own page; the page is still 175 pt tall, so the heading is paid
-for out of the plot and the row keeps one bottom edge. Two stretches of the axis
-are tinted rather than one: Cers6 (female, red) over C16 and Elovl1 (male, blue)
-over C24-C26, each in the gonadal colour of that enzyme's own measured sex bias,
-with one significance star over each band and the gene named just outside it.
+female t until 27 December 2026, and the cartoon of the sorting approach that
+now stands before it in the row is Figure 6I.
 
 The median male-minus-female limma t of each chain length, which that earlier
-panel drew, is still fitted and saved as `Figure6I_chain_axis.csv`: each
+panel drew, is still fitted and saved as `Figure6J_chain_axis.csv`: each
 species is fitted by limma inside one zone, male against female, five mice per
 sex. C16 (9 species): −6.90 pericentral, −3.06 periportal. C22 (15 species):
 +6.37 and +4.42. Each of those curves follows the FCG curve (Spearman rho 0.86
@@ -830,12 +815,12 @@ males in both zones (−1.21 log2, q = 1.9 × 10−4 pericentral; −0.94,
 q = 1.0 × 10−3 periportal) and C22 higher (+1.10, q = 6.8 × 10−5; +0.95,
 q = 2.7 × 10−4). No interaction passes BH: for C16 the male-minus-female
 difference in log2 PC / PP is −0.27 (p = 0.023, exact p = 0.040, q = 0.18).
-Every sex effect of Figure 6I is male minus female; the lipid fits saved with S16E
+Every sex effect of Figure 6J is male minus female; the lipid fits saved with S16E
 are female minus male. The analysis was chosen after the main results were
 known.
 
 ```sh
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=6I \
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=6J \
   --output=results/runs/NEW_DIR
 ```
 
