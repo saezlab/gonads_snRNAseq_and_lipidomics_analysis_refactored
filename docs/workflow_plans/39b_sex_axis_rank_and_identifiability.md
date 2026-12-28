@@ -6,7 +6,7 @@ Revision control, Task 5b. A labelled post-hoc extension of Task 5
 ## Why it exists
 
 Task 5 recomputed every Figure 3 edge inside each gonad type, found that 1.1% of
-the displayed edges survive in both sexes, and its prespecified rule returned the
+the displayed edges survive in both sexes, and its stated rule returned the
 verdict "shared sex bias". That label answers a narrower question than it
 sounds like it does, because two readings survive the same four coefficients:
 
@@ -23,7 +23,7 @@ and asks the two questions that have answers — how much information the pooled
 network carries beyond two per-feature sex-bias vectors, and how much
 within-gonad variation there was to detect coupling with in the first place.
 
-Task 5's decision rule was fixed before its numbers were seen and is not
+Task 5's decision rule stands as recorded and is not
 revisited here. This workflow adds measurements; it does not re-adjudicate.
 
 ## Correction of record
@@ -99,7 +99,7 @@ threshold directly.
 
 ## Decision rule
 
-None, and deliberately so. Task 5 carried the prespecified rule for this
+None, and deliberately so. Task 5 carried the stated rule for this
 question and has already returned its verdict. This workflow reports
 measurements and a recommended reading; it sets no threshold and overturns no
 earlier one.

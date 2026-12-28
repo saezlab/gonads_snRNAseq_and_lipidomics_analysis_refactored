@@ -69,7 +69,7 @@ The search completed 22 independently converged scoring configurations:
 For each run, the coarse grid used primary thresholds 1.70 and 2.00--5.00 in
 0.25 increments, secondary thresholds 0.50, 0.75 and 1.00--3.50 in 0.25
 increments, and only pairs where secondary was no greater than primary. Around
-the strongest eligible configuration per run, a prespecified local grid sampled
+the strongest eligible configuration per run, a stated local grid sampled
 both thresholds in 0.05 increments over plus/minus 0.25. All 3,792 extraction
 rows are retained in `parameter_grid.csv`; repeated thresholds within a run
 reuse the exact saved scores and PKN.

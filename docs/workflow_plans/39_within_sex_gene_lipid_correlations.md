@@ -60,7 +60,7 @@ r = 0.981 that this workflow reports is the agreement of a *different*
 normalisation — zone pseudobulk counts rather than the scaled matrix — and is a
 property of the substitute used here, not of the repository.
 
-## Decision rule, fixed before any result
+## Decision rule
 
 The pooled network rests on shared sex bias rather than within-sex coupling if,
 over the edges the published network would display (pooled |r| >= 0.65), **both**

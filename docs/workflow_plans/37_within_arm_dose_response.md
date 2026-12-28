@@ -28,7 +28,7 @@ Rscript scripts/workflows/37_within_arm_dose_response.R \
   --output=results/revision_controls/task03_within_arm_dose_response
 ```
 
-## The prespecified pairings
+## The stated pairings
 
 Four, taken from the repository's own enzyme chain tests
 (`scripts/core/validation_enzyme_kd.R`), not constructed here:
@@ -40,7 +40,7 @@ Four, taken from the repository's own enzyme chain tests
 | Scd1 | 16:1/18:1 chain-resolved glycerolipids, against other chain-resolved glycerolipids | 304 |
 | Elovl1 arm (siElovl3) | C22-C26 species, against other chain-resolved species | 263 |
 
-**Elovl6 is deliberately absent.** It has no prespecified lipid set in the
+**Elovl6 is deliberately absent.** It has no stated lipid set in the
 repository or in the task brief, and choosing one after seeing the data would
 break the ground rule that the plan is fixed first.
 
@@ -57,7 +57,7 @@ Neg2 controls, so their slope is the knockdown-versus-control contrast
 re-expressed on a CPM axis. Only the treated-well models are within-arm
 quantities. The script labels them that way in its output and its header.
 
-## Decision rule, fixed before any result
+## Decision rule
 
 A dose-response is present if the slope runs in the direction the knockdown
 predicts **and** its 95% interval excludes zero in the within-arm models.

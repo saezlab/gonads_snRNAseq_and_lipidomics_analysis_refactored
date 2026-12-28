@@ -59,20 +59,20 @@ same ULM, the same double-centring and the same permutation null. Only the
 readout changes. The permutation is applied to the residualised matrix, so the
 null is a null for the residualised statistic.
 
-## (c) The prespecified chain tests
+## (c) The stated chain tests
 
 Rebuilt with the repository's own definitions (`ekd_chains` and `ekd_tests` in
 `scripts/core/validation_enzyme_kd.R`): a two-sided Wilcoxon rank-sum test of
 each set against its reference set, on each of the three readouts.
 
-**On the count.** The task brief asks for "the three prespecified set tests".
-The repository records **four** prespecified (siRNA, test) pairs: Cers6 to C16:0
+**On the count.** The task brief asks for "the three stated set tests".
+The repository records **four** stated (siRNA, test) pairs: Cers6 to C16:0
 N-acyl sphingolipids, Sgms1 to SM, Sgms1 to C16:0 N-acyl sphingolipids (a
-prespecified negative control, published p = 0.581) and Scd1 to 16:1/18:1
+stated negative control, published p = 0.581) and Scd1 to 16:1/18:1
 glycerolipids. All four are reported, and the discrepancy is flagged rather than
 resolved by dropping one.
 
-## Decision rules, fixed before any result
+## Decision rules
 
 **(b)** Identical to Workflow 35, so raw and residualised are judged by the same
 standard: an arm is gene-specific if its own-gene double-centred residual has a

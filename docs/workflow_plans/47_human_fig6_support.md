@@ -18,7 +18,7 @@ gene–lipid circuitry, and part of that remodelling is sex-specific. This contr
 asks whether a comparable **steatosis axis in human liver** moves the same genes
 and the same lipid classes.
 
-Two public datasets, chosen before the analysis and not substitutable:
+Two public datasets, not substitutable:
 
 - **GSE202379** — human liver single-nucleus RNA-seq across the NAFLD spectrum
   (Nature 2024, PMID 38778114). 59 samples, 47 patients, 38 male / 21 female,
@@ -87,7 +87,7 @@ Design: `~ steatosis + sex + age`, with `steatosis` the SAF S grade entered as a
 continuous 0–3 score. The reported coefficient is the log2 change per steatosis
 grade.
 
-**Power warning, prespecified.** By patient the steatosis grade against sex is
+**Power warning, stated.** By patient the steatosis grade against sex is
 S0 1 M / 0 F, S1 11 M / 6 F, S2 12 M / 6 F, S3 2 M / 2 F, and the healthy arm is
 3 M / 1 F. A sex × steatosis interaction is underpowered and the healthy arm is
 too thin to anchor a baseline sex contrast. The **steatosis main effect is the
@@ -116,7 +116,7 @@ dropped and that is stated plainly, with no imputation.
 
 Both sides use `scripts/core/lipid_classes.R` (`harmonised_lipid_class`,
 `lipid_class_min_species = 5`). Human names are mapped to that vocabulary by
-prefix. Fixed decisions, made before any estimate:
+prefix. Fixed decisions:
 
 - `FA(x:y)` → FA; the remaining AN001485 species are eicosanoids and have no
   mouse class, so they are dropped.

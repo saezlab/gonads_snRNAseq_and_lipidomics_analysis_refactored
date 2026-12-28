@@ -50,7 +50,7 @@ and — for the files that were not used — why not.
 | `results/current/02_.../supplementary_tables/TableS7_AR_ERa_binding_overlap.csv` | our gene universe (20,123 hepatocyte pseudobulk genes), the gonadal-sex limma `t`, `logFC`, `adj.P.Val` and the male/female/none call, the GENCODE-match flag, and the tracked AR and ERα site flags that make the head-to-head possible on an identical universe |
 | `results/current/05_.../supplementary_tables/TableS13_all_gene_t_statistics.csv` | all-gene zonation t statistics: `portal_vs_Central`, `testes_vs_ova`, the four zone-by-sex contrasts and `testes_effect_zonation` |
 | `results/current/05_.../supplementary_tables/TableS13_selected_zonation_genes.csv` | the 173 published sex-polarised zonation genes and their four categories |
-| `data/RNA/enzyme_panel/enzyme_panel_97_list.csv` | the a priori lipid-metabolic enzyme panel (secondary, no decision rule) |
+| `data/RNA/enzyme_panel/enzyme_panel_97_list.csv` | the lipid-metabolic enzyme panel (secondary, no decision rule) |
 | `data/external/annotation/gencode_vM23_genes_mm10.tsv.gz` | our gene loci (55,335 genes) |
 | `data/external/annotation/mm9ToMm10.over.chain.gz` | the tracked UCSC liftOver chain |
 
@@ -124,12 +124,12 @@ symbol is a GENCODE vM23 `gene_name` (Figure S6D's "matched" set).
   Testes periportal 39, Ovaries periportal 24, Ovaries pericentral 17), intersected
   with the universe. This is the manuscript's own published list; it predates this
   analysis and is not re-derived here.
-* the a priori 97-enzyme lipid-metabolic panel (secondary).
+* the 97-enzyme lipid-metabolic panel (secondary).
 
 **DHS sets** (sheet 1A columns F and I, all stringency tiers):
 male-biased **2,729** (834 GH-pulse dynamic / 1,895 static), female-biased **1,366**
 (7 / 1,359), sex-independent **66,116**; STAT5-bound 14,283.
-Robust-tier-only subsets are a prespecified sensitivity.
+Robust-tier-only subsets are a stated sensitivity.
 
 **Gene-level chromatin scores**, from the RiPPM-normalised counts summed over the
 DHS assigned to a gene, pseudocount 1 on the sum:
@@ -227,12 +227,12 @@ nothing in §5.1–5.5 depends on the strain question either way.
 ## 6. Multiplicity
 
 Benjamini–Hochberg across the odds-ratio tests of P1, P2, P3a–c, Z1 and Z2 — the
-prespecified primaries, and only those. Everything else is reported with its raw p
+stated primaries, and only those. Everything else is reported with its raw p
 and is explicitly labelled as carrying no decision. `multiplicity_primary.csv`.
 
 ## 7. Decision rule — fixed now, never revised
 
-| Rule | Question | Prespecified threshold |
+| Rule | Question | Stated threshold |
 |---|---|---|
 | **R1** sex-bias alignment | Do our gonadal-sex-biased genes sit at correspondingly sex-biased liver chromatin? | supported if **both** P1 and P2 have OR > 1 with the 95% CI lower bound > 1 |
 | **R2** GH-responsiveness | Within the sex-biased chromatin, is the association carried by the GH-responsive subset? | supported if **≥ 2 of the 3** DHS-level contrasts (P3a dynamic, P3b STAT5-bound, P3c hypox-responsive) have OR > 1 with the 95% CI lower bound > 1; **"no GH specificity detected"** if none does; **mixed** if exactly one |
@@ -247,7 +247,7 @@ supported. It may say the GH/STAT5 route is better supported than the steroid
 cistromes only if **R4** is supported. If a rule fails, the letter reports the
 estimate and its interval and says what the analysis cannot establish.
 
-## 8. What this design can and cannot do, stated before the result
+## 8. What this design can and cannot do
 
 * It is an **association between two independent datasets**, not a perturbation.
   Nothing here shows that GH drives our phenotype.
@@ -280,9 +280,9 @@ All in `results/revision_controls/task11_waxman_dhs/`:
 | `gene_level_table.csv` | one row per universe gene: our t statistics, zonation category, locus width, DHS indicators and the four chromatin scores |
 | `sex_biased_dhs_annotated.csv` | the 4,095 sex-biased DHS with every annotation used and whether each landed at one of our genes |
 | `enrichment_tests.csv` | every 2×2 test with OR, fold, intervals, p and counts |
-| `multiplicity_primary.csv` | the BH correction over the prespecified primaries |
+| `multiplicity_primary.csv` | the BH correction over the stated primaries |
 | `strain_b6_cast.csv` | the B6/CAST strain check |
-| `decision_rule.csv` | R1–R4 evaluated against their prespecified thresholds |
+| `decision_rule.csv` | R1–R4 evaluated against their stated thresholds |
 | `all_statistics.csv` | one tidy row per statistic: estimate, interval, p, n, note |
 | `Task11_waxman_dhs.pdf` | four panels, house style |
 | `sessionInfo.txt` | R and package versions |
@@ -317,7 +317,7 @@ before or after a result.** The three entries below add reporting; none changes 
 decision, a threshold or an estimand of §5.
 
 * **2026-12-19 — post-hoc diagnostics added to §5.2 (reporting only).** The
-  prespecified R2 came back *inverted*: all three DHS-level contrasts had odds
+  stated R2 came back *inverted*: all three DHS-level contrasts had odds
   ratios significantly **below** 1. An inverted result demands that we ask whether
   it is an artefact of the ±10 kb window rule, so four diagnostics were added,
   labelled post-hoc in the script and in `all_statistics.csv`, each carrying no
@@ -327,7 +327,7 @@ decision, a threshold or an estimand of §5.
   composition by dynamic/static; (iv) the same dynamic-vs-static question asked
   entirely inside the published data, with the authors' own TAD-based target gene
   and their own sex-bias call and none of our data. R2's verdict is read from the
-  three prespecified contrasts alone and is unchanged by any of them.
+  three stated contrasts alone and is unchanged by any of them.
 * **2026-12-19 — panel A switched from odds ratio to fold enrichment (display
   only).** The sex-independent-DHS specificity control has a 72% baseline rate, so
   its odds ratio (6.53) is large while its fold enrichment (1.31) is small, and an

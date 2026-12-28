@@ -75,7 +75,7 @@ used by WP1. Preserve chain order, slash/underscore, ether/oxygenation and
 structural resolution in formatting-only molecular matching. Primary abundances
 are log2 supplied positive intensities, with no additional normalization or
 imputation. QC CV<=30% and an alternative supplied RNA data layer are
-prespecified sensitivities. After input inspection, before association analysis,
+stated sensitivities. After input inspection, before association analysis,
 the supplied Fill %>=0.5 restriction was added as a separate QC sensitivity.
 Do not remove outcome-driven outliers.
 

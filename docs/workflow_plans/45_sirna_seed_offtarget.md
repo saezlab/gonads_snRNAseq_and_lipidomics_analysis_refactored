@@ -30,7 +30,7 @@ held nowhere. The manuscript's Key Resources Table already carried the Silencer
 Select IDs and they match the sequences exactly; what it lacked, and now gains by
 suggestion, is the sequences themselves.
 
-## Plan and decision rule, fixed before any result was printed
+## Plan and decision rule
 
 - Guide = antisense strand; **seed = guide positions 2–8**.
 - 7mer-m8 site = reverse complement of the seed; 8mer = site + "A".
@@ -70,7 +70,7 @@ once in Python and once in R, and the two agree to the printed digits.
 | Sult3a1 | AAAATAT | 99 | 27 | 0.273 vs 0.276 | 0.98 | 0.69 | 8/10 | 1.65 | 0.026 | no |
 | Mtmr11 | GCAAGTG | 72 | 16 | 0.222 vs 0.127 | 1.98 | 0.028 | 10/10 | 2.91 | 2.3e-4 | yes |
 
-By the prespecified primary rule, Cyp2b9, Cyp2d9 and Mtmr11 are seed-driven;
+By the stated primary rule, Cyp2b9, Cyp2d9 and Mtmr11 are seed-driven;
 Cyp2c38 and Sult3a1 are not. The length-adjusted secondary test moves Sult3a1 into
 the seed-driven group (adjusted OR 1.65, p = 0.026) and leaves **Cyp2c38 the only
 arm with no detectable seed-driven off-targeting under either test**. The threshold

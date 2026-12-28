@@ -7,14 +7,14 @@ different seam, C|D, inference versus perturbation).
 
 ## Why
 
-The a priori arm of the paper has **no main figure**. Its results sit in Figures S10A, S11A-B and
+The enzyme-panel arm of the paper has **no main figure**. Its results sit in Figures S10A, S11A-B and
 S12A-B, while the data-driven arm — MOFA, the gene-lipid-TF network, the Cyp2c38 perturbations — owns
-the whole of Figure 3. The hypothesis-driven results are the cleaner ones and they are in the
+the whole of Figure 3. The enzyme-panel results are the cleaner ones and they are in the
 supplement.
 
 ## The map
 
-Old Figure 3 splits. Its one a priori panel, the C22 bioactive-chain panel, starts the new Figure 3;
+Old Figure 3 splits. Its one panel from that arm, the C22 bioactive-chain panel, starts the new Figure 3;
 everything else becomes Figure 4. Old Figures 4, 5 and 6 each shift up by one.
 
 | old | new | what |
@@ -34,7 +34,7 @@ everything else becomes Figure 4. Old Figures 4, 5 and 6 each shift up by one.
 | Figure 5A-H | **Figure 6A-H** | sex-polarised zonation networks, unchanged within the figure |
 | Figure 6A-K | **Figure 7A-K** | standard versus Western diet, unchanged within the figure |
 
-New Figure 3 holds one panel today. It is to grow with the panels the a priori arm has earned and never
+New Figure 3 holds one panel today. It is to grow with the panels that arm has earned and never
 had: the Elovl1/Cers6 two-ended chain test (Task 24) and Pnpla3 (Task 27). The supplementary figures
 **are not touched**: S10, S11 and S12 keep their panels, and the new main panels are drawn fresh rather
 than moved, because emptying S11 and S12 would force a second renumber of S13-S25 on top of this one.

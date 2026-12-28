@@ -44,7 +44,7 @@ Which network supplies a gene's set is fixed by the round it was picked for: the
 25 March zonation candidates and the April Figure 5 candidates against the zonal
 network of their own context.
 
-## Decision rule, fixed before any result
+## Decision rule
 
 **Gate**: an arm is interpretable if its control-well CPM is at least 5. The
 manuscript's own 0.1 CPM threshold is reported beside it as a sensitivity.

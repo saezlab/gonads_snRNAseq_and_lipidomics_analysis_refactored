@@ -1,8 +1,7 @@
 # Workflow 26 · Chain-length and saturation enzyme panel
 
 The manuscript ("Gonadal sex shapes a coordinated gene-lipid programme in
-hepatocytes") and the reviewer letter (major point 5; R1.12) score an a priori
-panel of 97 enzymes that set acyl-chain length and saturation. Workflow 26
+hepatocytes") and the reviewer letter (major point 5; R1.12) score apanel of 97 enzymes that set acyl-chain length and saturation. Workflow 26
 produces [Figure 3B](../../results/current_panels.md#fig3b) and
 [Figure S7A](../../results/current_panels.md#figs7a), and the panel
 component of Table S15; the knockdown component of Table S15 is
@@ -74,7 +73,7 @@ and documented in [the panel README](../../data/RNA/enzyme_panel/README.md). Its
 scope is set by Figure 1: a gene qualifies if it could feasibly have contributed
 to the class abundances of Figure 1D or the acyl-chain length and saturation of
 Figure 1E–1H. It was defined in December 2026, after the results of the original
-panel were known, so it is **not a prespecified list** and must not be described
+panel were known, so it is **not a stated list** and must not be described
 as one. The 97 are kept unconditionally and keep their published group; the
 `in_original_97` column separates the two halves.
 
@@ -85,7 +84,7 @@ definition columns (`in_original_97`, `selection`, `go_term`, `go_term_name`,
 `go_term_genes`, `lipid_enzyme_activity`, `annotation_release`) after `group`,
 and drops the as-run comparison columns, which exist only for the 97.
 
-| Claim | a priori 97 | expanded 366 | the 269 added |
+| Claim | original 97 | expanded 366 | the 269 added |
 | --- | --- | --- | --- |
 | Expressed in hepatocytes | 89 | 324 | 235 |
 | Sex-biased (BH q < 0.05) | 26 (29.2%) | 97 (29.9%) | 71 (30.2%) |
@@ -99,12 +98,12 @@ gonadectomy reversal r = −0.804 over the 97 sex-biased genes, 81 changing sign
 GDX FDR < 0.05 for Abcd2, Acnat2 and Elovl3; highest in hepatocytes 148 of 324.
 The one statistic whose significance changes is the GH-pulse test: 19 of 92
 sex-biased versus 25 of 223 other expressed, sample OR 2.06, p = 0.033, against
-OR 2.84, p = 0.109 on the a priori panel.
+OR 2.84, p = 0.109 on the 97-enzyme panel.
 
 The expanded run is published at
 `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel_expanded/`.
 Figures 3B and 3C and the mediation, chromatin and zonation analyses still read
-the a priori panel; only Figure S7B is drawn from the expanded one.
+the 97-enzyme panel; only Figure S7B is drawn from the expanded one.
 
 ## Vulnerabilities and notes for the text
 

@@ -230,7 +230,7 @@ Rscript scripts/reports/enzyme_zone_by_sex.R --output=results/runs/NEW_DIR
 ## Figure 6G: the chain-length enzyme panel, in zonation
 
 `scripts/reports/enzyme_panel_zonation.R` draws the first panel of Figure 6's bottom row, which puts
-Figure 3's question on this workflow's axes: every hepatocyte-expressed enzyme of the a priori
+Figure 3's question on this workflow's axes: every hepatocyte-expressed enzyme of the 97-enzyme
 chain-length and saturation panel (`TableS15_enzyme_panel.csv`, Workflow 26) is placed at its
 periportal minus pericentral t inside ovary-bearing mice (`portalova_vs_centralova`) against the
 same inside testis-bearing mice (`portaltestes_vs_centraltestes`), both read from

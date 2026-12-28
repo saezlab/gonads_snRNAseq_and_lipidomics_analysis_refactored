@@ -1571,7 +1571,7 @@
         },
         {
           "command": "Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output=results/runs/workflow07_enzyme_kd",
-          "effect": "Fit the CSB334 enzyme knockdowns and write the pages behind Figures 3G and S8C, the Table S15 knockdown component and the prespecified chain tests."
+          "effect": "Fit the CSB334 enzyme knockdowns and write the pages behind Figures 3G and S8C, the Table S15 knockdown component and the stated chain tests."
         },
         {
           "command": "Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --validate-only",
@@ -1589,7 +1589,7 @@
       "notes": [
         "Default zonal mode uses the selected expanded-marker FCG reference. Both independent modes use the global MOFA network.",
         "F–G use one row per exact matched lipid for the plot and the native ULM. Display capping at ±10 applies to the plotted points.",
-        "Prespecified Mtmr11 malePP is separate from adaptive best context; ULM fullKDbackground differs from matchedscatter universe.",
+        "Stated Mtmr11 malePP is separate from adaptive best context; ULM fullKDbackground differs from matchedscatter universe.",
         "Workflow11 in-vivoKO is independent;07b/07c are compatibility phase entries for11.",
         "--enzyme-kd-only fits log2 TIC with one coefficient per siRNA plus the four-replicate-set block of the paired CSB334 RNA fit; the unblocked fit is reported as a sensitivity. Elovl3 is not expressed in cultured hepatocytes and is left out of the panels.",
         "--lipid-treatment-only reuses the CSB334 reader, merge and chain annotation with the CSB335 expected counts, fits each lipid arm against vehicle with the same four-replicate-set block, and looks up each applied species by canonical name. LPS(18:0) is carried only as the tentative negative-mode annotation LPS 18:0* and does not rise significantly, so uptake is not confirmed."
@@ -2109,7 +2109,7 @@
         "No report-only mode; PDF builder separate.",
         "Phase 4 pairing: 1999 within-sex and 1999 within-sex-and-genotype CYP2C38 permutations, seed 20261209; --pairing-permutations (else --permutations) and --pairing-seed override.",
         "Join KO mice to P4562 columns only through P4562_sample_key_csb327.csv; facility .tsv and Full_dataset_V1.csv replicate numbers differ for male hetKO.",
-        "Phase 4 also reports CYP2C38 by group with four cross-sex comparisons (Welch and Wilcoxon) and an arachidonate-pathway panel of 37 proteins; these test the saturation premise of the Figure 4H-K text and are exploratory, not pre-registered.",
+        "Phase 4 also reports CYP2C38 by group with four cross-sex comparisons (Welch and Wilcoxon) and an arachidonate-pathway panel of 37 proteins; these test the saturation premise of the Figure 4H-K text and are exploratory.",
         "limma prints 'Partial NA coefficients for 27 probes' in the arachidonate panel: proteins detected in only one sex, such as the male-specific Cyp4a12 proteins, are left as NA instead of imputed."
       ],
       "evidence": [
@@ -5877,7 +5877,7 @@
         "scripts/reports/arm_gene_expression_panel.R"
       ],
       "plan": "docs/workflow_plans/figure_3_sphingolipid_chain_length.md",
-      "purpose": "Draw the four arm genes' hepatocyte expression in the two gonadal designs the figure rests on: Four Core Genotypes ovaries against testes above, the gonadectomy cohort's males sham against gonadectomised below. Not restricted to the a priori 97-enzyme panel, which lacks Sgms1, so all four arms can be shown without changing the panel's definition.",
+      "purpose": "Draw the four arm genes' hepatocyte expression in the two gonadal designs the figure rests on: Four Core Genotypes ovaries against testes above, the gonadectomy cohort's males sham against gonadectomised below. Not restricted to the 97-enzyme panel, which lacks Sgms1, so all four arms can be shown without changing the panel's definition.",
       "status": "Plot-only entry for the revised Figure 3",
       "inputs": [
         {
@@ -6021,7 +6021,7 @@
         "scripts/reports/enzyme_knockdown_arm_grid.R"
       ],
       "plan": "docs/workflow_plans/figure_3_sphingolipid_chain_length.md",
-      "purpose": "Draw the knockdown block of Figure 3 as three pages whose four rows are level: the depletion of each gene, the change of its sphingolipids from the control well by N-acyl chain length, and the effect on its own prespecified lipid set against the comparison set of that test.",
+      "purpose": "Draw the knockdown block of Figure 3 as three pages whose four rows are level: the depletion of each gene, the change of its sphingolipids from the control well by N-acyl chain length, and the effect on its own stated lipid set against the comparison set of that test.",
       "status": "Plot-only entry for the revised Figure 3",
       "inputs": [
         {
@@ -6057,7 +6057,7 @@
           "availability_note": "Shipped in Git."
         },
         {
-          "name": "Enzyme knockdown lipid effects and the prespecified chain tests",
+          "name": "Enzyme knockdown lipid effects and the stated chain tests",
           "paths": [
             "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv",
             "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv"
@@ -6081,7 +6081,7 @@
         }
       ],
       "calls": [],
-      "validation": "Re-fits nothing but the two-sided Wilcoxon test of each gene’s own depletion. Asserts the N-acyl chain lengths drawn, the species count of each, four wells per condition, that every knockdown well has a control well of its own replicate block, and that every knockdown minus control difference in Figure 3F is the mean logFC of the same species in Table S15. Checks that fewer than one species in a hundred is drawn on the display limit of Figure 3G, that each row of Figure 3G draws the two groups of its own prespecified test, and that no label is wider than its place. Point jitter is drawn under a fixed seed.",
+      "validation": "Re-fits nothing but the two-sided Wilcoxon test of each gene’s own depletion. Asserts the N-acyl chain lengths drawn, the species count of each, four wells per condition, that every knockdown well has a control well of its own replicate block, and that every knockdown minus control difference in Figure 3F is the mean logFC of the same species in Table S15. Checks that fewer than one species in a hundred is drawn on the display limit of Figure 3G, that each row of Figure 3G draws the two groups of its own stated test, and that no label is wider than its place. Point jitter is drawn under a fixed seed.",
       "overwrite": "Writes Figure3E.pdf, Figure3F.pdf, Figure3G.pdf and Figure3F_points.csv. The default output is the committed panel shelf and the knockdown source data; pass --output=DIRECTORY to write all four into a scratch directory instead.",
       "commands": [
         {
@@ -6113,11 +6113,11 @@
         "scripts/reports/enzyme_knockdown_class_survey.R"
       ],
       "plan": "docs/workflow_plans/07_validation_experiments.md",
-      "purpose": "Draw the class-by-class survey of the CSB334 knockdowns: every fitted species of every arm over the eighteen lipid classes with five or more measured species, with each arm’s own prespecified set marked and its rank-sum p printed.",
+      "purpose": "Draw the class-by-class survey of the CSB334 knockdowns: every fitted species of every arm over the eighteen lipid classes with five or more measured species, with each arm’s own stated set marked and its rank-sum p printed.",
       "status": "Plot-only entry for a panel that is in no figure",
       "inputs": [
         {
-          "name": "Enzyme knockdown lipid effects and the prespecified chain tests",
+          "name": "Enzyme knockdown lipid effects and the stated chain tests",
           "paths": [
             "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv",
             "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv"
@@ -6148,7 +6148,7 @@
         }
       ],
       "calls": [],
-      "validation": "Re-fits nothing. Rebuilds every prespecified set from its own predicate and asserts the member count, the reference count and both medians against prespecified_chain_tests.csv. Class columns are proportional to the number of species they carry and the jitter seed is fixed, so no marker moves between runs.",
+      "validation": "Re-fits nothing. Rebuilds every stated set from its own predicate and asserts the member count, the reference count and both medians against prespecified_chain_tests.csv. Class columns are proportional to the number of species they carry and the jitter seed is fixed, so no marker moves between runs.",
       "overwrite": "Writes only enzyme_knockdown_class_survey.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
       "commands": [
         {
@@ -6173,7 +6173,7 @@
         "scripts/reports/enzyme_panel_zonation.R"
       ],
       "plan": "docs/workflow_plans/05_zonation_analysis.md",
-      "purpose": "Draw Figure 6G at its slot size: every hepatocyte-expressed enzyme of the a priori chain-length and saturation panel placed on Figure 6A's axes, at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, coloured by the four sex-and-zone classes of Figure 6A-B where the enzyme is zonated in one gonadal sex and not the other, ringed where Figure 6 selects it, and with Cers6 drawn large and in black.",
+      "purpose": "Draw Figure 6G at its slot size: every hepatocyte-expressed enzyme of the 97-enzyme chain-length and saturation panel placed on Figure 6A's axes, at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, coloured by the four sex-and-zone classes of Figure 6A-B where the enzyme is zonated in one gonadal sex and not the other, ringed where Figure 6 selects it, and with Cers6 drawn large and in black.",
       "status": "Plot-only entry; its artwork moves into Figure 5E",
       "inputs": [
         {
@@ -7435,7 +7435,7 @@
         "decoupleR's ULM fits the readout on the weight vector across every feature of the matrix, with weight 0 outside the set; restricting the fit to the matched lipids instead gives a different number (Mtmr11 set, Cyp2d9 knockdown: -7.52 against -8.08). The matched-lipid variant is what Figures 4F-G report (Cyp2c38 -3.39, Cyp2d9 +0.72); the whole-matrix variant is what the saved validation score tables carry (-3.13, +0.51). Both are correct for what they are; do not mix them. All six values moved with the 22 December deduplication; before it they were -7.66 against -8.31, -4.27 and -0.366, -4.00 and -0.46, and the Cyp2d9 pair also changed sign.",
         "Each permutation draw applies one lipid relabelling to all five knockdowns at once, so the between-knockdown correlation - the shared transfection response - is preserved. This workflow therefore tests gene-lipid pairing, not independence of the arms.",
         "Only Cyp2c38 is the most negative cell in both its row and its column of the design matrix. Cyp2d9 wins its column but not its row: its own knockdown hits the Mtmr11 Figure 5 set harder (-7.52) than the Mtmr11 knockdown does (-6.65). Mtmr11 wins its row but not its column. Cyp2b9 wins its column but not its row, Sult3a1 neither, and Sult3a1 scores positively on its own set.",
-        "The direction of the decision rule (one-sided negative) was fixed from the paper's own validation claim before the permutation null was run. Sult3a1 and the off-design Cyp2b9 zonal arm score positively and are failures under that rule, not nulls; their two-sided p values are 0.061 and 0.089.",
+        "The direction of the decision rule (one-sided negative) follows the paper's own validation claim, not the permutation null. Sult3a1 and the off-design Cyp2b9 zonal arm score positively and are failures under that rule, not nulls; their two-sided p values are 0.061 and 0.089.",
         "Cyp2d9 is nominally null on its own Figure 3 set (+0.51, p = 0.61) and, since the 22 December deduplication, fails the double-centred rule as well (one-sided permutation p = 0.059, BH q = 0.074). On the 1,254-feature lipidome it scored -0.46, p = 0.65 raw and passed at q = 2.0e-3; that pass is withdrawn and is one of the two conclusions the deduplication reversed. The other runs the other way: the Cyp2b9 design arm on the Figure 3 network now passes (q = 0.0075) where it used not to. The off-design Cyp2b9 zonal arm is unaffected and still fails."
       ],
       "evidence": [
@@ -7543,7 +7543,7 @@
         "scripts/workflows/36_shared_transfection_response_lipids.R"
       ],
       "plan": "docs/workflow_plans/36_shared_transfection_response_lipids.md",
-      "purpose": "Table S20 removed the shared transfection response from the transcript side of the knockdown experiments; the lipid side had no equivalent. This workflow measures the shared structure in both lipid readouts, removes it two ways (PC1 and the across-arm mean), and re-runs every Workflow 35 score and every prespecified chain test on each residualised readout under the same decision rule, so that raw and corrected are judged by the same standard.",
+      "purpose": "Table S20 removed the shared transfection response from the transcript side of the knockdown experiments; the lipid side had no equivalent. This workflow measures the shared structure in both lipid readouts, removes it two ways (PC1 and the across-arm mean), and re-runs every Workflow 35 score and every stated chain test on each residualised readout under the same decision rule, so that raw and corrected are judged by the same standard.",
       "status": "Executable; verified run 19 December 2026 (results/revision_controls/task02_shared_transfection_response, 10,000 permutations, seed 20261219)",
       "inputs": [
         {
@@ -7567,7 +7567,7 @@
           "availability_note": "Tracked."
         },
         {
-          "name": "Tracked prespecified chain tests",
+          "name": "Tracked stated chain tests",
           "paths": [
             "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv"
           ],
@@ -7643,7 +7643,7 @@
           "mode": "--output"
         },
         {
-          "name": "(c) Prespecified tests and the tidy statistics",
+          "name": "(c) Stated tests and the tidy statistics",
           "paths": [
             "<output>/prespecified_tests_readouts.csv",
             "<output>/all_statistics.csv"
@@ -7661,7 +7661,7 @@
         }
       ],
       "calls": [],
-      "validation": "Two reproduction checks run before any result is printed: the closed-form ULM against every tracked decoupleR score (865 zonal, 3,830 global) and the raw prespecified chain tests against their tracked p values. Either failing stops the workflow. The ULM, the double-centring and the permutation null are Workflow 35's, unchanged; only the readout differs, so raw and residualised verdicts are comparable by construction.",
+      "validation": "Two reproduction checks run before any result is printed: the closed-form ULM against every tracked decoupleR score (865 zonal, 3,830 global) and the raw chain tests against their tracked p values. Either failing stops the workflow. The ULM, the double-centring and the permutation null are Workflow 35's, unchanged; only the readout differs, so raw and residualised verdicts are comparable by construction.",
       "overwrite": "Writes only under --output; existing files in that directory are replaced.",
       "commands": [
         {
@@ -7675,7 +7675,7 @@
       ],
       "notes": [
         "Two residualisations are reported side by side because neither is obviously correct: PC1 removes the strongest shared direction whatever it is, the mean removes exactly what is common to all five arms. Where they disagree, that disagreement is the result.",
-        "The task brief asks for three prespecified set tests; the repository records four (Cers6 to C16:0 N-acyl sphingolipids, Sgms1 to SM, Sgms1 to C16:0 as a prespecified negative control, and Scd1 to 16:1/18:1 glycerolipids). All four are reported and the discrepancy is flagged rather than resolved by dropping one.",
+        "The task brief asks for three set tests; the repository records four (Cers6 to C16:0 N-acyl sphingolipids, Sgms1 to SM, Sgms1 to C16:0 as a negative control, and Scd1 to 16:1/18:1 glycerolipids). All four are reported and the discrepancy is flagged rather than resolved by dropping one.",
         "The permutation is applied to the residualised matrix, so the null is a null for the residualised statistic rather than the raw one."
       ],
       "evidence": [
@@ -7691,7 +7691,7 @@
         "scripts/workflows/37_within_arm_dose_response.R"
       ],
       "plan": "docs/workflow_plans/37_within_arm_dose_response.md",
-      "purpose": "Test whether a well's own residual target expression predicts the size of its lipid change, within a knockdown arm. CSB334 is the only round whose RNA-seq and lipidomics come from the same wells, so it is the only cohort that can carry the test; four prespecified enzyme-to-lipid pairings are taken from the repository's own chain tests and Elovl6 is skipped because it has none. Answers the dose-response question in the reviewer letter.",
+      "purpose": "Test whether a well's own residual target expression predicts the size of its lipid change, within a knockdown arm. CSB334 is the only round whose RNA-seq and lipidomics come from the same wells, so it is the only cohort that can carry the test; four stated enzyme-to-lipid pairings are taken from the repository's own chain tests and Elovl6 is skipped because it has none. Answers the dose-response question in the reviewer letter.",
       "status": "Executable; verified run 19 December 2026 (results/revision_controls/task03_within_arm_dose_response). The result is a negative.",
       "inputs": [
         {
@@ -7728,7 +7728,7 @@
       ],
       "outputs": [
         {
-          "name": "Prespecified sets and well-level data",
+          "name": "Stated sets and well-level data",
           "paths": [
             "<output>/set_definitions.csv",
             "<output>/target_expression.csv",
@@ -7766,7 +7766,7 @@
       ],
       "notes": [
         "March and April rounds are excluded by design: their RNA-seq and lipidomics were run on different plates, so no well-level pairing exists and an arm-level average would answer a different question.",
-        "Elovl6 is absent because it has no prespecified lipid set in the repository or the task brief. Choosing one after seeing the data would break the fixed-plan rule.",
+        "Elovl6 is absent because it has no stated lipid set in the repository or the task brief. Choosing one after seeing the data would break the fixed-plan rule.",
         "The lme4 pooled fit is singular with four arms. It is reported with that flag rather than dropped, and neither pooled within-arm estimate should be quoted on its own: they disagree on the same 16 wells."
       ],
       "evidence": [
@@ -8273,7 +8273,7 @@
         }
       ],
       "notes": [
-        "A labelled post-hoc extension, prompted on 19 December 2026 by the observation that co-regulation may be the biology rather than the confound. It carries no decision rule and does not revisit Task 5's verdict, which was fixed before its numbers were seen.",
+        "A labelled post-hoc extension, prompted on 19 December 2026 by the observation that co-regulation may be the biology rather than the confound. It carries no decision rule and does not revisit Task 5's verdict, which stands as recorded.",
         "CORRECTION OF RECORD: withdraws the repository gap Task 5 recorded for the Figure 5 zonal networks. All 21,318 published weights are reproduced exactly from the tracked matrix (max 1.17e-15, r = 1.000000).",
         "r_axis is exact arithmetic, not a model: it is the edge's coefficient with the within-gonad cross-product set to zero. Because it is a function of two per-feature numbers it carries no pairwise information, so anything the network identifies about which gene pairs with which lipid must lie in r_within.",
         "The chromosomal axis is estimated from 10 or 11 mice per cell; a null there is weak evidence and is reported as a measurement, not an absence.",
@@ -8455,7 +8455,7 @@
       ],
       "notes": [
         "The covariate is constant within a mouse and so is nearly orthogonal to a within-mouse zonation contrast: the interaction t correlates at r = 0.9999 before and after adjustment. Part (a) passing means this adjustment does not disturb the gene calls, not that the calls have been shown robust to composition in general. Part (c) addresses the concern directly.",
-        "The verdict is mixed: 99.4% of the 173 genes are reselected (rule: >= 70%) but the Figure 6C proportions rank-correlate at rho = 0.676 (rule: >= 0.80). That rho is driven by classes holding one or two lipids; over the 15 classes holding at least 10 species it is 0.746 (97 of the 116 cells). The prespecified threshold is not revised.",
+        "The verdict is mixed: 99.4% of the 173 genes are reselected (rule: >= 70%) but the Figure 6C proportions rank-correlate at rho = 0.676 (rule: >= 0.80). That rho is driven by classes holding one or two lipids; over the 15 classes holding at least 10 species it is 0.746 (97 of the 116 cells). The stated threshold is not revised.",
         "Adjusting for composition moves lipids towards association, not away: 520 associated lipids become 571.",
         "SKIPPED: the per-gene sex-by-position spline. It needs per-nucleus expression, and the tracked pseudobulk transport declares individual_nuclei: false. REPOSITORY GAP: the repository lets a reader verify the zonation assignment and the pseudobulk that follows, but not re-bin the nuclei on a continuous grid. It limits re-analysis, not the reproduction of a published number.",
         "The lipid gonad bias is not recomputed, since a bulk lipid measurement carries no nuclear composition."
@@ -8551,7 +8551,7 @@
         }
       ],
       "notes": [
-        "Plan and decision rule were fixed before any result was printed. An arm is called seed-driven if its own-seed Fisher q < 0.05 and its own seed beats at least 9 of the other 10 duplex seeds on the same gene list.",
+        "The plan and decision rule are as recorded. An arm is called seed-driven if its own-seed Fisher q < 0.05 and its own seed beats at least 9 of the other 10 duplex seeds on the same gene list.",
         "By that primary rule Cyp2b9 (q = 0.0028), Cyp2d9 (q = 0.028) and Mtmr11 (q = 0.028) are seed-driven and Cyp2c38 (q = 0.69) and Sult3a1 (q = 0.69) are not. The length-adjusted secondary test moves Sult3a1 in (adjusted OR 1.65, p = 0.026) and leaves Cyp2c38 the only arm negative under both. The threshold was not revised after seeing this.",
         "Arm-specific down genes have shorter 3'UTRs than background (median log10 length 2.90-3.01 against 3.13), which depresses the raw odds ratio, so the primary test is the conservative one.",
         "None of the genes quoted for Cyp2c38 in the reviewer response carries the seed match, nor do the paralogues Cyp2c29 and Cyp2c37. For Cyp2d9, Acsl6 and Cyb5a do; the other eight quoted genes do not.",
@@ -8575,7 +8575,7 @@
       ],
       "plan": "docs/workflow_plans/42_maldi_resampled_contrasts.md",
       "purpose": "Asks whether the Figure 5H contrasts depend on treating MALDI pixels as replicates. Audits the unit the published statistics actually use, reproduces Figure 5H from the tracked core-zone means, bootstraps and leave-one-out resamples at the mouse level, compares pixel-weighted with equal-weight aggregation, quantifies what pixel-level testing would have done to the p values, and establishes the n behind Figure 5G from tracked tables.",
-      "status": "Executable; verified run 19 December 2026. The premise of the concern does not hold: Figure 5H already takes one mean per ion x mouse x zone, reproduced to 4.66e-15 with 0 of 497 ions changing category. Four of five prespecified rules pass; R3 fails and is reported in full.",
+      "status": "Executable; verified run 19 December 2026. The premise of the concern does not hold: Figure 5H already takes one mean per ion x mouse x zone, reproduced to 4.66e-15 with 0 of 497 ions changing category. Four of five stated rules pass; R3 fails and is reported in full.",
       "inputs": [
         {
           "name": "Experiment 4 sample sheet",
@@ -8706,7 +8706,7 @@
         "R3 FAILS and is reported in full: the largest relative change in a category count over the six leave-one-mouse-out refits is 0.409 against a rule of 0.25 (0.320 with Leiden zones), driven by the two smallest categories. The continuous effects are unmoved (Pearson r >= 0.998 zonation, >= 0.985 sex, in every refit), so what is fragile is the threshold rule on small counts, not the measurement. The threshold was not revised.",
         "Pseudo-replication quantified on real data: for taurocholate, female versus male pericentral is null between mice (p = 0.85) but reaches p = 1.5e-113 if pixels are treated as replicates; effect sizes agree and only the p values differ. R5 reports 303.6 orders of magnitude after flooring an underflowed p at .Machine$double.xmin.",
         "Figure 5G n, computed from tracked tables and agreeing with the existing Table S30 row: Experiment 4 is 6 mice (3 female, 3 male), one TMA core each, 550,497 pixels of which 477,404 are zoned; Experiment 2 is 2 mice, one whole section each, 380,950 pixels of which 341,698 are zoned.",
-        "SKIPPED, declared before any result: a pixel-level recomputation across all 564 ions, because only one ion's per-pixel intensities are tracked; and any Experiment 2 between-mouse resample, because n = 1 per sex."
+        "SKIPPED, declared in the plan: a pixel-level recomputation across all 564 ions, because only one ion's per-pixel intensities are tracked; and any Experiment 2 between-mouse resample, because n = 1 per sex."
       ],
       "evidence": [
         "results/revision_controls/task08_maldi_resampling/task08_statistics.csv",
@@ -8725,8 +8725,8 @@
         "scripts/workflows/43_mediation_sex_enzyme_lipid.R"
       ],
       "plan": "docs/workflow_plans/43_mediation_sex_enzyme_lipid.md",
-      "purpose": "Asks formally whether the a priori lipid-metabolic enzymes carry the gonadal-sex effect on the lipidome, or merely accompany it. Fits a linear structural equation model per enzyme-lipid pair in the FCG cohort, where exposure, mediator and outcome are measured in the same animal, bootstraps the indirect effect, derives the Imai sensitivity parameter rho*, and repeats the whole thing out of sample in the gonadectomy cohort.",
-      "status": "Executable; verified run 22 December 2026 on the deduplicated panel (seed 20261219). Negative: the prespecified claim gate is closed. Reported in full, with every pair written out whatever it shows.",
+      "purpose": "Asks formally whether the lipid-metabolic enzyme panel's enzymes carry the gonadal-sex effect on the lipidome, or merely accompany it. Fits a linear structural equation model per enzyme-lipid pair in the FCG cohort, where exposure, mediator and outcome are measured in the same animal, bootstraps the indirect effect, derives the Imai sensitivity parameter rho*, and repeats the whole thing out of sample in the gonadectomy cohort.",
+      "status": "Executable; verified run 22 December 2026 on the deduplicated panel (seed 20261219). Negative: the stated claim gate is closed. Reported in full, with every pair written out whatever it shows.",
       "inputs": [
         {
           "name": "FCG per-mouse linkage",
@@ -8810,7 +8810,7 @@
           ],
           "producer": "curated",
           "mode": "all",
-          "role": "The 97 lipid-metabolic enzymes of Figure S7 and Table S15, with the hepatocyte expression flag. Fixes the mediator roster before any estimate, so the pairs are not chosen on the mediation result.",
+          "role": "The 97 lipid-metabolic enzymes of Figure S7 and Table S15, with the hepatocyte expression flag. Fixes the mediator roster independently of the estimates, so the pairs are not chosen on the mediation result.",
           "availability_note": "Tracked."
         },
         {
@@ -8821,7 +8821,7 @@
           "producer": "03",
           "mode": "all",
           "role": "The full 769 x 828 coefficient matrix, not a thresholded edge list; used only to choose which enzyme-lipid pairs to test, at |r| >= 0.65.",
-          "availability_note": "Tracked. This filter is computed in the FCG animals, so the FCG estimates are post-selection and the GDX cohort is the out-of-sample test. The plan says so before any result."
+          "availability_note": "Tracked. This filter is computed in the FCG animals, so the FCG estimates are post-selection and the GDX cohort is the out-of-sample test. The plan says so."
         }
       ],
       "outputs": [
@@ -8874,8 +8874,8 @@
         }
       ],
       "notes": [
-        "Roster, fixed before any estimate: 97 a priori enzymes -> 89 expressed -> 64 also among the network's 766 genes; 706 network lipid targets -> 458 measured in both cohorts; of 29,312 candidate pairs, the 867 at |network r| >= 0.65 (23 enzymes x 208 lipids). The same 867 pairs are tested in every contrast. Before the 22 December 2026 lipid deduplication the roster read 62 enzymes, 828 network lipids -> 481, and 886 pairs (22 x 210).",
-        "Prespecified decision rule, never revised after a result: D1 requires at least 50% of FCG pairs BH-significant with the ACME sign matching the total effect; D2 requires at least 25% of the same pairs to replicate in sham-operated GDX mice; D3 calls the result fragile below a median |rho*| of 0.3 and robust at or above 0.5.",
+        "Roster: 97 panel enzymes -> 89 expressed -> 64 also among the network's 766 genes; 706 network lipid targets -> 458 measured in both cohorts; of 29,312 candidate pairs, the 867 at |network r| >= 0.65 (23 enzymes x 208 lipids). The same 867 pairs are tested in every contrast. Before the 22 December 2026 lipid deduplication the roster read 62 enzymes, 828 network lipids -> 481, and 886 pairs (22 x 210).",
+        "Stated decision rule, never revised after a result: D1 requires at least 50% of FCG pairs BH-significant with the ACME sign matching the total effect; D2 requires at least 25% of the same pairs to replicate in sham-operated GDX mice; D3 calls the result fragile below a median |rho*| of 0.3 and robust at or above 0.5.",
         "FCG (n = 43): 239 of 867 pairs reach BH q < 0.05, but the median proportion mediated is only 0.163 and 740 of 867 direct effects still exclude zero. D1 = 0.275, not supported.",
         "GDX replication is null in all three contrasts: 0 of 867 pairs BH-significant in sham testes versus sham ovaries (n = 12; smallest q 0.347), in male gonadectomy (n = 11) or in ovariectomy (n = 11). Sign agreement with FCG is 481 of 867 (exact binomial p = 0.0014) - above chance, but not replication. D2 = 0.000.",
         "Sensitivity: rho*, the error correlation at which the indirect effect crosses zero, is cor(e1, e2) in the linear model (Imai, Keele & Yamamoto 2010, Theorem 2). Its median is 0.445 over the FCG-significant pairs and only 100 of 867 pairs reach 0.5, so a moderate unmeasured confounder abolishes the indirect effect. Even the largest indirect effect in the data, Elovl3 -> SM(18:1;O2/24:4) with proportion mediated 0.697, has rho* = -0.425.",
@@ -8901,7 +8901,7 @@
       ],
       "plan": "docs/workflow_plans/41_internal_standard_renormalisation.md",
       "purpose": "Asks whether the lipid conclusions depend on the facility pipeline's own normalisation. Re-runs the identical species-level limma fits and lipid-class ULM after renormalising each sample to its spiked EquiSPLASH / SPLASH internal standards, in every cohort whose tracked export still carries standard rows, and reports the published arm and the renormalised arm side by side.",
-      "status": "Executable; verified run 19 December 2026. Mixed: the prespecified primary arm fails in three of seven cohorts and the Figure 1D cohort cannot be tested at all, both reported in full.",
+      "status": "Executable; verified run 19 December 2026. Mixed: the stated primary arm fails in three of seven cohorts and the Figure 1D cohort cannot be tested at all, both reported in full.",
       "overwrite": "Writes only into --output; creates it if absent. Reads every cohort input read-only.",
       "inputs": [
         {
@@ -8932,7 +8932,7 @@
           ],
           "producer": "curated",
           "mode": "all",
-          "role": "Figure 3 cohort: 16 standards, 1,237 lipids, 32 mice. The cohort that fails the prespecified rule most clearly in the mode-split arm.",
+          "role": "Figure 3 cohort: 16 standards, 1,237 lipids, 32 mice. The cohort that fails the stated rule most clearly in the mode-split arm.",
           "availability_note": "Tracked."
         },
         {
@@ -8975,7 +8975,7 @@
           ],
           "producer": "curated",
           "mode": "all",
-          "role": "In vitro knockdown cohort: 14 standards, 758 lipids, 24 wells. Passes the prespecified rule.",
+          "role": "In vitro knockdown cohort: 14 standards, 758 lipids, 24 wells. Passes the stated rule.",
           "availability_note": "Tracked."
         },
         {
@@ -9061,9 +9061,9 @@
       "notes": [
         "The gap, stated plainly: the FCG export carries no internal-standard rows in any tracked file, so the Figure 1D class-level ULM cannot be renormalised. The standards were spiked and are present in every later export from the same facility, but they are absent from the matrix the laboratory supplied. No proxy standard, simulated intensity or reconstructed standard was substituted.",
         "Seven cohorts do carry standards, 103 in total, and all 103 are informative: each varies more across biological samples (CV 8.4 to 80.6 per cent) than across pooled QC injections (CV 1.1 to 28.7 per cent).",
-        "Prespecified rule, never revised: P1 class-ULM Pearson r at least 0.90, P2 every class significant under the pipeline keeps its sign, P3 no class becomes significant with the opposite sign. Primary arm IS_global, one median-of-standards offset per sample per ion mode.",
+        "Stated rule, never revised: P1 class-ULM Pearson r at least 0.90, P2 every class significant under the pipeline keeps its sign, P3 no class becomes significant with the opposite sign. Primary arm IS_global, one median-of-standards offset per sample per ion mode.",
         "The primary arm fails in three of seven cohorts and that is reported as a failure: CF453 P1 0.887, Lipid treatment Exp3 0.891, Cyp2c38 knockout 0.666 with P2 0.778 and two new opposite-sign classes.",
-        "The failures come from the ion-mode split, not from the standards. The prespecified IS_pooled arm, one offset per sample, passes the same unchanged rule in six of seven cohorts (P1 0.900 to 0.999; the knockout cohort moves from 0.666 to 0.990 and CF453 from 0.887 to 0.979). Its single failure is GDX on P3 alone, one class on a contrast the manuscript does not report.",
+        "The failures come from the ion-mode split, not from the standards. The stated IS_pooled arm, one offset per sample, passes the same unchanged rule in six of seven cohorts (P1 0.900 to 0.999; the knockout cohort moves from 0.666 to 0.990 and CF453 from 0.887 to 0.979). Its single failure is GDX on P3 alone, one class on a contrast the manuscript does not report.",
         "What matters for the paper is positive. Every sex contrast keeps its pattern in every cohort: class-ULM r 0.942 to 0.999 and 95.2 to 100 per cent sign retention, with internal-standard offsets at or below 0.22 log2 and intervals spanning zero in all sex contrasts except the Western-diet one. Both published nulls hold under both normalisations: zero lipids at q below 0.05 in all four Cyp2c38 knockout contrasts and zero in the XX versus XO karyotype contrast.",
         "New substantive finding in CF453: against the standards the Western-diet effect is about 1 log2 larger in males (+1.08, 95 per cent CI +0.73 to +1.42, p = 1.2e-06) than the TIC-normalised table reports, the expected behaviour of a total-ion-current denominator in a steatosis model. At class level, TG in the sex-by-diet interaction moves from +1.35 (q = 0.25) to +4.82 (q below 0.001): the male-specific Western-diet triacylglycerol gain becomes clearer under the standards, not weaker.",
         "The honest cost is power, not direction: the count of lipids at BH q below 0.05 falls by roughly a quarter to a half in every cohort, because the denominator is estimated from a dozen spiked features instead of about a thousand measured ones. Effect sizes, ordering and sign are preserved.",
@@ -9227,7 +9227,7 @@
       ],
       "notes": [
         "One fixed annotation rule, taken unchanged from Figure S6D: a gene carries a site if any peak overlaps its GENCODE vM23 locus extended by 10 kb on both sides. Not a new rule, which is what makes the head-to-head against AR and ERalpha fair: same universe, same windows, same chain, same test, only the peak set changes.",
-        "Prespecified rule, fixed in writing after the inventory and the build determination and before any estimand was computed, never revised: R1 sex-bias alignment (both tests odds ratio above 1 with the interval lower bound above 1), R2 GH-responsiveness (at least 2 of 3 DHS-level contrasts likewise), R3 zonation (adjusted odds ratio with the interval excluding 1), R4 head-to-head (sex-biased-DHS fold lower bound above both steroid point estimates). BH over exactly seven primaries; the largest adjusted p is 5.3e-05.",
+        "Stated rule, fixed in writing after the inventory and the build determination and before any estimand was computed, never revised: R1 sex-bias alignment (both tests odds ratio above 1 with the interval lower bound above 1), R2 GH-responsiveness (at least 2 of 3 DHS-level contrasts likewise), R3 zonation (adjusted odds ratio with the interval excluding 1), R4 head-to-head (sex-biased-DHS fold lower bound above both steroid point estimates). BH over exactly seven primaries; the largest adjusted p is 5.3e-05.",
         "R1 supported. Male-biased genes carry a male-biased DHS at odds ratio 2.68 (2.35-3.07) and female-biased genes a female-biased DHS at 5.97 (5.04-7.05). Directional: the discordant pairings go the other way (0.50) or are far weaker (1.46), the robust tier strengthens both, and locus-width adjustment changes nothing material. Continuous and monotone across all ten deciles: Spearman rho 0.226 (0.210-0.242) between the gonadal-sex t and the gene's chromatin sex score over 15,190 genes.",
         "R2 returned 'no GH specificity detected' and the association runs inverted. Within the 2,729 male-biased DHS, the pulse-dynamic (0.62, 0.51-0.76), STAT5-bound (0.57, 0.48-0.69) and hypophysectomy-responsive (0.69, 0.57-0.83) subsets are less likely to land at one of our male-biased genes than their counterparts. Zero of three contrasts qualified.",
         "The inverted R2 is not an artefact of the annotation rule. Labelled post-hoc diagnostics, recorded in section 12 of the plan and carrying no decision: window reachability is identical (77.7 per cent for dynamic and for static), conditioning on reaching a window leaves the result where it was (0.59, 0.57, 0.68), median distance to the transcription start site is comparable (26,122 vs 24,026 bp), and the same direction is present inside the published resource using the authors' own TAD-based target gene and their own sex-bias call, with none of our data (0.80, 0.63-1.00, p = 0.052).",
@@ -9263,7 +9263,7 @@
         "scripts/workflows/47_human_fig6_support.R"
       ],
       "plan": "docs/workflow_plans/47_human_fig6_support.md",
-      "purpose": "Asks whether the sex-specific Western diet remodelling of Figure 6 is visible in human liver, using published single-nucleus RNA-seq across the steatotic liver disease spectrum. Three primaries, each with its decision rule fixed before any estimate: the mouse diet-by-sex anchor genes, the sex-polarised zonation gene set, and the lipid-class direction. The analysis exists to let the manuscript state plainly what human data do and do not support.",
+      "purpose": "Asks whether the sex-specific Western diet remodelling of Figure 6 is visible in human liver, using published single-nucleus RNA-seq across the steatotic liver disease spectrum. Three primaries, each with its own decision rule: the mouse diet-by-sex anchor genes, the sex-polarised zonation gene set, and the lipid-class direction. The analysis exists to let the manuscript state plainly what human data do and do not support.",
       "status": "Executable; verified run 19 December 2026 and independently recomputed from its own tables. NEGATIVE: 0 of 3 primaries supported. 202 anchors, Spearman rho 0.127 on log2 fold change, sign concordance 113/202 (0.56) against 0.4905 in 12,423 background genes; 16 lipid classes, rho 0.221, 8/16 signs agreeing; the zonation set only modestly enriched (p = 0.0253). Not a power failure: the same data give 4,114 genes at BH q <= 0.05 for disease grade and none for steatosis (minimum q 0.0568 over 20,323 genes). No human claim is made in the manuscript; the result is reported in the reviewer letter.",
       "overwrite": "Writes only into --output and the two committed slice directories data/external/GSE202379/ and data/external/ST000915/; creates them if absent. Reads the download directory and every repository input read-only.",
       "inputs": [
@@ -9354,7 +9354,7 @@
         "scripts/workflows/48_shared_lipid_axis_origin.R"
       ],
       "plan": "docs/workflow_plans/48_shared_lipid_axis_origin.md",
-      "purpose": "Tests whether the lipid response shared by the si-Mtmr11 and si-Cyp2d9 arms (Pearson r = 0.868 over 554 lipids) is a siRNA seed artefact, a lipidomics batch effect or a real phenotype, and puts a permutation null under the manuscript's \"shifts 133 of the 173 sex-polarised zonation networks\". Four questions, each with its decision rule fixed before any estimate: shared seeds and cross-seed enrichment on Workflow 45's universe; the replicate/plate block; whether the two Mtmr11 rounds used the same duplex; and the rank, overlap and null behind that count, which is 131 of 173 on the deduplicated panel.",
+      "purpose": "Tests whether the lipid response shared by the si-Mtmr11 and si-Cyp2d9 arms (Pearson r = 0.868 over 554 lipids) is a siRNA seed artefact, a lipidomics batch effect or a real phenotype, and puts a permutation null under the manuscript's \"shifts 133 of the 173 sex-polarised zonation networks\". Four questions, each with its own decision rule: shared seeds and cross-seed enrichment on Workflow 45's universe; the replicate/plate block; whether the two Mtmr11 rounds used the same duplex; and the rank, overlap and null behind that count, which is 131 of 173 on the deduplicated panel.",
       "status": "Executable; first run 20 December 2026, 10,000 permutations, seed 20261220, and re-run on the deduplicated lipid panel, last on 24 December 2026. Every premise of the brief reproduced from tracked files first. NOT a seed artefact: the two seeds share 1 of 7 bases, no 6-of-7 contiguous overlap, and the cross-seed odds ratios are 0.85 (si-Cyp2d9 arm, Mtmr11 seed, CI 0.56-1.26) and 0.54 (si-Mtmr11 arm, Cyp2d9 seed, CI 0.22-1.13), both below 1. NOT a batch effect: r = 0.873 unblocked, 0.881 with the replicate block in the model, 0.880 with replicate means removed; the design is fully balanced over replicate. The axis is instead a generic transfection response - in the 25 March round, duplexes against Abcb1a, Kitl and Mindy3 carry the same saturation axis, si-Mindy3 correlates with si-Mtmr11 at r = 0.88, and the generic axis matches the round-2 shared axis at rho = 0.4376 (n = 297). On the specificity claim: the 173 networks share ONE 325-lipid membership set exactly (every pairwise Jaccard 1.000; 5.7 effective independent networks), the Mtmr11 network ranks 12 of 173 for its own knockdown (6.6th percentile) against -7.52 for si-Cyp2d9, and the count - 131 of 173 on this panel, against the 133 the manuscript prints - lies far beyond both permutation nulls (medians 4 and 25, P < 1e-4), real and coordinated, but not that many independent findings. si-Cyp2d9 moves more of the 173 networks (139) than si-Mtmr11 does.",
       "overwrite": "Writes only into --output, creating it if absent. Every repository input is read read-only.",
       "inputs": [
@@ -9471,7 +9471,7 @@
         }
       ],
       "notes": [
-        "Answers an analysis brief of 20 December 2026 about the framing of a main conclusion. The decisive evidence is the 25 March round, not the round-2 data the brief started from: it is the only round in which duplexes against unrelated genes were measured on the same lipid panel. Question 3 is reported as non-discriminating by the rule fixed in advance, because both Mtmr11 rounds used duplex s101451.",
+        "Answers an analysis brief of 20 December 2026 about the framing of a main conclusion. The decisive evidence is the 25 March round, not the round-2 data the brief started from: it is the only round in which duplexes against unrelated genes were measured on the same lipid panel. Question 3 is reported as non-discriminating by the stated rule, because both Mtmr11 rounds used duplex s101451.",
         "The manuscript's \"133 of 173\" is 131 of 173 on the deduplicated panel. The count is confirmed as a count, far beyond both permutation nulls, but it should not be read as that many independent findings: the 173 networks are 173 weightings of one 325-lipid set, worth an effective 5.7 independent networks."
       ],
       "evidence": [

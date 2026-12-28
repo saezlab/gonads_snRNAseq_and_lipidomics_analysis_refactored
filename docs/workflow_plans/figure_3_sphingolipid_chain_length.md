@@ -59,7 +59,7 @@ lipids of each row's own test in 3G.
   lengths with at least three species. `fkb_abundance()` reads the lipid matrix through `ekd_merge()`,
   so the lipids are those Table S15 was fitted on. The well values are saved in
   `in_vitro_validation/enzyme_knockdown/source_data/Figure3F_points.csv`.
-- **3G** The two groups of each row's own prespecified rank-sum test (Workflow 07) and that one p
+- **3G** The two groups of each row's own stated rank-sum test (Workflow 07) and that one p
   value: the gene's expected lipids against the comparison lipids the test was run on, which differ by
   row and are named beside it. The survey of all eighteen lipid classes, arm by arm, is not on the page;
   it is drawn by `scripts/reports/enzyme_knockdown_class_survey.R` into
@@ -72,7 +72,7 @@ lipids of each row's own test in 3G.
 - 3F draws nine N-acyl lengths with their expected species counts, four wells per condition, inside
   its axis, every knockdown well has a control well of its own replicate set, and every knockdown minus
   control difference is the mean logFC of the same species in Table S15.
-- The prespecified sets keep their species counts, each row of 3G draws the two groups of its own test,
+- The stated sets keep their species counts, each row of 3G draws the two groups of its own test,
   the dropped Sgms1 C16:0 cell is asserted absent, and every gene of 3E-G is sex-biased in
   hepatocytes at BH < 0.05.
 - No y axis title of 3E-G is longer than the rows it stands beside, no gene name is longer than its

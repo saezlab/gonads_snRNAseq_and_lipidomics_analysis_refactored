@@ -80,7 +80,7 @@ replay. Primary model uses this unscaled layer, mean-variance trend and robust
 empirical Bayes; label effects differences in log-normalized expression, never
 log2 fold changes. The initial standardized-expression fit is preserved as a
 separate sensitivity under QA/standardized_sensitivity/.
-Filter expression using a prespecified expression/variation rule independent
+Filter expression using a stated expression/variation rule independent
 of lipid outcomes; save eligibility and the full design/contrast matrices.
 
 Primary contrasts: male-minus-female difference in PP-minus-PC within SD,
@@ -176,7 +176,7 @@ remain exploratory. All 1,129 primary lipids have shared membership in both
 diets at |r|>=0.65. Fixed-universe class/context density ranges 0.02657807 to
 0.31046931. These fractions are descriptive and dependent across features.
 
-Representatives selected by the prespecified ranking: female PC St3gal6,
+Representatives selected by the stated ranking: female PC St3gal6,
 female PP Auts2, male PC Unc5c, male PP Hspa12a. Each uses the same six partners
 in SD and WD; below-threshold or not-currently-nominated results remain clearly
 marked. The example genes are not asserted to be causal lipid regulators.

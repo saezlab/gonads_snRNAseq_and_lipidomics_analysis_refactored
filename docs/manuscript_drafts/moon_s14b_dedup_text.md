@@ -60,7 +60,7 @@ Layer 2   Pld1 -> PA(16:1_18:2),  Pld1 -> PA(18:1_18:2)
 > lipids (blue, testes-associated; red, ovaries-associated; gray, unscored). Enzyme reaction
 > instances are collapsed into the catalyst-to-lipid edge they mediate, with the reaction identifier
 > and both signed legs retained in the source data. Orange, a lipid measured after knockdown of that
-> enzyme in CSB336; orange outline, a gene targeted by one of the five prespecified designs.
+> enzyme in CSB336; orange outline, a gene targeted by one of the five stated designs.
 > Cebpb→Pld1 (gray node, dashed) is a literature-supported extension carrying no MOON score, drawn
 > because Cebpb, not Cebpa, is the factor the audited promoter study supports; the fitted Cebpa→Pld1
 > edge is shown in purple to mark that its prior citation is disputed. Crossed dashed edges,
@@ -145,7 +145,7 @@ the fit is the fit — but the Results text should not leave an impression the r
 
 ## 6. One possible inconsistency in the current text, for you to check
 
-The Results paragraph states: *"of the three prespecified species, PA(18:1_18:2) is annotated in the
+The Results paragraph states: *"of the three stated species, PA(18:1_18:2) is annotated in the
 delivery and the other two are not."* The readouts table disagrees for one of them:
 `PA(16:0_18:2)` is `measured = TRUE` with values in all five arms (Rxra −0.90, adj.P 2.4 × 10⁻⁶;
 Pla2g4a −0.67, 9.4 × 10⁻⁵; Pld1 −0.31, 0.041; Cebpb −0.26, 0.094; Pld1+Pld2 −0.18, 0.25). Only

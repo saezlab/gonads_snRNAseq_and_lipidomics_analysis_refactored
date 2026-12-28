@@ -126,8 +126,7 @@ value. CYP2C38 is undetected in csb327-16, -28 and -32, all male hetKO.
 and four comparisons on CYP2C38 alone, by Welch t-test and Wilcoxon rank-sum
 test, with the counts of female hetKO mice at or above the wild-type male mean
 and maximum. Undetected values are left out, so the male hetKO mean is an upper
-bound. These are exploratory: four comparisons on one protein, none
-pre-registered.
+bound. These are exploratory: four comparisons on one protein.
 
 **Compensation** (`wp1_pairing_compensation()`, panel in `wp1_pairing_panel()`).
 CYP2C38 epoxygenates arachidonic acid, mainly to 11,12-EET (Luo et al. 1998,
@@ -197,7 +196,7 @@ Results paragraph holds, and nothing compensates.
   FDR 0.039). Nothing else is near: the next smallest female FDR is 0.84
   (Cyp4f17). So neither a Cyp2c paralogue nor an alternative arachidonate route
   rises to cover the loss. This extends the Methods' CYP2C29/CYP2C37 check.
-- Four comparisons on one protein, n = 6–8 per group, no pre-registration.
+- Four comparisons on one protein, n = 6–8 per group, reported as a set.
   They test the premise, not the lipid consequence.
 
 **Result of the 9 December 2026 run: dose-response.** The direction is aligned,

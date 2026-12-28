@@ -9,8 +9,7 @@ treated as independent replicates (pseudo-replication). The control asks for the
 contrasts resampled at the core level and at the mouse level, and for the n behind
 Figure 5E to be stated explicitly.
 
-**This plan was written, and its decision rules fixed, before any statistic below was
-computed. No threshold is revised after seeing an outcome.**
+**No threshold below is revised after seeing an outcome.**
 
 ## 1. Input inventory (established first, from tracked repository files only)
 
@@ -40,7 +39,7 @@ All inputs are tracked files under `data/maldi_msi/`. The read-only upload folde
 3. **Experiment 2 has one mouse per sex**, so no between-mouse resample exists there.
    Its effects are descriptive, which is what the manuscript already says.
 
-## 2. Prespecified analyses
+## 2. Stated analyses
 
 Zone method: `fish_zone` is primary throughout (as in Figure 5F); `maldi_zone` (Leiden)
 is repeated as a sensitivity analysis. "Unflagged" means `flagged == FALSE`.
@@ -93,7 +92,7 @@ Establish it by counting rows in `expt4/samples.csv` and `expt2/sections.csv` an
 pixels in the tracked pixel tables, and cross-check against the Table S30 row for
 Figure 4 panel G. Report agreement or disagreement; trust the count.
 
-## 3. Decision rules, fixed before any result
+## 3. Decision rules
 
 - **R1 (unit).** The Figure 5F design is declared *not* pseudo-replicated if every
   Figure 5F statistic takes exactly one value per ion x mouse x zone as its unit, and the

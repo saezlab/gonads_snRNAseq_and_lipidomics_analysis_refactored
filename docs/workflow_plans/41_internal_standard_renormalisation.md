@@ -7,13 +7,11 @@ internal standards (EquiSPLASH / SPLASH LIPIDOMIX mixes) instead?
 Script: `scripts/workflows/41_internal_standard_renormalisation.R`
 Outputs: `results/revision_controls/task07_internal_standard/`
 
-Everything below the heading "Prespecification" was written and committed to this
-file **before any result of this analysis was printed**. No threshold below was
-changed after seeing an outcome.
+No threshold below was changed after seeing an outcome.
 
 ---
 
-## 1. Input inventory (established first, before any plan was fixed)
+## 1. Input inventory (established first)
 
 Every MS-DIAL-style export tracked in the repository was scanned for internal-standard
 rows, defined exactly as the repository's own intake functions define them
@@ -70,7 +68,7 @@ identical class-level ULM, in the six cohorts that do carry standards.
 
 ---
 
-## 2. Prespecification — normalisation arms
+## 2. Analysis plan — normalisation arms
 
 For each usable cohort the repository's documented exclusions are applied exactly as
 its own intake does (internal standards, isotope-labelled features, and the excluded
@@ -109,7 +107,7 @@ a per-sample scalar.
 
 ---
 
-## 3. Prespecification — models, endpoints and the decision rule
+## 3. Analysis plan — models, endpoints and the decision rule
 
 ### Models
 
@@ -232,7 +230,7 @@ No threshold above was changed. This records what the numbers turned out to mean
   the other; lipid classes are largely mode-specific, so that is exactly the operation
   that can reorder them. Its own constancy check confirms it is not a per-sample scalar
   (largest departure 0.88, against 1.9e-14 for `IS_pooled`).
-- The prespecified `IS_pooled` sensitivity — one offset per sample, a genuine per-sample
+- The stated `IS_pooled` sensitivity — one offset per sample, a genuine per-sample
   scalar — passes the same unchanged rule in six of seven cohorts (P1 0.900–0.999).
 - With hindsight the pooled arm, not the mode-split arm, was the better choice of
   primary. That judgement is recorded here rather than acted on: the primary arm named

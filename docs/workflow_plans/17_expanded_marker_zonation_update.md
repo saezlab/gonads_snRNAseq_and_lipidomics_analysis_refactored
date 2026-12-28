@@ -158,7 +158,7 @@ replacement notebooks that do not match the supplied cohort.
    class associations. Preserve old-threshold/old-candidate comparisons.
 3. Validate refreshed zonation networks against unchanged knockdown results
    (WF07 sections8/9 and relevant structural consistency). Explicitly preserve
-   prespecified male-PP Mtmr11 alongside any adaptive context sensitivity.
+   stated male-PP Mtmr11 alongside any adaptive context sensitivity.
 4. CF453: WF14 models-only on updated zones; WF15 models-only from that cache;
    full WF16 from the new models/evidence; both revised6A layout candidates.
    Route provenance with each parent and derive counts from data, not old
@@ -230,7 +230,7 @@ Figure5B's actual FDR definition reproduces the archived4276/2783 baseline;
 the revised values are4449 sex-FDR genes with2901 also zone-FDR (1539PC,
 1362PP). Do not substitute the unrelated whole-hepatocyte WF02 denominator.
 
-Prespecified male-PP Mtmr11 validation replays the archived nativeULM exactly
+Stated male-PP Mtmr11 validation replays the archived nativeULM exactly
 on all661 KD lipid targets (zero prediction weights for unmatched targets),
 -7.211103/1.5276e-12 -> -6.791136/2.4875e-11. (Those are the archived values,
 replayed on the pre-deduplication 661-target matrix; the current matrix has 554

@@ -10,7 +10,7 @@ not a maintained direct execution entry.
 
 | Mode | What runs | Destination and protection |
 | --- | --- | --- |
-| Default/current zonal | `core/zonation_update_fcg.R::zmu_run07()` uses the expanded-marker FCG reference from Workflow 05 and the saved KD effects. It produces the adaptive zonal context results and the prespecified Mtmr11 male-PP panel. | Supply `--output=ROOT`. The entry writes `ROOT/fcg07/` and `ROOT/runtime/`. A completed `fcg07_checkpoint.rds` blocks the wrapper. |
+| Default/current zonal | `core/zonation_update_fcg.R::zmu_run07()` uses the expanded-marker FCG reference from Workflow 05 and the saved KD effects. It produces the adaptive zonal context results and the stated Mtmr11 male-PP panel. | Supply `--output=ROOT`. The entry writes `ROOT/fcg07/` and `ROOT/runtime/`. A completed `fcg07_checkpoint.rds` blocks the wrapper. |
 | `--global-only` | `core/validation_global.R` runs frozen engine sections 1–7 and 10–11 with the matched-lipid F–G plots. Refit original KD data and run global validation and structural consistency. | Requires explicit `--output=FRESH_DIR`. |
 | `--fig3fg-only` | Use the saved knockdown t-table and global MOFA network to score and render F–G. | Requires explicit `--output=FRESH_DIR`. |
 | `--enzyme-kd-only` | `core/validation_enzyme_kd.R` fits the CSB334 lipid-structure enzyme knockdowns and renders the page behind Figure S8C, a by-class survey and the Table S15 knockdown component. See [below](#enzyme-knockdown-lipidomics-figure-s8c). | Requires explicit `--output=FRESH_DIR`. |
@@ -140,7 +140,7 @@ of 744; Table S15 3,790 rows instead of 3,720; lipids at BH < 0.05 per arm 348-5
 (Cers6 473, Elovl3-labelled 473, Elovl6 464, Scd1 579, Sgms1 348) against 338-567 of 744
 (465, 463, 457, 567, 338); Figure S8C 458 matched lipids instead of 445, Scd1 rho -0.224
 (p = 1.3e-06) and Elovl6 +0.203 (1.2e-05) instead of -0.23 (5.6e-07) and +0.19 (4.6e-05);
-the prespecified tests Cers6 C16:0 -10.72 vs +3.00 (p = 8.8e-07), Sgms1 SM -6.79 vs +0.32
+the stated tests Cers6 C16:0 -10.72 vs +3.00 (p = 8.8e-07), Sgms1 SM -6.79 vs +0.32
 (1.1e-11) and Scd1 16:1/18:1 p = 3.3e-17 instead of 1.7e-16. No verdict changes, and no
 lipid crosses BH 0.05 in the direction that would change one. The workflow's own
 `feature_ledger.csv` goes from 798 rows (744 kept, 54 excluded classes, 8 BMP) to 812
@@ -160,7 +160,7 @@ primary fit. Unlike the April analysis, the values are log2-transformed.
   the other N-acyl-resolved sphingolipids. Sgms1: SM against all other lipids, and the
   C16:0 N-acyl test. Scd1: chain-resolved glycerolipids carrying 16:1 or 18:1 against the
   other chain-resolved glycerolipids. Each test is also applied to every other siRNA
-  (`prespecified = FALSE`) to separate a gene-specific effect from the shared transfection
+  (`stated = FALSE`) to separate a gene-specific effect from the shared transfection
   response.
 - `fcg_gonadal_effect_spearman.csv`: Spearman correlation of each knockdown's t with the
   FCG gonadal t (testes − ovaries, `ttop_full_list.RData`) over the 495 exactly matched
@@ -172,7 +172,7 @@ primary fit. Unlike the April analysis, the values are log2-transformed.
 ±20 for display. The second page, saved as `enzyme_knockdown_class_survey` and typeset by
 `scripts/reports/enzyme_knockdown_class_survey.R`; it is in no figure:
 every species' knockdown t by lipid class (classes with ≥ 5
-species), with the prespecified sets highlighted. The arm labelled Elovl3 (the siRNA as
+species), with the stated sets highlighted. The arm labelled Elovl3 (the siRNA as
 ordered) is in the tables but not the panels: Elovl3 is not detected in these cells (Neg2
 CPM < 0.1, Table S19), and the siRNA depletes Elovl1 instead (log2FC −2.0, BH FDR
 9.0 × 10⁻¹⁶, Table S20a), so the manuscript reports it as an Elovl1 knockdown.
@@ -189,7 +189,7 @@ CPM < 0.1, Table S19), and the siRNA depletes Elovl1 instead (log2FC −2.0, BH 
 Spearman ρ against the FCG gonadal effect (495 lipids): Scd1 −0.22 (p = 7.4 × 10⁻⁷),
 Elovl6 +0.16 (p = 4.3 × 10⁻⁴), Elovl3 −0.08 (0.08), Cers6 −0.04 (0.39), Sgms1 0.00 (1.0).
 
-**Specificity.** Each prespecified signature is far strongest in its own knockdown. The
+**Specificity.** Each stated signature is far strongest in its own knockdown. The
 C16:0 sphingolipid decrease reaches p = 0.004 at most in another arm (Elovl6, median −3.7).
 SM falls with Sgms1 (median −6.0) and less with Elovl6 (−2.0, p = 2.8 × 10⁻⁸), and rises
 with Cers6, Elovl3 and Scd1. The 16:1/18:1 decrease is p = 2.2 × 10⁻⁵ with Elovl3 against
@@ -330,7 +330,7 @@ changed lipids.
 ## Figure 4F–G from saved inputs
 
 The December layout reads the exported matched-lipid points and scores. The 5F
-renderer also reads the saved prespecified male-periportal Mtmr11 result. See
+renderer also reads the saved stated male-periportal Mtmr11 result. See
 the [saved-panel replay](saved_manuscript_panels.md).
 
 ```sh
@@ -406,7 +406,7 @@ transcript efficiency measurements.
 
 Global candidates are Cyp2d9/Cyp2b9/Cyp2c38; zonal adaptive candidates are
 Sult3a1/Mtmr11 when available. Adaptive best-context scores remain distinct from
-prespecified Mtmr11 male-PP validation. Structural consistency is correlation times
+stated Mtmr11 male-PP validation. Structural consistency is correlation times
 KD t-statistic times minus1, with SM/BMP/PG/TG focus classes. The original global
 score background and the Figure 4F–G matched-only score have distinct feature
 counts. Zones are paired RNA
@@ -440,7 +440,7 @@ is reused directly and independently checked against all five saved limma
 toptables to numerical precision.
 
 The historical adaptive best-context plots/scores are preserved as a separate
-versioned branch. An additional prespecified **Mtmr11 male-periportal** result
+versioned branch. An additional stated **Mtmr11 male-periportal** result
 and panel prevent an adaptive context choice from changing the manuscript's
 stated validation target. All four historical Figure 6D genes continue to meet
 the revised gene-selection rule, including Mtmr11.

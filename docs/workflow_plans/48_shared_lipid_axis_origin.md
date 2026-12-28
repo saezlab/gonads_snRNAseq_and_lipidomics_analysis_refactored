@@ -37,7 +37,7 @@ repository — the tracked matrix names condition and replicate only, and
 23 April. The three tests that need those fields are written to
 `all_statistics.csv` with value `NA` and the detail "NOT RUN", never approximated.
 
-## Plan and decision rules, fixed before any result was printed
+## Plan and decision rules
 
 - **Q1 seed.** Guide = antisense; seed = positions 2–8; site = its reverse
   complement. Decide against biology if si-Mtmr11 and si-Cyp2d9 share a 7mer seed,
@@ -107,7 +107,7 @@ independent findings. Full argument and figures in `SECTION.md`.
 
 This plan was written against the 1,254-lipid FCG matrix and kept those figures after
 the 21 December deduplication (1,254 → 1,069) and the re-runs that followed. Every number
-outside the prespecified decision rules, which are untouched, is now read from the tracked
+outside the stated decision rules, which are untouched, is now read from the tracked
 outputs:
 
 | what | was | is | read from |

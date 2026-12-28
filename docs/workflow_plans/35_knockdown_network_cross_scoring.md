@@ -104,7 +104,7 @@ independence of the arms; that is the separate shared-response control.
 
 ## Decision rule
 
-Fixed before the permutation null was run, from the paper's own validation
+Taken from the paper's own validation
 claim that a knockdown reverses its gene's in vivo lipid associations
 (Figure 4F Cyp2d9 −0.37, Figure 4G Cyp2c38 −4.27, Figure 6F Mtmr11 −6.79 are
 all stated as negative):
@@ -194,7 +194,7 @@ REPORT.md, not from the sections above. What moved:
 | own residuals | Cyp2c38 −2.42, Mtmr11 −3.11, Cyp2d9 −2.07 | **−1.595, −2.807, −1.061**; Cyp2b9 −1.360, Sult3a1 +1.664 | the same file |
 | the 5 × 5 reading | Cyp2d9 wins its column but not its row | Cyp2d9 now wins **neither**: its own cell is positive. Cyp2c38 is still the only gene dominant in both row and column, and Mtmr11 still wins its row and not its column | `scores_5x5_design.csv`, double-centred block |
 
-The prespecified decision rule is unchanged and was not re-fixed; only the data under it
+The stated decision rule is unchanged and was not re-fixed; only the data under it
 moved. Two of its five verdicts swapped, which REPORT.md records in so many words. The
 rule's own preamble cites "Figure 4F Cyp2d9 −0.37 … all stated as negative" as the paper's
 validation claim; on the current panel that score is positive in both ULM conventions, so

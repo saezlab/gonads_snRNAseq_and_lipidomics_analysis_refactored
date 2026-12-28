@@ -38,7 +38,7 @@ afterwards is the covariate.
 3. **(c)** The continuous zonation score of the tracked per-nucleus table is used
    to ask where the binary cut falls on the gradient in each gonad.
 
-## Decision rule, fixed before any result
+## Decision rule
 
 The published sex-by-zone calls are robust to composition if **both** at least
 70% of the 173 published genes are reselected at the published threshold **and**
