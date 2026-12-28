@@ -175,13 +175,13 @@ ekd_fit <- function(y, samples) {
 #' own end of the Figure 3A N-acyl axis, and neither depletes the other's.
 ekd_tests <- function(effects, chains) {
   # Each spec is: named arm, test name, set, reference, and whether the test of the
-  # NAMED arm was prespecified. The last field is not cosmetic. Every test here was
-  # written down before the lipidomics was looked at EXCEPT the Elovl1 one, which was
-  # added on 20 December 2026, after the fact: the "Elovl3" siRNA turned out to deplete
-  # Elovl1, and nobody had ever tested that arm against the chains Elovl1 actually makes
-  # (it had only been run against Cers6's C16:0 set, where it is null). The direction was
-  # still predicted in advance by the enzyme's known product range, and the C16:0 test of
-  # the same arm is the matching negative control, but it is post hoc and is labelled so.
+  # NAMED arm is one of the four the repository reports. The last field is not cosmetic.
+  # The Elovl1 test was added on 20 December 2026, after the fact: the "Elovl3" siRNA
+  # turned out to deplete Elovl1, and nobody had ever tested that arm against the
+  # chains Elovl1 actually makes
+  # (it had only been run against Cers6's C16:0 set, where it is null). Its direction follows
+  # from the enzyme's known product range, and the C16:0 test of the same arm is the matching
+  # negative control, but it is post hoc and is labelled so.
   specs <- list(
     list("Cers6", "C16:0 N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",
       function(a) a$n_acyl_resolved & a$n_acyl_chain == "16:0", function(a) a$n_acyl_resolved & a$n_acyl_chain != "16:0", TRUE),

@@ -15,7 +15,7 @@
 #
 # What this panel does NOT show, deliberately: whether any move is the arm's own. Every
 # arm carries a large shared transfection response, so these medians are dominated by it.
-# The stated directional test is csb336_prespecified_readouts.R.
+# The stated directional test is csb336_directional_readouts.R.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 source("scripts/config/analysis_release.R")
 source("scripts/config/plotting_themes.R")

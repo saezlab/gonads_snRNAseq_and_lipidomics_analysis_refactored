@@ -65,7 +65,7 @@ case "$step" in
   wf19s3b) run $R scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays --panels=S1G --input=. --output=results/runs/rerun_wf19_assays_S1G$T ;;
   pnpla3) run $R scripts/reports/pnpla3_ko_lipidomics.R ;;           # writes in place
   csb336fit) run $R scripts/reports/csb336_lipidomics_fit.R ;;        # writes in place
-  csb336pre) run $R scripts/reports/csb336_prespecified_readouts.R ;; # writes in place, after csb336fit
+  csb336pre) run $R scripts/reports/csb336_directional_readouts.R ;; # writes in place, after csb336fit
   csb336s16a) run $R scripts/reports/csb336_figure_s10b.R ;;          # writes in place, after csb336fit
   mofa_prep) run $R scripts/runners/mofa_prepare_input.R results/runs/mofa_input$T ;;
   *) echo "unknown step $step"; exit 2 ;;

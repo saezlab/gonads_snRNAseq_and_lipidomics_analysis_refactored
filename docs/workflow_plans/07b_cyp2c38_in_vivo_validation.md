@@ -25,7 +25,7 @@ explicit null-bootstrap p-values. Use its `ulm_followup/README.md` for the
 current requested concordance reporting. This plan and the original outputs
 retain the historical fixed-network analysis.
 
-## Fixed specification, chosen before fitting KO outcomes
+## Fixed specification
 
 1. Read the integrated acquisition-mode export `data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv`. Preserve every annotation and a unique row ID. Exclude 16 explicit internal standards, any isotope-labelled feature, and the exact classes already excluded in Workflow 07 (BA, DGGA, HBMP, LPE-N, NATau, PEtOH, PMeOH, SL, CAR, SPB, VAE). Analytical QC columns are not animals.
 2. Use log2 supplied positive intensities without another normalization or imputation. Normalization provenance, batch/litter and gap-filling details are unavailable. Retain all curated endogenous features as primary; QC CV <=30% is a predetermined sensitivity, with QC CV calculated across nine analytical QC injections.

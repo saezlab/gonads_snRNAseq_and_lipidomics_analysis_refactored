@@ -2,7 +2,7 @@
 # Did the STATED lipid targets move in the predicted direction? (CSB336, Exp4)
 #
 # The stated panels are fixed in docs/cosmos_factor1_ko_validation_targets.md
-# ("Stated lipid readouts") and were written before the experiment:
+# ("Stated lipid readouts"):
 #   PA3   PA(16:0_18:2), PA(16:1_18:2), PA(18:1_18:2)   PC->PA products, the PLD readout
 #   DG2   DG(16:0_22:6), DG(18:0_20:4)                  PLPP1-associated PA->DG products
 #   DG3   DG2 plus DG(18:0_22:6)                        PLC-associated DG readouts

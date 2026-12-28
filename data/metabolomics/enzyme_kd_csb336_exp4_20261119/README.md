@@ -1,7 +1,7 @@
 # Transcription-factor and phospholipase knockdown lipidomics in primary hepatocytes (CSB336)
 
 Input of `scripts/reports/csb336_lipidomics_fit.R` (Figure S10D) and of the stated
-directional test in `scripts/reports/csb336_prespecified_readouts.R`. The first knockdown
+directional test in `scripts/reports/csb336_directional_readouts.R`. The first knockdown
 round, CSB334 of 11 November 2026, is in
 [`../enzyme_kd_csb334_exp2_20261111/`](../enzyme_kd_csb334_exp2_20261111/README.md).
 

@@ -11,8 +11,7 @@
 #   ST000915   Metabolomics Workbench, human liver tissue lipidomics,
 #              88 samples (Normal/Steatosis/NASH/Cirrhosis), project PR000633.
 #
-# The plan and the decision rule are in docs/workflow_plans/47_human_fig6_support.md
-# and were written before any estimand was computed.
+# The plan and the decision rule are in docs/workflow_plans/47_human_fig6_support.md.
 #
 # Stages
 #   --stage=inventory  write results/revision_controls/task14_human_fig6/input_inventory.csv
