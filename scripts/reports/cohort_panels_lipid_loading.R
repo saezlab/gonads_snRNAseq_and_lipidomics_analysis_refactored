@@ -11,7 +11,7 @@
 # panel carries four traces, each running from the vehicle wells to that ceramide's own arm. It
 # therefore says two things where it used to say one: every ceramide of the ladder was delivered,
 # and the one that acted was not the one delivered hardest. C18:0 went in at 39.8-fold against
-# C22:0's 23.8-fold and changed no gene; C22:0 changed 1,726.
+# C22:0's 23.8-fold and changed no gene; C22:0 changed 1,749.
 #
 # The eight wells of each trace are summarised by an error band behind the trace rather than
 # drawn as eight points, and the y-axis title says in plain words what it measures and that it
@@ -50,16 +50,28 @@ LOADING_CHAIN_AXIS <- file.path("results/current/03_gonadal_sex_biased_regulator
 # is 5.1% narrower than the 34.6 mm it was drawn on and still 9.4% wider than the 30 mm page of
 # 18 December 2026. Type, line weights and the label margin are unchanged.
 LOADING_PAGE_WIDTH_MM <- 32.81   # 93.0047 pt -> a 93 pt page
-LOADING_PAGE_HEIGHT_MM <- 39.87  # 113.0173 pt -> a 113 pt page
-# The page has to stay the slot FCGL_Fig3.ai gives this panel, to the point cairo can write, or the
-# assembled Figure 3 silently drifts away from the artwork.
-stopifnot("Figure 4F's page is no longer the 92.9655 x 112.8867 pt slot it is placed in" =
-  all(abs(floor(c(LOADING_PAGE_WIDTH_MM, LOADING_PAGE_HEIGHT_MM) / 25.4 * 72) -
-    c(98, 119) * 0.948628) < 0.5))
+# HEIGHT, 28 December 2026. James: "4E-F: please make the plots a bit shorter so that their bottom
+# can be aligned with the bottom of G-H". The page comes down from 113 pt to 111, and no further:
+# 111 pt is this panel's floor and it is MEASURED, not chosen. The y-axis title is two rotated
+# lines and the longer of them, "% of lipid signal (log scale)", runs the length of the plot, so
+# the plot cannot be shorter than that line is long. Rendered and measured at 600 dpi, the ink
+# clears the top of the page by 2.16 pt at 113, by 1.92 at 109 and by 0.60 at 101, and at 105 and
+# 93 the title is CLIPPED by the page edge. 111 keeps about 2 pt of clearance, which is the margin
+# the panel was drawn with. The alignment James asked for therefore cannot be reached by shortening
+# this panel: 4G and 4H are dropped onto 4E and 4F's x-axis rule instead, which is the alignment
+# he asked for on 25 December and the queue's standing assumption.
+LOADING_PAGE_HEIGHT_MM <- 39.1583  # a 111 pt page
+# The WIDTH has to stay the slot FCGL_Fig3.ai gave this panel, to the point cairo can write, or the
+# column 4F stands in moves under the panels above it. The height is now set by the row instead.
+stopifnot("Figure 4F's page is no longer the 92.9655 pt wide slot its column is set by" =
+  abs(floor(LOADING_PAGE_WIDTH_MM / 25.4 * 72) - 98 * 0.948628) < 0.5,
+  "Figure 4F's page is no longer the 111 pt tall page its row is set by" =
+    abs(round(LOADING_PAGE_HEIGHT_MM / 25.4 * 72) - 111) < 0.5)
 # Drawn plot height: the page less msp_theme()'s 2 mm top and bottom margins, the x-axis tick
 # labels and their tick. Used only to size the gap between chain labels in data units. The page
-# lost 2.13 mm of height, and all of it comes off the plot: 36.3 - 2.13 = 34.17.
-LOADING_PLOT_HEIGHT_MM <- 34.17
+# lost 2.13 mm of height on 25 December (36.3 - 2.13 = 34.17) and a further 0.71 mm on
+# 28 December, and all of it comes off the plot: 34.17 - 0.71 = 33.46.
+LOADING_PLOT_HEIGHT_MM <- 33.46
 # Right margin. The four chain labels hang past the end of the x axis rather than sitting inside
 # it, so the margin and not the scale expansion is what keeps them on the page. "C22" is three
 # Arial glyphs at 7 pt - 0.722 em for the cap and 0.556 em for each digit - so 1.834 em = 12.84 pt
@@ -136,7 +148,7 @@ loading_spread <- function(y, gap) {
 # red according to sex bias - in the paper's gonadal palette and
 # no other colour: C22:0 blue because its chain is male-biased (median t +4.93 over 23 species),
 # C16:0, C18:0 and C24:1 red because theirs are female-biased (-7.21, -16.34, -3.92). The single
-# blue trace is the arm that changed 1,726 genes and the steepest red one is C18:0, the most
+# blue trace is the arm that changed 1,749 genes and the steepest red one is C18:0, the most
 # female-biased chain, delivered hardest and inert. The four coloured chain labels are the whole
 # key, in the paper's manner - coloured words, no legend box - and the only text inside the panel.
 assay_applied_loading <- function(arms = LOADING_ARMS, label = "+Cer") {
@@ -245,7 +257,7 @@ assay_applied_loading <- function(arms = LOADING_ARMS, label = "+Cer") {
   # The chain labels sit beside the treated end of their own trace. Four traces end within 0.56 of
   # a decade of each other, so the labels are pushed apart to one line of 7 pt type measured on the
   # page (the 0.04-15% axis spans log10(15/0.04) = 2.57 decades over LOADING_PLOT_HEIGHT_MM =
-  # 36.3 mm of drawn height) and joined to their trace only where that push moved them.
+  # 33.46 mm of drawn height) and joined to their trace only where that push moved them.
   treated <- means[means$group != "Ctrl", ]
   treated <- treated[match(chain_label, as.character(treated$chain)), ]
   decades <- log10(limits[2L] / limits[1L])

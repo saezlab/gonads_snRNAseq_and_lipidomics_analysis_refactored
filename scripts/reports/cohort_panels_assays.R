@@ -73,14 +73,16 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     # Figure 4E is the Cyp2c38 knockdown alone. The Cyp2d9 knockdown is in Figure S10B and Table S19,
     # and is drawn by itself as cyp2d9_knockdown_efficiency.
     # HEIGHT, 28 December 2026. James: "4E-F: please make the plots a bit shorter so that their
-    # bottom can be aligned with the bottom of G-H". 4G came down to 4K and 4L's 207 pt page the
-    # same evening and 4H followed it, which puts 4G's ink foot at page y 444.866 on the assembled
-    # figure. 4E's own bottom margin is 9.117 pt, so a 99 pt page reaches that foot from a page top
-    # of 354.983 (354.983 + 99 - 9.117 = 444.866). The page was 42 mm (119 pt); the width is
-    # untouched, so only the plot's height gives way. The default single-gene page is unchanged
-    # and is still what cyp2d9_knockdown_efficiency draws on.
+    # bottom can be aligned with the bottom of G-H". 4E comes down from a 42 mm (119 pt) page to
+    # 117 pt, which is as far as the PAIR can go: 4F beside it has a measured floor of 111 pt (its
+    # rotated two-line y-axis title is clipped by the page below that, see
+    # cohort_panels_lipid_loading.R), and E and F are levelled on their x-axis rules, which holds
+    # only while E stays 6 pt taller than F - their top and bottom margins differ by that much.
+    # Shortening the pair is therefore not what brings the row's feet together; 4G and 4H are
+    # dropped onto E and F's x-axis rule instead. The default single-gene page is unchanged and is
+    # still what cyp2d9_knockdown_efficiency draws on.
     if ("4E" %in% panels) result$panels[["4E"]] <- assay_april_efficiency(counts, "Cyp2c38",
-      height_mm = msp_page_mm(99))
+      height_mm = msp_page_mm(117))
     if ("cyp2d9_knockdown_efficiency" %in% panels) result$panels[["cyp2d9_knockdown_efficiency"]] <- assay_april_efficiency(counts, "Cyp2d9")
     if ("6E" %in% panels) result$panels[["6E"]] <- assay_april_efficiency(counts, "Mtmr11",
       width_mm = msp_page_mm(ASSAY_FIG6E_WIDTH_PT), height_mm = msp_page_mm(ASSAY_FIG6E_HEIGHT_PT))
