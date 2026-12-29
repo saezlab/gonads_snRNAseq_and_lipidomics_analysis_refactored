@@ -1232,29 +1232,28 @@ cat(paste(rep("=", 80), collapse = ""), "\n\n")
 
 cat("Comparing FCG RNA gonad effects with bulk liver proteomics (WT male vs female)...\n\n")
 
-proteo_file <- "data/proteomics/P3225_fractionated_protein.tsv"
-proteo_metadata_file <- "data/proteomics/metadata.csv"
+proteo_file <- "data/proteomics/wt_liver_proteomics.csv"
 
-if (file.exists(proteo_file) && file.exists(proteo_metadata_file)) {
+if (file.exists(proteo_file)) {
   tryCatch({
     # --- Load and clean proteomics data ---
     cat("Loading proteomics data...\n")
-    proteo <- as.data.frame(read.delim(proteo_file))
+    proteo <- as.data.frame(read.csv(proteo_file))
 
     # Remove contaminant proteins
     contam_idx <- grepl("contam", proteo[, 1])
     cat("  Removing", sum(contam_idx), "contaminant proteins\n")
     proteo <- proteo[!contam_idx, ]
 
-    # Keep Gene column (4) and TMT channel intensities (24:39)
-    proteo <- proteo[, c(4, 24:39)]
+    # Keep the gene and all 16 TMT channels: 12 livers and the four without a sample
+    proteo <- proteo[, c("gene", grep("^(male|female)_rep|^no_sample_", names(proteo), value = TRUE))]
 
     # Remove genes with duplicate entries
-    dups <- proteo$Gene[duplicated(proteo$Gene)]
+    dups <- proteo$gene[duplicated(proteo$gene)]
     cat("  Removing", length(unique(dups)), "genes with duplicate entries\n")
-    proteo <- proteo[!proteo$Gene %in% dups, ]
+    proteo <- proteo[!proteo$gene %in% dups, ]
 
-    rownames(proteo) <- proteo$Gene
+    rownames(proteo) <- proteo$gene
     proteo <- proteo[, -1]
 
     cat("  Proteins after filtering:", nrow(proteo), "\n")
@@ -1268,15 +1267,12 @@ if (file.exists(proteo_file) && file.exists(proteo_metadata_file)) {
     proteo <- as.data.frame(vsn::predict(fit, as.matrix(proteo)))
 
     # --- Load metadata and run limma ---
-    cat("Loading proteomics metadata...\n")
-    proteo_meta <- as.data.frame(readr::read_csv(proteo_metadata_file, show_col_types = FALSE))
-
-    proteo_targets <- proteo_meta[, c("col.name", "condition")]
-    names(proteo_targets) <- c("sample", "condition")
+    proteo_samples <- grep("^(male|female)_rep", names(proteo), value = TRUE)
+    proteo_targets <- data.frame(sample = proteo_samples, condition = sub("_rep.*", "", proteo_samples))
     cat("  Conditions:", paste(unique(proteo_targets$condition), collapse = ", "), "\n")
     cat("  Samples:", nrow(proteo_targets), "\n")
 
-    # Subset to metadata samples only
+    # The 12 livers only
     proteo <- proteo[, proteo_targets$sample]
 
     # Male vs Female (WT mice: male = testes, female = ovaries)

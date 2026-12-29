@@ -39,6 +39,6 @@ remain in their existing archive locations. Collaborator statistical result expo
 are not runtime inputs: WP1 models are refitted from the integrated KO export.
 
 The P4562 proteomics of the same 32 KO mice was imported on 9 December 2026 for
-Workflow 11 phase 4 (protein-lipid pairing). It lives in `proteomics/cyp2c38ko/`,
+Workflow 11 phase 4 (protein-lipid pairing). It is `proteomics/cyp2c38ko_liver_proteomics.csv`,
 with its own byte manifest and README, so the six-file list above is unchanged.
 `Rscript tests/test_cyp2c38_protein_pairing.R` verifies those bytes.

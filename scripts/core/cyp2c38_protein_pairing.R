@@ -6,9 +6,8 @@
 # tables name a sample by its mouse (Cyp-11_M-KO), so they join on that name.
 
 wp1_pairing_paths <- function() {
-  root <- "data/proteomics/cyp2c38ko"
-  list(matrix = file.path(root, "cyp2c38ko_liver_proteomics.csv"),
-       key = file.path(root, "cyp2c38ko_liver_samples.csv"))
+  list(matrix = "data/proteomics/cyp2c38ko_liver_proteomics.csv",
+       key = "data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv")
 }
 
 #' Read the sample sheet and check it against its own naming rule.

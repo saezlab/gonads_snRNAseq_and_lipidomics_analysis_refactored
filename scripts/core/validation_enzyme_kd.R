@@ -5,7 +5,7 @@
 # and scripts/core/cyp2c38_reference.R (wp1_canonical_lipid) first.
 
 source("scripts/core/lipid_classes.R")
-EKD_DELIVERY <- "support/metabolomics/enzyme_kd_csb334_exp2_20261111/raw"
+EKD_DELIVERY <- "../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw"
 EKD_SAMPLES <- file.path(EKD_DELIVERY, "samples.csv")
 EKD_FCG <- "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"
 EKD_SIRNA <- c("Neg2", "Cers6", "Elovl3", "Elovl6", "Scd1", "Sgms1")
@@ -32,7 +32,7 @@ ekd_inputs <- function() {
   e <- EKD_EXPECTED$experiment
   paths <- c(samples = EKD_SAMPLES, tic, fcg = EKD_FCG,
     lipids = file.path("data/metabolomics", paste0(e, "_merged.csv")),
-    crosswalk = "support/metabolomics/lipid_crosswalk.csv")
+    crosswalk = "../misc/data/metabolomics/lipid_crosswalk.csv")
   if (!all(file.exists(paths))) stop("Missing enzyme-knockdown input: ", paste(paths[!file.exists(paths)], collapse = ", "))
   paths
 }

@@ -15,7 +15,7 @@
 # THE NUMBERS. None is printed, as in the artwork; the Figure 3 legend and the Methods carry them. They
 # are still recomputed and asserted on every run, and kept with the plotted data:
 #   5 siRNA against a negative control   the contrasts of Table S20c
-#   6 applied lipids against vehicle     the treatments of support/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv
+#   6 applied lipids against vehicle     the treatments of ../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv
 #   4 wells per arm                      Table S19 for the siRNA round and the sample sheet for the lipid
 #                                        round, which have to agree or this script stops
 #
@@ -127,7 +127,7 @@ fig3d_sirna <- function(
 # The lipid arm: the CSB335 treatment round behind Figures 4F, 4H and S11B, counted from its
 # own sample sheet rather than from a result table, so a well that was never analysed still counts
 # as a well that was treated.
-fig3d_lipids <- function(path = "support/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv") {
+fig3d_lipids <- function(path = "../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv") {
   samples <- utils::read.csv(path, stringsAsFactors = FALSE)
   msp_require(samples, c("sample_id", "treatment"))
   counts <- table(samples$treatment)

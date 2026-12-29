@@ -29,7 +29,7 @@ go wf19_atlas2 results/runs/typeaxis_atlas2_20261221 -- \
 go wf19_phenoS17B2 results/runs/typeaxis_phenoS17B2_20261221 -- \
   $R $W --cohort=phenotype --input=. --panels=S11C \
     --organ-weights=data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv \
-    --omics-key=data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv \
+    --omics-key=data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv \
     --output=results/runs/typeaxis_phenoS17B2_20261221
 go wf19_cf4532 results/runs/typeaxis_cf4532_20261221 -- \
   $R $W --cohort=cf453 --input=data/cohorts/cf453 \

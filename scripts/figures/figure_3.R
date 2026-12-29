@@ -723,7 +723,7 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 18, family = "Ar
 source(file.path(FCGL_REPO, "scripts/core/lipid_crosswalk.R"))
 kd_lip <- clean_lipid_data(lipid_crosswalk_wide("transfections_hepatocytes_20250423",
   root = file.path(FCGL_REPO, "data/metabolomics"),
-  cw = lipid_crosswalk_table(file.path(FCGL_REPO, "support/metabolomics/lipid_crosswalk.csv"))))
+  cw = lipid_crosswalk_table(file.path(FCGL_REPO, "../misc/data/metabolomics/lipid_crosswalk.csv"))))
 kd_mat <- as.matrix(kd_lip[, -1])
 rownames(kd_mat) <- kd_lip$Lipid
 stopifnot(!any(duplicated(rownames(kd_mat))))

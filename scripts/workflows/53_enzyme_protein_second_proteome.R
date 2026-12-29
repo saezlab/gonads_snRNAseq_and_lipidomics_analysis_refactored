@@ -30,7 +30,7 @@
 #     knockout cohort rather than a dedicated sex experiment. It is a replication attempt and
 #     is reported whichever way it comes out.
 #
-# Sex and genotype come from data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv.
+# Sex and genotype come from data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv.
 # The facility filter and quantile normalisation are reused
 # unchanged from scripts/core/cyp2c38_protein_pairing.R, which reproduces the delivered values.
 #
@@ -70,9 +70,9 @@ FDR <- 0.05  # one cut on every arm, as Workflows 26 and 52 use
 suppressPackageStartupMessages(library(limma))
 
 # ------------------------------------------------------------------- inputs --
-P_BG <- paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/",
+P_BG <- paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel_expanded/",
                "source_data/enzyme_sex_bias_by_group_background.csv")
-P_GRP <- paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/",
+P_GRP <- paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel_expanded/",
                 "source_data/enzyme_sex_bias_by_group.csv")
 P_PR <- paste0("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/",
                "proteomics_differential_results.csv")
@@ -81,8 +81,8 @@ for (p in c(P_BG, P_GRP, P_PR)) if (!file.exists(p)) stop("Missing committed inp
 bg <- utils::read.csv(P_BG)
 grp <- utils::read.csv(P_GRP)
 pr <- utils::read.csv(P_PR)
-stopifnot("the committed RNA background is no longer the 13,827-gene table with 89 panel enzymes" =
-            nrow(bg) == 13827L && sum(bg$in_panel) == 89L, nrow(grp) == 89L)
+stopifnot("the committed RNA background is no longer the 13,827-gene table with 324 panel enzymes" =
+            nrow(bg) == 13827L && sum(bg$in_panel) == 324L, nrow(grp) == 324L)
 panel <- bg$gene[bg$in_panel]
 pr$in_panel <- pr$ID %in% panel
 pr$hit <- pr$adj.P.Val < FDR
@@ -132,7 +132,7 @@ stopifnot("the P4562 WT contrast is not signed male minus female" =
             isTRUE(sign_of("Hsd3b5") > 0) && isTRUE(sign_of("Cyp7b1") > 0) &&
             isTRUE(sign_of("Cyp2b9") < 0) && isTRUE(sign_of("Fmo3") < 0))
 w(p4t, "p4562_wt_differential.csv")
-msg(sprintf("P4562 WT: %d proteins fitted, %d called at BH < %.2f (%.1f%%), %d of 89 panel enzymes",
+msg(sprintf("P4562 WT: %d proteins fitted, %d called at BH < %.2f (%.1f%%), %d of 324 panel enzymes",
             nrow(p4t), sum(p4t$hit), FDR, 100 * mean(p4t$hit), sum(p4t$in_panel)))
 
 # ------------------------------------------------------- the 2x2 machinery --
@@ -160,9 +160,9 @@ record <- function(id, arm, universe, in_panel, hit, note = "") {
 t_ctrl <- record("rna_full_background", "RNA", "RNA filterByExpr (13,827)",
                  bg$in_panel, bg$hit, "control: must reproduce the committed RNA odds ratio")
 ctrl_or <- (t_ctrl[1, 1] * t_ctrl[2, 2]) / (t_ctrl[1, 2] * t_ctrl[2, 1])
-if (abs(ctrl_or - 1.0122) > 5e-3)
+if (abs(ctrl_or - 1.0493) > 5e-3)
   stop("Control failed: the RNA odds ratio on its own background is ", signif(ctrl_or, 4),
-       ", not the committed 1.012.", call. = FALSE)
+       ", not the committed 1.049.", call. = FALSE)
 msg("control passed: the committed RNA odds ratio reproduces from the background table")
 
 # -------------------------------------- 2. each arm on its own detection universe --
@@ -294,7 +294,7 @@ confounds <- data.frame(
           "Four Core Genotypes cross",
           sprintf("%d of %d genes called (%.1f%%)", sum(bg$hit), nrow(bg), 100 * mean(bg$hit)),
           sprintf("%d genes passing filterByExpr", nrow(bg)),
-          sprintf("%d of 89 expressed panel enzymes", sum(bg$in_panel))),
+          sprintf("%d of 324 expressed panel enzymes", sum(bg$in_panel))),
   protein_tmt = c("intact WT male vs intact WT female (gonadal and chromosomal sex confounded)",
                   "whole liver (bulk tissue)",
                   "12 TMT channels, 6 male and 6 female",
@@ -302,7 +302,7 @@ confounds <- data.frame(
                   "intact wild-type males and females",
                   sprintf("%d of %d proteins called (%.1f%%)", sum(pr$hit), nrow(pr), 100 * mean(pr$hit)),
                   sprintf("%d proteins detected", nrow(pr)),
-                  sprintf("%d of 89 expressed panel enzymes", sum(pr$in_panel))),
+                  sprintf("%d of 324 expressed panel enzymes", sum(pr$in_panel))),
   protein_astral = c("intact WT male vs intact WT female (gonadal and chromosomal sex confounded)",
                      "whole liver (bulk tissue)",
                      "15 mice, 8 female WT and 7 male WT",
@@ -310,7 +310,7 @@ confounds <- data.frame(
                      "wild-type CONTROL arm of the CSB327 Cyp2c38 hetKO cohort",
                      sprintf("%d of %d proteins called (%.1f%%)", sum(p4t$hit), nrow(p4t), 100 * mean(p4t$hit)),
                      sprintf("%d proteins fitted", nrow(p4t)),
-                     sprintf("%d of 89 expressed panel enzymes", sum(p4t$in_panel))),
+                     sprintf("%d of 324 expressed panel enzymes", sum(p4t$in_panel))),
   bearing = c(
     "NOT symmetric. NEITHER protein arm separates gonadal from chromosomal sex. A protein-side enrichment is sex bias; the gonadal attribution rests on the RNA arm. State it that way.",
     "NOT symmetric. Two whole-liver proteomes against a hepatocyte transcriptome: non-parenchymal cells contribute to the protein arms only.",

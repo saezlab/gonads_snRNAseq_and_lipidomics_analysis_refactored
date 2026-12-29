@@ -33,7 +33,7 @@ WP1, and unrelated working-tree changes. Write new results only to
 ## Inputs and pairing
 
 - WDSD CF453 lipidomics:
-  `support/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv`.
+  `../misc/data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv`.
 - Updated WDSD pseudobulks:
   `wdsd_hepatocytes_transport` and `historical_wdsd_zonation_transport`
   from the release registry (CSV manifests plus all payloads).
@@ -41,7 +41,7 @@ WP1, and unrelated working-tree changes. Write new results only to
   `miscellaneous/older_results/zonation_two_marker/networks/cormat_{testes_portal,testes_central,Ovaries_portal,ova_central}_{SIF,full_SIF}.csv`.
 - Original source matrices:
   `historical_fcg_zonation_csv`, `historical_fcg_zonation_metadata`,
-  `support/metabolomics/Lipid_data_file_JPC_cleaned.csv` and FCG group metadata.
+  `../misc/data/metabolomics/Lipid_data_file_JPC_cleaned.csv` and FCG group metadata.
 
 Require 28 distinct CF453 mice, seven in each female/male x SD/WD group,
 56 zone profiles with exactly two different zones per mouse, and exact

@@ -35,7 +35,7 @@ Rule, per experiment E against the FCG liver run (fcg_liver_csb126), per ion mod
        name_untestable       the E name exists in FCG but no same-mode ion of that formula exists
                              in both runs, so RT cannot test it; the name match is kept, flagged
        not_in_fcg            no FCG counterpart; canonical name = the E name
-Output (--output; --promote copies lipid_crosswalk.csv to support/metabolomics/):
+Output (--output; --promote copies lipid_crosswalk.csv to ../misc/data/metabolomics/):
   lipid_crosswalk.csv          experiment, lipid, canonical_lipid (FCG name when matched, else own),
                                canonical_matrix_name (CLASS(chains), as in the FCG matrix), status,
                                fcg_lipid, fcg_in_matrix, n_ion_pairs, rt_residual_min, ...
@@ -65,7 +65,7 @@ except ModuleNotFoundError as missing:  # pragma: no cover - environment guard
     ) from missing
 
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-SRC = os.path.join(R, "support", "metabolomics")
+SRC = os.path.join(R, "..", "misc", "data", "metabolomics")
 TABLES = os.path.join(R, "data", "metabolomics")
 REF = "fcg_liver_csb126"
 RT_TOL = 0.10
@@ -256,4 +256,4 @@ s.to_csv(os.path.join(out, "lipid_crosswalk_summary.csv"))
 print(s.to_string())
 if A.promote:
     shutil.copyfile(os.path.join(out, "lipid_crosswalk.csv"), os.path.join(SRC, "lipid_crosswalk.csv"))
-    print("promoted support/metabolomics/lipid_crosswalk.csv")
+    print("promoted ../misc/data/metabolomics/lipid_crosswalk.csv")

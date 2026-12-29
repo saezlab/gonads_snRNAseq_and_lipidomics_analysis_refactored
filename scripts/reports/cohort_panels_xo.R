@@ -2,7 +2,7 @@
 xo_curated_lipids <- function(path, mode, normalization) {
   member <- sprintf("Normalized_%s/Normalized-%s_curated.txt", normalization, normalization)
   # The repository tracks the curated members as plain text under
-  # support/metabolomics/xx_vs_xo_20260619/<archive name>/; an original MS-DIAL zip is still accepted.
+  # ../misc/data/metabolomics/xx_vs_xo_20260619/<archive name>/; an original MS-DIAL zip is still accepted.
   if (dir.exists(path)) {
     lines <- readLines(file.path(path, member), warn = FALSE)
   } else {
@@ -131,13 +131,13 @@ xo_lipid_panel <- function(table, tic) {
 
 xo_cohort_panels <- function(input, panels, overrides = character()) {
   # Default input: the curated TIC and BMIS tables extracted from the two
-  # MS-DIAL archives (support/metabolomics/xx_vs_xo_20260619; provenance in support/metabolomics/xx_vs_xo_20260619/README.md).
-  if (identical(input, ".")) input <- "support/metabolomics/xx_vs_xo_20260619"
+  # MS-DIAL archives (../misc/data/metabolomics/xx_vs_xo_20260619; provenance in ../misc/data/metabolomics/xx_vs_xo_20260619/README.md).
+  if (identical(input, ".")) input <- "../misc/data/metabolomics/xx_vs_xo_20260619"
   files <- c("xo-neg" = "raw/neg", "xo-pos" = "raw/pos")
   paths <- c(cohort_paths(input, files, overrides),
     "fcg-reference" = analysis_current("01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"),
     workflow49 = file.path("data/metabolomics", paste0(XO_EXPERIMENT, "_merged.csv")),
-    crosswalk = "support/metabolomics/lipid_crosswalk.csv")
+    crosswalk = "../misc/data/metabolomics/lipid_crosswalk.csv")
   paths[] <- normalizePath(paths, winslash = "/", mustWork = TRUE)
   hashed <- unlist(lapply(paths, function(path) if (dir.exists(path)) sort(list.files(path, recursive = TRUE, full.names = TRUE)) else path),
     use.names = FALSE)

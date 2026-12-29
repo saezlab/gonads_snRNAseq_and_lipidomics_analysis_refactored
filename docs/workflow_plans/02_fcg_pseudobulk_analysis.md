@@ -88,8 +88,7 @@ source("scripts/visualization/heatmaps.R")
 - `support/TF_regulons.RData` - CollecTRI regulons.
 - `support/Gonadal_Hormone_Genes.csv` - Custom ESR1/AR targets, used by helper functions.
 - `support/FCGL_Xenium_Panel.csv` - Xenium validation panel.
-- `data/proteomics/P3225_fractionated_protein.tsv`
-- `data/proteomics/metadata.csv`
+- `data/proteomics/wt_liver_proteomics.csv`
 
 ## Output Files
 

@@ -68,14 +68,14 @@ validation_global_runtime <- function(output) {
   # 22 Dec 2026 (task 28/30, option 1): the 23 April transfection lipids come from the
   # deduplicated Workflow 49 table, named through the Workflow 50 crosswalk, not from the
   # facility's merged export. Columns keep the historical order (replicate, then condition).
-  at_read <- grep('read_csv("support/metabolomics/lipidomics_20250423transfections.csv",', branch, fixed = TRUE)
+  at_read <- grep('read_csv("../misc/data/metabolomics/lipidomics_20250423transfections.csv",', branch, fixed = TRUE)
   stopifnot(length(at_read) == 1L, grepl("^lipidomic_raw <- as.data.frame\\($", branch[at_read - 1L]),
             grepl("show_col_types = FALSE\\)$", branch[at_read + 1L]), branch[at_read + 2L] == ")")
   branch <- c(branch[seq_len(at_read - 2L)],
     paste("validation_global_lipids <-", paste(deparse(validation_global_lipids), collapse = "\n")),
     'lipidomic_raw <- validation_global_lipids()',
     branch[-seq_len(at_read + 2L)])
-  branch <- sub('cat("  File: support/metabolomics/lipidomics_20250423transfections.csv\\n\\n")',
+  branch <- sub('cat("  File: ../misc/data/metabolomics/lipidomics_20250423transfections.csv\\n\\n")',
     'cat("  File: data/metabolomics/transfections_hepatocytes_20250423_merged.csv (Workflow 49 + 50 crosswalk)\\n\\n")',
     branch, fixed = TRUE)
   stopifnot(!any(grepl("lipidomics_20250423transfections", branch, fixed = TRUE)))
@@ -102,7 +102,7 @@ validation_global_run <- function(output,validate_only=FALSE) {
   zmu_require()
   required <- c(analysis_path("engine_validation07",mustWork=TRUE),
     "data/metabolomics/transfections_hepatocytes_20250423_merged.csv",
-    "support/metabolomics/lipid_crosswalk.csv",
+    "../misc/data/metabolomics/lipid_crosswalk.csv",
     validation_global_network_path,
     "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv")
   if(!all(file.exists(required)))stop("Missing independent validation input: ",paste(required[!file.exists(required)],collapse=", "))

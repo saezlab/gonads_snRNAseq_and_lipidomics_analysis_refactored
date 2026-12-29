@@ -78,8 +78,8 @@ library(patchwork)
 library(tidyr)
 
 # 2026-12-23: the lipid-matrix read below was repointed from the superseded
-# support/metabolomics/Lipid_data_file_JPC_cleaned.csv (1,254 features) to the
-# canonical support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
+# ../misc/data/metabolomics/Lipid_data_file_JPC_cleaned.csv (1,254 features) to the
+# canonical ../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
 # (1,069 features) that the 22 December deduplication (Workflow 49) made
 # canonical. Same layout, so only the path changed; the counts in this file
 # were re-measured on the new matrix.
@@ -87,7 +87,7 @@ repo_s1l <- FCGL_REPO
 bey_dir_s1l <- "fcgl_paper/figure_source_data/published/beyene_2020"  # old-path key; files resolved by fcgl_path()
 
 ## ---- FCG data (as Fig. S2C) ----
-lip_s1l <- as.data.frame(read_csv(file.path(repo_s1l, "support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
+lip_s1l <- as.data.frame(read_csv(file.path(repo_s1l, "../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(lip_s1l) <- lip_s1l[["Unnamed: 0"]]
 lip_s1l <- as.data.frame(t(lip_s1l[, -1]))
 names(lip_s1l) <- gsub("-", "_", gsub("-0", "-", names(lip_s1l)))

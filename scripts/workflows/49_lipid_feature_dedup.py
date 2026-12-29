@@ -7,8 +7,8 @@ analysis reads its input from one place.
 Input, per experiment (built by
 scripts/maintenance/build_lipidomics_inputs.py):
   data/metabolomics/<experiment>_{neg,pos}.csv  MS-DIAL curated export, verbatim
-  support/metabolomics/<experiment>/<experiment>_{neg,pos}_injections.csv  which intensity column is QC / blank / sample
-  support/metabolomics/<experiment>/<experiment>_samples.csv  facility column -> sample ID used by the analyses
+  ../misc/data/metabolomics/<experiment>/<experiment>_{neg,pos}_injections.csv  which intensity column is QC / blank / sample
+  ../misc/data/metabolomics/<experiment>/<experiment>_samples.csv  facility column -> sample ID used by the analyses
 
 Rule: scripts/core/lipid_feature_dedup.py (one compound, one row; values from the
 most intense QC ion, under that ion's own MS-DIAL name).
@@ -16,7 +16,7 @@ Internal standards, isotope-labelled, unannotated and non-lipid features (a nucl
 sugar and a plasticiser, reviewed by hand) are removed.
 
 Output, per experiment (written to --output; --promote copies the merged table into
-data/metabolomics/ and the rest into support/metabolomics/):
+data/metabolomics/ and the rest into ../misc/data/metabolomics/):
   <experiment>_merged.csv          one row per lipid, the common format:
       lipid, class, ion_mode, adduct, metabolite_name, name_from_metabolite_name,
       alignment_id, rt_min, mz, formula, ontology, avg_qc, qc_cv_percent,
@@ -35,11 +35,11 @@ sys.path.insert(0, os.path.join(R, "scripts", "core"))
 import lipid_feature_dedup as D  # noqa: E402
 
 csv.field_size_limit(10 ** 9)
-SRC = os.path.join(R, "support", "metabolomics")
+SRC = os.path.join(R, "..", "misc", "data", "metabolomics")
 TABLES = os.path.join(R, "data", "metabolomics")
 P = argparse.ArgumentParser()
 P.add_argument("--output", required=True)
-P.add_argument("--promote", action="store_true", help="also copy the tables into data/ and support/metabolomics/")
+P.add_argument("--promote", action="store_true", help="also copy the tables into data/ and ../misc/data/metabolomics/")
 A = P.parse_args()
 out = os.path.abspath(A.output)
 if os.path.exists(out) and os.listdir(out):

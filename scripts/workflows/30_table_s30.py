@@ -103,7 +103,7 @@ for r in xlsx_rows(track("data/Suppl_Table_1_OverviewData.xlsx", "FCG roster (sh
     if len(r) > 2 and r[1]:
         grp[r[1]] = r[2]
 meta = rd("data/RNA/meta_data_df.csv", "FCG sci-RNA-seq pseudobulk roster")
-lipclean = track("support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv", "FCG lipid sample rows")
+lipclean = track("../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv", "FCG lipid sample rows")
 norm = lambda s: "sx42_" + str(int(re.split(r"[-_]", s)[1]))
 rna_s = {norm(r["sample_name"]) for r in meta} if meta else set()
 lip_s = set()
@@ -156,7 +156,7 @@ else:
     C["FCG_ZON"] = dict(C["FCG_RNA"], conf=L)
 
 # ---------------------------------------------------------------- GDX cohort
-with open(track("support/metabolomics/lipidomics_gdxhr.csv", "GDX vehicle-only lipidomics sample columns"), encoding="utf-8-sig") as fh:
+with open(track("../misc/data/metabolomics/lipidomics_gdxhr.csv", "GDX vehicle-only lipidomics sample columns"), encoding="utf-8-sig") as fh:
     gl = [h for h in next(csv.reader(fh)) if h.startswith("csb177-")]
 grna = rd("data/RNA/meta_data_df_gdxhr.csv", "GDX vehicle-only sci-RNA-seq roster")
 hr = rd("data/cohorts/gdx_hormone_replacement/gdx_hormone_roster_44mice_pump_status.csv", "GDX/hormone-replacement 44-mouse roster with pump status")
@@ -170,7 +170,7 @@ EX_GDX = ("No mouse excluded: no hormone was intended for a vehicle animal, and 
 GO = ["F sham", "F GDX", "M sham", "M GDX"]
 C["GDX_LIP"] = dict(ds="Gonadectomy cohort csb177 (sham vs GDX, vehicle arms only), whole-liver bulk lipidomics",
                     pl="Untargeted LC-MS/MS lipidomics", unit="mice", n=fmt(gdx_c, GO) if gl else "XYZ", total=str(len(gl)) if gl else "XYZ",
-                    ex=EX_GDX, conf=V if gl else U, ev="support/metabolomics/lipidomics_gdxhr.csv; pump status from data/cohorts/gdx_hormone_replacement roster")
+                    ex=EX_GDX, conf=V if gl else U, ev="../misc/data/metabolomics/lipidomics_gdxhr.csv; pump status from data/cohorts/gdx_hormone_replacement roster")
 if grna:
     rc = Counter(GL[r["group"].replace("-", "_")] for r in grna if r["cell_type"] == "Hepatocytes")
     C["GDX_RNA"] = dict(C["GDX_LIP"], ds="Gonadectomy cohort csb177 (sham vs GDX, vehicle arms), liver sci-RNA-seq pseudobulk",
@@ -243,7 +243,7 @@ else:
 # ---------------------------------------------------------------- XO vs XX
 xo = {}
 for m in ("neg", "pos"):
-    t = track(f"support/metabolomics/xx_vs_xo_20260619/raw/{m}/Normalized_TIC/Normalized-TIC_curated.txt", f"XO/XX lipidomics {m} curated TIC class row")
+    t = track(f"../misc/data/metabolomics/xx_vs_xo_20260619/raw/{m}/Normalized_TIC/Normalized-TIC_curated.txt", f"XO/XX lipidomics {m} curated TIC class row")
     with open(t, encoding="utf-8", errors="replace") as fh:
         xo[m] = Counter(f for f in fh.readline().rstrip("\n").split("\t") if f in ("XO", "XX"))
 assert xo["neg"] == xo["pos"], "XO/XX rosters differ between ion modes"
@@ -251,7 +251,7 @@ xo = xo["neg"]
 C["XO"] = dict(ds="XO and XX female mice (ovaries in both), whole-liver lipidomics", pl="Untargeted LC-MS/MS lipidomics (pos+neg)",
                unit="mice", n=f"XO {xo['XO']}, XX {xo['XX']}" if xo else "XO 14, XX 10", total=str(sum(xo.values())) if xo else "24",
                ex="None recorded (all 24 sample columns present in curated TIC export).", conf=V if xo else L,
-               ev="support/metabolomics/xx_vs_xo_20260619/raw/*/Normalized_TIC/Normalized-TIC_curated.txt class row (both modes agree)")
+               ev="../misc/data/metabolomics/xx_vs_xo_20260619/raw/*/Normalized_TIC/Normalized-TIC_curated.txt class row (both modes agree)")
 
 # ---------------------------------------------------------------- sorted hepatocytes
 s22 = rd("results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS16E_sorted_lipid_zonation_stats.csv", "S16E sorted-lipid stats (n_female/n_male)")
@@ -305,16 +305,16 @@ C["MSMS"] = dict(C["MALDI4"], ds="MALDI experiment 4, on-tissue iPRM-PASEF MS/MS
                  ev="data/maldi_msi/expt4/msms_identifications.csv; data/maldi_msi/expt4/msms_report/README.md")
 
 # ---------------------------------------------------------------- proteomics
-pr = rd("data/proteomics/metadata.csv", "WT bulk liver TMT proteomics design")
-pcn = Counter(r["condition"] for r in pr)
+pr = [c for c in rd("data/proteomics/wt_liver_proteomics.csv", "WT bulk liver TMT proteomics (header)")[0] if re.match(r"(fe)?male_rep", c)]
+pcn = Counter(c.split("_")[0] for c in pr)
 C["PROT"] = dict(ds="Wild-type 12-wk C57BL/6J livers, bulk proteomics (P3225, fractionated)", pl="TMT LC-MS/MS (Orbitrap Fusion Lumos)",
                  unit="mice", n=f"female {pcn['female']}, male {pcn['male']}", total=str(len(pr)),
-                 ex="None (feature-level: contaminants and duplicate-gene proteins removed).", conf=V, ev="data/proteomics/metadata.csv")
+                 ex="None (feature-level: contaminants and duplicate-gene proteins removed).", conf=V, ev="data/proteomics/wt_liver_proteomics.csv")
 pm = rd("results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/protein_lipid_pairing/sample_pairing_manifest.csv", "hetKO protein-lipid pairing manifest")
 kc = Counter(r["group"] for r in pm)
 miss = [r["sample_id"] for r in pm if r["CYP2C38_measured"] != "TRUE"]
 KO = ["F_WT", "F_KO", "M_WT", "M_KO"]
-pk = rd("support/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv", "Pnpla3 hetKO tissue lipidomics mice")
+pk = rd("../misc/data/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv", "Pnpla3 hetKO tissue lipidomics mice")
 pkc = Counter(r["group"] for r in pk)
 C["PNPLA3KO"] = dict(ds="Pnpla3 heterozygous knockout (hetKO, +/-) and control (+/+) liver, mice 10-11 weeks old (70-76 days), lipidomics April 2025; no male hetKO group, so the genotype "
                         "contrast is within females and the sex contrast within controls",
@@ -322,7 +322,7 @@ C["PNPLA3KO"] = dict(ds="Pnpla3 heterozygous knockout (hetKO, +/-) and control (
                      n=", ".join(f"{k} {v}" for k, v in sorted(pkc.items())).replace("KO", "hetKO") + " mice, one batch, 8 pooled QC injections",
                      total=f"{len(pk)} mice",
                      ex="None: all 21 mice of the two notebook animal lists were analysed. Diet and body weight are recorded neither in the delivery nor in the notebook.",
-                     conf=V, ev="support/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv; support/metabolomics/pnpla3ko_liver_20250424/README.md; laboratory notebook entries CSB245 and CSB256 (birth and collection dates) and CSB263 (dates of death)")
+                     conf=V, ev="../misc/data/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv; ../misc/data/metabolomics/pnpla3ko_liver_20250424/README.md; laboratory notebook entries CSB245 and CSB256 (birth and collection dates) and CSB263 (dates of death)")
 C["KO"] = dict(ds="Cyp2c38 heterozygous KO (+/-) and WT littermates, whole-liver lipidomics + DIA proteomics (P4562; csb327)",
                pl="LC-MS/MS lipidomics; DIA proteomics (Orbitrap Astral)", unit="mice",
                n=fmt(kc, KO).replace("_", " ").replace("KO", "hetKO"), total=str(len(pm)),
@@ -338,7 +338,7 @@ dup = [f"{s}/{l}" for (s, l), n in labs.items() if n > 1]
 # label 20; labels 23, 24 and 27 take the key's genotype. The sample sheet of laboratory
 # notebook entry CSB327 settles both: it gives label 20 the weights and time of row 4,
 # and the key's genotype for all 32 mice.
-key = rd("data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv", "Cyp2c38 hetKO sample sheet (S11C selection)")
+key = rd("data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv", "Cyp2c38 hetKO sample sheet (S11C selection)")
 b1 = org[:len(key)]
 assert len(key) == 32 and len({r["mouse_label"] for r in key}) == 32 and len(org) > 32
 assert not any(r["Label"] in {k["mouse_label"] for k in key} for r in org[32:])
@@ -356,7 +356,7 @@ C["KO_PHENO"] = dict(ds="Cyp2c38 hetKO omics mice (CSB327 key; batch-1 organ rec
                      ex=f"Batch-2 records ({len(org) - len(b1)}) not plotted (historical 53-record version: --omics-key=all). "
                         "Organ row 4 is labelled 19 but is label 20 (weights and time of death in the CSB327 sample sheet). "
                         f"Labels {', '.join(map(str, gflip))}: organ-table genotype is wrong; the key, the CSB327 sample sheet and the proteomics agree and are used.",
-                     conf=V, ev="data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv; data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv; "
+                     conf=V, ev="data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv; data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv; "
                         "results/current/03_*/cyp2c38_organ_weights/FigureS11C_collection_records.csv; laboratory notebook entry CSB327 (sample sheet)")
 
 # ---------------------------------------------------------------- knockdowns and treatments
@@ -364,7 +364,7 @@ def kd_cols(path, why):
     with open(track(path, why), encoding="utf-8-sig") as fh:
         h = next(csv.reader(fh))[1:]
     return Counter(c.rsplit("_rep", 1)[0] for c in h)
-apr = kd_cols("support/metabolomics/lipidomics_20250423transfections.csv", "April 2025 siRNA lipidomics wells")
+apr = kd_cols("../misc/data/metabolomics/lipidomics_20250423transfections.csv", "April 2025 siRNA lipidomics wells")
 s19 = rd("results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv", "Table S19 per-round n_control/n_sirna")
 def kd(keys):
     return ", ".join(f"{k} {apr[k]} wells" for k in keys)
@@ -387,11 +387,11 @@ rows = [r for r in s19 if r["round"] == "CSB336 (2026-11)"]
 C["KD_CSB336"] = dict(C["KD_ALL"], ds="Primary hepatocyte siRNA, prespecified COSMOS+ designs (Pld1, Pld1+Pld2, Rxra, Cebpb, Pla2g4a), CSB336", pl="Bulk RNA-seq",
                       n=", ".join(sorted({f"{r['n_control']} control / {r['n_sirna']} siRNA wells per target" for r in rows})),
                       total=f"{(len({r['sirna'] for r in rows}) + 1) * int(rows[0]['n_control'])} wells ({len({r['sirna'] for r in rows})} designs + 1 shared control arm)")
-l336 = Counter(r["sirna"] for r in rd("support/metabolomics/enzyme_kd_csb336_exp4_20261119/raw/samples_csb336.csv", "CSB336 lipidomics wells"))
+l336 = Counter(r["sirna"] for r in rd("../misc/data/metabolomics/enzyme_kd_csb336_exp4_20261119/raw/samples_csb336.csv", "CSB336 lipidomics wells"))
 C["KD_CSB336_LIP"] = dict(C["KD_CSB336"], pl="LC-MS/MS lipidomics (primary hepatocytes)",
                           n=", ".join(sorted({f"{l336['Control']} control / {v} siRNA wells per target" for k, v in l336.items() if k != "Control"})),
                           total=f"{sum(l336.values())} wells ({len(l336) - 1} designs + 1 shared control arm)",
-                          ev="support/metabolomics/enzyme_kd_csb336_exp4_20261119/raw/samples_csb336.csv; Table S19")
+                          ev="../misc/data/metabolomics/enzyme_kd_csb336_exp4_20261119/raw/samples_csb336.csv; Table S19")
 apr_rows = [r for r in s19 if r["round"] == "2025-04-23"]
 C["KD_APR2504"] = dict(C["KD_ALL"], pl="Bulk RNA-seq (STAR/HTSeq)",
                        ds="Primary hepatocyte siRNA, April 2025 round ("
@@ -399,18 +399,18 @@ C["KD_APR2504"] = dict(C["KD_ALL"], pl="Bulk RNA-seq (STAR/HTSeq)",
                        n=", ".join(sorted({f"{r['n_control']} control / {r['n_sirna']} siRNA wells per target" for r in apr_rows})),
                        total=f"{(len({r['sirna'] for r in apr_rows}) + 1) * int(apr_rows[0]['n_control'])} wells "
                              f"({len({r['sirna'] for r in apr_rows})} targets + 1 shared control arm)")
-ek = rd("support/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv", "CSB334 enzyme-knockdown lipidomics wells")
+ek = rd("../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv", "CSB334 enzyme-knockdown lipidomics wells")
 ekc = Counter(r["sirna"] for r in ek)
 C["KD_CSB334"] = dict(ds="Primary hepatocyte siRNA, enzyme knockdown (Cers6, Sgms1, Scd1, Elovl6; Elovl3 not expressed, not shown), CSB334; one preparation pooled from two female mice",
                       pl="LC-MS/MS lipidomics + bulk RNA-seq (primary hepatocytes)", unit="wells (technical replicates of 1 pooled preparation)",
                       n=", ".join(f"{k} {v}" for k, v in ekc.items()) + f" wells ({len(set(r['replicate_block'] for r in ek))} replicate sets)",
-                      total=f"{len(ek)} wells", ex=EX_KD, conf=V, ev="support/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv; Table S19")
-lt = rd("support/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv", "CSB335 lipid-treatment lipidomics wells")
+                      total=f"{len(ek)} wells", ex=EX_KD, conf=V, ev="../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv; Table S19")
+lt = rd("../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv", "CSB335 lipid-treatment lipidomics wells")
 ltc = Counter(r["treatment"] for r in lt)
 C["LIPTREAT"] = dict(ds="Primary hepatocytes treated with lipids, CSB335 (vehicle and six lipids); one preparation pooled from two female mice",
                      pl="Bulk RNA-seq (S11A, Table S21) and LC-MS/MS lipidomics (Table S31)", unit="wells (technical replicates of 1 pooled preparation)",
                      n=", ".join(f"{k} {v}" for k, v in ltc.items()) + f" wells ({len(set(r['replicate_block'] for r in lt))} replicate sets)",
-                     total=f"{len(lt)} wells", ex="None recorded.", conf=V, ev="support/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv")
+                     total=f"{len(lt)} wells", ex="None recorded.", conf=V, ev="../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv")
 
 # ---------------------------------------------------------------- WD cohort
 wd = rd("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv", "CF453 Western-diet roster")
@@ -439,13 +439,13 @@ C["WD_PLOIDY"] = dict(ds="Chronic diet cohort CF453, standard-diet mice whose li
 # CSB343: the second genetic background behind Figures S19F and S19G. Standard diet only, its own
 # batch, six mice per sex. Entered the Workflow 49 intake on 24 December 2026 and was used by no
 # panel until Workflow 51 drew the comparison.
-b6 = Counter(r["class"] for r in rd("support/metabolomics/b6_38wk_liver_csb343/b6_38wk_liver_csb343_samples.csv",
+b6 = Counter(r["class"] for r in rd("../misc/data/metabolomics/b6_38wk_liver_csb343/b6_38wk_liver_csb343_samples.csv",
                                     "Lipidomics sample sheet, b6_38wk_liver_csb343"))
 C["B6SD"] = dict(ds="Pure C57BL/6J cohort CSB343, 38 weeks old, standard diet only, whole-liver bulk lipidomics",
                  pl="Untargeted LC-MS/MS lipidomics (pos+neg)", unit="mice",
                  n=f"female {b6['F_SD']}, male {b6['M_SD']}", total=str(sum(b6.values())),
                  ex="None; every mouse of the batch is used.", conf=V,
-                 ev="support/metabolomics/b6_38wk_liver_csb343/b6_38wk_liver_csb343_samples.csv; "
+                 ev="../misc/data/metabolomics/b6_38wk_liver_csb343/b6_38wk_liver_csb343_samples.csv; "
                     "results/current/06_*/b6_vs_f1_standard_diet/tables/cohorts.csv")
 
 # ---------------------------------------------------------------- human and published data
@@ -800,7 +800,7 @@ disc("Fig S11C vs 4I", "females, 8 wild-type and 8 hetKO; males, 7 wild-type and
 # has exactly one cohort. COHORT, DATASET, KEY_DS and PICK are curated; the checks beside them
 # fail when a comparison key, a lipidomics experiment, an animal or a panel is left without a place.
 def samples(experiment):
-    return rd(f"support/metabolomics/{experiment}/{experiment}_samples.csv", f"Lipidomics sample sheet, {experiment}")
+    return rd(f"../misc/data/metabolomics/{experiment}/{experiment}_samples.csv", f"Lipidomics sample sheet, {experiment}")
 
 
 def ids(prefix, names):
@@ -827,7 +827,7 @@ LIPIDOMICS = {"fcg_lip": "fcg_liver_csb126", "csb177_lip": "gdx_hormone_csb177",
               "t335_lip": "lipid_treatment_csb335_exp3_20261113", "k336_lip": "enzyme_kd_csb336_exp4_20261119",
               "csb343_lip": "b6_38wk_liver_csb343"}
 NO_PANEL = set()  # every lipidomics experiment of the intake now carries a dataset
-registry = {r["experiment"] for r in rd("support/metabolomics/manifest.csv", "Lipidomics experiment registry (Workflow 49)")}
+registry = {r["experiment"] for r in rd("../misc/data/metabolomics/manifest.csv", "Lipidomics experiment registry (Workflow 49)")}
 assert registry == set(LIPIDOMICS.values()) | NO_PANEL and len(set(LIPIDOMICS.values())) == len(LIPIDOMICS), \
     f"Lipidomics experiments without a dataset in part (a): {sorted(registry - set(LIPIDOMICS.values()) - NO_PANEL)}"
 LS = {d: samples(e) for d, e in LIPIDOMICS.items()}
@@ -841,7 +841,7 @@ pheno = rd("data/cohorts/cf453/Mouse_phenotypes.csv", "CF453 body weight, liver 
 no_liver = [r["Group"] for r in pheno if r["Liver absolute weight (g)"] in ("", "NA")]
 with open(track("data/RNA/sorted_hepatocytes/tfn29/salmon.merged.gene_counts_length_scaled.tsv", "TFN29 sorted-hepatocyte RNA-seq libraries (header)")) as fh:
     tfn_rna = fh.readline().rstrip("\r\n").split("\t")[2:]
-with open(track("support/metabolomics/sorted_hepatocytes_metab_exp1_20261103/raw/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
+with open(track("../misc/data/metabolomics/sorted_hepatocytes_metab_exp1_20261103/raw/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
                 "TFN29 sorted-hepatocyte metabolomics sample columns (header)"), encoding="utf-8", errors="replace") as fh:
     tfn_met = [f for f in next(l for l in fh if l.startswith("Alignment ID")).rstrip("\r\n").split("\t") if re.fullmatch(r"\d+_M\d+_P[CP]", f)]
 tfn_lip = [r["sample_id"] for r in LS["tfn29_lip"]]

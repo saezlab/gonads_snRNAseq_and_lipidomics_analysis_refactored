@@ -6,7 +6,7 @@
 # chain annotation are the CSB334 ones, so the two hepatocyte lipidomics
 # experiments are cleaned and fitted identically.
 
-LTX_DELIVERY <- "support/metabolomics/lipid_treatment_csb335_exp3_20261113/raw"
+LTX_DELIVERY <- "../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw"
 LTX_SAMPLES <- file.path(LTX_DELIVERY, "samples.csv")
 LTX_ARMS <- c("VO", "C16-Cer", "C18-Cer", "C22-Cer", "C24-Cer", "SM", "LPS")
 # The species each arm applies, as the canonical name the merge gives it. The
@@ -34,7 +34,7 @@ ltx_inputs <- function() {
   names(tic) <- modes
   paths <- c(samples = LTX_SAMPLES, tic,
     lipids = file.path("data/metabolomics", paste0(LTX_EXPECTED$experiment, "_merged.csv")),
-    crosswalk = "support/metabolomics/lipid_crosswalk.csv")
+    crosswalk = "../misc/data/metabolomics/lipid_crosswalk.csv")
   if (!all(file.exists(paths))) stop("Missing lipid-treatment input: ", paste(paths[!file.exists(paths)], collapse = ", "))
   paths
 }

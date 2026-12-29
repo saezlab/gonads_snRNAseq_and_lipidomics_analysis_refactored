@@ -213,14 +213,14 @@ stopifnot(nrow(s12b_wd) == 966, !anyDuplicated(s12b_wd$lipid_label))
 
 # Sign check, 23 December 2026. This section used to recompute
 #   effect = mean log2(WD) - mean log2(SD)
-# straight off support/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv, using the number in the WDSD_nnnn id
+# straight off ../misc/data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv, using the number in the WDSD_nnnn id
 # as a ROW INDEX into that export. That stopped being true at the 22 December deduplication
 # (Workflow 49): WDSD ids are now sequential over the 966 surviving lipids, while the export still
 # has 1,240 rows carrying only 1,173 distinct Alignment IDs, so the index silently read the wrong
 # row - the run aborted here. It cannot be repaired by a name join either: only 3 of the 966
 # lipid_label values appear verbatim in the export's "Metabolite name" column, because the labels
 # are normalised downstream. Rebuilding the mapping needs the ion-mode and alignment_id columns of
-# support/metabolomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_feature_ledger.csv.
+# ../misc/data/metabolomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_feature_ledger.csv.
 #
 # Rather than leave a check that indexes the wrong rows, or weaken its tolerance until it passes,
 # it is removed. The quantity it tested is independently verified where the numbers are produced:

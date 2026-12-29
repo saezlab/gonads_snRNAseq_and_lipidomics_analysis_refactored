@@ -12,14 +12,14 @@
 # Alignment IDs are only unique within an ion mode; join on ion_mode + "Alignment ID".
 lipid_intake_wf49 <- function(experiment, root = ".") {
   tables <- file.path(root, "data/metabolomics")
-  d <- file.path(root, "support/metabolomics", experiment)
+  d <- file.path(root, "../misc/data/metabolomics", experiment)
   lip <- utils::read.csv(file.path(tables, paste0(experiment, "_merged.csv")), check.names = FALSE,
     stringsAsFactors = FALSE, colClasses = c(alignment_id = "character"))
   smp <- utils::read.csv(file.path(d, paste0(experiment, "_samples.csv")), check.names = FALSE,
     stringsAsFactors = FALSE)
   cw_env <- new.env()
   sys.source(file.path(root, "scripts/core/lipid_crosswalk.R"), envir = cw_env)
-  cw <- cw_env$lipid_crosswalk_table(file.path(root, "support/metabolomics/lipid_crosswalk.csv"))
+  cw <- cw_env$lipid_crosswalk_table(file.path(root, "../misc/data/metabolomics/lipid_crosswalk.csv"))
   qc_names <- NULL
   extra <- do.call(rbind, lapply(c("neg", "pos"), function(m) {
     inj <- utils::read.csv(file.path(d, paste0(experiment, "_", m, "_injections.csv")), stringsAsFactors = FALSE)

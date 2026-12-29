@@ -52,7 +52,7 @@ this is deliberate rather than an inconsistency:
 **Why the 2025-03-19 lipidomics uses luciferase.** One of the two Neg2 replicates of that
 round was lost, so Neg2 was dropped from the lipidomics of that experiment and the
 luciferase siRNA, transfected alongside as a second non-targeting control, became the
-control for it. `support/metabolomics/lipidomics_20250319transfections.csv` accordingly has
+control for it. `../misc/data/metabolomics/lipidomics_20250319transfections.csv` accordingly has
 no Neg2 column at all: its conditions are `luc`, `cyp2b9`, `cyp2b13`, `cyp2c38`, `cyp2d9`.
 The RNA-seq of the same round keeps both Neg2 replicates, which is why the RNA side is
 fitted against Neg2 and only the lipid side falls back on luciferase.
@@ -76,7 +76,7 @@ remove the 2025-03-19 lipid round outright, and with it the only lipid data for 
 | `<ROOT>/fcg05/fcg05_checkpoint.rds` or explicit `--parent=`, and four adjacent `networks/cormat_*_full_SIF.csv` | Required current reference. | Not read. | Workflow 05 FCG. |
 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv` | Reused directly for scoring and plots. | Not an input; a new table is fitted/written in the fresh output. | Retained original siRNA result. |
 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_ttop_list.RData` | Entry-level prerequisite; the score calculations read the CSV. | Not an input; newly fitted. | Retained original siRNA fit. |
-| `data/metabolomics/transfections_hepatocytes_20250423_merged.csv` and `support/metabolomics/lipid_crosswalk.csv` | Not read. | Required original KD measurements, read through the Workflow 50 crosswalk. | Workflow 49 + 50. |
+| `data/metabolomics/transfections_hepatocytes_20250423_merged.csv` and `../misc/data/metabolomics/lipid_crosswalk.csv` | Not read. | Required original KD measurements, read through the Workflow 50 crosswalk. | Workflow 49 + 50. |
 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | Not read. | Required permissive global gene-lipid reference. | Workflow04. |
 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv` | Required for structural reference axes. | Required for structural reference axes. | Workflow06 after03. |
 
@@ -114,7 +114,7 @@ previously named only the 48 h, so anyone reading it alone would get the shorter
 the 2.5 days. its actually slightly more. usually 14h overnight, and before that 3h in
 plating media."). Inputs, delivery hashes
 and the roster are described in
-[`support/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md`](../../support/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md).
+[`../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md`](../../../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md).
 
 ```sh
 Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --validate-only
@@ -211,7 +211,7 @@ experiment: primary hepatocytes treated with Cer(d18:1/16:0), Cer(d18:1/18:0),
 Cer(d18:1/22:0), Cer(d18:1/24:1(15Z)), SM(d18:0/16:0) or LPS(18:0), against vehicle, in 28
 wells as four consecutive sets of the seven conditions. The paired RNA-seq is Figure S11A
 and Table S21 (Workflow 19). Inputs, delivery hashes and the roster are described in
-[`support/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md`](../../support/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md).
+[`../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md`](../../../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md).
 
 ```sh
 Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --validate-only

@@ -9,7 +9,7 @@
 # of row 8. Labels 23, 24 and 27 have opposite genotypes in the two tables. The key is
 # used: that sample sheet agrees with it, and so does the proteomics (every female hetKO in the key has less
 # CYP2C38 than every female WT, and Cyp-11, label 27, sits at the male hetKO level;
-# data/proteomics/cyp2c38ko/README.md).
+# data/phenotyping/cyp2c38ko/README.md).
 phenotype_omics_subset <- function(records, key) {
   msp_require(key, c("mouse_id", "mouse_label", "sex", "genotype"))
   batch1 <- seq_len(nrow(key))

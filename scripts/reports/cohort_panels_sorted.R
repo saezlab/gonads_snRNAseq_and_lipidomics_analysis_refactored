@@ -37,7 +37,7 @@ sorted_fraction_profiles <- function(path, mode, export, centre = FALSE, experim
     features <- features[!duplicated(features[["Metabolite name"]]), ]
     names_out <- features[["Metabolite name"]]
   } else {
-    ledger <- utils::read.csv(file.path("support/metabolomics", experiment,
+    ledger <- utils::read.csv(file.path("../misc/data/metabolomics", experiment,
       paste0(experiment, "_feature_ledger.csv")), check.names = FALSE, colClasses = "character")
     ledger <- ledger[ledger$ion_mode == mode, , drop = FALSE]
     at <- match(data[["Alignment ID"]], ledger$alignment_id)

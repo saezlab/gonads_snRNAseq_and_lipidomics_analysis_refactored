@@ -39,11 +39,11 @@ reproduces.
 
 | path | what |
 |---|---|
-| `data/proteomics/cyp2c38ko/cyp2c38ko_liver_proteomics.csv` | facility gene-level maxLFQ, 8,999 proteins x 32 mice |
-| `data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv` | sex, genotype and matrix column of each mouse |
+| `data/proteomics/cyp2c38ko_liver_proteomics.csv` | facility gene-level maxLFQ, 8,999 proteins x 32 mice |
+| `data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv` | sex, genotype and matrix column of each mouse |
 | `results/current/02_.../pseudobulk/proteomics_differential_results.csv` | P3225 limma fit, 6,724 proteins, male - female |
-| `results/current/03_.../enzyme_panel/source_data/enzyme_sex_bias_by_group_background.csv` | the RNA 2x2 background, 13,827 genes, 89 panel enzymes |
-| `results/current/03_.../enzyme_panel/source_data/enzyme_sex_bias_by_group.csv` | the 89 enzymes with their substrate group |
+| `results/current/03_.../enzyme_panel_expanded/source_data/enzyme_sex_bias_by_group_background.csv` | the RNA 2x2 background, 13,827 genes, 324 panel enzymes |
+| `results/current/03_.../enzyme_panel_expanded/source_data/enzyme_sex_bias_by_group.csv` | the 324 enzymes with their substrate group |
 
 ## Method
 

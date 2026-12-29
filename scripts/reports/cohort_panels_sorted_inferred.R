@@ -48,7 +48,7 @@ sorted_clean_lipidome <- function(path) {
   all$class <- sub("\\(.*$", "", all$canonical)
   # 22 Dec 2026: one row per lipid from Workflow 49 (same name, or same formula and retention time)
   # and the FCG name from Workflow 50 when it is the same peak. Before, only names were compared.
-  root <- file.path("support/metabolomics", SORTED_LIPID_EXPERIMENT)
+  root <- file.path("../misc/data/metabolomics", SORTED_LIPID_EXPERIMENT)
   ledger <- utils::read.csv(file.path(root, paste0(SORTED_LIPID_EXPERIMENT, "_feature_ledger.csv")), check.names = FALSE,
     colClasses = "character")
   at <- match(paste(all$ion_mode, all$alignment_id), paste(ledger$ion_mode, ledger$alignment_id))

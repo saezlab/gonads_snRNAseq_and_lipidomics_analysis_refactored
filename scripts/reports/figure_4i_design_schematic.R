@@ -114,9 +114,9 @@ FIG3I_PICTURES <- local({
 # animals, so both rosters are read and required to agree: the lipidomics delivery's own sample list and
 # the proteomics sample sheet, which uses the same sample names. A mouse that reached one assay and
 # not the other, or a regrouped animal, stops the panel instead of being drawn as a group it is not in.
-fig3h_cohort <- function(lipidomics = paste0("support/metabolomics/cyp2c38ko_liver_20260609/",
+fig3h_cohort <- function(lipidomics = paste0("../misc/data/metabolomics/cyp2c38ko_liver_20260609/",
                            "cyp2c38ko_liver_20260609_samples.csv"),
-                         proteomics = "data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv") {
+                         proteomics = "data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv") {
   lip <- utils::read.csv(lipidomics, stringsAsFactors = FALSE)
   pro <- utils::read.csv(proteomics, stringsAsFactors = FALSE)
   msp_require(lip, c("column", "sample_id", "class"), "sample_id")

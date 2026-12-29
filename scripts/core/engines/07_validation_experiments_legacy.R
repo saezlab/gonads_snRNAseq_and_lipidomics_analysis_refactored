@@ -78,10 +78,10 @@ cat("2. LOADING KNOCKDOWN LIPIDOMIC DATA\n")
 cat(strrep("-", 80), "\n\n")
 
 cat("Loading lipidomic data from knockdown experiments...\n")
-cat("  File: support/metabolomics/lipidomics_20250423transfections.csv\n\n")
+cat("  File: ../misc/data/metabolomics/lipidomics_20250423transfections.csv\n\n")
 
 lipidomic_raw <- as.data.frame(
-  read_csv("support/metabolomics/lipidomics_20250423transfections.csv",
+  read_csv("../misc/data/metabolomics/lipidomics_20250423transfections.csv",
            show_col_types = FALSE)
 )
 

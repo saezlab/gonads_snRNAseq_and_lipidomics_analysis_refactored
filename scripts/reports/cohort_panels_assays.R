@@ -12,7 +12,7 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     csb334 = file.path(bulk, "salmon.merged.gene_counts_length_scaled_csb334.tsv"),
     csb335 = file.path(bulk, "salmon.merged.gene_counts_length_scaled_csb335.tsv"),
     csb336 = file.path(bulk, "salmon.merged.gene_counts_length_scaled_csb336.tsv"),
-    "ko-proteome" = "data/proteomics/cyp2c38ko/cyp2c38ko_liver_proteomics.csv",
+    "ko-proteome" = "data/proteomics/cyp2c38ko_liver_proteomics.csv",
     "sorted-lipids" = SORTED_DELIVERIES[["lipids"]],
     "fcg-lipids" = analysis_current("01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"),
     fcg = "data/RNA/fcg_pseudobulks.rds", gdx = "data/RNA/gdx_pseudobulks.rds",
@@ -21,7 +21,7 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     # it is what says which well had which treatment, and the panel is wrong if it changes. The
     # saved uptake table and the saved FCG chain axis the panel also reads are named in its
     # manuscript-index entry.
-    "lipid-treatment-samples" = "support/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv")
+    "lipid-treatment-samples" = "../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv")
   paths[names(overrides)] <- unname(overrides)
   required <- list("4E" = "april", "4F" = "lipid-treatment-samples",
     "cyp2d9_knockdown_efficiency" = "april", "4J" = "ko-proteome", "6E" = "april",

@@ -4,7 +4,7 @@ Inputs of [Workflow 23](../../../docs/workflow_plans/23_gdx_rna_fish_zonation.md
 
 | File | Content |
 | --- | --- |
-| `csb327_fish_samples.csv` | 12 male mice, 6 wild type (`m_wt`) and 6 hetKO (`m_hetko`); genotypes from `data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv`. `pump_status` is `none`: no mouse was operated |
+| `csb327_fish_samples.csv` | 12 male mice, 6 wild type (`m_wt`) and 6 hetKO (`m_hetko`); genotypes from `data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv`. `pump_status` is `none`: no mouse was operated |
 | `acquisition.tsv` | One row per slide: full-resolution series, size, pixel size (µm), FITC and Cy3 exposures, and the plane index of each probe (`plane0`, `plane1`) |
 | `excluded_scans.csv` | Header only: no scan is excluded |
 

@@ -87,12 +87,12 @@ TARGETS = []
 # The facility deliveries, the three per-cohort merged tables and the legacy per-class tables,
 # named apart from the deduplicated Workflow 49 tables in data/metabolomics/:
 # a deduplicated table is expected to report 0 and 0, so auditing it says nothing.
-for pat in ("support/metabolomics/*/raw/**/*.csv", "support/metabolomics/*/raw/**/*.txt",
-            "support/metabolomics/*/lipidomics_*.csv", "support/metabolomics/*.csv",
+for pat in ("../misc/data/metabolomics/*/raw/**/*.csv", "../misc/data/metabolomics/*/raw/**/*.txt",
+            "../misc/data/metabolomics/*/lipidomics_*.csv", "../misc/data/metabolomics/*.csv",
             # The one published human lipid matrix, named by its folder rather than by a
             # wildcard over data/external/: that folder holds every third-party dataset,
             # so a wildcard would pull unrelated tables into this audit as it grows.
-            "support/metabolomics/for_bubbles*/*.csv", "data/external/ST000915/*lipid*.csv",
+            "../misc/data/metabolomics/for_bubbles*/*.csv", "data/external/ST000915/*lipid*.csv",
             "results/current/**/*lipid_effects.csv"):
     TARGETS += sorted(glob.glob(os.path.join(ROOT, pat), recursive=True))
 

@@ -44,11 +44,11 @@ stopifnot(inherits(try(wp2_lipid_overlap_audit(wp1_canonical_lipid(old[['Metabol
 # asserted until then are kept in the comments, so the move is auditable rather than silent.
 actual <- wp2_load_lipid_overlap_audit()
 expected_local_paths <- c(
-  original_annotation = "support/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv",
+  original_annotation = "../misc/data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv",
   new_annotation = "data/metabolomics/cf453_liver_diet_20260617_merged.csv",
   new_annotation_neg = "data/metabolomics/cf453_liver_diet_20260617_neg.csv",
   new_annotation_pos = "data/metabolomics/cf453_liver_diet_20260617_pos.csv",
-  original_network_features = "support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
+  original_network_features = "../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
 )
 stopifnot(identical(actual$input_paths,
                    vapply(expected_local_paths, normalizePath, character(1L), mustWork = TRUE)),

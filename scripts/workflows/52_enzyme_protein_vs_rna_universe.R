@@ -30,7 +30,7 @@
 #     proteomics_differential_results.csv
 #       ID, logFC, AveExpr, t, P.Value, adj.P.Val - limma/vsn fit of the
 #       fractionated TMT run P3225, BULK LIVER, 6 intact WT males vs 6 intact
-#       WT females (data/proteomics/metadata.csv), written by Workflow 02
+#       WT females (data/proteomics/wt_liver_proteomics.csv), written by Workflow 02
 #       step 10. 6,724 proteins. BH correction, as on the RNA side.
 #
 # Two asymmetries the outputs record rather than hide, because they are

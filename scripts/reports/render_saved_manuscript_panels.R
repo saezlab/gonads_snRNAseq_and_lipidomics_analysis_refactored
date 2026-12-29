@@ -73,7 +73,7 @@ render_saved_manuscript_panels <- function(args = commandArgs(TRUE)) {
   io <- msp_readers()
   paths <- msp_file_paths(root, sections)
   # FCG samples x lipids matrix behind the 1B/S1A PCA (21 Dec 2026: the deduplicated matrix is
-  # support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv)
+  # ../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv)
   if (!is.null(options[["lipid-matrix"]])) paths$fcg_matrix <- options[["lipid-matrix"]]
 
   dir.create(dirname(output), recursive = TRUE, showWarnings = FALSE)

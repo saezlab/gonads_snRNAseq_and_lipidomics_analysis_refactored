@@ -815,7 +815,7 @@ compute_gene_lipid_correlations_for_structure <- function(mofa_weights,
 #' - Additional columns (e.g., P.Value, adj.P.Val) are optional
 #'
 #' @param data_dir Character. Directory containing CSV files with structural data.
-#'   Default: "support/metabolomics/for_bubbles_with_names/"
+#'   Default: "../misc/data/metabolomics/for_bubbles_with_names/"
 #' @param verbose Logical. Print progress messages?
 #'
 #' @return Data frame with columns:
@@ -828,11 +828,11 @@ compute_gene_lipid_correlations_for_structure <- function(mofa_weights,
 #'
 #' @examples
 #' lipid_structure <- load_lipid_structural_features(
-#'   data_dir = "support/metabolomics/for_bubbles_with_names/"
+#'   data_dir = "../misc/data/metabolomics/for_bubbles_with_names/"
 #' )
 #'
 #' @export
-load_lipid_structural_features <- function(data_dir = "support/metabolomics/for_bubbles_with_names/",
+load_lipid_structural_features <- function(data_dir = "../misc/data/metabolomics/for_bubbles_with_names/",
                                            verbose = TRUE) {
 
   if (verbose) {

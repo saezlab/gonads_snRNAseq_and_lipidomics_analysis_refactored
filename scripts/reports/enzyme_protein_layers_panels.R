@@ -11,7 +11,7 @@
 #           the 6,008 genes detected in all three, and that universe matched on protein
 #           abundance. The protein arms stand away from 1 and the RNA arm does not.
 #   Fig 3H  The same panel enzymes gene by gene: the TMT moderated t against the Astral
-#           moderated t, both male minus female, over the 60 enzymes both proteomes quantify.
+#           moderated t, both male minus female, over the 209 enzymes both proteomes quantify.
 #
 # NOTHING HERE FITS A MODEL. Every value is read from the committed source tables written by
 # scripts/workflows/53_enzyme_protein_second_proteome.R and asserted against them.

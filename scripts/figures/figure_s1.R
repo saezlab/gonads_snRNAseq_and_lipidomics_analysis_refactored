@@ -30,8 +30,8 @@
 # XXO + XXT), blue = XY (22 mice: XYO + XYT). All 43 mice drawn.
 #
 # 2026-12-23: every lipid-matrix read in this file was repointed from the
-# superseded support/metabolomics/Lipid_data_file_JPC_cleaned.csv (1,254 features)
-# to the canonical support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
+# superseded ../misc/data/metabolomics/Lipid_data_file_JPC_cleaned.csv (1,254 features)
+# to the canonical ../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
 # (1,069 features), the matrix the 22 December deduplication (Workflow 49) made
 # canonical and that every saved result is now fitted on. The two files have the
 # same layout, so only the path changed; every count in this file was
@@ -61,7 +61,7 @@ library(ggtext)
 repo_s1a <- FCGL_REPO
 
 ## ---- data (load_lipidomic_data() + load_metadata() of workflow 03) ----
-lips1a <- as.data.frame(read_csv(file.path(repo_s1a, "support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
+lips1a <- as.data.frame(read_csv(file.path(repo_s1a, "../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(lips1a) <- lips1a[["Unnamed: 0"]]
 lips1a <- log2(as.data.frame(t(lips1a[, -1])))
 names(lips1a) <- gsub("-", "_", gsub("-0", "-", names(lips1a)))
@@ -150,7 +150,7 @@ tts1b <- tts1b[complete.cases(tts1b), ]
 stopifnot(nrow(tts1b) == 1069, sum(tts1b$adj.P.Val < 0.05) == 0)
 
 ## ---- sign check against the raw data (same loading as workflow 03) ----
-raw_s1b <- as.data.frame(read_csv(file.path(repo_s1b, "support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
+raw_s1b <- as.data.frame(read_csv(file.path(repo_s1b, "../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(raw_s1b) <- raw_s1b[["Unnamed: 0"]]
 raw_s1b <- log2(as.data.frame(t(raw_s1b[, -1])))
 names(raw_s1b) <- gsub("-", "_", gsub("-0", "-", names(raw_s1b)))
@@ -355,7 +355,7 @@ tts1d <- tts1d[complete.cases(tts1d), ]
 stopifnot(nrow(tts1d) == 1069)
 
 ## ---- sign check against the raw data (same loading as workflow 03) ----
-raw_s1d <- as.data.frame(read_csv(file.path(repo_s1d, "support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
+raw_s1d <- as.data.frame(read_csv(file.path(repo_s1d, "../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(raw_s1d) <- raw_s1d[["Unnamed: 0"]]
 raw_s1d <- log2(as.data.frame(t(raw_s1d[, -1])))
 names(raw_s1d) <- gsub("-", "_", gsub("-0", "-", names(raw_s1d)))
@@ -625,7 +625,7 @@ tts1e <- tts1e[complete.cases(tts1e), ]
 stopifnot(nrow(tts1e) == 1069, !any(duplicated(tts1e$ID)), sum(tts1e$adj.P.Val < 0.05) == 90)
 
 ## ---- sign check against the raw data (same loading as workflow 03) ----
-raw_s1e <- as.data.frame(read_csv(file.path(repo_s1e, "support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
+raw_s1e <- as.data.frame(read_csv(file.path(repo_s1e, "../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(raw_s1e) <- raw_s1e[["Unnamed: 0"]]
 raw_s1e <- log2(as.data.frame(t(raw_s1e[, -1])))
 names(raw_s1e) <- gsub("-", "_", gsub("-0", "-", names(raw_s1e)))

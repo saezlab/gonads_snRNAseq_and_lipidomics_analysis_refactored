@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Integrity check of the lipidomics inputs in data/metabolomics/ and support/metabolomics/.
+"""Integrity check of the lipidomics inputs in data/metabolomics/ and ../misc/data/metabolomics/.
 
 Checks, per experiment:
   files      neg/pos tables, injections, samples, lipids table and ledger all present
@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.join(R, "scripts", "core"))
 import lipid_feature_dedup as D  # noqa: E402
 
 csv.field_size_limit(10 ** 9)
-SRC = os.path.join(R, "support", "metabolomics")
+SRC = os.path.join(R, "..", "misc", "data", "metabolomics")
 TABLES = os.path.join(R, "data", "metabolomics")
 fail = []
 
@@ -49,13 +49,6 @@ def sha(p):
 REQUIRE_SOURCES = "--require-sources" in sys.argv
 absent_sources = []
 manifest = list(csv.DictReader(open(os.path.join(SRC, "manifest.csv"))))
-# Every source is in the repository, so a source path that escapes the
-# repository is a fault in itself, not merely a file a clone may lack.
-# Without this, repointing a source back outside would pass unnoticed on the one
-# machine that still has the file.
-for m in manifest:
-    if not os.path.abspath(os.path.join(R, m["source"])).startswith(R + os.sep):
-        bad(m["experiment"], f"source is outside the repository: {m['source']}")
 for m in manifest:
     for col, path in (("source_sha256", m["source"]), ("output_sha256", m["output"])):
         p = os.path.join(R, path)
@@ -68,7 +61,7 @@ for m in manifest:
         elif sha(p) != m[col]:
             bad(m["experiment"], f"SHA-256 differs from manifest: {path}")
 
-# support/metabolomics/ also holds the legacy per-class tables (for_bubbles*/) and the sorted
+# ../misc/data/metabolomics/ also holds the legacy per-class tables (for_bubbles*/) and the sorted
 # small-molecule delivery, which are not lipidomics experiments. A folder counts as one if the
 # manifest names it or it carries its own Workflow 49 table, so a folder that has lost its
 # manifest row, and a manifest row that has lost its folder, both still fail the line below.

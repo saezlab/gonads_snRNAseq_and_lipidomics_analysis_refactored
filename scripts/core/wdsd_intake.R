@@ -77,7 +77,7 @@ wp2_load_inputs <- function(root = ".", input_zonation = NULL, input_hepatocytes
   }
   input_paths <- c(
     # 22 Dec 2026 (task 28/30): deduplicated Workflow 49 table + crosswalk names, replacing the
-    # facility merge support/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv
+    # facility merge ../misc/data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv
     lipidomics = file.path(root, "data/metabolomics/cf453_liver_diet_20260617_merged.csv"),
     hepatocytes = analysis_path("wdsd_hepatocytes_transport",root),
     zonation = analysis_path("current_wdsd_zonation_transport",root)

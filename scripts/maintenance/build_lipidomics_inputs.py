@@ -7,22 +7,22 @@ For each experiment and mode the facility's MS-DIAL curated export (tab-separate
 four banner rows above the header) is written unchanged in content as
   data/metabolomics/<experiment>_<mode>.csv
        the header row and every feature row, comma-separated, values verbatim;
-  support/metabolomics/<experiment>/<experiment>_<mode>_injections.csv
+  ../misc/data/metabolomics/<experiment>/<experiment>_<mode>_injections.csv
        one row per intensity column: column, class, file_type, injection_order, batch
        (the banner rows, which say which columns are QC, blank or sample).
-support/metabolomics/manifest.csv records every source path and SHA-256, the output
+../misc/data/metabolomics/manifest.csv records every source path and SHA-256, the output
 SHA-256, the normalisation, and the feature and column counts.
 
 Run from the repository root:  python3 -I scripts/maintenance/build_lipidomics_inputs.py
 The sources are the facility's exports as received, under
-support/metabolomics/<experiment>/raw/. Workflow 49 merges and deduplicates the two
+../misc/data/metabolomics/<experiment>/raw/. Workflow 49 merges and deduplicates the two
 modes into data/metabolomics/<experiment>_merged.csv.
 """
 import csv, hashlib, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT = os.path.join(ROOT, "data", "metabolomics")
-SUP = os.path.join(ROOT, "support", "metabolomics")
+SUP = os.path.join(ROOT, "..", "misc", "data", "metabolomics")
 
 M = "metabolomics"
 EXPERIMENTS = [

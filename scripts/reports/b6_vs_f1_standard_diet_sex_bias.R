@@ -63,10 +63,10 @@ QC_CV_MAX <- 30
 
 bvf_paths <- function() c(
   b6_lipids = sprintf("data/metabolomics/%s_merged.csv", B6_EXPERIMENT),
-  b6_samples = sprintf("support/metabolomics/%s/%s_samples.csv", B6_EXPERIMENT, B6_EXPERIMENT),
+  b6_samples = sprintf("../misc/data/metabolomics/%s/%s_samples.csv", B6_EXPERIMENT, B6_EXPERIMENT),
   f1_lipids = sprintf("data/metabolomics/%s_merged.csv", F1_EXPERIMENT),
-  f1_samples = sprintf("support/metabolomics/%s/%s_samples.csv", F1_EXPERIMENT, F1_EXPERIMENT),
-  crosswalk = "support/metabolomics/lipid_crosswalk.csv",
+  f1_samples = sprintf("../misc/data/metabolomics/%s/%s_samples.csv", F1_EXPERIMENT, F1_EXPERIMENT),
+  crosswalk = "../misc/data/metabolomics/lipid_crosswalk.csv",
   fcg_lipids = "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData")
 
 # One experiment's Workflow 49 table as a log2 matrix with Workflow 50 names, keeping only lipids

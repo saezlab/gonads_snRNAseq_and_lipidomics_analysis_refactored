@@ -455,7 +455,7 @@ Rscript scripts/workflows/24_maldi_msi.R --output=results/runs/workflow24_maldi_
 Rscript scripts/workflows/26_enzyme_panel.R --output=results/runs/workflow26_enzyme_panel_20261213
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --input=. --panels=S11C \
   --organ-weights=data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv \
-  --omics-key=data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv \
+  --omics-key=data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv \
   --output=results/runs/workflow19_s16b_omics_20261213
 ```
 
