@@ -1,5 +1,7 @@
-panel,vessel,centre_x_um,centre_y_um,width_um,height_um,area_um2,tile,x_um,y_um,cells,Other_hep,Central,Endothelial,Kuppfer,MidLobular,Immune,Stellate,Portal,Cholangiocyte,unassigned
-S13C,PT,9089.6,1402.7,30.9,84.0,1629.0,,,,,,,,,,,,,,
-S13C,CV,9330.8,1527.1,31.4,43.3,854.0,,,,,,,,,,,,,,
-S13D,,,,,,,Pericentral region,8805.0,1598.5,186.0,65.0,60.0,30.0,19.0,6.0,4.0,2.0,,,
-S13D,,,,,,,Periportal region,8968.0,1319.5,216.0,12.0,2.0,31.0,11.0,10.0,10.0,19.0,90.0,30.0,1.0
+panel,vessel,centre_x_um,centre_y_um,width_um,height_um,area_um2,tile,x_um,y_um,cells,Other_hep,Central,Endothelial,Kuppfer,MidLobular,Immune,Stellate,Portal,Cholangiocyte,unassigned,field_um,central_cells,portal_cells,portal_minus_central
+S13C,PT,9089.6,1402.7,30.9,84.0,1629.0,,,,,,,,,,,,,,,,,,
+S13C,CV,9330.8,1527.1,31.4,43.3,854.0,,,,,,,,,,,,,,,,,,
+S13D,,,,,,,Pericentral region,8805.0,1598.5,186.0,65.0,60.0,30.0,19.0,6.0,4.0,2.0,,,,,,,
+S13D,,,,,,,Periportal region,8968.0,1319.5,216.0,12.0,2.0,31.0,11.0,10.0,10.0,19.0,90.0,30.0,1.0,,,,
+5D,,,,,,,female,8792.0,2476.0,,,,,,,,,,,,340.0,129.0,133.0,-1.006
+5D,,,,,,,male,2564.0,2116.0,,,,,,,,,,,,340.0,97.0,96.0,0.36
