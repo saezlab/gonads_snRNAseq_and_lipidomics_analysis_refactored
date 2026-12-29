@@ -20,7 +20,7 @@ drawn: the manuscript legend carries it.
 | Figure | Panels | Manuscript panels | Page (mm) | Scale |
 | --- | --- | --- | --- | --- |
 | [Figure S1](FigureS1.pdf) | ABCDEFGH | S1 | 216 × 298 | 100% |
-| [Figure S2](FigureS2.pdf) | ABCDE | S2 | 216 × 309 | 100% |
+| [Figure S2](FigureS2.pdf) | ABCDEF | S2 | 216 × 327 | 100% |
 | [Figure S3](FigureS3.pdf) | ABCDEFGHI | S3 | 216 × 311 | 100% |
 | [Figure S4](FigureS4.pdf) | ABCDE | S4 | 216 × 276 | 100% |
 | [Figure S5](FigureS5.pdf) | ACBDEFGH | S5 | 216 × 315 | 100% |

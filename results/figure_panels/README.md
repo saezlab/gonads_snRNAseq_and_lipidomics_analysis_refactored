@@ -110,6 +110,7 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [S2C](../current_panels.md#figs2c) | [PDF](FigureS2/FigureS2C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S2D](../current_panels.md#figs2d) | [PDF](FigureS2/FigureS2D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S2E](../current_panels.md#figs2e) | [PDF](FigureS2/FigureS2E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S2F](../current_panels.md#figs2f) | [PDF](FigureS2/FigureS2F.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S3A](../current_panels.md#figs3a) | [PDF](FigureS3/FigureS3A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S3B](../current_panels.md#figs3b) | [PDF](FigureS3/FigureS3B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S3C](../current_panels.md#figs3c) | [PDF](FigureS3/FigureS3C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
@@ -157,6 +158,7 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [S11B](../current_panels.md#figs11b) | [PDF](FigureS11/FigureS11B.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
 | [S11D](../current_panels.md#figs11d) | [PDF](FigureS11/FigureS11D.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
 | [S11C](../current_panels.md#figs11c) | [PDF](FigureS11/FigureS11C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S11E](../current_panels.md#figs11e) | [PDF](FigureS11/FigureS11E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S12A](../current_panels.md#figs12a) | [PDF](FigureS12/FigureS12A.pdf) | [MOON_MANUSCRIPT](../../docs/WORKFLOW_REFERENCE.md#workflow-moon_manuscript) |
 | [S12C](../current_panels.md#figs12c) | [PDF](FigureS12/FigureS12C.pdf) | [MOON_MANUSCRIPT](../../docs/WORKFLOW_REFERENCE.md#workflow-moon_manuscript) |
 | [S12B](../current_panels.md#figs12b) | [PDF](FigureS12/FigureS12B.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
