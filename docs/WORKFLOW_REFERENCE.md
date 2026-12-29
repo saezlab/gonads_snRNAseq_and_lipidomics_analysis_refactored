@@ -1477,7 +1477,7 @@ Fit or read the local assay results and export twelve panels, the input ledger a
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays --input=ORIGINAL_DATASETS --output=results/runs/local_assay_panels
 ```
 
-Rebuild Table S3b from the two published workbooks, fit the matched FCG comparison and render 1J–K and S2F.
+Rebuild Table S3b from the two published workbooks, fit the matched FCG comparison and render 1J and S2F.
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma --input=results/runs/beyene_2020 --output=results/runs/beyene_plasma_panels
@@ -2461,41 +2461,41 @@ Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,5C,5E --
 
 - Source inputs may be supplied as another results tree with the same section layout using --input-root.
 - Figure 4A and 6B produce quantitative components. Schematics and the assembled figures have a separate handoff.
-- Workflow 19 supplies Figures 1J–K and S2F from the published workbooks and Figure S14B from the executed B1 comparison exports.
+- Workflow 19 supplies Figures 1J and S2F from the published workbooks and Figure S14B from the executed B1 comparison exports.
 
 **Code checked:** [scripts/reports/manuscript_panel_io.R](../scripts/reports/manuscript_panel_io.R), [scripts/reports/saved_panels_common.R](../scripts/reports/saved_panels_common.R), [scripts/reports/saved_panels_lipids.R](../scripts/reports/saved_panels_lipids.R), [scripts/reports/saved_panels_expression.R](../scripts/reports/saved_panels_expression.R), [scripts/reports/saved_panels_networks.R](../scripts/reports/saved_panels_networks.R), [scripts/reports/saved_panels_zonation.R](../scripts/reports/saved_panels_zonation.R), [scripts/reports/read_mofa_panel_source.py](../scripts/reports/read_mofa_panel_source.py), [tests/test_saved_manuscript_panels.R](../tests/test_saved_manuscript_panels.R).
 
 
 ## Workflow sphingolipid_chain_length_panels
 
-**Figure 3A-C: sphingolipid chain length and the enzyme panel — Plot-only entry for the revised Figure 3**
+**Figures 1K and 3A-C: sphingolipid chain length and the enzyme panel — Plot-only entry for the revised Figure 3**
 
-Draw the three data panels of Figure 3's top row at their slot sizes from released tables: the N-acyl chain-length sex bias in mouse liver and human plasma, the chain-length and saturation enzyme panel against the hepatocyte gonadal sex bias, and the same enzymes under male gonadectomy.
+Draw Figure 1K and the data panels of Figure 3's top row at their slot sizes from released tables: the N-acyl chain-length sex bias in mouse liver and human plasma, the chain-length and saturation enzyme panel against the hepatocyte gonadal sex bias, and the same enzymes under male gonadectomy.
 
 **Entry:** `scripts/reports/sphingolipid_chain_length_panels.R`
 
 **Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
 
-**Manuscript references** — [Figure 3A](../results/current_panels.md#fig3a), [Figure 3B](../results/current_panels.md#fig3b), [Figure S7A](../results/current_panels.md#figs7a).
+**Manuscript references** — [Figure 1K](../results/current_panels.md#fig1k), [Figure 3A](../results/current_panels.md#fig3a), [Figure 3B](../results/current_panels.md#fig3b), [Figure S7A](../results/current_panels.md#figs7a).
 
 **Validation:** Re-fits nothing. Checks the enzyme panel still holds 89 expressed enzymes of which 26 are sex-biased and does not contain Sgms1, and that no placed label overlaps a marker or another label. Point jitter is drawn under a fixed seed.
 
-**Writes / overwrite behavior:** Writes only the three named pages. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.
+**Writes / overwrite behavior:** Writes only the named pages. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.
 
 **Invokes other entries/phases:** `26`. These are control-flow calls, not additional cohorts.
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Matched human plasma lipidome comparison<br>Mouse and human sphingolipid sex effects by inferred N-acyl length for 3A | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv` | 19<br>plot-only | Shipped in Git<br>Shipped in Git. |
+| Matched human plasma lipidome comparison<br>Mouse and human sphingolipid sex effects by inferred N-acyl length for 1K and 3A | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv` | 19<br>plot-only | Shipped in Git<br>Shipped in Git. |
 | Hepatocyte pseudobulk gonadal contrasts<br>Sex bias and gonadectomy effect of every enzyme in the panel, for 3B and 3C | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv` | 02<br>plot-only | Shipped in Git<br>Shipped in Git. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Three Figure 3 panel pages | `results/figure_panels/Figure3/Figure3A.pdf`<br>`results/figure_panels/Figure3/Figure3B.pdf`<br>`results/figure_panels/Figure3/Figure3C.pdf` | plot-only |
+| Figure 1K and three Figure 3 panel pages | `results/figure_panels/Figure1/Figure1K.pdf`<br>`results/figure_panels/Figure3/Figure3A.pdf`<br>`results/figure_panels/Figure3/Figure3B.pdf`<br>`results/figure_panels/Figure3/Figure3C.pdf` | plot-only |
 
 **Command examples** (not executed by this documentation audit):
 
-Draw the three panels into a scratch directory
+Draw the panels into a scratch directory
 
 ```sh
 Rscript scripts/reports/sphingolipid_chain_length_panels.R --output=results/runs/figure3_panels

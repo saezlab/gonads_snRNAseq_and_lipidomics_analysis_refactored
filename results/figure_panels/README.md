@@ -35,6 +35,7 @@ own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, eve
 | [1H](../current_panels.md#fig1h) | [PDF](Figure1/Figure1H.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [1I](../current_panels.md#fig1i) | [PDF](Figure1/Figure1I.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [1J](../current_panels.md#fig1j) | [PDF](Figure1/Figure1J.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [1K](../current_panels.md#fig1k) | [PDF](Figure1/Figure1K.pdf) | [sphingolipid_chain_length_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-sphingolipid_chain_length_panels) |
 | [2A](../current_panels.md#fig2a) | [PDF](Figure2/Figure2A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [2B](../current_panels.md#fig2b) | [PDF](Figure2/Figure2B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [2C](../current_panels.md#fig2c) | [PDF](Figure2/Figure2C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |

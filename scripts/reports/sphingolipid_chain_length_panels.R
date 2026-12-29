@@ -1,4 +1,4 @@
-# Figure 3, panels A, B and I, and Figure S7A: the N-acyl chain-length circuit of hepatic
+# Figure 1K, Figure 3, panels A, B and I, and Figure S7A: the N-acyl chain-length circuit of hepatic
 # sphingolipids.
 #
 #   Rscript scripts/reports/sphingolipid_chain_length_panels.R                 # to results/figure_panels/
@@ -9,6 +9,8 @@
 # three read-outs of that round, by scripts/reports/enzyme_knockdown_arm_grid.R.
 #
 # WHAT THE PANELS SAY.
+#   Fig 1K    The gonadal sex effect on sphingolipids by N-acyl chain length, mouse liver over human
+#             plasma on one chain-length axis.
 #   Fig 3A    The gonadal sex effect on MOUSE LIVER sphingolipids by N-acyl chain length.
 #   Fig 3I    The same measure in HUMAN PLASMA, closing the figure. Until 29 December 2026 the two
 #             were one panel on a shared chain-length axis; Figure 3 now runs mouse data, then the
@@ -265,7 +267,8 @@ check_geometry <- function(plot, geo, width_pt, height_pt, what) {
 
 ## ---- the panels -------------------------------------------------------------
 
-sclp_panels <- function(output, supp_output) {
+sclp_panels <- function(output, supp_output, figure1_output) {
+  dir.create(figure1_output, recursive = TRUE, showWarnings = FALSE)
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   dir.create(supp_output, recursive = TRUE, showWarnings = FALSE)
   PT <- 25.4 / 72
@@ -273,7 +276,8 @@ sclp_panels <- function(output, supp_output) {
   ## `reference` is the panel's manuscript name, so a panel that moves between the figure and the
   ## supplement changes one string here and nothing else: the two directories are passed in.
   save_panel <- function(plot, reference, width_pt, height_pt) {
-    directory <- if (startsWith(reference, "FigureS")) supp_output else output
+    directory <- if (startsWith(reference, "FigureS")) supp_output else
+      if (startsWith(reference, "Figure1")) figure1_output else output
     manuscript_panel_graphics(plot, file.path(directory, reference), width_pt * PT, height_pt * PT)
     saved[[reference]] <<- c(w = width_pt, h = height_pt)
     message(sprintf("%s  %.0f x %.0f pt", reference, width_pt, height_pt))
@@ -313,6 +317,21 @@ sclp_panels <- function(output, supp_output) {
   ## the facet titles are the producer's and are untouched; only the rows drawn change. The
   ## assertions below hold each half to the 70 matched compositions the whole panel carried.
   A_X_TITLE <- "N-acyl chain length (carbons)"
+  ## Figure 1K: both species, at Figure 1's type (9 pt axis titles, 7 pt ticks, 7.5 pt headings, as
+  ## 1J beside it) and at 1J's page height, so the two x axes stand level.
+  K_W <- 166; K_H <- 208
+  pK <- A$plot +
+    ggplot2::scale_y_continuous(n.breaks = 3, labels = msp_minus) +
+    ggplot2::labs(x = A_X_TITLE) +
+    ggplot2::theme(axis.text = ggplot2::element_text(size = 7),
+      axis.title.x = ggplot2::element_text(size = 9),
+      plot.margin = ggplot2::margin(2, 2, 2, 1, "mm"))
+  stopifnot("Figure 1K has lost one of the 70 matched compositions in a species" =
+      identical(as.integer(table(pK$data$contrast)), c(70L, 70L)),
+    "Figure 1K's x title is wider than the panels it sits under" =
+      msp_width_pt(A_X_TITLE, 9) < plotting_width_pt(pK, K_W, K_H))
+  save_panel(pK, "Figure1K", K_W, K_H)
+
   sphingolipid_half <- function(contrast_key, reference, width_pt, height_pt) {
     d <- A$plot$data
     stopifnot("the chain-length panel no longer carries the contrast this half draws" =
@@ -605,15 +624,16 @@ sclp_panels <- function(output, supp_output) {
 
 ## ---- run --------------------------------------------------------------------
 
-## Two destinations, because the enzyme survey stands in the supplement while the other three
-## panels stand in Figure 3. --output=DIR sends every panel to one scratch directory: the four
+## Three destinations: Figure 1K, the enzyme survey in the supplement, and the other three panels
+## in Figure 3. --output=DIR sends every panel to one scratch directory: the five
 ## stems are distinct, so nothing is overwritten there.
 sclp_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
     stop("Usage: sphingolipid_chain_length_panels.R [--output=DIRECTORY]", call. = FALSE)
   output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure3"
   supp <- if (length(args)) output else "results/figure_panels/FigureS7"
-  sclp_panels(output, supp)
+  figure1 <- if (length(args)) output else "results/figure_panels/Figure1"
+  sclp_panels(output, supp, figure1)
 }
 
 if (sys.nframe() == 0L) sclp_run()

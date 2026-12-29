@@ -388,24 +388,21 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # the size it is placed at, so every size set in this function is the size that prints and no
   # placement scale is used to reach a width.
   #
-  # 26 December 2026: the sphingolipid chain-length panel that stood to the right of 1J moved to the
-  # new Figure 3, so the bottom row of Figure 1 holds only 1I and 1J. The row is re-centred on the
-  # 612 pt page and 1J takes 32 pt of the vacated width, keeping the 21.05 pt box gap to 1I: 109 +
-  # 21.05 + 315 pt of content leaves 83.47 pt of white space on each side. The page is widened here
-  # rather than placed at a scale above 1, so the type stays at the 7-9 pt this function sets. The
-  # three facets share the extra width in their existing ratio; the y axis labels, the row tints and
-  # the margins are set in absolute millimetres and are unaffected.
-  slot <- c(width = 315, height = 208.4023)        # main_figure_layout.csv, row Fig1J
+  # Figure 1's bottom row holds 1I, 1J and the two-species chain-length panel 1K, and runs from the
+  # letter column of 1A to 1C to the right edge of the frames of 1E to 1H. At 300 pt this page leaves
+  # equal white space on either side of 1J. The three facets share the width in their existing ratio;
+  # the y axis labels, the row tints and the margins are set in absolute millimetres.
+  slot <- c(width = 300, height = 208)        # main_figure_layout.csv, row Fig1J
   page <- round(slot)
   stopifnot("Figure 1J's page is more than half a point from its slot in Figure 1" =
     all(abs(page - slot) < .5), page == floor(page))
 
   # Column geometry. The three facets share what is left of the page after the plot margins, the row
-  # labels and the two 1.4 mm gaps, in the ratio panel.widths gives them below; on the 315 pt page
-  # they print 77.0, 77.0 and 106.3 pt wide, measured on the rendered panel. The tick spacing is
+  # labels and the two 1.4 mm gaps, in the ratio panel.widths gives them below; on the 300 pt page
+  # they print 72.5, 72.5 and 100.3 pt wide, measured on the rendered panel. The tick spacing is
   # chosen against those widths, so the ratio is asserted here rather than assumed.
   column_ratio <- c(23.5, 23.5, 32.5)
-  column_pt <- c(77.0, 77.0, 106.3)
+  column_pt <- c(72.5, 72.5, 100.3)
   stopifnot("Figure 1J's measured column widths no longer follow the ratio its facets are given" =
     max(abs(column_pt / sum(column_pt) - column_ratio / sum(column_ratio))) < .002,
     "Figure 1J's columns no longer fit its page" = sum(column_pt) < page[["width"]])

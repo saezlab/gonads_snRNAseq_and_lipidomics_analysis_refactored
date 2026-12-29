@@ -9,7 +9,10 @@
 # and 2.35 x 6.85 in); keep them, or the links move on the artboard and have to be repositioned.
 # The supplementary panels that share these readers (S1A, S1D) keep their own layouts.
 FIG1B_PAGE_MM <- c(54.61, 52.07)   # 2.15 x 2.05 in
-FIG1C_PAGE_MM <- c(62.23, 67.31)   # 2.45 x 2.65 in
+# Figure 1C is set as Figure 2D is, on 2D's page width; the page is 10 pt taller, so that its foot is
+# level with the foot of Figure 1D.
+FIG1C_PAGE <- c(width = 197, height = 188)
+FIG1C_REGION <- c(1.877, 1.474, 193.879, 184.713)
 FIG1D_PAGE_MM <- c(59.69, 173.99)  # 2.35 x 6.85 in
 
 # 1B and 1C link at 100%, 1D does not: FCGL_Fig1.ai places its 169 x 493 pt page in a
@@ -91,9 +94,9 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
     test <- stats::cor.test(group$fcgl, group$gdx_t)
     stopifnot(ref$n_lipids == nrow(group), abs(unname(test$estimate) - ref$r) < 1e-12,
       abs(test$p.value / ref$p_value - 1) < 1e-6)
-    # Figure 1C clamps the cloud to +/-20 and draws the band right out to the panel edge at
-    # +/-20.5, so the fit does not stop short of the axis; Figure S1D shows the whole range.
-    bounds <- if (supplementary) range(d$fcgl) else c(-20.5, 20.5)
+    # Figure 1C clamps the cloud to +/-20 and draws the band across the same range,
+    # +/-20, so the fit spans the drawn cloud; Figure S1D shows the whole range.
+    bounds <- if (supplementary) range(d$fcgl) else c(-20, 20)
     x <- data.frame(fcgl = seq(bounds[1L], bounds[2L], length.out = 200L))
     fit <- stats::lm(gdx_t ~ fcgl, data = group)
     data.frame(contrast = contrast, x, stats::predict(fit, x, interval = "confidence"))
@@ -139,9 +142,8 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
   # The six labelled lipids are placed by msp_place_labels(), so that no label or leader touches a
   # point, another label or the panel edge; the leader directions keep the ovary labels in the lower
   # half and the testis labels in the upper half, which is what stops the two colours reaching
-  # across each other. The r value sits in the empty bottom-right corner - the correlation is
-  # positive, so no point is there - on its own: with one series and one line a leader would only
-  # cross the white space it was moved into.
+  # across each other. The r value sits in the empty bottom-right corner on a leader to the fitted
+  # line, as Figure 2D sets its own.
   r <- stats::cor(d$fcgl, d$gdx_t)
   stopifnot(nrow(s) == 1L, "Figure 1C's r is no longer the saved statistic with its sign flipped" =
       abs(r + s$r) < 1e-12, sum(d$labelled) == length(labels),
@@ -150,38 +152,40 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
   stopifnot("A lipid of Figure 1C lies outside its y axis" = all(d$gdx_t > -7.4 & d$gdx_t < 11),
     "A lipid of Figure 1C lies under the r value" = !any(d$plot_t > 5 & d$gdx_t < -4.3))
   marked <- d[d$labelled, ]
+  y_title_lines <- c("GDX gonadal sex bias", "(t-statistic, sham \u2212 GDX)")
+  fit_at <- function(x) stats::approx(line$fcgl, line$fit, x)$y
+  stopifnot("A line of Figure 1C's y title is longer than its axis is tall" =
+      max(vapply(y_title_lines, msp_width_pt, numeric(1), 8.93)) < 143.4,
+    "Lipids of Figure 1C lie over the r value" = !any(d$plot_t > 11.5 & d$gdx_t > -5.4 & d$gdx_t < -3.2))
+  # Type sizes, line weights, tick lengths, sparse labels and the leader of r are Figure 2D's.
   p <- ggplot2::ggplot(d, ggplot2::aes(plot_t, gdx_t)) +
-    ggplot2::geom_point(ggplot2::aes(colour = group), size = .75, shape = 16) +
+    ggplot2::geom_point(ggplot2::aes(colour = group), size = 1.392, stroke = 0) +
     ggplot2::geom_ribbon(data = line, ggplot2::aes(x = fcgl, ymin = lwr, ymax = upr), inherit.aes = FALSE,
-      fill = "grey50", alpha = .5) +
-    # trendline at the axis weight; a data line, so it is set in exact
-    # printed points rather than through the type rules' own conversion
+      fill = "grey60", alpha = .4) +
     ggplot2::geom_line(data = line, ggplot2::aes(fcgl, fit), inherit.aes = FALSE, colour = "black",
-      linewidth = msp_linewidth(MSP_AXIS_PT)) +
-    # Two decimals, as Figures 2D and 3B set theirs, and msp_minus() so a future negative value is
-    # typeset with U+2212 rather than a hyphen.
-    ggplot2::annotate("text", x = 20, y = -7, hjust = 1, vjust = 0, size = 8 / ggplot2::.pt,
-      family = manuscript_panel_font, parse = TRUE,
-      label = sprintf("italic(r)~'= %s'", msp_minus(sprintf("%.2f", r)))) +
+      linewidth = msp_pt_to_linewidth(.187)) +
+    ggplot2::annotate("segment", x = 13.2, y = -3.3, xend = 11, yend = fit_at(11), colour = "black",
+      linewidth = msp_pt_to_linewidth(.258)) +
+    ggplot2::annotate("text", x = 12.65, y = -4.2, hjust = 0, parse = TRUE, family = manuscript_panel_font,
+      size = 8.93, size.unit = "pt",
+      label = sprintf("italic(r)*\" = %s\"", msp_minus(sprintf("%.2f", r)))) +
     ggplot2::scale_colour_manual(values = GONADAL_COLORS, guide = "none") +
-    ggplot2::scale_x_continuous(breaks = c(-20, 0, 20), labels = msp_minus) +
-    ggplot2::scale_y_continuous(breaks = c(-6, 0, 6), labels = msp_minus) +
-    ggplot2::coord_cartesian(xlim = c(-20.5, 20.5), ylim = c(-7.4, 11), expand = FALSE, clip = "off") +
+    ggplot2::scale_x_continuous(breaks = seq(-20, 20, 10), labels = msp_sparse_labels(c(-20, 0, 20))) +
+    ggplot2::scale_y_continuous(breaks = seq(-6, 9, 3), labels = msp_sparse_labels(c(-6, 0, 6))) +
+    ggplot2::coord_cartesian(xlim = c(-20, 20), ylim = c(-7.4, 11), clip = "off") +
     ggplot2::labs(x = msp_axis_title("Four Core Genotypes", "gonadal sex bias (t-statistic)", second_line = TRUE),
-      y = msp_axis_title("GDX", "gonadal sex bias (t-statistic, sham \u2212 GDX)", second_line = TRUE)) +
-    ggplot2::theme_classic(base_size = 9, base_family = manuscript_panel_font) +
-    ggplot2::theme(
-      axis.title.x = ggtext::element_markdown(size = 9, family = manuscript_panel_font,
-        lineheight = 1.2, halign = .5),
-      axis.title.y = ggtext::element_markdown(size = 9, family = manuscript_panel_font,
-        lineheight = 1.2, halign = .5),
-      axis.text = ggplot2::element_text(size = 7.5, colour = "black"),
-      axis.line = ggplot2::element_line(linewidth = msp_pt_to_linewidth(MSP_AXIS_PT)),
-      axis.ticks = ggplot2::element_line(linewidth = msp_pt_to_linewidth(MSP_AXIS_PT), colour = "black"),
-      plot.margin = ggplot2::margin(4, 6, 4, 4))
+      y = "**GDX** gonadal sex bias<br>(t-statistic, sham \u2212 GDX)") +
+    msp_theme() + msp_markdown_titles(lineheight = 1.2) +
+    ggplot2::theme(plot.margin = ggplot2::margin(), axis.ticks.length = grid::unit(1.794, "bigpts"),
+      axis.text = ggplot2::element_text(size = 7.93), axis.title = ggplot2::element_text(size = 8.93),
+      panel.background = ggplot2::element_blank(),
+      axis.text.y = ggplot2::element_text(margin = ggplot2::margin(r = 1.2)),
+      axis.title.x = ggtext::element_markdown(size = 8.93, lineheight = 1.2, margin = ggplot2::margin(t = 1.38)),
+      axis.title.y = ggtext::element_markdown(size = 8.93, angle = 90, lineheight = 1.2,
+        margin = ggplot2::margin(r = -1)))
   placed <- msp_place_labels(p, data.frame(x = d$plot_t, y = d$gdx_t),
     data.frame(x = marked$plot_t, y = marked$gdx_t, label = marked$ID),
-    width = FIG1C_PAGE_MM[1L] / 25.4, height = FIG1C_PAGE_MM[2L] / 25.4, fontsize = 7.5,
+    width = FIG1C_REGION[3L] / 72, height = FIG1C_REGION[4L] / 72, fontsize = 7.93,
     r_in = .008, pad_in = .008, seg_pad_in = .004,
     seg_pts = data.frame(x = 1e6, y = 1e6),   # leaders may cross points: the cloud is dense
     # Mirrored about the horizontal with the data on 28 December 2026: the preference order is the
@@ -192,12 +196,13 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
       c(seq(205, 295, 5), seq(300, 340, 5), seq(185, 200, 5)))) %% 360))
   placed$group <- marked$group[match(placed$label, marked$ID)]
   p <- p + ggplot2::geom_segment(data = placed, ggplot2::aes(x = x, y = y, xend = sx, yend = ly,
-      colour = group), inherit.aes = FALSE, linewidth = .3) +
+      colour = group), inherit.aes = FALSE, linewidth = msp_pt_to_linewidth(.258)) +
     ggplot2::geom_text(data = placed, ggplot2::aes(x = lx, y = ly, label = label, hjust = hjust,
-      colour = group), inherit.aes = FALSE, size = 7.5 / ggplot2::.pt,
+      colour = group), inherit.aes = FALSE, size = 7.93, size.unit = "pt",
       family = manuscript_panel_font, vjust = .5)
-  msp_panel(p, list(points = d, correlation = s, display_trend = line, labels = placed),
-    FIG1C_PAGE_MM[1L], FIG1C_PAGE_MM[2L])
+  page <- msp_page(FIG1C_PAGE[["width"]], FIG1C_PAGE[["height"]], list(), p, FIG1C_REGION)
+  msp_panel(page, list(points = d, correlation = s, display_trend = line, labels = placed),
+    msp_page_mm(FIG1C_PAGE[["width"]]), msp_page_mm(FIG1C_PAGE[["height"]]), "transparent")
 }
 
 msp_lipid_class_strip <- function(io, paths) {
