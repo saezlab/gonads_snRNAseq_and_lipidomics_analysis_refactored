@@ -40,7 +40,7 @@ The new `fcg_pseudobulks.rds` is **identical** to `fcgl_pseudobulks_gonad_202411
 - Load `original_datasets/metabolomics/lipidomics_gdx.csv` (44 samples)
 - Match sample names: RNA metadata names (e.g., `csb177_01`) to lipidomics column names (e.g., `csb177-01_m_s_v`)
 - Keep only the 22 matching sample columns + all metadata columns (1-34)
-- Save as `data/metabolomics/lipidomics_gdxhr.csv` (replacing old 38-sample file)
+- Save as `support/metabolomics/lipidomics_gdxhr.csv` (replacing old 38-sample file)
 
 #### A3. Update GDX contrasts in workflow 02 (Section 3B, lines ~381-390)
 
@@ -90,7 +90,7 @@ comparisons_gdx <- list(
 
 - Confirm `data/RNA/scaled_RNA_[1,2,3].csv` are byte-identical (not touched)
 - Confirm `data/RNA/meta_data_df.csv` is identical
-- Confirm `data/metabolomics/lipidomic.RData` was never modified
+- Confirm `support/metabolomics/lipidomic.RData` was never modified
 
 #### A7 (Optional). Convert new GDX zonation pseudobulk
 

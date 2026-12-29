@@ -53,14 +53,14 @@ expect_error(wp2_row_scale(bad), "finite numeric")
 message("Loading and checking supplied WDSD inputs...")
 input <- wp2_load_inputs(input_zonation=analysis_path("historical_wdsd_zonation_transport"))
 expected_local_inputs <- c(
-  lipidomics = "data/metabolomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv",
+  lipidomics = "data/metabolomics/cf453_liver_diet_20260617_merged.csv",
   hepatocytes = analysis_path("wdsd_hepatocytes_transport"),
   zonation = analysis_path("historical_wdsd_zonation_transport")
 )
 stopifnot(identical(unname(input$input_paths[names(expected_local_inputs)]),
                     unname(vapply(expected_local_inputs, normalizePath, character(1L), mustWork = TRUE))))
 # Workflow 49 table (deduplicated, internal standards already removed) with Workflow 50 names
-crosswalk <- utils::read.csv("data/metabolomics/lipid_crosswalk.csv", stringsAsFactors = FALSE)
+crosswalk <- utils::read.csv("support/metabolomics/lipid_crosswalk.csv", stringsAsFactors = FALSE)
 crosswalk <- crosswalk[crosswalk$experiment == "cf453_liver_diet_20260617", ]
 stopifnot(identical(input$metadata$mouse_id, mouse_ids),
           identical(dim(input$lipid), c(1009L, 28L)),

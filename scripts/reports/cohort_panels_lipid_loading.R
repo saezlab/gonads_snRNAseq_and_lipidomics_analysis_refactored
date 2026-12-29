@@ -158,7 +158,7 @@ assay_applied_loading <- function(arms = LOADING_ARMS, label = "+Cer") {
   stopifnot("An applied ceramide is not one row of the deduplicated intake" = !anyNA(rows),
     "The applied ceramides are measured in negative mode" = all(lipids$ion_mode[rows] == "neg"))
 
-  samples <- utils::read.csv("data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv", stringsAsFactors = FALSE)
+  samples <- utils::read.csv("support/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv", stringsAsFactors = FALSE)
   stopifnot(all(c("VO", names(arms)) %in% samples$treatment),
     all(samples$sample_id %in% attr(lipids, "samples")))
 

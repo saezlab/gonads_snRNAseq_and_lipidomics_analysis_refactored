@@ -40,10 +40,10 @@ ALLROUND_CONTEXT <- c("Ovaries pericentral" = "ova_central",
 
 # One round-1 lipidome as log2 intensities, one row per canonical lipid.
 #
-# `experiment` is a Workflow 49 experiment folder under data/metabolomics. Read through
+# `experiment` is a Workflow 49 experiment in data/metabolomics. Read through
 # lipid_crosswalk_wide(), exactly as read_lipids() in Workflow 38 does, so the two really are
 # the same computation: until 22 December 2026 this read the retired facility merges
-# data/metabolomics/lipidomics_2025031{9,25}transfections.csv while Workflow 38 read the
+# support/metabolomics/lipidomics_2025031{9,25}transfections.csv while Workflow 38 read the
 # deduplicated tables, which made the agreement check below a comparison of two different
 # lipid sets. LIPID_LEGACY_COLUMNS fixes the historical column order and, for 19 March,
 # leaves out the unused neg2 well. Source scripts/core/lipid_crosswalk.R first.

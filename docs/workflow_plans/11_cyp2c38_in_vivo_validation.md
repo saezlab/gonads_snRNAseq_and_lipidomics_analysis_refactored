@@ -53,9 +53,9 @@ limma, statmod, digest, jsonlite, decoupleR and the existing plot dependencies.
 
 | Repository input | Role |
 |---|---|
-| `data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv` | Integrated KO export, including nine analytical QC injections |
+| `support/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv` | Integrated KO export, including nine analytical QC injections |
 | `data/RNA/scaled_RNA_{1,2,3}.csv`, `data/RNA/meta_data_df.csv` | Original whole-hepatocyte FCG profiles/metadata |
-| `data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv` | FCG lipid matrix, 1,069 features since the 22 December 2026 deduplication (Workflow 49); 1,254 before it |
+| `support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv` | FCG lipid matrix, 1,069 features since the 22 December 2026 deduplication (Workflow 49); 1,254 before it |
 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/PCA_sample_coord_RNA_HEPA.csv`, `data/Suppl_Table_1_OverviewData.xlsx` | Independently checked original FCG groups |
 | `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | Cyp2c38's slice of the within-sex network: 706 edges since the 22 December 2026 deduplication, 828 before it |
 | `data/proteomics/cyp2c38ko/` (P4562 gene-level maxLFQ matrix, facility metadata, CSB327 sample key, byte manifest) | Phase 4 protein-lipid pairing; see its `README.md` |
@@ -108,12 +108,9 @@ female liver which has lost one allele still carries more CYP2C38 than a normal
 male liver, so only males fall below a functionally limiting level. It is a
 supporting analysis with no panel.
 
-**Join.** The 32 KO mice (lipid `mouse_id` `Cyp-N`) are the CSB327 tubes
-`csb327-N`. `data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv` maps each
-tube to its protein column, which carries the lipidomics sample name
-(`Intensity_Cyp-11_M-KO`), and records the facility's original names.
-`wp1_pairing_key()` checks the key against the metadata. It also checks that each
-facility REP number is the tube's four-tube block, with `REP3_2` as tube 11.
+**Join.** The proteomics and the lipidomics name each sample by its mouse
+(`Cyp-11_M-KO`), in the same order. `wp1_pairing_key()` checks the sample sheet
+`data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv`.
 
 **Protein.** The facility filter (at least 2 razor peptides; quantified in at least
 75% of one condition's replicates) keeps 8,349 of 8,999 proteins.
@@ -219,11 +216,9 @@ and nothing passes the animal-level null.
   these lipids.
 
 **Vulnerabilities.**
-- The facility gave tubes 11 and 12 the same name. Which is which was assigned from
-  the paired lipidomics (data README), so that pair is not independent evidence of
-  a protein-lipid link.
-- Cyp-11's CYP2C38 lies within the male WT range; its hetKO genotype rests on the
-  CSB327 sheet.
+- Cyp-11 and Cyp-12 were told apart from the paired lipidomics (data README), so that
+  pair is not independent evidence of a protein-lipid link.
+- Cyp-11's CYP2C38 lies within the male WT range.
 - The male CYP2C38 range is narrow (about 1.5 log2) and three male values are
   censored.
 - Heterozygous knockout.

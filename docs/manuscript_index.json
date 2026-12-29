@@ -137,7 +137,7 @@
         "03"
       ],
       "assets": [
-        "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+        "support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
         "data/Suppl_Table_1_OverviewData.xlsx",
         "data/RNA/meta_data_df.csv"
       ],
@@ -278,7 +278,7 @@
       "producer": "19",
       "assets": [
         "scripts/reports/figure_1i_design_schematic.R",
-        "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+        "support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
         "data/external/beyene_2020/journal.pbio.3000870.s024.csv",
         "data/external/beyene_2020/journal.pbio.3000870.s035.csv",
         "data/external/beyene_2020/cohort_model_n.csv",
@@ -305,7 +305,7 @@
         "scripts/reports/cohort_panels_plasma.R",
         "data/external/beyene_2020/journal.pbio.3000870.s024.csv",
         "data/external/beyene_2020/journal.pbio.3000870.s037__Fig_6.csv",
-        "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+        "support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
         "data/Suppl_Table_1_OverviewData.xlsx",
         "data/RNA/meta_data_df.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
@@ -336,7 +336,7 @@
         "scripts/reports/cohort_panels_plasma.R",
         "data/external/beyene_2020/journal.pbio.3000870.s024.csv",
         "data/external/beyene_2020/journal.pbio.3000870.s037__Fig_6.csv",
-        "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+        "support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
         "data/Suppl_Table_1_OverviewData.xlsx",
         "data/RNA/meta_data_df.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
@@ -625,7 +625,7 @@
         "scripts/reports/figure_4d_design_schematic.R",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20c_april_round_knockdowns_limma_vs_Neg2.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv",
-        "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv",
+        "support/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv",
         "support/artwork/instruments/"
       ],
       "producer": "19"
@@ -666,7 +666,7 @@
         "scripts/reports/cohort_panels_lipid_loading.R",
         "scripts/core/lipid_intake_wf49.R",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv",
-        "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv",
+        "support/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/chain_axis_replication_fcg_vs_cf453.csv"
       ],
       "note": "Added 24 December 2026 when Figure 3E was split in two, and redrawn on 25 December 2026 from one species to the whole applied ladder, with one trace per applied ceramide species connecting control and +Cer. Four ceramides were applied in the CSB335 primary-hepatocyte treatment - Cer(18:1;O2/16:0), Cer(18:1;O2/18:0), Cer(18:1;O2/22:0) and Cer(18:1;O2/24:1) - so the panel carries four traces, each running from the four vehicle wells to the four wells of that ceramide's own arm, with the line joining the two group means and each trace sitting on a band of its own 95% confidence interval. The 32 wells are summarised by those bands rather than drawn as points, from the evening of 25 December 2026, error bands behind the traces in place of individual replicates; every well is still read and is still written to the panel's source data, now beside the interval of its group. The band is the t(3) 95% confidence interval of the group mean on the raw percentage scale, so it is centred on the mean the trace is drawn through. Mean +/- SEM and mean +/- SD were drawn at print size first and rejected: the wells agree so closely that the SEM band runs from 0.07 to 0.57 mm half-height on the 34.17 mm axis (0.08 to 0.61 mm as measured at the time, on the 36.3 mm axis of the page before the slot redraw), thinner at four of its eight ends than the 0.25 mm trace that covers it, and SD describes the scatter of four wells rather than how well the mean is pinned down. The confidence band is visible at every end and is the mark the rest of the paper uses for uncertainty; the only contact anywhere is between C16 and C18 at the treated end, whose traces stay 1.67 mm apart. Each band is a flat 30% tint of its trace colour rather than that colour at 30% alpha, so nothing darkens where two bands touch and the PDF carries no transparency group into Illustrator, and all four are laid down before any trace. It therefore says two things where the box pair said one: every rung of the ladder was delivered, and the one that acted was not the one delivered hardest. C18:0 went in at 39.8-fold against C22:0's 23.8-fold (C16:0 5.2-fold, C24:1 6.2-fold) and changed no gene at BH 0.05, where C22:0 changed 1,749. The y axis is abundance as a percentage of the measured lipid signal on a log scale, and from 25 December 2026 its title says both in plain words - \"Cer abundance / % of lipid signal (log scale)\" over two lines, in the manner of the first submission's Figures 1C and 2D, so that the axis says in plain words what it measures and that the scale is logarithmic. It read \"% of TIC\" until then, which is jargon, and nothing on the panel announced that the spacing was logarithmic, so the height a trace climbed could not be read. \"log scale\" rather than \"log10\" because the numbers at the ticks are percentages and not logarithms; \"lipid signal\" rather than \"lipids\" because the intake is TIC-normalised intensity, which is a species' share of the measured signal and only approximately its share of the lipid by amount. Plotting the fold change over vehicle instead - the simplest axis of all, every trace starting at 1 - was drawn and rejected: it collapses the control end of all four traces onto one point, so the error bands exist at one end only and the vehicle's own spread disappears; it lands C16:0 (5.2-fold) on top of C24:1 (6.2-fold) where abundance separates them; and it throws away where each ceramide starts, which is how the panel shows C18:0 climbing furthest from the lowest base. Abundance is what the panel is meant to show, so it plots the measurement and not a fold change, but it cannot be linear: the vehicle levels run from 0.063% to 0.96% of the TIC and the loaded C22:0 reaches 9.2%, so a linear axis presses all four controls into the bottom tenth of the page, and because it encodes the difference rather than the ratio it inverts the panel's point - C22:0 would have much the steepest trace and C18:0 much the shallowest, where the delivery ran the other way. On a log axis the height a trace climbs is its fold change, so C18:0 is visibly the steepest and the panel can be read without a number on it. Per cent rather than Figure S11D's ppm of the same delivery because \"100,000\" under the top tick is 22 pt of an 85 pt page at 6.4 pt type and leaves the two x-axis labels overlapping, where the same numbers as per cent read \"0.1\", \"1\" and \"10\" and cost 7.5 pt. This supersedes the earlier instruction of the same day to format F exactly as E, which applied to a box panel drawn beside Figure 3E's box panel; the chart type has changed under it. Colour is each N-acyl chain's own sex bias in the FCG liver lipidome, with a black axis title and blue or red lines, read from the saved chain axis and drawn in the paper's gonadal palette and no other colour: C22:0 blue because its chain is male-biased (median moderated t +4.93 over 23 species), C16:0, C18:0 and C24:1 red because theirs are female-biased (-7.21 over 14, -16.34 over 7, -3.92 over 43). The colour is taken from the sign of that saved median and never from the chain's name, and the panel asserts that exactly one of the four applied chains is male-biased, so a change in the lipidome fails loudly instead of silently recolouring the figure. The single blue trace is the arm that changed 1,749 genes; the steepest red one is C18:0, the most female-biased chain, delivered hardest and inert. The four coloured chain labels are the whole key, in the paper's manner - coloured words, no legend box - and the only text inside the panel; the axis title and the tick labels are black. Nothing is refitted: the values come from the deduplicated Workflow 49 intake of the delivery, the sample sheet, the saved Workflow 07 uptake table and the saved chain axis, and each trace's fold change is checked against the saved blocked limma even though no number is drawn. Together with Figure 4E it says that each perturbation of Figure 4D landed: the knockdown took the transcript down and the applied ceramides went in. Drawn at the size of the slot it occupies since the evening of 25 December 2026: FCGL_Fig3.ai scaled this link to 94.8628% (results/figure_panels/main_figure_layout.csv), which printed its 7 pt type at 6.64 pt and broke the rule set the same day, that type must stay above 7 pt with sufficient white space between panels. The slot is 98 x 119 pt at 94.8628% = 92.9655 x 112.8867 pt, and the page is that to the nearest whole point, 93 x 113 pt (32.81 x 39.87 mm), because cairo_pdf writes a whole number of points; the 0.0345 pt of width and 0.1133 pt of height left over are a fifth of a printer's dot. The panel's printed footprint on the artboard is unchanged, 93 pt against the 92.97 pt the scaled link gave it; what changes is what that footprint is spent on. Type, line weights and the label margin are unchanged on the page, so the panel is set in the same 7 and 8 pt it always was and now prints at those sizes rather than at 6.64 and 7.59 pt - the type gains 5.4% in print and the plot area gives up the same 5.1% to pay for it. Most of the morning's extra width survives: the page is 5.1% narrower than the 34.6 mm it was first drawn at and still 9.4% wider than the 30 mm page of 18 December 2026. LOADING_PLOT_HEIGHT_MM, which sizes the gap between the four chain labels in data units, follows the page down from 36.3 to 34.17 mm. The page size changed, so the link has to be re-placed once at 100%."
@@ -731,8 +731,8 @@
       "producer": "19",
       "assets": [
         "scripts/reports/figure_4i_design_schematic.R",
-        "data/metabolomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_samples.csv",
-        "data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv",
+        "support/metabolomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_samples.csv",
+        "data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv",
         "support/artwork/instruments/"
       ]
     },
@@ -751,8 +751,7 @@
       ],
       "assets": [
         "scripts/reports/cohort_panels_assay_reference.R",
-        "data/proteomics/cyp2c38ko/data_analysis_results_V1/Full_dataset_V1.csv",
-        "data/proteomics/cyp2c38ko/data_analysis_results_V1/Limma_results_V1.csv"
+        "data/proteomics/cyp2c38ko/cyp2c38ko_liver_proteomics.csv"
       ],
       "note": "Figure 3J since the evening of 24 December 2026, when Figure 3E was split into E and F and every letter after F moved up one; it was Figure 3I from 20 December. The Cyp figure was numbered 4 for a few hours that afternoon, while a lipid Figure 3 stood in front of it; the lipid figure was dropped the same evening and this figure is Figure 3 again. Letters cited below as 4X are that short-lived numbering. Local P4562 intensities and the saved weighted limma contrasts supply the protein panel. CYP2C38 was not quantified in three of the nine male +/- animals (Cyp-16, Cyp-28 and Cyp-32); from 25 December 2026 they are drawn as three open markers on the zero line, signposted in the legend. Before that they were simply absent, so the panel drew six of nine male +/- mice with nothing to say that the other three were the ones in which the protein had disappeared - the strongest observation on the panel. They are drawn and nowhere else: the boxes and the p value are still the six measured male +/- animals, because that is the set the limma contrast was fitted on, and taking the three into the boxes would move the male +/- lower hinge from 0.2198 to 0 and the mean from 0.2246 to 0.1497, so the picture and the statistic would then describe different animals. The marker is a shape and not a colour - an open circle against the filled circle of a measured animal - because red and blue in this panel mean sex; the lowest measured animal is at 0.1506 of the maximum, so an open marker on the zero line cannot be read as the bottom of the measured range. The panel asserts on every run that there are exactly three such animals and that all three are male +/-, and lists them in Figure3J_below_limit_of_detection.csv. The legend has to signpost them. Workflow 11 supplies the independent KO lipid analysis. Relettered on 20 December 2026, when the primary-hepatocyte siRNA schematic left Figure 4 for Figure 3 and every letter after it moved up one."
     },
@@ -791,7 +790,7 @@
         "03"
       ],
       "assets": [
-        "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+        "support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
         "data/Suppl_Table_1_OverviewData.xlsx",
         "data/RNA/meta_data_df.csv"
       ],
@@ -1534,7 +1533,7 @@
         "scripts/reports/cohort_panels_assay_reference.R",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3c_sorted_hepatocyte_lipid_sex_bias.csv",
-        "data/metabolomics/sorted_hepatocytes_exp1_20261106/raw/neg/RawData/RawData_curated_raw.txt"
+        "support/metabolomics/sorted_hepatocytes_exp1_20261106/raw/neg/RawData/RawData_curated_raw.txt"
       ],
       "note": "The negative-ion sorted fractions are pooled by mouse before fitting male minus female. The plotted match, full sorted fit and paired fraction roster supply the sorted-cell component of Table S3."
     },
@@ -1557,7 +1556,7 @@
       ],
       "assets": [
         "scripts/workflows/18_fcg_gonad_chromosome.R",
-        "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
+        "support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
       ],
       "note": "Workflow 18 fits the sum-coded model on the 43 RNA-matched mice and renders FigureS1H from the lipid arm of Table S4."
     },
@@ -1602,12 +1601,12 @@
       "assets": [
         "scripts/core/lipid_subclass_structure.R",
         "scripts/reports/cohort_panels_subclass.R",
-        "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
-        "data/metabolomics/b6_38wk_liver_csb343/b6_38wk_liver_csb343_lipids.csv",
-        "data/metabolomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv",
-        "data/metabolomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_lipids.csv",
-        "data/metabolomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
-        "data/metabolomics/lipid_crosswalk.csv",
+        "support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+        "data/metabolomics/b6_38wk_liver_csb343_merged.csv",
+        "data/metabolomics/cf453_liver_diet_20260617_merged.csv",
+        "data/metabolomics/cyp2c38ko_liver_20260609_merged.csv",
+        "data/metabolomics/gdx_hormone_csb177_merged.csv",
+        "support/metabolomics/lipid_crosswalk.csv",
         "data/external/beyene_2020/journal.pbio.3000870.s024.csv",
         "data/external/beyene_2020/journal.pbio.3000870.s037__Fig_6.csv"
       ],
@@ -1629,12 +1628,12 @@
       "assets": [
         "scripts/core/lipid_subclass_structure.R",
         "scripts/reports/cohort_panels_subclass.R",
-        "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
-        "data/metabolomics/b6_38wk_liver_csb343/b6_38wk_liver_csb343_lipids.csv",
-        "data/metabolomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv",
-        "data/metabolomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_lipids.csv",
-        "data/metabolomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
-        "data/metabolomics/lipid_crosswalk.csv",
+        "support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+        "data/metabolomics/b6_38wk_liver_csb343_merged.csv",
+        "data/metabolomics/cf453_liver_diet_20260617_merged.csv",
+        "data/metabolomics/cyp2c38ko_liver_20260609_merged.csv",
+        "data/metabolomics/gdx_hormone_csb177_merged.csv",
+        "support/metabolomics/lipid_crosswalk.csv",
         "data/external/beyene_2020/journal.pbio.3000870.s024.csv",
         "data/external/beyene_2020/journal.pbio.3000870.s037__Fig_6.csv"
       ],
@@ -1701,12 +1700,12 @@
       "assets": [
         "scripts/core/lipid_subclass_structure.R",
         "scripts/reports/cohort_panels_subclass.R",
-        "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
-        "data/metabolomics/b6_38wk_liver_csb343/b6_38wk_liver_csb343_lipids.csv",
-        "data/metabolomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv",
-        "data/metabolomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_lipids.csv",
-        "data/metabolomics/gdx_hormone_csb177/gdx_hormone_csb177_lipids.csv",
-        "data/metabolomics/lipid_crosswalk.csv",
+        "support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+        "data/metabolomics/b6_38wk_liver_csb343_merged.csv",
+        "data/metabolomics/cf453_liver_diet_20260617_merged.csv",
+        "data/metabolomics/cyp2c38ko_liver_20260609_merged.csv",
+        "data/metabolomics/gdx_hormone_csb177_merged.csv",
+        "support/metabolomics/lipid_crosswalk.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/figure_script_source_data/FigureS2F_tests.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/figure_script_source_data/FigureS2F_mice.csv"
       ],
@@ -2026,12 +2025,12 @@
         "03"
       ],
       "assets": [
-        "data/metabolomics/lipidomics_gdxhr.csv",
+        "support/metabolomics/lipidomics_gdxhr.csv",
         "docs/workflow_plans/19_manuscript_cohort_panels.md",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS10b_hormone_replacement_lipids.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdx_hormone_replacement/lipidomics_gdxhr_merged_38mice.csv",
-        "data/metabolomics/gdx_hormone_csb177/raw/neg/Normalized_TIC/Normalized-TIC_curated_csb177_neg.txt",
-        "data/metabolomics/gdx_hormone_csb177/raw/pos/Normalized_TIC/Normalized-TIC_curated_csb177_pos.txt"
+        "support/metabolomics/gdx_hormone_csb177/raw/neg/Normalized_TIC/Normalized-TIC_curated_csb177_neg.txt",
+        "support/metabolomics/gdx_hormone_csb177/raw/pos/Normalized_TIC/Normalized-TIC_curated_csb177_pos.txt"
       ],
       "note": "The 38-mouse fit uses the verified full-precision MS-DIAL merge. Three of the seven contrasts — m_gdx_vs_sham, f_gdx_vs_sham and sham_sex — compare vehicle animals only, and since 24 December 2026 they are fitted on all 22 vehicle mice (rule B); the four hormone contrasts keep the 38. Every row carries fit and n_mice. The lipid rule-B fit reads the same Workflow 49 table, three columns wider. The two GDX-vs-sham rows read −0.759 and +0.313 where they read −0.755 and +0.205. It tests 1,129 lipids after removing internal standards."
     },
@@ -2099,8 +2098,8 @@
       ],
       "assets": [
         "scripts/reports/pnpla3_ko_lipidomics.R",
-        "data/metabolomics/pnpla3ko_liver_20250424/README.md",
-        "data/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv",
+        "support/metabolomics/pnpla3ko_liver_20250424/README.md",
+        "support/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/pnpla3/tables/pnpla3ko_lipid_effects.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/pnpla3/tables/pnpla3ko_feature_ledger.csv"
       ],
@@ -2198,7 +2197,7 @@
       ],
       "assets": [
         "scripts/reports/enzyme_knockdown_design_schematic.R",
-        "data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv",
+        "support/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv",
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/feature_ledger.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv",
@@ -2384,7 +2383,7 @@
       ],
       "assets": [
         "scripts/core/validation_enzyme_kd.R",
-        "data/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md",
+        "support/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/fcg_gonadal_effect_spearman.csv",
         "scripts/reports/csb334_elovl_arm_depletion.R",
@@ -2654,7 +2653,7 @@
       "assets": [
         "scripts/reports/cohort_panels_phenotype.R",
         "data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv",
-        "data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv",
+        "data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_organ_weights/README.md"
       ],
       "note": "Workflow 19 plots the 32 mice used for lipidomics and proteomics (8 and 8 females, 7 and 9 males; batch-1 organ records joined to the CSB327 sample key, genotypes from the key) and compares genotypes within each sex. --omics-key=all restores the 53-record whole cohort."
@@ -3162,7 +3161,7 @@
         "scripts/reports/cohort_panels_sorting_qc.R",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS16D_sorted_hepatocyte_rnaseq_zone.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigS16D_sorted_hepatocyte_metabolomics_sex.csv",
-        "data/metabolomics/sorted_hepatocytes_metab_exp1_20261103/raw/neg/RawData/RawData_curated_raw.txt",
+        "support/metabolomics/sorted_hepatocytes_metab_exp1_20261103/raw/neg/RawData/RawData_curated_raw.txt",
         "data/RNA/sorted_hepatocytes/tfn29/salmon.merged.gene_counts_length_scaled.tsv",
         "data/external/ben_moshe_2019/BenMoshe2019_SuppTable2_cpm.csv"
       ],
@@ -4102,7 +4101,7 @@
       "workflows": [],
       "assets": [
         "scripts/core/validation_lipid_treatment.R",
-        "data/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md",
+        "support/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/lipids_changed_per_treatment.csv"
@@ -4227,11 +4226,11 @@
         "scripts/reports/cohort_panels_assay_transcripts.R",
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv",
-        "data/metabolomics/enzyme_kd_csb334_exp2_20261111/enzyme_kd_csb334_exp2_20261111_lipids.csv",
+        "data/metabolomics/enzyme_kd_csb334_exp2_20261111_merged.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3E_points.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv",
         "scripts/core/validation_enzyme_kd.R",
-        "data/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md",
+        "support/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/prespecified_chain_tests.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/fcg_gonadal_effect_spearman.csv",
         "scripts/reports/csb334_elovl_arm_depletion.R",
@@ -4265,8 +4264,8 @@
         "scripts/workflows/53_enzyme_protein_second_proteome.R",
         "scripts/reports/enzyme_protein_layers_panels.R",
         "scripts/core/cyp2c38_protein_pairing.R",
-        "data/proteomics/cyp2c38ko/P4562_QuantUMS_PGlevel1_filtered_report_uniqueGenes_maxLFQ_matrix.tsv",
-        "data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv",
+        "data/proteomics/cyp2c38ko/cyp2c38ko_liver_proteomics.csv",
+        "data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3G_enzyme_enrichment_three_layers_source.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3H_panel_enzyme_two_proteomes_source.csv",
         "results/revision_controls/enzyme_protein_second_proteome/all_statistics.csv"

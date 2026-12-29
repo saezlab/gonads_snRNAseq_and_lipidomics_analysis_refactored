@@ -71,10 +71,10 @@ LSS_COHORTS <- list(
   list(label = "CSB177 sham", experiment = "gdx_hormone_csb177", male = "_m_s_v$", female = "_f_s_v$"))
 
 lss_cohort_inputs <- function() {
-  paths <- c(crosswalk = "data/metabolomics/lipid_crosswalk.csv")
+  paths <- c(crosswalk = "support/metabolomics/lipid_crosswalk.csv")
   for (cohort in LSS_COHORTS) {
     if (is.na(cohort$experiment)) next
-    paths[cohort$experiment] <- sprintf("data/metabolomics/%s/%s_lipids.csv", cohort$experiment, cohort$experiment)
+    paths[cohort$experiment] <- sprintf("data/metabolomics/%s_merged.csv", cohort$experiment)
   }
   paths[!duplicated(paths)]
 }

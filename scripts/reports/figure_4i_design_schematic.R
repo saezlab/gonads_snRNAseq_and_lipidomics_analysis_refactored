@@ -112,22 +112,22 @@ FIG3I_PICTURES <- local({
 
 # The CSB327 Cyp2c38 heterozygous knockout cohort. Both read-outs drawn in the panel were run on the same
 # animals, so both rosters are read and required to agree: the lipidomics delivery's own sample list and
-# the proteomics sample key, which carries each mouse's lipidomics id. A mouse that reached one assay and
+# the proteomics sample sheet, which uses the same sample names. A mouse that reached one assay and
 # not the other, or a regrouped animal, stops the panel instead of being drawn as a group it is not in.
-fig3h_cohort <- function(lipidomics = paste0("data/metabolomics/cyp2c38ko_liver_20260609/",
+fig3h_cohort <- function(lipidomics = paste0("support/metabolomics/cyp2c38ko_liver_20260609/",
                            "cyp2c38ko_liver_20260609_samples.csv"),
-                         proteomics = "data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv") {
+                         proteomics = "data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv") {
   lip <- utils::read.csv(lipidomics, stringsAsFactors = FALSE)
   pro <- utils::read.csv(proteomics, stringsAsFactors = FALSE)
   msp_require(lip, c("column", "sample_id", "class"), "sample_id")
-  msp_require(pro, c("mouse_id", "sex", "genotype", "group", "lipidomics_sample_id"), "mouse_id")
+  msp_require(pro, c("mouse_id", "sex", "genotype", "group", "sample_id"), "mouse_id")
   groups <- c("F-Ctrl", "F-KO", "M-Ctrl", "M-KO")
   lip$class <- factor(lip$class, groups)
   # The proteomics key writes the same four groups with an underscore; map it onto the lipidomics labels
   # rather than trusting either spelling, so a renamed group fails the comparison below.
   pro$class <- factor(paste0(pro$sex, "-", c(WT = "Ctrl", KO = "KO")[pro$genotype]), groups)
-  paired <- merge(lip[c("sample_id", "class")], pro[c("lipidomics_sample_id", "class")],
-    by.x = "sample_id", by.y = "lipidomics_sample_id", suffixes = c("_lipid", "_protein"))
+  paired <- merge(lip[c("sample_id", "class")], pro[c("sample_id", "class")],
+    by = "sample_id", suffixes = c("_lipid", "_protein"))
   n <- table(lip$class)
   stopifnot(
     "Figure 4I is drawn for the four delivered Cyp2c38 groups" =

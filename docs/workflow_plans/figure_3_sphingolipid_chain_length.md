@@ -39,7 +39,7 @@ lipids of each row's own test in 3F.
   supplement.
 - **3C** The design of the CSB334 round. Arms, wells, replicate sets, sequenced libraries and lipids
   tested are counted at draw time from
-  `data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv`, the CSB334 gene count matrix and
+  `support/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv`, the CSB334 gene count matrix and
   the released knockdown tables, and the script stops if the three disagree.
 - **3D-F** share four rows, one per depleted gene, in the order Cers6, Sgms1, Elovl1, Scd1 - the two
   female-biased genes first, then the two male-biased - named at the far left of 3D in the colour of the

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Integrity check of data/metabolomics/ (the single lipidomics input folder).
+"""Integrity check of the lipidomics inputs in data/metabolomics/ and support/metabolomics/.
 
 Checks, per experiment:
   files      neg/pos tables, injections, samples, lipids table and ledger all present
@@ -22,7 +22,8 @@ sys.path.insert(0, os.path.join(R, "scripts", "core"))
 import lipid_feature_dedup as D  # noqa: E402
 
 csv.field_size_limit(10 ** 9)
-SRC = os.path.join(R, "data", "metabolomics")
+SRC = os.path.join(R, "support", "metabolomics")
+TABLES = os.path.join(R, "data", "metabolomics")
 fail = []
 
 
@@ -67,27 +68,31 @@ for m in manifest:
         elif sha(p) != m[col]:
             bad(m["experiment"], f"SHA-256 differs from manifest: {path}")
 
-# data/metabolomics/ also holds the legacy per-class tables (for_bubbles*/) and the sorted
+# support/metabolomics/ also holds the legacy per-class tables (for_bubbles*/) and the sorted
 # small-molecule delivery, which are not lipidomics experiments. A folder counts as one if the
 # manifest names it or it carries its own Workflow 49 table, so a folder that has lost its
 # manifest row, and a manifest row that has lost its folder, both still fail the line below.
 manifest_exps = {m["experiment"] for m in manifest}
 exps = sorted(d for d in os.listdir(SRC)
               if os.path.isdir(os.path.join(SRC, d))
-              and (d in manifest_exps or os.path.isfile(os.path.join(SRC, d, d + "_lipids.csv"))))
+              and (d in manifest_exps or os.path.isfile(os.path.join(TABLES, d + "_merged.csv"))))
+extra = sorted(set(os.listdir(TABLES)) - {f"{e}_{s}.csv" for e in manifest_exps for s in ("neg", "pos", "merged")})
+if extra:
+    bad("ALL", f"data/metabolomics/ holds more than three CSVs per experiment: {extra}")
 if sorted(manifest_exps) != exps:
     bad("ALL", "manifest experiments differ from folders")
 rows_out = []
 for exp in exps:
     d = os.path.join(SRC, exp)
-    need = [f"{exp}_{m}{s}.csv" for m in ("neg", "pos") for s in ("", "_injections")] + \
-           [f"{exp}_samples.csv", f"{exp}_lipids.csv", f"{exp}_feature_ledger.csv"]
-    miss = [n for n in need if not os.path.isfile(os.path.join(d, n))]
+    need = [f"{exp}_{m}_injections.csv" for m in ("neg", "pos")] + \
+           [f"{exp}_samples.csv", f"{exp}_feature_ledger.csv"]
+    miss = [n for n in need if not os.path.isfile(os.path.join(d, n))] + \
+           [n for n in (f"{exp}_{s}.csv" for s in ("neg", "pos", "merged")) if not os.path.isfile(os.path.join(TABLES, n))]
     if miss:
         bad(exp, f"missing {miss}")
         continue
-    src = {m: {r["Alignment ID"]: r for r in csv.DictReader(open(os.path.join(d, f"{exp}_{m}.csv")))} for m in ("neg", "pos")}
-    n_src = {m: sum(1 for _ in csv.DictReader(open(os.path.join(d, f"{exp}_{m}.csv")))) for m in ("neg", "pos")}
+    src = {m: {r["Alignment ID"]: r for r in csv.DictReader(open(os.path.join(TABLES, f"{exp}_{m}.csv")))} for m in ("neg", "pos")}
+    n_src = {m: sum(1 for _ in csv.DictReader(open(os.path.join(TABLES, f"{exp}_{m}.csv")))) for m in ("neg", "pos")}
     for m in ("neg", "pos"):
         if n_src[m] != len(src[m]):
             bad(exp, f"{m}: Alignment ID not unique")
@@ -104,7 +109,7 @@ for exp in exps:
         bad(exp, f"ledger {len(ledger)} rows, exports {n_src['neg'] + n_src['pos']}")
     if len({(l['ion_mode'], l['alignment_id']) for l in ledger}) != len(ledger):
         bad(exp, "ledger repeats a feature")
-    lip = list(csv.DictReader(open(os.path.join(d, f"{exp}_lipids.csv"))))
+    lip = list(csv.DictReader(open(os.path.join(TABLES, f"{exp}_merged.csv"))))
     if sum(l["fate"] == "kept" for l in ledger) != len(lip):
         bad(exp, "kept in ledger != rows in lipids table")
     names = [l["lipid"] for l in lip]

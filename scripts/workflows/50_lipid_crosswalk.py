@@ -35,7 +35,7 @@ Rule, per experiment E against the FCG liver run (fcg_liver_csb126), per ion mod
        name_untestable       the E name exists in FCG but no same-mode ion of that formula exists
                              in both runs, so RT cannot test it; the name match is kept, flagged
        not_in_fcg            no FCG counterpart; canonical name = the E name
-Output (--output; --promote copies lipid_crosswalk.csv to data/metabolomics/):
+Output (--output; --promote copies lipid_crosswalk.csv to support/metabolomics/):
   lipid_crosswalk.csv          experiment, lipid, canonical_lipid (FCG name when matched, else own),
                                canonical_matrix_name (CLASS(chains), as in the FCG matrix), status,
                                fcg_lipid, fcg_in_matrix, n_ion_pairs, rt_residual_min, ...
@@ -65,7 +65,8 @@ except ModuleNotFoundError as missing:  # pragma: no cover - environment guard
     ) from missing
 
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-SRC = os.path.join(R, "data", "metabolomics")
+SRC = os.path.join(R, "support", "metabolomics")
+TABLES = os.path.join(R, "data", "metabolomics")
 REF = "fcg_liver_csb126"
 RT_TOL = 0.10
 LOWESS_FRAC, LOWESS_IT = 0.3, 3
@@ -106,7 +107,7 @@ experiments = sorted(e for e in os.listdir(SRC)
                      if os.path.isfile(os.path.join(SRC, e, f"{e}_feature_ledger.csv")))
 assert REF in experiments, "FCG reference run missing"
 ref = ions(REF)
-fcg_lipids = pd.read_csv(os.path.join(SRC, REF, f"{REF}_lipids.csv"), usecols=["lipid", "rt_min", "ion_mode"])
+fcg_lipids = pd.read_csv(os.path.join(TABLES, f"{REF}_merged.csv"), usecols=["lipid", "rt_min", "ion_mode"])
 matrix = pd.read_csv(os.path.join(SRC, REF, f"{REF}_matrix.csv"), nrows=0).columns[1:]
 in_matrix = set(matrix)
 fcg_names = set(fcg_lipids.lipid)
@@ -226,7 +227,7 @@ cw = cw[["experiment", "lipid", "canonical_lipid", "canonical_matrix_name", "sta
 # 25 March 2025 transfection rounds) carry one peak under one name, so they share the tag: the
 # first experiment of the group (22 Dec 2026; per-experiment tags split the March rounds' joins).
 def alignment_fingerprint(exp):
-    t = pd.read_csv(os.path.join(SRC, exp, f"{exp}_lipids.csv"), dtype=str)
+    t = pd.read_csv(os.path.join(TABLES, f"{exp}_merged.csv"), dtype=str)
     cols = ["lipid", "ion_mode", "adduct", "metabolite_name", "alignment_id", "rt_min", "mz", "formula"]
     return hashlib.sha256(t[cols].to_csv(index=False).encode()).hexdigest()
 
@@ -255,4 +256,4 @@ s.to_csv(os.path.join(out, "lipid_crosswalk_summary.csv"))
 print(s.to_string())
 if A.promote:
     shutil.copyfile(os.path.join(out, "lipid_crosswalk.csv"), os.path.join(SRC, "lipid_crosswalk.csv"))
-    print("promoted data/metabolomics/lipid_crosswalk.csv")
+    print("promoted support/metabolomics/lipid_crosswalk.csv")

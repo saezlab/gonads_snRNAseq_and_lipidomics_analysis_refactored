@@ -7,14 +7,12 @@ source("scripts/reports/cohort_panels_lipid_loading.R", local = TRUE)
 
 assays_cohort_panels <- function(input, panels, overrides = character()) {
   bulk <- file.path(input, "bulk_rnaseq")
-  proteome <- file.path(input, "cyp2c38ko_proteomics/JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1")
   paths <- c(
     april = file.path(bulk, "merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv"),
     csb334 = file.path(bulk, "salmon.merged.gene_counts_length_scaled_csb334.tsv"),
     csb335 = file.path(bulk, "salmon.merged.gene_counts_length_scaled_csb335.tsv"),
     csb336 = file.path(bulk, "salmon.merged.gene_counts_length_scaled_csb336.tsv"),
-    "ko-intensities" = file.path(proteome, "Full_dataset_V1.csv"),
-    "ko-limma" = file.path(proteome, "Limma_results_V1.csv"),
+    "ko-proteome" = "data/proteomics/cyp2c38ko/cyp2c38ko_liver_proteomics.csv",
     "sorted-lipids" = SORTED_DELIVERIES[["lipids"]],
     "fcg-lipids" = analysis_current("01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"),
     fcg = "data/RNA/fcg_pseudobulks.rds", gdx = "data/RNA/gdx_pseudobulks.rds",
@@ -23,10 +21,10 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     # it is what says which well had which treatment, and the panel is wrong if it changes. The
     # saved uptake table and the saved FCG chain axis the panel also reads are named in its
     # manuscript-index entry.
-    "lipid-treatment-samples" = "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv")
+    "lipid-treatment-samples" = "support/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv")
   paths[names(overrides)] <- unname(overrides)
   required <- list("4E" = "april", "4F" = "lipid-treatment-samples",
-    "cyp2d9_knockdown_efficiency" = "april", "4J" = c("ko-intensities", "ko-limma"), "6E" = "april",
+    "cyp2d9_knockdown_efficiency" = "april", "4J" = "ko-proteome", "6E" = "april",
     S1G = c("sorted-lipids", "fcg-lipids"), S4C = "fcg", S4D = c("fcg", "gdx"),
     S9B = "april", prespecified_knockdown_efficiency = "csb336", S10C = "csb336", S10A = c("april", "csb336"),
     S11A = "csb335", S11E = "csb335", S17D = c("april", "markers"))
@@ -95,7 +93,7 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
   # sample sheet, the saved uptake table and the saved FCG chain axis -- so it needs no delivery
   # path and sits outside the April block.
   if ("4F" %in% panels) result$panels[["4F"]] <- assay_applied_loading_panel()
-  if ("4J" %in% panels) result$panels[["4J"]] <- assay_ko_proteomics_panel(paths[["ko-intensities"]], paths[["ko-limma"]])
+  if ("4J" %in% panels) result$panels[["4J"]] <- assay_ko_proteomics_panel(paths[["ko-proteome"]])
   if ("S1G" %in% panels) {
     result$panels[["S1G"]] <- assay_sorted_lipid_panel(paths[["sorted-lipids"]], paths[["fcg-lipids"]])
     # Table S3c is the full sorted-hepatocyte fit behind this panel, matched feature by feature to

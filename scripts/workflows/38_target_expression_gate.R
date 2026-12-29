@@ -108,9 +108,9 @@ dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 A3 <- "results/current/03_gonadal_sex_biased_regulatory_circuitry"
 A5 <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions"
 # Workflow 49 tables, read through the Workflow 50 crosswalk (22 Dec 2026, task 28/30); the
-# retired data/metabolomics/lipidomics_2025031{9,25}transfections.csv were the facility merges.
-P_LIP <- c("2025-03-19" = "data/metabolomics/transfections_hepatocytes_20250319/transfections_hepatocytes_20250319_lipids.csv",
-           "2025-03-25" = "data/metabolomics/transfections_hepatocytes_20250325/transfections_hepatocytes_20250325_lipids.csv")
+# retired support/metabolomics/lipidomics_2025031{9,25}transfections.csv were the facility merges.
+P_LIP <- c("2025-03-19" = "data/metabolomics/transfections_hepatocytes_20250319_merged.csv",
+           "2025-03-25" = "data/metabolomics/transfections_hepatocytes_20250325_merged.csv")
 source("scripts/core/lipid_crosswalk.R")
 LIP_CONTROL <- c("2025-03-19" = "luc", "2025-03-25" = "neg2")
 P_S19 <- file.path(A3, "supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv")
@@ -209,7 +209,7 @@ whole_matrix_ulm <- function(net, readout) {
 
 # -------------------------------------------- 2. round-1 lipid limma fits
 read_lipids <- function(path, control) {
-  raw <- lipid_crosswalk_wide(basename(dirname(path)))  # historical column order
+  raw <- lipid_crosswalk_wide(sub("_merged\\.csv$", "", basename(path)))  # historical column order
   names(raw)[1L] <- "metabolite_name"
   values <- as.matrix(raw[, -1L, drop = FALSE])
   storage.mode(values) <- "double"

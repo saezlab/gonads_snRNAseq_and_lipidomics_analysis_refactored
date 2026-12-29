@@ -1,9 +1,9 @@
-# Canonical lipid names across lipidomics runs (Workflow 50, data/metabolomics/lipid_crosswalk.csv).
+# Canonical lipid names across lipidomics runs (Workflow 50, support/metabolomics/lipid_crosswalk.csv).
 # A lipid of any run that is the same chromatographic peak as an FCG liver lipid (same neutral
 # formula, retention times within 0.10 min after the run-to-run RT map) carries that FCG lipid's
 # name; every other lipid keeps its own name, made distinct ("name@experiment") when that name is
 # an FCG name on a different peak. Join runs on these names, never on raw MS-DIAL names.
-lipid_crosswalk_table <- function(path = "data/metabolomics/lipid_crosswalk.csv") {
+lipid_crosswalk_table <- function(path = "support/metabolomics/lipid_crosswalk.csv") {
   cw <- utils::read.csv(path, stringsAsFactors = FALSE, check.names = FALSE)
   stopifnot(all(c("experiment", "lipid", "canonical_lipid", "canonical_matrix_name", "status") %in% names(cw)))
   cw
@@ -23,12 +23,12 @@ lipid_crosswalk_names <- function(experiment, lipids, matrix = TRUE, cw = lipid_
 }
 
 # One experiment's Workflow 49 lipid table in the wide layout of the historical
-# data/metabolomics/*.csv inputs: first column "Metabolite name" holding crosswalked FCG-matrix
+# lipidomics inputs: first column "Metabolite name" holding crosswalked FCG-matrix
 # names (CLASS(chains), so clean_lipid_data() leaves them unchanged), then one
 # column per sample (see `columns` below).
 #
 # `columns` selects and orders the samples. It defaults to the column order of the retired
-# data/metabolomics/lipidomics_<date>transfections.csv file where one existed, so code written
+# support/metabolomics/lipidomics_<date>transfections.csv file where one existed, so code written
 # against those files keeps its layout (condition levels follow first appearance there). The
 # 19 March round also has a neg2 well its analysis never used; the legacy order leaves it out.
 LIPID_LEGACY_COLUMNS <- list(
@@ -45,8 +45,8 @@ LIPID_LEGACY_COLUMNS <- list(
 
 lipid_crosswalk_wide <- function(experiment, root = "data/metabolomics", cw = lipid_crosswalk_table(),
                                  columns = LIPID_LEGACY_COLUMNS[[experiment]]) {
-  d <- file.path(root, experiment)
-  lip <- utils::read.csv(file.path(d, paste0(experiment, "_lipids.csv")), check.names = FALSE,
+  d <- file.path(dirname(dirname(root)), "support/metabolomics", experiment)
+  lip <- utils::read.csv(file.path(root, paste0(experiment, "_merged.csv")), check.names = FALSE,
     stringsAsFactors = FALSE)
   smp <- utils::read.csv(file.path(d, paste0(experiment, "_samples.csv")), check.names = FALSE,
     stringsAsFactors = FALSE)

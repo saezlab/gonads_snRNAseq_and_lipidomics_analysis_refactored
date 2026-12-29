@@ -485,15 +485,14 @@ section above.
 | `<input>/bulk_rnaseq/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv` | `--april` |
 | Published `E-MTAB-17079.sdrf.txt` cross-check for the April blocks | `--april-sdrf` (optional) |
 | `<input>/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb334.tsv`, `…_csb335.tsv` and `…_csb336.tsv` | `--csb334`, `--csb335` and `--csb336` |
-| `<input>/cyp2c38ko_proteomics/JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1/Full_dataset_V1.csv` and `Limma_results_V1.csv` | `--ko-intensities` and `--ko-limma` |
-| `data/metabolomics/sorted_hepatocytes_exp1_20261106/raw` (tracked) | `--sorted-lipids` also accepts the original tar or its negative-ion `RawData_curated_raw.txt` |
+| `data/proteomics/cyp2c38ko/cyp2c38ko_liver_proteomics.csv` | `--ko-proteome` |
+| `support/metabolomics/sorted_hepatocytes_exp1_20261106/raw` (tracked) | `--sorted-lipids` also accepts the original tar or its negative-ion `RawData_curated_raw.txt` |
 | Released Workflow 03 `lipidomic/ttop_full_list.RData` | `--fcg-lipids` |
 | `data/RNA/fcg_pseudobulks.rds` and `data/RNA/gdx_pseudobulks.rds` | `--fcg` and `--gdx` |
 | `data/RNA/zonation/current/Zonation_Genes.csv` | `--markers` |
 
 ```sh
 S=data/RNA/primary_hepatocytes
-P=data/proteomics/cyp2c38ko/data_analysis_results_V1
 APRIL=$S/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv
 
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
@@ -501,7 +500,6 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
   --csb334=$S/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv \
   --csb335=$S/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv \
   --csb336=$S/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv \
-  --ko-intensities=$P/Full_dataset_V1.csv --ko-limma=$P/Limma_results_V1.csv \
   --output=results/runs/local_assay_panels
 
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
@@ -545,12 +543,12 @@ records kept).
 | File under the input directory | Override |
 | --- | --- |
 | `Organ-collection-database---both-batches.csv` | `--organ-weights` |
-| `P4562_sample_key_csb327.csv` | `--omics-key` (`all` for the whole cohort) |
+| `cyp2c38ko_liver_samples.csv` | `--omics-key` (`all` for the whole cohort) |
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --input=. \
   --organ-weights=data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv \
-  --omics-key=data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv \
+  --omics-key=data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv \
   --output=results/runs/workflow19_phenotypes_20261213_omics
 ```
 
@@ -683,7 +681,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels
 ```
 
 The sorted inputs are the tracked curated exports in
-[`data/metabolomics/sorted_hepatocytes_exp1_20261106/`](../../data/metabolomics/sorted_hepatocytes_exp1_20261106/README.md);
+[`data/metabolomics/sorted_hepatocytes_exp1_20261106/`](../../support/metabolomics/sorted_hepatocytes_exp1_20261106/README.md);
 `--input` is not needed in this mode. Override them with
 `--sorted-metabolites` and `--sorted-lipids`, which also accept the original
 core-facility tar files.
@@ -1048,7 +1046,7 @@ exports Table S3a from its own source files.
 the FCG lipid matrix and roster, and the lipid exports of four replication
 cohorts (`b6_38wk_liver_csb343`, `cf453_liver_diet_20260617`,
 `cyp2c38ko_liver_20260609`, `gdx_hormone_csb177`) through
-`data/metabolomics/lipid_crosswalk.csv`.
+`support/metabolomics/lipid_crosswalk.csv`.
 
 ```bash
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=subclass \

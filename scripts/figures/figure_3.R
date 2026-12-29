@@ -723,7 +723,7 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 18, family = "Ar
 source(file.path(FCGL_REPO, "scripts/core/lipid_crosswalk.R"))
 kd_lip <- clean_lipid_data(lipid_crosswalk_wide("transfections_hepatocytes_20250423",
   root = file.path(FCGL_REPO, "data/metabolomics"),
-  cw = lipid_crosswalk_table(file.path(FCGL_REPO, "data/metabolomics/lipid_crosswalk.csv"))))
+  cw = lipid_crosswalk_table(file.path(FCGL_REPO, "support/metabolomics/lipid_crosswalk.csv"))))
 kd_mat <- as.matrix(kd_lip[, -1])
 rownames(kd_mat) <- kd_lip$Lipid
 stopifnot(!any(duplicated(rownames(kd_mat))))
@@ -880,16 +880,12 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 # 140 x 127 mm with 15.4-22 pt type, placed at 0.30 scale.
 W3I <- 44; H3I <- 40
 
-prot_dir <- "fcgl_paper/cyp2c38_ko_phenotyping/proteomics"  # old-path key; files resolved by fcgl_path()
-res_dir <- file.path(prot_dir, "JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1")
-
-prot <- read.csv(fcgl_path(res_dir, "Full_dataset_V1.csv"), check.names = FALSE)
-cyp <- prot[prot$Gene == "Cyp2c38", ]
-stopifnot(nrow(cyp) == 1)
-
-cyp_df <- cyp %>%
-  select(starts_with("norm_Intensity_")) %>%
-  pivot_longer(everything(), names_to = "sample", values_to = "intensity") %>%
+source(file.path(FCGL_REPO, "scripts/core/cyp2c38_models.R"))
+source(file.path(FCGL_REPO, "scripts/core/cyp2c38_protein_pairing.R"))
+prot_paths <- lapply(wp1_pairing_paths(), function(p) file.path(FCGL_REPO, p))
+prot <- wp1_pairing_protein(prot_paths)
+cyp_key <- prot$key[order(prot$key$group), ]
+cyp_df <- data.frame(sample = cyp_key$sample_id, intensity = 2^unname(prot$y["Cyp2c38", cyp_key$sample_id])) %>%
   filter(!is.na(intensity)) %>%
   mutate(
     sex      = ifelse(grepl("_F-", sample), "Female", "Male"),
@@ -901,13 +897,10 @@ cyp_df <- cyp %>%
     sex      = factor(sex, levels = c("Female", "Male"))
   )
 
-limma_res <- read.csv(fcgl_path(res_dir, "Limma_results_V1.csv"), check.names = FALSE)
-cyp_ann <- limma_res %>%
-  filter(
-    Gene == "Cyp2c38",
-    comparison %in% c("Female_KO - Female_WT", "Male_KO - Male_WT")
-  ) %>%
-  mutate(sex = factor(sub("_.*", "", comparison), levels = c("Female", "Male")))
+cyp_stats <- read.csv(prot_paths$matrix, check.names = FALSE)
+cyp_stats <- cyp_stats[which(cyp_stats$gene == "Cyp2c38"), ]
+cyp_ann <- data.frame(sex = factor(c("Female", "Male"), levels = c("Female", "Male")),
+  pvalue = c(cyp_stats$female_KO_vs_WT_p, cyp_stats$male_KO_vs_WT_p))
 stopifnot(nrow(cyp_ann) == 2)
 
 cyp_ann <- cyp_ann %>%

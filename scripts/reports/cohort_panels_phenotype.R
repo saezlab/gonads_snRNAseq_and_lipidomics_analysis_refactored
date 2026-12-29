@@ -92,7 +92,7 @@ phenotype_organ_weight_panel <- function(path, key_path = NULL) {
 phenotype_cohort_panels <- function(input, panels, overrides = character()) {
   keys <- c(S11C = "organ-weights")
   defaults <- c("organ-weights" = "Organ-collection-database---both-batches.csv",
-    "omics-key" = "P4562_sample_key_csb327.csv")
+    "omics-key" = "cyp2c38ko_liver_samples.csv")
   # S11C shows the 32 omics mice; --omics-key=all restores the 53-record whole cohort.
   whole_cohort <- identical(unname(overrides["omics-key"]), "all")
   selected <- c(unname(keys[panels]), if (!whole_cohort) "omics-key")

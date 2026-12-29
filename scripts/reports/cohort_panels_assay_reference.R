@@ -52,28 +52,31 @@ assay_scaled_box <- function(points, tests, colours, axis_title, width, height, 
     if (!is.null(below) && nrow(below)) list(below_limit_of_detection = below)), width, height)
 }
 
-assay_ko_proteomics_panel <- function(path, stats_path) {
-  dataset <- cohort_csv(path)
-  intensities <- grep("^norm_Intensity_Cyp-[0-9]+_[FM]-(KO|Ctrl)$", names(dataset), value = TRUE)
-  cyp <- dataset[dataset$Gene == "Cyp2c38" & !is.na(dataset$Gene), intensities, drop = FALSE]
-  stopifnot(nrow(cyp) == 1L, length(intensities) > 0L)
-  points <- data.frame(sample = sub("^norm_Intensity_", "", intensities),
-    facet = factor(sub("^.*_([FM])-(KO|Ctrl)$", "\\1", intensities), levels = c("F", "M"), labels = c("Female", "Male")),
-    group = factor(sub("^.*_([FM])-(KO|Ctrl)$", "\\2", intensities),
-      levels = c("Ctrl", "KO"), labels = c("+/+", "+/−")),
-    intensity = as.numeric(cyp[1L, ]))
+assay_ko_proteomics_panel <- function(path) {
+  if (!exists("wp1_group_levels", mode = "function")) source("scripts/core/cyp2c38_models.R")
+  if (!exists("wp1_pairing_protein", mode = "function")) source("scripts/core/cyp2c38_protein_pairing.R")
+  paths <- wp1_pairing_paths()
+  paths$matrix <- path
+  protein <- wp1_pairing_protein(paths)
+  # Drawn group by group, so the jitter of the points keeps its place.
+  key <- protein$key[order(protein$key$group), ]
+  points <- data.frame(sample = key$sample_id,
+    facet = factor(key$sex, levels = c("F", "M"), labels = c("Female", "Male")),
+    group = factor(key$genotype, levels = c("WT", "KO"), labels = c("+/+", "+/−")),
+    intensity = 2^unname(protein$y["Cyp2c38", key$sample_id]))
   points$measured <- !is.na(points$intensity)
   measured <- points$intensity[points$measured]
   stopifnot(!anyDuplicated(points$sample), all(is.finite(measured) & measured >= 0), max(measured) > 0)
   points$scaled <- points$intensity / max(measured)
 
-  limma_results <- cohort_csv(stats_path)
   comparisons <- c(Female = "Female_KO - Female_WT", Male = "Male_KO - Male_WT")
-  tests <- dplyr::filter(limma_results, Gene == "Cyp2c38", comparison %in% comparisons)
-  msp_require(tests, "pvalue", "comparison")
-  stopifnot(setequal(tests$comparison, unname(comparisons)), all(tests$pvalue > 0 & tests$pvalue <= 1))
-  tests <- dplyr::transmute(tests, comparison, facet = factor(sub("_.*", "", comparison), levels = names(comparisons)),
-    p_value = pvalue, label = sprintf("p = %.2g", pvalue))
+  stats <- cohort_csv(path)
+  stats <- stats[which(stats$gene == "Cyp2c38"), ]
+  tests <- data.frame(comparison = unname(comparisons),
+    facet = factor(c("Female", "Male"), levels = c("Female", "Male")),
+    p_value = c(stats$female_KO_vs_WT_p, stats$male_KO_vs_WT_p))
+  stopifnot(nrow(tests) == 2L, all(tests$p_value > 0 & tests$p_value <= 1))
+  tests$label <- sprintf("p = %.2g", tests$p_value)
   # The three animals in which CYP2C38 was not quantified. Until 25 December 2026 the panel simply
   # left them out, so it drew six of the nine male +/- mice with nothing to say the other three
   # were the ones in which the protein had disappeared - the strongest observation in the panel.
@@ -110,10 +113,10 @@ assay_ko_proteomics_panel <- function(path, stats_path) {
   result
 }
 
-# The curated exports are tracked under data/metabolomics/<experiment>/raw/<mode>/;
+# The curated exports are tracked under support/metabolomics/<experiment>/raw/<mode>/;
 # the original core-facility tar (one zip per ion mode) is still accepted.
-SORTED_DELIVERIES <- c(metabolites = "data/metabolomics/sorted_hepatocytes_metab_exp1_20261103/raw",
-  lipids = "data/metabolomics/sorted_hepatocytes_exp1_20261106/raw")
+SORTED_DELIVERIES <- c(metabolites = "support/metabolomics/sorted_hepatocytes_metab_exp1_20261103/raw",
+  lipids = "support/metabolomics/sorted_hepatocytes_exp1_20261106/raw")
 
 sorted_input_files <- function(paths) {
   unlist(lapply(paths, function(path) {
@@ -167,7 +170,7 @@ assay_sorted_lipid_panel <- function(path, reference) {
   # lipidome in the paper. The archive is still the source of the raw areas: Workflow 49 covers the
   # TIC normalisation alone, and this panel needs the raw areas.
   msp_require(input, "Alignment ID")
-  ledger <- utils::read.csv(file.path("data/metabolomics", SORTED_EXPERIMENT, paste0(SORTED_EXPERIMENT, "_feature_ledger.csv")),
+  ledger <- utils::read.csv(file.path("support/metabolomics", SORTED_EXPERIMENT, paste0(SORTED_EXPERIMENT, "_feature_ledger.csv")),
     stringsAsFactors = FALSE, colClasses = c(alignment_id = "character"))
   ledger <- ledger[ledger$ion_mode == "neg", ]
   at <- match(as.character(input[["Alignment ID"]]), ledger$alignment_id)

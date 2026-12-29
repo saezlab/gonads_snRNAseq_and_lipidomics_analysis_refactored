@@ -25,8 +25,8 @@
 # on all 1,069 lipids. Explained variance must be PC1 39.16%, PC2 15.69%.
 #
 # 2026-12-23: the input was repointed from the superseded
-# data/metabolomics/Lipid_data_file_JPC_cleaned.csv (1,254 features) to the
-# canonical data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
+# support/metabolomics/Lipid_data_file_JPC_cleaned.csv (1,254 features) to the
+# canonical support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
 # (1,069 features), which the 22 December deduplication (Workflow 49) made the
 # matrix every saved result is now fitted on. The two files have the same
 # layout, so only the path changed; every count below was re-measured on the
@@ -65,7 +65,7 @@ repo_1b <- FCGL_REPO
 crop_to_assembled <- FALSE
 
 ## ---- data (load_lipidomic_data() + load_metadata() of workflow 03) ----
-lip1b <- as.data.frame(read_csv(file.path(repo_1b, "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
+lip1b <- as.data.frame(read_csv(file.path(repo_1b, "support/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(lip1b) <- lip1b[["Unnamed: 0"]]
 lip1b <- log2(as.data.frame(t(lip1b[, -1])))
 names(lip1b) <- gsub("-", "_", gsub("-0", "-", names(lip1b)))
@@ -496,7 +496,7 @@ ggsave(
 # double bonds, logfc = Testes vs Ovaries logFC); checked here to equal the
 # logFC in ttop_full_list.RData. Lipids sharing a (C, DB) cell overlap; the
 # last one in the table is drawn on top, as in his bubbles_DBC plots.
-# (His bubbles_DBC PDFs use the older data/metabolomics/for_bubbles tables,
+# (His bubbles_DBC PDFs use the older support/metabolomics/for_bubbles tables,
 # whose LogFC is a different, ovary-positive fold change; not used here.)
 # Writes Fig1E (SM, with the colour legend), Fig1F (BMP), Fig1G (PG), Fig1H (TG).
 

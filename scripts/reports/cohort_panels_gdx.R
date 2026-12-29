@@ -77,8 +77,8 @@ gdx_hormone_lipids <- function(lipids, roster, vehicle_reference) {
 GDX_EXPERIMENT <- "gdx_hormone_csb177"
 # `select` picks the mice: rule A by default (the 38 with a pump), or rule B,
 # every mouse of the four vehicle groups, for the sham-versus-GDX contrasts.
-gdx_hormone_lipids_wf49 <- function(roster, path = file.path("data/metabolomics", GDX_EXPERIMENT,
-                                                             paste0(GDX_EXPERIMENT, "_lipids.csv")),
+gdx_hormone_lipids_wf49 <- function(roster, path = file.path("data/metabolomics",
+                                                             paste0(GDX_EXPERIMENT, "_merged.csv")),
                                     select = function(r) r$included) {
   lipids <- utils::read.csv(path, check.names = FALSE, stringsAsFactors = FALSE)
   msp_require(lipids, c("lipid", "class"), "lipid")
@@ -212,7 +212,7 @@ gdx_cohort_panels <- function(input, panels, overrides = character()) {
   needed <- c(metadata = roster_file)
   if ("S5C" %in% panels) needed <- c(needed, rna = "gdx_pseudobulks_8group.rds")
   path <- cohort_paths(input, needed, overrides)
-  wf49 <- file.path("data/metabolomics", GDX_EXPERIMENT, paste0(GDX_EXPERIMENT, "_lipids.csv"))
+  wf49 <- file.path("data/metabolomics", paste0(GDX_EXPERIMENT, "_merged.csv"))
   provenance <- analysis_provenance(c(path, if ("S5D" %in% panels) c(workflow49 = wf49)))
   metadata <- if (endsWith(tolower(path[["metadata"]]), ".xlsx")) {
     as.data.frame(readxl::read_excel(path[["metadata"]], sheet = "metadata"))

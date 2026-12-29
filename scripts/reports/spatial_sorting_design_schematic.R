@@ -113,7 +113,7 @@ source("scripts/reports/saved_panels_networks.R") # msp_picture_pt
 
 # The sorted-hepatocyte lipidomics delivery: one pericentral-enriched and one periportal-enriched
 # fraction of each mouse. Read for its roster alone; the measurements are Figure 6J's business.
-SSD_SAMPLES <- paste0("data/metabolomics/sorted_hepatocytes_exp1_20261106/",
+SSD_SAMPLES <- paste0("support/metabolomics/sorted_hepatocytes_exp1_20261106/",
   "sorted_hepatocytes_exp1_20261106_samples.csv")
 
 # The page. Widened from 78 to 96 pt on 27 December 2026: a tube, a magnet and a labelled cell do not

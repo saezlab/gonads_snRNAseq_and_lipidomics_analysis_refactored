@@ -32,9 +32,9 @@ geometry.
 
 | File | Supplies | Tracked |
 |---|---|---|
-| `data/metabolomics/b6_38wk_liver_csb343/b6_38wk_liver_csb343_lipids.csv` and `..._samples.csv` | CSB343: 6 F + 6 M pure C57BL/6J livers, standard diet, one batch; 1,492 lipids pass QC-CV ≤ 30 % | yes |
-| `data/metabolomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv` and `..._samples.csv` | CF453: 7 mice per sex on each of standard and Western diet; 1,015 lipids pass the same cut | yes |
-| `data/metabolomics/lipid_crosswalk.csv` | Workflow 50 names and retention-time status; 812 lipids are measured in both cohorts, 667 RT-confirmed in both | yes |
+| `data/metabolomics/b6_38wk_liver_csb343_merged.csv` and `..._samples.csv` | CSB343: 6 F + 6 M pure C57BL/6J livers, standard diet, one batch; 1,492 lipids pass QC-CV ≤ 30 % | yes |
+| `data/metabolomics/cf453_liver_diet_20260617_merged.csv` and `..._samples.csv` | CF453: 7 mice per sex on each of standard and Western diet; 1,015 lipids pass the same cut | yes |
+| `support/metabolomics/lipid_crosswalk.csv` | Workflow 50 names and retention-time status; 812 lipids are measured in both cohorts, 667 RT-confirmed in both | yes |
 | `results/current/01_.../lipidomic/ttop_full_list.RData` | the FCG male- and female-biased lipid sets behind the per-mouse gap, the quantity Figure 7F plots | yes |
 
 Everything is tracked; the workflow runs from the repository alone.

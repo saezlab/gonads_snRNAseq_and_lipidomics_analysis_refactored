@@ -11,21 +11,22 @@
 #   - one column per sample (sample_id) and one per QC injection of the chosen ion's export.
 # Alignment IDs are only unique within an ion mode; join on ion_mode + "Alignment ID".
 lipid_intake_wf49 <- function(experiment, root = ".") {
-  d <- file.path(root, "data/metabolomics", experiment)
-  lip <- utils::read.csv(file.path(d, paste0(experiment, "_lipids.csv")), check.names = FALSE,
+  tables <- file.path(root, "data/metabolomics")
+  d <- file.path(root, "support/metabolomics", experiment)
+  lip <- utils::read.csv(file.path(tables, paste0(experiment, "_merged.csv")), check.names = FALSE,
     stringsAsFactors = FALSE, colClasses = c(alignment_id = "character"))
   smp <- utils::read.csv(file.path(d, paste0(experiment, "_samples.csv")), check.names = FALSE,
     stringsAsFactors = FALSE)
   cw_env <- new.env()
   sys.source(file.path(root, "scripts/core/lipid_crosswalk.R"), envir = cw_env)
-  cw <- cw_env$lipid_crosswalk_table(file.path(root, "data/metabolomics/lipid_crosswalk.csv"))
+  cw <- cw_env$lipid_crosswalk_table(file.path(root, "support/metabolomics/lipid_crosswalk.csv"))
   qc_names <- NULL
   extra <- do.call(rbind, lapply(c("neg", "pos"), function(m) {
     inj <- utils::read.csv(file.path(d, paste0(experiment, "_", m, "_injections.csv")), stringsAsFactors = FALSE)
     qc <- inj$column[toupper(inj$class) == "QC" | toupper(inj$file_type) == "QC"]
     if (is.null(qc_names)) qc_names <<- qc
     if (!identical(qc, qc_names)) stop(experiment, ": the two ion modes have different QC injections", call. = FALSE)
-    e <- utils::read.csv(file.path(d, paste0(experiment, "_", m, ".csv")), check.names = FALSE,
+    e <- utils::read.csv(file.path(tables, paste0(experiment, "_", m, ".csv")), check.names = FALSE,
       stringsAsFactors = FALSE, colClasses = c(`Alignment ID` = "character"))
     data.frame(key = paste(m, e[["Alignment ID"]]), `Fill %` = e[["Fill %"]], e[, qc, drop = FALSE],
       check.names = FALSE, stringsAsFactors = FALSE)

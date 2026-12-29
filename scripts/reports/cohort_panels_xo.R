@@ -2,7 +2,7 @@
 xo_curated_lipids <- function(path, mode, normalization) {
   member <- sprintf("Normalized_%s/Normalized-%s_curated.txt", normalization, normalization)
   # The repository tracks the curated members as plain text under
-  # data/metabolomics/xx_vs_xo_20260619/<archive name>/; an original MS-DIAL zip is still accepted.
+  # support/metabolomics/xx_vs_xo_20260619/<archive name>/; an original MS-DIAL zip is still accepted.
   if (dir.exists(path)) {
     lines <- readLines(file.path(path, member), warn = FALSE)
   } else {
@@ -34,7 +34,7 @@ xo_curated_lipids <- function(path, mode, normalization) {
 # both modes merged, duplicates and co-eluting same-formula ions folded, named by the Workflow 50
 # crosswalk. Both normalisations take exactly these ions from their curated export.
 XO_EXPERIMENT <- "xx_vs_xo_20260619"
-xo_workflow49 <- function(path = file.path("data/metabolomics", XO_EXPERIMENT, paste0(XO_EXPERIMENT, "_lipids.csv"))) {
+xo_workflow49 <- function(path = file.path("data/metabolomics", paste0(XO_EXPERIMENT, "_merged.csv"))) {
   x <- utils::read.csv(path, check.names = FALSE, stringsAsFactors = FALSE, colClasses = c(alignment_id = "character"))
   msp_require(x, c("lipid", "class", "ion_mode", "alignment_id"), "lipid")
   x$key <- paste(x$ion_mode, x$alignment_id)
@@ -131,13 +131,13 @@ xo_lipid_panel <- function(table, tic) {
 
 xo_cohort_panels <- function(input, panels, overrides = character()) {
   # Default input: the curated TIC and BMIS tables extracted from the two
-  # MS-DIAL archives (data/metabolomics/xx_vs_xo_20260619; provenance in data/metabolomics/xx_vs_xo_20260619/README.md).
-  if (identical(input, ".")) input <- "data/metabolomics/xx_vs_xo_20260619"
+  # MS-DIAL archives (support/metabolomics/xx_vs_xo_20260619; provenance in support/metabolomics/xx_vs_xo_20260619/README.md).
+  if (identical(input, ".")) input <- "support/metabolomics/xx_vs_xo_20260619"
   files <- c("xo-neg" = "raw/neg", "xo-pos" = "raw/pos")
   paths <- c(cohort_paths(input, files, overrides),
     "fcg-reference" = analysis_current("01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"),
-    workflow49 = file.path("data/metabolomics", XO_EXPERIMENT, paste0(XO_EXPERIMENT, "_lipids.csv")),
-    crosswalk = "data/metabolomics/lipid_crosswalk.csv")
+    workflow49 = file.path("data/metabolomics", paste0(XO_EXPERIMENT, "_merged.csv")),
+    crosswalk = "support/metabolomics/lipid_crosswalk.csv")
   paths[] <- normalizePath(paths, winslash = "/", mustWork = TRUE)
   hashed <- unlist(lapply(paths, function(path) if (dir.exists(path)) sort(list.files(path, recursive = TRUE, full.names = TRUE)) else path),
     use.names = FALSE)

@@ -9,7 +9,7 @@ the genotypes are compared by two-sided Wilcoxon rank-sum tests (nominal p).
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --input=. \
   --organ-weights=data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv \
-  --omics-key=data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv --output=<fresh folder>
+  --omics-key=data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv --output=<fresh folder>
 ```
 
 `--omics-key=all` renders the earlier whole-cohort version (53 records: 13 and 13
@@ -19,7 +19,7 @@ females, 14 and 13 males).
 
 The organ-collection table (`data/phenotyping/cyp2c38ko/`) holds two batches. Its
 first 32 rows (batch 1) are the 32 mice of the CSB327 sample key
-(`data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv`); no batch-2 label occurs
+(`data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv`); no batch-2 label occurs
 in the key. Two discrepancies between the tables are resolved in code, with asserts:
 
 - Rows 4 and 8 both carry label 19 and no row carries label 20. Both rows are male

@@ -11,7 +11,6 @@ W=scripts/workflows/19_manuscript_cohort_panels.R
 L=results/runs/typeaxis_20261221_logs; mkdir -p "$L"
 H=../misc/records/archive/2026-12-08/handed_to_aurelien_20261208
 S=../misc/data/figure_source_data
-P=../misc/data/proteomics/JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1
 summary=$L/SUMMARY4.txt
 echo "queue4 started $(date -Is)" >> "$summary"
 go () {  # name output -- command...
@@ -40,8 +39,6 @@ go wf19_assays results/runs/typeaxis_assays_20261221 -- \
     --csb335=$S/salmon.merged.gene_counts_length_scaled_csb335.tsv \
     --csb336=$S/salmon.merged.gene_counts_length_scaled_csb336.tsv \
     --april=../misc/data/primary_heps_rnaseq/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv \
-    --ko-intensities=$P/Full_dataset_V1.csv \
-    --ko-limma=$P/Limma_results_V1.csv \
     --fcg=../misc/data/fcg_sci/fcg_pseudobulks.rds \
     --gdx=../misc/data/gdx_sci/gdx_pseudobulks.rds \
     --output=results/runs/typeaxis_assays_20261221

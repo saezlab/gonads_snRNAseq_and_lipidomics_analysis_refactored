@@ -4,20 +4,20 @@
 No likely duplicate lipid species appear anywhere in the paper, and every lipid
 analysis reads its input from one place.
 
-Input, per experiment in data/metabolomics/<experiment>/ (built by
+Input, per experiment (built by
 scripts/maintenance/build_lipidomics_inputs.py):
-  <experiment>_{neg,pos}.csv             MS-DIAL curated export, verbatim
-  <experiment>_{neg,pos}_injections.csv  which intensity column is QC / blank / sample
-  <experiment>_samples.csv               facility column -> sample ID used by the analyses
+  data/metabolomics/<experiment>_{neg,pos}.csv  MS-DIAL curated export, verbatim
+  support/metabolomics/<experiment>/<experiment>_{neg,pos}_injections.csv  which intensity column is QC / blank / sample
+  support/metabolomics/<experiment>/<experiment>_samples.csv  facility column -> sample ID used by the analyses
 
 Rule: scripts/core/lipid_feature_dedup.py (one compound, one row; values from the
 most intense QC ion, under that ion's own MS-DIAL name).
 Internal standards, isotope-labelled, unannotated and non-lipid features (a nucleotide
 sugar and a plasticiser, reviewed by hand) are removed.
 
-Output, per experiment (written to --output; --promote copies them into
-data/metabolomics/<experiment>/):
-  <experiment>_lipids.csv          one row per lipid, the common format:
+Output, per experiment (written to --output; --promote copies the merged table into
+data/metabolomics/ and the rest into support/metabolomics/):
+  <experiment>_merged.csv          one row per lipid, the common format:
       lipid, class, ion_mode, adduct, metabolite_name, name_from_metabolite_name,
       alignment_id, rt_min, mz, formula, ontology, avg_qc, qc_cv_percent,
       n_features_merged, then one column per sample (sample_id), values verbatim
@@ -35,10 +35,11 @@ sys.path.insert(0, os.path.join(R, "scripts", "core"))
 import lipid_feature_dedup as D  # noqa: E402
 
 csv.field_size_limit(10 ** 9)
-SRC = os.path.join(R, "data", "metabolomics")
+SRC = os.path.join(R, "support", "metabolomics")
+TABLES = os.path.join(R, "data", "metabolomics")
 P = argparse.ArgumentParser()
 P.add_argument("--output", required=True)
-P.add_argument("--promote", action="store_true", help="also copy the tables into data/metabolomics/")
+P.add_argument("--promote", action="store_true", help="also copy the tables into data/ and support/metabolomics/")
 A = P.parse_args()
 out = os.path.abspath(A.output)
 if os.path.exists(out) and os.listdir(out):
@@ -56,7 +57,7 @@ def lipid_class(annotation):
 def read_mode(exp, mode):
     inj = list(csv.DictReader(open(os.path.join(SRC, exp, f"{exp}_{mode}_injections.csv"))))
     qc = [r["column"] for r in inj if r["class"].upper().startswith("QC") or r["file_type"].upper() == "QC"]
-    with open(os.path.join(SRC, exp, f"{exp}_{mode}.csv"), newline="") as fh:
+    with open(os.path.join(TABLES, f"{exp}_{mode}.csv"), newline="") as fh:
         rows = list(csv.DictReader(fh))
     if not qc:
         sys.exit(f"{exp} {mode}: no QC columns")
@@ -72,7 +73,7 @@ def read_mode(exp, mode):
 
 
 summary = []
-for exp in sorted(d for d in os.listdir(SRC) if os.path.isdir(os.path.join(SRC, d))):
+for exp in sorted(d for d in os.listdir(SRC) if os.path.isfile(os.path.join(SRC, d, f"{d}_samples.csv"))):
     samples = list(csv.DictReader(open(os.path.join(SRC, exp, f"{exp}_samples.csv"))))
     feats = read_mode(exp, "neg") + read_mode(exp, "pos")
     for s in samples:
@@ -95,7 +96,7 @@ for exp in sorted(d for d in os.listdir(SRC) if os.path.isdir(os.path.join(SRC, 
     kept = sorted((f for f in feats if f["fate"] == "kept"), key=lambda f: (lipid_class(f["lipid"]), f["lipid"]))
     names = [f["lipid"] for f in kept]
     assert len(set(names)) == len(names), (exp, "two kept lipids share a name")
-    lipids = os.path.join(out, f"{exp}_lipids.csv")
+    lipids = os.path.join(out, f"{exp}_merged.csv")
     with open(lipids, "w", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["lipid", "class", "ion_mode", "adduct", "metabolite_name", "name_from_metabolite_name", "alignment_id",
@@ -124,8 +125,8 @@ for exp in sorted(d for d in os.listdir(SRC) if os.path.isdir(os.path.join(SRC, 
     print(f"{exp:38s} features {len(feats):5d}  kept {c['kept']:5d}  same-name {c['duplicate_same_name_lower_QC']:4d}  "
           f"co-eluting {c['duplicate_coeluting_lower_QC']:4d}  IS {c['internal_standard']:3d}  renamed {renamed:3d}")
     if A.promote:
-        for p in (lipids, ledger):
-            with open(p, "rb") as a, open(os.path.join(SRC, exp, os.path.basename(p)), "wb") as b:
+        for p, dest in ((lipids, TABLES), (ledger, os.path.join(SRC, exp))):
+            with open(p, "rb") as a, open(os.path.join(dest, os.path.basename(p)), "wb") as b:
                 b.write(a.read())
 
 with open(os.path.join(out, "lipid_feature_dedup_summary.csv"), "w", newline="") as fh:

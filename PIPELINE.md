@@ -266,7 +266,6 @@ lists the project-local inputs, overrides and related workflows.
 
 ```sh
 S=data/RNA/primary_hepatocytes
-P=data/proteomics/cyp2c38ko/data_analysis_results_V1
 APRIL=$S/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv
 
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
@@ -274,7 +273,6 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
   --csb334=$S/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv \
   --csb335=$S/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv \
   --csb336=$S/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv \
-  --ko-intensities=$P/Full_dataset_V1.csv --ko-limma=$P/Limma_results_V1.csv \
   --output=results/runs/local_assay_panels
 
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
@@ -457,7 +455,7 @@ Rscript scripts/workflows/24_maldi_msi.R --output=results/runs/workflow24_maldi_
 Rscript scripts/workflows/26_enzyme_panel.R --output=results/runs/workflow26_enzyme_panel_20261213
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --input=. --panels=S11C \
   --organ-weights=data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv \
-  --omics-key=data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv \
+  --omics-key=data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv \
   --output=results/runs/workflow19_s16b_omics_20261213
 ```
 
