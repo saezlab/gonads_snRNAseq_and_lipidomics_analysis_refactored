@@ -52,5 +52,6 @@ print clear of it. Compare the list with the artwork before treating one as a co
 
 | Figure | Panels | Overlap (pt) |
 | --- | --- | --- |
+| 4 | 4G and 4H | 2.1 × 207.0 |
 | 5 | 5K and 5L | 126.0 × 0.1 |
 | 6 | 6C and 6B | 43.4 × 154.0 |
