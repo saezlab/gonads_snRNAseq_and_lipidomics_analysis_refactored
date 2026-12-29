@@ -223,7 +223,7 @@ msp_expression_agreement <- function(panel, io, paths) {
       hjust = c(0, 0, 0, 1, 1, 1),
       lead_x = c(NA, NA, -25.293, NA, NA, 24.120), lead_y = c(NA, NA, -1.939, NA, NA, 9.215))
     trend <- stats::coef(stats::lm(plot_y ~ plot_x, data = d))
-    y_title_lines <- c("GDX gonadal sex bias", "(t\u2212value, sham \u2212 GDX)")
+    y_title_lines <- c("GDX gonadal sex bias", "(t-statistic, sham \u2212 GDX)")
     stopifnot(setequal(placement$ID, d$ID[d$labelled]),
       "Figure 2D no longer reads as a positive relationship" = summary$r > 0,
       "A line of Figure 2D's y title is longer than the page is tall" =
@@ -246,7 +246,7 @@ msp_expression_agreement <- function(panel, io, paths) {
       # The gene names sit outside the cloud, two of them past the cap; the limits are the capped data, so that
       # the names cannot stretch the axes. Every name is drawn inwards, so none of them is cut.
       ggplot2::coord_cartesian(xlim = c(-25, 25), ylim = c(-10, 10)) +
-      ggplot2::labs(x = msp_axis_title("Four Core Genotypes", "gonadal sex bias (t\u2212value)", second_line = TRUE),
+      ggplot2::labs(x = msp_axis_title("Four Core Genotypes", "gonadal sex bias (t-statistic)", second_line = TRUE),
         # GDX, not "Gonadectomy" (28 December 2026): the title now has to name the direction of the
         # contrast as well, and the abbreviation buys back the width that costs. It is defined on
         # first use in the figure legend. 3B says the same thing the same way.
@@ -255,7 +255,7 @@ msp_expression_agreement <- function(panel, io, paths) {
         # to run along, so it loses the closing bracket off the top of the page. Broken here the
         # two lines are 79.61 and 81.81 pt, and the wording is unchanged. MSP_2D_Y_TITLE_PT holds
         # the measurement so that a longer wording fails the build instead of being cut in print.
-        y = "**GDX** gonadal sex bias<br>(t\u2212value, sham \u2212 GDX)") +
+        y = "**GDX** gonadal sex bias<br>(t-statistic, sham \u2212 GDX)") +
       msp_markdown_titles(lineheight = 1.2) +
       ggplot2::theme(plot.margin = ggplot2::margin(), axis.ticks.length = grid::unit(1.794, "bigpts"),
         axis.text = ggplot2::element_text(size = 7.93), axis.title = ggplot2::element_text(size = 8.93),
