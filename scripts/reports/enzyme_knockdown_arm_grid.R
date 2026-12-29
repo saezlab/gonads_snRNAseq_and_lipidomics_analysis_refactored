@@ -6,8 +6,8 @@
 # WHAT IT SAYS. A row is one knocked-down gene and reads left to right as one sentence: the gene,
 # named at the far left; its transcript was depleted (D); the sphingolipids of its own N-acyl lengths
 # moved away from the control (E); and its own lipid set moved and the comparison set did not (F).
-# The gene is named once, in the color of its gonadal bias in hepatocytes, and that color marks its
-# knockdown in all three panels. Gray is the control in D and the comparison set in F.
+# The gene is named in the color of its gonadal bias in hepatocytes, at the left of D and above its
+# row of E and F, and that color marks its knockdown in all three panels. Gray is the control in D and the comparison set in F.
 #
 # THE ROW ORDER IS THE BIAS. Cers6 and Sgms1 are female-biased in hepatocytes, Elovl1 and Scd1
 # male-biased, and the rows run in that order (James, 27 December 2026). D, E and F share FKA_ARMS,
@@ -19,10 +19,10 @@
 # axes, which are the same in all four rows, are printed under the last one.
 #
 # THE PLOT TOPS CARRY THE LETTERS. The top of the first row stands FKA_ROW_TOP[1] below the page top,
-# and the layout sets the letters D, E and F on that line. The set names and p value of F stand in
-# the clear band above each row.
+# and the layout sets the letters D, E and F on that line. The p values of D and the knockdown names of
+# E and F stand in the clear band above each row.
 #
-# D IS BALANCED ON ITS INK. The turned gene names, each with a plain black "KD" under it, stand at the
+# D IS BALANCED ON ITS INK. The turned gene names, each with "KD" under it in the same color, stand at the
 # far left on the figure's own margin. The plot stands to their right with the same white space either
 # side of it as the ink of Figure 3E leaves on its own side - FKA_PLOT_CLEAR_PT, measured ink to ink -
 # so the panel is not read as a plot shoved against its labels. The names never move; only the plot does.
@@ -39,7 +39,7 @@
 #
 # F PUTS ITS WORDS BESIDE THE PLOT, NOT OVER IT. The x axis is a third of the width it had, and the
 # room that frees carries the text: three lines a row, left-aligned on one edge in the column right
-# of the axis, centred on the row they belong to. Nothing is printed above a row or under the foot,
+# of the axis, centred on the row they belong to. Only the row's knockdown is named above it,
 # so a row reads straight across from its own cloud to its own words. The survey of all eighteen
 # classes, arm by arm, is drawn by scripts/reports/enzyme_knockdown_class_survey.R.
 
@@ -76,10 +76,13 @@ FKA_SEED <- 11L
 ## ---- the pages, in points ----------------------------------------------------
 
 FKA_ROW_HEIGHT <- 33
-FKA_ROW_GAP <- 14
+# 14 -> 28 pt on 29 December 2026 (James: "increase the distance between each of the four rows in D-F so
+# its easier to appreciate that each one is a different RNAi condition"). E and F also name their row's
+# knockdown in the band this opens above it (fka_row_names), so the condition is read at the plot.
+FKA_ROW_GAP <- 28
 FKA_ROW_TOP <- 10 + (seq_along(FKA_ARMS) - 1L) * (FKA_ROW_HEIGHT + FKA_ROW_GAP)
 FKA_BLOCK <- c(FKA_ROW_TOP[1L], max(FKA_ROW_TOP) + FKA_ROW_HEIGHT)
-FKA_HEIGHT_PT <- 232
+FKA_HEIGHT_PT <- 274
 # E came down from 173 to 145 pt on 28 December 2026, when the four bars per chain length were
 # dropped (James: "i dont like the bar plots as they use alot of space to show four points side by
 # side"). A cell no longer has to be wide enough to read a bar across, only wide enough for the four
@@ -205,6 +208,23 @@ fka_title <- function(panel, title) {
                    hjust = 0, angle = 90))
 }
 
+# The knockdown of each row, named over the head of its own y axis in the gene's color: the clear band
+# above a row, on the baseline D sets its p values on.
+fka_row_names <- function(panel, colour_of) {
+  x <- FKA_AXIS_X[[panel]] + 2
+  baseline <- FKA_ROW_TOP - FKA_ABOVE
+  gene_wide <- vapply(FKA_ARMS, msp_width_pt, 0, size = FKA_TEXT_PT, face = "bold.italic")
+  kd_x <- x + gene_wide + msp_width_pt(" ", FKA_TEXT_PT)
+  ink <- unname(colour_of[FKA_ARMS])
+  stopifnot("a knockdown name does not clear the row above it" =
+              FKA_ABOVE + FKA_CAP * FKA_TEXT_PT <= FKA_ROW_GAP - FKA_TICK,
+            "a knockdown name is wider than the plot it stands over" =
+              all(kd_x + msp_width_pt("KD", FKA_TEXT_PT) <= FKA_RIGHT_X[[panel]]))
+  list(msp_text_pt(rep(x, length(FKA_ARMS)), baseline, FKA_ARMS, FKA_TEXT_PT, hjust = 0,
+                   colour = ink, fontface = "bold.italic"),
+       msp_text_pt(kd_x, baseline, rep("KD", length(FKA_ARMS)), FKA_TEXT_PT, hjust = 0, colour = ink))
+}
+
 fka_page <- function(panel, layers, data)
   msp_artboard_panel(unname(layers), data, c(0, 0, FKA_WIDTH_PT[[panel]], FKA_HEIGHT_PT),
                      bg = "transparent")
@@ -265,7 +285,7 @@ fka_depletion <- function(colour_of) {
             "a p value of Figure 3D does not clear the row above it" =
               all(p_text$baseline - FKA_CAP * FKA_TEXT_PT >= FKA_ROW_TOP - FKA_ROW_GAP))
   foot <- FKA_BLOCK[2L]
-  ## The gene name and a plain black "KD" under it, both turned, centred together on the row.
+  ## The gene name and "KD" under it, both turned and in the gene's color, centred together on the row.
   kd <- "KD"
   names_wide <- vapply(FKA_ARMS, msp_width_pt, 0, size = FKA_TITLE_PT, face = "bold.italic")
   stopifnot("a gene name is longer than its row is tall" = all(names_wide < FKA_ROW_HEIGHT),
@@ -290,7 +310,7 @@ fka_depletion <- function(colour_of) {
                   angle = 90, colour = colour_of[[FKA_ARMS[i]]], fontface = "bold.italic")),
     lapply(seq_along(FKA_ARMS), function(i)
       msp_text_pt(FKA_NAME_X + FKA_NAME_LEAD, FKA_ROW_TOP[i] + FKA_ROW_HEIGHT / 2, kd,
-                  FKA_TITLE_PT, angle = 90)),
+                  FKA_TITLE_PT, angle = 90, colour = colour_of[[FKA_ARMS[i]]])),
     fka_title("D", "Target expression (max-normalised)"),
     fka_axes("D", centre, c(0, 1), limits, y_minor = c(.25, .5, .75)),
     ## The box: whisker, hinges and median, then the four wells on top of it.
@@ -367,6 +387,7 @@ fka_change <- function(colour_of) {
   print(round(shift, 2))
   panel <- fka_page("E", c(
     fka_title("E", "Sphingolipid change (log2, KD \u2212 Ctrl)"),
+    fka_row_names("E", colour_of),
     fka_axes("E", centre, c(-1, 0, 1), FKA_CHANGE, y_minor = c(-1.5, -.5, .5, 1.5)),
     list(msp_line_pt(left, zero, FKA_RIGHT_X[["E"]], zero, .3, colour = "grey35"),
          fka_dots(d, 1), fka_bars(mean_of, .9),
@@ -481,6 +502,7 @@ fka_sets <- function(colour_of) {
               FKA_WIDTH_PT[["F"]]))
   fka_page("F", c(
     fka_title("F", "Knockdown effect (t-statistic, KD \u2212 Ctrl)"),
+    fka_row_names("F", colour_of),
     list(msp_line_pt(left, zero, FKA_RIGHT_X[["F"]], zero, .3, colour = FKA_ZERO)),
     fka_axes("F", centre, c(-20, 0, 20), limits),
     list(fka_dots(d[order(d$role == "set"), ], 1.05), fka_bars(bars, 1),

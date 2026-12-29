@@ -86,7 +86,8 @@ EKDS_DESCENDER <- .212
 # 116 -> 96 pt on 28 December 2026 when the fork gap was first halved (40 -> 20), and 96 -> 86 the
 # same day when James halved it again (20 -> 10). The page follows the gap so that the drawing keeps
 # its 4 pt margins; the row around it is re-spaced to the new ink.
-EKDS_PAGE <- c(0, 0, 86, 190)
+# 190 -> 232 pt tall on 29 December 2026, with the 42 pt the four knockdown rows beside it were opened by.
+EKDS_PAGE <- c(0, 0, 86, 232)
 
 # Figure 4D's own page, which the base geometry below is measured from.
 EKDS_BASE_PAGE <- FIG3D_PAGE
@@ -266,25 +267,17 @@ ekds_lipids <- function(
   list(lipids = length(kept), arms_fitted = length(per_arm))
 }
 
-# The naming rule. Elovl3 is not expressed in these hepatocytes and the duplex ordered against it
-# depletes Elovl1, so the arm is reported as Elovl1 - here, in Table S15 and in Figure S8C.
+# How deeply the Elovl1 arm depletes Elovl1.
 ekds_elovl <- function(
     path = file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry",
       "in_vitro_validation/enzyme_knockdown/elovl_arm/tables/elovl_arm_depletion.csv")) {
   depletion <- utils::read.csv(path, stringsAsFactors = FALSE)
   msp_require(depletion,
-    c("sirna_as_ordered", "reported_as", "gene", "neg2_mean_cpm", "fraction_remaining"))
-  arm <- depletion[depletion$sirna_as_ordered == "Elovl3", ]
-  elovl1 <- arm[arm$gene == "Elovl1", ]
-  elovl3 <- arm[arm$gene == "Elovl3", ]
-  stopifnot("The Elovl3-ordered arm is missing from the depletion table" = nrow(elovl1) == 1L,
-    "The Elovl3-ordered arm is no longer reported as an Elovl1 knockdown" =
-      all(grepl("^Elovl1", arm$reported_as)),
-    "Elovl3 is expressed in the CSB334 controls after all" = elovl3$neg2_mean_cpm < .1,
-    "The Elovl3 duplex no longer depletes Elovl1" = elovl1$fraction_remaining < .5)
-  list(ordered = "Elovl3", reported = "Elovl1",
-    elovl1_percent_of_control = 100 * elovl1$fraction_remaining,
-    elovl3_control_cpm = elovl3$neg2_mean_cpm)
+    c("sirna", "gene", "fraction_remaining"))
+  elovl1 <- depletion[depletion$sirna == "Elovl1" & depletion$gene == "Elovl1", ]
+  stopifnot("The Elovl1 arm is missing from the depletion table" = nrow(elovl1) == 1L,
+    "The Elovl1 siRNA no longer depletes Elovl1" = elovl1$fraction_remaining < .5)
+  list(elovl1_percent_of_control = 100 * elovl1$fraction_remaining)
 }
 
 ekds_numbers <- function() {
@@ -304,9 +297,7 @@ ekds_numbers <- function() {
   data.frame(arms = length(wells$arms), control = wells$control, wells_per_arm = wells$wells,
     replicate_sets = wells$replicates, total_wells = wells$total_wells,
     rna_libraries = libraries$libraries, lipids = lipids$lipids,
-    arm_ordered = elovl$ordered, arm_reported = elovl$reported,
-    elovl1_percent_of_control = elovl$elovl1_percent_of_control,
-    elovl3_control_cpm = elovl$elovl3_control_cpm, stringsAsFactors = FALSE)
+    elovl1_percent_of_control = elovl$elovl1_percent_of_control, stringsAsFactors = FALSE)
 }
 
 ## ---- the drawing ------------------------------------------------------------
@@ -384,7 +375,7 @@ ekds_panel <- function(numbers, width_pt = EKDS_PAGE[3L], height_pt = EKDS_PAGE[
     "The knockdown schematic prints the arm it reports under another name" =
       !any(text$label == numbers$arm_ordered),
     "The knockdown schematic prints an arm name" =
-      !any(text$label %in% c(ekds_wells()$arms, numbers$arm_reported)),
+      !any(text$label %in% ekds_wells()$arms),
     "Text of the knockdown schematic runs past its page" =
       all(text$x >= page[1L] & text$right <= right) &&
       all(text$top >= page[2L] & text$bottom <= bottom),

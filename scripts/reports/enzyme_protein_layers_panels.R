@@ -99,7 +99,7 @@ epl_panels <- function(output) {
       strip.text = ggplot2::element_text(size = 7, colour = "black", hjust = 0),
       axis.ticks.y = ggplot2::element_blank(),
       panel.spacing = grid::unit(2.2, "mm"))
-  G_W <- 190; G_H <- 250
+  G_W <- 196; G_H <- 250
   ## Three facets, so the single-panel geometry helper does not apply: the width of the
   ## plotting area is taken by plotting_width_pt(), which answers for a faceted plot.
   g_plot_w <- plotting_width_pt(pG, G_W, G_H)
@@ -154,7 +154,7 @@ epl_panels <- function(output) {
     msp_theme(8) + msp_markdown_titles(c("x", "y")) +
     ggplot2::theme(plot.subtitle = ggtext::element_markdown(size = 7, hjust = .5))
 
-  H_W <- 190; H_H <- 250
+  H_W <- 200; H_H <- 250
   H_LEADER <- 3
   H_DOT_R <- dot_r(H_POINT)
   geo_H <- panel_geometry(pH_base, H_W, H_H)

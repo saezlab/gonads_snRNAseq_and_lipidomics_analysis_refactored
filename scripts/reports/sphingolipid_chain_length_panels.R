@@ -63,9 +63,8 @@ MALE   <- unname(GONADAL_COLORS[["Testes"]])
 hexof <- function(name) toupper(grDevices::rgb(t(grDevices::col2rgb(name)), maxColorValue = 255))
 
 ## The siRNA arms the figure follows, named as the knockdown read-outs name them: the enzyme
-## survey sets these genes in bold, so the panels agree on which enzymes the round tests. The arm ordered against Elovl3
-## depletes Elovl1 and is reported as an Elovl1 knockdown.
-ARMS_ORDER <- c(Cers6 = "Cers6", Elovl1 = "Elovl3", Sgms1 = "Sgms1", Scd1 = "Scd1")
+## survey sets these genes in bold, so the panels agree on which enzymes the round tests.
+ARMS_ORDER <- c(Cers6 = "Cers6", Elovl1 = "Elovl1", Sgms1 = "Sgms1", Scd1 = "Scd1")
 
 ## gridtext collapses every whitespace run and whitespace entity to one space and ignores padding on
 ## an inline span, so a gap between key words is a space set larger.
@@ -343,7 +342,7 @@ sclp_panels <- function(output, supp_output) {
   ## chosen so the last row fills the band under the knockdown row with equal white space above
   ## and below it, measured on ink: at 210 pt the figure left 88 pt of blank page at the foot
   ## against the 27 and 40 pt of Figures 1 and 2.
-  sphingolipid_half("sex", "Figure3I", 165, 250)
+  sphingolipid_half("sex", "Figure3I", 171, 250)
 
   ## =====================================================================
   ## Figure S7A - enzyme survey by substrate group
@@ -566,10 +565,10 @@ sclp_panels <- function(output, supp_output) {
 
   ## The four names, placed against all 97 markers and, where it can be managed, off the fit line,
   ## each at least C_LEADER points clear of its own marker's rim so that EVERY one of them carries a
-  ## leader line. The page is wide because Figure 3's top row runs to the right ink edge every main
-  ## figure shares; the names are placed in the page's own points, so they take the width rather
-  ## than being stretched into it.
-  C_W <- 240; C_H <- 199
+  ## leader line. The names are placed in the page's own points, so a change of page width re-places
+  ## them rather than stretching them.
+  ## 240 -> 196 pt on 29 December 2026 (James: "make 3B narrower"), so its plotting area is near square.
+  C_W <- 196; C_H <- 199
   C_LEADER <- 3
   C_DOT_R  <- dot_r(C_POINT)
   geo_C <- panel_geometry(pC_base, C_W, C_H)
