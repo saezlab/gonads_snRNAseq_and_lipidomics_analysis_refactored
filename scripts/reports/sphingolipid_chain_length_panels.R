@@ -339,8 +339,11 @@ sclp_panels <- function(output, supp_output) {
   ## 3A is 199 pt tall, not the 209 of the two-facet page, so it and Figure 3B stand on one
   ## height in row 1 and their letters sit on one baseline without either panel being moved.
   sphingolipid_half("mouse", "Figure3A", 166, 199)
-  ## 3I takes the 210 pt height of the protein panels beside it in row 3.
-  sphingolipid_half("sex", "Figure3I", 165, 210)
+  ## 3I takes the 250 pt height of the two protein panels beside it in row 3. That height was
+  ## chosen so the last row fills the band under the knockdown row with equal white space above
+  ## and below it, measured on ink: at 210 pt the figure left 88 pt of blank page at the foot
+  ## against the 27 and 40 pt of Figures 1 and 2.
+  sphingolipid_half("sex", "Figure3I", 165, 250)
 
   ## =====================================================================
   ## Figure S7A - enzyme survey by substrate group
