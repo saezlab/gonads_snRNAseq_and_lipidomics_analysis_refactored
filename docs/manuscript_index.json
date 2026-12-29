@@ -20,7 +20,7 @@
     "S10": "ABCD",
     "S11": "ABCDE",
     "S12": "ABC",
-    "S13": "ABCDE",
+    "S13": "ABCDEFG",
     "S14": "ABCDEF",
     "S15": "ABCD",
     "S16": "ABCDEFG",
@@ -28,7 +28,9 @@
     "S18": "ABCDE",
     "S19": "ABCDEFG"
   },
-  "continuation_panels": [],
+  "continuation_panels": [
+    "Fig5D_plot"
+  ],
   "table_count": 33,
   "sections": [
     {
@@ -864,18 +866,38 @@
       "sections": [
         "04"
       ],
-      "title": "Xenium tissue image for Cyp2c38",
+      "title": "Xenium tissue images of Aox3 in a female and a male core",
       "state": "output",
       "producer": "10",
       "workflows": [],
       "assets": [
-        "scripts/core/xenium/xenium_main_figure_panels.py",
+        "scripts/core/xenium/xenium_image_panels.py",
+        "scripts/core/xenium/aox3_panel_sources.py",
         "data/Xenium/image_panels/README.md",
-        "data/Xenium/image_panels/panel_data/main_figure_tiles.csv",
-        "data/Xenium/image_panels/panel_data/main_figure_log.csv",
-        "data/Xenium/image_panels/panel_data/main_figure_check.csv"
+        "data/Xenium/image_panels/panel_data/export_registration.csv",
+        "data/Xenium/image_panels/panel_data/aox3_fields.csv",
+        "data/Xenium/image_panels/panel_data/panel_log.csv"
       ],
-      "note": "Workflow 10 draws them from the original Xenium Explorer exports of the S-BIAD3448 run (xenium_main_figure_panels.py, 25 December 2026); they were placed by hand until then. One field of a female and one of a male core, inverted to black on white, at the artwork's coordinates; the male field is the export turned by 155.5 degrees. 50 µm scale bars from the exports' own. Every transcript of both genes lies on a dot, and the CV and PT outlines surround central and portal vessels by Glul, Cyp2e1, Cyp2f2 and Krt19 (main_figure_check.csv). Workflow 10 reports the within-sex portal-versus-central log fold changes of both genes in xenium_manuscript_statistics.csv. Relettered on 28 December 2026, when Figure 5F (the Xenium C9 images) went to the supplement as Figure S13E: the Xenium pair slid right into the space it left, the MALDI workflow schematic and scatter rose into the left of the same band, and a new three-way panel took the bottom left. Only letters and placements changed; every panel is the page its own script already drew. This panel was Figure 5E; its companion, the C9 images of Figure 5F, is now Figure S13E. Relettered on 28 December 2026, when James asked that the Xenium scatter and the Cyp2c38 images become one panel D and the rest of Figure 5 follow in the order the page is read: \"leave panels where they are, combine f and g into d, d-->e, e-->f, h-->g, i-->h, j-->i\". No panel moved and none was redrawn for it. This page carries no panel letter of its own: it is the second page of Figure 5D, labelled by the D at the top left of the scatter beside it, and its layout row is a panel_continuation. It was Figure 5E, then Figure 5G. Relettered and moved on 29 December 2026: James, \"make Cyp2c38 Xenium data new panel D, then Xenium plot E, then so on\". These images are Figure 5D, a lettered panel of their own at the left of the Xenium box; they were the second page of the scatter's panel."
+      "note": "Replaced the Cyp2c38 images on 29 December 2026 (James: \"replace the Cyp2c38 Xenium image with a panel on Aox3 sex inversion\"). A 340 um square of each core, chosen from the cells as the window holding the most of both zones while keeping its core's direction, from the two Aox3 density exports of the S-BIAD3448 run. The Cyp2c38 page is kept as Figure S13F. Fig5D_plot is its other page."
+    },
+    {
+      "refs": [
+        "Fig5D_plot"
+      ],
+      "sections": [
+        "02"
+      ],
+      "title": "Aox3 zonation in each Xenium core, beside the images of Figure 5D",
+      "state": "output",
+      "workflows": [
+        "10"
+      ],
+      "assets": [
+        "scripts/reports/figure_5d_zonation_panel.R",
+        "scripts/core/xenium/aox3_panel_sources.py",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/aox3_zonation_by_core.csv"
+      ],
+      "note": "The ten cores of the microarray as replicates, pericentral and periportal mean per core. It carries no letter of its own: the D on the images labels both pages, so it is a continuation panel."
     },
     {
       "refs": [
@@ -2802,6 +2824,48 @@
         "data/Xenium/image_panels/panel_data/main_figure_tiles.csv"
       ],
       "note": "Figure 5F until 28 December 2026, when it was moved to the supplement to free the bottom left of Figure 5 for the new three-way panel 5H. The drawing is unchanged and is still written by xenium_main_figure_panels.py, which keeps the window on the artwork's coordinates that the main figure gave it; a supplementary panel needs no artboard position, because assemble_supplementary_figures.py packs it into a row at 100%. The committed page is now the script's own output: the copy that had been in Figure 5 was drawn before the 0.424 pt right-edge alignment of 28 December 2026 and was that much out."
+    },
+    {
+      "refs": [
+        "FigS13F"
+      ],
+      "sections": [
+        "02"
+      ],
+      "title": "Representative Xenium images of Cyp2c38 in gonadal female and male liver",
+      "state": "output",
+      "producer": "10",
+      "workflows": [],
+      "assets": [
+        "scripts/core/xenium/xenium_main_figure_panels.py",
+        "data/Xenium/image_panels/README.md",
+        "data/Xenium/image_panels/panel_data/main_figure_tiles.csv"
+      ],
+      "note": "Figure 5D until 29 December 2026, when the Aox3 pair took that place. The page, its tiles and its vessel outlines are unchanged; only the name moved, so that the only in situ view of Cyp2c38's sex and zonation bias is kept."
+    },
+    {
+      "refs": [
+        "FigS13G"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Aox3 zonation in each sex across cohorts, with Aox1 as the control",
+      "state": "output",
+      "workflows": [
+        "05",
+        "10",
+        "19"
+      ],
+      "assets": [
+        "scripts/reports/figure_s13g_aox3_inversion.R",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_differential_results.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_per_gene_t.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_zonation/new_results.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/nuclei_vs_sorted_cells/nuclei_vs_sorted_per_gene.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/xenium_manuscript_statistics.csv"
+      ],
+      "note": "Six analyses, each giving Aox3's zonation in both gonadal sexes: the inversion is a row whose two points fall on opposite sides of zero. Aox1, pericentral in both sexes, is drawn under every row that has it. Hormone replacement and the external young multiome are in the legend instead, because neither gives a zonation estimate per sex."
     },
     {
       "refs": [
