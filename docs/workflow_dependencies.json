@@ -9763,6 +9763,67 @@
       "evidence": [
         "scripts/workflows/44_xenium_cell_vs_nucleus.py"
       ]
+    },
+    {
+      "id": "52",
+      "name": "Protein versus RNA sex bias on the lipid-metabolic enzyme panel, on one detection universe",
+      "entrypoints": [
+        "scripts/workflows/52_enzyme_protein_vs_rna_universe.R"
+      ],
+      "plan": "docs/workflow_plans/52_enzyme_protein_vs_rna_universe.md",
+      "purpose": "The Results and the Discussion state that the gonadal sex bias on the lipid-metabolic enzyme panel is carried more clearly by protein than by RNA, and the contrast is proposed as a main Figure 3 panel. The two odds ratios were first computed on different gene universes - 6,724 detected proteins against 13,827 genes passing filterByExpr - and lipid-metabolic enzymes are abundant, so they are over-represented among detected proteins before sex bias is considered. This workflow recomputes the RNA enrichment restricted to the proteome-detected genes, so both arms share one universe, one panel definition and one calling rule, adds a protein-abundance-stratified estimate for each arm and a stacked logistic interaction that tests the two odds ratios against each other, and writes the committed source a main panel would read.",
+      "status": "Executable; run 29 December 2026 from committed inputs only, no refitting. Verdict REAL, not detection: on the 6,306-gene shared universe the RNA odds ratio is 1.221 (Fisher p = 0.49) and 1.064 once protein abundance is held fixed, while protein is 3.248 (p = 7.5e-06) and 2.518 after the same adjustment; the ratio of the two odds ratios is 2.661 (95 % CI 1.288-5.497, p = 0.0082). The control reproduces the committed RNA odds ratio of 1.012 (p = 1.00) from its own background, so the manuscript's 1.05 and 1.67 are both superseded. Two asymmetries are reported rather than removed and belong in any legend: the protein arm is intact male versus intact female, so gonadal and chromosomal sex are confounded there, and it is whole liver against a hepatocyte transcriptome. Sample size and global call rate both favour the RNA arm, so neither explains the contrast.",
+      "validation": "The run stops unless the published RNA odds ratio reproduces from its own committed background to within 5e-3 of the conditional MLE 1.0122, because nothing downstream would mean anything otherwise. The shared universe is asserted to carry the identical panel on both arms. Every enrichment is reported as the conditional MLE, the sample odds ratio, the exact confidence interval and the four cell counts, so a reader can refit any of them; the protein-versus-RNA difference is tested by the in_panel x arm interaction rather than inferred from two separate tests, and each arm also carries a Mantel-Haenszel estimate across ten shared protein-abundance deciles.",
+      "overwrite": "Writes into --output, creating it if absent, and one source table into --source-data, which defaults to the promoted enzyme-panel source_data folder and is otherwise placed beside --output. Every repository input is read read-only.",
+      "inputs": [
+        {
+          "name": "Hepatocyte gonadal-sex background behind the enzyme panel",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/enzyme_sex_bias_by_group_background.csv",
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/enzyme_sex_bias_by_group.csv"
+          ],
+          "producer": "26",
+          "mode": "all",
+          "role": "The 2x2 behind the published RNA odds ratio: 13,827 genes passing filterByExpr in hepatocytes, in_panel marking the 89 expressed panel enzymes and bh_hit marking BH FDR < 0.05 on the FCG gonadal-sex contrast over 43 hepatocyte pseudobulk profiles, with the substrate-preference group of each enzyme.",
+          "availability_note": "Tracked."
+        },
+        {
+          "name": "Bulk liver TMT sex-bias fit",
+          "paths": [
+            "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/proteomics_differential_results.csv"
+          ],
+          "producer": "02",
+          "mode": "all",
+          "role": "limma fit of the vsn-transformed fractionated TMT run P3225, 6 intact WT male against 6 intact WT female whole livers, 6,724 proteins with logFC, AveExpr, t, P.Value and BH adj.P.Val. The protein arm of the comparison and the source of the abundance strata.",
+          "availability_note": "Tracked."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "The comparison",
+          "paths": [
+            "<output>/all_statistics.csv",
+            "<output>/panel_enzymes_protein_vs_rna.csv",
+            "<output>/confounds.csv",
+            "<output>/decision_rule.csv"
+          ],
+          "mode": "--output"
+        },
+        {
+          "name": "Panel source for the proposed Figure 3 enrichment comparison",
+          "paths": [
+            "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3_protein_vs_rna_enrichment_source.csv"
+          ],
+          "mode": "--source-data"
+        },
+        {
+          "name": "Provenance",
+          "paths": [
+            "<output>/sessionInfo.txt"
+          ],
+          "mode": "--output"
+        }
+      ]
     }
   ]
 }

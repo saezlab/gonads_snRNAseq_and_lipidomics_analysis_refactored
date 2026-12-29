@@ -1,0 +1,8 @@
+"id","rna","protein","bearing"
+"contrast","FCG gonadal sex, Ovaries vs Testes (gonad decoupled from sex chromosomes)","intact WT male vs intact WT female (gonadal and chromosomal sex confounded)","NOT symmetric. The protein arm cannot separate gonadal from chromosomal sex, so a protein-side enrichment is sex bias, not gonadal sex bias specifically. State it as such."
+"compartment","hepatocyte pseudobulk (snRNA-seq, Hepatocytes only)","whole liver (fractionated TMT run P3225, bulk tissue)","NOT symmetric. A whole-liver proteome against a hepatocyte transcriptome: non-parenchymal cells contribute to the protein arm only."
+"n_samples","43 hepatocyte pseudobulk profiles","12 TMT channels, 6 male and 6 female","Favours RNA, not protein: the RNA arm has 3.6x the samples."
+"multiple_testing","limma-voom eBayes, Benjamini-Hochberg","limma eBayes on vsn-transformed intensities, Benjamini-Hochberg","Symmetric: the same family-wise rule on both arms."
+"global_call_rate","4005 of 13827 genes called (29.0%)","1644 of 6724 proteins called (24.4%)","Favours RNA, not protein: RNA calls a LARGER share of its universe, so the protein enrichment is not a global sensitivity difference."
+"detection_universe","13827 genes passing filterByExpr","6724 proteins detected","Handled: every headline comparison is recomputed on the intersection."
+"panel_coverage","89 of 89 expressed panel enzymes","61 of 89 expressed panel enzymes","Handled: the shared universe carries the identical panel on both arms."
