@@ -11,9 +11,9 @@
         2524,
         3147
       ],
-      "png_sha256": "0affd7fc3a13143b6fa11a5b413eb2a61fb1cb0d23462d966afd01f96939c760",
-      "pushed_at": "2026-12-28T12:28:02+01:00",
-      "pushed_revision": "AIABs5-Lkpab-iv3-ylAh4lpHMym_LifDCGE_6bkybV0LflXWUy97IVgOKOrRRXaPFwPfF5UALUqDqAWTp2hjhXoIejsvlZn-Kuyc6Hg_jU0",
+      "png_sha256": "6dbc2db9798534d9dcfcbc28f5e68d16e082d56de688f173163fabe3139169cc",
+      "pushed_at": "2026-12-29T04:09:41+01:00",
+      "pushed_revision": "AIABs5-PT82VWvX0piirOvOb4kXlWjyz9wOZ388IGBpr3nwDcbu3B5wJiUHK-bo50WaosL9pizVJT-5A3UHI4YWbSsquTqmzPJkxWp-gq7Ke",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/cgmw9w38ea9alqomrmkce/FCGL_Fig1.png?rlkey=dc91nggaibpatd9x0i2laxy5h&raw=1",
       "width_pt": 451.2755
@@ -27,9 +27,9 @@
         2487,
         3129
       ],
-      "png_sha256": "24951ef257c0f638e065fb09bc349ab7ccea6804784fdb975d053babd01df5c1",
-      "pushed_at": "2026-12-28T12:28:02+01:00",
-      "pushed_revision": "AIABs5-Lkpab-iv3-ylAh4lpHMym_LifDCGE_6bkybV0LflXWUy97IVgOKOrRRXaPFwPfF5UALUqDqAWTp2hjhXoIejsvlZn-Kuyc6Hg_jU0",
+      "png_sha256": "244d9422c90f94dc8ec21d7b573b6daa72b5b999e658a14ccfb89f3d00c9ad76",
+      "pushed_at": "2026-12-29T04:09:42+01:00",
+      "pushed_revision": "AIABs5-PT82VWvX0piirOvOb4kXlWjyz9wOZ388IGBpr3nwDcbu3B5wJiUHK-bo50WaosL9pizVJT-5A3UHI4YWbSsquTqmzPJkxWp-gq7Ke",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/uwfzwp6p9226dvjuqt98p/FCGL_Fig2.png?rlkey=olww4x9st0mzcdjml6pqxmg3g&raw=1",
       "width_pt": 451.2756
@@ -40,28 +40,28 @@
       "objectId": "kix.rlmf1ee8pk2a",
       "png": "FCGL_Fig3.png",
       "png_px": [
-        2447,
-        1852
+        2445,
+        1851
       ],
-      "png_sha256": "3859b55973928f708b2e7c700c2ffbfd907a72717c6900397a912536f222d649",
-      "pushed_at": "2026-12-28T15:57:21+01:00",
-      "pushed_revision": "AIABs5-yFAYAaJjIBKZjquffkGRvA2Rd6q97H3L5D0GkmBuC0S-9YUkynJf3EQ6JtOwY-DhURJtpMoVnA059RGzqGwq6MKhEu8nU0MBhtTPU",
+      "png_sha256": "043571aeea40a25d2c3a2a6ac8154fe35fd2655cba2b694288f3b31da8a8cdf1",
+      "pushed_at": "2026-12-29T04:09:42+01:00",
+      "pushed_revision": "AIABs5-PT82VWvX0piirOvOb4kXlWjyz9wOZ388IGBpr3nwDcbu3B5wJiUHK-bo50WaosL9pizVJT-5A3UHI4YWbSsquTqmzPJkxWp-gq7Ke",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/6veq4oqf6oq0ahhw7g7kh/FCGL_Fig3.png?rlkey=vmbhi8xssxsuz8pjtc4t23uwi&raw=1",
       "width_pt": 451.2755
     },
     "4": {
-      "height_pt": 532.04,
-      "legend": "Figure 4: Gonadal sex organizes a bidirectional hepatocyte gene-lipid network",
-      "objectId": "kix.h06j2nzcviz7",
+      "height_pt": 529.65,
+      "legend": "Figure 4: Gonadal sex organizes a hepatocyte gene-lipid network",
+      "objectId": "kix.abhhwcup1wqx",
       "png": "FCGL_Fig4.png",
       "png_px": [
         2453,
-        2887
+        2879
       ],
-      "png_sha256": "0ad298573fede5c977680879e7a253bb1d1d4f68f97d4d486da6c10fa6e4718e",
-      "pushed_at": "2026-12-28T12:28:04+01:00",
-      "pushed_revision": "AIABs5-Lkpab-iv3-ylAh4lpHMym_LifDCGE_6bkybV0LflXWUy97IVgOKOrRRXaPFwPfF5UALUqDqAWTp2hjhXoIejsvlZn-Kuyc6Hg_jU0",
+      "png_sha256": "f6d82666e37a75c4c79ff765644eb9a3a1414808d1185b9ee570f8b56a742949",
+      "pushed_at": "2026-12-29T04:09:43+01:00",
+      "pushed_revision": "AIABs5-PT82VWvX0piirOvOb4kXlWjyz9wOZ388IGBpr3nwDcbu3B5wJiUHK-bo50WaosL9pizVJT-5A3UHI4YWbSsquTqmzPJkxWp-gq7Ke",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/5hbtxfv1iv8gpuztrfhvv/FCGL_Fig4.png?rlkey=sa1ni1b0pgcych9eo3ibftp5t&raw=1",
       "width_pt": 451.2755
@@ -75,9 +75,9 @@
         2515,
         3112
       ],
-      "png_sha256": "adf4c70204b828ba98cdd9f5b86004a6f731f3499b2a940a329e0639a8f9ee93",
-      "pushed_at": "2026-12-28T15:37:42+01:00",
-      "pushed_revision": "AIABs58Uxwdqi7_pDLzRIvPwCUxjKSTlIDj6X7fV96HTfxDPeM320bfJicuZ6MlGEHP7cgc6ikYV4JUB3NYLRYKf2Cnwk0vTrXBPF-8smcEI",
+      "png_sha256": "88ba581bbd7678e53bd11094755c0a2521ce7180bc521b5c64a26da290333bed",
+      "pushed_at": "2026-12-29T04:09:44+01:00",
+      "pushed_revision": "AIABs5-PT82VWvX0piirOvOb4kXlWjyz9wOZ388IGBpr3nwDcbu3B5wJiUHK-bo50WaosL9pizVJT-5A3UHI4YWbSsquTqmzPJkxWp-gq7Ke",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/j3xx523yo0r9jm3w352wb/FCGL_Fig5.png?rlkey=orvcw94ahayjxqmc6xw80aicr&raw=1",
       "width_pt": 451.2755
@@ -91,9 +91,9 @@
         2455,
         2485
       ],
-      "png_sha256": "eb58621a996d1071818596547097c6809c6df2f4634932a9e0f19de0279652c8",
-      "pushed_at": "2026-12-28T12:28:05+01:00",
-      "pushed_revision": "AIABs5-Lkpab-iv3-ylAh4lpHMym_LifDCGE_6bkybV0LflXWUy97IVgOKOrRRXaPFwPfF5UALUqDqAWTp2hjhXoIejsvlZn-Kuyc6Hg_jU0",
+      "png_sha256": "ba43f224fe55afe220c56e042ea5d1badcb0640b300055887fc86c43800f4663",
+      "pushed_at": "2026-12-29T04:09:45+01:00",
+      "pushed_revision": "AIABs5-PT82VWvX0piirOvOb4kXlWjyz9wOZ388IGBpr3nwDcbu3B5wJiUHK-bo50WaosL9pizVJT-5A3UHI4YWbSsquTqmzPJkxWp-gq7Ke",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/ig1pxjwhkit0at5pt3luc/FCGL_Fig6.png?rlkey=wfwyxfg9whw7oz4zdyattqru9&raw=1",
       "width_pt": 451.2756
@@ -107,9 +107,9 @@
         2488,
         3117
       ],
-      "png_sha256": "f46971ac82f9d30c7c8f900d6655b83a534a1aeaac64af092a75241eeba98f90",
-      "pushed_at": "2026-12-28T12:28:06+01:00",
-      "pushed_revision": "AIABs5-Lkpab-iv3-ylAh4lpHMym_LifDCGE_6bkybV0LflXWUy97IVgOKOrRRXaPFwPfF5UALUqDqAWTp2hjhXoIejsvlZn-Kuyc6Hg_jU0",
+      "png_sha256": "b90e6dd496b3e4ac00f39abcc644db295d6de9ef8129c0044809bb05599dcb29",
+      "pushed_at": "2026-12-29T04:09:45+01:00",
+      "pushed_revision": "AIABs5-PT82VWvX0piirOvOb4kXlWjyz9wOZ388IGBpr3nwDcbu3B5wJiUHK-bo50WaosL9pizVJT-5A3UHI4YWbSsquTqmzPJkxWp-gq7Ke",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/22rquhlj7rrlxbq95ievt/FCGL_Fig7.png?rlkey=ldornb8i2sq6zrp3iwyjauivc&raw=1",
       "width_pt": 451.2788
