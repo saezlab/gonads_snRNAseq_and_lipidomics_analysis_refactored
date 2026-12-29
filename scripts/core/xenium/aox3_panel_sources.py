@@ -8,6 +8,10 @@ numbers behind the plot and the two image fields, neither of them chosen by eye:
   data/Xenium/image_panels/panel_data/aox3_fields.csv
       the square field each sex's image is cropped to, picked as the window of the Aox3 density
       export that holds the most of both zones, with the cell counts and means that justify it
+  data/Xenium/image_panels/panel_data/aox3_field_cells.csv.gz
+      the pericentral and periportal cells inside those two fields, which the panel draws over the
+      density so that the reader can see WHICH cells the signal sits on. A 340 um square of a 10 um
+      density map is 34 bins across and reads as speckle without them.
 
   python -s scripts/core/xenium/aox3_panel_sources.py --bundle=DIR
 
@@ -35,6 +39,7 @@ PUBLISHED = REPO / "results/current/02_gonadal_sex_and_hepatocyte_gene_expressio
 OUTPUT = PUBLISHED.parent / "aox3_zonation_by_core.csv"
 PANEL_DATA = REPO / "data/Xenium/image_panels/panel_data"
 FIELDS = PANEL_DATA / "aox3_fields.csv"
+FIELD_CELLS = PANEL_DATA / "aox3_field_cells.csv.gz"
 # The image fields. 340 um square is well inside the 419 x 203 um the Cyp2c38 tiles of Figure 5D showed
 # until today (James, 29 December 2026: the Aox3 images are to be "cropped more than current ones"), and
 # still wide enough for a central vein and a portal tract of the same lobule to stand in one tile.
@@ -150,6 +155,23 @@ def main() -> None:
     FIELDS.parent.mkdir(parents=True, exist_ok=True)
     fields.round(4).to_csv(FIELDS, index=False)
     print("\n" + fields.to_string(index=False))
+
+    inside = []
+    for _, r in fields.iterrows():
+        cells_here = cells.obs[(cells.obs["sex"] == r["sex"]) & cells.obs["cell_type"].isin(ZONES)]
+        cells_here = cells_here[cells_here["x_centroid"].between(r["x_um"], r["x_um"] + r["width_um"])
+                                & cells_here["y_centroid"].between(r["y_um"], r["y_um"] + r["height_um"])]
+        inside.append(pd.DataFrame({"sex": r["sex"], "zone": cells_here["cell_type"].astype(str),
+                                    "x_um": cells_here["x_centroid"].round(2),
+                                    "y_um": cells_here["y_centroid"].round(2),
+                                    "expression": expression[cells_here.index].round(4)}))
+    inside = pd.concat(inside, ignore_index=True)
+    counted = inside.groupby(["sex", "zone"], observed=True).size()
+    assert (counted == fields.set_index("sex")[["central_cells", "portal_cells"]]
+            .rename(columns={"central_cells": "Central", "portal_cells": "Portal"})
+            .stack()).all(), "the cells written out are not the cells the field was chosen on"
+    inside.to_csv(FIELD_CELLS, index=False)
+    print(f"written: {FIELD_CELLS} ({len(inside)} cells)")
     print(f"\nWilcoxon Portal vs Central: female {recomputed['female']:.4f}, male {recomputed['male']:.4f}")
     print(f"per-core Portal - Central: female {female.mean():.4f} ({female.min():.4f} to {female.max():.4f}), "
           f"male {male.mean():.4f} ({male.min():.4f} to {male.max():.4f})")

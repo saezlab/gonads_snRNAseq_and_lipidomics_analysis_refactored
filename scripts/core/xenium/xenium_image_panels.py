@@ -229,6 +229,12 @@ def s17b():
 # Aox3 is the only gene of the Xenium panel with this behaviour and the only convincing inversion of
 # zonation in the transcriptome: of 20,123 genes in Table S10, four are zonated |t| > 4 in both sexes with
 # opposite signs, and Aox3's interaction statistic (18.52) is more than twice the next gene's.
+#
+# THE ZONE CELLS ARE DRAWN OVER THE DENSITY. A 340 um square of a 10 um density map is 34 bins across, and
+# on its own it reads as speckle: the reader can see that the male core is brighter but not WHERE the
+# signal sits, which is the whole claim. So the pericentral and periportal hepatocytes of each field are
+# ringed in the two zone colours this figure set already uses (S13C and S13D: PINK and GOLD), from
+# panel_data/aox3_field_cells.csv.gz. Nothing is drawn that the annotation does not call a zoned cell.
 AOX3_SCALE = (1, 22)                         # transcripts per 10 x 10 um bin at the ends of the colour scale
 AOX3_FEMALE, AOX3_MALE = "#e54141", "#4173d8"
 PT = 25.4 / 72
@@ -241,9 +247,12 @@ def fig5d():
         "the Aox3 fields no longer show the inversion they were chosen for"
     assert (fields["width_um"] == fields["height_um"]).all() and fields["width_um"].nunique() == 1, \
         "the two tiles are not the same square field, so their scales would differ"
+    zone_cells = pd.read_csv(DATA / "aox3_field_cells.csv.gz")
+    assert set(zone_cells.zone) == {"Central", "Portal"}, "aox3_field_cells.csv.gz holds a cell of no zone"
     lo, hi = AOX3_SCALE
-    tile_pt, gap_pt, left_pt, title_pt, bar_pt = 70.0, 3.5, 10.0, 11.0, 4.0
-    page_w, page_h = 84.0, 166.1
+    # 66 pt tiles, not 70: the zone key under the colour bar needs the 8 pt the taller tiles took.
+    tile_pt, gap_pt, left_pt, title_pt, bar_pt = 66.0, 3.5, 10.0, 11.0, 4.0
+    page_w, page_h = 78.0, 166.1     # the tiles and their 10 pt label margin, and nothing else
     fig, tile, text = page(page_w * PT, page_h * PT)
     text(left_pt * PT, 8.0 * PT, "Aox3", fontsize=8, fontstyle="italic", fontweight="bold", va="baseline")
     palettes = []
@@ -255,6 +264,11 @@ def fig5d():
         y = title_pt + i * (tile_pt + gap_pt)
         ax = tile(left_pt * PT, y * PT, tile_pt * PT, tile_pt * PT)
         show(ax, crop(name, *field), *field)
+        here = zone_cells[zone_cells.sex == sex]
+        for zone, ring in (("Central", PINK), ("Portal", GOLD)):
+            z = here[here.zone == zone]
+            ax.scatter(z.x_um, z.y_um, s=1.6, facecolors="none", edgecolors=ring, linewidths=.25, zorder=3)
+            LOG.append({"panel": "5D", "tile": f"{sex} {zone} cells ringed", "cells": len(z)})
         scale_bar(ax, field, 100, "white", mm_per_um=tile_pt * PT / r.width_um)
         text((left_pt - 4.0) * PT, (y + tile_pt / 2) * PT, sex.capitalize(), rotation=90, ha="center",
              va="center", fontsize=7, fontweight="bold", color=colour)
@@ -271,7 +285,10 @@ def fig5d():
     ax.imshow(np.array(steps, dtype=np.uint8)[None, :], aspect="auto", extent=(0, 1, 0, 1))
     text((bar_left - 1.2) * PT, (y + bar_pt / 2) * PT, f"\u2264{lo}", ha="right", va="center", fontsize=6.4)
     text((bar_left + bar_width + 1.2) * PT, (y + bar_pt / 2) * PT, f"\u2265{hi}", ha="left", va="center", fontsize=6.4)
-    assert y + bar_pt + 1.0 < page_h, "the Aox3 colour key runs off the foot of Figure 5D"
+    key_y = y + bar_pt + 7.5
+    for x, zone, colour in ((left_pt, "Pericentral", PINK), (left_pt + 34.0, "Periportal", GOLD)):
+        text(x * PT, key_y * PT, zone, ha="left", va="baseline", fontsize=6.4, color=colour, fontweight="bold")
+    assert key_y + 1.5 < page_h, "the Aox3 colour key runs off the foot of Figure 5D"
     save(fig, "Figure5D")
 
 
