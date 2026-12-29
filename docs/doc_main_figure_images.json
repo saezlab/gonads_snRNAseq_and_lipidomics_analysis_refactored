@@ -3,17 +3,17 @@
   "dropbox": "dropbox:postdoc/manuscripts/ms_fourcoregenotypesliver/fcgl_firstsubmission/resubmission/Figures",
   "figures": {
     "1": {
-      "height_pt": 564.27,
+      "height_pt": 566.96,
       "legend": "Figure 1: Gonadal hormones shape sex differences in hepatic lipid composition",
-      "objectId": "kix.6sq045myzbnj",
+      "objectId": "kix.6fmy2nujtk64",
       "png": "FCGL_Fig1.png",
       "png_px": [
         2524,
-        3147
+        3171
       ],
-      "png_sha256": "6dbc2db9798534d9dcfcbc28f5e68d16e082d56de688f173163fabe3139169cc",
-      "pushed_at": "2026-12-29T04:09:41+01:00",
-      "pushed_revision": "AIABs5-PT82VWvX0piirOvOb4kXlWjyz9wOZ388IGBpr3nwDcbu3B5wJiUHK-bo50WaosL9pizVJT-5A3UHI4YWbSsquTqmzPJkxWp-gq7Ke",
+      "png_sha256": "72ee756f66247838994f8db02e616ff9f6267f2cb250f6180e390f36c9147409",
+      "pushed_at": "2026-12-29T20:44:49+01:00",
+      "pushed_revision": "AIABs5-IBTi4wpKhh0q1aQ7kxgJNxdy6EEpRcpsOwzlmTMJqbmq4XHpFxiND-f09NYnUillO4tyB2m8hpY4q2YheQ27_QL3XX4fAI53P69xr",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/cgmw9w38ea9alqomrmkce/FCGL_Fig1.png?rlkey=dc91nggaibpatd9x0i2laxy5h&raw=1",
       "width_pt": 451.2755
