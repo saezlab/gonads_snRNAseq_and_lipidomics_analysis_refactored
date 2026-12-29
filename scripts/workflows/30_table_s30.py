@@ -657,6 +657,7 @@ PANELS = [
  ("S13", "E", "Representative Xenium images, C9", ["XEN"], "representative", "FigS13E"),
  ("S13", "F", "Representative Xenium images of Cyp2c38, one field per sex (Figure 5D until 29 December 2026)", ["XEN"], "representative", "FigS13F"),
  ("S13", "G", "Aox3 sex inversion of zonation across eight cohorts, with Aox1 as the negative control", ["FCG_ZON", "XEN", "SORT", "GDX_RNA", "PNPLA3KO", "BENMOSHE"], "one estimate per cohort; see each cohort's own row", "FigS13G"),
+ ("S13", "H", "All four sex-inverted zonation genes against the 20,123 genes tested", ["FCG_ZON"], "20,123 genes; 4 inverted, 2,017 concordant past |t| > 4", "FigS13H"),
  ("S14", "A", "Zone proportions under alternative classification rules", ["FCG_ZON"], "-", "FigS14A"),
  ("S14", "B", "Score-based vs two-marker assignment per gene", ["FCG_ZON"], "-", "FigS14B"),
  ("S14", "C", "Sex bias of published zonation markers, whole and by zone", ["FCG_ZON"], "-", "FigS14C"),

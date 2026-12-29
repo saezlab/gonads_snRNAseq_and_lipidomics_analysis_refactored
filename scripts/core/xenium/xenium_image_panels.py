@@ -156,7 +156,14 @@ S13C_LABEL = {"PT": (9089.5, 1377.0), "CV": (9326.5, 1521.5)}
 # ---- S13D: segmentation in a pericentral and a periportal field of the same female core ---------
 def s13d():
     cells = pd.read_csv(DATA / "s13d_cells.csv.gz")
-    w_um, h_um, w, gap = 240.0, 150.0, 72.0, 5.5
+    # The tile was 72 mm wide until 29 December 2026, when Figure S13H joined the figure. Row 3 could not
+    # take a fourth panel (577.98 pt of text block against 526.96 pt for four panels and their three gaps),
+    # so S13E moved up beside C and D and S13H took its place. That row holds three panels only if
+    # C + D + E <= 543.97 pt, and at 72 mm D made it 557.68. At 65 mm the page is 185.95 pt wide and the row
+    # is 537.84, inside it by 6.13 pt. The field drawn is unchanged - the same 240 x 150 um of the same two
+    # exports - so this is a redraw at a new size, not a rescale: the labels stay at 7 pt and the scale bar
+    # follows w. The page also loses 24.8 pt of height, to 847.70 pt (tests/test_supplementary_figure_pages.py).
+    w_um, h_um, w, gap = 240.0, 150.0, 65.0, 5.5
     h = w * h_um / w_um
     fig, tile, text = page(w + 0.6, 2 * h + gap + 9.0)
     # The panel letter stands in the top left corner, so the first name starts after it.

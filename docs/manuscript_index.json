@@ -20,7 +20,7 @@
     "S10": "ABCD",
     "S11": "ABCDE",
     "S12": "ABC",
-    "S13": "ABCDEFG",
+    "S13": "ABCDEFGH",
     "S14": "ABCDEF",
     "S15": "ABCD",
     "S16": "ABCDEFG",
@@ -2805,7 +2805,7 @@
         "data/Xenium/image_panels/panel_data/s13d_cells.csv.gz",
         "data/Xenium/image_panels/panel_data/panel_log.csv"
       ],
-      "note": "Workflow 10 draws it from Xenium Explorer exports of the S-BIAD3448 run (xenium_image_panels.py, 24 December 2026); it was a collaborator render until then. DAPI with the deposit's cell boundaries in a pericentral and a periportal 240 x 150 µm field of the same female core; pericentral and periportal hepatocytes are coloured from cell_type_annotations.csv."
+      "note": "Workflow 10 draws it from Xenium Explorer exports of the S-BIAD3448 run (xenium_image_panels.py, 24 December 2026); it was a collaborator render until then. DAPI with the deposit's cell boundaries in a pericentral and a periportal 240 x 150 µm field of the same female core; pericentral and periportal hepatocytes are coloured from cell_type_annotations.csv. REDRAWN NARROWER on 29 December 2026, when Figure S13H joined the figure: the tile went from 72 to 65 mm and the page from 205.80 x 296.22 to 185.95 x 271.42 pt, so that row 2 can hold C, D and E (537.84 pt against the 543.97 a three-panel row allows) and row 3 can take the new panel. The field is the same 240 x 150 µm of the same two exports and the labels are still 7 pt, so it is a redraw at a new size and not a rescale; panel_log.csv is unchanged to the byte."
     },
     {
       "refs": [
@@ -2869,6 +2869,24 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/external_validation/ncb_young_multiome/ncb_young_sex_contrast_pp.csv"
       ],
       "note": "Eight analyses in three plots. Six give Aox3's zonation in both gonadal sexes, and the inversion is a row whose two points straddle zero; the Pnpla3 knockout controls and the external young multiome give only the sex difference inside each zone, so they have their own plot and axis, and in the Pnpla3 cohort the inversion is carried by the male periportal side (pericentral -0.135, p 0.55; periportal +1.599, adjusted 3.3e-05) rather than by both. Aox1 is the control throughout: pericentral in both sexes wherever zonation is plotted, and flat between the zones in the two sex-bias cohorts. It is not on the Xenium panel, so that row has Aox3 alone. Hormone replacement gives neither quantity and is in the legend: sham sex x zone -1.828 (adjusted p 1.7e-7) and -1.759 (3.4e-9), male gonadectomy +1.179 and +1.142."
+    },
+    {
+      "refs": [
+        "FigS13H"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Every gene whose hepatocyte zonation inverts between the gonadal sexes, against all 20,123 genes tested",
+      "state": "output",
+      "workflows": [
+        "05"
+      ],
+      "assets": [
+        "scripts/reports/figure_s13h_zonation_inversions.R",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv"
+      ],
+      "note": "New on 29 December 2026 (James: \"please clarify that there is now a supp figure showing all four inversions - this is a super cool new discovery\"). Each point is one gene: its zonation t in gonadal females against the same statistic in gonadal males, both periportal minus pericentral, so negative is pericentral. The two shaded corners are where an inversion must lie - |t| > 4 in both sexes with opposite signs - and their inner edges are the criterion itself, so the panel draws no threshold lines. Of 20,123 genes exactly four qualify: Aox3 (-11.52 / +14.72, interaction 18.52) and Spred1 (-5.30 / +6.53, 8.36) are pericentral in gonadal females and periportal in gonadal males; Gstt3 (+5.23 / -5.88, -7.85) and Eda (+4.63 / -4.13, -6.20) are the reverse. 2,017 genes pass the same threshold in both sexes with the SAME sign, which is what makes four a small number. These are NOT the 173 sex-polarised zonation genes and not a subset of them: 71 of those have opposite signs but none reaches |t| > 4 in both sexes, so they are zonated in one sex rather than inverted. The axes are clipped to +/- 18 t and the 165 genes (0.8%) outside are squished onto the border rather than dropped, so the cloud drawn is all 20,123; every inverted gene is well inside the window, which the script asserts, as it asserts the count of four, the four names, their t statistics, two inversions each way and the 2,017 concordant genes. The sexes are the two axes, so they are named in the axis titles in the paper's female red and male blue rather than by a colour key, and the four points are black with their names set in italic beside them. The page is 174 x 180 pt, which keeps row 3 of Figure S13 inside the text block at 572.22 pt; see the ROWS entry for S13 in assemble_manuscript_figures.py."
     },
     {
       "refs": [

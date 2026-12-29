@@ -40,6 +40,16 @@ ROWS = {
     # 100%. The packer would reach these four rows on its own; they are written down so that a
     # later width change fails visibly instead of quietly moving F onto a fifth row.
     "S6": ("AB", "CD", "EF", "GH"),
+    # Figure S13 took the four sex-inverted zonation genes as its new H on 29 December 2026. The packer
+    # would have put it on a fourth row of its own: row 3 (E 168.2 + F 168.2 + G 196 = 566.42 pt with its
+    # gaps) cannot hold a fourth panel, since four panels and three 17.01 pt gaps leave only 526.96 pt, and
+    # a fourth row costs ROW_GAP plus the panel, which leaves a panel 44.7 pt tall inside the 930 pt build
+    # target. So S13E rose into row 2 and S13H took its place: S13D was redrawn from 72 to 65 mm wide
+    # (205.80 -> 185.95 pt), which brings C + D + E to 537.84 pt against the 543.97 pt a three-panel row
+    # allows, and F + G + H to 572.22 pt against 577.98. The page falls from 872.51 to 847.70 pt, because
+    # D is 24.80 pt shorter as well. Both rows clear their block by about 6 pt, so a later width change
+    # fails loudly in tests/test_supplementary_figure_pages.py instead of moving a panel to a new row.
+    "S13": ("AB", "CDE", "FGH"),
 }
 MARGIN = 14 * mm
 LETTER_GUTTER = 5.5 * mm
