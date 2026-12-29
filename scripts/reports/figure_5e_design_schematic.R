@@ -22,8 +22,8 @@
 # to PC lipids and PP lipids above... move that top row to the right a little bit so the arrow going
 # up is straight vertical". So PC lipids and PP lipids are the read-outs of BOTH assays: the sorting
 # chain ends on Lipidomics and RNA-seq, and a riser carries those straight up to the two lipid
-# read-outs that the MALDI chain already ends on. The MALDI row moved right by FIG5E_MALDI_DX so
-# that the two read-out columns share one x and the riser is vertical.
+# read-outs that the MALDI chain already ends on. The two read-out columns share
+# one x, so the riser is vertical.
 #
 # THE FORK OUT OF THE FRACTIONS IS ONE ARROW NOW, and the note that defended two is withdrawn rather
 # than contradicted. It read "that fork is the result of the experiment and one arrow would read as
@@ -64,9 +64,7 @@
 #       stage rather than two.
 #   the fork out of the fractions - two arrows until the evening of 28 December 2026, one since;
 #       see "THE FORK OUT OF THE FRACTIONS IS ONE ARROW NOW" above.
-# Four strings are left in the bottom row and four in the top. The isolation step is named in the
-# LEGEND, as it had to be when the perfusion unit went: three freshly isolated cells do not say where
-# they came from.
+# The isolation step and the sort antigen are named in the LEGEND.
 #
 # THE BEADS ARE FLUORO GREEN (James, answer 21: "a fluoro green for the E-cadherin beads, chosen to
 # read clearly on the zone greys"). SSD_BEAD_COLOUR carried the beads AND the magnet's body before;
@@ -106,46 +104,38 @@ source("scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R")
 # file guards its run behind sys.nframe() and does not setwd(), so it can be sourced here.
 source("scripts/reports/spatial_sorting_design_schematic.R")
 
-# The page hugs the drawing, as every design schematic in this paper does: the ink runs x 1.80 to
-# 154.07 and y 3.55 to 72.50, measured with gs -sDEVICE=bbox on the rendered page.
-FIG5E_PAGE <- c(width = 156, height = 94)
-# How far the sorting row stands below where it stood in the 74 pt page. The height came from Figure
-# 5F moving down its share of the F-G gap and from the panel taking the white above it, which James
-# asked for on 28 December 2026 ("5f: move the letter F down a bit to give E more space"); the whole
-# of it is spent on the gap between the two rows, where the riser arrow now runs. Nothing in either
-# row is scaled: the sorting row's own geometry is the geometry it had, moved down as one piece.
-FIG5E_SORTING_DY <- 22
-# How far the MALDI row stands right of where it stood. James: "move that top row to the right a
-# little bit so the arrow going up is straight vertical". The riser leaves the sorting read-outs at
-# x 121 and has to end on the lipid read-outs above them, which were set at x 112; 9 pt is the
-# difference and the whole row moves by it, so the chain keeps its own spacing.
-FIG5E_MALDI_DX <- 9
+# 29 DECEMBER 2026. James: "shorten the arrow from Lipidomics to PP lipids; drop all bottom-left text;
+# replace 'lipids' with MALDI-MSI and add FISH below RNA, so the top row is as technical as the bottom".
+# The two words under the sorting row are therefore in the LEGEND only, and the sorting row stands 14 pt
+# closer to the MALDI row, which is what shortens the riser. The page is 74 pt tall instead of 94 and
+# nothing on it is scaled.
+FIG5E_PAGE <- c(width = 156, height = 74)
+# How far the sorting row stands below its position on the first 74 pt page of 28 December 2026.
+FIG5E_SORTING_DY <- 8
 FIG5E_TEXT_PT <- 7              # every label in the panel; the paper's floor
 FIG5E_RULE_PT <- .4             # slide rule and outline, and the MALDI chain's arrows
 FIG5E_HEAD_PT <- 3.99           # arrowhead side, from the head corners in FCGL_Fig4.ai
 FIG5E_CAP <- .716               # Arial capital height, as a share of the type size
 FIG5E_DESCENDER <- .212
 
-# The slide, laid on its side: the frosted label band at the left, the clear body to its right. The
-# proportions are the artwork's own - a 12.642 x 34.547 pt slide whose frosted band is 9.646 of the
-# 34.547, that is 27.9% of the length - at the length this page gives it.
-FIG5E_SLIDE <- c(left = 2 + FIG5E_MALDI_DX, top = 2, length = 42, thickness = 14)
+# The slide, laid on its side: the frosted label band at the left, the clear body to its right, in the
+# artwork's own proportions (12.642 x 34.547 pt, frosted band 27.9% of the length).
+FIG5E_SLIDE <- c(left = 3, top = 2, length = 38, thickness = 14)
 FIG5E_FROST_SHARE <- 9.646 / 34.547
 FIG5E_SLIDE_EDGE <- "#808c9b"
 FIG5E_SLIDE_FROST <- "#b0bac8"
 FIG5E_SLIDE_BODY <- "#d0d6df"
-# Three cores across and two down, female above male, which is the order Figure 5H and 5I read in
-# since their landscape rebuild. The artwork set them two across and three down with the male column
-# on the left; the grid turns with the slide and the order follows the rest of the figure.
-FIG5E_CORE_X <- c(21, 29, 37) + FIG5E_MALDI_DX
+# Three cores across and two down, female above male, the order the two image panels read in.
+FIG5E_CORE_X <- c(19.3, 27.3, 35.3)
 FIG5E_CORE_Y <- c(female = 6.3, male = 11.7)
 FIG5E_CORE_R <- 1.9
 
-# The MALDI chain: three arrows on one baseline, the two machines between them, and the read-outs.
-FIG5E_ARROWS <- data.frame(x = c(47, 72, 99.5) + FIG5E_MALDI_DX,
-  xend = c(57, 82, 109.5) + FIG5E_MALDI_DX, y = 9, yend = 9)
-FIG5E_STEPS <- data.frame(label = c("lipids", "RNA"), x = c(64.37, 90.82) + FIG5E_MALDI_DX,
-  baseline = 24, stringsAsFactors = FALSE)
+# The MALDI chain. From the slide's right edge (41) to the read-outs (121) there are 80 pt; the two
+# machines take 8.74 and 12.64, and the 58.62 left are three equal steps of 19.54, each an 11.54 pt
+# arrow with 4 pt either side of it.
+FIG5E_ARROWS <- data.frame(x = c(45, 73.28, 105.46), xend = c(56.54, 84.82, 117), y = 9, yend = 9)
+FIG5E_STEPS <- data.frame(label = c("MALDI-MSI", "RNA", "FISH"), x = c(64.91, 95.14, 95.14),
+  baseline = c(24, 24, 32), stringsAsFactors = FALSE)
 # PC lipids and PP lipids are the read-outs of BOTH chains since 28 December 2026: the sorting row
 # below ends on Lipidomics and RNA-seq, and a riser carries those up to these two words, which is
 # what makes the panel one experiment in two parts rather than two stacked cartoons. The x is the
@@ -158,10 +148,10 @@ FIG5E_READOUT_Y <- c(7, 15)
 # imager is the slide scanner Figure 5B's heading row already uses, the same drawing to the byte, so
 # it is used from there rather than copied into a second place.
 FIG5E_PICTURES <- data.frame(
-  step = c("lipids", "RNA"),
+  step = c("MALDI-MSI", "RNA"),
   file = c("data/artwork/instruments/fig4g_maldi_source.png",
     "data/RNA_FISH/gdx_csb177/artwork/slide_scanner.png"),
-  x = c(60, 84.5) + FIG5E_MALDI_DX, y = c(1.5, 2.5), width = c(8.74, 12.64),
+  x = c(60.54, 88.82), y = c(1.5, 2.5), width = c(8.74, 12.64),
   height = c(15.5, 13.5), stringsAsFactors = FALSE)
 
 # The sorting chain. Each stage has its own band so that a change to one does not push another off
@@ -169,15 +159,13 @@ FIG5E_PICTURES <- data.frame(
 FIG5E_SORTING <- list(
   # The isolation: Figure 4D's cluster of three cartoon hepatocytes, at 4D's own size and offsets.
   isolation = c(x = 3, y = 38 + FIG5E_SORTING_DY),
-  label_hepatocytes = c(x = 2, baseline = 69 + FIG5E_SORTING_DY),
   arrow1 = c(x = 31, y = 47 + FIG5E_SORTING_DY, xend = 41, yend = 47 + FIG5E_SORTING_DY),
   # The magnet step: the tube, the cells in it, the antibody on one bead-bound cell, and the magnet
-  # at the tube's right-hand wall. It writes one word, the antigen the sort is run on.
+  # at the tube's right-hand wall.
   tube = c(tube_left = 46, tube_right = 66, tube_top = 37 + FIG5E_SORTING_DY,
     tube_shoulder = 51.5 + FIG5E_SORTING_DY),
   magnet = c(magnet_x = 71.5, magnet_y = 50 + FIG5E_SORTING_DY, magnet_outer = 7,
     magnet_inner = 4, magnet_arm = 2.6),
-  label_antigen = c(x = 70, baseline = 69 + FIG5E_SORTING_DY),
   arrow2 = c(x = 81, y = 50 + FIG5E_SORTING_DY, xend = 91, yend = 50 + FIG5E_SORTING_DY),
   # The two fractions, stacked because this page is wide and shallow: pericentral above, periportal
   # below, the periportal one still carrying its beads.
@@ -194,7 +182,7 @@ FIG5E_SORTING <- list(
 FIG5E_READOUTS <- c("Lipidomics", "RNA-seq")
 # THE RISER, the second of the two single arrows James asked for: "then another single arrow going
 # from them to PC lipids and PP lipids above". It runs straight up the page from above Lipidomics to
-# below PP lipids, which is why the MALDI row moved right by FIG5E_MALDI_DX. Its x is inside both
+# below PP lipids. Its x is inside both
 # read-out blocks, and the two ends are asserted below to clear the type at either end.
 FIG5E_RISER <- c(x = 126.5, y = 49.5 + FIG5E_SORTING_DY - FIG5E_CAP * FIG5E_TEXT_PT - 2.5,
   yend = 15 + FIG5E_DESCENDER * FIG5E_TEXT_PT + 2.5)
@@ -333,23 +321,17 @@ fig5e_panel <- function(sections, cohort) {
       c(flow$y[i], flow$yend[i]), line = SSD_ARROW_PT, head = SSD_HEAD_PT, half = SSD_HALF_PT)),
     list(msp_page_arrow(c(riser[["x"]], riser[["x"]]), c(riser[["y"]], riser[["yend"]]),
       line = SSD_ARROW_PT, head = SSD_HEAD_PT, half = SSD_HALF_PT)),
-    list(msp_page_text("1\u02da hepatocytes", at$label_hepatocytes[["x"]],
-        at$label_hepatocytes[["baseline"]], size = type, hjust = 0),
-      msp_page_text("E-cadherin", at$label_antigen[["x"]], at$label_antigen[["baseline"]],
-        size = type, hjust = .5),
-      msp_page_text(FIG5E_READOUTS, at$readout[["x"]],
+    list(msp_page_text(FIG5E_READOUTS, at$readout[["x"]],
         c(at$readout[["baseline1"]], at$readout[["baseline2"]]), size = type, hjust = 0)))
 
   ## ---- what must still be true of the drawing --------------------------------
 
   # Every label, by the box its glyphs cover, in the order they are drawn.
   labels <- data.frame(
-    label = c(FIG5E_STEPS$label, readout, "1\u02da hepatocytes", "E-cadherin", FIG5E_READOUTS),
-    x = c(FIG5E_STEPS$x, rep(FIG5E_READOUT_X, 2L), at$label_hepatocytes[["x"]],
-      at$label_antigen[["x"]], rep(at$readout[["x"]], 2L)),
-    baseline = c(FIG5E_STEPS$baseline, FIG5E_READOUT_Y, at$label_hepatocytes[["baseline"]],
-      at$label_antigen[["baseline"]], at$readout[["baseline1"]], at$readout[["baseline2"]]),
-    hjust = c(.5, .5, 0, 0, 0, .5, 0, 0), stringsAsFactors = FALSE)
+    label = c(FIG5E_STEPS$label, readout, FIG5E_READOUTS),
+    x = c(FIG5E_STEPS$x, rep(FIG5E_READOUT_X, 2L), rep(at$readout[["x"]], 2L)),
+    baseline = c(FIG5E_STEPS$baseline, FIG5E_READOUT_Y, at$readout[["baseline1"]], at$readout[["baseline2"]]),
+    hjust = c(.5, .5, .5, 0, 0, 0, 0), stringsAsFactors = FALSE)
   labels$width <- vapply(labels$label, msp_width_pt, numeric(1L), size = type)
   labels$left <- labels$x - labels$hjust * labels$width
   labels$right <- labels$left + labels$width
@@ -375,11 +357,12 @@ fig5e_panel <- function(sections, cohort) {
     (cells$y[pairs[1L, ]] - cells$y[pairs[2L, ]])^2) >= 2 * FIG5E_TUBE_CELL_R
   # The two rows, by the ink each covers: the MALDI row ends where its words do, the sorting row
   # begins at the highest of its stages, and they must not touch.
-  maldi_bottom <- max(labels$bottom[1:4], slide_bottom, FIG5E_PICTURES$y + FIG5E_PICTURES$height)
+  maldi_bottom <- max(labels$bottom[1:5], slide_bottom, FIG5E_PICTURES$y + FIG5E_PICTURES$height)
   sorting_top <- min(isolation$y, tube[["tube_top"]], magnet$top, ab$top,
     fr[["pc_y"]] - fr[["radius"]] - SSD_FRACTION_BEAD_PT)
   stopifnot(
-    "Figure 5E is no longer two rows, one per assay" = maldi_bottom < sorting_top,
+    "Figure 5E is no longer two rows, one per assay" = maldi_bottom + 4 < sorting_top,
+    "The names of Figure 5E's two machines read as one word" = labels$left[3L] - labels$right[1L] > 3,
     "A label of Figure 5E runs past its page" =
       all(labels$left >= 1) && all(labels$right <= width - 1) &&
       all(labels$top >= 0) && all(labels$bottom <= height),
@@ -401,7 +384,7 @@ fig5e_panel <- function(sections, cohort) {
     # The machines: each stands between the arrow that ends before it and the arrow that starts after
     # it, hangs above the word that names it, and keeps its own file's shape.
     "A Figure 5E instrument picture is not on the step it belongs to" =
-      identical(FIG5E_PICTURES$step, FIG5E_STEPS$label),
+      identical(FIG5E_PICTURES$step, FIG5E_STEPS$label[1:2]),
     "A Figure 5E instrument picture runs off its page" =
       all(FIG5E_PICTURES$x >= 0 & FIG5E_PICTURES$x + FIG5E_PICTURES$width <= width &
         FIG5E_PICTURES$y >= 0 & FIG5E_PICTURES$y + FIG5E_PICTURES$height <= height),
@@ -409,7 +392,7 @@ fig5e_panel <- function(sections, cohort) {
       all(FIG5E_PICTURES$x > FIG5E_ARROWS$xend[-nrow(FIG5E_ARROWS)] &
         FIG5E_PICTURES$x + FIG5E_PICTURES$width < FIG5E_ARROWS$x[-1L]),
     "A Figure 5E instrument picture runs into the word that names it" =
-      all(FIG5E_PICTURES$y + FIG5E_PICTURES$height < FIG5E_STEPS$baseline - cap),
+      all(FIG5E_PICTURES$y + FIG5E_PICTURES$height < FIG5E_STEPS$baseline[1:2] - cap),
     "A Figure 5E instrument picture is drawn out of its own shape" =
       all(abs(FIG5E_PICTURES$width / FIG5E_PICTURES$height - vapply(FIG5E_PICTURES$file,
         function(f) {px <- dim(png::readPNG(f)); px[2L] / px[1L]}, numeric(1L))) < .005),
@@ -436,8 +419,8 @@ fig5e_panel <- function(sections, cohort) {
     "Figure 5E's riser does not run up the page" = riser[["yend"]] < riser[["y"]],
     "Figure 5E's riser does not stand inside both read-out blocks" =
       riser[["x"]] > max(FIG5E_READOUT_X, at$readout[["x"]]) &&
-      riser[["x"]] < min(FIG5E_READOUT_X + min(labels$width[3:4]),
-        at$readout[["x"]] + min(labels$width[7:8])),
+      riser[["x"]] < min(FIG5E_READOUT_X + min(labels$width[4:5]),
+        at$readout[["x"]] + min(labels$width[6:7])),
     "Figure 5E's riser runs into the type at either end" =
       riser[["y"]] < at$readout[["baseline1"]] - cap &&
       riser[["yend"]] > FIG5E_READOUT_Y[2L] + FIG5E_DESCENDER * type,
@@ -491,18 +474,11 @@ fig5e_panel <- function(sections, cohort) {
     # The magnet keeps its own near-black; it is not a bead.
     "The magnet of Figure 5E has been coloured like a bead" =
       SSD_MAGNET_COLOUR != SSD_BEAD_COLOUR && fig5e_luminance(SSD_MAGNET_COLOUR) < .1,
-    # No COUNT reaches the page: the n of either assay belongs in the legend. The one digit allowed
-    # is the "1" of "1<degree> hepatocytes", which is a word (primary, against immortalised) and not
-    # a number; it came back on 28 December 2026 with the dropped wild-type row.
-    "Figure 5E prints a number" =
-      !any(grepl("[0-9]", gsub("1\u02da", "", labels$label, fixed = TRUE))),
-    # The cuts of 28 December 2026 are held: four words in the MALDI row and four in the sorting row.
-    # A ninth is a step backwards and fails here.
-    "Figure 5E has grown words again" = nrow(labels) == 8L,
-    "Figure 5E no longer names E-cadherin as the sort antigen" =
-      any(grepl("E-cadherin", labels$label, fixed = TRUE)),
-    "Figure 5E no longer opens the sorting chain on primary hepatocytes" =
-      any(grepl("hepatocytes", labels$label, fixed = TRUE)),
+    # No count reaches the page: the n of either assay belongs in the legend.
+    "Figure 5E prints a number" = !any(grepl("[0-9]", labels$label)),
+    "Figure 5E has grown words again" = nrow(labels) == 7L,
+    "Figure 5E no longer names both assays of its top row" =
+      all(c("MALDI-MSI", "RNA", "FISH") %in% labels$label),
     "Figure 5E no longer reads out both lipidomics and RNA-seq" =
       all(FIG5E_READOUTS %in% labels$label),
     "Figure 5E has drawn the wild-type liver row again" =
