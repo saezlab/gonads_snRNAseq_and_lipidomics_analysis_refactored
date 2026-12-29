@@ -167,8 +167,8 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
           scaling = "0 to the section's 99.5th percentile", pixels = nrow(part), pixel_input = pixel_input))
     }))
   }
-  save(maldi_image_panel(pixels, sections, "5I"), "FigureS16A", 80, 95, list(display = image_limits("5I")))
-  save(maldi_image_panel(pixels, sections, "5J"), "FigureS16B", 80, 95, list(display = image_limits("5J")))
+  save(maldi_image_panel(pixels, sections, "5H"), "FigureS16A", 80, 95, list(display = image_limits("5H")))
+  save(maldi_image_panel(pixels, sections, "5I"), "FigureS16B", 80, 95, list(display = image_limits("5I")))
   save(maldi_zone_panel(pixels, sections), "maldi_whole_section_zones", 100, 62, list(zone_pixels = zone_counts))
   save(interaction$plot, "FigureS15D", 100, 58, list(points = interaction$points, stats = interaction$stats))
   save(maldi_scatter(expt2, label(nrow(expt2), "Experiment 2: one section per sex"), MALDI_FIG4$expt2_id), "maldi_whole_section_ions", 62, 62,

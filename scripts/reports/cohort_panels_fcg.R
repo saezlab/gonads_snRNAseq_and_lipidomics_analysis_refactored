@@ -148,7 +148,7 @@ fcg_composition_panel <- function(d) {
   # The gutter was opened from .078 to .105 of the axis and the panel's right limit from .105 to .145
   # on 28 December 2026, because an effect and an interval need three lines of 7 pt type where a bare
   # p needed one. Nothing else in the panel moved; the boxes simply read over a slightly wider axis.
-  brackets <- data.frame(zone = fcg_zone_labels, y = c(2, 1), yend = c(3, 4), x = edge + c(.022, .105))
+  brackets <- data.frame(zone = fcg_zone_labels, y = c(2, 1), yend = c(3, 4), x = edge + c(.022, .121))
   brackets$p <- tests$p_wilcox[match(brackets$zone, tests$zone)]
   at <- match(brackets$zone, tests$zone)
   brackets$label <- vapply(seq_len(nrow(brackets)), function(i) fcg_effect_label(tests[at[i], ]), "")
@@ -161,16 +161,18 @@ fcg_composition_panel <- function(d) {
   tick <- .006
   # ONE geom_text ROW PER LINE, not a multi-line string. With angle = -90 ggplot stacks the lines of a
   # string away from the anchor, so a three-line label grew leftwards over the boxes. Each line is
-  # therefore placed on its own, 0.023 of the axis (8 pt at this scale) further right than the one
-  # before, which keeps every line inside the gutter the bracket opens.
-  label_gap <- .023
+  # therefore placed on its own, 0.027 of the axis further right than the one before, and the first
+  # one clear of the bracket by its own descender: at 0.023 the lines touched each other and the
+  # brackets of the numbers ran over the rule (29 December 2026).
+  label_gap <- .027
+  label_clear <- .013
   label_rows <- dplyr::bind_rows(lapply(seq_len(nrow(brackets)), function(i) {
     lines <- strsplit(brackets$label[i], "\n", fixed = TRUE)[[1L]]
-    data.frame(zone = brackets$zone[i], x = brackets$x[i] + tick + (seq_along(lines) - 1L) * label_gap,
+    data.frame(zone = brackets$zone[i], x = brackets$x[i] + label_clear + (seq_along(lines) - 1L) * label_gap,
       y = (brackets$y[i] + brackets$yend[i]) / 2, label = lines)
   }))
   stopifnot("A Figure 5A effect label runs past the panel's right edge" =
-    max(label_rows$x) < edge + .145 - label_gap / 2,
+    max(label_rows$x) < edge + .160 - label_gap / 2,
     "A Figure 5A effect label runs into the periportal bracket" =
       max(label_rows$x[label_rows$zone == "Pericentral"]) <
         brackets$x[brackets$zone == "Periportal"] - label_gap / 2)
@@ -190,7 +192,7 @@ fcg_composition_panel <- function(d) {
     ggplot2::scale_y_discrete(labels = NULL) +
     ggplot2::scale_x_continuous(position = "top", breaks = seq(.3, .5, .05), labels = msp_sparse_labels(c(.3, .4, .5)),
       expand = ggplot2::expansion(mult = c(.04, .02))) +
-    ggplot2::coord_cartesian(xlim = c(min(points$proportion), edge + .145), clip = "off") +
+    ggplot2::coord_cartesian(xlim = c(min(points$proportion), edge + .160), clip = "off") +
     # The axis title is set as a plot title centred on the whole plot: centred on the plot area, as an axis
     # title is, its first line would run past the right edge.
     ggplot2::labs(x = NULL, y = NULL, title = "Proportion of all hepatocyte\nnuclei per mouse") + msp_theme(8.8) +

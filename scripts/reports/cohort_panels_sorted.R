@@ -190,7 +190,7 @@ sorted_lipid_zonation_panel <- function(path) {
     sorted_lipidome_zonation = inferred$sorted_zonation, sorted_lipidome_ledger = inferred$ledger), 95, 56)  # 95 + 68 mm, with S16G: the three share a row of Figure S16 (28 Dec 2026)
 }
 
-# Figures 5H and 5I, right-hand plot: the sorted-hepatocyte zonation of the panel's own two ions.
+# Figures 5J and 5K, beside the images of 5H and 5I: the sorted-hepatocyte zonation of the panel's own two ions.
 #
 # NEW ON 28 DECEMBER 2026 with the landscape rebuild of 5H and 5I ("Option C"). Each image panel now has a plot
 # beside it showing, for its two lipids, the per-mouse log2 PC / PP measured in magnetically sorted hepatocytes,
@@ -205,7 +205,7 @@ sorted_lipid_zonation_panel <- function(path) {
 # show. Its facet says so in words. Nothing is estimated, substituted or left blank without saying why.
 FIG5HI_ZONATION_FEATURES <- c("SM 40:1;O2" = "SM(18:1;O2/22:0)", "CerP 40:1;O2" = NA,
   "PI 36:2" = "PI(18:0_18:2)", "PI 40:6" = "PI(18:0_22:6)")
-FIG5HI_ZONATION_LIPIDS <- list(`5H` = c("SM 40:1;O2", "CerP 40:1;O2"), `5I` = c("PI 36:2", "PI 40:6"))
+FIG5HI_ZONATION_LIPIDS <- list(`5J` = c("SM 40:1;O2", "CerP 40:1;O2"), `5K` = c("PI 36:2", "PI 40:6"))
 # The four sex-by-zone groups, in the order they are drawn, with the colours of ZONATION_GONAD_COLORS_FULL in
 # scripts/config/plotting_themes.R - Figure 5A's four boxes and the four colours the MALDI FISH tiles beside
 # this plot are drawn in, so Figure 5 reads off one key. James, 28 December 2026: "replace the male and female
@@ -221,7 +221,7 @@ fig5hi_zonation_values <- function(path) {
   profiles <- sorted_fraction_profiles(path, "neg", "Normalized_TIC/Normalized-TIC_curated_TIC.txt",
     experiment = SORTED_LIPID_EXPERIMENT)
   features <- FIG5HI_ZONATION_FEATURES[!is.na(FIG5HI_ZONATION_FEATURES)]
-  stopifnot("A Figure 5H/5I lipid is not in the sorted negative-ion feature set" =
+  stopifnot("A Figure 5J/5K lipid is not in the sorted negative-ion feature set" =
     all(features %in% rownames(profiles$values)))
   samples <- profiles$samples
   long <- dplyr::bind_rows(lapply(names(features), function(lipid) {
@@ -263,8 +263,8 @@ fig5hi_zonation_check <- function(stats, published = SORTED_MALDI_PUBLISHED_SPEC
   if (!file.exists(published)) return(invisible(NULL))
   table <- utils::read.csv(published)
   at <- match(stats$feature, table$sorted_feature)
-  stopifnot("A Figure 5H/5I lipid is missing from the published S16F species table" = !anyNA(at))
-  stopifnot("A Figure 5H/5I sorted mean does not match the published S16F value" =
+  stopifnot("A Figure 5J/5K lipid is missing from the published S16F species table" = !anyNA(at))
+  stopifnot("A Figure 5J/5K sorted mean does not match the published S16F value" =
     max(abs(stats$female_mean_log2_PC_vs_PP - table$sorted_female_log2_PC_PP[at]),
         abs(stats$male_mean_log2_PC_vs_PP - table$sorted_male_log2_PC_PP[at])) < 1e-8)
   invisible(NULL)
@@ -276,7 +276,7 @@ fig5hi_zonation_panel <- function(path, panel) {
   # gets no facet: the facet it had until 28 December 2026 said "not detected in sorted hepatocytes" in words,
   # which cost half of a plot that is now a third as wide, so the statement moved to the legend instead.
   lipids <- intersect(FIG5HI_ZONATION_LIPIDS[[panel]], unique(found$long$lipid))
-  stopifnot("No Figure 5H/5I lipid of this panel is in the sorted lipidome" = length(lipids) > 0L)
+  stopifnot("No Figure 5J/5K lipid of this panel is in the sorted lipidome" = length(lipids) > 0L)
   points <- found$long[found$long$lipid %in% lipids, , drop = FALSE]
   points$lipid <- factor(points$lipid, levels = lipids)
   points$group <- factor(points$group, levels = names(FIG5HI_ZONATION_GROUPS))
@@ -291,9 +291,9 @@ fig5hi_zonation_panel <- function(path, panel) {
   # The data must still fit the page the panel is placed at: a point outside the limits would be clipped away
   # rather than printed, and the panel is drawn to a fixed artboard rectangle.
   limits <- c(span[1L] - .08 * diff(span), span[2L] + .34 * diff(span))
-  stopifnot("A point of the Figure 5H/5I zonation plot is off its axis" =
+  stopifnot("A point of the Figure 5J/5K zonation plot is off its axis" =
     all(points$log2_area > limits[1L] & points$log2_area < limits[2L]),
-    "The sex x zone p of the Figure 5H/5I zonation plot is off its axis" = all(labels$y < limits[2L]))
+    "The sex x zone p of the Figure 5J/5K zonation plot is off its axis" = all(labels$y < limits[2L]))
   palette <- get_color_palette("zonation_gonad", alternative = TRUE)
   colours <- stats::setNames(unname(palette[FIG5HI_ZONATION_GROUPS]), names(FIG5HI_ZONATION_GROUPS))
   # The colour key IS the x axis: four coloured words, not a legend box.
@@ -317,7 +317,10 @@ fig5hi_zonation_panel <- function(path, panel) {
       size = 7, size.unit = "pt", family = manuscript_panel_font) +
     ggplot2::facet_wrap(~lipid, ncol = 1L, scales = "free_y") +
     ggplot2::scale_x_discrete(labels = key) +
-    ggplot2::scale_y_continuous(labels = minus) +
+    # Two stacked facets are half as tall, so the default 5% of headroom is less than half a line of
+    # 7 pt type and the panel edge cut the top off the p value of 5K.
+    ggplot2::scale_y_continuous(labels = minus,
+      expand = ggplot2::expansion(mult = c(.05, if (length(lipids) > 1L) .16 else .05))) +
     ggplot2::scale_colour_manual(values = colours) +
     ggplot2::labs(x = NULL, y = "Abundance in sorted<br>hepatocytes (log2, TIC)") + theme
   message(sprintf("Figure %s zonation plot: %s sex x zone p = %.3g (exact %.3g)", panel, stats$lipid,
@@ -398,7 +401,7 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
       "The S16E source tables also keep the lipidome-wide fits on sample-median-centred log2 raw areas, independently in each ion mode; these describe relative abundance.",
       "The S16D RNA benchmark uses the executed TFN29 paired contrast.",
       "S16F compares, ion by ion, the sex x zone interaction (female minus male log2 PC / PP) in the sorted fractions (TIC-normalised, both ion modes, tested as in S16E) with the Workflow 24 MALDI-MSI ion tables (Experiment 4 interaction test, FISH zones; Experiment 2 sign check), matching sorted species to MALDI ions by m/z ([M-H]- primary; [M+Cl]- or [M-CH3]- tentative).",
-      "5J and 5K plot, for each mouse, the negative-ion TIC-normalised log2 PC / PP of the two ions imaged in Figure 5H and in Figure 5I, split by sex, computed exactly as S16E computes it; CerP 40:1;O2 has no sorted measurement because the sorted lipidome contains no ceramide-phosphate species, and its facet says so.",
+      "5J and 5K plot, for each mouse, the negative-ion TIC-normalised log2 PC / PP of the two ions imaged in Figure 5H and in Figure 5I, split by sex, computed exactly as S16E computes it; CerP 40:1;O2 has no sorted measurement because the sorted lipidome contains no ceramide-phosphate species, which the legend states.",
       "5F asks whether the two spatial assays agree about zonation itself, over the same 126 sorted-to-MALDI matches as S16F: one point per matched ion, the mean of the two sexes' log2 PC / PP in each assay, with the female and the male correlations printed beside the overall one.",
       "S16G sets the bulk FCG liver sex bias, the sorted-hepatocyte sex bias and zonation, and the MALDI-MSI Experiment 4 sex bias and zonation against one another, species by species, over the 97 sorted-to-MALDI matches of S16F that also have a bulk FCG measurement; the sorted cohort is the bridge because it shares names with the bulk lipidome and masses with MALDI.",
       "6I draws one curve for each gonadal sex and zone: the mean relative abundance of the chain-resolved sphingolipids of each N-acyl chain length (sample-median-centred log2 raw areas, both ion modes, one mean per mouse and fraction), with the median male-minus-female limma t of every length kept as a source table. It tests the mean of each chain length per mouse for sex inside each zone, zonation inside each sex and their interaction."))
