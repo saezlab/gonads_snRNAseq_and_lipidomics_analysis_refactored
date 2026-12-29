@@ -110,17 +110,16 @@ supporting analysis with no panel.
 
 **Join.** The 32 KO mice (lipid `mouse_id` `Cyp-N`) are the CSB327 tubes
 `csb327-N`. `data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv` maps each
-tube to both facility names. Join through the key, never by replicate number.
-The `.tsv` columns (`Male_KO_REP3_2`, `REP4`…`REP8`) and the facility `ID` /
-`Full_dataset_V1.csv` names (`Male_KO_rep4`…`rep9`) disagree for male hetKO.
-`wp1_pairing_key()` checks the key against the facility metadata. It also checks
-that replicate numbers rise with tube order within each condition.
+tube to its protein column, which carries the lipidomics sample name
+(`Intensity_Cyp-11_M-KO`), and records the facility's original names.
+`wp1_pairing_key()` checks the key against the metadata. It also checks that each
+facility REP number is the tube's four-tube block, with `REP3_2` as tube 11.
 
 **Protein.** The facility filter (at least 2 razor peptides; quantified in at least
 75% of one condition's replicates) keeps 8,349 of 8,999 proteins.
 `limma::normalizeQuantiles` on log2 intensities, zeros as missing, reproduces
 the facility's normalised values exactly. So the covariate is the Figure 4I
-value. CYP2C38 is undetected in csb327-16, -28 and -32, all male hetKO.
+value. CYP2C38 is undetected in Cyp-16, -28 and -32, all male hetKO.
 
 **Protein level across groups** (`wp1_pairing_levels()`). Four group summaries
 and four comparisons on CYP2C38 alone, by Welch t-test and Wilcoxon rank-sum
@@ -220,8 +219,11 @@ and nothing passes the animal-level null.
   these lipids.
 
 **Vulnerabilities.**
-- The order within a condition rests on the facility's statement that samples
-  were measured and numbered in sheet order. The data cannot check it.
+- The facility gave tubes 11 and 12 the same name. Which is which was assigned from
+  the paired lipidomics (data README), so that pair is not independent evidence of
+  a protein-lipid link.
+- Cyp-11's CYP2C38 lies within the male WT range; its hetKO genotype rests on the
+  CSB327 sheet.
 - The male CYP2C38 range is narrow (about 1.5 log2) and three male values are
   censored.
 - Heterozygous knockout.

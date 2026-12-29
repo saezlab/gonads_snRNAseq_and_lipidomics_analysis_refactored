@@ -892,8 +892,8 @@ cyp_df <- cyp %>%
   pivot_longer(everything(), names_to = "sample", values_to = "intensity") %>%
   filter(!is.na(intensity)) %>%
   mutate(
-    sex      = sub("^norm_Intensity_(Female|Male)_.*", "\\1", sample),
-    genotype = sub("^norm_Intensity_(Female|Male)_(KO|WT)_.*", "\\2", sample)
+    sex      = ifelse(grepl("_F-", sample), "Female", "Male"),
+    genotype = ifelse(grepl("-KO$", sample), "KO", "WT")
   ) %>%
   mutate(norm_expr = intensity / max(intensity)) %>% # one max across both sexes
   mutate(

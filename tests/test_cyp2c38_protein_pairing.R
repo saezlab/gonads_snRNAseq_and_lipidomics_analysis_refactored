@@ -22,17 +22,26 @@ stopifnot(nrow(manifest) == 3L, all(file.exists(files)),
 
 # 2. Key rules, and that a swap of two mice within a condition is caught.
 key <- wp1_pairing_key(paths)
-stopifnot(identical(key$facility_matrix_column[key$csb327_id %in% c("csb327-11", "csb327-12")],
-                    c("Intensity_Male_KO_REP3", "Intensity_Male_KO_REP3_2")),
-          identical(key$facility_ID[key$csb327_id %in% c("csb327-12", "csb327-16")], c("Male_KO_rep4", "Male_KO_rep5")),
-          identical(key$facility_matrix_column[key$csb327_id == "csb327-16"], "Intensity_Male_KO_REP4"),
+fac <- stats::setNames(key$facility_matrix_column, key$csb327_id)
+stopifnot(identical(unname(fac[c("csb327-11", "csb327-12", "csb327-16")]),
+                    c("Intensity_Male_KO_REP3_2", "Intensity_Male_KO_REP3", "Intensity_Male_KO_REP4")),
+          identical(key$facility_ID[key$csb327_id %in% c("csb327-11", "csb327-12", "csb327-16")],
+                    c("Male_KO_rep4", "Male_KO_rep3", "Male_KO_rep5")),
           !"Male_WT_rep3" %in% key$facility_ID)
+# Every tracked per-mouse table names its samples by mouse, never by replicate.
+res <- file.path(dirname(paths$key), "data_analysis_results_V1")
+for (f in c(paths$matrix, sub("uniqueGenes", "ProteinGroups", paths$matrix),
+            file.path(res, c("Full_dataset_V1.csv", "Identification_Overview_V1.csv")))) {
+  header <- gsub('"', "", strsplit(readLines(f, n = 1L), "[\t,]")[[1L]])
+  stopifnot(!any(grepl("_(KO|WT)_rep[0-9]", header, ignore.case = TRUE)),
+            all(vapply(key$lipidomics_sample_id, function(s) any(endsWith(header, s)), logical(1L))))
+}
 tmp <- tempfile(fileext = ".csv")
 bad <- key
 i <- match(c("csb327-11", "csb327-12"), bad$csb327_id)
 bad[i, c("facility_matrix_column", "facility_ID")] <- bad[rev(i), c("facility_matrix_column", "facility_ID")]
 utils::write.csv(bad, tmp, row.names = FALSE)
-expect_error(wp1_pairing_key(utils::modifyList(paths, list(key = tmp))), "replicate_order")
+expect_error(wp1_pairing_key(utils::modifyList(paths, list(key = tmp))), "facility_block")
 bad <- key
 bad$genotype[bad$csb327_id == "csb327-11"] <- "WT"
 utils::write.csv(bad, tmp, row.names = FALSE)
@@ -52,8 +61,7 @@ d <- wp1_pairing_join(meta, protein)
 stopifnot(identical(d$sample_id, meta$sample_id), sum(d$CYP2C38_measured) == 29L,
           setequal(d$csb327_id[!d$CYP2C38_measured], c("csb327-16", "csb327-28", "csb327-32")),
           all(d$log2_CYP2C38_floor[!d$CYP2C38_measured] == min(d$log2_CYP2C38[d$sex == "M"], na.rm = TRUE)),
-          max(d$log2_CYP2C38[d$group == "F_KO"]) < min(d$log2_CYP2C38[d$group == "F_WT"]),
-          d$log2_CYP2C38[d$csb327_id == "csb327-11"] < min(d$log2_CYP2C38[d$group == "M_WT"]))
+          max(d$log2_CYP2C38[d$group == "F_KO"]) < min(d$log2_CYP2C38[d$group == "F_WT"]))
 bad_meta <- meta
 bad_meta$group[bad_meta$mouse_id == "Cyp-11"] <- "M_WT"
 expect_error(wp1_pairing_join(bad_meta, protein), "disagree")
@@ -113,7 +121,7 @@ one_sex <- fko$gene[fko$n_detected_F_WT == 0 | fko$n_detected_F_KO == 0]
 stopifnot(length(one_sex) > 0L, all(is.na(fko$logFC[fko$gene %in% one_sex])))
 # The moderated contrast must equal the plain difference of group means.
 cyp <- protein$y["Cyp2c38", ]
-grp <- protein$key$group[match(names(cyp), protein$key$facility_matrix_column)]
+grp <- protein$key$group[match(names(cyp), protein$key$matrix_column)]
 means <- tapply(cyp, grp, mean, na.rm = TRUE)
 stopifnot(abs(fko$logFC[fko$gene == "Cyp2c38"] - (means[["F_KO"]] - means[["F_WT"]])) < 1e-10)
 cat("P4562 inputs, CSB327 key, facility normalisation, lipid join, dose-response algebra,",

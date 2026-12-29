@@ -54,13 +54,13 @@ assay_scaled_box <- function(points, tests, colours, axis_title, width, height, 
 
 assay_ko_proteomics_panel <- function(path, stats_path) {
   dataset <- cohort_csv(path)
-  intensities <- grep("^norm_Intensity_(Female|Male)_(KO|WT)_", names(dataset), value = TRUE)
+  intensities <- grep("^norm_Intensity_Cyp-[0-9]+_[FM]-(KO|Ctrl)$", names(dataset), value = TRUE)
   cyp <- dataset[dataset$Gene == "Cyp2c38" & !is.na(dataset$Gene), intensities, drop = FALSE]
   stopifnot(nrow(cyp) == 1L, length(intensities) > 0L)
   points <- data.frame(sample = sub("^norm_Intensity_", "", intensities),
-    facet = factor(sub("^norm_Intensity_(Female|Male)_.*$", "\\1", intensities), levels = c("Female", "Male")),
-    group = factor(sub("^norm_Intensity_(Female|Male)_(KO|WT)_.*$", "\\2", intensities),
-      levels = c("WT", "KO"), labels = c("+/+", "+/−")),
+    facet = factor(sub("^.*_([FM])-(KO|Ctrl)$", "\\1", intensities), levels = c("F", "M"), labels = c("Female", "Male")),
+    group = factor(sub("^.*_([FM])-(KO|Ctrl)$", "\\2", intensities),
+      levels = c("Ctrl", "KO"), labels = c("+/+", "+/−")),
     intensity = as.numeric(cyp[1L, ]))
   points$measured <- !is.na(points$intensity)
   measured <- points$intensity[points$measured]

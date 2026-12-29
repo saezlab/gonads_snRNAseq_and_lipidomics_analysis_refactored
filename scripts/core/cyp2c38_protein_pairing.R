@@ -4,7 +4,9 @@
 #
 # The 32 CSB327 mice were measured once by the proteomics facility (P4562) and
 # once by lipidomics. data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv
-# joins the two by CSB327 tube number (lipid mouse_id Cyp-N = csb327-N).
+# joins the two by CSB327 tube number (lipid mouse_id Cyp-N = csb327-N). Protein
+# columns carry the lipidomics sample name; the facility's own names are kept in
+# the key only.
 
 wp1_pairing_paths <- function() {
   root <- "data/proteomics/cyp2c38ko"
@@ -18,16 +20,18 @@ wp1_pairing_paths <- function() {
 wp1_pairing_key <- function(paths = wp1_pairing_paths()) {
   key <- utils::read.csv(paths$key, check.names = FALSE, stringsAsFactors = FALSE)
   meta <- utils::read.csv(paths$metadata, check.names = FALSE, stringsAsFactors = FALSE)
-  i <- match(key$facility_matrix_column, meta$col.name)
+  i <- match(key$matrix_column, meta$col.name)
   checks <- c(
     rows = nrow(key) == 32L && nrow(meta) == 32L,
     unique = !anyDuplicated(key$mouse_id) && !anyDuplicated(key$csb327_id) &&
-      !anyDuplicated(key$facility_matrix_column) && !anyDuplicated(key$facility_ID),
+      !anyDuplicated(key$matrix_column) && !anyDuplicated(key$facility_matrix_column) &&
+      !anyDuplicated(key$facility_ID),
     tubes = identical(sort(as.integer(key$tube)), 1:32) &&
       identical(key$mouse_id, paste0("Cyp-", key$tube)) &&
       identical(key$csb327_id, paste0("csb327-", key$tube)),
-    facility_columns = !anyNA(i) && setequal(key$facility_matrix_column, meta$col.name),
-    facility_ID = identical(key$facility_ID, meta$ID[i]),
+    matrix_columns = !anyNA(i) && setequal(key$matrix_column, meta$col.name) &&
+      identical(key$matrix_column, paste0("Intensity_", key$lipidomics_sample_id)),
+    sample_ID = identical(key$lipidomics_sample_id, meta$ID[i]),
     facility_condition = identical(key$facility_condition, meta$condition[i]) &&
       identical(key$facility_condition,
                 paste0(ifelse(key$sex == "F", "Female", "Male"), "_", key$genotype)),
@@ -36,13 +40,13 @@ wp1_pairing_key <- function(paths = wp1_pairing_paths()) {
     lipid_id = identical(key$lipidomics_sample_id, paste0(key$mouse_id, "_", key$sheet_group)),
     counts = identical(as.integer(table(factor(key$group, levels = wp1_group_levels()))),
                        c(8L, 8L, 7L, 9L)))
-  # The facility numbered replicates in sheet order within each condition.
-  rep_order <- vapply(split(key, key$facility_condition), function(k) {
-    k <- k[order(k$tube), , drop = FALSE]
-    r <- as.integer(sub("^.*_rep", "", k$facility_ID))
-    all(diff(r) > 0)
-  }, logical(1L))
-  checks["replicate_order"] <- all(rep_order)
+  # The facility's REP number is the four-tube block of the CSB327 sheet. Block 3
+  # is the only block with two male hetKO tubes, so its two names are REP3 and
+  # REP3_2; the paired lipidomics assigns REP3_2 to tube 11 (data README).
+  block <- (as.integer(key$tube) - 1L) %/% 4L + 1L
+  checks["facility_block"] <- identical(
+    key$facility_matrix_column,
+    paste0("Intensity_", key$facility_condition, "_REP", block, ifelse(key$tube == 11L, "_2", "")))
   if (!all(checks)) stop("CSB327 key checks failed: ", paste(names(checks)[!checks], collapse = ", "))
   key
 }
@@ -56,11 +60,11 @@ wp1_pairing_key <- function(paths = wp1_pairing_paths()) {
 wp1_pairing_protein <- function(paths = wp1_pairing_paths(), key = wp1_pairing_key(paths)) {
   m <- utils::read.delim(paths$matrix, check.names = FALSE, stringsAsFactors = FALSE)
   columns <- grep("^Intensity_", names(m), value = TRUE)
-  stopifnot(setequal(columns, key$facility_matrix_column), "Razor.Peptides" %in% names(m))
+  stopifnot(setequal(columns, key$matrix_column), "Razor.Peptides" %in% names(m))
   x <- as.matrix(m[, columns, drop = FALSE])
   storage.mode(x) <- "double"
   x[!is.finite(x) | x <= 0] <- NA_real_
-  condition <- key$facility_condition[match(columns, key$facility_matrix_column)]
+  condition <- key$facility_condition[match(columns, key$matrix_column)]
   quantified <- vapply(split(seq_along(columns), condition),
                        function(j) rowMeans(!is.na(x[, j, drop = FALSE])), numeric(nrow(x)))
   keep <- m$Razor.Peptides >= 2 & apply(quantified, 1L, max) >= 0.75
@@ -82,12 +86,11 @@ wp1_pairing_join <- function(meta, protein) {
       !identical(key$sex, meta$sex) || !identical(key$genotype, meta$genotype)) {
     stop("Lipidomics mice and the CSB327 proteomics key disagree.")
   }
-  cyp <- unname(protein$y["Cyp2c38", key$facility_matrix_column])
+  cyp <- unname(protein$y["Cyp2c38", key$matrix_column])
   d <- data.frame(sample_id = meta$sample_id, mouse_id = meta$mouse_id,
                   csb327_id = key$csb327_id, mouse_label = key$mouse_label,
                   sex = meta$sex, genotype = meta$genotype, group = meta$group,
-                  facility_matrix_column = key$facility_matrix_column,
-                  facility_ID = key$facility_ID,
+                  matrix_column = key$matrix_column,
                   log2_CYP2C38 = cyp, CYP2C38_measured = is.finite(cyp),
                   stringsAsFactors = FALSE)
   missing <- d$group[!d$CYP2C38_measured]
@@ -168,7 +171,7 @@ wp1_pairing_panel <- function() {
 #' BH FDR is over the panel, within each contrast.
 wp1_pairing_compensation <- function(protein, panel = wp1_pairing_panel()) {
   y <- protein$y
-  key <- protein$key[match(colnames(y), protein$key$facility_matrix_column), , drop = FALSE]
+  key <- protein$key[match(colnames(y), protein$key$matrix_column), , drop = FALSE]
   if (anyNA(key$group)) stop("Protein columns and the CSB327 key disagree.")
   design <- stats::model.matrix(~ 0 + factor(key$group, levels = wp1_group_levels()))
   colnames(design) <- wp1_group_levels()
@@ -455,7 +458,7 @@ wp1_pairing_readme <- function(out, d, protein, ulm, concordance, score_cor, dis
     "",
     "## Files",
     "",
-    "- `sample_pairing_manifest.csv`: one row per mouse with CSB327 ID, facility column, log2 CYP2C38, left-censoring floor value and primary precision weight.",
+    "- `sample_pairing_manifest.csv`: one row per mouse with CSB327 ID, protein matrix column, log2 CYP2C38, left-censoring floor value and primary precision weight.",
     "- `CYP2C38_protein_levels_by_group.csv`, `CYP2C38_cross_sex_contrasts.csv`: group levels and the four cross-sex comparisons.",
     "- `arachidonate_pathway_compensation.csv`: the enzyme panel, hetKO effect per sex and the wild-type sex difference.",
     "- `dose_response_primary_all.csv`, `dose_response_sensitivities_all.csv`: per-lipid slopes (genotype-adjusted, undetected at the male floor with all 32, unweighted).",

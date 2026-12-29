@@ -30,9 +30,8 @@
 #     knockout cohort rather than a dedicated sex experiment. It is a replication attempt and
 #     is reported whichever way it comes out.
 #
-# THE JOIN. data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv is the only safe join:
-# `Male_KO_REP4` in the matrix and `Male_KO_rep4` in the facility metadata are DIFFERENT MICE
-# (see that folder's README). The facility filter and quantile normalisation are reused
+# THE JOIN. Protein columns carry the mouse's lipidomics sample name;
+# data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv holds sex and genotype. The facility filter and quantile normalisation are reused
 # unchanged from scripts/core/cyp2c38_protein_pairing.R, which reproduces the delivered values.
 #
 # Usage
@@ -101,8 +100,8 @@ wt <- key[key$genotype == "WT", , drop = FALSE]
 stopifnot("the P4562 wild-type arm is no longer 8 female and 7 male control mice" =
             nrow(wt) == 15L && sum(wt$sex == "F") == 8L && sum(wt$sex == "M") == 7L,
           "a wild-type column of the P4562 key is missing from the normalised matrix" =
-            all(wt$facility_matrix_column %in% colnames(p4$y)))
-y <- p4$y[, wt$facility_matrix_column, drop = FALSE]
+            all(wt$matrix_column %in% colnames(p4$y)))
+y <- p4$y[, wt$matrix_column, drop = FALSE]
 sex <- factor(wt$sex, levels = c("F", "M"))
 
 # The facility's 75% rule again, now inside the WT arm: a protein is fitted if it is

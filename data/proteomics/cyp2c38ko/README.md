@@ -7,47 +7,52 @@ earlier male-versus-female TMT proteomics in `data/proteomics/`.
 
 | File | What it is |
 |---|---|
-| `P4562_QuantUMS_PGlevel1_filtered_report_uniqueGenes_maxLFQ_matrix.tsv` | Facility gene-level maxLFQ matrix, 8,999 proteins x 32 mice. Byte-identical. |
-| `P4562_metadata.csv` | Facility sample metadata (`metadata.csv` in the delivery). Byte-identical. |
-| `P4562_sample_key_csb327.csv` | One row per mouse: CSB327 ID, mouse label, sex, genotype, both facility names, lipidomics sample ID. |
-| `P4562_input_manifest.csv` | Bytes and SHA256 of the three files, with their origin. |
+| `P4562_QuantUMS_PGlevel1_filtered_report_uniqueGenes_maxLFQ_matrix.tsv` | Gene-level maxLFQ matrix, 8,999 proteins x 32 mice. |
+| `P4562_metadata.csv` | One row per matrix column: condition, file and sample ID. |
+| `P4562_sample_key_csb327.csv` | One row per mouse: CSB327 ID, mouse label, sex, genotype, sample name in both assays, and the facility's original names. |
+| `P4562_input_manifest.csv` | Bytes and SHA256 of the three files, and of the facility originals. |
 
 Workflow 11 reads these files (phase 4, protein-lipid pairing). Run
 `Rscript tests/test_cyp2c38_protein_pairing.R` to verify bytes and key rules.
 
-## How the facility named the samples
+## Sample names
 
-The samples were measured in the order of the CSB327 sheet. Within each
-condition, replicate numbers follow tube order. The sheet has **9 male hetKO and
-7 male WT**, not 8 and 8. Tube 11 (mouse 27) is male hetKO in every CSB327
-record, which breaks the sheet's repeating four-tube pattern.
+Every table here names a sample by its mouse, with the same name as the lipidomics:
+`Cyp-11_M-KO` is CSB327 tube 11, male, hetKO. Protein columns are
+`Intensity_Cyp-11_M-KO`. Only the names were changed; the values are the facility's.
 
-The facility used two numbering schemes, and they disagree for male hetKO:
+The facility's names are kept in the key (`facility_matrix_column`, `facility_ID`).
+Its REP number is the four-tube block of the CSB327 sheet. The sheet has 9 male
+hetKO and 7 male WT: block 3 holds two male hetKO (tubes 11 and 12) and no male WT,
+so there is no `Male_WT_REP3`, and the two block 3 names are `Male_KO_REP3` and
+`Male_KO_REP3_2`.
 
-| Mouse | `.tsv` column | `metadata.csv` `ID` and `Full_dataset_V1.csv` |
+| Mouse | Facility `.tsv` column | Facility ID |
 |---|---|---|
-| csb327-11 | `Intensity_Male_KO_REP3` | `Male_KO_rep3` |
-| csb327-12 | `Intensity_Male_KO_REP3_2` | `Male_KO_rep4` |
-| csb327-16 | `Intensity_Male_KO_REP4` | `Male_KO_rep5` |
-| … | … | … |
-| csb327-32 | `Intensity_Male_KO_REP8` | `Male_KO_rep9` |
+| Cyp-11 | `Intensity_Male_KO_REP3_2` | `Male_KO_rep4` |
+| Cyp-12 | `Intensity_Male_KO_REP3` | `Male_KO_rep3` |
 
-So `Male_KO_REP4` and `Male_KO_rep4` are **different mice**. Male WT keeps the
-same numbers in both schemes and has no replicate 3. Join through the key,
-never by replicate number.
+Those two names do not say which tube is which. They were assigned from the data:
 
-## Checks made when the key was built (2026-12-09)
+- PLIN2 protein tracks the triglyceride fraction of the same mouse. Within male
+  hetKO the permutation p is 0.0005 with this assignment and 0.051 with the reverse.
+- A protein-to-lipid model trained on the other mice picks the right partner in up
+  to 95 of 98 pairs of known identity, and favours this assignment in all six
+  settings tried.
+- Cyp-11 is recorded with belly wounds. `REP3_2` has the highest acute-phase
+  proteins (ORM1, ORM2, HP, SAA1) of the nine male hetKO.
+
+## Checks
 
 - All 32 tubes used once. Every facility column's sex and genotype match the
   CSB327 sheet.
 - Sex: a score from female-biased (Cyp2b9, Fmo3, Cyp2a4, Cyp3a44, Cyp2b13,
   Sult2a8) minus male-biased (Cyp7b1, Cyp4a12a, Slco1a1, Cyp2d9, Hsd3b5) proteins
   is positive in all 16 female and negative in all 16 male columns.
-- Genotype: in females, every hetKO has less CYP2C38 than every WT. Tube 11 sits
-  at the male hetKO level, below every male WT.
-- The order within a condition cannot be checked from the data. It rests on the
-  facility's statement that samples were measured and numbered in sheet order.
-  The original column numbers also equal the four-tube block of each tube.
+- Genotype: in females, every hetKO has less CYP2C38 than every WT. Male ranges
+  overlap: Cyp-11 (19.70 log2) lies within male WT (19.59 to 20.34), so the
+  protein alone does not separate the genotypes. Genotypes follow the lipidomics
+  sample sheet (`cyp2c38ko_liver_20260609_samples.csv`).
 
 ## Normalisation
 
@@ -55,8 +60,8 @@ The facility filter (at least 2 razor peptides; quantified in at least 75% of
 replicates of at least one condition) keeps 8,349 proteins.
 `limma::normalizeQuantiles` on their log2 intensities, zeros as missing,
 reproduces the facility's normalised values exactly. So CYP2C38 per mouse equals
-the values plotted in Figure 4I. CYP2C38 is undetected in csb327-16, csb327-28 and
-csb327-32 (all male hetKO).
+the values plotted in Figure 4I. CYP2C38 is undetected in Cyp-16, Cyp-28 and
+Cyp-32 (all male hetKO).
 
 ## Facility analysis results (added 12 December 2026)
 

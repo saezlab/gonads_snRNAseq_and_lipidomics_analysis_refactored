@@ -40,7 +40,7 @@ reproduces.
 | path | what |
 |---|---|
 | `data/proteomics/cyp2c38ko/P4562_QuantUMS_PGlevel1_filtered_report_uniqueGenes_maxLFQ_matrix.tsv` | facility gene-level maxLFQ, 8,999 proteins x 32 mice |
-| `data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv` | the join; **never join by replicate number** (`Male_KO_REP4` and `Male_KO_rep4` are different mice) |
+| `data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv` | sex, genotype and matrix column of each mouse |
 | `results/current/02_.../pseudobulk/proteomics_differential_results.csv` | P3225 limma fit, 6,724 proteins, male - female |
 | `results/current/03_.../enzyme_panel/source_data/enzyme_sex_bias_by_group_background.csv` | the RNA 2x2 background, 13,827 genes, 89 panel enzymes |
 | `results/current/03_.../enzyme_panel/source_data/enzyme_sex_bias_by_group.csv` | the 89 enzymes with their substrate group |
