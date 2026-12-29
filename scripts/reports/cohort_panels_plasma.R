@@ -612,7 +612,7 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
       matched_beyene_measures = sum(matched$n_beyene), matched_fcg_features = sum(matched$n_fcg_features)))
     result$panels[["S2D"]] <- msp_panel(plot, c(list(points = rbind(sex$points, meno$points),
       statistics = rbind(sex$statistics, meno$statistics)), classes$data,
-      list(fcg_roster = fcg$roster, match_audit = audit)), 101, 134)
+      list(fcg_roster = fcg$roster, match_audit = audit)), 101, 111)
   }
   result
 }

@@ -1,4 +1,4 @@
-# Figures S2B and S2C: the gonadal sex difference below the lipid class.
+# Figures S2B, S2C and S2F: the gonadal sex difference below the lipid class.
 #
 # Figure 1D and Figure 1J read the lipidome one class at a time. Beyene et al. (PLoS Biol 2020)
 # read human plasma below the class, by ether linkage and by chain structure, and these two panels
@@ -28,6 +28,9 @@
 #        the human estimates are adjusted effects on a different scale and an order of magnitude
 #        smaller. Ceramides take two rows, N-acyl and sphingoid base: the sex effect is in the
 #        N-acyl chain, and the summed model of the other classes would hide it.
+#
+#   S2F  The exceptions of Figures 1E and 1H - SM with 39-41 carbons and TG with 48-54 - as one number
+#        per mouse in six cohorts. A slope (S2C) cannot show a bounded pocket of species.
 #
 # Figure S2B replaces the panel that workflow 19 built as `plasma_ether_lipids` and that no figure
 # ever carried a letter for; plasma_ether_panel() moved here from cohort_panels_plasma.R on
@@ -59,8 +62,9 @@ SUBCLASS_COHORT_GREY <- c(FCG = "black", `B6 38 wk` = "grey25", `CF453 SD` = "gr
 # 28 December 2026; they now share one row, which leaves 197.9 mm of panel once the 17.01 pt
 # column gap is taken off, so the two widths sum to 196 mm and Figure S2 fits one page of the
 # manuscript Doc. S2B keeps the larger share: its three columns carry the wider strip headings.
-SUBCLASS_WIDTH <- c(S2B = 108, S2C = 88)
-SUBCLASS_HEIGHT <- c(S2B = 58, S2C = 54)
+# S2F has a row to itself, 36 mm tall: Figure S2D gave up 23 mm so the page stays under its budget.
+SUBCLASS_WIDTH <- c(S2B = 108, S2C = 88, S2F = 150)
+SUBCLASS_HEIGHT <- c(S2B = 58, S2C = 54, S2F = 36)
 
 # Axis room, asserted against the data so a rerun that moves a point off its axis fails loudly
 # rather than drawing over the frame.
@@ -343,6 +347,66 @@ subclass_panel_s2c <- function(cohorts, human) {
   msp_panel(plot, list(slopes = slopes), SUBCLASS_WIDTH[["S2C"]], SUBCLASS_HEIGHT[["S2C"]])
 }
 
+### Figure S2F ###############################################################################
+
+# The Figure 1E and 1H exceptions in every cohort: the TG and SM pockets of LSS_POCKETS, defined in
+# FCG and tested unchanged elsewhere. Every mouse is a point, set relative to the female mean of its
+# cohort, so the black mark with its 95% interval is the male-minus-female difference and the points
+# are the animals it is taken over. CF453 is drawn for TG although it does not carry the shift: it is
+# the one F1 hybrid, and leaving it out would hide the exception.
+SUBCLASS_POCKET_LIMIT <- c(-3.2, 2.6)
+
+subclass_panel_s2f <- function(cohorts) {
+  shift <- lss_pocket_shift(cohorts)
+  tests <- shift$summary
+  mice <- shift$mice
+  titles <- vapply(LSS_POCKETS, `[[`, character(1L), "label")
+  names(titles) <- vapply(LSS_POCKETS, `[[`, character(1L), "block")
+  tests$block <- factor(tests$block, names(titles))
+  mice$block <- factor(mice$block, names(titles))
+  tests$cohort <- factor(tests$cohort, rev(names(cohorts)))
+  mice$cohort <- factor(mice$cohort, rev(names(cohorts)))
+  tests$clears_zero <- tests$upper < 0 | tests$lower > 0
+  tests$counts <- sprintf("%d\u2642 %d\u2640", tests$mice_male, tests$mice_female)
+  tg <- tests[tests$block == "TG", ]
+  sm <- tests[tests$block == "SM", ]
+  stopifnot(
+    "Figure S2F no longer draws six cohorts in each block" = nrow(tg) == 6L && nrow(sm) == 6L,
+    "The TG pocket no longer shifts toward females in the four C57BL/6 cohorts alone" =
+      setequal(as.character(tg$cohort[tg$clears_zero & tg$estimate < 0]),
+        c("FCG", "B6 38 wk", "Cyp2c38 controls", "CSB177 sham")) && sum(tg$clears_zero) == 4L,
+    "The SM pocket is no longer male-biased in all six cohorts" = all(sm$lower > 0),
+    "A mouse of Figure S2F is outside its axis" =
+      all(mice$relative > SUBCLASS_POCKET_LIMIT[1L] & mice$relative < SUBCLASS_POCKET_LIMIT[2L]),
+    "An interval of Figure S2F is outside its axis" =
+      all(tests$lower > SUBCLASS_POCKET_LIMIT[1L] & tests$upper < SUBCLASS_POCKET_LIMIT[2L]))
+  message("Figure S2F: ", paste(sprintf("%s %s %+.2f (permutation p %.4f)", tests$block, tests$cohort,
+    tests$estimate, tests$p_permutation), collapse = "; "))
+  colours <- get_color_palette("gonadal")
+  key <- sprintf("<span style='color:%s'>\u2642</span> and <span style='color:%s'>\u2640</span> mice, relative to the \u2640 mean (log2)",
+    colours[["Testes"]], colours[["Ovaries"]])
+  plot <- ggplot2::ggplot(tests, ggplot2::aes(estimate, cohort)) +
+    ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey32",
+      linewidth = msp_pt_to_linewidth(.2)) +
+    ggplot2::geom_point(data = mice, ggplot2::aes(relative, cohort, colour = sex), size = .9, stroke = 0,
+      alpha = .6, position = ggplot2::position_jitter(height = .22, width = 0, seed = 1)) +
+    ggplot2::geom_errorbar(ggplot2::aes(xmin = lower, xmax = upper), orientation = "y", colour = "black",
+      width = .3, linewidth = msp_pt_to_linewidth(.6)) +
+    ggplot2::geom_point(colour = "black", size = 1.3, stroke = 0) +
+    ggplot2::geom_text(ggplot2::aes(x = Inf, label = counts), hjust = -.12, vjust = .5,
+      size = 6 / ggplot2::.pt, colour = "grey40", family = manuscript_panel_font) +
+    ggplot2::facet_grid(~block, labeller = ggplot2::as_labeller(titles)) +
+    ggplot2::scale_colour_manual(values = c(Male = colours[["Testes"]], Female = colours[["Ovaries"]]), guide = "none") +
+    ggplot2::scale_x_continuous(breaks = -3:2, labels = msp_minus) +
+    ggplot2::coord_cartesian(xlim = SUBCLASS_POCKET_LIMIT, expand = FALSE, clip = "off") +
+    ggplot2::scale_y_discrete(expand = ggplot2::expansion(add = .55)) +
+    ggplot2::labs(x = key, y = NULL) + msp_theme(7) + msp_markdown_titles("x") +
+    ggplot2::theme(axis.text.y = ggplot2::element_text(size = 6.4),
+      strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(size = 7, margin = ggplot2::margin(b = 4)),
+      panel.spacing.x = grid::unit(12, "mm"), plot.margin = ggplot2::margin(1.2, 11, 1, 1, "mm"))
+  msp_panel(plot, list(tests = tests, mice = mice), SUBCLASS_WIDTH[["S2F"]], SUBCLASS_HEIGHT[["S2F"]])
+}
+
 ### Workflow 19 entry point ###################################################################
 
 # The cohort matrices are read once and used by both panels; an environment rather than an argument
@@ -382,5 +446,6 @@ subclass_cohort_panels <- function(input, panels, overrides = character()) {
       "[Beyene S5 Table](%s) and [Beyene S1 Data](%s)."), dois[["sex-effects"]], dois[["figure-data"]]))
   if ("S2B" %in% panels) result$panels[["S2B"]] <- subclass_panel_s2b(fcg, matched, palette)
   if ("S2C" %in% panels) result$panels[["S2C"]] <- subclass_panel_s2c(subclass_cohort_cache$cohorts, human)
+  if ("S2F" %in% panels) result$panels[["S2F"]] <- subclass_panel_s2f(subclass_cohort_cache$cohorts)
   result
 }

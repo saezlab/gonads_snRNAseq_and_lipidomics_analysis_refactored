@@ -2,7 +2,7 @@
 #
 # Beyene et al. (PLoS Biol 2020) break the human plasma lipidome down below the class, and this
 # module asks the same questions of the mouse liver lipidomes in this repository. It supplies the
-# numbers behind Figures S2B and S2C and nothing else; the drawing is in
+# numbers behind Figures S2B, S2C and S2F and nothing else; the drawing is in
 # scripts/reports/cohort_panels_subclass.R.
 #
 # VOCABULARY (27 December 2026, following the manuscript). A LIPID FEATURE is one measured thing in
@@ -343,4 +343,105 @@ lss_human_ether_tests <- function(matched, pairs) {
   tests$p_fisher_pooled <- pooled$p.value
   tests$odds_ratio_pooled <- unname(pooled$estimate)
   list(species = species, tests = tests, pooled = pooled)
+}
+
+# ---------------------------------------------------------------------------------------------
+# The Figure 1E and 1H exceptions, tested in every cohort (Figure S2F, 28 December 2026).
+#
+# James rewrote the Results sentence himself: "...except for species with 48-54 carbons and up to
+# six double bonds, which were shifted toward females (Figure 1H), also in three other independent
+# C57BL6/J cohorts (Supp)." The sentence it replaced said the replication cohorts do NOT reproduce
+# the exception and cited Figure S2C. That was wrong, and wrong for a structural reason: S2C fits a
+# linear slope of log2 abundance on chain length and on double bonds, and a POCKET of species - a
+# bounded region of the carbon/double-bond plane - is invisible to a slope. It needs its own test.
+#
+# The test is the one S2B's cohort column already uses, so the two read the same way: one number
+# per mouse, male minus female, with the 95% interval and the individual mice drawn. The number is
+# the mean log2 abundance of the pocket's species minus the mean log2 abundance of the other
+# species of the same class, so it is a RELATIVE statement and is not moved by a cohort's overall
+# level. In FCG the TG pocket is near zero in absolute terms (+0.18) and female-biased only
+# relative to the other triglycerides (+1.05); that is the claim, and this is the quantity for it.
+#
+# The pockets are defined in FCG, where Figure 1H found them, and tested unchanged elsewhere. FCG's
+# own p is therefore CIRCULAR for TG and is reported as such rather than dropped: the panel's
+# argument is the five other cohorts. Species are matched to FCG at the carbon:double-bond level
+# with isomers averaged on the log2 scale, because the replication cohorts resolve isomers
+# differently from FCG and a species present in one as two isomers and in the other as one would
+# otherwise leave the comparison.
+LSS_POCKETS <- list(
+  list(block = "TG", class_name = "TG", chains = 3L, carbons = c(48L, 54L), bonds = c(0L, 6L),
+       label = "TG, 48\u201354 C, \u2264 6 DB"),
+  list(block = "SM", class_name = "SM", chains = NA_integer_, carbons = c(39L, 41L), bonds = c(1L, 3L),
+       label = "SM, 39\u201341 C, 1\u20133 DB"))
+
+# One cohort's class matrix, collapsed to carbons:double-bonds with isomers averaged on the log2
+# scale. Modified species (";O2" and the like) are dropped for TG, which is a plain class; SM
+# carries its ";O2" in every name, so for SM the whole class is kept.
+lss_species_matrix <- function(cohort, pocket) {
+  annotation <- cohort$annotation
+  keep <- annotation$class == pocket$class_name
+  if (pocket$class_name != "SM") {
+    keep <- keep & !grepl(";O[0-9]*\\)?$", annotation$name)
+    if (!is.na(pocket$chains)) keep <- keep & annotation$chains == pocket$chains
+  }
+  if (sum(keep) < LSS_MIN_SPECIES) return(NULL)
+  species <- paste0(annotation$carbons[keep], ":", annotation$bonds[keep])
+  summed <- rowsum(cohort$abundance[keep, , drop = FALSE], species)
+  summed / as.vector(table(species)[rownames(summed)])
+}
+
+lss_pocket_rows <- function(species) {
+  carbons <- as.integer(sub(":.*", "", species))
+  bonds <- as.integer(sub(".*:", "", species))
+  list(carbons = carbons, bonds = bonds)
+}
+
+# The per-mouse score for one cohort and one pocket: mean log2 inside the pocket minus mean log2
+# outside it, over the species the cohort shares with FCG.
+lss_pocket_score <- function(matrix_cohort, shared, pocket) {
+  inside_species <- lss_pocket_rows(shared)
+  inside <- inside_species$carbons >= pocket$carbons[1L] & inside_species$carbons <= pocket$carbons[2L] &
+    inside_species$bonds >= pocket$bonds[1L] & inside_species$bonds <= pocket$bonds[2L]
+  stopifnot("A lipid pocket of Figure S2F is empty in a cohort" = sum(inside) >= 2L,
+    "A lipid pocket of Figure S2F leaves no species outside it" = sum(!inside) >= 2L)
+  values <- matrix_cohort[shared, , drop = FALSE]
+  list(score = colMeans(values[inside, , drop = FALSE]) - colMeans(values[!inside, , drop = FALSE]),
+       n_inside = sum(inside), n_outside = sum(!inside))
+}
+
+# Every cohort, both pockets: the per-mouse scores and the male-minus-female test of each.
+lss_pocket_shift <- function(cohorts, pockets = LSS_POCKETS, reference = "FCG") {
+  stopifnot(reference %in% names(cohorts))
+  summary <- list()
+  mice <- list()
+  for (pocket in pockets) {
+    reference_matrix <- lss_species_matrix(cohorts[[reference]], pocket)
+    stopifnot("The reference cohort has no species for a Figure S2F pocket" = !is.null(reference_matrix))
+    for (label in names(cohorts)) {
+      cohort <- cohorts[[label]]
+      matrix_cohort <- lss_species_matrix(cohort, pocket)
+      if (is.null(matrix_cohort)) {
+        message("lipid_subclass: ", label, " has too few ", pocket$block, " species for the pocket test.")
+        next
+      }
+      shared <- sort(intersect(rownames(matrix_cohort), rownames(reference_matrix)))
+      scored <- lss_pocket_score(matrix_cohort, shared, pocket)
+      # Centred within stratum, as the test is, then set on the female mean: the two group means of
+      # `relative` are 0 and the estimate, so the points and the interval drawn over them agree.
+      centred <- scored$score - ave(scored$score, cohort$stratum)
+      relative <- centred - mean(centred[cohort$male == 0L])
+      difference <- lss_sex_difference(scored$score, cohort$male, cohort$stratum)
+      summary[[length(summary) + 1L]] <- cbind(
+        data.frame(block = pocket$block, pocket = pocket$label, cohort = label,
+          circular = label == reference, mice_male = sum(cohort$male == 1L),
+          mice_female = sum(cohort$male == 0L), n_shared_species = length(shared),
+          n_inside = scored$n_inside, n_outside = scored$n_outside),
+        difference,
+        data.frame(p_permutation = lss_permutation_p(scored$score, cohort$male, cohort$stratum)))
+      mice[[length(mice) + 1L]] <- data.frame(block = pocket$block, cohort = label,
+        mouse = colnames(matrix_cohort), sex = ifelse(cohort$male == 1L, "Male", "Female"),
+        score = unname(scored$score), relative = unname(relative))
+    }
+  }
+  list(summary = do.call(rbind, summary), mice = do.call(rbind, mice))
 }

@@ -16,7 +16,7 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
     # mouse-human scatter that was 2K is 2J, and S6's old F and G moved down to G and H.
     human = c("2I", "2J", "human_direction_agreement", "S6E", "S6F", "S6G", "S6H"),
     assays = c("4E", "4F", "cyp2d9_knockdown_efficiency", "4J", "6E", "S1G", "S4C", "S4D", "S9B", "prespecified_knockdown_efficiency", "S10C", "S10A", "S11A", "S11E", "S17D"),
-    plasma = c("1J", "S2D"), subclass = c("S2B", "S2C"), mouse = "S2A", xo = "S1C", binding = "S4B",
+    plasma = c("1J", "S2D"), subclass = c("S2B", "S2C", "S2F"), mouse = "S2A", xo = "S1C", binding = "S4B",
     sorted = c("S16D", "S16E", "S16F", "S16G", "6I", "5F", "5J", "5K"), assignment = "S14B", phenotype = "S11C", sirna = "S10B")
   files <- list(fcg = c("scores", "markers", "object"), atlas = c("nuclei", "genes", "markers", "expression"),
     cf453 = c("cells", "scores", "phenotype"),
