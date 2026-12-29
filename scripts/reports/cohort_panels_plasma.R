@@ -1,7 +1,10 @@
-# Figures 1J and S2D, and the Figure 3A chain panel, from the rebuilt human plasma
-# lipid comparison.
+# Figures 1J and S2D, and the Figure 3A / Figure 3I chain panel, from the rebuilt human
+# plasma lipid comparison.
 # Figure 1 ends at the class panel, 1J; the sphingolipid chain panel this file also draws is
-# Figure 3A. Figure S2D carries both scatters and the bar form of the class panel.
+# Figure 3A and Figure 3I - one object here, split into its mouse and human halves on
+# 29 December 2026 by scripts/reports/sphingolipid_chain_length_panels.R, which draws each at
+# its own page size for a different row of Figure 3. Figure S2D carries both scatters and the
+# bar form of the class panel.
 # Every sex contrast drawn here is labelled "male / female", singular and without "gonadal": sex
 # rather than gender throughout the paper, and the legend carries the gonadal/chromosomal
 # distinction. The menopause columns keep their own wording.
@@ -594,7 +597,8 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
   palette <- c(positive = colors[["Testes"]], negative = colors[["Ovaries"]], post_menopause = "#8c1c1c")
   if ("S2D" %in% panels) classes <- plasma_class_panel(matched, palette)
   # 1J is the class panel, the last panel of Figure 1: the bottom row of the figure is the design
-  # schematic 1I and this panel. The sphingolipid chain panel that stood beside it is now Figure 3A,
+  # schematic 1I and this panel. The sphingolipid chain panel that stood beside it is now Figures 3A
+  # (mouse liver) and 3I (human plasma),
   # and the C22 result it supports also sits in supplementary Figure S5. Figure S2D draws both scatters
   # through plasma_scatter_data()/plasma_scatter_plot(), and the bar form of the class panel with its
   # agreement text.
