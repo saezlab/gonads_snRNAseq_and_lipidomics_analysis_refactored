@@ -2850,7 +2850,7 @@
       "sections": [
         "04"
       ],
-      "title": "Aox3 zonation in each sex across cohorts, with Aox1 as the control",
+      "title": "Aox3 zonation by sex across cohorts, and its zone-wise sex bias, with Aox1 as the control",
       "state": "output",
       "workflows": [
         "05",
@@ -2863,9 +2863,12 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_per_gene_t.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_zonation/new_results.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/nuclei_vs_sorted_cells/nuclei_vs_sorted_per_gene.csv",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/xenium_manuscript_statistics.csv"
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/xenium_manuscript_statistics.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/pnpla3_zonation/sex_contrast_controls_by_zone.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/external_validation/ncb_young_multiome/ncb_young_sex_contrast_pc.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/external_validation/ncb_young_multiome/ncb_young_sex_contrast_pp.csv"
       ],
-      "note": "Six analyses, each giving Aox3's zonation in both gonadal sexes: the inversion is a row whose two points fall on opposite sides of zero. Aox1, pericentral in both sexes, is drawn under every row that has it. Hormone replacement and the external young multiome are in the legend instead, because neither gives a zonation estimate per sex."
+      "note": "Eight analyses in three plots. Six give Aox3's zonation in both gonadal sexes, and the inversion is a row whose two points straddle zero; the Pnpla3 knockout controls and the external young multiome give only the sex difference inside each zone, so they have their own plot and axis, and in the Pnpla3 cohort the inversion is carried by the male periportal side (pericentral -0.135, p 0.55; periportal +1.599, adjusted 3.3e-05) rather than by both. Aox1 is the control throughout: pericentral in both sexes wherever zonation is plotted, and flat between the zones in the two sex-bias cohorts. It is not on the Xenium panel, so that row has Aox3 alone. Hormone replacement gives neither quantity and is in the legend: sham sex x zone -1.828 (adjusted p 1.7e-7) and -1.759 (3.4e-9), male gonadectomy +1.179 and +1.142."
     },
     {
       "refs": [

@@ -20,11 +20,11 @@
 # UNITS. Four analyses report a log fold change and two report a t statistic, so the panel has two facets
 # with their own x axes rather than one axis mixing them. Nothing is rescaled to make rows comparable.
 #
-# TWO COHORTS ARE NOT DRAWN, because neither gives a zonation estimate per sex, and both belong in the
-# legend instead: hormone replacement, where the sham sex x zone interaction is -1.828 (adjusted p 1.7e-7)
-# and -1.759 (3.4e-9) in the two fits and male gonadectomy reverses it (+1.179 and +1.142); and the
-# external young multiome, where the male bias is periportal-restricted (PP logFC +2.369, adjusted p
-# 0.0015; PC +0.900, adjusted p 0.21, with Aox1 flat in both zones).
+# EIGHT COHORTS, IN THREE PLOTS. Six give a zonation estimate in each sex; the Pnpla3 knockout controls
+# and the external young multiome give only the sex difference inside each zone, so they have their own
+# plot and their own axis. ONE analysis is still not drawn and belongs in the legend: hormone
+# replacement, which gives neither - its sham sex x zone interaction is -1.828 (adjusted p 1.7e-7) and
+# -1.759 (3.4e-9) in the two fits, and male gonadectomy reverses it (+1.179 and +1.142).
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 source("scripts/config/plotting_themes.R")
 source("scripts/reports/manuscript_panel_io.R")
