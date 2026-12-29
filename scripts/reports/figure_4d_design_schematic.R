@@ -25,7 +25,7 @@
 # DRAWN AND PLACED. Text, arrows, the two siRNA duplexes and the two applied lipids are vector shapes
 # drawn here. The perfusion unit, the six-well plate, the hepatocyte and the sequencer are illustrations
 # that no script or data here can produce; they are the artwork's own images, lifted out of the .ai with
-# their soft masks at native resolution, and tracked in data/artwork/instruments/. The mass spectrometer
+# their soft masks at native resolution, and tracked in support/artwork/instruments/. The mass spectrometer
 # is the drawing Figure 4I already uses, and is read from the same file. The panel letter stays in
 # Illustrator.
 
@@ -214,7 +214,7 @@ fig3d_panel <- function(numbers) {
   text <- FIG3D_TEXT
   text$right <- text$x + vapply(text$label, msp_width_pt, numeric(1L), size = FIG3D_TEXT_PT)
   picture <- FIG3D_PICTURES
-  picture$path <- file.path("data/artwork/instruments", picture$file)
+  picture$path <- file.path("support/artwork/instruments", picture$file)
   right <- FIG3D_PAGE[1L] + FIG3D_PAGE[3L]
   bottom <- FIG3D_PAGE[2L] + FIG3D_PAGE[4L]
   readouts <- FIG3D_ARROWS[!is.na(FIG3D_ARROWS$readout), ]
@@ -226,7 +226,7 @@ fig3d_panel <- function(numbers) {
     fig3d_gap_to_arrow(lipids, readouts$x[i], readouts$y[i], readouts$xend[i], readouts$yend[i]),
     numeric(1L))
   stopifnot(
-    "A Figure 4D picture is missing from data/artwork/instruments" = all(file.exists(picture$path)),
+    "A Figure 4D picture is missing from support/artwork/instruments" = all(file.exists(picture$path)),
     "Figure 4D's text runs past its page" = all(text$x >= FIG3D_PAGE[1L] & text$right <= right) &&
       all(text$baseline - .716 * FIG3D_TEXT_PT >= FIG3D_PAGE[2L] &
         text$baseline + .212 * FIG3D_TEXT_PT <= bottom),

@@ -36,7 +36,7 @@
 # machine, so until 25 December 2026 they were left out and the page was kept transparent on the
 # assumption that both would keep showing through the link from Illustrator. They did not: they went the
 # moment the artwork under the link was deleted. Since commit 7a02b17 the script places both itself with
-# msp_picture_pt(), from the crops tracked in data/artwork/instruments/ (see FIG3I_PICTURES below). The
+# msp_picture_pt(), from the crops tracked in support/artwork/instruments/ (see FIG3I_PICTURES below). The
 # page is still transparent, but nothing of the panel depends on that any more, and the panel letter is
 # now the only manual part of Figure 4I.
 #
@@ -86,7 +86,7 @@ FIG3I_PAGE <- c(41, 477.8, 184, 54)
 
 # The two instrument photographs: the mass spectrometer over "lipidomics" and the proteomics instrument under
 # "proteomics": there is room in I for the lipidomics instrument above the word and the proteomics one below,
-# both at panel D's size. The crops in data/artwork/instruments/ were cut
+# both at panel D's size. The crops in support/artwork/instruments/ were cut
 # from that artwork at 1200 dpi with transparency (pdftocairo -png -transp), so they carry no background.
 #
 # SIZE is taken from panel D, which is drawn by hand, rather than from the positions these two held in the old
@@ -103,8 +103,8 @@ FIG3I_PICTURES <- local({
   size <- data.frame(file = c("fig3h_lipidomics.png", "fig3h_proteomics.png"),
     readout = c("lipidomics", "proteomics"), width = c(21.60, 11.31),
     height = c(15.72, FIG3I_D_INSTRUMENT_H), above = c(TRUE, FALSE), stringsAsFactors = FALSE)
-  stopifnot("A Figure 4I instrument picture is missing from data/artwork/instruments" =
-    all(file.exists(file.path("data/artwork/instruments", size$file))))
+  stopifnot("A Figure 4I instrument picture is missing from support/artwork/instruments" =
+    all(file.exists(file.path("support/artwork/instruments", size$file))))
   size
 })
 
@@ -267,7 +267,7 @@ fig3h_panel <- function(design) {
     # them the moment the artwork under the panel was deleted. They are drawings of particular machines
     # that no script or data here can produce, so they are cropped out of that artwork rather than redrawn.
     lapply(seq_len(nrow(picture)), function(i)
-      msp_picture_pt(file.path("data/artwork/instruments", picture$file[i]),
+      msp_picture_pt(file.path("support/artwork/instruments", picture$file[i]),
         picture$x[i], picture$y[i], picture$width[i], picture$height[i])))
   # Transparent, so that the panel letter and anything else kept in Illustrator still shows through.
   msp_artboard_panel(layers, list(groups = design, cells = cell[c("group", "mice", "liver_x", "liver_y")]),

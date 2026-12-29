@@ -53,7 +53,7 @@
 # perfusion device and the text next to it with the same 3 cartoon hepatocytes as in 4D". Two changes:
 #
 #   EVERY CELL IS NOW A HEPATOCYTE, NOT A DISC. The cells were plain filled circles. They are now the
-#   six-sided cell the paper's hepatocyte cartoon draws (data/artwork/instruments/fig3d_hepatocyte.png),
+#   six-sided cell the paper's hepatocyte cartoon draws (support/artwork/instruments/fig3d_hepatocyte.png),
 #   as a VECTOR in the zone's own grey rather than as the artwork's red raster - see THE COLOURS SAY THE
 #   ZONE below, which this does not get to break. The shape is measured off that file: its ink is 66 x 59
 #   px, which is a hexagon of circumradius r with vertices at 0, 60 ... 300 degrees (width 2r, height
@@ -98,7 +98,7 @@
 #
 # DRAWN AND PLACED. The lobule slice is msp_lobule_wedge(), the cartoon Figures 5A, 5C, 6A, 6D and 7F
 # all carry, laid on its side with the central vein at the left. The isolation stage is three copies of
-# the tracked illustration data/artwork/instruments/fig3d_hepatocyte.png, at the size and in the cluster
+# the tracked illustration support/artwork/instruments/fig3d_hepatocyte.png, at the size and in the cluster
 # Figure 4D places them, so the two schematics draw the same isolation step. Everything else - cells,
 # antibody, bead, tube, magnet, fractions - is a vector shape drawn here.
 #
@@ -147,7 +147,7 @@ SSD_AXIS_PT <- 52         # the column's axis, a little right of centre: the mag
 # green to #37e616". It is a little deeper and reads the same way on the cartoon cell.
 SSD_BEAD_COLOUR <- "#37e616"
 SSD_MAGNET_COLOUR <- "grey15"
-# THE CARTOON HEPATOCYTE'S OWN TWO COLOURS, measured from data/artwork/instruments/fig3d_hepatocyte.png
+# THE CARTOON HEPATOCYTE'S OWN TWO COLOURS, measured from support/artwork/instruments/fig3d_hepatocyte.png
 # as the modal opaque pixel of its body and of its nucleus. They exist because James asked on
 # 28 December 2026 that Figure 5F "use the same hepatocyte cartoon throughout the bottom row instead
 # of the grey and black hexagons... the green dots are the distinguishing feature between PC and PP".
@@ -159,7 +159,7 @@ SSD_CELL_NUCLEUS <- "#942C2C"
 SSD_BEAD_PT <- .9         # a bead on a cell in the tube
 SSD_FRACTION_BEAD_PT <- 1.6
 SSD_CELL_PT <- 2.6        # a cell in the tube
-# The hepatocyte cartoon, measured off data/artwork/instruments/fig3d_hepatocyte.png: its ink is a
+# The hepatocyte cartoon, measured off support/artwork/instruments/fig3d_hepatocyte.png: its ink is a
 # hexagon 66 px wide and 59 px tall, which is circumradius r with vertices at 0, 60 ... 300 degrees
 # (2r by 1.732r), and its nucleus is a disc of 0.32 r drawn at 0.72 of the cell's own luminance.
 SSD_NUCLEUS_SHARE <- .32
@@ -388,7 +388,7 @@ sorting_design_panel <- function(cohort) {
   # Stage 2: the isolation, three cartoon hepatocytes in Figure 4D's own cluster and at 4D's own size.
   # It writes no words: three freshly isolated hepatocytes IS the isolation step, and the two lines
   # that used to stand beside the perfusion unit went with it on 28 December 2026.
-  hepatocyte_path <- file.path("data/artwork/instruments", SSD_ISOLATION$file)
+  hepatocyte_path <- file.path("support/artwork/instruments", SSD_ISOLATION$file)
   isolation <- data.frame(x = at$isolation[["x"]] + SSD_ISOLATION$dx,
     y = at$isolation[["y"]] + SSD_ISOLATION$dy, width = SSD_ISOLATION$width,
     height = SSD_ISOLATION$height)

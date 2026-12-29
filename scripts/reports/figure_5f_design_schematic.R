@@ -149,7 +149,7 @@ FIG5F_READOUT_Y <- c(7, 15)
 # it is used from there rather than copied into a second place.
 FIG5F_PICTURES <- data.frame(
   step = c("MALDI-MSI", "RNA"),
-  file = c("data/artwork/instruments/fig4g_maldi_source.png",
+  file = c("support/artwork/instruments/fig4g_maldi_source.png",
     "data/RNA_FISH/gdx_csb177/artwork/slide_scanner.png"),
   x = c(60.54, 88.82), y = c(1.5, 2.5), width = c(8.74, 12.64),
   height = c(15.5, 13.5), stringsAsFactors = FALSE)
@@ -278,7 +278,7 @@ fig5f_panel <- function(sections, cohort) {
   isolation <- data.frame(x = at$isolation[["x"]] + SSD_ISOLATION$dx,
     y = at$isolation[["y"]] + SSD_ISOLATION$dy, width = SSD_ISOLATION$width,
     height = SSD_ISOLATION$height)
-  hepatocyte_path <- file.path("data/artwork/instruments", SSD_ISOLATION$file)
+  hepatocyte_path <- file.path("support/artwork/instruments", SSD_ISOLATION$file)
   tube <- c(at$tube, at$magnet)
   magnet <- ssd_magnet(tube)
   ab <- ssd_antibody(FIG5F_ANTIBODY)

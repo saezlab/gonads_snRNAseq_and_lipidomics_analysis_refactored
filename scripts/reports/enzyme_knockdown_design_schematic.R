@@ -55,7 +55,7 @@
 #
 # DRAWN AND PLACED. Text, arrows and the two siRNA duplexes are vector shapes drawn here. The
 # perfusion unit, the six-well plate, the hepatocyte, the mass spectrometer and the sequencer are the
-# tracked illustrations in data/artwork/instruments/.
+# tracked illustrations in support/artwork/instruments/.
 
 setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",
   grep("^--file=", commandArgs(FALSE), value = TRUE)[1L]))))))
@@ -333,7 +333,7 @@ ekds_panel <- function(numbers, width_pt = EKDS_PAGE[3L], height_pt = EKDS_PAGE[
   text$bottom <- text$baseline + EKDS_DESCENDER * EKDS_TEXT_PT
 
   picture <- shift(base$picture)
-  picture$path <- file.path("data/artwork/instruments", picture$file)
+  picture$path <- file.path("support/artwork/instruments", picture$file)
   # Every picture must keep the sibling panel's own aspect ratio: these are photographs.
   native <- FIG3D_PICTURES[match(picture$file, FIG3D_PICTURES$file), ]
 
@@ -379,7 +379,7 @@ ekds_panel <- function(numbers, width_pt = EKDS_PAGE[3L], height_pt = EKDS_PAGE[
     "A pictogram of the knockdown schematic is not one of the sibling panel's" = !anyNA(native$file),
     "A pictogram of the knockdown schematic is stretched" =
       max(abs(picture$width / picture$height - native$width / native$height)) < 1e-9,
-    "A picture of the knockdown schematic is missing from data/artwork/instruments" =
+    "A picture of the knockdown schematic is missing from support/artwork/instruments" =
       all(file.exists(picture$path)),
     "The knockdown schematic prints the arm it reports under another name" =
       !any(text$label == numbers$arm_ordered),

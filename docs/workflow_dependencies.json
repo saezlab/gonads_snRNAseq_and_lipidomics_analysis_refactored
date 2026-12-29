@@ -5914,11 +5914,11 @@
     {
      "name": "Instrument and cell pictograms",
      "paths": [
-      "data/artwork/instruments/fig3d_perfusion.png",
-      "data/artwork/instruments/fig3d_plate.png",
-      "data/artwork/instruments/fig3d_hepatocyte.png",
-      "data/artwork/instruments/fig3h_lipidomics.png",
-      "data/artwork/instruments/fig3d_sequencer.png"
+      "support/artwork/instruments/fig3d_perfusion.png",
+      "support/artwork/instruments/fig3d_plate.png",
+      "support/artwork/instruments/fig3d_hepatocyte.png",
+      "support/artwork/instruments/fig3h_lipidomics.png",
+      "support/artwork/instruments/fig3d_sequencer.png"
      ],
      "producer": "curated",
      "mode": "plot-only",
