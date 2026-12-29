@@ -332,7 +332,7 @@ fig5_point_in_ring <- function(px, py, x, y) {
 }
 
 connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv") {
-  # 12 pt bold, as the headings SCI-RNA-SEQ and XENIUM that Figures 5A and 5D carry in their own pages. Drawn
+  # 12 pt bold, as the XENIUM heading the scatter carries in its own page. The top row has no heading. Drawn
   # as a grob, as those are, because the 7 to 9 pt rule for panel text applies to every text layer.
   # LEVELLED WITH XENIUM on 28 December 2026, at James's request: it was at baseline 273.3502, which kept the
   # 8.6484 pt drop below the panel letter beside it that it had in the artwork. That relationship is
@@ -347,21 +347,6 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
   heading <- data.frame(x = 49.679, baseline = 267.61, label = "SPATIAL LIPIDOMICS")
   text <- msp_page_text(heading$label, heading$x, heading$baseline, 12, face = "bold")
   heading_width <- msp_width_pt(heading$label, 12, face = "bold")
-  # SCI-RNA-SEQ CAME HERE ON 28 DECEMBER 2026. James: "5C: drop the SCI-RNA-SEQ heading". It was
-  # drawn inside Figure 5C's own page, at that page's y 10.49, which put it over the THIRD panel of
-  # the sci-RNA-seq row. Dropping it outright would leave Figures 5A to 5C as the only row of this
-  # figure with no assay name, while 5D keeps XENIUM and 5E keeps SPATIAL LIPIDOMICS, both 12 pt
-  # (James, 28 December 2026: Figure 5's assay headings stay at 12 pt). So it is off 5C and is set
-  # here instead, at the START of its row, which is where the other two stand relative to theirs:
-  # SPATIAL LIPIDOMICS is 37.522 pt right of the panel letter E (49.679 against 12.157) and 2.908 pt
-  # below its baseline (267.61 against 264.702), and this heading takes the same two offsets from
-  # the panel letter A (14.6309, 19.9814) of results/figure_panels/main_figure_layout.csv. The row's
-  # three panel pages all start at y 11.28 or lower and 5A's at 34.19, so the heading stands in the
-  # white above 5A and clear of every page but 5B's, which it is asserted below to miss. It is far
-  # outside the L, whose top arm is at 249.11 pt, so the clipping tests below do not touch it.
-  row_heading <- data.frame(x = 14.6309 + 37.522, baseline = 19.9814 + 2.908, label = "SCI-RNA-SEQ")
-  row_text <- msp_page_text(row_heading$label, row_heading$x, row_heading$baseline, 12, face = "bold")
-  row_heading_width <- msp_width_pt(row_heading$label, 12, face = "bold")
   letters <- utils::read.csv(layout)
   letters <- letters[letters$figure == "5" & nzchar(trimws(letters$letter)), ]
   boxes <- FIG5_BOXES
@@ -417,22 +402,7 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
     # Figure 5D's images have no letter of their own, so they are checked as a page: they must sit in the
     # notch with D, above the L's underside, or the rule would cross them.
     "Figure 5D's images hang below the L's underside" =
-      nrow(images) == 1L && images$top_pt + images$height_pt < notch_y,
-    # The SCI-RNA-SEQ heading stands in the white above Figure 5A and left of Figure 5B's letter,
-    # and it is the row's only assay name, so a panel that moves under it fails here. The 12 pt cap
-    # is 8.592 pt, which puts its top at 14.30 pt of the artboard.
-    "The SCI-RNA-SEQ heading of Figure 5 runs into the panel letter beside it" =
-      row_heading$x > 14.6309 + msp_width_pt("A", 12, face = "bold") + 2 &&
-      row_heading$x + row_heading_width < 211.2173 - 2,
-    # It stands over Figure 5A's column only - 5B's page begins at x 219.97 and 5C's at 372.44, both
-    # far right of the heading - so 5A's page top is what it has to clear.
-    "The SCI-RNA-SEQ heading of Figure 5 is not clear of the row it names" =
-      row_heading$x + row_heading_width < min(pages$left_pt[pages$reference %in% c("Fig5B", "Fig5C")]) &&
-      row_heading$baseline + .212 * 12 < pages$top_pt[pages$reference == "Fig5A"],
-    "The SCI-RNA-SEQ heading of Figure 5 runs off the top of the artboard" =
-      row_heading$baseline - .716 * 12 > 0,
-    "Figure 5 no longer names the assay of every row it draws" =
-      setequal(c(heading$label, row_heading$label), c("SPATIAL LIPIDOMICS", "SCI-RNA-SEQ")))
+      nrow(images) == 1L && images$top_pt + images$height_pt < notch_y)
   # THE SAME CHECK FIGURE 1 HAS, extended to Figure 5 on 28 December 2026, because Figure 5 had the
   # same fault and nobody was looking: the L's bottom rule at 745.66 pt sits inside Figure 5G's page
   # (571.024 to 746.02) and 5G's opaque white page painted it out, which is exactly what James saw
@@ -455,9 +425,9 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
   rect <- ggplot2::annotate("rect", xmin = boxes$left[xenium], xmax = boxes$right[xenium],
     ymin = boxes$top[xenium], ymax = boxes$bottom[xenium], fill = NA, colour = "black",
     linewidth = msp_linewidth(.2), linejoin = "mitre")
-  msp_artboard_panel(list(ggplot2::annotation_custom(text), ggplot2::annotation_custom(row_text), rect,
+  msp_artboard_panel(list(ggplot2::annotation_custom(text), rect,
       connector_path(c(ring_x, ring_x[1L]), c(ring_y, ring_y[1L]), .2)),
-    list(heading = rbind(heading, row_heading), boxes = boxes,
+    list(heading = heading, boxes = boxes,
       ring = data.frame(x = ring_x, y = ring_y)),
     CONNECTOR_PAGE, bg = "transparent")
 }
