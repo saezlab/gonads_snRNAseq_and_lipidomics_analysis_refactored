@@ -673,7 +673,7 @@ PANELS = [
  ("S16", "D", "Sorting check: zonal markers, Ben-Moshe comparison, metabolites", ["SORT", "BENMOSHE"], "n = 5 mice per sex", "FigS16D"),
  ("S16", "E", "Sorted-fraction lipidomes: sex x zone of Fig 5J lipids and Fig 6C comparison", ["SORT", "FCG_ZON"], "n = 5 mice per sex", "FigS16E"),
  ("S16", "F", "Sorted fractions vs MALDI-MSI: sex x zone interaction lipid by lipid (126 matched ions)", ["SORT", "MALDI4"], "n = 5 mice per sex (sorted); three mice per sex (MALDI)", "FigS16F"),
- ("S16", "G", "Bulk, sorted-hepatocyte and MALDI-MSI effects lipid by lipid: ten Spearman correlations", ["FCG_LIP", "SORT", "MALDI4"], "97 sorted-to-MALDI matches over 95 species; 43 FCG, 5 + 5 sorted, 3 + 3 MALDI mice", "FigS16G"),
+ ("S16", "G", "Sorted-fraction lipid species with opposite zonation in the two sexes (all 774 species)", ["SORT"], "774 species, n = 5 mice per sex; 41 opposite-sign species with nominal p < 0.05 in one sex, none surviving BH", "FigS16G"),
  ("S17", "A", "Entropy-optimised interaction threshold", ["FCG_ZON"], "-", "FigS17A"),
  ("S17", "B", "FCG sex x zone interaction vs zonation after GDX and GDX + T", ["FCG_ZON", "GDX_HR_ZON"], "-", "FigS17B"),
  ("S17", "C", "Xenium images, Aox3 sex-inverted zonation", ["XEN"], "representative", "FigS17C"),
