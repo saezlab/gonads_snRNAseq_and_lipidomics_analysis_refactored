@@ -40,7 +40,8 @@ d <- wp1_pairing_join(meta, protein)
 stopifnot(identical(d$sample_id, meta$sample_id), sum(d$CYP2C38_measured) == 29L,
           setequal(d$mouse_id[!d$CYP2C38_measured], c("Cyp-16", "Cyp-28", "Cyp-32")),
           all(d$log2_CYP2C38_floor[!d$CYP2C38_measured] == min(d$log2_CYP2C38[d$sex == "M"], na.rm = TRUE)),
-          max(d$log2_CYP2C38[d$group == "F_KO"]) < min(d$log2_CYP2C38[d$group == "F_WT"]))
+          max(d$log2_CYP2C38[d$group == "F_KO"]) < min(d$log2_CYP2C38[d$group == "F_WT"]),
+          d$log2_CYP2C38[d$mouse_id == "Cyp-11"] < min(d$log2_CYP2C38[d$group == "M_WT"]))
 bad_meta <- meta
 bad_meta$group[bad_meta$mouse_id == "Cyp-11"] <- "M_WT"
 expect_error(wp1_pairing_join(bad_meta, protein), "disagree")

@@ -16,10 +16,6 @@ lipidomics: `Cyp-11_M-KO` is mouse 11, male, hetKO. There are 8 female WT
 An intensity of 0 means not detected. CYP2C38 is not detected in Cyp-16, Cyp-28 and
 Cyp-32. The statistics are blank for proteins the facility did not test.
 
-Cyp-11 and Cyp-12 were told apart from the data: PLIN2 protein against the
-triglyceride fraction, and the match of the whole proteome to the lipidome. Both are
-male hetKO, so no group comparison depends on it.
-
 `wp1_pairing_protein()` in `scripts/core/cyp2c38_protein_pairing.R` filters (at least 2
 razor peptides; detected in at least 75% of one group) and quantile-normalises, which
 reproduces the facility's 8,349 normalised proteins.

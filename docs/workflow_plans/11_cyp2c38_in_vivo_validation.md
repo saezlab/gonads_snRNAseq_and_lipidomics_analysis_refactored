@@ -216,9 +216,9 @@ and nothing passes the animal-level null.
   these lipids.
 
 **Vulnerabilities.**
-- Cyp-11 and Cyp-12 were told apart from the paired lipidomics (data README), so that
-  pair is not independent evidence of a protein-lipid link.
-- Cyp-11's CYP2C38 lies within the male WT range.
+- The order within a condition follows the facility's numbering. PLIN2 against the
+  triglyceride fraction fits better with Cyp-11 and Cyp-12 exchanged; the conclusion
+  is the same either way.
 - The male CYP2C38 range is narrow (about 1.5 log2) and three male values are
   censored.
 - Heterozygous knockout.

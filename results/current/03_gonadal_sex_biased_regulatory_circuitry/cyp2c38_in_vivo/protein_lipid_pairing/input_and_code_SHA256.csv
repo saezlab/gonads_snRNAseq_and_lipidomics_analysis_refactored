@@ -1,5 +1,5 @@
 "role","path","sha256"
-"input","data/proteomics/cyp2c38ko/cyp2c38ko_liver_proteomics.csv","27fcd743f34c25a336ffc8ec36b6e1d6936b2e44c0c61bb0aeb0ae77a350de2f"
+"input","data/proteomics/cyp2c38ko/cyp2c38ko_liver_proteomics.csv","2e9320708dc8a9b1381b2151bc867d70a82449069daa35bc8ce8068f8242c3fc"
 "input","data/proteomics/cyp2c38ko/cyp2c38ko_liver_samples.csv","ac33d17f71781f95405ca60b2db50f049912923363117f8bac718498b2b28bf2"
 "input","data/metabolomics/cyp2c38ko_liver_20260609_merged.csv","befbffe480019302d301aa29c1bb3198827618d8b71e9490d99999f02ee4c46b"
 "input","results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv","06f6b1d4c0b5f89f58ce900ebfec14d830e90fc373ecd24922be37258287ae77"

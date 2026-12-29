@@ -1,7 +1,7 @@
 {
   "workflow": "11_cyp2c38_in_vivo_validation",
   "phase": "P4562 protein-lipid pairing",
-  "args": ["--output=results/runs/wf11_std/protein_lipid_pairing", "--permutations=1999", "--seed=20261209", "--workers=6"],
+  "args": ["--output=results/runs/wf11_back/protein_lipid_pairing", "--permutations=1999", "--seed=20261209", "--workers=6"],
   "permutations": 1999,
   "seed": 20261209,
   "workers": 6,
@@ -12,5 +12,5 @@
     "jsonlite": "1.9.1",
     "base": "4.4.3"
   },
-  "finished_UTC": "2026-12-29 18:46:14 UTC"
+  "finished_UTC": "2026-12-29 18:53:06 UTC"
 }
