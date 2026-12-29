@@ -95,7 +95,17 @@ assay_ko_proteomics_panel <- function(path, stats_path) {
     "A measured CYP2C38 animal sits on the zero line" = min(points$scaled[points$measured]) > .05)
   result <- assay_scaled_box(points[points$measured, ], tests,
     stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), names(comparisons)),
-    "CYP2C38 protein\n(max-normalised)", 44, 42, below = below[, c("sample", "facet", "group", "scaled")])
+    # SIZE, 29 December 2026. James: "4J: to avoid having too much white space either side can make a
+    # plot a bit wider". The page was 44 x 42 mm (124 x 119 pt) in a row whose other panels span
+    # 178.6 pt, so the panel sat in the middle of its column with 27 pt of blank page on either side of
+    # it. It is redrawn, not scaled, at 190 x 139 pt: 190 pt is what puts its ink on the 17.14 - 195.78
+    # pt column that 4D-4F hold in the row above, and 139 pt is what 4I's own reshape frees underneath
+    # it, which keeps the four boxes in proportion at the new width - each box goes from 14.6 to 24 pt
+    # wide against a plot that goes from 106 to 126 pt tall. Nothing inside the panel is respecified:
+    # the box width, the jitter, the marker sizes and the type are the ones every other panel from this
+    # function uses, and they are in points, so they do not follow the page.
+    "CYP2C38 protein\n(max-normalised)", msp_page_mm(190), msp_page_mm(139),
+    below = below[, c("sample", "facet", "group", "scaled")])
   result$data$sample_qc <- points[, c("sample", "facet", "group", "measured")]
   result
 }

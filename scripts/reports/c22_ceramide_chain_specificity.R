@@ -459,7 +459,16 @@ p_3h <- p_top / p_bot + plot_layout(heights = c(1.3, 1))
 ## size and never scaled. The panel keeps its own internal margin, which is 11.05 pt from the
 ## foot against G/K/L's 5.67, so its ink is about 2 pt shorter than G's on the same page; the
 ## assembly takes the ink bottoms level by placing the page, not by changing the margin.
-manuscript_panel_graphics(p_3h, file.path(panel_fig4, "Figure4H"), 59 * 1.162, 207 / 72 * 25.4)
+## SIZE, 29 December 2026. James: "the top of H should be aligned with the top of G (H height should be
+## scaled to G height if needed); H should be the same width as L so the letter can neatly sit below the
+## former". On the 194 x 207 pt page this panel carried 11.07 pt side margins and 11.08 pt top and bottom
+## against G/K/L's 5.56 and 5.60, so the same page gave it 11.0 pt less ink in each direction: its ink
+## top sat 10.9 pt below G's whenever the two ink feet were levelled, and its ink was 11.0 pt narrower
+## than L's, which is why the two letters could not both hug their panels. The page is therefore 205 x 218
+## pt, redrawn at that size and never scaled, which is the page that gives this panel the SAME INK as
+## G/K/L: 182.9 x 195.8 pt. Its tops, its feet and its two side edges then all line up with theirs
+## without anything being stretched, and the margin itself is left exactly as it was.
+manuscript_panel_graphics(p_3h, file.path(panel_fig4, "Figure4H"), 205 / 72 * 25.4, 218 / 72 * 25.4)
 
 ## ---- the delivery control, kept as a table only -----------------------------
 
