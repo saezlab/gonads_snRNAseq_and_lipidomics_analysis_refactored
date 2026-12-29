@@ -551,7 +551,7 @@ PANELS = [
  ("5", "A", "PC/PP hepatocyte nucleus proportions per mouse", ["FCG_ZON"], "21 female, 22 male", "Fig5A"),
  ("5", "B", "Whole-section FISH PC/PP tissue area: F sham, M sham, M GDX", ["FISH"], "6 female sham, 6 male sham, 5 male GDX", "Fig5B"),
  ("5", "C", "Hepatocyte sex bias vs zonation bias (sci-RNA-seq)", ["FCG_ZON"], "-", "Fig5C"),
- ("5", "D", "Representative Xenium images of Cyp2c38, one field per sex", ["XEN"], "representative images", "Fig5D"),
+ ("5", "D", "Aox3 sex inversion of zonation: Xenium transcript-density images, one field per sex, with the zoned hepatocytes ringed, and Aox3 in the pericentral and periportal hepatocytes of each core", ["XEN"], "5 cores per sex; representative images beside all ten cores as replicates", "Fig5D"),
  ("5", "E", "Sex bias vs zonation bias, 81 genes (Xenium)", ["XEN"], "-", "Fig5E"),
  ("5", "F", "Schematic: MALDI-MSI + RNA FISH on one section, and spatial sorting", ["MALDI4"], "one TMA core from each of three mice per sex (F, H, I, J)", "Fig5F"),
  ("5", "G", "MALDI-MSI zonation vs sorted-hepatocyte zonation, ion by ion", ["SORT", "MALDI4"], "126 sorted-to-MALDI matched ions; 5 + 5 sorted, 3 + 3 MALDI mice", "Fig5G"),
@@ -655,6 +655,8 @@ PANELS = [
  ("S13", "C", "Representative Xenium images, Cyp2f2 / Cyp2e1", ["XEN"], "representative", "FigS13C"),
  ("S13", "D", "Xenium segmentation examples", ["XEN"], "representative", "FigS13D"),
  ("S13", "E", "Representative Xenium images, C9", ["XEN"], "representative", "FigS13E"),
+ ("S13", "F", "Representative Xenium images of Cyp2c38, one field per sex (Figure 5D until 29 December 2026)", ["XEN"], "representative", "FigS13F"),
+ ("S13", "G", "Aox3 sex inversion of zonation across eight cohorts, with Aox1 as the negative control", ["FCG_ZON", "XEN", "SORT", "GDX_RNA", "PNPLA3KO", "BENMOSHE"], "one estimate per cohort; see each cohort's own row", "FigS13G"),
  ("S14", "A", "Zone proportions under alternative classification rules", ["FCG_ZON"], "-", "FigS14A"),
  ("S14", "B", "Score-based vs two-marker assignment per gene", ["FCG_ZON"], "-", "FigS14B"),
  ("S14", "C", "Sex bias of published zonation markers, whole and by zone", ["FCG_ZON"], "-", "FigS14C"),
@@ -703,8 +705,8 @@ SPECIAL = {  # per-panel overrides on top of the cohort join
 }
 # ("6", "I") was here while 6I was the spatial-sorting design cartoon; it left Figure 6 for Figure 5F on
 # 28 December 2026 and Figure 6I is now the N-acyl chain panel, which is not a schematic.
-SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("4", "D"), ("4", "I"), ("5", "D"),
-         ("7", "A")}
+SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("4", "D"), ("4", "I"),
+         ("7", "A")}  # ("5", "D") was here while Figure 5D was a schematic; since 29 December 2026 it is the Aox3 Xenium panel, which has an n.
 
 idx = json.load(open(track("docs/manuscript_index.json", "panel -> workflow/asset map")))
 SRC = {}
@@ -961,6 +963,7 @@ DATASET = {
  "tfn29_met": ("tfn29", "LC-MS metabolomics of the sorted fractions", f"{len(tfn_met)} fractions"),
  "tfn29_rna": ("tfn29", "Bulk RNA-seq of the sorted fractions (nf-core/rnaseq, STAR and Salmon)", f"{len(tfn_rna)} libraries"),
  "pnpla3_lip": ("pnpla3", WHOLE, f"{len(LS['pnpla3_lip'])} livers, one batch"),
+ "pnpla3_rna": ("pnpla3", "sci-RNA-seq of liver nuclei, reprocessed through the paper's own pipeline (Workflow 00H)", "21 libraries, the same animals as the lipidomics, sequenced on two flowcells and combined"),
  "csb327_lip": ("csb327", WHOLE, f"{len(LS['csb327_lip'])} livers"),
  "csb327_prot": ("csb327", "DIA proteomics (facility project P4562)", f"{len(pm)} livers"),
  "csb327_fish": ("csb327", "Whole-section RNA FISH (Cyp2e1, Cyp2f2)", f"{len(kseg)} sections, one per mouse: " + C["FISH_KO"]["n"]),
@@ -1004,7 +1007,7 @@ KEY_DS = {
  "FISH": ["csb177_fish"], "FISH_KO": ["csb327_fish"], "P14": ["csb303_rna"], "XO": ["xo_lip"],
  "SORT": ["tfn29_lip", "tfn29_met", "tfn29_rna"], "XEN": ["xen"], "PROT": ["wt_prot"],
  "MALDI4": ["maldi4_msi"], "MALDI2": ["maldi2_msi"], "MALDI24": ["maldi4_msi", "maldi2_msi"], "MSMS": ["maldi4_msms"],
- "PNPLA3KO": ["pnpla3_lip"], "KO": ["csb327_lip", "csb327_prot"], "KO_PHENO": ["csb327_pheno"],
+ "PNPLA3KO": ["pnpla3_lip", "pnpla3_rna"], "KO": ["csb327_lip", "csb327_prot"], "KO_PHENO": ["csb327_pheno"],
  "KD_APR_RNA": ["apr_rna"], "KD_MTMR11": ["apr_rna"], "KD_APR2504": ["apr_rna"], "KD_APR_LIP": ["apr_lip"], "KD_MTMR11_LIP": ["apr_lip"],
  "KD_ALL": KD_RNA + KD_LIP, "KD_CSB336": ["k336_rna"], "KD_CSB336_LIP": ["k336_lip"], "KD_CSB334": ["k334_rna", "k334_lip"],
  "LIPTREAT": ["t335_rna", "t335_lip"], "WD": ["cf453_lip", "cf453_rna", "cf453_pheno"], "WD_PLOIDY": ["cf453_ploidy"],
@@ -1017,8 +1020,9 @@ KEY_DS = {
 # points to the panels that show their lipids.
 PICK = {
  "GDX_HR": {"csb177_rna": "S5C S2E", "csb177_lip": "S5D"},
- "SORT": {"tfn29_lip": "5G 5K 5L S1G 6I S16E S16F S16G", "tfn29_met": "S16D", "tfn29_rna": "S16D S17E"},
+ "SORT": {"tfn29_lip": "5G 5K 5L S1G 6I S16E S16F S16G", "tfn29_met": "S16D", "tfn29_rna": "S16D S17E S13G"},
  "KO": {"csb327_lip": "4I 4K 4L S2B S2C S2F", "csb327_prot": "4I 4J"},
+ "PNPLA3KO": {"pnpla3_lip": "S5G", "pnpla3_rna": "S13G"},
  "KD_CSB334": {"k334_rna": "3C 3D", "k334_lip": "3C 3E 3F S8C"},
  "LIPTREAT": {"t335_rna": "4D 4H S11B S11A S11E S17E", "t335_lip": "4D 4F S11D"},
  "WD": {"cf453_lip": "7A 7E 7F 7H 7K 7L 7M S2B S2C S2F S7C S18A S19A S19B S19C S19D S19E S19F S19G",
