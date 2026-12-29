@@ -278,11 +278,8 @@ SORTED_MALDI_ZONATION_RHO <- c(mean = .299, female = .251, male = .324)
 # object and a rank correlation is not. It is NOT the rho above: r = 0.249 against rho = 0.299, and
 # the legend keeps the rank correlation and its p value where they are named as such.
 SORTED_MALDI_ZONATION_PEARSON <- .2492
-# The head room above the cloud, as a share of the drawn y range. It was .30 while the three-line
-# statistics block stood in the top left corner; with that block gone the panel needs only what the
-# two upper ion names take, and .10 leaves the topmost of them (PI 40:6 at y 0.418) 0.055 clear of
-# the axis.
-FIG5F_HEADROOM <- .10
+# The axes are symmetric about zero, as Figure 5G's are, and hold the envelope below.
+FIG5F_LIMITS <- list(x = c(-.76, .76), y = c(-.45, .45))
 SORTED_MALDI_ZONATION_N <- 126L
 # The four ions Figure 5H and Figure 5I image, and where each name is set on this panel. text_x,
 # text_y is the end of the name the leader does NOT leave from, in data units; hjust says which end
@@ -290,9 +287,9 @@ SORTED_MALDI_ZONATION_N <- 126L
 # no ceramide-phosphate species and the ion is therefore not among the 126 matches (see above).
 SORTED_MALDI_ZONATION_IONS <- c("CerP 40:1;O2", "SM 40:1;O2", "PI 36:2", "PI 40:6")
 SORTED_MALDI_ZONATION_SPOTS <- utils::read.csv(text = "label,text_x,text_y,hjust
-SM 40:1;O2,.38,.310,0
-PI 40:6,.47,.418,0
-PI 36:2,.06,-.285,0")
+SM 40:1;O2,.30,.410,0
+PI 40:6,-.10,.410,1
+PI 36:2,.06,-.380,0")
 # The envelope the panel was laid out for, a hundredth of a unit outside the data as it stands
 # (sorted -.533 to .750, MALDI -.300 to .431). The axes are left to ggplot's expansion rather than
 # fixed to these numbers, so this is an assertion and not a clipping rule: a point that leaves the
@@ -336,16 +333,10 @@ sorted_maldi_zonation_panel <- function(path) {
         ions$maldi_zonation >= SORTED_MALDI_ZONATION_LIMITS$maldi[1L] - 1e-6 &
         ions$maldi_zonation <= SORTED_MALDI_ZONATION_LIMITS$maldi[2L] + 1e-6))
   mean_row <- rho[rho$contrast == "mean of sexes", ]
-  # THE TREND LINE AND ITS COEFFICIENT, 28 December 2026. James: "add a trend line annotated with the
-  # correlation coefficient; drop the test from the top left hand corner". A trend line is least
-  # squares, so the coefficient set on it is PEARSON r, recomputed here from the same 126 matched
-  # ions, exactly as Figure 3B annotates its own fit (sphingolipid_chain_length_panels.R). The
-  # Spearman rho the panel used to print stays in the LEGEND, where it is named as a rank
-  # correlation; a line labelled with a rank correlation would invite the reader to take the line as
-  # that correlation, which it is not. The three-line block that carried rho, the p value, the sign
-  # agreement and the two per-sex rho is gone from the page; every number in it is in the legend.
+  # The trend line is the least-squares fit, so its coefficient is Pearson r. It is stated in the legend
+  # and not on the page (James, 29 December 2026: the correlation coefficient is not the main point, and
+  # the panel should be format-wise like Figure 5G).
   pearson <- stats::cor.test(ions$sorted_zonation, ions$maldi_zonation, method = "pearson")
-  note <- sprintf("Pearson r = %s", sub("-", "\u2212", sprintf("%.2f", pearson$estimate), fixed = TRUE))
   ions <- ions[order(ions$same_sign_zonation), ]   # the agreeing ions on top, as S16F stacks its own
   # The Figure 5 ions, named on their own points as Figure 5G names them. The leader leaves the end of
   # the name that hjust does not set, so the words never cross the line that points at the marker.
@@ -363,9 +354,8 @@ sorted_maldi_zonation_panel <- function(path) {
   named$segment_x <- named$text_x + ifelse(named$hjust == 1, .01, -.01)
   # A name must not be set on top of a marker. The box each name covers is measured in data units from
   # the real Arial metrics and the axis spans the panel was laid out for, and no point may fall in it.
-  x_range <- range(ions$sorted_zonation) + c(-.05, .05) * diff(range(ions$sorted_zonation))
-  y_range <- range(c(ions$maldi_zonation, spots$text_y))
-  y_range <- y_range + c(-.05, FIG5F_HEADROOM) * diff(y_range)
+  x_range <- FIG5F_LIMITS$x * 1.1   # ggplot's 5% of the span at either end
+  y_range <- FIG5F_LIMITS$y * 1.1
   span <- c(diff(x_range), diff(y_range))
   per_pt <- span / c(140, 140)   # the plotting area of a 175 x 175 pt page, less axes and titles
   named$width <- vapply(named$label, msp_width_pt, numeric(1L), size = 7, face = "bold") * per_pt[1L]
@@ -374,7 +364,10 @@ sorted_maldi_zonation_panel <- function(path) {
   covered <- vapply(seq_len(nrow(named)), function(i) any(
     ions$sorted_zonation > named$left[i] - .004 & ions$sorted_zonation < named$left[i] + named$width[i] + .004 &
       abs(ions$maldi_zonation - named$text_y[i]) < named$half[i] + .004), logical(1L))
-  stopifnot("A Figure 5F ion name is set on top of a marker" = !any(covered))
+  stopifnot("A Figure 5F ion name is set on top of a marker" = !any(covered),
+    "A Figure 5F ion name is not inside the plotting area" =
+      all(named$left > x_range[1L] + 2 * per_pt[1L] & named$left + named$width < x_range[2L] &
+        abs(named$text_y) + named$half < y_range[2L] - 2 * per_pt[2L]))
   # The fit, in the panel's own data units, so that the assertions below are made on the line that is
   # drawn rather than on one computed a second time. geom_smooth draws it over the data's own x span.
   fit <- stats::lm(maldi_zonation ~ sorted_zonation, data = ions)
@@ -403,23 +396,14 @@ sorted_maldi_zonation_panel <- function(path) {
       colour = "black", size = 7, size.unit = "pt", fontface = "bold", family = manuscript_panel_font,
       inherit.aes = FALSE) +
     ggplot2::scale_colour_manual(values = c(`TRUE` = "black", `FALSE` = "grey72"), guide = "none") +
-    ggplot2::scale_x_continuous(breaks = seq(-.5, .75, .25), labels = msp_sparse_labels(c(-.5, 0, .5))) +
-    # The head room went from .20 to .30 of the data range when the panel was squared, because the
-    # topmost ion (0.226, 0.431) printed through the third line of the statistics block. That block
-    # is gone, so the head room comes back to FIG5F_HEADROOM: what is left is the room the two upper
-    # ion names need above the cloud, which the name assertions above measure.
-    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.05, FIG5F_HEADROOM)),
-      breaks = seq(-.25, .5, .25), labels = msp_sparse_labels(c(-.25, 0, .25, .5))) +
+    ggplot2::scale_x_continuous(breaks = seq(-.5, .5, .25), labels = msp_sparse_labels(c(-.5, 0, .5))) +
+    ggplot2::scale_y_continuous(breaks = c(-.4, -.2, 0, .2, .4), labels = msp_sparse_labels(c(-.4, 0, .4))) +
+    ggplot2::coord_cartesian(xlim = FIG5F_LIMITS$x, ylim = FIG5F_LIMITS$y, clip = "off") +
     # One line each, with the defining word in bold, as Figure 5G sets its two (James, 28 December 2026:
     # "format-wise as close as possible"). The quantity is the same; it is said in fewer words.
     ggplot2::labs(x = msp_axis_title("Sorted hepatocytes", "(log2 PC / PP)"),
-      y = msp_axis_title("MALDI-MSI", "(log2 PC / PP)"), subtitle = note) +
-    msp_theme() +
-    # The coefficient is set over the panel, centred, at 7 pt, exactly as Figure 3B sets its own
-    # Pearson r over its fit. A subtitle cannot be covered by a point, which is why the corner block
-    # needed two assertions and this needs none.
-    ggplot2::theme(plot.subtitle = ggplot2::element_text(size = 7, hjust = .5,
-      family = manuscript_panel_font, colour = "black", margin = ggplot2::margin(b = 1)))
+      y = msp_axis_title("MALDI-MSI", "(log2 PC / PP)")) +
+    msp_theme()
   message(sprintf("Figure 5F: %d matched ions; zonation rho %.3f (p %.2g), female %.3f, male %.3f; %d agree in sign; Pearson r %.3f (p %.2g), slope %+.3f; named %s",
     nrow(ions), drawn[["mean"]], mean_row$spearman_p, drawn[["female"]], drawn[["male"]], mean_row$n_same_sign,
     unname(pearson$estimate), pearson$p.value, stats::coef(fit)[["sorted_zonation"]],

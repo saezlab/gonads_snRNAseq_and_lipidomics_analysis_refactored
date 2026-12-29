@@ -247,11 +247,13 @@ maldi_msms_table <- function(msms, expt4, expt2, matches) {
 # of the data (PI 36:2 to its lower right) with long straight connectors, so each label is unambiguously
 # tied to its point. The supplementary version (maldi_whole_section_ions) places them the same way, in the space below the
 # data: CerP and SM 40:1;O2 lie on almost the same point, and repelled labels landed on the cloud.
+# The side of the plotting area on the 62 x 62 mm page, rounded down.
+MALDI_SCATTER_AREA_PT <- 134
 maldi_scatter_labels <- function(labels, main_figure) {
   labels$label_colour <- ifelse(grepl("only|Not", labels$category), "grey30",
     MALDI_ZONE_SEX_COLOURS[as.character(labels$category)])
   spots <- data.frame(label = c("PI 40:6", "CerP 40:1;O2", "SM 40:1;O2", "PI 36:2"),
-    text_x = c(-.56, -.56, -.56, .30), text_y = c(-.30, -.78, -1.22, -1.38), hjust = c(1, 1, 1, 0))
+    text_x = c(-.56, -.31, -.42, .30), text_y = c(-.30, -.66, -1.42, -1.42), hjust = c(1, 1, 1, 0))
   if (!main_figure) {
     spots$text_x <- c(-.51, .08, -.31, .13)
     spots$text_y <- c(-1.07, -3.40, -2.60, -2.60)
@@ -260,6 +262,16 @@ maldi_scatter_labels <- function(labels, main_figure) {
   stopifnot(setequal(spots$label, labels$label))
   labels <- merge(labels, spots, by = "label")
   labels$segment_x <- labels$text_x + ifelse(labels$hjust == 1, .01, -.01)
+  # Every name of the main-figure panel stands inside the plotting area and clear of both axes (James,
+  # 29 December 2026). The limits are +/-1.14 and +/-1.55 with ggplot's 5% of the span beyond them.
+  if (main_figure) {
+    per_pt <- c(2.508, 3.41) / MALDI_SCATTER_AREA_PT
+    wide <- vapply(labels$label, msp_width_pt, numeric(1L), size = 7, face = "bold") * per_pt[1L]
+    left <- labels$text_x - labels$hjust * wide
+    stopifnot("A Figure 5G ion name is not inside the plotting area" =
+      all(left > -1.254 + 2 * per_pt[1L] & left + wide < 1.254 - 2 * per_pt[1L]) &&
+      all(abs(labels$text_y) + .5 * 7 * per_pt[2L] < 1.705 - 2 * per_pt[2L]))
+  }
   layers <- list(
     ggplot2::geom_segment(data = labels, ggplot2::aes(x = segment_x, y = text_y, xend = zonation_pp_vs_pc,
       yend = sex_log2fc_combined), colour = labels$label_colour, linewidth = .25, inherit.aes = FALSE),
