@@ -800,7 +800,8 @@ msp_lipid_validation <- function(panel, io, paths) {
   # assembled by script and never placed in Illustrator, so it keeps the 59 x 67 mm page it was
   # drawn at on 18 December rather than the 1.162 x frame the Figure 3 scatters need.
   if (panel == "S9C") return(msp_panel(p, tables, 59, 67))
-  if (!fig3) return(msp_panel(p, tables, msp_page_mm(178), msp_page_mm(186)))
+  # 199 pt tall since 29 December 2026, when Figure 6's three rows were set to one height.
+  if (!fig3) return(msp_panel(p, tables, msp_page_mm(178), msp_page_mm(199)))
   # HEIGHT, 28 December 2026. James: "the rows feel a bit tall. pls make them slightly shorter without
   # making them overly crowded." 4K and 4L are the only panels of Figure 4 whose height the figure can
   # spend: their row's other column is 4I stacked over 4J, and that stack - 4I's ink, the 12.78 pt its

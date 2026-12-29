@@ -2645,7 +2645,7 @@ Rscript scripts/reports/enzyme_knockdown_class_survey.R --output=results/runs/en
 
 **Figure 6G: the chain-length and saturation enzyme panel, in zonation — Plot-only entry; its artwork moves into Figure 5F**
 
-Draw Figure 6G at its slot size: every hepatocyte-expressed enzyme of the 97-enzyme chain-length and saturation panel placed on Figure 6A's axes, at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, coloured by the four sex-and-zone classes of Figure 6A-B where the enzyme is zonated in one gonadal sex and not the other, ringed where Figure 6 selects it, and with Cers6 drawn large and in black.
+Draw Figure 6G at its slot size: every hepatocyte-expressed enzyme of the lipid-structure panel placed on Figure 6A's axes, at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, coloured by the four sex-and-zone classes of Figure 6A-B where |t| > 4.4 in exactly one gonadal sex and the sex-by-zone interaction |t| > 4.4, all at one size, and with Cers6 in dark grey.
 
 **Entry:** `scripts/reports/enzyme_panel_zonation.R`
 
@@ -2660,7 +2660,7 @@ Draw Figure 6G at its slot size: every hepatocyte-expressed enzyme of the 97-enz
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
 | Chain-length and saturation enzyme panel<br>The genes drawn, their hepatocyte expression flag and their gonadal sex-bias call. Read at run time, so a change to the panel reaches the page without an edit to the producer. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/tables/TableS15_enzyme_panel.csv` | 26<br>plot-only | Shipped in Git<br>Shipped in Git. |
-| Zonation t statistics and the selected sex-polarised genes<br>The two drawn axes, the sex x zone interaction t behind the rings, and Figure 6's own selection | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/sex_specific_zonation_genes_summary.csv` | 05<br>plot-only | Shipped in Git<br>Shipped in Git. |
+| Zonation t statistics and the selected sex-polarised genes<br>The two drawn axes, the sex x zone interaction t of the colour rule, and Figure 6's own selection | `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv`<br>`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/sex_specific_zonation_genes_summary.csv` | 05<br>plot-only | Shipped in Git<br>Shipped in Git. |
 | Measured main-figure layout<br>The Fig6G row gives the page its width and height, so the drawn page and the assembled figure cannot disagree | `results/figure_panels/main_figure_layout.csv` | curated<br>plot-only | Shipped in Git<br>Shipped in Git. |
 
 | Output | Location | Mode |

@@ -86,7 +86,7 @@ EZS_SOURCE_6G <- "scripts/reports/enzyme_panel_zonation.R"
 # pages, its gutter and its margins are recorded in the Fig6H row of
 # results/figure_panels/main_figure_layout.csv. It is REDRAWN at 170 pt, never scaled: the type, the
 # ticks and the points keep their own sizes and the four columns are simply laid across more paper.
-EZS_PAGE_PT <- c(width = 170, height = 175)
+EZS_PAGE_PT <- c(width = 157, height = 199)
 # From the axis down to the top of the sex names, in points.
 EZS_NAME_DROP_PT <- 13
 EZS_COLUMNS <- data.frame(

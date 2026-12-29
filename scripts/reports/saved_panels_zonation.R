@@ -291,14 +291,16 @@ msp_zone_classes <- function(io, paths) {
 # only its left edge moves, so every box, leader and name keeps the size it had.
 # The 2 pt left margin is the one the cartoon used to leave: with the region hard against x = 0 the key's first
 # rule lands on the page edge itself, which is the one place a renderer can clip.
-MSP_6D_PAGE <- c(width = 252, height = 152)
-MSP_6D_REGION <- c(2, 0, 247.58, 150.45)
+# 39 pt taller since 29 December 2026, when Figure 6's three rows were set to one height. The unit of the
+# drawing is unchanged (2.691 pt), so boxes, names and lines keep their size and only the white space grows.
+MSP_6D_PAGE <- c(width = 252, height = 191)
+MSP_6D_REGION <- c(2, 0, 247.58, 189.45)
+MSP_6D_UNITS <- c(width = 92, height = 55.9 + 39 * 92 / 247.58)
 
 msp_zonal_boxes <- function(io, paths) {
   genes <- data.frame(gene = c("Fmo3", "Mtmr11", "Sult3a1", "Kitl"), context = c("OPP", "TPP", "OPC", "TPC"),
-    # Units of .95 mm (2.691 pt): the 92 x 55.9 mm layout at the 95.2% it had been placed at in Figure 5. Rows 4 mm
-    # apart.
-    x = c(22.6, 69.4, 22.6, 69.4), y = c(52.6, 52.6, 25.2, 25.2))
+    # Units of .95 mm (2.691 pt): the 92 x 55.9 mm layout at the 95.2% it had been placed at in Figure 5.
+    x = c(22.6, 69.4, 22.6, 69.4), y = MSP_6D_UNITS[["height"]] - c(3.3, 3.3, 38.9, 38.9))
   genes$fill <- unname(ZONATION_GONAD_COLORS[genes$context])
   genes$text <- "white"
   wrap <- function(s) {
@@ -317,7 +319,7 @@ msp_zonal_boxes <- function(io, paths) {
     data <- data[order(-abs(data$r_new)), ]
     k <- seq_len(nrow(data))
     data$box_x <- g$x + c(-1, 0, 1, -1, 0, 1)[k] * 15.35  # boxes wide enough for "LPE(O-20:0)" at 7 pt
-    data$box_y <- g$y - 10.6 - c(0, 0, 0, 1, 1, 1)[k] * 7
+    data$box_y <- g$y - 14 - c(0, 0, 0, 1, 1, 1)[k] * 8.5
     data$gene_x <- g$x
     data$gene_y <- g$y
     data$fill <- g$fill
@@ -341,7 +343,7 @@ msp_zonal_boxes <- function(io, paths) {
       size = 7, size.unit = "pt", family = manuscript_panel_font) +
     ggplot2::scale_linetype_manual(values = c(`Positive r` = "solid", `Negative r` = "22"), guide = "none") +
     ggplot2::scale_fill_identity() + ggplot2::scale_colour_identity() +
-    ggplot2::coord_fixed(xlim = c(0, 92), ylim = c(0, 55.9), expand = FALSE, clip = "off") +
+    ggplot2::coord_fixed(xlim = c(0, MSP_6D_UNITS[["width"]]), ylim = c(0, MSP_6D_UNITS[["height"]]), expand = FALSE, clip = "off") +
     ggplot2::theme_void(base_family = manuscript_panel_font)
   # THE LOBULE CARTOON IS GONE, 28 December 2026. Until today a female slice of the lobule stood above a male
   # one at the left of this page, meeting at the central vein, and carried the four PC / PP zone names that
@@ -350,7 +352,11 @@ msp_zonal_boxes <- function(io, paths) {
   # stands directly over this panel on the same four sex-and-zone colours and names both zones on its own axes,
   # so the key is read there. The drawing occupied the first 26 pt of the page; the networks now start where it
   # did and the page is 26 pt narrower, which is the width Figure 6E grows into.
-  stopifnot("The networks of Figure 6D no longer start at the page's own left margin" = MSP_6D_REGION[1L] <= 2,
+  stopifnot("Figure 6D's region no longer keeps one unit in both directions" =
+      abs(MSP_6D_REGION[3L] / MSP_6D_UNITS[["width"]] - MSP_6D_REGION[4L] / MSP_6D_UNITS[["height"]]) < .01,
+    "A box of Figure 6D reaches the key or the network below it" =
+      min(nodes$box_y) - 3.1 > 1.6 + 1.3 && min(nodes$box_y[nodes$gene_y == max(nodes$gene_y)]) - 3.1 > min(nodes$gene_y) + 2.7,
+    "The networks of Figure 6D no longer start at the page's own left margin" = MSP_6D_REGION[1L] <= 2,
     "Figure 6D's region no longer fits its page" =
       MSP_6D_REGION[1L] + MSP_6D_REGION[3L] <= MSP_6D_PAGE[["width"]] &&
       MSP_6D_REGION[2L] + MSP_6D_REGION[4L] <= MSP_6D_PAGE[["height"]])

@@ -6107,7 +6107,7 @@
     "scripts/reports/enzyme_panel_zonation.R"
    ],
    "plan": "docs/workflow_plans/05_zonation_analysis.md",
-   "purpose": "Draw Figure 6G at its slot size: every hepatocyte-expressed enzyme of the 97-enzyme chain-length and saturation panel placed on Figure 6A's axes, at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, coloured by the four sex-and-zone classes of Figure 6A-B where the enzyme is zonated in one gonadal sex and not the other, ringed where Figure 6 selects it, and with Cers6 drawn large and in black.",
+   "purpose": "Draw Figure 6G at its slot size: every hepatocyte-expressed enzyme of the lipid-structure panel placed on Figure 6A's axes, at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, coloured by the four sex-and-zone classes of Figure 6A-B where |t| > 4.4 in exactly one gonadal sex and the sex-by-zone interaction |t| > 4.4, all at one size, and with Cers6 in dark grey.",
    "status": "Plot-only entry; its artwork moves into Figure 5F",
    "inputs": [
     {
@@ -6128,7 +6128,7 @@
      ],
      "producer": "05",
      "mode": "plot-only",
-     "role": "The two drawn axes, the sex x zone interaction t behind the rings, and Figure 6's own selection",
+     "role": "The two drawn axes, the sex x zone interaction t of the colour rule, and Figure 6's own selection",
      "availability_note": "Shipped in Git."
     },
     {
