@@ -49,7 +49,7 @@
 # REDRAWN, NOT RESCALED. The page was 143 x 52 pt, a window on to FCGL_Fig4.ai's own coordinates. It
 # is 156 x 74 pt now, and every coordinate below is a fresh page point, x right and y down from the
 # top left corner, because a panel that changes shape is redrawn at the new size. The height comes
-# from squaring Figure 5G to 175 x 175 (answer 18, +29 pt). The width comes from Figure 5E moving
+# from squaring Figure 5G to 175 x 175 (answer 18, +29 pt). The width comes from the Xenium scatter moving
 # 20 pt right and the Xenium box loosening to a 6 pt pad (answer 17), together with this panel taking
 # the left column's own left edge, which Figures 5G and 5H already sit on and which it did not.
 # Hard-coded coordinates are correct here, not a smell.

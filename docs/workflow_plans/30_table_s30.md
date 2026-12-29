@@ -92,7 +92,7 @@ Judgements, none of which breaks the rule:
   10 mice). No file gives animal identifiers that would link them, and no record
   says an animal was used twice.
 - **`MALDI24` and `KD_ALL` are comparisons, not datasets.** Figure S15C matches
-  ions between the two MALDI experiments, and Figures S10B and S17E put all siRNA
+  ions between the two MALDI experiments, and Figures S10B and S17D put all siRNA
   rounds side by side. Each sits under every dataset it uses.
 - **Each in vitro experiment has its own preparation.** The six experiments
   (2025-03-19, 2025-03-25, 2025-04-23, CSB334, CSB335, CSB336) are six cohort
@@ -139,7 +139,7 @@ Left empty or unstated in part (a), not filled in:
 | XO and XX (24 mice) | class row of `data/metabolomics/xx_vs_xo_20260619/*/Normalized_TIC/Normalized-TIC_curated.txt` (both ion modes must agree) |
 | Sorted hepatocytes (10 mice) | Workflow 19 `FigureS16E_sorted_lipid_zonation_stats.csv` |
 | Xenium (10 cores) | Workflow 10 `xenium/checks/sex_by_core_xist.csv` |
-| MALDI experiment 4 (Fig 5F–J, S15A–D, S16C, S16F; 3 mice per sex, 497 ions) | `data/maldi_msi/expt4/samples.csv`, Workflow 24 `Figure4H_points.csv` |
+| MALDI experiment 4 (Fig 5F–I, S15A–D, S16C, S16F; 3 mice per sex, 497 ions) | `data/maldi_msi/expt4/samples.csv`, Workflow 24 `Figure4H_points.csv` |
 | MALDI experiment 2 (S15C, S16A–B; 1 mouse per sex, 373 ions) | `data/maldi_msi/expt2/sections.csv` and the 373-ion export |
 | WT proteomics (12) | `data/proteomics/wt_liver_proteomics.csv` |
 | *Cyp2c38* hetKO omics (32) and phenotyping (the same 32, of 53 organ records) | the protein–lipid pairing manifest; `data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv`; `data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv` |
@@ -216,6 +216,6 @@ manuscript is not part of the repository, so nothing from it is written.
 ## Caveats
 
 - Xenium: the unit is the TMA core, one core per mouse (laboratory notebook entry CSB199). Tests are cell-level.
-- Fig 5I–J show one Experiment 4 core per sex; the Experiment 2 sections are shown whole in S16A–B.
+- Fig 5I shows one Experiment 4 core per sex; the Experiment 2 sections are shown whole in S16A–B.
 - Knockdown and lipid-treatment n are wells from one hepatocyte preparation pooled from two mice, so they are technical replicates. Part (a) gives each experiment its own preparation.
 - The gonadectomy vehicle arms keep the vehicle mice without a pump, which the hormone-replacement analysis excludes (see the discrepancies file).

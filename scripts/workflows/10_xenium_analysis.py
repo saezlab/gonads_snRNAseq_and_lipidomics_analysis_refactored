@@ -23,7 +23,7 @@ public data. It
      sets them right here, and the script stops unless every female core expresses more
      Xist than every male core;
   6. runs the Wilcoxon contrasts (Scanpy defaults) behind Table S13, Table S25 and
-     Figures 2F and 5E, plus portal-versus-central contrasts within each sex;
+     Figures 2F and 5D, plus portal-versus-central contrasts within each sex;
   7. writes them as the collaborator's four workbooks, same sheets, columns and signs, in a
      manuscript-shaped tree under --output, and stops unless every sheet matches the
      retained workbook within the tolerances of compare_workbooks();
@@ -33,7 +33,7 @@ public data. It
   9. repeats the female-versus-male comparison in all hepatocytes with the tissue core as the
      replicate (five against five; one core per mouse), as a control on the cell-level tests.
 
-Figures 2F and 5E are then drawn from the rerun by the saved-panel renderer, which reads the
+Figures 2F and 5D are then drawn from the rerun by the saved-panel renderer, which reads the
 same workbooks:
   Rscript scripts/reports/render_saved_manuscript_panels.R --input-root=OUTPUT --panels=2F,4D --output=FRESH_DIR
 
@@ -89,7 +89,7 @@ NUCLEUS_BUFFER_UM = 1.0
 MAX_NUCLEUS_ASPECT = 10.0
 MIN_MARKER_COUNTS = 10
 MIN_MARKER_CELLS = 5
-DISPLAY_LOGFC = 0.5     # Figures 2F and 5E
+DISPLAY_LOGFC = 0.5     # Figures 2F and 5D
 ALPHA = 0.05
 
 
@@ -514,11 +514,11 @@ def manuscript_statistics(cells, de: pd.DataFrame, panel: pd.DataFrame, pairs_st
              ("Figure 2F", "also |logFC| > 0.5 (highlighted)", int(shown.sum()), ""),
              ("Figure 2F", "female-biased among highlighted", int((shown & (sex["logfc"] > 0)).sum()), ""),
              ("Figure 2F", "male-biased among highlighted", int((shown & (sex["logfc"] < 0)).sum()), ""),
-             ("Figure 5E", "|logFC| > 0.5 for both sex and portal vs central", int(both.sum()), "")]
+             ("Figure 5D", "|logFC| > 0.5 for both sex and portal vs central", int(both.sum()), "")]
     for gene in ["Aox3", "Cyp2c38", "C9"]:
         for subset in ["female", "male"]:
             r = de.query("analysis == 'zonation_within_sex' and subset == @subset and gene == @gene").iloc[0]
-            rows.append(("Figure S17C" if gene == "Aox3" else "Figure 5D / S13E", f"{gene} portal vs central, {subset}",
+            rows.append(("Figure 5E" if gene == "Aox3" else "Figure S13F" if gene == "Cyp2c38" else "Figure S13E", f"{gene} portal vs central, {subset}",
                          round(float(r["logfc"]), 3), f"adjusted p = {r['p_adj']:.3g}"))
     return pd.DataFrame(rows, columns=["item", "statistic", "value", "note"])
 
@@ -635,7 +635,7 @@ def main() -> None:
     if (check["status"] != "reproduced").any():
         fail("some retained sheets differ from the rerun; see checks/retained_workbooks_vs_rerun.csv")
     print(f"Workflow 10: done, {out}")
-    print(f"Figures 2F and 5E: Rscript scripts/reports/render_saved_manuscript_panels.R --input-root={out} "
+    print(f"Figures 2F and 5D: Rscript scripts/reports/render_saved_manuscript_panels.R --input-root={out} "
           f"--panels=2F,4D --output=FRESH_DIR")
 
 

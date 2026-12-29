@@ -15,9 +15,9 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
     # The gene-agreement cloud left Figure 2 on 28 December 2026: it was 2J and is S6F now, the
     # mouse-human scatter that was 2K is 2J, and S6's old F and G moved down to G and H.
     human = c("2I", "2J", "human_direction_agreement", "S6E", "S6F", "S6G", "S6H"),
-    assays = c("4E", "4F", "cyp2d9_knockdown_efficiency", "4J", "6E", "S1G", "S4C", "S4D", "S9B", "prespecified_knockdown_efficiency", "S10C", "S10A", "S11A", "S11E", "S17D"),
+    assays = c("4E", "4F", "cyp2d9_knockdown_efficiency", "4J", "6E", "S1G", "S4C", "S4D", "S9B", "prespecified_knockdown_efficiency", "S10C", "S10A", "S11A", "S11E", "S17C"),
     plasma = c("1J", "S2D"), subclass = c("S2B", "S2C", "S2F"), mouse = "S2A", xo = "S1C", binding = "S4B",
-    sorted = c("S16D", "S16E", "S16F", "S16G", "6I", "5G", "5K", "5L"), assignment = "S14B", phenotype = "S11C", sirna = "S10B")
+    sorted = c("S16D", "S16E", "S16F", "S16G", "6I", "5G", "5J"), assignment = "S14B", phenotype = "S11C", sirna = "S10B")
   files <- list(fcg = c("scores", "markers", "object"), atlas = c("nuclei", "genes", "markers", "expression"),
     cf453 = c("cells", "scores", "phenotype"),
     gdx = c("metadata", "rna", "lipids"), p14 = c("p14", "fcg", "gdx"),

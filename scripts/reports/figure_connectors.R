@@ -13,7 +13,7 @@
 #   Figure2_connectors.pdf   the sci-RNA-seq arm of 2A to the five cell types of 2B
 #   Figure4_connectors.pdf   "Top 3 correlated genes per lipid" of 4A to the network of 4B
 #   Figure5_connectors.pdf   the headings XENIUM over 5D and 5E and SPATIAL LIPIDOMICS over 5F; the box
-#                            round the Xenium panels 5D and 5E and the L round 5F to 5L
+#                            round the Xenium panels 5D and 5E and the L round 5F to 5J
 #
 # They are not manuscript panels, so they have no entry in docs/manuscript_index.json. Their checksums are in
 # results/figure_panels/connector_manifest.csv, which this script writes and
@@ -338,7 +338,7 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
   # figure has no heading (James). Drawn as grobs because the 7 to 9 pt rule for panel text applies to text layers.
   letters <- utils::read.csv(layout)
   letters <- letters[letters$figure == "5" & nzchar(trimws(letters$letter)), ]
-  heading <- data.frame(x = letters$letter_x_pt[match(c("F", "D"), letters$letter)] + 37.522, baseline = 267.61,
+  heading <- data.frame(x = letters$letter_x_pt[match(c("F", "E"), letters$letter)] + 37.522, baseline = 267.61,
     label = c("SPATIAL LIPIDOMICS", "XENIUM"))
   text <- msp_page_text(heading$label, heading$x, heading$baseline, 12, face = "bold")
   heading_width <- msp_width_pt(heading$label[1L], 12, face = "bold")
@@ -364,7 +364,7 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
   held <- fig5_point_in_ring(letters$letter_x_pt, letters$letter_baseline_pt, ring_x, ring_y) &
     fig5_point_in_ring(letters$letter_x_pt, letters$letter_baseline_pt - cap, ring_x, ring_y)
   pages <- utils::read.csv(layout)
-  images <- pages[pages$reference == "Fig5D", ]
+  images <- pages[pages$reference == "Fig5E", ]
   stopifnot(
     "A box of Figure 5 is wider than the artboard's art span" = all(boxes$right < 598.92),
     "A box of Figure 5 runs off the page" = all(boxes$left > 0 & boxes$top > 0 & boxes$bottom < 792),
@@ -381,11 +381,11 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
       all(fig5_point_in_ring(heading$x[1L] + c(0, heading_width), rep(heading$baseline[1L] - .716 * 12, 2L),
         ring_x, ring_y)),
     # The boxes are drawn from measurements, so the thing that moves them is a panel moving in the layout.
-    # F to L must all be inside the L and D and E outside it, and it fails here if a letter is added, moved or
+    # F to J must all be inside the L and D and E outside it, and it fails here if a letter is added, moved or
     # relettered without the boxes being measured again.
-    "The L of Figure 5 does not hold exactly F to L" =
-      identical(sort(letters$letter[held]), c("F", "G", "H", "I", "J", "K", "L")),
-    "Figure 5D's images hang below the L's underside" =
+    "The L of Figure 5 does not hold exactly F to J" =
+      identical(sort(letters$letter[held]), c("F", "G", "H", "I", "J")),
+    "Figure 5E's images hang below the L's underside" =
       nrow(images) == 1L && images$top_pt + images$height_pt < notch_y,
     "The XENIUM heading of Figure 5 runs into the images under it" =
       heading$baseline[2L] + 2 < images$top_pt)

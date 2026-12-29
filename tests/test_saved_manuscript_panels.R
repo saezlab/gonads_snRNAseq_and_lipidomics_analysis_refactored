@@ -22,7 +22,7 @@ stopifnot(nrow(pca$points) == 43L, sum(pca$points$group == "Ovaries") == 21L,
 # MSP_TEXT_PT ceiling. Shrink 1D back and the title leaves the 7-9 pt band again.
 fig1 <- lapply(c("1B", "1C", "1D"), msp_lipids, io = io, paths = paths)
 pages <- vapply(fig1, function(panel) floor(c(panel$width, panel$height) / 25.4 * 72), numeric(2L))
-stopifnot(identical(pages, cbind(c(154, 147), c(176, 190), c(183, 535))))
+stopifnot(identical(pages, cbind(c(154, 147), c(197, 188), c(183, 535))))
 
 lipids <- load_lipidomic_data(verbose = FALSE)
 roster <- load_metadata(paths$overview, verbose = FALSE)
@@ -56,7 +56,7 @@ stopifnot(identical(two_b$in_display_range, abs(two_b$PC1) <= 134.5), sum(!two_b
   all(two_d$in_display_range == (abs(two_d$RNA) <= 25)))
 
 two_f <- msp_expression("2F", io, paths)$data$points
-four_d <- msp_expression("5E", io, paths)$data$points
+four_d <- msp_expression("5D", io, paths)$data$points
 stopifnot(nrow(two_f) == 81L, nrow(four_d) == 81L, setequal(two_f$gene, four_d$gene),
   all(four_d$sex_logfc == -two_f$logfoldchanges[match(four_d$gene, two_f$gene)]))
 

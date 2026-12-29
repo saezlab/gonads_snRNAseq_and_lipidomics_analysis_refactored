@@ -108,7 +108,7 @@ The December phenotype, siRNA and sorting replays produce Figures S11C,
 S10B and S16D and the current Table S19. Figure 5B, the whole-section RNA FISH
 zonation of sham-operated and gonadectomised livers, is produced by
 [Workflow 23](docs/workflow_plans/23_gdx_rna_fish_zonation.md). The MALDI-MSI
-panels (Figure 5H–J, S15 and S16A–C) and Table S26 are produced by
+panels (Figure 5H–I, S15 and S16A–C) and Table S26 are produced by
 [Workflow 24](docs/workflow_plans/24_maldi_msi.md). The enzyme-knockdown lipidomics
 (Figure S8C and the knockdown component of Table S15) is
 [Workflow 07](docs/workflow_plans/07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s8c)

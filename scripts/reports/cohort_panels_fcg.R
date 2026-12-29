@@ -77,29 +77,13 @@ fcg_fraction_test <- function(x, gonad) {
     p_wilcox = stats::wilcox.test(f, m)$p.value)
 }
 
-# The same text in every bracket of Figure 5A: the shift, its interval, and the p only where it is
-# significant. Percentage points, one decimal, U+2212 for every minus sign.
-fcg_effect_label <- function(row, alpha = .05) {
-  pp <- function(v) sub("-", "\u2212", sprintf("%+.1f", v), fixed = TRUE)
-  effect <- if (is.na(row$shift_male_minus_female_pp)) "" else
-    sprintf("%s pp (%s to %s)", pp(row$shift_male_minus_female_pp), pp(row$shift_low_pp),
-      pp(row$shift_high_pp))
-  # A bracket is never left blank: where there is no interval to print, the p stands in its place.
-  if (!nzchar(effect)) return(paste0("p = ", formatC(row$p_wilcox, digits = 2, format = "g")))
-  if (row$p_wilcox >= alpha) return(effect)
-  paste0(effect, "\np = ", formatC(row$p_wilcox, digits = 2, format = "g"))
-}
-
 # First-submission 4A layout: horizontal boxes in the order of the zone wedges on the left (female PP, female PC,
-# male PC, male PP from the top), proportions on a top axis, and each zone's male-minus-female effect rotated
+# male PC, male PP from the top), proportions on a top axis, and each zone's female-versus-male Wilcoxon p rotated
 # beside a bracket on the right (inner bracket PC, outer bracket PP).
 #
-# THE BRACKETS CARRY AN EFFECT AND AN INTERVAL SINCE 28 DECEMBER 2026, not a bare p. James: "it feels like
-# alot of negative data and subtle phenotypes. is there a better way to show the good stuff?" (answer 19,
-# Option 3). Nothing is demoted and nothing moves to the supplement: both brackets stay, both groups stay,
-# and each now prints the Hodges-Lehmann shift in percentage points with its 95 % interval. Only the
-# significant p is printed, and the pericentral bracket also carries the same shift on the assigned-nuclei
-# denominator, because the unassigned fraction absorbs most of the all-nuclei one (see below).
+# Each bracket prints its Wilcoxon p and nothing else (James, 29 December 2026: "go back to showing just the
+# pvalues as before... use 10^X notation"). The Hodges-Lehmann shifts, their intervals and the test on assigned
+# nuclei are in the source tables and the legend.
 fcg_composition_panel <- function(d) {
   counts <- fcg_zone_counts(d, d$zonation_type_score)
   counts$n_unassigned <- with(counts, n_nuclei - n_pc - n_pp)
@@ -124,7 +108,7 @@ fcg_composition_panel <- function(d) {
   # groups the lobule key beside them names, so a fifth and sixth box would have nothing to point at;
   # the two confound tests are therefore computed here, carried in the source data and asserted, and
   # the legend states them. The pericentral effect on the FISH-comparable denominator - PC as a share
-  # of ASSIGNED nuclei - is the one that survives the confound and is printed in the panel.
+  # of ASSIGNED nuclei - is the one that survives the confound; the legend gives it.
   counts$assigned <- counts$n_pc + counts$n_pp
   confounds <- dplyr::bind_rows(lapply(list(
     unassigned_of_all = counts$n_unassigned / counts$n_nuclei,
@@ -143,39 +127,11 @@ fcg_composition_panel <- function(d) {
     "The pericentral shift of Figure 5A no longer survives the assigned-nuclei denominator" = !cohort ||
       (confounds$p_wilcox[confounds$fraction == "pericentral_of_assigned"] < .01 &&
       confounds$shift_male_minus_female_pp[confounds$fraction == "pericentral_of_assigned"] < 0))
-  assigned_row <- confounds[confounds$fraction == "pericentral_of_assigned", ]
   edge <- max(points$proportion)
-  # The gutter was opened from .078 to .105 of the axis and the panel's right limit from .105 to .145
-  # on 28 December 2026, because an effect and an interval need three lines of 7 pt type where a bare
-  # p needed one. Nothing else in the panel moved; the boxes simply read over a slightly wider axis.
-  brackets <- data.frame(zone = fcg_zone_labels, y = c(2, 1), yend = c(3, 4), x = edge + c(.022, .121))
+  brackets <- data.frame(zone = fcg_zone_labels, y = c(2, 1), yend = c(3, 4), x = edge + c(.022, .078))
   brackets$p <- tests$p_wilcox[match(brackets$zone, tests$zone)]
-  at <- match(brackets$zone, tests$zone)
-  brackets$label <- vapply(seq_len(nrow(brackets)), function(i) fcg_effect_label(tests[at[i], ]), "")
-  # The pericentral bracket also carries the assigned-nuclei figure, because the all-nuclei one is
-  # partly the unassigned shift and the reader has to be able to see both.
-  brackets$label[brackets$zone == "Pericentral"] <- paste0(
-    brackets$label[brackets$zone == "Pericentral"], "\n",
-    sub("-", "\u2212", sprintf("%+.1f", assigned_row$shift_male_minus_female_pp), fixed = TRUE),
-    " pp of assigned, p = ", formatC(assigned_row$p_wilcox, digits = 2, format = "g"))
+  brackets$label <- msp_p_markdown(brackets$p)
   tick <- .006
-  # ONE geom_text ROW PER LINE, not a multi-line string. With angle = -90 ggplot stacks the lines of a
-  # string away from the anchor, so a three-line label grew leftwards over the boxes. Each line is
-  # therefore placed on its own, 0.027 of the axis further right than the one before, and the first
-  # one clear of the bracket by its own descender: at 0.023 the lines touched each other and the
-  # brackets of the numbers ran over the rule (29 December 2026).
-  label_gap <- .027
-  label_clear <- .013
-  label_rows <- dplyr::bind_rows(lapply(seq_len(nrow(brackets)), function(i) {
-    lines <- strsplit(brackets$label[i], "\n", fixed = TRUE)[[1L]]
-    data.frame(zone = brackets$zone[i], x = brackets$x[i] + label_clear + (seq_along(lines) - 1L) * label_gap,
-      y = (brackets$y[i] + brackets$yend[i]) / 2, label = lines)
-  }))
-  stopifnot("A Figure 5A effect label runs past the panel's right edge" =
-    max(label_rows$x) < edge + .160 - label_gap / 2,
-    "A Figure 5A effect label runs into the periportal bracket" =
-      max(label_rows$x[label_rows$zone == "Pericentral"]) <
-        brackets$x[brackets$zone == "Periportal"] - label_gap / 2)
   plot <- ggplot2::ggplot(points, ggplot2::aes(proportion, row)) +
     ggplot2::geom_boxplot(ggplot2::aes(fill = gonad_zone), outlier.shape = NA, linewidth = .27, width = .62,
       orientation = "y") +
@@ -185,14 +141,15 @@ fcg_composition_panel <- function(d) {
       inherit.aes = FALSE, linewidth = .27) +
     ggplot2::geom_segment(data = rbind(transform(brackets, yy = y), transform(brackets, yy = yend)),
       ggplot2::aes(x = x - tick, xend = x, y = yy, yend = yy), inherit.aes = FALSE, linewidth = .27) +
-    ggplot2::geom_text(data = label_rows, ggplot2::aes(x = x, y = y, label = label),
-      inherit.aes = FALSE, angle = -90, vjust = 0, hjust = .5,
-      family = manuscript_panel_font, size = 7, size.unit = "pt") +
+    ggtext::geom_richtext(data = brackets, ggplot2::aes(x = x + .006, y = (y + yend) / 2, label = label),
+      inherit.aes = FALSE, angle = -90, vjust = 0, hjust = .5, fill = NA, label.colour = NA,
+      label.padding = grid::unit(rep(0, 4L), "pt"), label.margin = grid::unit(rep(0, 4L), "pt"),
+      family = manuscript_panel_font, size = 7.7 / ggplot2::.pt) +
     ggplot2::scale_fill_manual(values = colours, guide = "none") +
     ggplot2::scale_y_discrete(labels = NULL) +
     ggplot2::scale_x_continuous(position = "top", breaks = seq(.3, .5, .05), labels = msp_sparse_labels(c(.3, .4, .5)),
       expand = ggplot2::expansion(mult = c(.04, .02))) +
-    ggplot2::coord_cartesian(xlim = c(min(points$proportion), edge + .160), clip = "off") +
+    ggplot2::coord_cartesian(xlim = c(min(points$proportion), edge + .105), clip = "off") +
     # The axis title is set as a plot title centred on the whole plot: centred on the plot area, as an axis
     # title is, its first line would run past the right edge.
     ggplot2::labs(x = NULL, y = NULL, title = "Proportion of all hepatocyte\nnuclei per mouse") + msp_theme(8.8) +

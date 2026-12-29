@@ -300,7 +300,7 @@ C["MALDI24"] = dict(C["MALDI4"], ds="MALDI experiments 2 and 4 (ions matched by 
                     n=f"experiment 4: {C['MALDI4']['n'].split(';')[0]}; experiment 2: female {ss['female']}, male {ss['male']}; {mh[0]['n_ions']} matched ions",
                     total=f"{len(cores)} + {len(secs)} mice", ev=C["MALDI4"]["ev"] + "; data/maldi_msi/expt2/sections.csv; FigureS15C_summary.csv")
 msms = rd("data/maldi_msi/expt4/msms_identifications.csv", "on-tissue MS/MS identifications (S16C)")
-C["MSMS"] = dict(C["MALDI4"], ds="MALDI experiment 4, on-tissue iPRM-PASEF MS/MS of the four Fig 5I-J lipids", pl="iPRM-PASEF MALDI-MS/MS (timsTOF flex)",
+C["MSMS"] = dict(C["MALDI4"], ds="MALDI experiment 4, on-tissue iPRM-PASEF MS/MS of four Fig 5H lipids", pl="iPRM-PASEF MALDI-MS/MS (timsTOF flex)",
                  unit="TMA cores", n="two TMA cores of Experiment 4; core identity not recorded", total="2 cores", ex="Not applicable (identification, not a group comparison).",
                  ev="data/maldi_msi/expt4/msms_identifications.csv; data/maldi_msi/expt4/msms_report/README.md")
 
@@ -553,16 +553,13 @@ PANELS = [
  ("5", "A", "PC/PP hepatocyte nucleus proportions per mouse", ["FCG_ZON"], "21 female, 22 male", "Fig5A"),
  ("5", "B", "Whole-section FISH PC/PP tissue area: F sham, M sham, M GDX", ["FISH"], "6 female sham, 6 male sham, 5 male GDX", "Fig5B"),
  ("5", "C", "Hepatocyte sex bias vs zonation bias (sci-RNA-seq)", ["FCG_ZON"], "-", "Fig5C"),
- ("5", "D", "Aox3 sex inversion of zonation: Xenium transcript-density images, one field per sex, with the zoned hepatocytes ringed, and Aox3 in the pericentral and periportal hepatocytes of each core", ["XEN"], "5 cores per sex; representative images beside all ten cores as replicates", "Fig5D"),
- ("5", "E", "Sex bias vs zonation bias, 81 genes (Xenium)", ["XEN"], "-", "Fig5E"),
- ("5", "F", "Schematic: MALDI-MSI + RNA FISH on one section, and spatial sorting", ["MALDI4"], "one TMA core from each of three mice per sex (F, H, I, J)", "Fig5F"),
+ ("5", "D", "Sex bias vs zonation bias, 81 genes (Xenium)", ["XEN"], "-", "Fig5D"),
+ ("5", "E", "Aox3 sex inversion of zonation: Xenium transcript-density images, one core per sex, and Aox3 in the pericentral and periportal hepatocytes of each core", ["XEN"], "5 cores per sex; representative images above all ten cores as replicates", "Fig5E"),
+ ("5", "F", "Schematic: MALDI-MSI + RNA FISH on one section, and spatial sorting", ["MALDI4"], "one TMA core from each of three mice per sex (F, H, I)", "Fig5F"),
  ("5", "G", "MALDI-MSI zonation vs sorted-hepatocyte zonation, ion by ion", ["SORT", "MALDI4"], "126 sorted-to-MALDI matched ions; 5 + 5 sorted, 3 + 3 MALDI mice", "Fig5G"),
  ("5", "H", "MALDI lipid sex bias vs zonation bias, experiment 4", ["MALDI4"], "497 lipid ions; three mice per sex", "Fig5H"),
- ("5", "I", "MALDI + Cyp2e1/Cyp2f2 FISH images: sex and zonation bias (CerP 40:1;O2, SM 40:1;O2), experiment 4, one core per sex on shared scales", ["MALDI4"], "one core per sex shown (female core 05, male core 02) of three mice per sex", "Fig5I"),
- ("5", "J", "MALDI + Cyp2e1/Cyp2f2 FISH images: sex-inverted zonation (PI 36:2, PI 40:6), experiment 4, one core per sex on shared scales", ["MALDI4"], "one core per sex shown (female core 05, male core 02) of three mice per sex", "Fig5J"),
- # CerP 40:1;O2 is drawn in K as open points at zero: the sorted lipidome holds no ceramide-phosphate species.
- ("5", "K", "Sorted-hepatocyte abundance of SM 40:1;O2 by sex and zone, per mouse; CerP 40:1;O2 not detected", ["SORT"], "5 female, 5 male; two fractions each", "Fig5K"),
- ("5", "L", "Sorted-hepatocyte abundance of PI 36:2 and PI 40:6 by sex and zone, per mouse", ["SORT"], "5 female, 5 male; two fractions each", "Fig5L"),
+ ("5", "I", "MALDI + Cyp2e1/Cyp2f2 FISH images: SM 40:1;O2 and PI 36:2, experiment 4, one core per sex on shared scales", ["MALDI4"], "one core per sex shown (female core 05, male core 02) of three mice per sex", "Fig5I"),
+ ("5", "J", "Sorted-hepatocyte abundance of SM 40:1;O2 and PI 36:2 by sex and zone, per mouse", ["SORT"], "5 female, 5 male; two fractions each", "Fig5J"),
  ("6", "A", "PP vs PC t in females vs males; 173 sex-polarised genes", ["FCG_ZON"], "-", "Fig6A"),
  ("6", "B", "Sex-polarised gene counts + gene-lipid correlation design", ["FCG_ZON", "FCG_LIP"], "21 female, 22 male", "Fig6B"),
  ("6", "C", "Zonal RNA associations by lipid class", ["FCG_ZON", "FCG_LIP"], "-", "Fig6C"),
@@ -657,7 +654,7 @@ PANELS = [
  ("S13", "C", "Representative Xenium images, Cyp2f2 / Cyp2e1", ["XEN"], "representative", "FigS13C"),
  ("S13", "D", "Xenium segmentation examples", ["XEN"], "representative", "FigS13D"),
  ("S13", "E", "Representative Xenium images, C9", ["XEN"], "representative", "FigS13E"),
- ("S13", "F", "Representative Xenium images of Cyp2c38, one field per sex (Figure 5D until 29 December 2026)", ["XEN"], "representative", "FigS13F"),
+ ("S13", "F", "Representative Xenium images of Cyp2c38, one field per sex", ["XEN"], "representative", "FigS13F"),
  ("S13", "G", "Aox3 sex inversion of zonation across eight cohorts, with Aox1 as the negative control", ["FCG_ZON", "XEN", "SORT", "GDX_RNA", "PNPLA3KO", "BENMOSHE"], "one estimate per cohort; see each cohort's own row", "FigS13G"),
  ("S13", "H", "All four sex-inverted zonation genes against the 20,123 genes tested", ["FCG_ZON"], "20,123 genes; 4 inverted, 2,017 concordant past |t| > 4", "FigS13H"),
  ("S14", "A", "Zone proportions under alternative classification rules", ["FCG_ZON"], "-", "FigS14A"),
@@ -669,19 +666,18 @@ PANELS = [
  ("S15", "A", "Experiment 4 cores zoned without Cyp2f2: taurocholate, FISH zones and lipid-only Leiden zones", ["MALDI4"], "three mice per sex", "FigS15A"),
  ("S15", "B", "Ion zonation and sex effects with FISH versus lipid-only Leiden zones", ["MALDI4"], "497 lipid ions; three mice per sex", "FigS15B"),
  ("S15", "C", "Agreement between MALDI experiments 2 and 4 (283 matched ions)", ["MALDI24"], "283 ions; three mice per sex vs one section per sex", "FigS15C"),
- ("S15", "D", "Per-mouse zonation of the four Fig 5I-J lipids in the Fig 5H cores", ["MALDI4"], "three mice per sex", "FigS15D"),
- ("S16", "A", "Whole sections for the lipids of Fig 5I (FISH, CerP 40:1;O2, SM 40:1;O2)", ["MALDI2"], "-", "FigS16A"),
- ("S16", "B", "Whole sections for the lipids of Fig 5J (FISH, PI 36:2, PI 40:6)", ["MALDI2"], "-", "FigS16B"),
- ("S16", "C", "On-tissue iPRM-PASEF MS/MS of the 4 Fig 5I-J lipids", ["MSMS"], "two TMA cores of Experiment 4; core identity not recorded", "FigS16C"),
+ ("S15", "D", "Per-mouse zonation of the four lipids named in Fig 5H", ["MALDI4"], "three mice per sex", "FigS15D"),
+ ("S16", "A", "Whole sections (FISH, CerP 40:1;O2, SM 40:1;O2)", ["MALDI2"], "-", "FigS16A"),
+ ("S16", "B", "Whole sections (FISH, PI 36:2, PI 40:6)", ["MALDI2"], "-", "FigS16B"),
+ ("S16", "C", "On-tissue iPRM-PASEF MS/MS of the four lipids named in Fig 5H", ["MSMS"], "two TMA cores of Experiment 4; core identity not recorded", "FigS16C"),
  ("S16", "D", "Sorting check: zonal markers, Ben-Moshe comparison, metabolites", ["SORT", "BENMOSHE"], "n = 5 mice per sex", "FigS16D"),
- ("S16", "E", "Sorted-fraction lipidomes: sex x zone of Fig 5J lipids and Fig 6C comparison", ["SORT", "FCG_ZON"], "n = 5 mice per sex", "FigS16E"),
+ ("S16", "E", "Sorted-fraction lipidomes: sex x zone of PI 36:2 and PI 40:6 and Fig 6C comparison", ["SORT", "FCG_ZON"], "n = 5 mice per sex", "FigS16E"),
  ("S16", "F", "Sorted fractions vs MALDI-MSI: sex x zone interaction lipid by lipid (126 matched ions)", ["SORT", "MALDI4"], "n = 5 mice per sex (sorted); three mice per sex (MALDI)", "FigS16F"),
  ("S16", "G", "Sorted-fraction lipid species with opposite zonation in the two sexes (all 774 species)", ["SORT"], "774 species, n = 5 mice per sex; 41 opposite-sign species with nominal p < 0.05 in one sex, none surviving BH", "FigS16G"),
  ("S17", "A", "Entropy-optimised interaction threshold", ["FCG_ZON"], "-", "FigS17A"),
  ("S17", "B", "FCG sex x zone interaction vs zonation after GDX and GDX + T", ["FCG_ZON", "GDX_HR_ZON"], "-", "FigS17B"),
- ("S17", "C", "Xenium images, Aox3 sex-inverted zonation", ["XEN"], "representative", "FigS17C"),
- ("S17", "D", "Zonation markers after Mtmr11 siRNA", ["KD_MTMR11"], "-", "FigS17D"),
- ("S17", "E", "Cell death and stress programmes, every in vitro arm and culture vs fresh hepatocytes", ["KD_ALL", "LIPTREAT", "SORT"], "33 arms, 4 wells per arm (2 in the March rounds); fresh reference 5 female mice, 10 libraries", "FigS17E"),
+ ("S17", "C", "Zonation markers after Mtmr11 siRNA", ["KD_MTMR11"], "-", "FigS17C"),
+ ("S17", "D", "Cell death and stress programmes, every in vitro arm and culture vs fresh hepatocytes", ["KD_ALL", "LIPTREAT", "SORT"], "33 arms, 4 wells per arm (2 in the March rounds); fresh reference 5 female mice, 10 libraries", "FigS17D"),
  ("S18", "A", "WD cohort QC: liver-to-body weight, sci-RNA-seq and lipid metrics", ["WD"], "one liver weight missing (n = 6 female WD)", "FigS18A"),
  ("S18", "B", "Liver weight by sex and diet", ["WD"], "n = 7 mice per sex and diet; n = 6 for female WD", "FigS18B"),
  ("S18", "C", "Representative whole livers and Sirius Red staining by sex and diet", ["WD"], "representative", "FigS18C"),
@@ -709,7 +705,7 @@ SPECIAL = {  # per-panel overrides on top of the cohort join
 # ("6", "I") was here while 6I was the spatial-sorting design cartoon; it left Figure 6 for Figure 5F on
 # 28 December 2026 and Figure 6I is now the N-acyl chain panel, which is not a schematic.
 SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("4", "D"), ("4", "I"),
-         ("7", "A")}  # ("5", "D") was here while Figure 5D was a schematic; since 29 December 2026 it is the Aox3 Xenium panel, which has an n.
+         ("7", "A")}
 
 idx = json.load(open(track("docs/manuscript_index.json", "panel -> workflow/asset map")))
 SRC = {}
@@ -776,10 +772,10 @@ if veh_nopump:
          "Matches the stated rule: hormone-supplementation comparisons exclude every mouse without a pump (38 mice); sham versus gonadectomy among vehicle-treated mice uses all 22, since no hormone was intended for them. Methods state both.", "info")
 disc("Fig 5B", "6 female sham, 6 male sham and 5 male GDX mice", C["FISH"]["n"],
      "n matches. Legend does not mention the no-pump mice or the pump-only sensitivity test.", "low")
-disc("Fig 2F, 2G, 5D-E, S13C, S13D, S13E, S17C, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
+disc("Fig 2F, 2G, 5D-E, S13C, S13D, S13E, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
      "Legends give no sample n. Unit = TMA cores, one core per mouse, 10 mice; tests treat cells as replicates.", "medium")
-disc("Fig 3D-G, 4E-H, 6E-F, S8C, S9B, S17D", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
-     "n = 4 are technical wells from one preparation; the biological n is 1 preparation (pooled from 2 mice). Stated in the legends of Fig 4E, 4F, 6E and S8C; the legends of S9B and S17D give no n.", "low")
+disc("Fig 3D-G, 4E-H, 6E-F, S8C, S9B, S17C", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
+     "n = 4 are technical wells from one preparation; the biological n is 1 preparation (pooled from 2 mice). Stated in the legends of Fig 4E, 4F, 6E and S8C; the legends of S9B and S17C give no n.", "low")
 disc("Fig S10B / Table S19", "no samples were excluded", C["KD_ALL"]["n"],
      "Consistent (no exclusions). n differs between rounds; the panel prints it for every target, the legend does not.", "low")
 disc("Fig 2I-K, S6E-G, Table S14", "donors aged 50 years or younger (9 female, 4 male donors) or older than 50 years (22 donors", C["HUMAN"]["n"],
@@ -1023,15 +1019,15 @@ KEY_DS = {
 # points to the panels that show their lipids.
 PICK = {
  "GDX_HR": {"csb177_rna": "S5C S2E", "csb177_lip": "S5D"},
- "SORT": {"tfn29_lip": "5G 5K 5L S1G 6I S16E S16F S16G", "tfn29_met": "S16D", "tfn29_rna": "S16D S17E S13G"},
+ "SORT": {"tfn29_lip": "5G 5J S1G 6I S16E S16F S16G", "tfn29_met": "S16D", "tfn29_rna": "S16D S17D S13G"},
  "KO": {"csb327_lip": "4I 4K 4L S2B S2C S2F", "csb327_prot": "3B 3C 4I 4J"},
  "PNPLA3KO": {"pnpla3_lip": "S5G", "pnpla3_rna": "S13G"},
  "KD_CSB334": {"k334_rna": "3D 3E", "k334_lip": "3D 3F 3G S8C"},
- "LIPTREAT": {"t335_rna": "4D 4H S11B S11A S11E S17E", "t335_lip": "4D 4F S11D"},
+ "LIPTREAT": {"t335_rna": "4D 4H S11B S11A S11E S17D", "t335_lip": "4D 4F S11D"},
  "WD": {"cf453_lip": "7A 7E 7F 7H 7K 7L 7M S2B S2C S2F S7C S18A S19A S19B S19C S19D S19E S19F S19G",
         "cf453_rna": "7A 7F 7G 7I 7J 7L 7M S18A S18D S18E S19D S19E",
         "cf453_pheno": "7A 7B 7C 7D S18A S18B S18C S19B"},
- "KD_ALL": {**{d: "S10B S17E" for d in KD_RNA}, **{d: "S10B" for d in KD_LIP}},
+ "KD_ALL": {**{d: "S10B S17D" for d in KD_RNA}, **{d: "S10B" for d in KD_LIP}},
  "GHPUB": {"pub_hao": "S6A S6B", "pub_connerney": "S6C", "pub_lau": "S6D"},
 }
 assert set(KEY_DS) == set(C), f"Comparison keys without a dataset: {sorted(set(C) - set(KEY_DS))}; unknown keys: {sorted(set(KEY_DS) - set(C))}"

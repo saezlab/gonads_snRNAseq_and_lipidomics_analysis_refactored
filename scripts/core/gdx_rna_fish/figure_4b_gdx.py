@@ -68,15 +68,10 @@ tests = pd.read_csv(tests_csv)
 
 
 def welch(a, b, contrast):
-    """Welch p, effect and 95% interval for group a against group b, checked against segment_tests.csv.
+    """Welch p, difference and 95% interval for group a against group b, checked against segment_tests.csv.
 
-    EFFECT AND INTERVAL SINCE 28 DECEMBER 2026. James, of Figure 5A-B: "it feels like alot of negative
-    data and subtle phenotypes. is there a better way to show the good stuff?" (answer 19, Option 3).
-    Both brackets stay and all three groups stay; each bracket now prints the difference in percentage
-    points of analysed tissue area with its 95% Welch interval, and a p ONLY where it is significant.
-    Neither of this panel's two contrasts is, so neither p is printed here and both are in the legend.
-    The interval is the one that belongs to the p already computed - the same Welch denominator and the
-    same Welch-Satterthwaite degrees of freedom - so the bracket is one analysis and not two.
+    The panel prints the p value only (James, 29 December 2026: "go back to showing just the pvalues as
+    before"); the difference and its interval are written to <out_prefix>_effects.csv for the legend.
     """
     ref = tests.query(f"subset == 'all' and metric == 'pct_pp' and contrast == '{contrast}'")
     assert len(ref) == 1, contrast
@@ -93,30 +88,13 @@ def welch(a, b, contrast):
 p_gdx = welch("m_g_v", "m_s_v", "m_g_v vs m_s_v")
 p_sex_t = welch("f_s_v", "m_s_v", "f_s_v vs m_s_v")
 p, p_sex = p_gdx["p"], p_sex_t["p"]
-MINUS = "\u2212"
 
 
-def effect_lines(test, alpha=0.05):
-    """The bracket's lines: the shift, its interval, and a p only where it is significant.
+def p_label(test):
+    """The bracket's text: an italic p and three decimals. Neither p here is small enough for a power of ten."""
+    assert test["p"] >= 0.001, "a Figure 5B p value now needs 10^x notation"
+    return f"$\\it{{p}}$ = {test['p']:.3f}"
 
-    EVERY BRACKET READS THE SAME WAY: the LOWER group of the pair minus the UPPER one, in the block's
-    own quantity. That needs no sign change in either bracket, and it is worth saying why, because
-    PC = 100 - PP exactly. The sex bracket is computed as female minus male on % PP; on the PC block
-    it is read as male minus female, and PC_male - PC_female = PP_female - PP_male, so the two sign
-    changes cancel and the stored difference is already the number to print. The GDX bracket is
-    computed as GDX minus sham on % PP and printed on the PP block, so it is that number outright.
-    Every minus is U+2212, never a hyphen.
-    """
-    plain = lambda v: f"{v:.1f}".replace("-", MINUS)
-    # THREE SHORT LINES, NOT ONE. The panel is 152 pt wide and the bracket stands at the right of the
-    # data, so a label has about 31 pt of page left to it. "(-6.2, 0.0)" is 31 of them on one line and
-    # reaches the page edge; the effect, the words "95% CI" and the two bounds are 20, 19 and 26 pt,
-    # and the assertion at the foot of this file measures the drawn text against the page.
-    lines = [f"{test['diff']:+.1f} pp".replace("-", MINUS), "95% CI",
-             f"{plain(test['lo'])}, {plain(test['hi'])}"]
-    if test["p"] < alpha:
-        lines.append(f"p = {test['p']:.3f}")
-    return lines
 
 meta = pd.read_csv(samples_csv)
 maps = []
@@ -201,7 +179,7 @@ CH, CW = comp.shape[:2]
 
 
 # ---------------------------------------------------------------- drawing
-EFFECT_TEXT = []
+P_TEXT = []
 
 
 def draw_plot(ax, fs, k=1):
@@ -233,20 +211,11 @@ def draw_plot(ax, fs, k=1):
     # that the panel keeps its page: the sex contrast goes on the PC block, which has nothing
     # to its right, rather than nesting a second bracket further out and widening the page.
     x = pts.pct_area.max() + 0.6
-    # The bracket's text is the effect and its interval on two lines, set on the bracket's middle. Two
-    # lines rather than one because the panel's right margin is 42 pt and "(-6.2, 0.0)" is 40 of them;
-    # a single line would run off the page. The effect is the LOWER group minus the UPPER one of the
-    # pair the bracket spans, which the legend states, and it is the block's own quantity: the PC
-    # bracket prints the pericentral difference, not the periportal one it was computed from.
     for group_a, group_b, zone, test in (("f_s_v", "m_s_v", "PC", p_sex_t),
                                          ("m_s_v", "m_g_v", "PP", p_gdx)):
         ya, yb = YPOS[rows.index((group_a, zone))], YPOS[rows.index((group_b, zone))]
         ax.plot([x, x + 0.4, x + 0.4, x], [ya, ya, yb, yb], color="k", lw=0.5 * k, clip_on=False)
-        lines = effect_lines(test)
-        step = 0.42
-        for j, line in enumerate(lines):
-            EFFECT_TEXT.append(ax.text(x + 0.7, (ya + yb) / 2 + (j - (len(lines) - 1) / 2) * step,
-                                       line, va="center", ha="left", fontsize=fs, clip_on=False))
+        P_TEXT.append(ax.text(x + 0.7, (ya + yb) / 2, p_label(test), va="center", ha="left", fontsize=fs, clip_on=False))
     ax.set_xlim(41, 59)
     ax.set_xticks([45, 50, 55])
 
@@ -255,7 +224,8 @@ FS = 7.5
 # Axis lines and ticks at 0.2 pt, after 1B, 1C and 1D. matplotlib line widths
 # are already points, so these are the printed widths; the dashed 50% reference line, the p-value bracket
 # and the scale bar are data furniture and keep their own weights.
-plt.rcParams.update({"font.family": "Arial", "font.size": FS, "pdf.fonttype": 42, "svg.fonttype": "none",
+plt.rcParams.update({"font.family": "Arial", "font.size": FS, "pdf.fonttype": 42, "mathtext.fontset": "custom",
+                     "mathtext.rm": "Arial", "mathtext.it": "Arial:italic", "svg.fonttype": "none",
                      "axes.linewidth": 0.2, "xtick.major.width": 0.2, "ytick.major.width": 0.2})
 
 # Full panel: a page of 152 x 223 pt laid out in points from its top left corner. Below the heading row it is the
@@ -312,13 +282,13 @@ axp.tick_params(axis="x", length=3.5 * K, pad=3.5 * K)
 axp.tick_params(labelsize=FS_PANEL)
 axp.xaxis.labelpad = 2.4
 axp.xaxis.label.set_size(FS_PANEL)
-# The effect-and-interval text runs outside its axes on purpose (clip_on=False), so it is the one
+# The p values run outside the axes on purpose (clip_on=False), so they are the one
 # thing in the panel that can leave the page without matplotlib saying so. Measured on the real
 # renderer, at the real type, and the page is 152 pt wide.
 fig.canvas.draw()
-right_pt = max(t.get_window_extent().x1 for t in EFFECT_TEXT) / fig.dpi * 72
-assert right_pt < PAGE_W - 0.5, f"a Figure 5B effect label reaches {right_pt:.2f} pt of a {PAGE_W} pt page"
-print(f"Figure 5B effect labels reach {right_pt:.2f} pt of the {PAGE_W} pt page")
+right_pt = max(t.get_window_extent().x1 for t in P_TEXT) / fig.dpi * 72
+assert right_pt < PAGE_W - 0.5, f"a Figure 5B p value reaches {right_pt:.2f} pt of a {PAGE_W} pt page"
+print(f"Figure 5B p values reach {right_pt:.2f} pt of the {PAGE_W} pt page")
 fig.savefig(f"{out}.pdf", dpi=600, transparent=True)
 plt.close(fig)
 

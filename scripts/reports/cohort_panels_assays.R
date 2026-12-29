@@ -27,7 +27,7 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     "cyp2d9_knockdown_efficiency" = "april", "4J" = "ko-proteome", "6E" = "april",
     S1G = c("sorted-lipids", "fcg-lipids"), S4C = "fcg", S4D = c("fcg", "gdx"),
     S9B = "april", prespecified_knockdown_efficiency = "csb336", S10C = "csb336", S10A = c("april", "csb336"),
-    S11A = "csb335", S11E = "csb335", S17D = c("april", "markers"))
+    S11A = "csb335", S11E = "csb335", S17C = c("april", "markers"))
   for (panel in c("prespecified_knockdown_efficiency", "S10C", "S10A", "S11A", "S11E")) {
     optional <- paste0(intersect(required[[panel]], c("csb334", "csb335", "csb336")), "-metadata")
     required[[panel]] <- c(required[[panel]], intersect(optional, names(paths)))
@@ -85,7 +85,7 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     if ("6E" %in% panels) result$panels[["6E"]] <- assay_april_efficiency(counts, "Mtmr11",
       width_mm = msp_page_mm(ASSAY_FIG6E_WIDTH_PT), height_mm = msp_page_mm(ASSAY_FIG6E_HEIGHT_PT))
     if ("S9B" %in% panels) result$panels[["S9B"]] <- assay_april_markers(counts)
-    if ("S17D" %in% panels) result$panels[["S17D"]] <- assay_april_markers(counts, cohort_csv(paths[["markers"]]))
+    if ("S17C" %in% panels) result$panels[["S17C"]] <- assay_april_markers(counts, cohort_csv(paths[["markers"]]))
     if ("S10A" %in% panels) april_response <- counts
     rm(counts)
   }

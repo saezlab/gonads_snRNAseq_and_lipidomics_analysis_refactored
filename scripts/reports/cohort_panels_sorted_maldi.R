@@ -237,9 +237,9 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
 # bold with a leader. The sex-agnostic panel comes before the sex-biased one (James, 28 December 2026).
 #
 # ONLY THREE OF THE FOUR ION NAMES CAN BE DRAWN, and that is a fact about the sorted lipidome, not a
-# choice. CerP 40:1;O2 (m/z 700.56, imaged in Figure 5I) has no sorted measurement at all - the sorted
+# choice. CerP 40:1;O2 (m/z 700.56) has no sorted measurement at all - the sorted
 # lipidome contains no ceramide-phosphate species - so it is not among the 126 matched ions and has no
-# point here to label, for the same reason its facet left the Figure 5I zonation plot. The legend says
+# point here to label. The legend says
 # so. The other three - SM 40:1;O2, PI 36:2 and PI 40:6 - are named, and the set is asserted below.
 #
 # S16F above asks the hard question - whether the sex x zone INTERACTION replicates
@@ -263,16 +263,12 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
 # as S16F draws its interaction, because both axes here are the same quantity in two
 # assays and the panel is read as a 45 degree agreement plot.
 SORTED_MALDI_ZONATION_RHO <- c(mean = .299, female = .251, male = .324)
-# The Pearson r of the SAME pair of columns the panel plots, recomputed on every run and asserted
-# against this number. It is what the trend line is annotated with (James, 28 December 2026: "add a
-# trend line annotated with the correlation coefficient"), because a least-squares line is a Pearson
-# object and a rank correlation is not. It is NOT the rho above: r = 0.249 against rho = 0.299, and
-# the legend keeps the rank correlation and its p value where they are named as such.
-SORTED_MALDI_ZONATION_PEARSON <- .2492
+# MALDI_ZONE_THRESHOLD of scripts/core/maldi_msi/maldi_msi_analysis.R, the |zonation| cutoff of Figure 5H.
+FIG5G_THRESHOLD <- .05
 # The axes are symmetric about zero, as Figure 5H's are, and hold the envelope below.
 FIG5G_LIMITS <- list(x = c(-.76, .76), y = c(-.45, .45))
 SORTED_MALDI_ZONATION_N <- 126L
-# The four ions Figure 5I and Figure 5J image, and where each name is set on this panel. text_x,
+# The four ions Figure 5H names, and where each name is set on this panel. text_x,
 # text_y is the end of the name the leader does NOT leave from, in data units; hjust says which end
 # that is, as in maldi_scatter_labels(). CerP 40:1;O2 carries no spot because the sorted lipidome has
 # no ceramide-phosphate species and the ion is therefore not among the 126 matches (see above).
@@ -324,10 +320,6 @@ sorted_maldi_zonation_panel <- function(path) {
         ions$maldi_zonation >= SORTED_MALDI_ZONATION_LIMITS$maldi[1L] - 1e-6 &
         ions$maldi_zonation <= SORTED_MALDI_ZONATION_LIMITS$maldi[2L] + 1e-6))
   mean_row <- rho[rho$contrast == "mean of sexes", ]
-  # The trend line is the least-squares fit, so its coefficient is Pearson r. It is stated in the legend
-  # and not on the page (James, 29 December 2026: the correlation coefficient is not the main point, and
-  # the panel should be format-wise like Figure 5H).
-  pearson <- stats::cor.test(ions$sorted_zonation, ions$maldi_zonation, method = "pearson")
   ions <- ions[order(ions$same_sign_zonation), ]   # the agreeing ions on top, as S16F stacks its own
   # The Figure 5 ions, named on their own points as Figure 5H names them. The leader leaves the end of
   # the name that hjust does not set, so the words never cross the line that points at the marker.
@@ -337,7 +329,7 @@ sorted_maldi_zonation_panel <- function(path) {
   stopifnot(
     "The Figure 5 ions this panel can name are no longer the three with a sorted measurement" =
       setequal(named$label, spots$label) && nrow(named) == nrow(spots),
-    "A Figure 5I/5J ion is no longer one of the four the MALDI panels image" =
+    "An ion named here is no longer one of the four Figure 5H names" =
       all(named$label %in% SORTED_MALDI_ZONATION_IONS),
     "CerP 40:1;O2 has appeared in the sorted-to-MALDI matches and now needs a spot of its own" =
       !"CerP 40:1;O2" %in% ions$maldi_figure4_lipid)
@@ -359,28 +351,12 @@ sorted_maldi_zonation_panel <- function(path) {
     "A Figure 5G ion name is not inside the plotting area" =
       all(named$left > x_range[1L] + 2 * per_pt[1L] & named$left + named$width < x_range[2L] &
         abs(named$text_y) + named$half < y_range[2L] - 2 * per_pt[2L]))
-  # The fit, in the panel's own data units, so that the assertions below are made on the line that is
-  # drawn rather than on one computed a second time. geom_smooth draws it over the data's own x span.
-  fit <- stats::lm(maldi_zonation ~ sorted_zonation, data = ions)
-  fit_ends <- stats::predict(fit, data.frame(sorted_zonation = range(ions$sorted_zonation)))
-  stopifnot(
-    # The line is the least-squares fit of the quantity the Pearson r measures, so its slope must
-    # carry that r's sign: a line that fell while r rose would be a different line.
-    "Figure 5G's trend line does not run with its Pearson r" =
-      sign(stats::coef(fit)[["sorted_zonation"]]) == sign(unname(pearson$estimate)),
-    "Figure 5G's Pearson r has moved away from the Spearman rho the legend quotes" =
-      abs(unname(pearson$estimate) - SORTED_MALDI_ZONATION_PEARSON) < .005,
-    # The fit is drawn inside the panel it is laid out for; the headroom below is what holds it.
-    "Figure 5G's trend line runs outside the axis range the panel was laid out for" =
-      all(fit_ends > y_range[1L] & fit_ends < y_range[2L]))
   plot <- ggplot2::ggplot(ions, ggplot2::aes(sorted_zonation, maldi_zonation)) +
     ggplot2::geom_point(ggplot2::aes(colour = same_sign_zonation), size = 1.05) +
-    # THE TREND LINE, at Figure 3A's weight and colour and fitted on every point drawn. It is drawn
-    # AFTER the points, so the reference line stands above the data as it does everywhere else in
-    # this paper. The two dashed zero lines this panel used to carry are gone with it (James,
-    # 28 December 2026: "remove the 0 dashed lines"); the zero of either axis is still ticked.
-    ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "grey40",
-      linewidth = .35) +
+    # Figure 5H's zonation cutoff, on both axes because both are zonation, in 5H's own line style (James,
+    # 29 December 2026: "get rid of trend line, put the same threshold lines in as H").
+    ggplot2::geom_vline(xintercept = c(-1, 1) * FIG5G_THRESHOLD, linetype = "dashed", colour = "grey32", linewidth = .24) +
+    ggplot2::geom_hline(yintercept = c(-1, 1) * FIG5G_THRESHOLD, linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_segment(data = named, ggplot2::aes(x = segment_x, y = text_y, xend = sorted_zonation,
       yend = maldi_zonation), colour = "black", linewidth = .25, inherit.aes = FALSE) +
     ggplot2::geom_text(data = named, ggplot2::aes(x = text_x, y = text_y, label = label, hjust = hjust),
@@ -395,9 +371,8 @@ sorted_maldi_zonation_panel <- function(path) {
     ggplot2::labs(x = msp_axis_title("Sorted hepatocytes", "(log2 PC / PP)"),
       y = msp_axis_title("MALDI-MSI", "(log2 PC / PP)")) +
     msp_theme()
-  message(sprintf("Figure 5G: %d matched ions; zonation rho %.3f (p %.2g), female %.3f, male %.3f; %d agree in sign; Pearson r %.3f (p %.2g), slope %+.3f; named %s",
+  message(sprintf("Figure 5G: %d matched ions; zonation rho %.3f (p %.2g), female %.3f, male %.3f; %d agree in sign; named %s",
     nrow(ions), drawn[["mean"]], mean_row$spearman_p, drawn[["female"]], drawn[["male"]], mean_row$n_same_sign,
-    unname(pearson$estimate), pearson$p.value, stats::coef(fit)[["sorted_zonation"]],
     paste(sort(named$label), collapse = ", ")))
   msp_panel(plot, list(sorted_maldi_zonation_ions = ions[, c("species", "class", "tier", "maldi_id", "maldi_mz",
     "sorted_female_log2_PC_PP", "sorted_male_log2_PC_PP", "sorted_zonation", "maldi_log2_PC_PP_female",

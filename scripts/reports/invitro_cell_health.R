@@ -1,4 +1,4 @@
-### Cell death and stress in every in vitro experiment (Figure S17E) ###
+### Cell death and stress in every in vitro experiment (Figure S17D) ###
 #
 # Every in vitro experiment is checked for an apoptotic/cell-death signature, as a key
 # supplementary panel beside the zonation markers: how healthy the hepatocytes are after
@@ -58,7 +58,7 @@
 # Run:
 #   Rscript scripts/reports/invitro_cell_health.R
 #
-# Writes results/figure_panels/FigureS17/FigureS17E.pdf and tables to
+# Writes results/figure_panels/FigureS17/FigureS17D.pdf and tables to
 # results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cell_health/tables/.
 
 ## ---- locate this script's own directory ------------------------------------
@@ -361,7 +361,7 @@ write.csv(scores[order(scores$comparison, scores$experiment, scores$arm, scores$
 write.csv(display[order(display$comparison, display$experiment, display$arm, display$programme),
   c("comparison", "experiment", "arm", "control", "programme", "pathway", "size",
     "NES", "pval", "padj", "n_genes_ranked")],
-  file.path(out_tab, "FigureS17E_points.csv"), row.names = FALSE)
+  file.path(out_tab, "FigureS17D_points.csv"), row.names = FALSE)
 
 ## A few single genes, for readers who want the markers rather than the programmes.
 markers <- c("Casp3", "Casp8", "Bax", "Bcl2l11", "Trp53", "Cdkn1a", "Mki67", "Ddit3",
@@ -371,7 +371,7 @@ write.csv(rbind(per_gene, fresh_vs_culture)[rbind(per_gene, fresh_vs_culture)$ge
 
 ## ---- the panel -------------------------------------------------------------
 ##
-## The encoding is Figure S17D's, so the two read as a pair: a dot per cell, greyscale-
+## The encoding is Figure S17C's, so the two read as a pair: a dot per cell, greyscale-
 ## free diverging fill, no axis lines, no ticks. Red and blue are the paper's sex
 ## colours and are not spent here; the scale runs bluish green (programme down) to
 ## orange (programme up), both from the Okabe-Ito set the CSB336 panels already use.
@@ -390,8 +390,8 @@ UP <- "#E69F00"
 LIMIT <- 2
 saturated <- display[abs(display$NES) > LIMIT, ]
 write.csv(saturated[c("comparison", "experiment", "arm", "programme", "NES", "padj")],
-  file.path(out_tab, "FigureS17E_saturated_cells.csv"), row.names = FALSE)
-stopifnot("Too many cells of Figure S17E are off the ends of its colour scale" =
+  file.path(out_tab, "FigureS17D_saturated_cells.csv"), row.names = FALSE)
+stopifnot("Too many cells of Figure S17D are off the ends of its colour scale" =
   nrow(saturated) <= 5L, all(saturated$NES > 0), max(abs(display$NES)) < 3)
 
 cell_matrix <- function(data, strips) {
@@ -446,8 +446,8 @@ bottom <- cell_matrix(absolute_display, strips = FALSE) +
 panel <- patchwork::wrap_plots(top, bottom, ncol = 1, heights = c(33, 3)) +
   patchwork::plot_layout(guides = "collect")
 
-manuscript_panel_graphics(panel, file.path(panel_dir, "FigureS17E"), 92, 138)
-cat("Wrote", file.path(panel_dir, "FigureS17E.pdf"), "\n")
+manuscript_panel_graphics(panel, file.path(panel_dir, "FigureS17D"), 92, 138)
+cat("Wrote", file.path(panel_dir, "FigureS17D.pdf"), "\n")
 
 ## ---- what the panel says, as numbers, for the legend and the Results -------
 summarise <- function(data, pathway) {

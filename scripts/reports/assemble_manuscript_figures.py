@@ -24,6 +24,7 @@ from index_manuscript_replays import INDEX, ROOT, RUNS
 
 
 ROWS = {
+    "S17": ("A", "B", "CD"),
     # A and B, and C and D, are pairs of one width that stand one above the other.
     "S5": ("AC", "BD", "EFG", "H"),
     # Figure S16 packs into five rows on its own and reaches 1133.91 pt, over the 946.45 pt that

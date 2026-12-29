@@ -452,7 +452,7 @@ The manuscript index determines the output section for each panel and table.
 | S1G | [03](03_fcg_lipidomic_analysis.md) | Negative-ion raw areas from the sorted-hepatocyte archive and the saved FCG Testes vs Ovaries lipid fit. Keep the negative-mode features [Workflow 49](49_lipid_feature_dedup.md) kept and name them through the [Workflow 50](50_lipid_crosswalk.md) crosswalk, log-transform and centre by sample median, then average the paired PC and PP fractions per mouse. Fit male minus female on these pooled profiles. The matched plot and the 460-feature fit supply the sorted component of Table S3. |
 | S4C and Table S8 | [02](02_fcg_pseudobulk_analysis.md) | Original whole-cell-type FCG counts. Compute CPM using all genes in each mouse-by-cell-type library. The table gives mean, standard deviation and median across mice by gonadal sex and pooled. The plot adds 0.1 CPM for log scaling. |
 | S4D | [02](02_fcg_pseudobulk_analysis.md) | The count-based tests shared with S5A–B. Compare testes minus ovaries and male GDX minus male sham. Reversal uses matched FCG BH-significant genes and the top quartile of absolute FCG moderated t. |
-| S9B, S17D | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. S9B shades log10 of the mean raw count plus one. S17D uses the saved PC and PP marker list and shades log10 of the mean library-size CPM plus one. |
+| S9B, S17C | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. S9B shades log10 of the mean raw count plus one. S17C uses the saved PC and PP marker list and shades log10 of the mean library-size CPM plus one. |
 | `prespecified_knockdown_efficiency`, S10C | [07](07_validation_experiments.md) and the [Factor 1 network](moon_factor1_manuscript_panels.md) | One CSB336 additive replicate-block fit. `prespecified_knockdown_efficiency`, which is in no figure, displays target knockdown and S10C displays two cross-target checks, Pld2 after Pld1 and Ptgs2 after Pla2g4a; the other two, Pld1 after Rxra and after Cebpb, are in S12B. Points are TMM CPM divided by the mean Neg2 CPM for that gene. prespecified_knockdown_efficiency source data include the full CSB336 component of Table S20. |
 | S10A and Table S20a–b | [07](07_validation_experiments.md) | Blocked April and CSB336 RNA fits classify hits at BH q < 0.05. Shared genes respond in the same direction in all five knockdowns. Target-specific genes pass BH for one knockdown. S10A gives hit counts, stated response genes and Cyp2c paralogs. It also exports the April shared-component summary (per-knockdown hit counts, correlation with the mean response, interferon medians, target-specific genes more than 1 log2 unit from the mean response, pairwise correlations and the sphingolipid enzymes) and the full per-gene results, published in `results/current/03_gonadal_sex_biased_regulatory_circuitry/knockdown_shared_response/`. S20a is the CSB334 fit and S20b is the CSB336 fit used for prespecified_knockdown_efficiency. S20c, added 19 December 2026, is the April round itself (Cyp2b9, Cyp2c38, Cyp2d9, Sult3a1, Mtmr11; 16,351 genes each), the fit the manuscript and the reviewer letter cite as Table S20; before that it reached the repository only inside the S10A classifications. |
 | S11A and Table S21 | Workflow 19 assay mode | The CSB335 fit compares each treatment with vehicle. The panel shows counts at BH q < 0.05, a C22:0 ceramide volcano with nominal p on its y-axis and a heatmap of the 30 top C22:0 ceramide genes across treatments. Heatmap log fold changes cap at ±2 for display. Table S21 keeps the full values. |
@@ -496,7 +496,7 @@ S=data/RNA/primary_hepatocytes
 APRIL=$S/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv
 
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
-  --panels=4E,4F,cyp2d9_knockdown_efficiency,4J,6E,S1G,S9B,prespecified_knockdown_efficiency,S10C,S11A,S17D --april=$APRIL \
+  --panels=4E,4F,cyp2d9_knockdown_efficiency,4J,6E,S1G,S9B,prespecified_knockdown_efficiency,S10C,S11A,S17C --april=$APRIL \
   --csb334=$S/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv \
   --csb335=$S/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv \
   --csb336=$S/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv \
@@ -703,7 +703,7 @@ core-facility tar files.
   source table also retains glutamic acid, the paired t-tests and pooled-QC
   CV. Supply `--panels=S16D` without the RNA override to export just the
   metabolite source analysis.
-- [S16E](../../results/current_panels.md#figs16e) shows the two Figure 5J
+- [S16E](../../results/current_panels.md#figs16e) shows two Figure 5H
   lipids, PI 36:2 (PI 18:0_18:2) and PI 40:6 (PI 18:0_22:6), in the sorted
   fractions. It reads the negative-ion `[M-H]-` TIC-normalised export, as the
   FCG and GDX lipidomics do; a name measured twice keeps the ion with the
@@ -865,7 +865,7 @@ does:
 All three, the match count and the envelope the points were laid out for are asserted, so
 a change in the matching or in the source table fails the render rather than printing a
 new number. Both axes are log2 pericentral over periportal as the saved table holds them:
-neither is negated as Figure 5E negates its zonation axis, and neither is taken as male
+neither is negated as Figure 5D negates its zonation axis, and neither is taken as male
 minus female as S16F draws its interaction, because the panel is read as an agreement
 plot between two measurements of one quantity. The caveats of S16F apply unchanged: the
 cohorts are wild-type, matching is by m/z alone and a match is a candidate, not an

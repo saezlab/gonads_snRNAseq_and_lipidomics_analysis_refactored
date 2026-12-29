@@ -33,7 +33,7 @@ Workflow 11, including the former 07b and 07c compatibility phases.
 
 [Workflow 19's assay mode](19_manuscript_cohort_panels.md#local-assay-replay)
 renders the companion RNA-seq measurements in 3E, 5E, S9B, S10C, S10A and
-S17D. S10A uses the April and CSB336 blocked fits to classify shared and
+S17C. S10A uses the April and CSB336 blocked fits to classify shared and
 target-specific responses. Table S20a exports the CSB334 contrasts and
 Table S20b exports the CSB336 contrasts.
 
@@ -108,7 +108,7 @@ cells have been out of the liver. The Methods give the full sequence: about 3 h 
 medium, then an exchange into William's E and more than 14 h overnight, then the
 perturbation, then harvest 48 h later. That is roughly **65 h, about 2.7 days**, which is
 what James means when he says the hepatocytes have been in culture for 2.5 days -- a figure
-he is often asked about, and the reason Figure S17E exists. Recorded here because this plan
+he is often asked about, and the reason Figure S17D exists. Recorded here because this plan
 previously named only the 48 h, so anyone reading it alone would get the shorter number
 (James, 25 December 2026: "i do an overnight step before starting the 48h treatment, hence
 the 2.5 days. its actually slightly more. usually 14h overnight, and before that 3h in
