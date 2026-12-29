@@ -3128,22 +3128,20 @@
       "sections": [
         "04"
       ],
-      "title": "Bulk, sorted-hepatocyte and MALDI-MSI lipid effects, matched lipid by lipid",
+      "title": "Sorted-fraction lipid species with opposite zonation in the two sexes",
       "state": "output",
       "producer": "19",
       "workflows": [
-        "03",
-        "24",
-        "49"
+        "49",
+        "50"
       ],
       "assets": [
-        "scripts/reports/cohort_panels_three_assay.R",
+        "scripts/reports/cohort_panels_sorted_inferred.R",
         "docs/workflow_plans/19_manuscript_cohort_panels.md",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS16F_sorted_maldi_ions.csv",
-        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3c_sorted_hepatocyte_lipid_sex_bias.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv"
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS16G_sorted_inverted_species.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS16E_sorted_lipidome_zonation.csv"
       ],
-      "note": "New on 28 December 2026. Ten Spearman correlations, each computed lipid by lipid over the 97 sorted-to-MALDI matches of Figure S16F (95 species; 85 matched as [M-H]-) that also carry a bulk FCG measurement. Six set the same quantity measured by two assays against each other; four set the bulk sex bias against zonation and against the sex x zone interaction, and are the panel's point: the bulk sex bias predicts the sorted-hepatocyte sex bias (rho = +0.68) but neither zonation (rho = -0.04 sorted, +0.20 MALDI) nor the interaction (+0.11 sorted, -0.17 MALDI), while the sorted and MALDI assays agree with each other about zonation (+0.29 female, +0.31 male) and about the interaction (+0.32) on the same lipids - so the null is not a failure to measure zonation. The sorted cohort is the bridge: it shares names with the bulk lipidome (both LC-MS, both named through the Workflow 50 crosswalk) and masses with MALDI, so a MALDI ion reaches the bulk lipidome through an identified species. The bulk-to-sorted leg is the published Figure S1G restricted to these species (S1G: rho = +0.734 on 368 species) and is a control, not a new result. Matching is Figure S16F's and no better than it: Experiment 4 is not mass-recalibrated, its bins are a fixed +-10 mDa and it has no retention time, so a match is a candidate rather than an identification. The bulk contrast is gonadal (Four Core Genotypes); the sorted and MALDI cohorts are wild-type, where gonadal and chromosomal sex are confounded. The bulk-against-MALDI-interaction correlation is unstable across nested subsets (-0.168 on 97 matches, -0.317 on the 85 primary matches) and nothing rests on it. Intervals are Fisher-z with the Bonett-Wright standard error; filled circles are the intervals that exclude zero. MOVED TO THE SUPPLEMENT on 28 December 2026, as Figure S16G beside S16F, which is the same sorted-to-MALDI comparison. James asked for a main-figure panel carrying the positive cross-assay result instead, which is the new Figure 5G; this panel carries the negative one and keeps it on the record. Its script, its source data and its correlations are unchanged. Its page keeps the artboard coordinates of the Figure 5 corner it held for a day, shortened from 220 pt to 210 pt on 28 December 2026 so that S16E, S16F and S16G fit one row of Figure S16's assembled page, which was 1133.91 pt and spilled onto a second page of the manuscript Doc. Only leading changed: the row step is 12.5 pt instead of 13.5 and the window starts 5 pt higher so the assembled panel letter clears the first heading. No type size moved. The row is placed at 0.854 rather than 100%, so the panel reaches the reader at 150 x 179 pt and its smallest type, the two 6 pt provenance lines, prints at 5.1 pt. Its source tables were renamed Figure5H_* to FigureS16G_* with it."
+      "note": "NEW ON 29 DECEMBER 2026, in the slot the three-assay correlation matrix held for a day. James: \"keep only what supports the narrative\" - the separability result is out of the manuscript and its Results citation is already removed, so cohort_panels_three_assay.R no longer draws a panel of Figure S16; its script, its saved tables (FigureS16G_three_assay_*.csv, still under their old name) and its correlations are untouched and stay in the repository. The panel now plots the sorted-fraction lipidome species by species: female log2 PC / PP on x against male log2 PC / PP on y, all 774 species of the table that feeds Figure S16E (FigureS16E_sorted_lipidome_zonation.csv, recomputed from sorted_clean_lipidome() rather than read back, so the two panels cannot drift). 205 species fall on opposite sides of zero in the two sexes; 41 of those reach a nominal p < 0.05 in at least one sex and are coloured in the colour of the sex that reads pericentral - 14 female-pericentral / male-periportal and 27 male-pericentral / female-periportal, the two counts printed in their own quadrants as the panel's key. PI 36:2 (one of the 41) and PI 40:6 (not one of them) are named, so the reader can find Figure S16E's two species here. THE p VALUES ARE NOMINAL AND NONE OF THE 41 SPECIES SURVIVES BENJAMINI-HOCHBERG CORRECTION ACROSS THE LIPIDOME: no adjusted p is printed or implied in the panel or its axis titles, and the Results calls the species putatively inverted. Drawn at 62 x 56 mm (175 x 158 pt), the same height as S16E and S16F, so the E-F-G row of Figure S16 is 44 pt shorter than it was with the 210 pt three-assay page."
     },
     {
       "refs": [

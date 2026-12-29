@@ -367,24 +367,25 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
   extras <- intersect(c("sorted-rna", "facs-cpm", "metabolite-reference"), names(overrides))
   render <- "S16D" %in% panels && "sorted-rna" %in% extras
   if (length(extras) && !render) stop("Input overrides for the S16D checks require S16D and --sorted-rna.", call. = FALSE)
-  # Figure 5G and Figure S16G read committed tables only, so they need no handoff archive; their keys
-  # are therefore outside `keys` and contribute nothing to `data_keys` or the archive check below.
+  # Figure 5G reads a committed table only, so it needs no handoff archive; its key is therefore outside
+  # `keys` and contributes nothing to `data_keys` or the archive check below. Figure S16G read committed
+  # tables too while it was the three-assay correlation matrix; since 29 December 2026 it is the
+  # inverted-species scatter and reads the sorted lipid delivery itself, as S16E does.
   files[c("s16f-ions", "sorted-sex-bias")] <- unname(THREE_ASSAY_TABLES[c("sorted_maldi", "sorted_sex")])
   files["zone-markers"] <- "data/RNA/zonation/current/Zonation_Genes.csv"
   files["fcg-chain-axis"] <- SORTED_CHAIN_FCG_AXIS
   panel_keys <- list(S16D = c(keys[["S16D"]], if (render) c(extras, "zone-markers")), S16E = keys[["S16E"]],
     S16F = c(keys[["S16E"]], "maldi-expt4", "maldi-expt2"), `6I` = c(keys[["S16E"]], "fcg-chain-axis"),
-    S16G = c("s16f-ions", "sorted-sex-bias", "maldi-expt4"), `5G` = "s16f-ions",
+    S16G = keys[["S16E"]], `5G` = "s16f-ions",
     `5K` = keys[["S16E"]], `5L` = keys[["S16E"]])
   required <- unique(unlist(panel_keys[panels], use.names = FALSE))
   # The two Figure 5I/5J zonation plots read the sorted lipid delivery itself, as S16E and S16F do, so they
   # need S16E's handoff archive even when S16E is not among the panels asked for.
-  needs_sorted_lipids <- any(c("S16F", "6I", "5K", "5L") %in% panels)
+  needs_sorted_lipids <- any(c("S16F", "S16G", "6I", "5K", "5L") %in% panels)
   data_keys <- unique(unname(keys[intersect(c(panels, if (needs_sorted_lipids) "S16E"), names(keys))]))
   paths <- stats::setNames(files[data_keys], data_keys)
   if ("S16F" %in% panels) paths <- c(paths, files[c("maldi-expt4", "maldi-expt2")])
   if ("6I" %in% panels) paths <- c(paths, files["fcg-chain-axis"])
-  if ("S16G" %in% panels) paths <- c(paths, files[setdiff(c("s16f-ions", "sorted-sex-bias", "maldi-expt4"), names(paths))])
   if ("5G" %in% panels) paths <- c(paths, files[setdiff("s16f-ions", names(paths))])
   if (render) paths <- c(paths, "zone-markers" = files[["zone-markers"]])
   paths[names(overrides)] <- overrides
@@ -409,8 +410,7 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
     rendered[["6I"]] <- sorted_chain_axis_panel(paths[[keys[["S16E"]]]], paths[["fcg-chain-axis"]])
   }
   if ("S16G" %in% panels) {
-    rendered[["S16G"]] <- three_assay_panel(c(sorted_maldi = paths[["s16f-ions"]],
-      sorted_sex = paths[["sorted-sex-bias"]], maldi_expt4 = paths[["maldi-expt4"]]))
+    rendered[["S16G"]] <- sorted_inverted_species_panel(paths[[keys[["S16E"]]]])
   }
   if ("5G" %in% panels) {
     rendered[["5G"]] <- sorted_maldi_zonation_panel(paths[["s16f-ions"]])
@@ -433,6 +433,6 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
       "S16F compares, ion by ion, the sex x zone interaction (female minus male log2 PC / PP) in the sorted fractions (TIC-normalised, both ion modes, tested as in S16E) with the Workflow 24 MALDI-MSI ion tables (Experiment 4 interaction test, FISH zones; Experiment 2 sign check), matching sorted species to MALDI ions by m/z ([M-H]- primary; [M+Cl]- or [M-CH3]- tentative).",
       "5K and 5L plot the negative-ion TIC-normalised abundance of the two ions imaged in Figure 5I and in Figure 5J in each sorted fraction, scaled to the lipid's maximum, by sex and zone; the sex x zone p is computed exactly as S16E computes it, on the per-mouse log2 PC / PP. CerP 40:1;O2 is drawn as open points at zero because the sorted lipidome contains no ceramide-phosphate species, which the legend states.",
       "5G asks whether the two spatial assays agree about zonation itself, over the same 126 sorted-to-MALDI matches as S16F: one point per matched ion, the mean of the two sexes' log2 PC / PP in each assay, with the female and the male correlations printed beside the overall one.",
-      "S16G sets the bulk FCG liver sex bias, the sorted-hepatocyte sex bias and zonation, and the MALDI-MSI Experiment 4 sex bias and zonation against one another, species by species, over the 97 sorted-to-MALDI matches of S16F that also have a bulk FCG measurement; the sorted cohort is the bridge because it shares names with the bulk lipidome and masses with MALDI.",
+      "S16G plots, for each of the 774 sorted-fraction lipid species of S16E's table, the female log2 PC / PP against the male one, and colours the 41 species that the two sexes place on opposite sides of zero with a nominal p < 0.05 in at least one sex (14 female-pericentral / male-periportal, 27 male-pericentral / female-periportal); these are nominal p values and none of the 41 survives Benjamini-Hochberg correction across the lipidome.",
       "6I draws one curve for each gonadal sex and zone: the mean relative abundance of the chain-resolved sphingolipids of each N-acyl chain length (sample-median-centred log2 raw areas, both ion modes, one mean per mouse and fraction), with the median male-minus-female limma t of every length kept as a source table. It tests the mean of each chain length per mouse for sex inside each zone, zonation inside each sex and their interaction."))
 }

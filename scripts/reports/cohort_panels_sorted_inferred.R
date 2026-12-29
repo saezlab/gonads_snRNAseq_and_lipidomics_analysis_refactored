@@ -184,3 +184,109 @@ sorted_inferred_zone_plot <- function(result) {
     ggplot2::labs(x = "Figure 6 gene class", y = "Genes whose partner lipids are\nmeasured in the gene's zone (%)") +
     msp_theme(7.5) + ggplot2::theme(axis.ticks.x = ggplot2::element_blank())
 }
+
+# ---------------------------------------------------------------------------------
+# Figure S16G: the sorted-fraction lipid species whose zonation runs the OPPOSITE WAY in the two sexes.
+#
+# NEW ON 29 DECEMBER 2026, in the slot the three-assay correlation matrix held. James: "keep only what
+# supports the narrative" - the separability result is out of the manuscript and its Results citation is
+# gone, so cohort_panels_three_assay.R no longer draws a panel of Figure S16. Its script, its saved
+# source tables and its correlations stay in the repository; only its place in this figure goes.
+#
+# The data are EXACTLY the table that feeds S16E: sorted_clean_lipidome()$zonation, which
+# sorted_inferred_zone_agreement() hands back untouched as $sorted_zonation and S16E commits as
+# FigureS16E_sorted_lipidome_zonation.csv. It is recomputed here rather than read back, so the two
+# panels cannot drift apart. Only the cheap half of that call is made: the 10,000 within-sex
+# permutations behind S16E's gene-agreement test say nothing about this panel.
+#
+# One point per species, female log2 PC / PP against male log2 PC / PP, all 774. A species is coloured
+# when the two sexes put it on OPPOSITE sides of zero AND at least one sex reaches a nominal p < 0.05,
+# in the colour of the sex that reads pericentral (ZONATION_GONAD_COLORS, the scheme Figure 5 and the
+# rest of Figure S16 are drawn in); every other species is grey. The two quadrant counts are printed
+# small inside their own quadrants in their own colour, so they are the panel's key as well as its
+# result - the first submission's habit of writing a key as coloured words rather than a legend box.
+#
+# HONESTY: these are NOMINAL p values, and NONE of the 41 species survives Benjamini-Hochberg
+# correction across the lipidome. No adjusted p is printed or implied anywhere in the panel or its axis
+# titles, and the claim the panel supports is the one the Results makes - PUTATIVELY inverted.
+#
+# The two Figure S16E species are named, PI 36:2 among the 41 and PI 40:6 outside them, so the reader
+# can find the panel above in this one. Their labels are placed by hand in the panel's own data units,
+# in the empty right-hand half, with a leader to the point; the points are never moved. The envelope
+# they were placed for is asserted below.
+SORTED_INVERTED_LABELS <- utils::read.csv(text = "lipid,label_x,label_y,lead_x,lead_y
+PI(18:0_18:2),1.45,-0.95,1.40,-0.92
+PI(18:0_22:6),1.45,0.72,1.40,0.70")
+
+sorted_inverted_species <- function(path) {
+  z <- sorted_clean_lipidome(path)$zonation
+  z$species <- trimws(sub("\\|.*$", "", z$name))
+  z$opposite_sign <- sign(z$log2_PC_PP_female) != sign(z$log2_PC_PP_male)
+  z$nominal <- z$p_male < .05 | z$p_female < .05
+  z$group <- factor(ifelse(!(z$opposite_sign & z$nominal), "other",
+    ifelse(z$log2_PC_PP_male > 0, "male_pericentral", "female_pericentral")),
+    levels = c("other", "female_pericentral", "male_pericentral"))
+  z[order(z$group), ]  # grey first, so a coloured point is never hidden under one
+}
+
+sorted_inverted_species_panel <- function(path) {
+  z <- sorted_inverted_species(path)
+  counts <- table(z$group)
+  # Verified against FigureS16E_sorted_lipidome_zonation.csv on 29 December 2026. A data change that
+  # moves any of them fails here rather than silently restating the Results sentence.
+  stopifnot("Figure S16G no longer has 774 sorted-fraction lipid species" = nrow(z) == 774L,
+    "A Figure S16G species is no longer one row" = !anyDuplicated(z$lipid),
+    "Figure S16G no longer has 205 species with opposite-sign zonation in the two sexes" =
+      sum(z$opposite_sign) == 205L,
+    "Figure S16G no longer has 41 opposite-sign species with nominal p < 0.05 in at least one sex" =
+      sum(z$group != "other") == 41L,
+    "Figure S16G no longer has 14 female-pericentral / male-periportal species" =
+      counts[["female_pericentral"]] == 14L,
+    "Figure S16G no longer has 27 male-pericentral / female-periportal species" =
+      counts[["male_pericentral"]] == 27L,
+    "PI 36:2 is no longer one of Figure S16G's inverted species" =
+      z$group[match("PI(18:0_18:2)", z$lipid)] == "female_pericentral",
+    "A Figure S16G label has no species to point at" = all(SORTED_INVERTED_LABELS$lipid %in% z$lipid))
+  labels <- merge(SORTED_INVERTED_LABELS, z[c("lipid", "species", "log2_PC_PP_female", "log2_PC_PP_male")],
+    by = "lipid")
+  stopifnot("Figure S16G no longer names PI 36:2 and PI 40:6" = setequal(labels$species, c("PI 36:2", "PI 40:6")),
+    # The labels sit in the empty right-hand half; a species that leaves this envelope needs them placed again.
+    "A Figure S16G species has left the envelope its labels were placed for" =
+      max(z$log2_PC_PP_female) < 3.5 && min(z$log2_PC_PP_female) > -1.9 &&
+      max(z$log2_PC_PP_male) < 2 && min(z$log2_PC_PP_male) > -2.6)
+  colours <- c(other = "grey78", female_pericentral = unname(ZONATION_GONAD_COLORS[["OPC"]]),
+    male_pericentral = unname(ZONATION_GONAD_COLORS[["TPC"]]))
+  # Upper left is male pericentral with female periportal; lower right is the mirror. Each count sits in
+  # the quadrant it counts, in that quadrant's colour, and names the two zones with the sex symbols.
+  # ONE LINE EACH, not two: at x = +-Inf a multi-line label is justified line by line about the panel
+  # edge, so a short count and a long name under it start 4 pt apart instead of flush.
+  quadrants <- data.frame(group = c("male_pericentral", "female_pericentral"),
+    label = sprintf("%d %s PC / %s PP", c(counts[["male_pericentral"]], counts[["female_pericentral"]]),
+      c("\u2642", "\u2640"), c("\u2640", "\u2642")),
+    x = c(-Inf, Inf), y = c(Inf, -Inf), hjust = c(-.08, 1.08), vjust = c(1.5, -.7))
+  plot <- ggplot2::ggplot(z, ggplot2::aes(log2_PC_PP_female, log2_PC_PP_male)) +
+    ggplot2::geom_point(ggplot2::aes(colour = group, size = group), shape = 16) +
+    # Dashed reference lines ABOVE the data, as the first submission sets them.
+    ggplot2::geom_hline(yintercept = 0, colour = "grey62", linewidth = .25, linetype = "dashed") +
+    ggplot2::geom_vline(xintercept = 0, colour = "grey62", linewidth = .25, linetype = "dashed") +
+    ggplot2::geom_segment(data = labels, ggplot2::aes(x = lead_x, y = lead_y, xend = log2_PC_PP_female,
+      yend = log2_PC_PP_male), linewidth = .2) +
+    ggplot2::geom_text(data = labels, ggplot2::aes(x = label_x, y = label_y, label = species), hjust = 0,
+      size = 7 / ggplot2::.pt, family = manuscript_panel_font) +
+    ggplot2::geom_text(data = quadrants, ggplot2::aes(x, y, label = label), colour = colours[quadrants$group],
+      hjust = quadrants$hjust, vjust = quadrants$vjust, size = 6 / ggplot2::.pt,
+      family = manuscript_panel_font, lineheight = .95) +
+    ggplot2::scale_colour_manual(values = colours, guide = "none") +
+    ggplot2::scale_size_manual(values = c(other = .45, female_pericentral = .95, male_pericentral = .95),
+      guide = "none") +
+    ggplot2::scale_x_continuous(labels = msp_minus, expand = ggplot2::expansion(mult = c(.07, .07))) +
+    ggplot2::scale_y_continuous(labels = msp_minus, expand = ggplot2::expansion(mult = c(.09, .09))) +
+    # Written as ggtext markdown rather than plotmath: Arial has both sex symbols, and plotmath opens in
+    # Illustrator as loose pieces (scripts/config/plotting_themes.R).
+    ggplot2::labs(x = "**\u2640** sorted log2 PC / PP", y = "**\u2642** sorted log2 PC / PP") +
+    msp_theme(7) + msp_markdown_titles()
+  message(sprintf("S16G: %d sorted species, %d opposite-sign between the sexes, %d of those with nominal p < 0.05 in one sex (%d %s PC, %d %s PC); none survives BH correction",
+    nrow(z), sum(z$opposite_sign), sum(z$group != "other"), counts[["female_pericentral"]], "\u2640",
+    counts[["male_pericentral"]], "\u2642"))
+  msp_panel(plot, list(sorted_inverted_species = z), 62, 56)  # 95 + 68 + 62 mm: the E-F-G row of Figure S16
+}
