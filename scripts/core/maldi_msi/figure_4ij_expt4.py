@@ -1,4 +1,4 @@
-"""Figure 5H-I: Experiment 4 cores, one per sex (female core 05, male core 02), on one slide and one scale.
+"""Figure 5I-J: Experiment 4 cores, one per sex (female core 05, male core 02), on one slide and one scale.
 
 A 3 (assay) across x 2 (sex) down grid, the two panels stacked, each with a sorted-hepatocyte plot to its right.
 Assay runs across (RNA FISH, then the panel's two ions) and sex runs down; no text is rotated.
@@ -14,7 +14,7 @@ because it shows more tissue across, never stretched, and printed at 55.8 um per
 
 Row 1 of each tile column is the same-section RNA FISH: Cyp2e1 (pericentral) in the dark and Cyp2f2 (periportal)
 in the light zone colour of each sex (Figure 5 colours), added on black. Columns 2-3 are RMS-normalised lipid
-images in an inverted grey scale (black = high). 5H: CerP 40:1;O2 and SM 40:1;O2; 5I: PI 36:2 and PI 40:6.
+images in an inverted grey scale (black = high). 5I: CerP 40:1;O2 and SM 40:1;O2; 5J: PI 36:2 and PI 40:6.
 
 All six cores are on one slide and were imaged in one MALDI run and one FISH scan, so every scale is shared between
 the sexes: each lipid runs from 0 to the 99.5th percentile of its RMS intensity over both cores, and each FISH
@@ -61,7 +61,7 @@ COLOURS = {"Female": ("#bf2e2e", "#ff6969"), "Male": ("#205cbc", "#7ba7ff")}   #
 ROW_KEY = {"Female": (("F PC", "#bf2e2e"), ("F PP", "#ff6969")),
            "Male": (("M PC", "#205cbc"), ("M PP", "#7ba7ff"))}
 MZ = {"CerP 40:1;O2": "700.56", "SM 40:1;O2": "771.64", "PI 36:2": "861.55", "PI 40:6": "909.55"}
-PANELS = {"Figure5H": ["CerP 40:1;O2", "SM 40:1;O2"], "Figure5I": ["PI 36:2", "PI 40:6"]}
+PANELS = {"Figure5I": ["CerP 40:1;O2", "SM 40:1;O2"], "Figure5J": ["PI 36:2", "PI 40:6"]}
 # The page is in points and is placed at 100%, so printed type is drawn type. Every number below is an absolute
 # page point measured from the top left.
 #   down:   the tiles end at 131.228 pt, where the caption's ink ended, so the lower panel still ends on the

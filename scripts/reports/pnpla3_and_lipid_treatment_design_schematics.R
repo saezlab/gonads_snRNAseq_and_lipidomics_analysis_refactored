@@ -1,5 +1,5 @@
 # pnpla3_hetko_design and lipid_treatment_design: two design schematics, drawn from the repository.
-# Neither is in a figure; the drawing helpers are shared with Figures 4I and 5G.
+# Neither is in a figure; the drawing helpers are shared with Figures 4I and 5F.
 #
 #   Rscript scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R                 # to results/figure_panels/_candidates/
 #   Rscript scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R --output=DIR    # to a scratch directory

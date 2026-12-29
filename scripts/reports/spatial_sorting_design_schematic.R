@@ -3,7 +3,7 @@
 #   Rscript scripts/reports/spatial_sorting_design_schematic.R --output=DIR
 #
 # THIS WAS FIGURE 6I UNTIL 28 DECEMBER 2026, when James asked for its key elements to be folded into
-# Figure 5E - which becomes one cartoon covering MALDI-MS imaging and spatial sorting together - and
+# Figure 5F - which becomes one cartoon covering MALDI-MS imaging and spatial sorting together - and
 # for the panel to be dropped from Figure 6. Figure 6's bottom row is G, H and I, and Figure 6I is now
 # the N-acyl chain panel that was 6J. The name Figure 6I in the comments and assertions below is
 # therefore historical; the artwork's new home is Figure 5's business, which is why this script no
@@ -93,7 +93,7 @@
 # repository on every run, not written here: the lipidomics sample sheet of the sorted-hepatocyte
 # experiment supplies the mice, their gonadal sexes and the two fractions of each. NO NUMBER IS PRINTED
 # on the page - no bead count, no cell count, no n; the n belongs in the legend, as it does in Figures
-# 3C and 5G - but a delivery that is no longer ten mice in two fractions, balanced between the sexes,
+# 3C and 5F - but a delivery that is no longer ten mice in two fractions, balanced between the sexes,
 # fails in sorting_design_cohort() below.
 #
 # DRAWN AND PLACED. The lobule slice is msp_lobule_wedge(), the cartoon Figures 5A, 5C, 6A, 6D and 7F
@@ -137,10 +137,10 @@ SSD_CAP <- .716           # Arial capital height, as a share of the type size
 SSD_DESCENDER <- .212
 SSD_AXIS_PT <- 52         # the column's axis, a little right of centre: the magnet stands at the
                           # tube's right-hand wall and the labelled cell at the far left
-# FLUORO GREEN SINCE 28 DECEMBER 2026, when this cartoon became the bottom row of Figure 5E. James,
+# FLUORO GREEN SINCE 28 DECEMBER 2026, when this cartoon became the bottom row of Figure 5F. James,
 # answer 21: "a fluoro green for the E-cadherin beads, chosen to read clearly on the zone greys". The
 # bead colour and the magnet's body were ONE constant until then, which is why the magnet now has its
-# own: a magnet is not a bead and must not turn green with them. figure_5e_design_schematic.R asserts
+# own: a magnet is not a bead and must not turn green with them. figure_5f_design_schematic.R asserts
 # that this green stands clear of the cartoon cell it is drawn on, which is what "reads on it" has to
 # mean at print size; it was asserted against the two zone greys until that panel stopped using them.
 # #39FF14 until the evening of 28 December 2026, when James named the green he wanted: "5E: change
@@ -149,10 +149,10 @@ SSD_BEAD_COLOUR <- "#37e616"
 SSD_MAGNET_COLOUR <- "grey15"
 # THE CARTOON HEPATOCYTE'S OWN TWO COLOURS, measured from data/artwork/instruments/fig3d_hepatocyte.png
 # as the modal opaque pixel of its body and of its nucleus. They exist because James asked on
-# 28 December 2026 that Figure 5E "use the same hepatocyte cartoon throughout the bottom row instead
+# 28 December 2026 that Figure 5F "use the same hepatocyte cartoon throughout the bottom row instead
 # of the grey and black hexagons... the green dots are the distinguishing feature between PC and PP".
 # A cell drawn in these colours is the cartoon that the isolation stage places as a picture, drawn as
-# a vector at whatever size the stage needs; figure_5e_design_schematic.R asserts that the two
+# a vector at whatever size the stage needs; figure_5f_design_schematic.R asserts that the two
 # numbers below are still the PNG's own, so the vector and the picture cannot drift apart.
 SSD_CELL_FILL <- "#B04545"
 SSD_CELL_NUCLEUS <- "#942C2C"
@@ -276,7 +276,7 @@ ssd_nucleus_colour <- function(fill) {
 # a nucleus. The nucleus is dropped when the cell is too small to show one, or when it carries its
 # zone's name in the middle, where a nucleus would print under the word.
 # fill overrides the zone's grey, for a caller that draws every cell as one cartoon and tells the
-# zones apart by their beads instead of by their shade. Figure 5E does; this schematic does not.
+# zones apart by their beads instead of by their shade. Figure 5F does; this schematic does not.
 ssd_hepatocyte <- function(x, y, r, zone, nucleus = TRUE, fill = SSD_ZONE_GREYS[[zone]]) {
   angle <- seq(0, 2 * pi, length.out = 7L)[-7L]
   cell <- grid::polygonGrob(msp_x(x + r * cos(angle)), msp_y(y - r * sin(angle)),
@@ -625,7 +625,7 @@ sorting_design_panel <- function(cohort) {
 
 ssd_run <- function(args = commandArgs(TRUE)) {
   # THIS CARTOON NO LONGER BELONGS TO FIGURE 6. On 28 December 2026 James asked for its key elements to
-  # be folded into Figure 5E, which becomes a dual MALDI-MSI and spatial-sorting cartoon, and for the
+  # be folded into Figure 5F, which becomes a dual MALDI-MSI and spatial-sorting cartoon, and for the
   # panel to be dropped from Figure 6: "fig 5: can you pls fold key aspects of the fig6I cartoon into
   # 5E ... and then drop 6I, of course". Figure 6's bottom row is now G, H and I, and Figure 6I is the
   # N-acyl chain panel that was 6J.
@@ -635,7 +635,7 @@ ssd_run <- function(args = commandArgs(TRUE)) {
   # this asks for the directory instead of guessing one.
   if (!length(args) || length(args) > 1L || !startsWith(args, "--output="))
     stop("Usage: spatial_sorting_design_schematic.R --output=DIRECTORY\n",
-      "  This panel left Figure 6 on 28 December 2026 and has no default output; see Figure 5E.",
+      "  This panel left Figure 6 on 28 December 2026 and has no default output; see Figure 5F.",
       call. = FALSE)
   output <- sub("^--output=", "", args)
   stopifnot("This schematic must not be written into Figure 6: 6I is the N-acyl chain panel now" =

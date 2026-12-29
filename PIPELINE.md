@@ -209,7 +209,7 @@ saved differential and association results for the other panels.
 
 ```sh
 Rscript scripts/reports/render_saved_manuscript_panels.R --output=results/runs/revised_saved_panels
-Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,4D,5F --output=results/runs/selected_manuscript_panels
+Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,5C,5E --output=results/runs/selected_manuscript_panels
 ```
 
 Use `--input-root=PATH` to read another manuscript-shaped result tree.

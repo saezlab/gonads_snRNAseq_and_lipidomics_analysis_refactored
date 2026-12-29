@@ -4,7 +4,7 @@ Run the plot-only entry from the repository root with a fresh destination.
 
 ```sh
 Rscript scripts/reports/render_saved_manuscript_panels.R --output=results/runs/revised_saved_panels
-Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,4D,5D --output=results/runs/selected_manuscript_panels
+Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,5C,5E --output=results/runs/selected_manuscript_panels
 ```
 
 The default renders all 47 labels below using the selected release. `--panels`
@@ -93,7 +93,7 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
   2026, so that S19 fits one page; the names are in `FigureS19A_matched.csv`). These summaries are conditional and descriptive.
 
 - Typography aligned with the first submission on 16 December 2026, with no change to
-  any plotted value: Figure 5D (Figure 5F for part of 28 December 2026, and 5D before and after) regains the four PC/PP corner labels (pericentral left,
+  any plotted value: Figure 5E regains the four PC/PP corner labels (pericentral left,
   periportal right, ovary red above and testis blue below the sex threshold) and labels
   its x axis at 2, the last break the data reach; Figure 6F spreads the three lipid
   labels that share the lower display cap along the panel margins, and its score box

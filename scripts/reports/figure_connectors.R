@@ -12,8 +12,8 @@
 #                            lines, and the frames of 1E to 1H
 #   Figure2_connectors.pdf   the sci-RNA-seq arm of 2A to the five cell types of 2B
 #   Figure4_connectors.pdf   "Top 3 correlated genes per lipid" of 4A to the network of 4B
-#   Figure5_connectors.pdf   the heading "MALDI-MS IMAGING" over 5E, 5F, 5H and 5I; the box round the
-#                            merged Xenium panel 5D and the box round 5D to 5I
+#   Figure5_connectors.pdf   the headings XENIUM over 5D and 5E and SPATIAL LIPIDOMICS over 5F; the box
+#                            round the Xenium panels 5D and 5E and the L round 5F to 5L
 #
 # They are not manuscript panels, so they have no entry in docs/manuscript_index.json. Their checksums are in
 # results/figure_panels/connector_manifest.csv, which this script writes and
@@ -282,9 +282,9 @@ connectors_3 <- function() {
 # results/figure_panels/main_figure_layout.csv, together with the panel letters and the two 12 pt assay
 # headings, which the boxes have to enclose as well. On 28 December 2026 those extents were:
 #
-#   inner, round the merged Xenium panel D     x 213.579 (letter D) to 590.572 (the Cyp2c38 images)
+#   inner, round the Xenium panels D and E     x 233.579 (letter D) to 590.640 (the scatter)
 #                                              y 256.110 (the cap of letter D) to 443.738 (the scatter)
-#   outer, round E to I                        x  12.157 (letter E) to 590.572
+#   outer, round F to L                        x  12.157 (letter F) to 590.572
 #                                              y 256.110 to 738.662 (the two MALDI image panels)
 #
 # THE OUTER BOX IS AN L SINCE 28 DECEMBER 2026. James: "fig5: i dont want a rectangle around the entire
@@ -309,7 +309,7 @@ connectors_3 <- function() {
 FIG5_BOXES <- data.frame(
   box = c("xenium", "outer"),
   left = c(233.579, 12.157), top = c(256.110, 256.110),
-  right = c(590.572, 590.572), bottom = c(443.738, 738.662),
+  right = c(590.640, 590.572), bottom = c(443.738, 738.662),
   pad = c(6, 7), stringsAsFactors = FALSE)
 
 # How far the L's notch stands off the Xenium box, on both of the notch's edges.
@@ -332,23 +332,16 @@ fig5_point_in_ring <- function(px, py, x, y) {
 }
 
 connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv") {
-  # 12 pt bold, as the XENIUM heading the scatter carries in its own page. The top row has no heading. Drawn
-  # as a grob, as those are, because the 7 to 9 pt rule for panel text applies to every text layer.
-  # LEVELLED WITH XENIUM on 28 December 2026, at James's request: it was at baseline 273.3502, which kept the
-  # 8.6484 pt drop below the panel letter beside it that it had in the artwork. That relationship is
-  # superseded. The two assay headings of Figure 5 are now set on one baseline, 267.61 pt, which is XENIUM's:
-  # that heading is drawn at page y 10.51 inside Figure 5D's own page, and 5D goes on at top_pt 257.1.
-  # Both are Arial Bold 12 pt, so one baseline is one cap line; gs puts XENIUM's cap top at 259.00 pt and
-  # 267.61 - 0.716 x 12 = 259.02.
-  # RENAMED on 28 December 2026, when the Figure 5E cartoon absorbed the sorting cartoon that was 6I and so
-  # came to cover both assays. James: "perhaps you can write SPATIAL LIPIDOMICS above it to cover both".
-  # MALDI-MS IMAGING measured 114.34 pt; SPATIAL LIPIDOMICS measures 124.67 pt, so the heading grew by
-  # 10.33 pt and the assertion that it stays inside the L's top arm is re-run below rather than assumed.
-  heading <- data.frame(x = 49.679, baseline = 267.61, label = "SPATIAL LIPIDOMICS")
-  text <- msp_page_text(heading$label, heading$x, heading$baseline, 12, face = "bold")
-  heading_width <- msp_width_pt(heading$label, 12, face = "bold")
+  # The two assay headings, 12 pt Arial Bold on one baseline, each 37.522 pt right of the panel letter that opens its
+  # row. XENIUM was in the scatter's own page until 29 December 2026, when the Cyp2c38 images became panel D and
+  # took the left of the box: a heading that names both panels stands at the start of their row. The top row of the
+  # figure has no heading (James). Drawn as grobs because the 7 to 9 pt rule for panel text applies to text layers.
   letters <- utils::read.csv(layout)
   letters <- letters[letters$figure == "5" & nzchar(trimws(letters$letter)), ]
+  heading <- data.frame(x = letters$letter_x_pt[match(c("F", "D"), letters$letter)] + 37.522, baseline = 267.61,
+    label = c("SPATIAL LIPIDOMICS", "XENIUM"))
+  text <- msp_page_text(heading$label, heading$x, heading$baseline, 12, face = "bold")
+  heading_width <- msp_width_pt(heading$label[1L], 12, face = "bold")
   boxes <- FIG5_BOXES
   boxes$left <- connector_snap_pt(boxes$left - boxes$pad)
   boxes$top <- connector_snap_pt(boxes$top - boxes$pad)
@@ -371,7 +364,7 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
   held <- fig5_point_in_ring(letters$letter_x_pt, letters$letter_baseline_pt, ring_x, ring_y) &
     fig5_point_in_ring(letters$letter_x_pt, letters$letter_baseline_pt - cap, ring_x, ring_y)
   pages <- utils::read.csv(layout)
-  images <- pages[pages$reference == "Fig5D_images", ]
+  images <- pages[pages$reference == "Fig5D", ]
   stopifnot(
     "A box of Figure 5 is wider than the artboard's art span" = all(boxes$right < 598.92),
     "A box of Figure 5 runs off the page" = all(boxes$left > 0 & boxes$top > 0 & boxes$bottom < 792),
@@ -384,29 +377,22 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
     "The Xenium box of Figure 5 leaves the notch the L cuts for it" =
       boxes$top[xenium] > boxes$top[outer] & boxes$right[xenium] < boxes$right[outer],
     "A box of Figure 5 clips the SPATIAL LIPIDOMICS heading" =
-      all(fig5_point_in_ring(heading$x + c(0, heading_width), rep(heading$baseline, 2L), ring_x, ring_y)) &&
-      all(fig5_point_in_ring(heading$x + c(0, heading_width), rep(heading$baseline - .716 * 12, 2L),
+      all(fig5_point_in_ring(heading$x[1L] + c(0, heading_width), rep(heading$baseline[1L], 2L), ring_x, ring_y)) &&
+      all(fig5_point_in_ring(heading$x[1L] + c(0, heading_width), rep(heading$baseline[1L] - .716 * 12, 2L),
         ring_x, ring_y)),
     # The boxes are drawn from measurements, so the thing that moves them is a panel moving in the layout.
-    # E to I must all be inside the L and D must be outside it: that is what "L-shaped, curving around the
-    # left side of D" means, and it fails here if a letter is added, moved or relettered without the boxes
-    # being measured again. It is a point-in-polygon test now, because the old rectangle test is exactly the
-    # thing James rejected - a rectangle round E to I necessarily holds D as well.
-    # E to K since 28 December 2026, when the two sorted-hepatocyte abundance plots stopped being
-    # continuations of 5H and 5I and took letters of their own (James: "5H-I: make the two plots J
-    # (top) and K (bottom)"). They are inside the L exactly as the image pages beside them are; the
-    # L itself has not moved, and what this tests is still that D is outside and the rest inside.
-    "The L of Figure 5 does not hold exactly E to K" =
-      identical(sort(letters$letter[held]), c("E", "F", "G", "H", "I", "J", "K")),
-    "The L of Figure 5 still holds D" = !any(letters$letter[held] == "D"),
-    # Figure 5D's images have no letter of their own, so they are checked as a page: they must sit in the
-    # notch with D, above the L's underside, or the rule would cross them.
+    # F to L must all be inside the L and D and E outside it, and it fails here if a letter is added, moved or
+    # relettered without the boxes being measured again.
+    "The L of Figure 5 does not hold exactly F to L" =
+      identical(sort(letters$letter[held]), c("F", "G", "H", "I", "J", "K", "L")),
     "Figure 5D's images hang below the L's underside" =
-      nrow(images) == 1L && images$top_pt + images$height_pt < notch_y)
+      nrow(images) == 1L && images$top_pt + images$height_pt < notch_y,
+    "The XENIUM heading of Figure 5 runs into the images under it" =
+      heading$baseline[2L] + 2 < images$top_pt)
   # THE SAME CHECK FIGURE 1 HAS, extended to Figure 5 on 28 December 2026, because Figure 5 had the
-  # same fault and nobody was looking: the L's bottom rule at 745.66 pt sits inside Figure 5G's page
-  # (571.024 to 746.02) and 5G's opaque white page painted it out, which is exactly what James saw
-  # ("5G: the box is cropped below the plot"). 5G's page is transparent now (24_maldi_msi.R), so it
+  # same fault and nobody was looking: the L's bottom rule at 745.66 pt sits inside Figure 5H's page
+  # (571.024 to 746.02) and 5H's opaque white page painted it out, which is exactly what James saw
+  # ("5G: the box is cropped below the plot"). 5H's page is transparent now (24_maldi_msi.R), so it
   # is exempt by name as Figure 1D is; every other panel of the figure must keep clear of the rules.
   # The ring and the Xenium box are sampled on a fine grid, as Figure 1's brackets are.
   edge <- function(x0, y0, x1, y1) {
@@ -421,7 +407,7 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
       edge(closed_x[i], closed_y[i], closed_x[i + 1L], closed_y[i + 1L])),
     lapply(1:4, function(i)
       edge(box_x[[i]], box_y[[i]], box_x[[i + 1L]], box_y[[i + 1L]]))))
-  connector_assert_not_painted_over(ink, figure = 5L, exempt = c("5D", "5D_images", "5G"))
+  connector_assert_not_painted_over(ink, figure = 5L, exempt = c("5D", "5E", "5H"))
   rect <- ggplot2::annotate("rect", xmin = boxes$left[xenium], xmax = boxes$right[xenium],
     ymin = boxes$top[xenium], ymax = boxes$bottom[xenium], fill = NA, colour = "black",
     linewidth = msp_linewidth(.2), linejoin = "mitre")

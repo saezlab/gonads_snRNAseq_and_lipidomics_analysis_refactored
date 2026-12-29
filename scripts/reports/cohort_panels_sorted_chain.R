@@ -248,7 +248,7 @@ sorted_chain_luminance <- function(colour) {
 # The page, in points. Narrowed from 175 to 158 pt on 27 December 2026, when a cartoon of the sorting
 # approach was added to this row as its own panel, and again to 150 pt later the same day when James
 # asked for this panel to be a bit narrower and the row distributed evenly. WIDENED to 199 pt on
-# 28 December 2026, when that cartoon left Figure 6 for Figure 5E and the row came down from four
+# 28 December 2026, when that cartoon left Figure 6 for Figure 5F and the row came down from four
 # panels to three: the width it gives back goes into the row's spacing and into this page and 6H's.
 # The row's three pages, its gutter and its margins are recorded in the Fig6I row of
 # results/figure_panels/main_figure_layout.csv - this panel is Figure 6I from 28 December 2026, having

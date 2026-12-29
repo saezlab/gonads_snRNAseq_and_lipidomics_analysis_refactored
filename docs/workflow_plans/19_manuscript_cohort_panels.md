@@ -706,7 +706,7 @@ core-facility tar files.
   source table also retains glutamic acid, the paired t-tests and pooled-QC
   CV. Supply `--panels=S16D` without the RNA override to export just the
   metabolite source analysis.
-- [S16E](../../results/current_panels.md#figs16e) shows the two Figure 5I
+- [S16E](../../results/current_panels.md#figs16e) shows the two Figure 5J
   lipids, PI 36:2 (PI 18:0_18:2) and PI 40:6 (PI 18:0_22:6), in the sorted
   fractions. It reads the negative-ion `[M-H]-` TIC-normalised export, as the
   FCG and GDX lipidomics do; a name measured twice keeps the ion with the
@@ -804,7 +804,7 @@ female t until 27 December 2026.
 
 This panel was Figure 6J from 27 to 28 December 2026, while a cartoon of the
 sorting approach stood before it in the row. On 28 December that cartoon left
-Figure 6 for Figure 5E, Figure 6's bottom row came down to G, H and I, and the
+Figure 6 for Figure 5F, Figure 6's bottom row came down to G, H and I, and the
 chain panel took the letter I back. It was REDRAWN at 199 pt wide (from 150) so
 that the row's two ink gaps could be levelled at 29.7974 pt, and it now carries
 the heading "Spatially sorted hepatocytes" at 12 pt Arial Bold in a 15 pt strip
@@ -868,7 +868,7 @@ does:
 All three, the match count and the envelope the points were laid out for are asserted, so
 a change in the matching or in the source table fails the render rather than printing a
 new number. Both axes are log2 pericentral over periportal as the saved table holds them:
-neither is negated as Figure 5D negates its zonation axis, and neither is taken as male
+neither is negated as Figure 5E negates its zonation axis, and neither is taken as male
 minus female as S16F draws its interaction, because the panel is read as an agreement
 plot between two measurements of one quantity. The caveats of S16F apply unchanged: the
 cohorts are wild-type, matching is by m/z alone and a match is a candidate, not an

@@ -95,7 +95,7 @@ to the 83 chain-resolved sphingolipids. Every sex effect in these tables is male
   periportal). It is **not** a sex × zone interaction — no chain length passes BH on that term, C16
   included — and the producer asserts both of those on every run, so the glyph cannot outlive the
   result it stands for. No number changed.
-  On 28 December 2026 the sorting cartoon left Figure 6 for Figure 5E, this panel became **6I** again
+  On 28 December 2026 the sorting cartoon left Figure 6 for Figure 5F, this panel became **6I** again
   and was REDRAWN at 199 pt wide so that the row's two ink gaps could be levelled at 29.7974 pt. It
   gained a heading, "Spatially sorted hepatocytes", 12 pt Arial Bold in a 15 pt strip at the top of
   its own page, paid for out of the plot so that the page stays 175 pt tall and the row keeps one

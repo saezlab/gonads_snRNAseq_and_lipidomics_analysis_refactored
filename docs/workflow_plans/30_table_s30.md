@@ -56,7 +56,7 @@ the panel list of part (b), so the two parts cannot disagree:
 
 Panel lists are written in figure order with the letters of one figure run
 together, `1A–K; 4A–C, G, H`. A panel that combines datasets is listed under each.
-The design schematics (1A, 1I, 2A, 2E, 2H, 4D, 4I, 5G, 6I and 7A) are
+The design schematics (1A, 1I, 2A, 2E, 2H, 4D, 4I, 5F and 7A) are
 listed under the datasets they depict. Supplementary tables are not listed in part
 (a); part (b) has a row for each.
 
@@ -139,7 +139,7 @@ Left empty or unstated in part (a), not filled in:
 | XO and XX (24 mice) | class row of `data/metabolomics/xx_vs_xo_20260619/*/Normalized_TIC/Normalized-TIC_curated.txt` (both ion modes must agree) |
 | Sorted hepatocytes (10 mice) | Workflow 19 `FigureS16E_sorted_lipid_zonation_stats.csv` |
 | Xenium (10 cores) | Workflow 10 `xenium/checks/sex_by_core_xist.csv` |
-| MALDI experiment 4 (Fig 5G–J, S15A–D, S16C, S16F; 3 mice per sex, 497 ions) | `data/maldi_msi/expt4/samples.csv`, Workflow 24 `Figure4H_points.csv` |
+| MALDI experiment 4 (Fig 5F–J, S15A–D, S16C, S16F; 3 mice per sex, 497 ions) | `data/maldi_msi/expt4/samples.csv`, Workflow 24 `Figure4H_points.csv` |
 | MALDI experiment 2 (S15C, S16A–B; 1 mouse per sex, 373 ions) | `data/maldi_msi/expt2/sections.csv` and the 373-ion export |
 | WT proteomics (12) | `data/proteomics/metadata.csv` |
 | *Cyp2c38* hetKO omics (32) and phenotyping (the same 32, of 53 organ records) | the protein–lipid pairing manifest; `data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv`; `data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv` |

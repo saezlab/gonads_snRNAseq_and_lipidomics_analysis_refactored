@@ -1,6 +1,6 @@
 # Figure S16G: is the hepatic lipid sex bias a zonation phenomenon? Three assays, matched lipid by lipid.
 #
-# THE QUESTION. Figure 1 measures a large sex bias in the bulk liver lipidome. Figures 5E and 5I-J
+# THE QUESTION. Figure 1 measures a large sex bias in the bulk liver lipidome. Figures 5H and 5I-J
 # measure zonation, and a sex x zone interaction, in situ. Nothing in the paper had asked whether
 # these are the same thing. If the bulk sex bias were a zonation phenomenon - males and females
 # differing because their pericentral and periportal compartments differ - then the species that
@@ -146,7 +146,7 @@ three_assay_correlations <- function(species, comparisons = THREE_ASSAY_COMPARIS
 
 # Everything below is in points on the 612 x 792 artboard, y down. The panel was laid out for the
 # bottom left of Figure 5 and moved to the supplement as Figure S16G on 28 December 2026, when James
-# asked for a main-figure panel carrying the positive cross-assay result instead (now Figure 5F).
+# asked for a main-figure panel carrying the positive cross-assay result instead (now Figure 5G).
 # A supplementary panel is placed from its own page, so the window these numbers describe no longer
 # has to correspond to anything in main_figure_layout.csv; the panel keeps the Figure 5 corner's
 # geometry, 10 pt shorter since the one-page fit of 28 December 2026 (see THREE_ASSAY_PAGE).

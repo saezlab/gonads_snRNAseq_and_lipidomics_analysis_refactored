@@ -442,33 +442,19 @@ msp_xenium <- function(panel, io, paths) {
     ggplot2::scale_y_continuous(breaks = seq(-8, 8, 2), labels = msp_sparse_labels(c(-8, -4, 0, 4, 8))) +
     ggplot2::coord_cartesian(xlim = c(-1, 1) * max(abs(d$zonation_logfc)), ylim = c(-1, 1) * max(abs(d$sex_logfc))) +
     ggplot2::labs(x = msp_axis_title("Zonation", "bias (logFC)"), y = msp_axis_title("Sex", "bias (logFC)")) + msp_theme()
-  # The heading names the assay, 12 pt bold like SCI-RNA-SEQ over 4C; the plot keeps the 181 x 172 pt of its own page.
-  # In 4D, XENIUM is centred above x = 0 on the axis. The centre comes from the plot's
-  # own x scale rather than from an offset measured off today's artwork, so a change in the logFC range carries
-  # the heading along with the axis instead of leaving it behind. The baseline, size and weight are untouched.
+  # The XENIUM heading names both Xenium panels, so it is drawn at the start of their row by connectors_4() in
+  # scripts/reports/figure_connectors.R (29 December 2026). The plot keeps the 181 x 172 pt of its own page.
   page_width <- 181
   page_height <- 194
   region <- c(0, 22, 181, 172)
-  centre <- msp_page_x_of_data(p, region, 0, page_width, page_height)
-  # string_width() rounds to whole device pixels, which at the default res = 72 is a whole point; asking at a
-  # hundred times that resolution gives Arial Bold's true advance for XENIUM at 12 pt (46.67 pt, not 47).
-  heading_width <- systemfonts::string_width("XENIUM", family = manuscript_panel_font, size = 12,
-    weight = "bold", res = 7200) / 100
-  heading_hjust <- .5
-  # Where the heading is actually drawn: the anchor less hjust of its own width, out to its full width.
-  edges <- centre - heading_hjust * heading_width + c(0, heading_width)
-  stopifnot(
-    "Figure 5D's XENIUM heading is centred on the zero of its zonation axis" = abs(mean(edges) - centre) < .05,
-    "Figure 5D's XENIUM heading stays on the page" = edges[1L] > 0 && edges[2L] < page_width)
-  heading <- msp_page_text("XENIUM", centre, 10.51, 12, face = "bold", hjust = heading_hjust)
-  msp_panel(msp_page(page_width, page_height, list(heading), p, region), d,
+  msp_panel(msp_page(page_width, page_height, list(), p, region), d,
     msp_page_mm(page_width), msp_page_mm(page_height), "transparent")
 }
 
 msp_expression <- function(panel, io, paths) {
   if (panel %in% c("2B", "2C", "cell_type_pseudobulk_pca")) return(msp_expression_pca(panel, io, paths))
   if (panel %in% c("2D", "S4E")) return(msp_expression_agreement(panel, io, paths))
-  if (panel %in% c("2F", "5D")) return(msp_xenium(panel, io, paths))
+  if (panel %in% c("2F", "5E")) return(msp_xenium(panel, io, paths))
   if (panel == "S3I") return(msp_pathway_heatmap(io, paths))
   if (panel == "xx_testes_vs_ovaries_hepatocyte_genes") {
     result <- msp_volcano(msp_rna_effects(io, paths, "XXT vs XXO"), "Difference, XXT vs XXO (SD)",

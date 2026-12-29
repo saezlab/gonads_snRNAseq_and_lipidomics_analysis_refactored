@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure S16C: on-tissue iPRM-PASEF MS/MS of the four Figure 5H-I lipids (MALDI experiment 4).
+"""Figure S16C: on-tissue iPRM-PASEF MS/MS of the four Figure 5I-J lipids (MALDI experiment 4).
 
 usage: python3 -I figure_s16c_msms.py <repo>/data/maldi_msi/expt4 <out.pdf>
 

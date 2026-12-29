@@ -21,7 +21,7 @@ MALDI_FIG4 <- data.frame(
   expt4_id = c("3653", "3735", "3827", "3936"),
   expt2_id = c("9680", "9937", "10046", "10287"),
   expt2_pixel_column = c("rms_700.56", "rms_771.63", "rms_861.54", "rms_909.54"),
-  panel = c("5H", "5H", "5I", "5I"), stringsAsFactors = FALSE)   # relettered 28 December 2026
+  panel = c("5I", "5I", "5J", "5J"), stringsAsFactors = FALSE)   # relettered 28 December 2026
 MALDI_ZONE_SEX_COLOURS <- c(
   "Female pericentral" = "#bf2e2e", "Female periportal" = "#ff6969",
   "Male pericentral" = "#205cbc", "Male periportal" = "#7ba7ff",
@@ -268,7 +268,7 @@ maldi_scatter_labels <- function(labels, main_figure) {
     per_pt <- c(2.508, 3.41) / MALDI_SCATTER_AREA_PT
     wide <- vapply(labels$label, msp_width_pt, numeric(1L), size = 7, face = "bold") * per_pt[1L]
     left <- labels$text_x - labels$hjust * wide
-    stopifnot("A Figure 5G ion name is not inside the plotting area" =
+    stopifnot("A Figure 5H ion name is not inside the plotting area" =
       all(left > -1.254 + 2 * per_pt[1L] & left + wide < 1.254 - 2 * per_pt[1L]) &&
       all(abs(labels$text_y) + .5 * 7 * per_pt[2L] < 1.705 - 2 * per_pt[2L]))
   }
@@ -282,7 +282,7 @@ maldi_scatter_labels <- function(labels, main_figure) {
   c(layers, list(ggplot2::coord_cartesian(xlim = c(-1.14, 1.14), ylim = c(-1.55, 1.55), clip = "off")))  # symmetric, as in 4D (21 Dec)
 }
 
-# Formatted like Figure 5D: x = zonation as PP vs PC (pericentral on the left), so the quadrant colours sit
+# Formatted like Figure 5E: x = zonation as PP vs PC (pericentral on the left), so the quadrant colours sit
 # where they do in 4C-D (female PC top left dark red, male PC bottom left dark blue). The saved
 # zonation_log2fc_combined column stays log2 PC / PP; only the plotted axis is negated.
 maldi_scatter <- function(table, title_n, label_ids, main_figure = FALSE) {
@@ -298,7 +298,7 @@ maldi_scatter <- function(table, title_n, label_ids, main_figure = FALSE) {
     ggplot2::geom_point(size = 1.05) +
     maldi_scatter_labels(labels, main_figure) +
     ggplot2::scale_colour_manual(values = MALDI_ZONE_SEX_COLOURS, guide = "none") +
-    # Axis titles follow Figure 5D and first-submission 4G. The main-figure panel (now 5G) also drops the
+    # Axis titles follow Figure 5E and first-submission 4G. The main-figure panel (now 5H) also drops the
     # in-panel title, which its legend states, and uses first-submission 4G's ticks and bold lipid names; maldi_whole_section_ions keeps its title to tell
     # Experiment 2 from Experiment 4 and default ticks to reach its outlying ion.
     (if (main_figure) list(
@@ -309,7 +309,7 @@ maldi_scatter <- function(table, title_n, label_ids, main_figure = FALSE) {
     msp_theme() + ggplot2::theme(plot.title = ggplot2::element_text(size = 7, hjust = .5)) +
     # THE MAIN-FIGURE PANEL'S PAGE IS SEE-THROUGH (James, 28 December 2026: "5G: the box is cropped
     # below the plot... sending the plot to the back or using a transparent background should fix
-    # it"). The outer L of connectors_4() has its bottom rule at 745.66 pt and Figure 5G's page runs
+    # it"). The outer L of connectors_4() has its bottom rule at 745.66 pt and Figure 5H's page runs
     # 571.024 to 746.02, so the rule falls inside the page and an opaque page paints it out.
     # theme_classic() fills plot.background white over the WHOLE page and strokes its border white
     # too, so a transparent save device is not enough on its own: the plot background has to go as
@@ -372,7 +372,7 @@ maldi_agreement_panel <- function(agreement) {
 maldi_image_panel <- function(pixels, sections, panel) {
   ions <- MALDI_FIG4[MALDI_FIG4$panel == panel, , drop = FALSE]
   pixel_um <- 15
-  bar_um <- if (panel == "5I") 500 else 500
+  bar_um <- if (panel == "5J") 500 else 500
   sexes <- c("Female", "Male")
   tiles <- list()
   fish_limits <- lapply(stats::setNames(sexes, sexes), function(sex) {
@@ -386,7 +386,7 @@ maldi_image_panel <- function(pixels, sections, panel) {
       value <- pmin(pmax((part$fish_cyp2f2 - lim[1]) / diff(lim), 0), 1)
     } else {
       # Contrast is set per section (0 to the section's 99.5th percentile) so that the zonal pattern is visible
-      # in both sexes; the sex difference in abundance is quantified in Figure 5G and S15D, not read from colour.
+      # in both sexes; the sex difference in abundance is quantified in Figure 5H and S15D, not read from colour.
       column <- ions$expt2_pixel_column[ions$lipid == channel]
       lim <- stats::quantile(part[[column]], .995)
       value <- pmin(part[[column]] / lim, 1)
@@ -551,7 +551,7 @@ maldi_expt4_zone_maps <- function(pixels, samples) {
   pixels$y <- pixels$y_pixel - stats::ave(pixels$y_pixel, pixels$core, FUN = min)
   pixels$panel <- factor(maldi_core_label(pixels$core, samples), levels = maldi_core_label(order, samples))
   pixels$sex <- samples$sex[match(pixels$core, samples$core)]
-  # Taurocholate is drawn on the inverted grey scale of Figure 5H-I (white = 0, black = the display
+  # Taurocholate is drawn on the inverted grey scale of Figure 5I-J (white = 0, black = the display
   # maximum), set there by lipid_tile() in scripts/core/maldi_msi/figure_4ij_expt4.py as
   # 1 - min(value / limit, 1) shown with matplotlib's linear "gray" map. The distribution is steeply
   # right-skewed - the median tissue pixel sits at 6-14% of its core's 99.5th percentile, because the

@@ -1780,7 +1780,7 @@
         "scripts/workflows/10_xenium_analysis.py"
       ],
       "plan": "docs/workflow_plans/10_xenium_analysis.md",
-      "purpose": "Rebuild the Xenium differential-expression workbooks behind Table S25 and Figures 2F and 5D, and write Table S13, from the public BioImage Archive deposit S-BIAD3448; check every sheet against the retained collaborator workbooks. Place the Xenium Explorer exports of Figures 2G, 5E, 5F, S13C, S13D and S17C.",
+      "purpose": "Rebuild the Xenium differential-expression workbooks behind Table S25 and Figures 2F and 5E, and write Table S13, from the public BioImage Archive deposit S-BIAD3448; check every sheet against the retained collaborator workbooks. Place the Xenium Explorer exports of Figures 2G, 5D, S13C, S13D and S17C.",
       "status": "Executable; verified rerun 9 December 2026",
       "inputs": [
         {
@@ -1830,7 +1830,7 @@
           "role": "Reference that every rebuilt sheet is compared with; the run stops if any sheet differs."
         },
         {
-          "name": "Xenium Explorer exports of Figures 2G, 5E and 5F and their placement",
+          "name": "Xenium Explorer exports of Figures 2G and 5D and their placement",
           "paths": [
             "data/Xenium/image_panels/source_images",
             "data/Xenium/image_panels/panel_data/main_figure_tiles.csv"
@@ -1861,7 +1861,7 @@
             "<output>/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx",
             "<output>/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_Doublets_results.xlsx"
           ],
-          "mode": "all; read by render_saved_manuscript_panels.R --input-root=<output> for Figures 2F and 5D"
+          "mode": "all; read by render_saved_manuscript_panels.R --input-root=<output> for Figures 2F and 5E"
         },
         {
           "name": "Table S13",
@@ -1909,11 +1909,10 @@
           "mode": "image panels; --output=DIR writes them elsewhere"
         },
         {
-          "name": "Figures 2G, 5E and 5F",
+          "name": "Figures 2G and 5D",
           "paths": [
             "results/figure_panels/Figure2/Figure2G.pdf",
-            "results/figure_panels/Figure5/Figure5E.pdf",
-            "results/figure_panels/Figure5/Figure5F.pdf",
+            "results/figure_panels/Figure5/Figure5D.pdf",
             "data/Xenium/image_panels/panel_data/main_figure_log.csv",
             "data/Xenium/image_panels/panel_data/main_figure_check.csv"
           ],
@@ -1937,8 +1936,8 @@
           "effect": "Full run in the scripts/core/xenium/environment.yml environment; about a minute on one core."
         },
         {
-          "command": "Rscript scripts/reports/render_saved_manuscript_panels.R --input-root=results/runs/workflow10_xenium_DATE --panels=2F,4D --output=results/runs/workflow10_panels_DATE",
-          "effect": "Draws Figures 2F and 5D from the rebuilt workbooks."
+          "command": "Rscript scripts/reports/render_saved_manuscript_panels.R --input-root=results/runs/workflow10_xenium_DATE --panels=2F,5E --output=results/runs/workflow10_panels_DATE",
+          "effect": "Draws Figures 2F and 5E from the rebuilt workbooks."
         },
         {
           "command": "python -s scripts/core/xenium/xenium_image_panels.py",
@@ -1946,17 +1945,17 @@
         },
         {
           "command": "python -s scripts/core/xenium/xenium_main_figure_panels.py",
-          "effect": "Draws Figures 2G, 5E and 5F from the Xenium Explorer exports; seconds, same environment, Arial installed."
+          "effect": "Draws Figures 2G and 5D from the Xenium Explorer exports; seconds, same environment, Arial installed."
         },
         {
           "command": "python -s scripts/core/xenium/xenium_main_figure_panels.py --check=transcripts.parquet",
-          "effect": "Tests the placement and the vessel outlines of Figures 2G, 5E and 5F on the transcripts of S-BIAD3448; needs pyarrow."
+          "effect": "Tests the placement and the vessel outlines of Figures 2G and 5D on the transcripts of S-BIAD3448; needs pyarrow."
         }
       ],
       "notes": [
         "The collaborator's sex labels for the two columns of cores were swapped; the workbooks keep the collaborator's sheet names and signs, documented in the plan.",
         "The cell-type annotation is frozen; the Leiden clustering behind it does not reproduce across library versions.",
-        "Figures 2G, 5E and 5F are the original Xenium Explorer exports placed by script since 25 December 2026; the vessel outlines are the artwork's, checked against the transcripts (main_figure_check.csv).",
+        "Figures 2G and 5D are the original Xenium Explorer exports placed by script since 25 December 2026; the vessel outlines are the artwork's, checked against the transcripts (main_figure_check.csv).",
         "Checked against the transcripts on 24 December 2026: the S13C outlines, the S17C colour-scale numbers and the Aox3 inversion in all ten cores (data/Xenium/image_panels/README.md).",
         "Supersedes the collaborator's four notebook-style scripts, archived in miscellaneous/older_code/xenium_collaborator_superseded_20261209/."
       ],
@@ -5708,7 +5707,7 @@
           ],
           "producer": "external",
           "mode": "plot-only",
-          "role": "Workflow 10 assay context for Figures 2F and 5D"
+          "role": "Workflow 10 assay context for Figures 2F and 5E"
         },
         {
           "name": "Panel design and published zonation markers",
@@ -5718,7 +5717,7 @@
           ],
           "producer": "curated",
           "mode": "plot-only",
-          "role": "Gene definitions for 2F, 5D and S14C"
+          "role": "Gene definitions for 2F, 5E and S14C"
         },
         {
           "name": "Drawn node positions of Figure 4B",
@@ -5786,7 +5785,7 @@
           "effect": "Render all 46 verified panel labels from the selected release. Figure 4A needs rhdf5 or Python with h5py. Figure S9A needs xml2."
         },
         {
-          "command": "Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,4D,5F --output=results/runs/selected_manuscript_panels",
+          "command": "Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,5C,5E --output=results/runs/selected_manuscript_panels",
           "effect": "Render only the requested labels and record their inputs."
         }
       ],
@@ -6114,7 +6113,7 @@
       ],
       "plan": "docs/workflow_plans/05_zonation_analysis.md",
       "purpose": "Draw Figure 6G at its slot size: every hepatocyte-expressed enzyme of the 97-enzyme chain-length and saturation panel placed on Figure 6A's axes, at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, coloured by the four sex-and-zone classes of Figure 6A-B where the enzyme is zonated in one gonadal sex and not the other, ringed where Figure 6 selects it, and with Cers6 drawn large and in black.",
-      "status": "Plot-only entry; its artwork moves into Figure 5E",
+      "status": "Plot-only entry; its artwork moves into Figure 5F",
       "inputs": [
         {
           "name": "Chain-length and saturation enzyme panel",
@@ -6183,8 +6182,8 @@
         "scripts/reports/spatial_sorting_design_schematic.R"
       ],
       "plan": "docs/workflow_plans/19_manuscript_cohort_panels.md",
-      "purpose": "Draw the cartoon of the sorted-hepatocyte experiment the sorted-fraction panels are read against: a wild-type liver, magnetic sorting, the pericentral-enriched and periportal-enriched fraction of each mouse, and the lipidomics they were taken for, flowing top to bottom on its page. It was Figure 6I until 28 December 2026, when James asked for its key elements to be folded into Figure 5E and the panel dropped from Figure 6; it draws no committed panel until Figure 5E names it as its producer.",
-      "status": "Plot-only entry; its artwork moves into Figure 5E",
+      "purpose": "Draw the cartoon of the sorted-hepatocyte experiment the sorted-fraction panels are read against: a wild-type liver, magnetic sorting, the pericentral-enriched and periportal-enriched fraction of each mouse, and the lipidomics they were taken for, flowing top to bottom on its page. It was Figure 6I until 28 December 2026, when James asked for its key elements to be folded into Figure 5F and the panel dropped from Figure 6; it draws no committed panel until Figure 5F names it as its producer.",
+      "status": "Plot-only entry; its artwork moves into Figure 5F",
       "inputs": [
         {
           "name": "Sorted-hepatocyte lipidomics sample sheet",
@@ -8514,7 +8513,7 @@
         "scripts/workflows/42_maldi_resampled_contrasts.R"
       ],
       "plan": "docs/workflow_plans/42_maldi_resampled_contrasts.md",
-      "purpose": "Asks whether the Figure 5H contrasts depend on treating MALDI pixels as replicates. Audits the unit the published statistics actually use, reproduces Figure 5H from the tracked core-zone means, bootstraps and leave-one-out resamples at the mouse level, compares pixel-weighted with equal-weight aggregation, quantifies what pixel-level testing would have done to the p values, and establishes the n behind Figure 5G from tracked tables.",
+      "purpose": "Asks whether the Figure 5H contrasts depend on treating MALDI pixels as replicates. Audits the unit the published statistics actually use, reproduces Figure 5H from the tracked core-zone means, bootstraps and leave-one-out resamples at the mouse level, compares pixel-weighted with equal-weight aggregation, quantifies what pixel-level testing would have done to the p values, and establishes the n behind Figure 5F from tracked tables.",
       "status": "Executable; verified run 19 December 2026. The premise of the concern does not hold: Figure 5H already takes one mean per ion x mouse x zone, reproduced to 4.66e-15 with 0 of 497 ions changing category. Four of five stated rules pass; R3 fails and is reported in full.",
       "inputs": [
         {
@@ -8555,7 +8554,7 @@
           ],
           "producer": "curated",
           "mode": "all",
-          "role": "550,497 pixels with zone calls and one ion intensity (taurocholate m/z 514.28); supplies the pixel-level versus mouse-level demonstration and the Figure 5G pixel counts.",
+          "role": "550,497 pixels with zone calls and one ion intensity (taurocholate m/z 514.28); supplies the pixel-level versus mouse-level demonstration and the Figure 5F pixel counts.",
           "availability_note": "Tracked. Carries only one ion, which is why a pixel-level recomputation across all 564 ions is impossible from the repository."
         },
         {
@@ -8567,7 +8566,7 @@
           ],
           "producer": "curated",
           "mode": "all",
-          "role": "One whole section per sex; supplies the Experiment 2 half of the Figure 5G n.",
+          "role": "One whole section per sex; supplies the Experiment 2 half of the Figure 5F n.",
           "availability_note": "Tracked. n = 1 mouse per sex, so no between-mouse resample exists there."
         }
       ],
@@ -8607,7 +8606,7 @@
           "mode": "--output"
         },
         {
-          "name": "Power, Figure 5G n, rules",
+          "name": "Power, Figure 5F n, rules",
           "paths": [
             "<output>/F_mouse_level_power_fish_zone.csv",
             "<output>/F_mouse_level_power_maldi_zone.csv",
@@ -8645,7 +8644,7 @@
         "Bootstrap intervals, Figure 5H FISH zones, published count [95% percentile interval]: female pericentral 115 [104-126], female periportal 57 [41-78], male pericentral 22 [15-34], male periportal 41 [30-62]. R2a 0.978 and R2b 0.996 both pass.",
         "R3 FAILS and is reported in full: the largest relative change in a category count over the six leave-one-mouse-out refits is 0.409 against a rule of 0.25 (0.320 with Leiden zones), driven by the two smallest categories. The continuous effects are unmoved (Pearson r >= 0.998 zonation, >= 0.985 sex, in every refit), so what is fragile is the threshold rule on small counts, not the measurement. The threshold was not revised.",
         "Pseudo-replication quantified on real data: for taurocholate, female versus male pericentral is null between mice (p = 0.85) but reaches p = 1.5e-113 if pixels are treated as replicates; effect sizes agree and only the p values differ. R5 reports 303.6 orders of magnitude after flooring an underflowed p at .Machine$double.xmin.",
-        "Figure 5G n, computed from tracked tables and agreeing with the existing Table S30 row: Experiment 4 is 6 mice (3 female, 3 male), one TMA core each, 550,497 pixels of which 477,404 are zoned; Experiment 2 is 2 mice, one whole section each, 380,950 pixels of which 341,698 are zoned.",
+        "Figure 5F n, computed from tracked tables and agreeing with the existing Table S30 row: Experiment 4 is 6 mice (3 female, 3 male), one TMA core each, 550,497 pixels of which 477,404 are zoned; Experiment 2 is 2 mice, one whole section each, 380,950 pixels of which 341,698 are zoned.",
         "SKIPPED, declared in the plan: a pixel-level recomputation across all 564 ions, because only one ion's per-pixel intensities are tracked; and any Experiment 2 between-mouse resample, because n = 1 per sex."
       ],
       "evidence": [

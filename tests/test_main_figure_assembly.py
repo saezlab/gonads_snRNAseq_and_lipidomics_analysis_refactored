@@ -43,9 +43,8 @@ class MainFigureLayoutTest(unittest.TestCase):
     def test_covers_every_main_panel_and_connector_page_once(self):
         """One row per panel letter, plus the connector pages and any continuation page.
 
-        A continuation row is the second page of a panel that carries one letter between two pages:
-        Figure 5D is the Xenium scatter and the Cyp2c38 images side by side, so Fig5D_images goes in
-        with no letter of its own. It is named for the row it continues, so it cannot be a panel the
+        A continuation row is the second page of a panel that carries one letter between two pages.
+        It has no letter of its own. It is named for the row it continues, so it cannot be a panel the
         index forgot.
         """
         expected = {f"Fig{figure}{letter}" for figure, letters in self.figures.items() for letter in letters}

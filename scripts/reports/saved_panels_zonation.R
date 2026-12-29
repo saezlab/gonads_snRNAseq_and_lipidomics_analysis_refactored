@@ -101,13 +101,7 @@ msp_zone_scatter <- function(panel, io, paths) {
     # Along the y axis the female slice above the male one, each with its sex; under the x axis the two zones in grey,
     # pericentral to the left and periportal to the right of zero.
     #
-    # THE SCI-RNA-SEQ HEADING LEFT THIS PAGE ON 28 DECEMBER 2026. James: "5C: drop the SCI-RNA-SEQ
-    # heading". It is not deleted: the row it named - Figures 5A, 5B and 5C - would otherwise be the
-    # only row of the figure without an assay name, while 5D keeps XENIUM and 5E keeps SPATIAL
-    # LIPIDOMICS at 12 pt. It is drawn by connectors_4() in scripts/reports/figure_connectors.R
-    # instead, at the START of the row beside the panel letter A, which is where the other two assay
-    # headings of this figure stand relative to their own rows. So it is off this panel, as asked,
-    # and the row is still named.
+    # The top row of Figure 5 carries no assay heading (James, 28 and 29 December 2026).
     grey <- c(PC = "#666666", PP = "#BBBBBB")
     # Everything on the page stands 4.98 pt right of where the artwork had it (25 December 2026), so that the ink of
     # 4C ends where that of 4F below it does, at 590.24 pt of the artboard (measured at 600 dpi; it ended at 585.26).
