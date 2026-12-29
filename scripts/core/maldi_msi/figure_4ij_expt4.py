@@ -1,23 +1,16 @@
 """Figure 5H-I: Experiment 4 cores, one per sex (female core 05, male core 02), on one slide and one scale.
 
-LANDSCAPE SINCE 28 DECEMBER 2026 ("Option C", approved by James). The panel was a 2 (sex) x 3 (assay) portrait
-grid of 71.58 pt tiles on a 183 x 286 pt page, placed beside its sibling. It is now a 3 (assay) across x 2 (sex)
-down grid of 50 pt tiles on a 167 x 130 pt page, and the two panels are STACKED, each with a zonation plot to its
-right. Three things changed and nothing else did:
+A 3 (assay) across x 2 (sex) down grid, the two panels stacked, each with a sorted-hepatocyte plot to its right.
+Assay runs across (RNA FISH, then the panel's two ions) and sex runs down; no text is rotated.
 
-  1. EACH CORE IS CROPPED TO A SQUARE INSCRIBED IN IT. The cores are round inside a 400 x 400 MALDI-pixel square,
-     so the four corners of every tile were empty. The largest square inside a circle has side D / sqrt(2) =
-     0.7071 D; the cores are not perfect circles, so CROP_HALF_PX below is the largest half-side for which the
-     square about EACH core's own centroid lies wholly inside that core's mask, asserted at run time. One common
-     side in pixels is used for every tile so that the sexes keep one spatial scale, as they keep one intensity
-     scale. The crop is about the core's centroid, not the image centre, so an off-centre core loses no tissue.
-     Scale bars are drawn from the tile's own pixel count and so rescale with the crop automatically.
-  2. THE GRID TURNED, THE TYPE DID NOT. Assay runs across (RNA FISH, then the panel's two ions) and sex runs down.
-     The ion names that were rotated row labels are upright column headings; the sex symbols that were column
-     headings are upright row labels. No text is rotated anywhere on the page.
-  3. THE PAGE IS SMALLER AND THE TISSUE IS BIGGER. A tile is 50 pt for a 243-pixel crop (3.645 mm), so it prints
-     at 71.84 um per point against the 83.82 um per point of the 71.58 pt tile that held the whole 6.0 mm square:
-     the tissue reaches the reader 1.17x larger even though the tile is smaller.
+EACH CORE IS CROPPED TO A RECTANGLE INSCRIBED IN IT, 267 x 221 MALDI pixels (4.005 x 3.315 mm) about the core's
+own centroid, asserted at run time to lie wholly inside that core's mask. One common crop is used for every tile
+so that the sexes keep one spatial scale. The tile has the crop's own shape, so the pixels stay square.
+
+29 DECEMBER 2026 (James: "drop the capitalised text from below each panel and use the freed up white space to make
+the panels a bit bigger", and close the white space before the sorted plots with more room between the columns).
+The tile went from 54.59 x 54.59 pt of a 243 x 243 pixel crop to 71.72 x 59.36 pt of a 267 x 221 pixel crop: wider
+because it shows more tissue across, never stretched, and printed at 55.8 um per point against 66.8 before.
 
 Row 1 of each tile column is the same-section RNA FISH: Cyp2e1 (pericentral) in the dark and Cyp2f2 (periportal)
 in the light zone colour of each sex (Figure 5 colours), added on black. Columns 2-3 are RMS-normalised lipid
@@ -40,7 +33,7 @@ the per-channel brightness and the crop are written into source_data/Figure4IJ_d
 record is what is drawn.
 
 The cores were chosen as those closest to their sex's mean per-mouse log2 PC / PP over the four lipids (female 05;
-male 02, as close as 04, whose FISH has a fibre across it). A caption under the tiles says what each panel shows.
+male 02, as close as 04, whose FISH has a fibre across it).
 
 THE FRAME ROUND EACH PANEL WAS REMOVED ON 28 DECEMBER 2026. James asked for a box round the merged Xenium
 panel and an outer box round Figure 5D to 5I, in the theme of the two boxes that stood here, and for these
@@ -69,31 +62,25 @@ ROW_KEY = {"Female": (("F PC", "#bf2e2e"), ("F PP", "#ff6969")),
            "Male": (("M PC", "#205cbc"), ("M PP", "#7ba7ff"))}
 MZ = {"CerP 40:1;O2": "700.56", "SM 40:1;O2": "771.64", "PI 36:2": "861.55", "PI 40:6": "909.55"}
 PANELS = {"Figure5H": ["CerP 40:1;O2", "SM 40:1;O2"], "Figure5I": ["PI 36:2", "PI 40:6"]}
-# As in the legend. SEX-INVERTED, not SEX-DEPENDENT: James, 28 December 2026. PI 40:6 is pericentral in females and
-# periportal in males, so the zonation does not merely differ by sex, it runs the other way.
-CAPTION = {"Figure5H": "SEX AND ZONATION BIAS", "Figure5I": "SEX-INVERTED ZONATION BIAS"}
 # The page is in points and is placed at 100%, so printed type is drawn type. Every number below is an absolute
-# page point measured from the top left; the old page's own grid (2 x 3 tiles of 71.5784 pt at x 27.44 and
-# 101.8816, y 192.6972, 110.4258 and 28.1544 from the page bottom) was read off the committed PDF before it
-# was replaced, and is recorded here because the new grid is derived from the same tile pitch logic.
-# The vertical chain is fixed by the space the two stacked panels have on the artboard: the figure's ink runs
-# from 470.41 pt (where this panel's ink has started since 28 December 2026) to 738.66 pt (where Figure 5F, 5G
-# and this panel all end, and where the outer box is measured), which is 268.25 pt for two panels and the gap
-# between them. With a 10 pt gap each panel gets 129.13 pt of ink, and the chain below spends it as
-#   5.01 heading cap + 2.50 + 2 x TILE_PT + GAP_PT + 3.00 + 6.44 caption cap = 129.13,
-# which is what sets TILE_PT. Changing any line of that chain changes the tile.
-PAGE_W, PAGE_H = 191.77, 134.0       # points
+# page point measured from the top left.
+#   down:   the tiles end at 131.228 pt, where the caption's ink ended, so the lower panel still ends on the
+#           738.66 pt the figure's columns share: 9.5 + 2 x TILE_H_PT + GAP_ROW_PT = 131.228.
+#   across: TILE_W_PT = TILE_H_PT x 267 / 221 = 71.721; 22 + 3 x TILE_W_PT + 2 x GAP_COLUMN_PT = 253.
+PAGE_W, PAGE_H = 253.0, 134.0        # points
 LEFT_PT = 22.0                       # the zone-key column, left of the tiles
-TILE_PT = 54.59                      # one square tile
-GAP_PT = 3.0                         # between tiles, the same across and down
+CROP_W_PX, CROP_H_PX = 267, 221      # the crop, in MALDI pixels, across and down; both odd
+TILE_H_PT = 59.364
+TILE_W_PT = TILE_H_PT * CROP_W_PX / CROP_H_PX
+GAP_ROW_PT = 3.0                     # between the two sexes
+GAP_COLUMN_PT = (PAGE_W - LEFT_PT - 3 * TILE_W_PT) / 2   # between the three columns, 7.92
 HEAD_BASELINE_PT = 7.0               # the ion heading, baseline from the page top
 TILES_TOP_PT = 9.5                   # top of the first tile row, from the page top
-CAPTION_BASELINE_PT = 131.12         # the caption's baseline, from the page top
 ROW_LEADING_PT = 7.7                 # between the two lines of a row's zone key
 # 7 pt is the paper's floor for in-panel type (MSP_TEXT_PT in scripts/reports/manuscript_panel_io.R) and 9 pt the
-# ceiling. The headings and the zone keys are at the floor; the caption at the ceiling. Nothing here may go below
+# ceiling. The headings and the zone keys are at the floor. Nothing here may go below
 # 7 pt: a label that does not fit is wrapped or shortened instead.
-LABEL_PT, CAPTION_PT = 7, 9
+LABEL_PT = 7
 LIPID_QUANTILE, FISH_QUANTILE, GAMMA, CYP2E1_BRIGHTNESS, BAR_UM = 99.5, 90, 0.45, 0.65, 500
 plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans"], "font.size": LABEL_PT, "pdf.fonttype": 42})
 
@@ -112,36 +99,23 @@ for k, name in enumerate(names):
     lipid_limits[name] = float(np.percentile(values, LIPID_QUANTILE))
 
 
-# THE CROP. The cores are round in a 400 x 400 MALDI-pixel (6.0 mm) square, so the corners of every tile were
-# empty. 243 pixels is the side of the square that fits inside BOTH cores about their own centroids; the largest
-# square inside a circle has side 0.7071 D, which is 250.3 px for core 05 and 247.6 px for core 02 by
-# equivalent-circle diameter, so 243 is inside that bound as well as inside the masks. Both assertions are made
-# at run time in crop_window(), so a different core, a redrawn mask or a larger half-side fails loudly here
-# instead of cutting tissue off a tile silently. One side for every tile keeps one spatial scale across the sexes.
-CROP_HALF_PX = 121                       # half-side in MALDI pixels; the side is 2 * CROP_HALF_PX + 1 = 243
-CROP_SIDE_PX = 2 * CROP_HALF_PX + 1
-
-
 def crop_window(core):
-    """The crop square of one core, in MALDI pixels, about that core's own centroid."""
+    """The crop rectangle of one core, in MALDI pixels, about that core's own centroid."""
     mask = d[f"core_{core}"]
     rows, columns = np.nonzero(mask)
-    centre = (int(round(rows.mean())), int(round(columns.mean())))
-    r0, c0 = centre[0] - CROP_HALF_PX, centre[1] - CROP_HALF_PX
-    r1, c1 = r0 + CROP_SIDE_PX, c0 + CROP_SIDE_PX
+    r0 = int(round(rows.mean())) - CROP_H_PX // 2
+    c0 = int(round(columns.mean())) - CROP_W_PX // 2
+    r1, c1 = r0 + CROP_H_PX, c0 + CROP_W_PX
     assert 0 <= r0 and 0 <= c0 and r1 <= mask.shape[0] and c1 <= mask.shape[1], \
         f"the crop of core {core} runs off its 400 x 400 square"
     assert mask[r0:r1, c0:c1].all(), f"the crop of core {core} is not wholly inside the core"
-    diameter = 2 * np.sqrt(mask.sum() / np.pi)
-    assert CROP_SIDE_PX <= 0.7071 * diameter + 1e-9, \
-        f"the crop of core {core} is larger than the square inscribed in a circle of its area"
     return r0, c0
 
 
 def crop(image, core, scale):
     """Cut the crop window out of an image whose pixels are `scale` times the MALDI grid."""
     r0, c0 = crop_window(core)
-    return image[r0 * scale:(r0 + CROP_SIDE_PX) * scale, c0 * scale:(c0 + CROP_SIDE_PX) * scale]
+    return image[r0 * scale:(r0 + CROP_H_PX) * scale, c0 * scale:(c0 + CROP_W_PX) * scale]
 
 
 def fish_tile(core, sex):
@@ -164,9 +138,9 @@ def lipid_tile(core, name):
 
 def tile_axes(fig, column, row):
     """One tile, placed in absolute page points from the top left of the page."""
-    x = LEFT_PT + column * (TILE_PT + GAP_PT)
-    y = TILES_TOP_PT + row * (TILE_PT + GAP_PT)
-    return fig.add_axes([x / PAGE_W, 1 - (y + TILE_PT) / PAGE_H, TILE_PT / PAGE_W, TILE_PT / PAGE_H])
+    x = LEFT_PT + column * (TILE_W_PT + GAP_COLUMN_PT)
+    y = TILES_TOP_PT + row * (TILE_H_PT + GAP_ROW_PT)
+    return fig.add_axes([x / PAGE_W, 1 - (y + TILE_H_PT) / PAGE_H, TILE_W_PT / PAGE_W, TILE_H_PT / PAGE_H])
 
 
 def page_text(fig, x, baseline, label, size, **kwargs):
@@ -196,15 +170,12 @@ def check_labels_fit(fig, axes, headings, keys):
                 f"the zone key {text.get_text()!r} runs off the page or into the tiles at {LABEL_PT} pt"
             assert tile.y0 - 1e-6 <= box.y0 and box.y1 <= tile.y1 + 1e-6, \
                 f"the zone key {text.get_text()!r} runs past its row at {LABEL_PT} pt"
-    caption, bottom = fig.texts[0].get_window_extent(renderer), axes[-1][0].get_window_extent()
-    assert 0 <= caption.x0 and caption.x1 <= fig.bbox.x1 and caption.y0 >= 0 and caption.y1 <= bottom.y0, \
-        f"the caption runs off the page or into the tiles at {CAPTION_PT} pt"
 
 
-def scale_bar(ax, side_px, um_per_px, colour):
+def scale_bar(ax, shape, um_per_px, colour):
     """500 um, drawn from the tile's own pixel count, so it rescales with the crop."""
     length = BAR_UM / um_per_px
-    x1, y = side_px * 0.95, side_px * 0.94
+    x1, y = shape[1] * 0.95, shape[0] * 0.94
     ax.plot([x1 - length, x1], [y, y], color=colour, lw=1.5, solid_capstyle="butt")
 
 
@@ -215,12 +186,9 @@ for panel, lipids in PANELS.items():
     columns = ["FISH"] + lipids
     fig = plt.figure(figsize=(PAGE_W / 72, PAGE_H / 72))
     axes = [[tile_axes(fig, j, i) for j in range(len(columns))] for i in range(len(cores))]
-    # The caption first, so that fig.texts[0] is the caption for check_labels_fit().
-    page_text(fig, LEFT_PT + (len(columns) * TILE_PT + (len(columns) - 1) * GAP_PT) / 2, CAPTION_BASELINE_PT,
-              CAPTION[panel], CAPTION_PT, ha="center", va="baseline")
     headings = []
     for j, column in enumerate(columns):
-        centre = LEFT_PT + j * (TILE_PT + GAP_PT) + TILE_PT / 2
+        centre = LEFT_PT + j * (TILE_W_PT + GAP_COLUMN_PT) + TILE_W_PT / 2
         # The m/z lines went on 28 December 2026 at James's request; the masses are in the legend and in
         # source_data/Figure4IJ_display.csv, and dropping them is what buys the heading row back to one line.
         label = "RNA FISH" if column == "FISH" else column
@@ -229,7 +197,7 @@ for panel, lipids in PANELS.items():
     for i, (core, sex) in enumerate(zip(cores, sexes)):
         # The row label is the row's own two sex-by-zone colours, written as coloured words: it replaces both
         # the sex symbol that labelled the row and the two gene names that sat on the FISH tile.
-        middle = TILES_TOP_PT + i * (TILE_PT + GAP_PT) + TILE_PT / 2
+        middle = TILES_TOP_PT + i * (TILE_H_PT + GAP_ROW_PT) + TILE_H_PT / 2
         keys.append([page_text(fig, LEFT_PT - 2.0, middle + (k - 0.5) * ROW_LEADING_PT + 0.358 * LABEL_PT,
                                label, LABEL_PT, ha="right", va="baseline", color=colour)
                      for k, (label, colour) in enumerate(ROW_KEY[sex])])
@@ -238,11 +206,11 @@ for panel, lipids in PANELS.items():
             if column == "FISH":
                 tile = fish_tile(core, sex)
                 ax.imshow(tile, interpolation="none")
-                scale_bar(ax, tile.shape[0], pixel_um / up, "white")
+                scale_bar(ax, tile.shape, pixel_um / up, "white")
             else:
                 tile = lipid_tile(core, column)
                 ax.imshow(tile, cmap="gray", vmin=0, vmax=1, interpolation="none")
-                scale_bar(ax, tile.shape[0], pixel_um, "black")
+                scale_bar(ax, tile.shape, pixel_um, "black")
             ax.set_xticks([]); ax.set_yticks([])
             for spine in ax.spines.values():
                 spine.set_visible(False)
@@ -258,10 +226,12 @@ for panel, lipids in PANELS.items():
                             mz=MZ.get(column, ""),
                             square_origin_row=int(d[f"origin_{core}"][0]), square_origin_column=int(d[f"origin_{core}"][1]),
                             square_maldi_pixels=int(d["square"]),
-                            crop_origin_row=origin[0], crop_origin_column=origin[1], crop_maldi_pixels=CROP_SIDE_PX,
-                            image_pixels=tile.shape[0],
+                            crop_origin_row=origin[0], crop_origin_column=origin[1],
+                            crop_maldi_rows=CROP_H_PX, crop_maldi_columns=CROP_W_PX,
+                            image_rows=tile.shape[0], image_columns=tile.shape[1],
                             um_per_image_pixel=pixel_um / up if column == "FISH" else pixel_um,
-                            tile_pt=TILE_PT, um_per_pt=CROP_SIDE_PX * pixel_um / TILE_PT))
+                            tile_width_pt=round(TILE_W_PT, 3), tile_height_pt=TILE_H_PT,
+                            um_per_pt=CROP_H_PX * pixel_um / TILE_H_PT))
     check_labels_fit(fig, axes, headings, keys)
     fig.savefig(os.path.join(OUT, "panels", f"{panel}.pdf"), transparent=True)   # never hides the panel letter
     plt.close(fig)
