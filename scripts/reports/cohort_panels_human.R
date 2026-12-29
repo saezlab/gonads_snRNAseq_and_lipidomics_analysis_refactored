@@ -501,8 +501,9 @@ human_scatter_plot <- function(pairs, summary, mode = c("2J", "S6E")) {
       inherit.aes = FALSE, hjust = -.12, vjust = 1.26, size = 7 / ggplot2::.pt, family = manuscript_panel_font) +
     ggplot2::scale_colour_manual(values = c(get_color_palette("gonadal"), Other = "grey73"), guide = "none") +
     ggplot2::facet_wrap(~facet, nrow = 1) +
-    ggplot2::scale_x_continuous(breaks = c(-20, 0, 20)) +
-    ggplot2::scale_y_continuous(breaks = if (by_age) c(-5, 0, 5) else c(-6, 0, 6)) +
+    ggplot2::scale_x_continuous(breaks = c(-20, 0, 20), labels = if (by_age) msp_minus else ggplot2::waiver()) +
+    ggplot2::scale_y_continuous(breaks = if (by_age) c(-5, 0, 5) else c(-6, 0, 6),
+      labels = if (by_age) msp_minus else ggplot2::waiver()) +
     ggplot2::coord_cartesian(xlim = c(-25, 25), ylim = if (by_age) c(-6, 6) else c(-7.5, 7.5)) +
     ggplot2::labs(x = if (by_age) msp_axis_title("Mouse", "gonadal sex bias (t-statistic)") else
         msp_axis_title("Mouse", "gonadal or chromosomal sex bias (t-statistic)"),
@@ -521,11 +522,10 @@ human_scatter_plot <- function(pairs, summary, mode = c("2J", "S6E")) {
   # at most 434.98 pt (153.4 mm) wide for the two to share a row at 100%. Three millimetres off a
   # 439 pt scatter costs it nothing; scaling either panel instead would have put their 7 pt type
   # under the paper's floor. The figure ends at 887.04 pt, 7 pt more than before the cloud arrived.
-  # 2J is 88.3 mm (250 pt) wide, not 72 mm (204), since 28 December 2026: James asked for the wide
-  # panel of Figure 2's bottom row to be wider, and for the row to sit inset with even white space.
-  # 250 pt is what leaves the three remaining panels' ink and the four white spaces around and
-  # between them equal at about 40 pt, which is the inset margin he chose. Redrawn, not scaled.
-  msp_panel(plot, plot_data, if (by_age) 88.3 else 152, 62)
+  # 2J is 110.8 mm (314 pt) wide since 29 December 2026: James asked for it to reach the right edge
+  # of 2C and 2G, so that the three rows of Figure 2 are equally wide. With 2H starting at the left
+  # edge of the rows above, 314 pt leaves equal white space between the three panels.
+  msp_panel(plot, plot_data, if (by_age) 110.8 else 152, 62)
 }
 
 human_zone_composition <- function(cells, roster) {

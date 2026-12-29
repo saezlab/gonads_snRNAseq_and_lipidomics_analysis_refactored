@@ -31,7 +31,7 @@ the assembly below is already the repository's version.
 
 | Panel | Top left (pt) | Size (pt) |
 | --- | --- | --- |
-| 2G | 256.6, 375.0 | 334.2 × 176.3 |
+| 2G | 256.6, 375.2 | 334.2 × 176.3 |
 | 4D | 34.0, 237.1 | 157.0 × 92.0 |
 
 ## Links the artwork does not place at 100%
