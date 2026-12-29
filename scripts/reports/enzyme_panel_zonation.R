@@ -9,8 +9,9 @@
 # gonadal sexes. This panel puts the first question's genes on the second question's axes: every
 # hepatocyte-expressed enzyme of the panel (Table S15), each at its periportal minus pericentral t
 # inside ovary-bearing mice (x) and inside testis-bearing mice (y), which are the axes of Figure 6A.
-# Colour is the four sex-and-zone classes of Figure 6A-B, carried by the enzymes that are zonated
-# in one gonadal sex and not the other. Everything else is the grey ground and is drawn behind
+# Colour is the four sex-and-zone classes of Figure 6A-B, carried by the enzymes that are zonated in
+# exactly one gonadal sex and whose zonation differs between the two, both at |t| > 4.4. Everything
+# else is the grey ground, drawn at the same size and behind
 # them. The page writes no key: 6H stands beside it in the same row and fills its four boxes in the
 # same four colours, over named sexes and named zones, so the colours are read off it directly. One
 # rule runs across the whole row: the hue is the gonadal sex, red for female and blue for male, and
@@ -24,7 +25,7 @@
 # MEMBERSHIP OF FIGURE 6A'S SEX-POLARISED SET IS NO LONGER DRAWN. Until 27 December 2026 a black ring
 # was put round every enzyme Workflow 05 selects, a second drawn encoding on top of colour and name.
 # James asked for it to go, so the ring is gone and nothing replaced it: the selected enzymes are
-# exactly the ones this page already colours and names, so a reader loses no mark, only a redundant
+# among the ones this page already colours and names, so a reader loses no mark, only a redundant
 # one. The membership itself is still read from Workflow 05's own summary and is still never
 # recomputed from a cut on the interaction t, because Workflow 05's selection is stricter than that
 # cut — across this panel 16 enzymes cross |t| > 4.4 and 2 of them are selected. The guards below
@@ -71,19 +72,16 @@ EPZ_LAYOUT <- "results/figure_panels/main_figure_layout.csv"
 EPZ_SOURCE_CLASSES <- "scripts/core/hormone_zonation_panels.R"
 EPZ_CLASS_COLS <- c("Ovaries pericentral" = "#bf2e2e", "Ovaries periportal" = "#ff6969",
   "Testes pericentral" = "#205cbc", "Testes periportal" = "#7ba7ff")
-# The enzyme Figure 3 follows, drawn large and in a dark grey so it can be found at a glance in a cloud
-# of several hundred. That grey is not one of the four classes and not the ground's grey, so the mark
-# reads as "the gene this figure is about" and nothing else.
+# The enzyme Figure 3 follows, in a dark grey with a bold name so it can be found in a cloud of several
+# hundred. That grey is not one of the four classes and not the ground's grey, so the mark reads as "the
+# gene this figure is about" and nothing else.
 EPZ_LEAD <- "Cers6"
 # The colour of that mark and of its name, dark grey since 28 December 2026 (James: "colour Cers6 dark grey
 # instead of black"). Taken from the one named constant so the paper's other emphases of this gene follow it.
 EPZ_LEAD_COLOUR <- MSP_LEAD_ENZYME_GREY
-# The three marker sizes of the page, in ggplot's point units: the grey ground, the four coloured classes and
-# the lead enzyme over them. Raised together on 28 December 2026 - James, "make points in g a bit bigger" -
-# from .7 / 1.05 / 2.0, which were Figure 6A's two sizes and one step above them. The ratios between the three
-# are unchanged, so the page still reads as ground, classes and lead; it no longer matches 6A mark for mark,
-# which is the one thing this change gives up.
-EPZ_POINT_PT <- c(ground = .9, class = 1.35, lead = 2.4)
+# One marker size for every enzyme, in ggplot's point units: the ground, the four classes and the lead
+# enzyme. Order of drawing, not size, keeps the coloured points on top.
+EPZ_POINT_PT <- 1.35
 
 epz_check_palette <- function() {
   src <- paste(readLines(EPZ_SOURCE_CLASSES, warn = FALSE), collapse = "\n")
@@ -145,23 +143,21 @@ epz_data <- function() {
   stopifnot("Figure 6's sex-polarised gene list is empty" = nrow(selected) > 0L,
     "Figure 6 selects an enzyme that does not clear its own interaction threshold" =
       all(abs(d$interaction_t[d$selected]) > EPZ_THRESHOLD))
-  # Colour marks an enzyme that is zonated in one gonadal sex and not in the other, in the class
-  # Figure 6A-B name: the sex it is zonated in, and the end of the lobule it favours there.
+  # Colour marks an enzyme that is zonated in exactly one gonadal sex and whose zonation differs between
+  # the two, in the class Figure 6A-B name: the sex it is zonated in, and the end of the lobule it
+  # favours there. Both conditions use EPZ_THRESHOLD, the cut Figure 6A's own selection uses.
   #
-  # Workflow 05 publishes no per-sex significance call of its own. What it publishes is the class of
-  # the 173 genes it selects, and that class is a composite: zonated past this threshold in one sex,
-  # under |t| = 1 in the other, and a sex-by-zone interaction past the same threshold. Taking that
-  # column as the rule would colour two enzymes of this panel and leave 322 grey, which says nothing
-  # the selected set does not already say. The rule drawn here is therefore derived, and stated: an enzyme is
-  # coloured when |t| > EPZ_THRESHOLD in exactly one gonadal sex, in the class of that sex and the
-  # sign of that t. It is the same cut Workflow 05 screens on, without the second sex's |t| < 1 and
-  # without the interaction term, so it is strictly weaker; every gene Workflow 05 does classify is
-  # asserted below to take the class the workflow gave it.
+  # Workflow 05 also asks for |t| < 1 in the other sex. That last condition is left out here, because it
+  # would colour two enzymes of this panel only; so the rule is weaker than Figure 6A's by that one
+  # condition, and every gene Workflow 05 does classify is asserted below to take the class it was given.
+  # Without the interaction term an enzyme just over the cut in one sex and just under it in the other
+  # would be coloured although the two sexes do not differ.
   zonated_ova <- abs(d$x) > EPZ_THRESHOLD
   zonated_testes <- abs(d$y) > EPZ_THRESHOLD
-  d$class <- ifelse(zonated_ova & !zonated_testes,
+  differs <- abs(d$interaction_t) > EPZ_THRESHOLD
+  d$class <- ifelse(differs & zonated_ova & !zonated_testes,
       ifelse(d$x < 0, "Ovaries pericentral", "Ovaries periportal"),
-    ifelse(zonated_testes & !zonated_ova,
+    ifelse(differs & zonated_testes & !zonated_ova,
       ifelse(d$y < 0, "Testes pericentral", "Testes periportal"), NA_character_))
   published <- selected$category[match(d$gene, selected$gene)]
   stopifnot("A class drawn here is not one of Figure 6's four sex-and-zone classes" =
@@ -178,9 +174,10 @@ epz_data <- function() {
 
 # One name per colour group, chosen by the panel's own question rather than by hand: the enzyme of
 # that group whose zonation differs most between the two gonadal sexes, |x - y|, which is the
-# distance from the identity line up to a constant factor. The lead enzyme is named on top of them.
+# distance from the identity line up to a constant factor. A class that holds no enzyme has no exemplar.
+# The lead enzyme is named on top of them.
 epz_named_genes <- function(d) {
-  exemplar <- vapply(names(EPZ_CLASS_COLS), function(class) {
+  exemplar <- vapply(intersect(names(EPZ_CLASS_COLS), d$class), function(class) {
     group <- d[which(d$class == class), ]
     group$gene[which.max(abs(group$x - group$y))]
   }, "")
@@ -195,8 +192,8 @@ epz_panel <- function(d, square) {
   epz_check_palette()
   # The ground's grey is Figure 6A's own #CECECE, so the two panels put the same weight on the genes
   # neither of them is about.
-  colours <- c(EPZ_CLASS_COLS, "zonated in both gonadal sexes or in neither" = "#CECECE")
-  d$category <- ifelse(is.na(d$class), "zonated in both gonadal sexes or in neither", d$class)
+  colours <- c(EPZ_CLASS_COLS, "no zonation difference between the gonadal sexes" = "#CECECE")
+  d$category <- ifelse(is.na(d$class), "no zonation difference between the gonadal sexes", d$class)
   # The enzymes with no class are the ground of the panel and are drawn first, so a grey marker can
   # never sit over a coloured one. The split is asserted rather than left to the row order.
   back <- d[is.na(d$class), ]
@@ -222,20 +219,20 @@ epz_panel <- function(d, square) {
       !toupper(lead_hex) %in% c("#000000", "BLACK"),
     "Figure 6G's lead enzyme no longer stands out against the panel's grey ground" =
       sum(grDevices::col2rgb(EPZ_LEAD_COLOUR)) < sum(grDevices::col2rgb("#CECECE")) - 300)
-  # Five names, placed in the empty ground away from their points and joined by a long leader, as
-  # the first submission places names: one enzyme for each of the four colour groups, by the rule in
+  # The names, placed in the empty ground away from their points and joined by a long leader, as
+  # the first submission places names: one enzyme for each colour group that holds any, by the rule in
   # epz_named_genes(), and the enzyme Figure 3 follows. Which genes those are is derived from the
   # tables; only where their names sit on the page is written here, so a change in the data fails
   # the assertion below instead of printing a name beside the wrong point. Each anchor is chosen so
   # that the leader runs out of the cloud into open ground, which is what tells the reader which
   # point of a cluster the name belongs to.
-  named <- data.frame(gene = c("Abhd12", "Abca3", "Elovl3", "Serinc5", "Cers6"),
-    label_x = c(-9, 9, 4, -5.5, 1), label_y = c(1.8, -2.5, -11, 7.8, 13),
-    hjust = c(1, 1, 0, 1, 1), stringsAsFactors = FALSE)
+  named <- data.frame(gene = c("Abca3", "Elovl3", "Serinc5", "Cers6"),
+    label_x = c(9, 4, -5.5, 1), label_y = c(-2.5, -11, 7.8, 13),
+    hjust = c(1, 0, 1, 1), stringsAsFactors = FALSE)
   named$selected <- named$gene %in% d$gene[d$selected]
   place <- merge(named, d[c("gene", "plot_x", "plot_y", "category")], by = "gene")
   stopifnot("A name this page places is not an enzyme of the panel" = nrow(place) == nrow(named),
-    "The enzymes this page names are no longer the four group exemplars and the lead enzyme" =
+    "The enzymes this page names are no longer the group exemplars and the lead enzyme" =
       setequal(named$gene, epz_named_genes(d)),
     "Figure 6 selects an enzyme this page leaves unnamed; place its name" =
       all(d$gene[d$selected] %in% named$gene[named$selected]))
@@ -277,13 +274,12 @@ epz_panel <- function(d, square) {
     # gonadal sexes. Dashed, so msp_reference_lines_on_top() carries it above the points.
     ggplot2::geom_abline(slope = 1, intercept = 0, linetype = "dashed", linewidth = .23, colour = "grey36") +
     # The ground's grey and the sparse axes are Figure 6A's, so the two scatters of the same two axes
-    # read as one pair. The three marker sizes were 6A's two until 28 December 2026 and are now a step
-    # larger; see EPZ_POINT_PT.
-    ggplot2::geom_point(data = back, ggplot2::aes(colour = category), size = EPZ_POINT_PT[["ground"]], stroke = 0) +
-    ggplot2::geom_point(data = front, ggplot2::aes(colour = category), size = EPZ_POINT_PT[["class"]], stroke = 0) +
-    ggplot2::geom_point(data = lead, size = EPZ_POINT_PT[["lead"]], stroke = 0, colour = EPZ_LEAD_COLOUR) +
+    # read as one pair.
+    ggplot2::geom_point(data = back, ggplot2::aes(colour = category), size = EPZ_POINT_PT, stroke = 0) +
+    ggplot2::geom_point(data = front, ggplot2::aes(colour = category), size = EPZ_POINT_PT, stroke = 0) +
+    ggplot2::geom_point(data = lead, size = EPZ_POINT_PT, stroke = 0, colour = EPZ_LEAD_COLOUR) +
     # msp_placed_labels() colours each name from a "category" column of the points, so a name carries
-    # the colour of its own marker: the four exemplars take their class colour, the lead enzyme takes
+    # the colour of its own marker: the exemplars take their class colour, the lead enzyme takes
     # its dark grey, and any other unclassified name is set in black rather than in the ground's grey,
     # which would be too pale to read. The lead enzyme's name is set bold, as Figure 3 sets it.
     msp_placed_labels(transform(d, category = ifelse(d$gene == EPZ_LEAD, "lead",
@@ -323,7 +319,7 @@ epz_write <- function(output) {
     sum(is.na(d$class))))
   lead <- d[d$gene == EPZ_LEAD, ]
   message(sprintf("%s: ovaries t %.2f, testes t %.2f, interaction t %.2f, class %s", EPZ_LEAD,
-    lead$x, lead$y, lead$interaction_t, ifelse(is.na(lead$class), "none (zonated in both)", lead$class)))
+    lead$x, lead$y, lead$interaction_t, ifelse(is.na(lead$class), "none", lead$class)))
   invisible(file.path(output, "Figure6G.pdf"))
 }
 

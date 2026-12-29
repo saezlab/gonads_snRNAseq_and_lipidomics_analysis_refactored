@@ -230,26 +230,24 @@ Rscript scripts/reports/enzyme_zone_by_sex.R --output=results/runs/NEW_DIR
 ## Figure 6G: the chain-length enzyme panel, in zonation
 
 `scripts/reports/enzyme_panel_zonation.R` draws the first panel of Figure 6's bottom row, which puts
-Figure 3's question on this workflow's axes: every hepatocyte-expressed enzyme of the 97-enzyme
-chain-length and saturation panel (`TableS15_enzyme_panel.csv`, Workflow 26) is placed at its
-periportal minus pericentral t inside ovary-bearing mice (`portalova_vs_centralova`) against the
-same inside testis-bearing mice (`portaltestes_vs_centraltestes`), both read from
-`fcg05/t_table_zonation.csv`. Colour is the four sex-and-zone classes of Figure 6A-B, carried by the enzymes zonated in one
-gonadal sex and not the other, and a ring marks the enzymes this workflow selects, read from
-`fcg05/sex_specific_zonation_genes_summary.csv`. Nothing is refitted.
+Figure 3's question on this workflow's axes: every hepatocyte-expressed enzyme of the lipid-structure
+panel (Table S15, Workflow 26; 324 enzymes) is placed at its periportal minus pericentral t inside
+ovary-bearing mice (`portalova_vs_centralova`) against the same inside testis-bearing mice
+(`portaltestes_vs_centraltestes`), both read from `fcg05/t_table_zonation.csv`. An enzyme is coloured,
+in the four sex-and-zone classes of Figure 6A-B, when |t| > 4.4 in exactly one gonadal sex and the
+sex x zone interaction |t| > 4.4. Figure 6A also asks for |t| < 1 in the other sex, which is not
+applied here. Every point is one size and the grey ones are drawn first. Nothing is refitted.
 
-The enzyme panel and the zonation tables are read at run time and no gene list or count is written
-into the script, so an enzyme added to or taken out of the panel moves this page without an edit to
-its producer. The page size is read from the `Fig6H` row of
-`results/figure_panels/main_figure_layout.csv`, 175 x 155 pt, placed at 100%.
+The tables are read at run time, and the page size is read from the `Fig6G` row of
+`results/figure_panels/main_figure_layout.csv`.
 
-On the panel as released, 28 of the 89 hepatocyte-expressed enzymes reach |t| > 4.4 in at least one
-gonadal sex, and all but one of them lie on the identity line (Pearson r = 0.89 over the 28), so the
-machinery is zonated and zonated the same way in both gonadal sexes. The exception is *Elovl3*, the
-only enzyme of the panel among the 173 genes this workflow selects: pericentral with testes, sex x
-zone interaction t = −7.33. *Cers6*, the enzyme Figure 3 follows, is periportal in both gonadal
-sexes (t = +6.32 with ovaries, +9.87 with testes) and its interaction t of 2.38 is below the 4.4
-threshold, so the chain-length result of Figure 3 is a gonadal result and not a zonal one.
+108 of the 324 enzymes reach |t| > 4.4 in at least one gonadal sex, and the two sexes agree (Pearson
+r = 0.84 over all 324). Eleven are coloured: *Abca3* and *Pnpla3* (female periportal); *Acer2*, *Acer3*,
+*Apoa2*, *Apoc1*, *Elovl3*, *Hexb*, *Pnpla2* and *Psap* (male pericentral); and *Serinc5* (male
+periportal). *Elovl3* and *Serinc5* are also among the 173 genes this workflow selects. *Cers6* is
+periportal in both gonadal sexes (t = +6.32 with ovaries, +9.87 with testes) and its interaction t of
+2.38 is below the threshold, so the chain-length result of Figure 3 is a gonadal result and not a
+zonal one.
 
 ```sh
 Rscript scripts/reports/enzyme_panel_zonation.R
