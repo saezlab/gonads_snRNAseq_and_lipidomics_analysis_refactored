@@ -1590,7 +1590,7 @@
     "F–G use one row per exact matched lipid for the plot and the native ULM. Display capping at ±10 applies to the plotted points.",
     "Stated Mtmr11 malePP is separate from adaptive best context; ULM fullKDbackground differs from matchedscatter universe.",
     "Workflow11 in-vivoKO is independent;07b/07c are compatibility phase entries for11.",
-    "--enzyme-kd-only fits log2 TIC with one coefficient per siRNA plus the four-replicate-set block of the paired CSB334 RNA fit; the unblocked fit is reported as a sensitivity. Elovl3 is not expressed in cultured hepatocytes and is left out of the panels.",
+    "--enzyme-kd-only fits log2 TIC with one coefficient per siRNA plus the four-replicate-set block of the paired CSB334 RNA fit; the unblocked fit is reported as a sensitivity. The Elovl1 arm is in the tables and not in these panels.",
     "--lipid-treatment-only reuses the CSB334 reader, merge and chain annotation with the CSB335 expected counts, fits each lipid arm against vehicle with the same four-replicate-set block, and looks up each applied species by canonical name. LPS(18:0) is carried only as the tentative negative-mode annotation LPS 18:0* and does not rise significantly, so uptake is not confirmed."
    ],
    "evidence": [
@@ -3560,7 +3560,7 @@
     },
     {
      "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=plasma --input=results/runs/beyene_2020 --output=results/runs/beyene_plasma_panels",
-     "effect": "Rebuild Table S3b from the two published workbooks, fit the matched FCG comparison and render 1J–K and S2F."
+     "effect": "Rebuild Table S3b from the two published workbooks, fit the matched FCG comparison and render 1J and S2F."
     },
     {
      "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=mouse --input=results/runs/published_mouse_lipidomes_20261208 --output=results/runs/published_mouse_comparison",
@@ -5788,7 +5788,7 @@
    "notes": [
     "Source inputs may be supplied as another results tree with the same section layout using --input-root.",
     "Figure 4A and 6B produce quantitative components. Schematics and the assembled figures have a separate handoff.",
-    "Workflow 19 supplies Figures 1J–K and S2F from the published workbooks and Figure S14B from the executed B1 comparison exports."
+    "Workflow 19 supplies Figures 1J and S2F from the published workbooks and Figure S14B from the executed B1 comparison exports."
    ],
    "evidence": [
     "scripts/reports/manuscript_panel_io.R",
@@ -5803,12 +5803,12 @@
   },
   {
    "id": "sphingolipid_chain_length_panels",
-   "name": "Figure 3A-C: sphingolipid chain length and the enzyme panel",
+   "name": "Figures 1K and 3A-C: sphingolipid chain length and the enzyme panel",
    "entrypoints": [
     "scripts/reports/sphingolipid_chain_length_panels.R"
    ],
    "plan": "docs/workflow_plans/figure_3_sphingolipid_chain_length.md",
-   "purpose": "Draw the three data panels of Figure 3's top row at their slot sizes from released tables: the N-acyl chain-length sex bias in mouse liver and human plasma, the chain-length and saturation enzyme panel against the hepatocyte gonadal sex bias, and the same enzymes under male gonadectomy.",
+   "purpose": "Draw Figure 1K and the data panels of Figure 3's top row at their slot sizes from released tables: the N-acyl chain-length sex bias in mouse liver and human plasma, the chain-length and saturation enzyme panel against the hepatocyte gonadal sex bias, and the same enzymes under male gonadectomy.",
    "status": "Plot-only entry for the revised Figure 3",
    "inputs": [
     {
@@ -5818,7 +5818,7 @@
      ],
      "producer": "19",
      "mode": "plot-only",
-     "role": "Mouse and human sphingolipid sex effects by inferred N-acyl length for 3A",
+     "role": "Mouse and human sphingolipid sex effects by inferred N-acyl length for 1K and 3A",
      "availability_note": "Shipped in Git."
     },
     {
@@ -5834,8 +5834,9 @@
    ],
    "outputs": [
     {
-     "name": "Three Figure 3 panel pages",
+     "name": "Figure 1K and three Figure 3 panel pages",
      "paths": [
+      "results/figure_panels/Figure1/Figure1K.pdf",
       "results/figure_panels/Figure3/Figure3A.pdf",
       "results/figure_panels/Figure3/Figure3B.pdf",
       "results/figure_panels/Figure3/Figure3C.pdf"
@@ -5847,11 +5848,11 @@
     "26"
    ],
    "validation": "Re-fits nothing. Checks the enzyme panel still holds 89 expressed enzymes of which 26 are sex-biased and does not contain Sgms1, and that no placed label overlaps a marker or another label. Point jitter is drawn under a fixed seed.",
-   "overwrite": "Writes only the three named pages. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
+   "overwrite": "Writes only the named pages. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
    "commands": [
     {
      "command": "Rscript scripts/reports/sphingolipid_chain_length_panels.R --output=results/runs/figure3_panels",
-     "effect": "Draw the three panels into a scratch directory"
+     "effect": "Draw the panels into a scratch directory"
     }
    ],
    "notes": [
@@ -5904,7 +5905,7 @@
      ],
      "producer": "07",
      "mode": "plot-only",
-     "role": "Lipids tested per arm, and the rule that reports the Elovl3-ordered arm as Elovl1",
+     "role": "Lipids tested per arm, and the depletion reached by the Elovl1 siRNA",
      "availability_note": "Shipped in Git."
     },
     {
@@ -5932,7 +5933,7 @@
     }
    ],
    "calls": [],
-   "validation": "Every number on the page is recounted at draw time and the script stops if the sample sheet, the count matrix and Table S15 disagree about arms, wells, replicate sets or lipids. Also checks that no pictogram is distorted, that no label is an arm name and that Elovl3 is never drawn.",
+   "validation": "Every number on the page is recounted at draw time and the script stops if the sample sheet, the count matrix and Table S15 disagree about arms, wells, replicate sets or lipids. Also checks that no pictogram is distorted.",
    "overwrite": "Writes only Figure3C.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
    "commands": [
     {
@@ -7822,7 +7823,7 @@
     {
      "name": "CSB334 genome-wide knockdown limma",
      "paths": [
-      "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv"
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl1_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv"
      ],
      "producer": "07",
      "mode": "all",

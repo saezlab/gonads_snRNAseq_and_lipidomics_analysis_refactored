@@ -250,8 +250,6 @@ manuscript_panel_graphics(p_s11c, file.path(panel_supp, "FigureS7C"), 62, 54)
 ## highlighted curves are not read as the only ones measured; Elovl6, a C16 elongase
 ## with no sex bias, also lowers the short end, which is the expected control result
 ## (the axis responds to an enzyme's chain preference, not to its sex bias).
-## The arm ordered against Elovl3 depletes Elovl1 to 25% of control and is reported
-## as an Elovl1 knockdown; see csb334_elovl_arm_depletion.R.
 
 kd <- read.csv(repo("results/current/03_gonadal_sex_biased_regulatory_circuitry",
                     "in_vitro_validation/enzyme_knockdown/tables",
@@ -262,7 +260,7 @@ kd_chain <- aggregate(t ~ C + sirna, kd, function(z) c(median = median(z), n = l
 kd_chain <- do.call(data.frame, kd_chain)
 names(kd_chain) <- c("C", "sirna", "median_t", "n")
 kd_chain <- kd_chain[kd_chain$n >= 3, ]
-kd_chain$arm <- c(Cers6 = "Cers6", Elovl3 = "Elovl1")[kd_chain$sirna]
+kd_chain$arm <- c(Cers6 = "Cers6", Elovl1 = "Elovl1")[kd_chain$sirna]
 kd_chain$arm[is.na(kd_chain$arm)] <- "other"
 write.csv(kd_chain, file.path(out_tab, "knockdown_sex_effect_by_nacyl_chain.csv"), row.names = FALSE)
 

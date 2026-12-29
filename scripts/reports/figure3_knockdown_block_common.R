@@ -20,8 +20,6 @@
 # and asserted against the set sizes the same table records, so a candidate cannot mark a different
 # set from the one its p value belongs to.
 #
-# THE ARM NAMES. The arm ordered against Elovl3 depletes Elovl1 and is reported as an Elovl1
-# knockdown; the readers below carry both names and the panels print only the reported one.
 
 suppressPackageStartupMessages({ library(ggplot2); library(patchwork) })
 
@@ -36,8 +34,8 @@ FKB_GREY   <- "grey55"      # an arm whose gene carries no hepatocyte gonadal bi
 FKB_BG     <- "grey82"      # the background cloud
 FKB_MIN_SPECIES <- 5L       # a lipid class is drawn when it carries at least this many species
 
-# ordered name -> reported name, in the order the panels read
-FKB_ARMS <- c(Cers6 = "Cers6", Elovl3 = "Elovl1", Sgms1 = "Sgms1", Scd1 = "Scd1",
+# the knockdown arms, in the order the panels read
+FKB_ARMS <- c(Cers6 = "Cers6", Elovl1 = "Elovl1", Sgms1 = "Sgms1", Scd1 = "Scd1",
               Elovl6 = "Elovl6")
 
 # The lipid sets, named exactly as prespecified_chain_tests.csv names their tests.

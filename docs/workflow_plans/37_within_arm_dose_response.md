@@ -13,7 +13,7 @@ It changes no manuscript panel and no supplementary table.
 ## Why CSB334 only
 
 The test needs RNA and lipids measured in **the same wells**. CSB334 is the only
-round where they are: 24 wells, six arms (Neg2, Cers6, Elovl3, Elovl6, Scd1,
+round where they are: 24 wells, six arms (Neg2, Cers6, Elovl1, Elovl6, Scd1,
 Sgms1), four wells each, with both salmon gene counts and the 758-lipid panel.
 The March and April rounds ran RNA and lipidomics on different plates, so no
 well-level pairing exists there. Those rounds are left out rather than
@@ -38,7 +38,7 @@ Four, taken from the repository's own enzyme chain tests
 | Cers6 | C16:0 N-acyl sphingolipids, against other N-acyl-resolved sphingolipids | 10 |
 | Sgms1 | SM, against all other lipids | 48 |
 | Scd1 | 16:1/18:1 chain-resolved glycerolipids, against other chain-resolved glycerolipids | 304 |
-| Elovl1 arm (siElovl3) | C22-C26 species, against other chain-resolved species | 263 |
+| Elovl1 | C22-C26 species, against other chain-resolved species | 263 |
 
 **Elovl6 is deliberately absent.** It has no stated lipid set in the
 repository or in the task brief, and choosing one after seeing the data would

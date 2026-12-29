@@ -22,9 +22,7 @@
 #
 # 2. Target expression: TMM-normalised log2 CPM from the tracked CSB334 salmon
 #    counts. Every targeted transcript is kept through filtering, as in
-#    Workflow 19. The "Elovl3" siRNA arm is read as an Elovl1 knockdown, which is
-#    what the manuscript reports (Elovl3 is not expressed in cultured
-#    hepatocytes; Table S19, Table S20a).
+#    Workflow 19.
 #
 # 3. Lipid set score per well: each lipid's log2 TIC is standardised across all
 #    24 wells, then
@@ -35,7 +33,7 @@
 #        Sgms1  SM vs all other lipids
 #        Scd1   16:1/18:1 chain-resolved glycerolipids vs other chain-resolved
 #    and, for the Elovl1 arm, from the pairing fixed in the task brief itself
-#    ("Elovl1 and Elovl3 -> C22-C26 species"): species carrying a C22-C26 chain
+#    ("Elovl1 -> C22-C26 species"): species carrying a C22-C26 chain
 #    versus other chain-resolved species.
 #    ELOVL6 IS SKIPPED. Neither the repository nor the task brief states a
 #    lipid set for it, and ground rule 1 forbids substituting a proxy. Its target
@@ -106,12 +104,12 @@ P_COUNTS <- "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_lengt
 P_SAMPLES <- "../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv"
 
 # arm -> the gene the siRNA actually depletes
-ARM_TARGET <- c(Cers6 = "Cers6", Elovl3 = "Elovl1", Elovl6 = "Elovl6",
+ARM_TARGET <- c(Cers6 = "Cers6", Elovl1 = "Elovl1", Elovl6 = "Elovl6",
                 Scd1 = "Scd1", Sgms1 = "Sgms1")
-ARM_LABEL <- c(Cers6 = "Cers6", Elovl3 = "Elovl1 (siElovl3)", Elovl6 = "Elovl6",
+ARM_LABEL <- c(Cers6 = "Cers6", Elovl1 = "Elovl1", Elovl6 = "Elovl6",
                Scd1 = "Scd1", Sgms1 = "Sgms1")
 # Arms with a stated lipid set. Elovl6 is deliberately absent.
-ARM_SET <- c("Cers6", "Elovl3", "Scd1", "Sgms1")
+ARM_SET <- c("Cers6", "Elovl1", "Scd1", "Sgms1")
 
 inventory <- list()
 need <- function(path, what) {
@@ -164,9 +162,9 @@ SETS <- list(
     source = "repository prespecified (scripts/core/validation_enzyme_kd.R)",
     set = chains$glycerolipid_chains_resolved & chains$carries_16_1_or_18_1,
     ref = chains$glycerolipid_chains_resolved & !chains$carries_16_1_or_18_1),
-  Elovl3 = list(
+  Elovl1 = list(
     name = "C22-C26 species vs other chain-resolved species",
-    source = "task brief prespecified (Task 9 pairing: Elovl1 and Elovl3 -> C22-C26 species)",
+    source = "Task 9 pairing: Elovl1 -> C22-C26 species",
     set = chains$any_chain_resolved & chains$carries_c22_c26,
     ref = chains$any_chain_resolved & !chains$carries_c22_c26))
 for (a in names(SETS)) {

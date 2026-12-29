@@ -428,7 +428,7 @@ readout). Arial, PDF, house theme.
 
 One cohort only. The question needs RNA and lipids from *the same wells*, and
 CSB334 is the only round where they are the same wells: 24 wells, six arms
-(Neg2, Cers6, Elovl3, Elovl6, Scd1, Sgms1), four wells each, with both salmon
+(Neg2, Cers6, Elovl1, Elovl6, Scd1, Sgms1), four wells each, with both salmon
 gene counts and the 890-lipid panel. The April and March rounds measured RNA and
 lipids in different plates, so no well-level pairing exists there and they were
 left out rather than approximated.
@@ -443,7 +443,7 @@ left out rather than approximated.
 Four stated target-set pairings, taken from the repository's own enzyme
 chain tests, not invented here: Cers6 to C16:0 N-acyl sphingolipids (10 lipids
 in set), Sgms1 to SM (32), Scd1 to 16:1/18:1 chain-resolved glycerolipids (255),
-and the Elovl1 arm (siElovl3) to C22-C26 species (258). The membership rules are
+and the Elovl1 arm to C22-C26 species (258). The membership rules are
 the repository's and are unchanged; the counts are what those rules select from
 the panel, so they moved with the 24 December repair — 33, 251 and 247 on the
 pre-repair panel, the SM set losing `SM(32:1;O2)`, which that repair merges into
@@ -476,7 +476,7 @@ knockdown effect itself (log2 CPM):
 | Arm | Treated-well range | Treated-well sd | Arm minus Neg2 |
 |---|---|---|---|
 | Cers6 | 0.153 | 0.067 | -1.96 |
-| Elovl1 (siElovl3) | 0.205 | 0.098 | -1.99 |
+| Elovl1 | 0.205 | 0.098 | -1.99 |
 | Scd1 | 0.299 | 0.151 | -4.66 |
 | Sgms1 | 0.826 | 0.352 | -2.70 |
 
@@ -491,7 +491,7 @@ none is distinguishable from zero:
 | Arm | Within-arm slope | 95% CI | p |
 |---|---|---|---|
 | Cers6 | -0.504 | -8.91 to 7.90 | 0.82 |
-| Elovl1 (siElovl3) | -0.278 | -1.59 to 1.03 | 0.46 |
+| Elovl1 | -0.278 | -1.59 to 1.03 | 0.46 |
 | Scd1 | -0.076 | -0.417 to 0.265 | 0.44 |
 | Sgms1 | -0.048 | -1.102 to 1.005 | 0.86 |
 

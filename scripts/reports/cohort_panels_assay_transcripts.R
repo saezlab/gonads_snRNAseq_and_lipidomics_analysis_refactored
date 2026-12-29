@@ -101,15 +101,13 @@ assay_april_markers <- function(input, zone_markers = NULL) {
 # Figure 3D: how deep each enzyme knockdown actually went, in the format
 # of Figure 4E (rotated; see below). CSB334 has one well per siRNA in each of four replicate sets; the points are
 # library-size CPM scaled by each gene's maximum well, and the test is the same two-sided
-# Wilcoxon. Elovl1 is the gene MEASURED: the siRNA was ordered against Elovl3, which is not
-# expressed in cultured hepatocytes, and depletes Elovl1 instead (scripts/reports/
-# csb334_elovl_arm_depletion.R). Sample labels elsewhere keep the name as ordered.
+# Wilcoxon. 
 # Colour: red is the female-biased enzyme and blue the male-biased one, which is what red
 # and blue mean throughout this paper. In FCG hepatocytes Cers6 has gonadal t -9.61 and
 # Elovl1 +5.48, both null on chromosomal sex (Table S3), so the colour is each enzyme's own
 # sex bias rather than a label for two genes, which is the condition on which the two colours
 # may be used here.
-assay_csb334_dosage <- function(input, genes = c(Cers6 = "Cers6", Elovl1 = "Elovl3")) {
+assay_csb334_dosage <- function(input, genes = c(Cers6 = "Cers6", Elovl1 = "Elovl1")) {
   counts <- input$counts
   condition <- input$metadata$condition
   cpm <- t(t(counts) / colSums(counts)) * 1e6

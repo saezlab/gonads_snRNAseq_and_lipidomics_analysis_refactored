@@ -626,8 +626,7 @@ Since 12 December 2026 every input is tracked: point the handoff layout at
 the tracked Table S19 (as `exports/`), and pass
 `--csb334=data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv`
 and the matching `--csb336`. The CSB334 lipid outcomes now point to Table S15 and
-Figure S8C (the lipidomics arrived after the handoff); the Elovl3-ordered arm
-reads "Table S15 (as Elovl1 KD)". The handoff check skips that column for the
+Figure S8C (the lipidomics arrived after the handoff); the Elovl1 arm reads "Table S15 (as Elovl1 KD)". The handoff check skips that column for the
 CSB334 rows and still verifies all 27 rows otherwise.
 
 Use `--validate-only` to run the selected calculations in memory. For

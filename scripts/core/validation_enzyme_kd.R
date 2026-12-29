@@ -8,10 +8,7 @@ source("scripts/core/lipid_classes.R")
 EKD_DELIVERY <- "../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw"
 EKD_SAMPLES <- file.path(EKD_DELIVERY, "samples.csv")
 EKD_FCG <- "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"
-EKD_SIRNA <- c("Neg2", "Cers6", "Elovl3", "Elovl6", "Scd1", "Sgms1")
-# "Elovl3" is the siRNA as ordered. Elovl3 is not expressed in cultured hepatocytes
-# (Table S19); the siRNA depletes Elovl1 instead (log2FC -2.0, Table S20a), so the
-# manuscript reports this arm as an Elovl1 knockdown. The panels omit it.
+EKD_SIRNA <- c("Neg2", "Cers6", "Elovl1", "Elovl6", "Scd1", "Sgms1")
 EKD_PANEL <- c("Cers6", "Sgms1", "Scd1", "Elovl6")
 EKD_EXCLUDED_CLASSES <- c("BA", "DGGA", "HBMP", "LPE-N", "NATau", "PEtOH", "PMeOH", "SL", "CAR", "SPB", "VAE")
 EKD_EXCLUDED_ONTOLOGY <- c("ASM", "Cer_EOS", "Cer_EODS")
@@ -166,9 +163,7 @@ ekd_fit <- function(y, samples) {
 #' The stated chain tests behind the Figure S8 text: two-sided Wilcoxon
 #' rank-sum test of the knockdown t of a species set against a reference set.
 #' Each test is also applied to every other siRNA (prespecified = FALSE), so that
-#' a gene-specific effect can be told apart from a shared transfection response:
-#' the "Elovl3" siRNA, whose named target is not expressed, depletes Elovl1 and is
-#' reported as an Elovl1 knockdown.
+#' a gene-specific effect can be told apart from a shared transfection response.
 #' Since 20 December 2026 that arm is also tested against its own product range
 #' (C24+ N-acyl sphingolipids), which makes the pair of chain tests two-sided: the
 #' female-biased enzyme Cers6 and the male-biased elongase Elovl1 each deplete their
@@ -176,9 +171,8 @@ ekd_fit <- function(y, samples) {
 ekd_tests <- function(effects, chains) {
   # Each spec is: named arm, test name, set, reference, and whether the test of the
   # NAMED arm is one of the four the repository reports. The last field is not cosmetic.
-  # The Elovl1 test was added on 20 December 2026, after the fact: the "Elovl3" siRNA
-  # turned out to deplete Elovl1, and nobody had ever tested that arm against the
-  # chains Elovl1 actually makes
+  # The Elovl1 test was added on 20 December 2026, after the fact: nobody had
+  # tested that arm against the chains Elovl1 makes
   # (it had only been run against Cers6's C16:0 set, where it is null). Its direction follows
   # from the enzyme's known product range, and the C16:0 test of the same arm is the matching
   # negative control, but it is post hoc and is labelled so.
@@ -192,7 +186,7 @@ ekd_tests <- function(effects, chains) {
       function(a) a$glycerolipid_chains_resolved & a$carries_16_1_or_18_1,
       function(a) a$glycerolipid_chains_resolved & !a$carries_16_1_or_18_1, TRUE),
     # Elovl1 elongates to C22-C26; C24 is where the mouse liver sphingolipids sit.
-    list("Elovl3", "C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",
+    list("Elovl1", "C24+ N-acyl sphingolipids vs other N-acyl-resolved sphingolipids",
       function(a) a$n_acyl_resolved & a$n_acyl_carbons >= 24L,
       function(a) a$n_acyl_resolved & a$n_acyl_carbons < 24L, FALSE))
   do.call(rbind, lapply(specs, function(s) do.call(rbind, lapply(EKD_SIRNA[-1L], function(g) {

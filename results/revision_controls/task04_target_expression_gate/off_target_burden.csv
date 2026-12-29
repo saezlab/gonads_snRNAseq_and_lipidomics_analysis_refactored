@@ -17,7 +17,7 @@
 "2025-04-23","Sult3a1",16351,9490,0.743541691886447,0.972794461947581,6,431,"tracked FigureS10A_april_knockdown_summary.csv"
 "2025-04-23","Mtmr11",16351,10256,0.88309893198165,0.980119657789306,6,173,"tracked FigureS10A_april_knockdown_summary.csv"
 "CSB334 (2026-10)","Cers6",15631,7248,0.72609709049481,1.67914028628313,6,582,"computed here from the tracked limma table; every arm of the cohort is a knockdown, so the shared component is the mean over all of them"
-"CSB334 (2026-10)","Elovl3",15631,4933,0.81256847130427,0.853478442721282,6,77,"computed here from the tracked limma table; every arm of the cohort is a knockdown, so the shared component is the mean over all of them"
+"CSB334 (2026-10)","Elovl1",15631,4933,0.81256847130427,0.853478442721282,6,77,"computed here from the tracked limma table; every arm of the cohort is a knockdown, so the shared component is the mean over all of them"
 "CSB334 (2026-10)","Elovl6",15631,6057,0.727831021084564,0.987911958755118,6,245,"computed here from the tracked limma table; every arm of the cohort is a knockdown, so the shared component is the mean over all of them"
 "CSB334 (2026-10)","Scd1",15631,6339,0.748127907239954,0.687545801877069,6,330,"computed here from the tracked limma table; every arm of the cohort is a knockdown, so the shared component is the mean over all of them"
 "CSB334 (2026-10)","Sgms1",15631,3700,0.788129675332693,0.397645474117373,6,48,"computed here from the tracked limma table; every arm of the cohort is a knockdown, so the shared component is the mean over all of them"

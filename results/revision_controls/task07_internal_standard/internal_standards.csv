@@ -84,15 +84,15 @@
 "Enzyme knockdown Exp2 (in vitro)","IS: PS 33:1(d7)|PS 15:0_18:1(d7) [[M+H]+]","pos","PS",18.9571099308987,7.78398036813346,FALSE
 "Enzyme knockdown Exp2 (in vitro)","IS: PG 15:0_18:1(d7) [[M+Na]+]","pos","PG",18.3264467835942,9.88160648984755,FALSE
 "Enzyme knockdown Exp2 (in vitro)","IS: TG 48:1(d7)|TG 15:0_18:1(d7)_15:0 [[M+NH4]+]","pos","TG",15.3757488180749,3.20828473990731,FALSE
-"Lipid treatment Exp3 (in vitro)","IS: MG 18:1 (d7) [[M+Hac-H]-]","neg","MG",12.2172384800435,4.15049635697367,FALSE
-"Lipid treatment Exp3 (in vitro)","IS: LPE 18:1(d7) [[M-H]-]","neg","LPE",11.9380187857299,1.90431843270097,FALSE
-"Lipid treatment Exp3 (in vitro)","IS: LPC 18:1(d7) [[M+CH3COO]-]","neg","LPC",11.8769049974635,2.17347700023827,FALSE
-"Lipid treatment Exp3 (in vitro)","IS: Cer C15 (d7) [[M+Hac-H]-]","neg","Cer",8.40795666632263,1.85922812486507,FALSE
-"Lipid treatment Exp3 (in vitro)","IS: PG 15:0_18:1(d7) [[M-H]-]","neg","PG",11.959248325604,1.8786214253469,FALSE
-"Lipid treatment Exp3 (in vitro)","IS: PS 15:0-18:1(d7) [[M-H]-]","neg","PS",12.0820185190838,1.33219595697174,FALSE
-"Lipid treatment Exp3 (in vitro)","IS: SM 36:2(d9) [[M-H]-]","neg","SM",11.8874755328924,1.73672999976738,FALSE
-"Lipid treatment Exp3 (in vitro)","IS: PC 15:0_18:1(d7) [[M+CH3COO]-]","neg","PC",15.3098211936105,1.91243908077776,FALSE
-"Lipid treatment Exp3 (in vitro)","IS: PI 33:1(d7)|PI 15:0_18:1(d7) [[M-H]-]","neg","PI",12.0543729645021,1.91526111872858,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: Cer C15 (d7) [[M+Hac-H]-]","neg","Cer",8.40815526104244,1.85928639167492,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: LPC 18:1(d7) [[M+CH3COO]-]","neg","LPC",11.8770902108289,2.17346692137474,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: LPE 18:1(d7) [[M-H]-]","neg","LPE",11.9382254241187,1.90435817673841,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: MG 18:1 (d7) [[M+Hac-H]-]","neg","MG",12.2174444594886,4.15053008716101,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: PC 15:0_18:1(d7) [[M+CH3COO]-]","neg","PC",15.310028613512,1.9125214159226,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: PG 15:0_18:1(d7) [[M-H]-]","neg","PG",11.9594558447851,1.87857086924184,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: PI 33:1(d7)|PI 15:0_18:1(d7) [[M-H]-]","neg","PI",12.0545698540509,1.91539568238299,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: PS 15:0-18:1(d7) [[M-H]-]","neg","PS",12.0822127560597,1.33216711210831,FALSE
+"Lipid treatment Exp3 (in vitro)","IS: SM 36:2(d9) [[M-H]-]","neg","SM",11.8876919264184,1.73663365428574,FALSE
 "Lipid treatment Exp3 (in vitro)","IS: MG 18:1(d7) [[M+NH4]+]","pos","MG",20.309828879169,15.9566688240735,FALSE
 "Lipid treatment Exp3 (in vitro)","IS: LPC 18:1(d7) [[M+NH4]+]","pos","LPC",15.8920963359921,3.15279742639344,FALSE
 "Lipid treatment Exp3 (in vitro)","IS: Cer C15  (d7) [[M+H]+]","pos","Cer",14.1789391792462,3.71963072317716,FALSE

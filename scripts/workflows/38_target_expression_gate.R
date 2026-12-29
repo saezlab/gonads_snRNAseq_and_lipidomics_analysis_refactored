@@ -121,7 +121,7 @@ P_ZDIR <- file.path(A5, "fcg05/networks")
 P_T13 <- file.path(A5, "supplementary_tables/TableS13_selected_zonation_genes.csv")
 P_PB <- "data/RNA/pseudobulk_csv/current_fcg_zonation/counts_part001.csv"
 P_SHARED <- file.path(A3, "knockdown_shared_response/FigureS10A_april_knockdown_summary.csv")
-P_S20A <- file.path(A3, "supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv")
+P_S20A <- file.path(A3, "supplementary_tables/TableS20a_csb334_Cers6_Elovl1_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv")
 P_S20B <- file.path(A3, "supplementary_tables/TableS20b_csb336_Pld_Rxra_Cebpb_Pla2g4a_knockdowns_limma_vs_Neg2.csv")
 P_WF35 <- "results/revision_controls/task01_knockdown_cross_scoring/scores_5x5_design.csv"
 P_RNA <- c("2025-03-19" = "data/RNA/primary_hepatocytes/20250319transfections/merged_counts_matrix_20250319transfections_with_gene_symbols.csv",
@@ -501,7 +501,7 @@ for (i in seq_len(nrow(burden))) {
                  burden$r_with_shared_component[i], burden$interferon_median_log2FC[i]))
 }
 bm <- match(paste(arm_table$round, arm_table$gene), paste(burden$round, burden$gene))
-# An arm that depleted another gene than its label names is listed under the label.
+# A double knockdown is one arm in the burden table, listed under its siRNA pair.
 bm <- ifelse(is.na(bm), match(paste(arm_table$round, arm_table$sirna), paste(burden$round, burden$gene)), bm)
 for (col in c("genes_fdr_05", "r_with_shared_component", "interferon_median_log2FC",
               "target_specific_genes")) arm_table[[col]] <- burden[[col]][bm]

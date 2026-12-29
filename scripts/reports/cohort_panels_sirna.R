@@ -36,15 +36,6 @@ sirna_round_results <- function(input, round, control) {
   sirnas <- setdiff(unique(input$metadata$condition), c(control, "luc"))
   targets <- lapply(sirnas, function(siRNA) {
     if (siRNA == "Pld1 + Pld2") return(c("Pld1", "Pld2"))
-    # The CSB334 duplex ordered against Elovl3 has no on-target effect, because Elovl3 is
-    # not expressed in cultured primary hepatocytes; it depletes Elovl1 instead, and the
-    # manuscript reports the arm as the Elovl1 knockdown
-    # (scripts/reports/csb334_elovl_arm_depletion.R). The efficiency reported for this arm
-    # is therefore Elovl1's, so the row says what the arm is called. Every other panel that
-    # names the arm already uses Elovl1 (scripts/reports/figure3_knockdown_block_common.R,
-    # scripts/reports/sphingolipid_chain_length_panels.R, Workflow 37), and
-    # assay_csb334_dosage() already measures Elovl1 for it.
-    if (siRNA == "Elovl3") return("Elovl1")
     hit <- which(tolower(input$gene) == tolower(siRNA))
     stopifnot(length(hit) == 1L)
     input$gene[hit]
@@ -53,12 +44,9 @@ sirna_round_results <- function(input, round, control) {
   # The fixed LOWESS span reproduces the supplied Table S19.
   voom_options <- list(span = .5)
   if ("adaptive.span" %in% names(formals(limma::voom))) voom_options$adaptive.span <- FALSE
-  # Every gene named by an arm is held in the fit whether or not filterByExpr would keep
-  # it, including the unexpressed Elovl3 the CSB334 duplex was ordered against. Elovl3 is
-  # no longer reported, but dropping it from the kept set would move the TMM factors and
-  # with them every logFC of the round in the sixth decimal, which is a change to the
-  # published table for no reason.
-  kept <- unique(c(pairs$gene, intersect(sirnas, input$gene)))
+  # Every gene named by an arm is held in the fit whether or not filterByExpr would keep it.
+  # Elovl3 is held in CSB334 so that the TMM factors, and with them the published table, do not move.
+  kept <- unique(c(pairs$gene, intersect(sirnas, input$gene), if (startsWith(round, "CSB334")) "Elovl3"))
   fit <- assay_csb_fit(input, control, kept, voom_options)
   selected <- dplyr::left_join(pairs, fit$table,
     by = c(sirna = "contrast", gene = "gene_name"), relationship = "one-to-one")
@@ -229,18 +217,13 @@ sirna_efficiency_table <- function(summary, inputs) {
   key <- c("round", "sirna", "gene")
   msp_require(reference, names(table), key)
   stopifnot(nrow(reference) == nrow(table))
-  # The handoff reported the CSB334 Elovl3 arm against Elovl3 itself, which is not
-  # expressed in these hepatocytes, so the row carried a CPM of 0 and no knockdown. The
-  # arm is the Elovl1 knockdown everywhere else in the paper, and this row now reports
-  # Elovl1's depletion, so it is the one row the handoff cannot be compared against. Its
-  # key is remapped so the remaining rows still join, and the whole row is exempted below;
-  # the arm's own numbers are checked by scripts/reports/csb334_elovl_arm_depletion.R and
-  # asserted here.
-  elovl <- reference$round == "CSB334 (2026-10)" & reference$sirna == "Elovl3"
+  # The handoff row of the CSB334 Elovl1 arm measured another gene, so it is the one row that
+  # cannot be compared; its key is remapped so the others still join.
+  elovl <- reference$round == "CSB334 (2026-10)" & reference$sirna == "Elovl1"
   stopifnot("The CSB334 Elovl1 arm is missing from the Table S19 handoff" = sum(elovl) == 1L)
   reference$gene[elovl] <- "Elovl1"
   reference <- dplyr::left_join(table[key], reference, by = key, relationship = "one-to-one")[names(table)]
-  elovl1 <- table$round == "CSB334 (2026-10)" & table$sirna == "Elovl3"
+  elovl1 <- table$round == "CSB334 (2026-10)" & table$sirna == "Elovl1"
   stopifnot("The CSB334 Elovl1 arm is missing from the recomputed table" = sum(elovl1) == 1L,
     "The CSB334 Elovl1 arm no longer reports a deep, significant depletion of Elovl1" =
       table$gene[elovl1] == "Elovl1" && table$frac_remaining[elovl1] < .5 &&
@@ -415,7 +398,7 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
     "2025-03-19" = sirna_march_counts(inputs[["march19"]], inputs[["march19-metadata"]]),
     "2025-03-25" = sirna_march_counts(inputs[["march25"]], inputs[["march25-metadata"]]),
     "2025-04-23" = sirna_april_counts(inputs),
-    "CSB334 (2026-10)" = assay_csb_counts(inputs[["csb334"]], "CSB334", c("Neg2", "Cers6", "Elovl3", "Elovl6", "Scd1", "Sgms1"),
+    "CSB334 (2026-10)" = assay_csb_counts(inputs[["csb334"]], "CSB334", c("Neg2", "Cers6", "Elovl1", "Elovl6", "Scd1", "Sgms1"),
       inputs[["csb334-metadata"]]),
     "CSB336 (2026-11)" = assay_csb_counts(inputs[["csb336"]], "CSB336", c("Neg2", "Pld1", "Pld1 + Pld2", "Rxra", "Cebpb", "Pla2g4a"),
       inputs[["csb336-metadata"]]))

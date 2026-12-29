@@ -174,7 +174,7 @@ ggsave(
 #   2025-03-19 (Neg2, luc, Cyp2b9, Cyp2b13, Cyp2c38, Cyp2d9; n = 2)
 #   2025-03-25 (Neg2, Sult3a1, Abcb1a, Cyp2a4, Mtmr11, Mindy3, Esco2, Kitl; n = 2)
 #   2025-04-23 (Neg2, Cyp2b9, Cyp2c38, Cyp2d9, Sult3a1, Mtmr11; n = 4)
-#   CSB334, 2026-10 (Neg2, Cers6, Elovl3, Elovl6, Scd1, Sgms1; n = 4)
+#   CSB334, 2026-10 (Neg2, Cers6, Elovl1, Elovl6, Scd1, Sgms1; n = 4)
 #   CSB336, 2026-11 (Neg2, Pld1, Pld1 + Pld2, Rxra, Cebpb, Pla2g4a; n = 4)
 # 2025 rounds: featureCounts integer counts (gene symbols); the 2025-04-23
 # matrix is parsed as in figure_3.R (Fig. 3E). CSB rounds: length-scaled salmon
@@ -311,7 +311,7 @@ for (rnd in names(s7e_rounds)) {
   fit <- s7_fit_limma(r$counts, r$gene_name, r$condition, r$block, control = r$control, keep_genes = tg)
   if (rnd == "CSB334 (2026-10)") {
     write.csv(fit$tab,
-              fcgl_path("fcgl_paper/figure_source_data/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv"),
+              fcgl_path("fcgl_paper/figure_source_data/TableS20a_csb334_Cers6_Elovl1_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv"),
               row.names = FALSE)
   }
   ctl <- fit$condition == r$control

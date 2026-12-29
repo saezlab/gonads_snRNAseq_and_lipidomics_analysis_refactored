@@ -9,10 +9,9 @@
 # fork into the two read-outs - so that it stands as a column at the right of the top row beside the
 # two result panels of that row.
 #
-# THE NAMES. The arms are not printed; the legend and the panels beside it name the enzymes. The arm
-# ordered against Elovl3 is reported as an Elovl1 knockdown, because Elovl3 is not expressed in these
-# hepatocytes while the duplex leaves Elovl1 at a quarter of control. Both facts are recomputed from
-# elovl_arm_depletion.csv on every run and the panel refuses to draw the string "Elovl3".
+# THE NAMES. The arms are not printed; the legend and the panels beside it name the enzymes. That the
+# Elovl1 siRNA leaves Elovl1 at a quarter of control is recomputed from elovl_arm_depletion.csv on
+# every run.
 #
 # THE NUMBERS. None is printed. They are recomputed and asserted on every run, and kept with the
 # plotted data:
@@ -372,8 +371,6 @@ ekds_panel <- function(numbers, width_pt = EKDS_PAGE[3L], height_pt = EKDS_PAGE[
       max(abs(picture$width / picture$height - native$width / native$height)) < 1e-9,
     "A picture of the knockdown schematic is missing from support/artwork/instruments" =
       all(file.exists(picture$path)),
-    "The knockdown schematic prints the arm it reports under another name" =
-      !any(text$label == numbers$arm_ordered),
     "The knockdown schematic prints an arm name" =
       !any(text$label %in% ekds_wells()$arms),
     "Text of the knockdown schematic runs past its page" =

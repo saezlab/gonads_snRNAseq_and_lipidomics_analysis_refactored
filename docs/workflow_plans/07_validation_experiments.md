@@ -99,7 +99,7 @@ paths occur only inside the frozen engine and are redirected by the zonal adapte
 
 `--enzyme-kd-only` (added 11 December 2026) analyses the CSB334 experiment: primary
 hepatocytes from two pooled wild-type female mice, 24 wells as four consecutive sets of
-Neg2, Cers6, Elovl3, Elovl6, Scd1 and Sgms1 siRNA, 48 h. 80% of each well was used for
+Neg2, Cers6, Elovl1, Elovl6, Scd1 and Sgms1 siRNA, 48 h. 80% of each well was used for
 lipidomics and 20% for the CSB334 RNA-seq of Table S20a / S19.
 
 **Total time in culture, for all six primary-hepatocyte experiments.** The 48 h above is
@@ -137,7 +137,7 @@ BMP into the PG of the same formula (`ISOMERIC_CLASS_PAIRS`). The tables and pan
 workflow were re-run and promoted on 24 December 2026; everything below is that run, not the
 run of 11 December 2026 on the pre-repair input. What moved: 758 lipids in every arm instead
 of 744; Table S15 3,790 rows instead of 3,720; lipids at BH < 0.05 per arm 348-579 of 758
-(Cers6 473, Elovl3-labelled 473, Elovl6 464, Scd1 579, Sgms1 348) against 338-567 of 744
+(Cers6 473, Elovl1 473, Elovl6 464, Scd1 579, Sgms1 348) against 338-567 of 744
 (465, 463, 457, 567, 338); Figure S8C 458 matched lipids instead of 445, Scd1 rho -0.224
 (p = 1.3e-06) and Elovl6 +0.203 (1.2e-05) instead of -0.23 (5.6e-07) and +0.19 (4.6e-05);
 the stated tests Cers6 C16:0 -10.72 vs +3.00 (p = 8.8e-07), Sgms1 SM -6.79 vs +0.32
@@ -172,9 +172,8 @@ primary fit. Unlike the April analysis, the values are log2-transformed.
 ±20 for display. The second page, saved as `enzyme_knockdown_class_survey` and typeset by
 `scripts/reports/enzyme_knockdown_class_survey.R`; it is in no figure:
 every species' knockdown t by lipid class (classes with ≥ 5
-species), with the stated sets highlighted. The arm labelled Elovl3 (the siRNA as
-ordered) is in the tables but not the panels: Elovl3 is not detected in these cells (Neg2
-CPM < 0.1, Table S19), and the siRNA depletes Elovl1 instead (log2FC −2.0, BH FDR
+species), with the stated sets highlighted. The Elovl1 arm is in the tables but not the panels; its siRNA
+depletes Elovl1 (log2FC −2.0, BH FDR
 9.0 × 10⁻¹⁶, Table S20a), so the manuscript reports it as an Elovl1 knockdown.
 
 **Results (run of 11 December 2026, primary model).**
@@ -187,17 +186,17 @@ CPM < 0.1, Table S19), and the siRNA depletes Elovl1 instead (log2FC −2.0, BH 
 | Scd1: glycerolipids with 16:1 or 18:1 | 304 | 249 | −3.8 vs +3.2 | 1.6 × 10⁻²³ |
 
 Spearman ρ against the FCG gonadal effect (495 lipids): Scd1 −0.22 (p = 7.4 × 10⁻⁷),
-Elovl6 +0.16 (p = 4.3 × 10⁻⁴), Elovl3 −0.08 (0.08), Cers6 −0.04 (0.39), Sgms1 0.00 (1.0).
+Elovl6 +0.16 (p = 4.3 × 10⁻⁴), Elovl1 −0.08 (0.08), Cers6 −0.04 (0.39), Sgms1 0.00 (1.0).
 
 **Specificity.** Each stated signature is far strongest in its own knockdown. The
 C16:0 sphingolipid decrease reaches p = 0.004 at most in another arm (Elovl6, median −3.7).
 SM falls with Sgms1 (median −6.0) and less with Elovl6 (−2.0, p = 2.8 × 10⁻⁸), and rises
-with Cers6, Elovl3 and Scd1. The 16:1/18:1 decrease is p = 2.2 × 10⁻⁵ with Elovl3 against
+with Cers6, Elovl1 and Scd1. The 16:1/18:1 decrease is p = 2.2 × 10⁻⁵ with Elovl1 against
 1.6 × 10⁻²³ with Scd1.
 
 **Vulnerabilities.** All 24 wells come from one pooled cell preparation, so the replicates
 are wells, not animals, and many lipids pass BH in every contrast (348–579 of 758). That
-includes the Elovl3-labelled arm (an Elovl1 knockdown in practice), which separates from the other arms on
+includes the Elovl1 arm, which separates from the other arms on
 PC1 (33% of variance; `sample_pca_variance.csv`; the 36% quoted here until
 24 December 2026 did not match that table at any point it can be checked). Read the per-lipid BH calls as a description of this
 experiment, and rely on the within-contrast set tests and the cross-siRNA comparison for

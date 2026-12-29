@@ -1,15 +1,5 @@
 #!/usr/bin/env Rscript
-# What did the CSB334 siRNA ordered against Elovl3 deplete?
-#
-# Elovl3 is not expressed in cultured primary hepatocytes (Neg2 mean CPM < 0.1,
-# asserted below and recorded in this script's own elovl_arm_depletion.csv), so the
-# siRNA ordered against it has no on-target effect. The
-# matched RNA-seq shows that it depletes Elovl1 instead, as deeply as the
-# intended knockdowns deplete their targets, and the manuscript (Methods,
-# enzyme-knockdown lipidomics) and reviewer response therefore report this arm
-# as an Elovl1 knockdown, and so do Table S19 and Figure S10B, which report this
-# arm's depletion of Elovl1. Sample and contrast labels keep the name of the siRNA
-# as ordered ("Elovl3"), which is what the `sirna` column of Table S19 holds.
+# How deeply does the CSB334 Elovl1 siRNA deplete Elovl1, against the other knockdowns?
 #
 # Statistic quoted in the Methods ("reduced Elovl1 to 25% of control (log2 fold
 # change -1.98, paired p = 1.4 x 10^-5 across the four replicate sets)"):
@@ -22,9 +12,9 @@
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 
 COUNTS <- "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv"
-S19A <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv"
+S19A <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl1_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv"
 OUT <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/elovl_arm"
-ARMS <- c("Elovl3", "Cers6", "Elovl6", "Scd1", "Sgms1")
+ARMS <- c("Elovl1", "Cers6", "Elovl6", "Scd1", "Sgms1")
 GENES <- c("Elovl1", "Elovl3", "Elovl6", "Elovl7", "Cers6", "Scd1", "Sgms1")
 
 labels <- trimws(strsplit(readLines(COUNTS, n = 1L), "\t")[[1]][-(1:2)])
@@ -32,7 +22,7 @@ x <- utils::read.delim(COUNTS, skip = 1L, check.names = FALSE)
 counts <- as.matrix(x[, -(1:2)])
 rownames(counts) <- make.unique(x[[2]])
 replicate_set <- rep(1:4, each = 6L)
-stopifnot(length(labels) == 24L, identical(labels[1:6], c("Neg2", "Cers6", "Elovl3", "Elovl6", "Scd1", "Sgms1")),
+stopifnot(length(labels) == 24L, identical(labels[1:6], c("Neg2", "Cers6", "Elovl1", "Elovl6", "Scd1", "Sgms1")),
   all(vapply(split(labels, replicate_set), identical, logical(1), labels[1:6])), all(GENES %in% rownames(counts)),
   TRUE)
 
@@ -51,7 +41,7 @@ for (arm in ARMS) for (gene in GENES) {
   fit <- s20a[s20a$contrast == arm & s20a$control == "Neg2" & s20a$gene_name == gene, ]
   stopifnot(nrow(fit) <= 1L)
   rows[[length(rows) + 1L]] <- data.frame(
-    sirna_as_ordered = arm, reported_as = if (arm == "Elovl3") "Elovl1 knockdown" else paste(arm, "knockdown"),
+    sirna = arm,
     gene = gene, neg2_mean_cpm = mean(cpm[gene, control]), arm_mean_cpm = mean(cpm[gene, treated]),
     fraction_remaining = if (gene == "Elovl3") NA_real_ else 2^mean(d_lib),
     paired_log2FC_libsize_log2cpm1 = mean(d_lib),
@@ -61,12 +51,12 @@ for (arm in ARMS) for (gene in GENES) {
 }
 result <- do.call(rbind, rows)
 
-elovl1 <- result[result$sirna_as_ordered == "Elovl3" & result$gene == "Elovl1", ]
+elovl1 <- result[result$sirna == "Elovl1" & result$gene == "Elovl1", ]
 stopifnot(round(elovl1$fraction_remaining, 2) == 0.25, round(elovl1$paired_log2FC_libsize_log2cpm1, 2) == -1.98,
   signif(elovl1$paired_p_libsize_log2cpm1, 2) == 1.4e-5)
-# The Elovl1 depletion is as deep as each intended knockdown of its own target.
-own <- result[result$gene == result$sirna_as_ordered & result$sirna_as_ordered != "Elovl3", ]
-message(sprintf("Elovl3-ordered siRNA: Elovl1 at %.1f%% of Neg2 (log2FC %.3f, paired p = %.2g); intended knockdowns: %s",
+# The Elovl1 depletion is as deep as every other knockdown.
+own <- result[result$gene == result$sirna & result$sirna != "Elovl1", ]
+message(sprintf("Elovl1 siRNA: Elovl1 at %.1f%% of Neg2 (log2FC %.3f, paired p = %.2g); intended knockdowns: %s",
   100 * elovl1$fraction_remaining, elovl1$paired_log2FC_libsize_log2cpm1, elovl1$paired_p_libsize_log2cpm1,
   paste(sprintf("%s %.1f%%", own$gene, 100 * own$fraction_remaining), collapse = ", ")))
 

@@ -237,10 +237,10 @@
 "Enzyme knockdown Exp2 (in vitro)","neg","CSB334 8","Cers6_KD",-0.0651356354862997
 "Enzyme knockdown Exp2 (in vitro)","neg","CSB334 14","Cers6_KD",0.00405919365792151
 "Enzyme knockdown Exp2 (in vitro)","neg","CSB334 20","Cers6_KD",-0.0890508523189695
-"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 3","Elovl3_KD",0.156331898998301
-"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 9","Elovl3_KD",0.0870459186140682
-"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 15","Elovl3_KD",-0.00930956089122503
-"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 21","Elovl3_KD",-0.0839034527533293
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 3","Elovl1_KD",0.156331898998301
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 9","Elovl1_KD",0.0870459186140682
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 15","Elovl1_KD",-0.00930956089122503
+"Enzyme knockdown Exp2 (in vitro)","neg","CSB334 21","Elovl1_KD",-0.0839034527533293
 "Enzyme knockdown Exp2 (in vitro)","neg","CSB334 4","Elovl6_KD",0.157043930479826
 "Enzyme knockdown Exp2 (in vitro)","neg","CSB334 10","Elovl6_KD",0.0471635293828143
 "Enzyme knockdown Exp2 (in vitro)","neg","CSB334 16","Elovl6_KD",0.0511585218071353
@@ -261,10 +261,10 @@
 "Enzyme knockdown Exp2 (in vitro)","pos","CSB334 8","Cers6_KD",-0.284501797590076
 "Enzyme knockdown Exp2 (in vitro)","pos","CSB334 14","Cers6_KD",-0.0113565006770191
 "Enzyme knockdown Exp2 (in vitro)","pos","CSB334 20","Cers6_KD",-0.307145417189608
-"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 3","Elovl3_KD",0.294296474283714
-"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 9","Elovl3_KD",0.173202090074804
-"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 15","Elovl3_KD",0.241458569278802
-"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 21","Elovl3_KD",-0.0781304060394099
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 3","Elovl1_KD",0.294296474283714
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 9","Elovl1_KD",0.173202090074804
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 15","Elovl1_KD",0.241458569278802
+"Enzyme knockdown Exp2 (in vitro)","pos","CSB334 21","Elovl1_KD",-0.0781304060394099
 "Enzyme knockdown Exp2 (in vitro)","pos","CSB334 4","Elovl6_KD",0.139875199799421
 "Enzyme knockdown Exp2 (in vitro)","pos","CSB334 10","Elovl6_KD",0.0662440592680458
 "Enzyme knockdown Exp2 (in vitro)","pos","CSB334 16","Elovl6_KD",-0.07612376695843
@@ -277,34 +277,34 @@
 "Enzyme knockdown Exp2 (in vitro)","pos","CSB334 12","Sgms1_KD",-0.175405234778873
 "Enzyme knockdown Exp2 (in vitro)","pos","CSB334 18","Sgms1_KD",0.0990595586474736
 "Enzyme knockdown Exp2 (in vitro)","pos","CSB334 24","Sgms1_KD",-0.201066454891835
-"Lipid treatment Exp3 (in vitro)","neg","45_CSB335_1","VO",0.198542353861137
-"Lipid treatment Exp3 (in vitro)","neg","52_CSB335_8","VO",0.225044822265147
-"Lipid treatment Exp3 (in vitro)","neg","59_CSB335_15","VO",-0.284891844349297
-"Lipid treatment Exp3 (in vitro)","neg","66_CSB335_22","VO",-0.0775715465075972
-"Lipid treatment Exp3 (in vitro)","neg","46_CSB335_2","C16.Cer",0.0863175401950995
-"Lipid treatment Exp3 (in vitro)","neg","53_CSB335_9","C16.Cer",0.155018084614496
-"Lipid treatment Exp3 (in vitro)","neg","60_CSB335_16","C16.Cer",-0.0808594014105113
-"Lipid treatment Exp3 (in vitro)","neg","67_CSB335_23","C16.Cer",0.117231762730014
-"Lipid treatment Exp3 (in vitro)","neg","47_CSB335_3","C18.Cer",0.163919882392654
-"Lipid treatment Exp3 (in vitro)","neg","54_CSB335_10","C18.Cer",0.0739737610249769
-"Lipid treatment Exp3 (in vitro)","neg","61_CSB335_17","C18.Cer",-0.123206463024036
-"Lipid treatment Exp3 (in vitro)","neg","68_CSB335_24","C18.Cer",0.00766710926398417
-"Lipid treatment Exp3 (in vitro)","neg","48_CSB335_4","C22.Cer",0.280942474450024
-"Lipid treatment Exp3 (in vitro)","neg","55_CSB335_11","C22.Cer",0.329643972577431
-"Lipid treatment Exp3 (in vitro)","neg","62_CSB335_18","C22.Cer",0.095624997283335
-"Lipid treatment Exp3 (in vitro)","neg","69_CSB335_25","C22.Cer",0.071836135160118
-"Lipid treatment Exp3 (in vitro)","neg","49_CSB335_5","C24.Cer",-0.198700912767379
-"Lipid treatment Exp3 (in vitro)","neg","56_CSB335_12","C24.Cer",-0.174554055366198
-"Lipid treatment Exp3 (in vitro)","neg","63_CSB335_19","C24.Cer",-0.245746540846831
-"Lipid treatment Exp3 (in vitro)","neg","70_CSB335_26","C24.Cer",-0.106481112261489
-"Lipid treatment Exp3 (in vitro)","neg","51_CSB335_7","LPS",-0.122348402728839
-"Lipid treatment Exp3 (in vitro)","neg","58_CSB335_14","LPS",-0.192099022796873
-"Lipid treatment Exp3 (in vitro)","neg","65_CSB335_21","LPS",-0.00628049865856362
-"Lipid treatment Exp3 (in vitro)","neg","72_CSB335_28","LPS",-0.186659387931125
-"Lipid treatment Exp3 (in vitro)","neg","50_CSB335_6","SM",0.000687960865879411
-"Lipid treatment Exp3 (in vitro)","neg","57_CSB335_13","SM",0.228949984123137
-"Lipid treatment Exp3 (in vitro)","neg","64_CSB335_20","SM",-0.0381204756874816
-"Lipid treatment Exp3 (in vitro)","neg","71_CSB335_27","SM",-0.197881176471217
+"Lipid treatment Exp3 (in vitro)","neg","45_CSB335_1","VO",0.198545107863179
+"Lipid treatment Exp3 (in vitro)","neg","52_CSB335_8","VO",0.225044480595401
+"Lipid treatment Exp3 (in vitro)","neg","59_CSB335_15","VO",-0.284892656041398
+"Lipid treatment Exp3 (in vitro)","neg","66_CSB335_22","VO",-0.0775740797964506
+"Lipid treatment Exp3 (in vitro)","neg","46_CSB335_2","C16.Cer",0.0863181922689105
+"Lipid treatment Exp3 (in vitro)","neg","53_CSB335_9","C16.Cer",0.15502073568519
+"Lipid treatment Exp3 (in vitro)","neg","60_CSB335_16","C16.Cer",-0.080857039621681
+"Lipid treatment Exp3 (in vitro)","neg","67_CSB335_23","C16.Cer",0.117228740883845
+"Lipid treatment Exp3 (in vitro)","neg","47_CSB335_3","C18.Cer",0.163928108346873
+"Lipid treatment Exp3 (in vitro)","neg","54_CSB335_10","C18.Cer",0.0739758403939916
+"Lipid treatment Exp3 (in vitro)","neg","61_CSB335_17","C18.Cer",-0.123210125569806
+"Lipid treatment Exp3 (in vitro)","neg","68_CSB335_24","C18.Cer",0.00766887273977179
+"Lipid treatment Exp3 (in vitro)","neg","48_CSB335_4","C22.Cer",0.28095083298628
+"Lipid treatment Exp3 (in vitro)","neg","55_CSB335_11","C22.Cer",0.329651698249798
+"Lipid treatment Exp3 (in vitro)","neg","62_CSB335_18","C22.Cer",0.0956280169914638
+"Lipid treatment Exp3 (in vitro)","neg","69_CSB335_25","C22.Cer",0.0718422934729599
+"Lipid treatment Exp3 (in vitro)","neg","49_CSB335_5","C24.Cer",-0.198701176078605
+"Lipid treatment Exp3 (in vitro)","neg","56_CSB335_12","C24.Cer",-0.174548985236659
+"Lipid treatment Exp3 (in vitro)","neg","63_CSB335_19","C24.Cer",-0.245756271839545
+"Lipid treatment Exp3 (in vitro)","neg","70_CSB335_26","C24.Cer",-0.106483654940885
+"Lipid treatment Exp3 (in vitro)","neg","51_CSB335_7","LPS",-0.122361353199956
+"Lipid treatment Exp3 (in vitro)","neg","58_CSB335_14","LPS",-0.192095875682276
+"Lipid treatment Exp3 (in vitro)","neg","65_CSB335_21","LPS",-0.00628230444309086
+"Lipid treatment Exp3 (in vitro)","neg","72_CSB335_28","LPS",-0.18667056979782
+"Lipid treatment Exp3 (in vitro)","neg","50_CSB335_6","SM",0.000697064673938819
+"Lipid treatment Exp3 (in vitro)","neg","57_CSB335_13","SM",0.228945323464933
+"Lipid treatment Exp3 (in vitro)","neg","64_CSB335_20","SM",-0.0381290061475079
+"Lipid treatment Exp3 (in vitro)","neg","71_CSB335_27","SM",-0.197882210220849
 "Lipid treatment Exp3 (in vitro)","pos","45_CSB335_1","VO",0.301552219930045
 "Lipid treatment Exp3 (in vitro)","pos","52_CSB335_8","VO",0.172966243549224
 "Lipid treatment Exp3 (in vitro)","pos","59_CSB335_15","VO",-0.277182405032832

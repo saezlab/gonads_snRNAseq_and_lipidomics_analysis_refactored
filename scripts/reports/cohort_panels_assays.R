@@ -142,11 +142,12 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     rm(rna, fit)
   }
   if (csb334_table) {
-    targets <- c("Cers6", "Elovl3", "Elovl6", "Scd1", "Sgms1")
+    targets <- c("Cers6", "Elovl1", "Elovl6", "Scd1", "Sgms1")
     rna <- assay_csb_counts(paths[["csb334"]], "CSB334", c("Neg2", targets),
       if ("csb334-metadata" %in% names(paths)) paths[["csb334-metadata"]])
     if (csb334_table) {
-      fit <- assay_csb_fit(rna, "Neg2", targets)
+      # Elovl3 is held in the fit so that the kept gene set, and with it the TMM factors, stays as published.
+      fit <- assay_csb_fit(rna, "Neg2", c(targets, "Elovl3"))
       result$tables$TableS20a_csb334_knockdowns_limma_vs_Neg2 <- fit$table
       rm(fit)
     }

@@ -45,7 +45,7 @@
 "d_off_target_burden","2025-04-23 Sult3a1 target-specific genes",431,"9490 of 16351 significant at FDR<0.05; r with the shared component 0.744; interferon median log2FC 0.97"
 "d_off_target_burden","2025-04-23 Mtmr11 target-specific genes",173,"10256 of 16351 significant at FDR<0.05; r with the shared component 0.883; interferon median log2FC 0.98"
 "d_off_target_burden","CSB334 (2026-10) Cers6 target-specific genes",582,"7248 of 15631 significant at FDR<0.05; r with the shared component 0.726; interferon median log2FC 1.68"
-"d_off_target_burden","CSB334 (2026-10) Elovl3 target-specific genes",77,"4933 of 15631 significant at FDR<0.05; r with the shared component 0.813; interferon median log2FC 0.85"
+"d_off_target_burden","CSB334 (2026-10) Elovl1 target-specific genes",77,"4933 of 15631 significant at FDR<0.05; r with the shared component 0.813; interferon median log2FC 0.85"
 "d_off_target_burden","CSB334 (2026-10) Elovl6 target-specific genes",245,"6057 of 15631 significant at FDR<0.05; r with the shared component 0.728; interferon median log2FC 0.99"
 "d_off_target_burden","CSB334 (2026-10) Scd1 target-specific genes",330,"6339 of 15631 significant at FDR<0.05; r with the shared component 0.748; interferon median log2FC 0.69"
 "d_off_target_burden","CSB334 (2026-10) Sgms1 target-specific genes",48,"3700 of 15631 significant at FDR<0.05; r with the shared component 0.788; interferon median log2FC 0.40"

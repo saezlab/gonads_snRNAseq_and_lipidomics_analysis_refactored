@@ -1236,24 +1236,24 @@
 "Enzyme knockdown Exp2 (in vitro)","Cers6","IS_global vs pipeline","PS",-1.8950304917195,0.0925984760686003,-2.74715657636537,0.0183995158787909
 "Enzyme knockdown Exp2 (in vitro)","Cers6","IS_global vs pipeline","SM",1.97782564671995,0.0868629081250488,1.2358717757943,0.260199664084659
 "Enzyme knockdown Exp2 (in vitro)","Cers6","IS_global vs pipeline","TG",7.78631251169482,1.72673605266569e-13,10.2299639301099,2.41979961161113e-22
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","BMP",-1.53930770032074,0.248170872371451,-1.70441525285078,0.159576022045143
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","Cer",1.36191059115531,0.265461390945879,1.76570906136538,0.155576552232316
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","CL",2.24801483139823,0.0744596283567833,2.32728985077111,0.0518755795455325
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","DG",-1.24671461698524,0.294688945876631,-2.19189826486614,0.0644531490506942
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","DLCL",2.76867624851221,0.020684504358148,3.78230399391557,0.000746049581388753
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","FA",1.63912697640676,0.245758772951692,3.03466273774452,0.00743467789668723
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","HexCer",-0.809603431745261,0.470683143827702,-0.496287543213947,0.656274041343437
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","LPC",0.879640025707899,0.455150791441677,0.766649629724305,0.532192342782356
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","LPE",-1.35120392987771,0.265461390945879,-1.19435639288434,0.331829723665096
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","MLCL",1.03365823774786,0.387742348357301,1.17663933397488,0.331829723665096
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","PA",0.0393465871375449,0.968622908184239,0.0227985408297742,0.981816093809026
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","PC",1.45332783069903,0.263674883201043,0.949833945751559,0.440299368327004
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","PE",-6.54362240632801,1.8243156219628e-09,-5.6932295113896,3.04854596775438e-07
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","PG",-1.60329055971548,0.245758772951692,-1.33370019946658,0.298872175381095
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","PI",6.02933623655633,2.17108813430978e-08,5.36385622399218,9.35643261447166e-07
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","PS",0.623897587255797,0.56419949371341,0.624630701618275,0.598920657363539
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","SM",3.40469436574877,0.00311425540354862,3.18237540412779,0.00544142859737268
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_global vs pipeline","TG",-3.94119018993838,0.000524689140254919,-4.39520817425758,7.44272596190563e-05
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","BMP",-1.53930770032074,0.248170872371451,-1.70441525285078,0.159576022045143
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","Cer",1.36191059115531,0.265461390945879,1.76570906136538,0.155576552232316
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","CL",2.24801483139823,0.0744596283567833,2.32728985077111,0.0518755795455325
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","DG",-1.24671461698524,0.294688945876631,-2.19189826486614,0.0644531490506942
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","DLCL",2.76867624851221,0.020684504358148,3.78230399391557,0.000746049581388753
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","FA",1.63912697640676,0.245758772951692,3.03466273774452,0.00743467789668723
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","HexCer",-0.809603431745261,0.470683143827702,-0.496287543213947,0.656274041343437
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","LPC",0.879640025707899,0.455150791441677,0.766649629724305,0.532192342782356
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","LPE",-1.35120392987771,0.265461390945879,-1.19435639288434,0.331829723665096
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","MLCL",1.03365823774786,0.387742348357301,1.17663933397488,0.331829723665096
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","PA",0.0393465871375449,0.968622908184239,0.0227985408297742,0.981816093809026
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","PC",1.45332783069903,0.263674883201043,0.949833945751559,0.440299368327004
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","PE",-6.54362240632801,1.8243156219628e-09,-5.6932295113896,3.04854596775438e-07
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","PG",-1.60329055971548,0.245758772951692,-1.33370019946658,0.298872175381095
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","PI",6.02933623655633,2.17108813430978e-08,5.36385622399218,9.35643261447166e-07
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","PS",0.623897587255797,0.56419949371341,0.624630701618275,0.598920657363539
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","SM",3.40469436574877,0.00311425540354862,3.18237540412779,0.00544142859737268
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_global vs pipeline","TG",-3.94119018993838,0.000524689140254919,-4.39520817425758,7.44272596190563e-05
 "Enzyme knockdown Exp2 (in vitro)","Elovl6","IS_global vs pipeline","BMP",-1.48352420524264,0.226292756759068,-1.20114614306798,0.345022185095936
 "Enzyme knockdown Exp2 (in vitro)","Elovl6","IS_global vs pipeline","Cer",0.371695514170533,0.75198519270606,-0.155438033358088,0.876511327377465
 "Enzyme knockdown Exp2 (in vitro)","Elovl6","IS_global vs pipeline","CL",-1.31865440641596,0.259787984379909,-1.62713072155411,0.187315365962903
@@ -1326,24 +1326,24 @@
 "Enzyme knockdown Exp2 (in vitro)","Cers6","IS_pooled vs pipeline","PS",-1.8950304917195,0.0925984760686003,-2.12802872032013,0.0672191120857418
 "Enzyme knockdown Exp2 (in vitro)","Cers6","IS_pooled vs pipeline","SM",1.97782564671995,0.0868629081250488,1.35124507236423,0.235353323615495
 "Enzyme knockdown Exp2 (in vitro)","Cers6","IS_pooled vs pipeline","TG",7.78631251169482,1.72673605266569e-13,8.90709175949108,2.62157915315677e-17
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","BMP",-1.53930770032074,0.248170872371451,-1.5809076194769,0.205659467413636
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","Cer",1.36191059115531,0.265461390945879,1.27292931662555,0.281597926094875
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","CL",2.24801483139823,0.0744596283567833,2.26169725417642,0.0616042411681604
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","DG",-1.24671461698524,0.294688945876631,-1.74969890610735,0.181160312052101
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","DLCL",2.76867624851221,0.020684504358148,3.56423981188513,0.0017296491709276
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","FA",1.63912697640676,0.245758772951692,2.63279492776543,0.0258469925237837
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","HexCer",-0.809603431745261,0.470683143827702,-0.72569501904063,0.526744083303545
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","LPC",0.879640025707899,0.455150791441677,0.912287675072253,0.434237879538874
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","LPE",-1.35120392987771,0.265461390945879,-1.31213676204149,0.281597926094875
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","MLCL",1.03365823774786,0.387742348357301,0.956271556888932,0.434237879538874
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","PA",0.0393465871375449,0.968622908184239,-0.26451814077147,0.791442069423563
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","PC",1.45332783069903,0.263674883201043,1.33865906921728,0.281597926094875
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","PE",-6.54362240632801,1.8243156219628e-09,-5.8278950220704,1.41278097256508e-07
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","PG",-1.60329055971548,0.245758772951692,-1.58202456532677,0.205659467413636
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","PI",6.02933623655633,2.17108813430978e-08,5.00219267985213,6.14853637862186e-06
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","PS",0.623897587255797,0.56419949371341,0.466754689034336,0.678483411199954
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","SM",3.40469436574877,0.00311425540354862,3.16692420989991,0.00573553141369163
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_pooled vs pipeline","TG",-3.94119018993838,0.000524689140254919,-3.79620723455419,0.000941437742611838
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","BMP",-1.53930770032074,0.248170872371451,-1.5809076194769,0.205659467413636
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","Cer",1.36191059115531,0.265461390945879,1.27292931662555,0.281597926094875
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","CL",2.24801483139823,0.0744596283567833,2.26169725417642,0.0616042411681604
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","DG",-1.24671461698524,0.294688945876631,-1.74969890610735,0.181160312052101
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","DLCL",2.76867624851221,0.020684504358148,3.56423981188513,0.0017296491709276
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","FA",1.63912697640676,0.245758772951692,2.63279492776543,0.0258469925237837
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","HexCer",-0.809603431745261,0.470683143827702,-0.72569501904063,0.526744083303545
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","LPC",0.879640025707899,0.455150791441677,0.912287675072253,0.434237879538874
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","LPE",-1.35120392987771,0.265461390945879,-1.31213676204149,0.281597926094875
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","MLCL",1.03365823774786,0.387742348357301,0.956271556888932,0.434237879538874
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","PA",0.0393465871375449,0.968622908184239,-0.26451814077147,0.791442069423563
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","PC",1.45332783069903,0.263674883201043,1.33865906921728,0.281597926094875
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","PE",-6.54362240632801,1.8243156219628e-09,-5.8278950220704,1.41278097256508e-07
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","PG",-1.60329055971548,0.245758772951692,-1.58202456532677,0.205659467413636
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","PI",6.02933623655633,2.17108813430978e-08,5.00219267985213,6.14853637862186e-06
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","PS",0.623897587255797,0.56419949371341,0.466754689034336,0.678483411199954
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","SM",3.40469436574877,0.00311425540354862,3.16692420989991,0.00573553141369163
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_pooled vs pipeline","TG",-3.94119018993838,0.000524689140254919,-3.79620723455419,0.000941437742611838
 "Enzyme knockdown Exp2 (in vitro)","Elovl6","IS_pooled vs pipeline","BMP",-1.48352420524264,0.226292756759068,-1.63160299187518,0.185611872901908
 "Enzyme knockdown Exp2 (in vitro)","Elovl6","IS_pooled vs pipeline","Cer",0.371695514170533,0.75198519270606,0.0506112731557377,0.959646661378483
 "Enzyme knockdown Exp2 (in vitro)","Elovl6","IS_pooled vs pipeline","CL",-1.31865440641596,0.259787984379909,-1.49243028263008,0.20391233775286
@@ -1416,24 +1416,24 @@
 "Enzyme knockdown Exp2 (in vitro)","Cers6","IS_classmatched vs pipeline","PS",-1.8950304917195,0.0925984760686003,-2.02238836991298,0.0868711756848308
 "Enzyme knockdown Exp2 (in vitro)","Cers6","IS_classmatched vs pipeline","SM",1.97782564671995,0.0868629081250488,1.17949431349569,0.306665101733192
 "Enzyme knockdown Exp2 (in vitro)","Cers6","IS_classmatched vs pipeline","TG",7.78631251169482,1.72673605266569e-13,9.15546868651215,3.27847818675945e-18
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","BMP",-1.53930770032074,0.248170872371451,-1.92505091786048,0.110100327706666
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","Cer",1.36191059115531,0.265461390945879,1.41844429514471,0.234617910443253
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","CL",2.24801483139823,0.0744596283567833,1.92101141467418,0.110100327706666
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","DG",-1.24671461698524,0.294688945876631,-1.50577094573505,0.21678806784838
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","DLCL",2.76867624851221,0.020684504358148,3.67264126106864,0.00152645678772494
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","FA",1.63912697640676,0.245758772951692,2.69382132712685,0.0215911769471035
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","HexCer",-0.809603431745261,0.470683143827702,-0.708513870541562,0.53866366441063
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","LPC",0.879640025707899,0.455150791441677,0.877793003773147,0.456352188431539
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","LPE",-1.35120392987771,0.265461390945879,-1.32999771130063,0.254576108757748
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","MLCL",1.03365823774786,0.387742348357301,1.06119170687962,0.371431691366628
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","PA",0.0393465871375449,0.968622908184239,-0.169452276267698,0.865479500722351
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","PC",1.45332783069903,0.263674883201043,1.59958746567825,0.19808250239536
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","PE",-6.54362240632801,1.8243156219628e-09,-6.12689342850657,2.4216669212494e-08
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","PG",-1.60329055971548,0.245758772951692,-2.0630893468579,0.101299781273565
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","PI",6.02933623655633,2.17108813430978e-08,5.37493095936687,8.8162321419054e-07
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","PS",0.623897587255797,0.56419949371341,0.190508266509623,0.865479500722351
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","SM",3.40469436574877,0.00311425540354862,2.82879328294313,0.0171994219783039
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_classmatched vs pipeline","TG",-3.94119018993838,0.000524689140254919,-3.49870651101993,0.0022083508403307
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","BMP",-1.53930770032074,0.248170872371451,-1.92505091786048,0.110100327706666
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","Cer",1.36191059115531,0.265461390945879,1.41844429514471,0.234617910443253
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","CL",2.24801483139823,0.0744596283567833,1.92101141467418,0.110100327706666
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","DG",-1.24671461698524,0.294688945876631,-1.50577094573505,0.21678806784838
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","DLCL",2.76867624851221,0.020684504358148,3.67264126106864,0.00152645678772494
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","FA",1.63912697640676,0.245758772951692,2.69382132712685,0.0215911769471035
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","HexCer",-0.809603431745261,0.470683143827702,-0.708513870541562,0.53866366441063
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","LPC",0.879640025707899,0.455150791441677,0.877793003773147,0.456352188431539
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","LPE",-1.35120392987771,0.265461390945879,-1.32999771130063,0.254576108757748
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","MLCL",1.03365823774786,0.387742348357301,1.06119170687962,0.371431691366628
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","PA",0.0393465871375449,0.968622908184239,-0.169452276267698,0.865479500722351
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","PC",1.45332783069903,0.263674883201043,1.59958746567825,0.19808250239536
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","PE",-6.54362240632801,1.8243156219628e-09,-6.12689342850657,2.4216669212494e-08
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","PG",-1.60329055971548,0.245758772951692,-2.0630893468579,0.101299781273565
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","PI",6.02933623655633,2.17108813430978e-08,5.37493095936687,8.8162321419054e-07
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","PS",0.623897587255797,0.56419949371341,0.190508266509623,0.865479500722351
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","SM",3.40469436574877,0.00311425540354862,2.82879328294313,0.0171994219783039
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_classmatched vs pipeline","TG",-3.94119018993838,0.000524689140254919,-3.49870651101993,0.0022083508403307
 "Enzyme knockdown Exp2 (in vitro)","Elovl6","IS_classmatched vs pipeline","BMP",-1.48352420524264,0.226292756759068,-1.19234675448045,0.350165747543041
 "Enzyme knockdown Exp2 (in vitro)","Elovl6","IS_classmatched vs pipeline","Cer",0.371695514170533,0.75198519270606,-0.123043167615708,0.902100756879547
 "Enzyme knockdown Exp2 (in vitro)","Elovl6","IS_classmatched vs pipeline","CL",-1.31865440641596,0.259787984379909,-1.56951414500352,0.210391963790524
@@ -1506,24 +1506,24 @@
 "Enzyme knockdown Exp2 (in vitro)","Cers6","facility_BMIS vs pipeline","PS",-1.8950304917195,0.0925984760686003,-2.65796431209484,0.0240082206045097
 "Enzyme knockdown Exp2 (in vitro)","Cers6","facility_BMIS vs pipeline","SM",1.97782564671995,0.0868629081250488,1.24110208294177,0.257874959343369
 "Enzyme knockdown Exp2 (in vitro)","Cers6","facility_BMIS vs pipeline","TG",7.78631251169482,1.72673605266569e-13,9.57538113048994,8.79085636730623e-20
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","BMP",-1.53930770032074,0.248170872371451,-1.58224336253311,0.196671250881233
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","Cer",1.36191059115531,0.265461390945879,1.59974353069825,0.196671250881233
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","CL",2.24801483139823,0.0744596283567833,1.8786294937281,0.155886424792719
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","DG",-1.24671461698524,0.294688945876631,-1.6277811606171,0.196671250881233
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","DLCL",2.76867624851221,0.020684504358148,3.54437486988093,0.00186337596415175
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","FA",1.63912697640676,0.245758772951692,2.48635242395685,0.0392664941856087
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","HexCer",-0.809603431745261,0.470683143827702,-0.715370959251512,0.533888883269346
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","LPC",0.879640025707899,0.455150791441677,1.03510760540915,0.386872020375809
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","LPE",-1.35120392987771,0.265461390945879,-1.36852074149105,0.25724287936228
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","MLCL",1.03365823774786,0.387742348357301,0.96029723337542,0.404600445755976
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","PA",0.0393465871375449,0.968622908184239,-0.158295507185689,0.874259938139871
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","PC",1.45332783069903,0.263674883201043,1.21379102642804,0.311746513385398
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","PE",-6.54362240632801,1.8243156219628e-09,-5.98861538867603,5.52722526652602e-08
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","PG",-1.60329055971548,0.245758772951692,-1.5554804789322,0.196671250881233
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","PI",6.02933623655633,2.17108813430978e-08,5.15958585734491,2.74845760178262e-06
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","PS",0.623897587255797,0.56419949371341,0.588629023168133,0.588981016538925
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","SM",3.40469436574877,0.00311425540354862,3.07794241134042,0.0077341104868784
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","facility_BMIS vs pipeline","TG",-3.94119018993838,0.000524689140254919,-3.6669024674793,0.00156058480422261
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","BMP",-1.53930770032074,0.248170872371451,-1.58224336253311,0.196671250881233
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","Cer",1.36191059115531,0.265461390945879,1.59974353069825,0.196671250881233
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","CL",2.24801483139823,0.0744596283567833,1.8786294937281,0.155886424792719
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","DG",-1.24671461698524,0.294688945876631,-1.6277811606171,0.196671250881233
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","DLCL",2.76867624851221,0.020684504358148,3.54437486988093,0.00186337596415175
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","FA",1.63912697640676,0.245758772951692,2.48635242395685,0.0392664941856087
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","HexCer",-0.809603431745261,0.470683143827702,-0.715370959251512,0.533888883269346
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","LPC",0.879640025707899,0.455150791441677,1.03510760540915,0.386872020375809
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","LPE",-1.35120392987771,0.265461390945879,-1.36852074149105,0.25724287936228
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","MLCL",1.03365823774786,0.387742348357301,0.96029723337542,0.404600445755976
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","PA",0.0393465871375449,0.968622908184239,-0.158295507185689,0.874259938139871
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","PC",1.45332783069903,0.263674883201043,1.21379102642804,0.311746513385398
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","PE",-6.54362240632801,1.8243156219628e-09,-5.98861538867603,5.52722526652602e-08
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","PG",-1.60329055971548,0.245758772951692,-1.5554804789322,0.196671250881233
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","PI",6.02933623655633,2.17108813430978e-08,5.15958585734491,2.74845760178262e-06
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","PS",0.623897587255797,0.56419949371341,0.588629023168133,0.588981016538925
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","SM",3.40469436574877,0.00311425540354862,3.07794241134042,0.0077341104868784
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","facility_BMIS vs pipeline","TG",-3.94119018993838,0.000524689140254919,-3.6669024674793,0.00156058480422261
 "Enzyme knockdown Exp2 (in vitro)","Elovl6","facility_BMIS vs pipeline","BMP",-1.48352420524264,0.226292756759068,-1.24100600305538,0.322396910185456
 "Enzyme knockdown Exp2 (in vitro)","Elovl6","facility_BMIS vs pipeline","Cer",0.371695514170533,0.75198519270606,0.0336511300143678,0.973162911728757
 "Enzyme knockdown Exp2 (in vitro)","Elovl6","facility_BMIS vs pipeline","CL",-1.31865440641596,0.259787984379909,-1.3637913666898,0.28305627493359
@@ -1596,24 +1596,24 @@
 "Enzyme knockdown Exp2 (in vitro)","Cers6","IS_from_raw vs pipeline","PS",-1.8950304917195,0.0925984760686003,-2.77213196777533,0.0170567286444951
 "Enzyme knockdown Exp2 (in vitro)","Cers6","IS_from_raw vs pipeline","SM",1.97782564671995,0.0868629081250488,1.33868438677074,0.21721926405024
 "Enzyme knockdown Exp2 (in vitro)","Cers6","IS_from_raw vs pipeline","TG",7.78631251169482,1.72673605266569e-13,10.3254655912316,9.98358309541221e-23
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","BMP",-1.53930770032074,0.248170872371451,-1.80677346240155,0.128044798871274
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","Cer",1.36191059115531,0.265461390945879,1.83851776047269,0.128044798871274
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","CL",2.24801483139823,0.0744596283567833,2.39291138612809,0.0435140643857402
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","DG",-1.24671461698524,0.294688945876631,-2.2589247557646,0.054292218287544
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","DLCL",2.76867624851221,0.020684504358148,3.68402219672245,0.00109562933442707
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","FA",1.63912697640676,0.245758772951692,3.08773228611566,0.00748646917491131
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","HexCer",-0.809603431745261,0.470683143827702,-0.519339681337611,0.63916231748752
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","LPC",0.879640025707899,0.455150791441677,0.754704266394965,0.527134498909871
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","LPE",-1.35120392987771,0.265461390945879,-1.16403169267007,0.338848363563576
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","MLCL",1.03365823774786,0.387742348357301,1.18632341128808,0.338848363563576
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","PA",0.0393465871375449,0.968622908184239,0.0804467170232419,0.935900098807827
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","PC",1.45332783069903,0.263674883201043,1.03364515327171,0.387750211371525
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","PE",-6.54362240632801,1.8243156219628e-09,-5.69410595113202,3.0334789035534e-07
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","PG",-1.60329055971548,0.245758772951692,-1.24933944615281,0.338848363563576
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","PI",6.02933623655633,2.17108813430978e-08,5.38442416523317,8.3773527861047e-07
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","PS",0.623897587255797,0.56419949371341,0.725128884805698,0.527134498909871
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","SM",3.40469436574877,0.00311425540354862,2.90862655832403,0.0111621303476763
-"Enzyme knockdown Exp2 (in vitro)","Elovl3","IS_from_raw vs pipeline","TG",-3.94119018993838,0.000524689140254919,-4.44736194607404,5.87703377482305e-05
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","BMP",-1.53930770032074,0.248170872371451,-1.80677346240155,0.128044798871274
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","Cer",1.36191059115531,0.265461390945879,1.83851776047269,0.128044798871274
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","CL",2.24801483139823,0.0744596283567833,2.39291138612809,0.0435140643857402
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","DG",-1.24671461698524,0.294688945876631,-2.2589247557646,0.054292218287544
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","DLCL",2.76867624851221,0.020684504358148,3.68402219672245,0.00109562933442707
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","FA",1.63912697640676,0.245758772951692,3.08773228611566,0.00748646917491131
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","HexCer",-0.809603431745261,0.470683143827702,-0.519339681337611,0.63916231748752
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","LPC",0.879640025707899,0.455150791441677,0.754704266394965,0.527134498909871
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","LPE",-1.35120392987771,0.265461390945879,-1.16403169267007,0.338848363563576
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","MLCL",1.03365823774786,0.387742348357301,1.18632341128808,0.338848363563576
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","PA",0.0393465871375449,0.968622908184239,0.0804467170232419,0.935900098807827
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","PC",1.45332783069903,0.263674883201043,1.03364515327171,0.387750211371525
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","PE",-6.54362240632801,1.8243156219628e-09,-5.69410595113202,3.0334789035534e-07
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","PG",-1.60329055971548,0.245758772951692,-1.24933944615281,0.338848363563576
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","PI",6.02933623655633,2.17108813430978e-08,5.38442416523317,8.3773527861047e-07
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","PS",0.623897587255797,0.56419949371341,0.725128884805698,0.527134498909871
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","SM",3.40469436574877,0.00311425540354862,2.90862655832403,0.0111621303476763
+"Enzyme knockdown Exp2 (in vitro)","Elovl1","IS_from_raw vs pipeline","TG",-3.94119018993838,0.000524689140254919,-4.44736194607404,5.87703377482305e-05
 "Enzyme knockdown Exp2 (in vitro)","Elovl6","IS_from_raw vs pipeline","BMP",-1.48352420524264,0.226292756759068,-1.28616710997744,0.298079987999722
 "Enzyme knockdown Exp2 (in vitro)","Elovl6","IS_from_raw vs pipeline","Cer",0.371695514170533,0.75198519270606,-0.199537774665321,0.891410589450724
 "Enzyme knockdown Exp2 (in vitro)","Elovl6","IS_from_raw vs pipeline","CL",-1.31865440641596,0.259787984379909,-1.64264793551614,0.181457686497565
@@ -1676,14 +1676,14 @@
 "Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Cers6","IS_classmatched vs pipeline","PI",0.959454823452475,0.386033159050333,-1.96663205393131,0.0796178273069717
 "Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Cers6","IS_classmatched vs pipeline","PS",-3.66150275790073,0.000737580563155762,-3.95595439822938,0.000231716365449881
 "Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Cers6","IS_classmatched vs pipeline","TG",7.57455285988183,1.34204381093538e-12,8.45308362112594,2.33537333698828e-15
-"Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl3","IS_classmatched vs pipeline","DG",-1.23067377872393,0.292007458652391,-1.35489495669901,0.275490230665848
-"Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl3","IS_classmatched vs pipeline","LPC",0.979980795382006,0.374348383115359,0.955593582777877,0.388257224723234
-"Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl3","IS_classmatched vs pipeline","LPE",-1.38107390696705,0.268566469710693,-1.26451056864057,0.275490230665848
-"Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl3","IS_classmatched vs pipeline","PC",1.74504993206743,0.211346047102036,1.8821949362286,0.120744089815107
-"Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl3","IS_classmatched vs pipeline","PG",-1.62079257680818,0.211346047102036,-1.94235500505948,0.120744089815107
-"Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl3","IS_classmatched vs pipeline","PI",6.61104394931627,7.63459145611177e-10,5.57208723156441,3.24753350719197e-07
-"Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl3","IS_classmatched vs pipeline","PS",0.727829483345449,0.467048101158291,0.297203796023512,0.76643052963741
-"Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl3","IS_classmatched vs pipeline","TG",-4.3556225405307,6.40492488403515e-05,-3.49312750653089,0.00207364499513
+"Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl1","IS_classmatched vs pipeline","DG",-1.23067377872393,0.292007458652391,-1.35489495669901,0.275490230665848
+"Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl1","IS_classmatched vs pipeline","LPC",0.979980795382006,0.374348383115359,0.955593582777877,0.388257224723234
+"Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl1","IS_classmatched vs pipeline","LPE",-1.38107390696705,0.268566469710693,-1.26451056864057,0.275490230665848
+"Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl1","IS_classmatched vs pipeline","PC",1.74504993206743,0.211346047102036,1.8821949362286,0.120744089815107
+"Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl1","IS_classmatched vs pipeline","PG",-1.62079257680818,0.211346047102036,-1.94235500505948,0.120744089815107
+"Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl1","IS_classmatched vs pipeline","PI",6.61104394931627,7.63459145611177e-10,5.57208723156441,3.24753350719197e-07
+"Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl1","IS_classmatched vs pipeline","PS",0.727829483345449,0.467048101158291,0.297203796023512,0.76643052963741
+"Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl1","IS_classmatched vs pipeline","TG",-4.3556225405307,6.40492488403515e-05,-3.49312750653089,0.00207364499513
 "Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl6","IS_classmatched vs pipeline","DG",1.01474170549359,0.310704531873796,2.02235407581064,0.0698482637830583
 "Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl6","IS_classmatched vs pipeline","LPC",-3.55671984398562,0.000820202791885915,-3.4455428471027,0.00164362416967597
 "Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Elovl6","IS_classmatched vs pipeline","LPE",-4.14260310059868,0.000106989430463811,-4.34429561474352,0.000134641912602146
@@ -1708,501 +1708,501 @@
 "Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Sgms1","IS_classmatched vs pipeline","PI",7.06548058166756,4.16945440218805e-11,6.09339998813581,8.65678855816441e-09
 "Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Sgms1","IS_classmatched vs pipeline","PS",0.298038102107146,0.765794049425306,-0.0159405299270399,0.987287997345874
 "Enzyme knockdown Exp2 (in vitro) [class-matched lipids only]","Sgms1","IS_classmatched vs pipeline","TG",-6.69518367359184,2.25431389275703e-10,-7.27400968041924,1.04366610472526e-11
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","BMP",0.822988823162945,0.513437354544387,1.13303039633118,0.351173854113414
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","Cer",3.80244361801988,0.000768658794479217,3.40611749273959,0.0034524321243973
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","CL",-5.21433655348314,3.4931278292364e-06,-5.15688994477321,4.70868187005602e-06
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","DG",-0.0145794062709247,0.988371219970647,0.531165338951509,0.687052852587041
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","FA",-1.93557644822809,0.114123651969517,-3.01682380557252,0.00987026133185739
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","HexCer",-1.25240728966172,0.31615948568139,-1.41251629626822,0.237257228108481
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","LPC",2.50612802780738,0.0371872580493846,2.66564401227488,0.0234987808659007
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","PA",-1.37102216536686,0.284562167381188,-1.6436942103704,0.18865636264275
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","PC",-3.06463696792037,0.00843597803823843,-2.22878307480939,0.0652360754617842
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","PE",-0.863803500838308,0.513437354544387,-0.781209433059627,0.543626609067476
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","PG",-1.48109347603444,0.260549635370914,-1.80077422831295,0.154500160314084
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","PI",-0.513189020992479,0.701486743383757,-0.45992362277817,0.689043509617377
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","PS",-0.15440863488093,0.93999101545927,-0.400292792442421,0.689043509617377
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","SM",2.23381529891283,0.0643998461264575,1.47734720281601,0.233267588155362
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","TG",3.89073721598167,0.000768658794479217,4.08989635658044,0.000355080538984257
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","BMP",1.25452699975548,0.393754508655033,0.975901922507676,0.548993975125704
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","Cer",4.014956778991,0.000972313162875908,4.48465596789958,0.000124904855650128
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","CL",-2.6042007649662,0.0468645688829537,-2.00685809247361,0.169078037764905
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","DG",-1.03551317488829,0.418655319551592,-0.860645783611421,0.584521207605627
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","FA",-3.17468680863462,0.0116633376087111,-3.8807499970329,0.000842704186922295
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","HexCer",-0.234307126798682,0.81480412965493,0.248757118462643,0.910194968423941
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","LPC",1.02213469557916,0.418655319551592,0.618640382820526,0.670403022724502
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","PA",-0.459002057242005,0.69252046343907,-0.189795904177363,0.910194968423941
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","PC",-1.83750392610962,0.151529593274713,-1.34629756139059,0.370384250581008
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","PE",2.01085073424781,0.133989039387932,2.16608639936705,0.152938043068643
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","PG",0.818083679875164,0.477165408339707,1.34728748087536,0.370384250581008
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","PI",-2.10310410608119,0.133989039387932,-1.48342129706207,0.370384250581008
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","PS",-0.951657364948374,0.426933524292485,-0.672186935790608,0.670403022724502
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","SM",1.80962802052048,0.151529593274713,1.28962662215937,0.370384250581008
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","TG",1.13054688793732,0.418655319551592,0.0281950626022739,0.977513328421545
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","BMP",-2.4565186038581,0.035580206328186,-2.25564134971353,0.0521824435277058
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","Cer",5.32556650511691,4.8583530243592e-07,5.7072563463255,1.19690452450926e-07
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","CL",-1.99353340867974,0.0872414689201721,-1.55526771139391,0.193666472991189
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","DG",1.71445974364972,0.118385848387982,0.962710488330507,0.387660239274014
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","FA",2.02120567974884,0.0872414689201721,3.30104112522935,0.00295014547993735
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","HexCer",-1.73182346310273,0.118385848387982,-1.46969451643409,0.193666472991189
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","LPC",1.34678248771084,0.223020738094174,1.48542012658836,0.193666472991189
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","PA",-1.75445098962909,0.118385848387982,-1.69397098740844,0.16995865874291
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","PC",0.085279901637382,0.932059361469339,0.151924922404059,0.8792829383479
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","PE",-7.43244504951443,3.96921025951959e-12,-6.1341517075984,1.98286750838472e-08
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","PG",-5.39870522122397,4.37942423763491e-07,-5.53879859604675,2.042320881013e-07
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","PI",1.26195860440632,0.239211815580592,0.975283893952013,0.387660239274014
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","PS",-0.323101150410861,0.800035422120232,-0.313774537323951,0.80761161616625
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","SM",-4.14580617409829,0.000111986105506625,-3.25490806612559,0.00295014547993735
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","TG",6.02025691493244,1.95662169530411e-08,4.08054988524516,0.000184686049604664
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","BMP",0.310470849607577,0.945350734650423,0.936056317417125,0.582525797180371
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","Cer",-2.94147886415715,0.00839249746202557,-3.19511854465099,0.00362587543418912
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","CL",-1.3866050699703,0.276555316932873,-1.92745443133851,0.116277355773591
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","DG",0.766072694524214,0.605250096447582,1.84973164390268,0.121324238254962
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","FA",-5.31211445887952,5.21840360469181e-07,-11.1671483645136,6.64390699800341e-26
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","HexCer",-3.52777392260462,0.00132598579273048,-3.22408700800446,0.00362587543418912
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","LPC",-0.149022549750974,0.997124299428176,-0.440207362114797,0.804802079138416
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","PA",-0.00360524584235602,0.997124299428176,0.2248974724424,0.822114192236326
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","PC",-2.49732222463061,0.0272260548661335,-0.317229965460666,0.804802079138416
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","PE",5.96010528371365,1.85953493947774e-08,5.38119277374011,4.81181673037483e-07
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","PG",0.081620273745779,0.997124299428176,-0.330067197355237,0.804802079138416
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","PI",-1.19336797919692,0.349597582970684,-0.450107256138105,0.804802079138416
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","PS",-1.87736336821522,0.114032916797483,-0.82918678335661,0.61085438952514
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","SM",-6.14430127912585,9.32654668990723e-09,-3.82634330089118,0.000524196871017801
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","TG",7.74813145843009,4.06529615632794e-13,6.98385846823283,4.40490859209809e-11
-"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","BMP",0.0747507056076524,0.940431010232466,-0.0021478112796127,0.998286810099315
-"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","Cer",-2.87797198038676,0.00879595223443741,-1.96854584257019,0.105721010309676
-"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","CL",-3.58737866299332,0.00106049785470455,-3.17723920994397,0.00462495986772713
-"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","DG",-3.15158494158483,0.00420486939586914,-3.08760341082154,0.00521160898698059
-"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","FA",-5.56668110917501,1.75107294622297e-07,-8.49043632826823,1.40668954792723e-15
-"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","HexCer",0.436771591086906,0.777309870580343,1.4811480429557,0.231575449813439
-"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","LPC",0.162894843948286,0.932829362971752,-0.649899453809364,0.552788944855924
-"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","PA",-5.78943321382586,7.5005215652068e-08,-3.55655777714662,0.00148855711678415
-"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","PC",-2.72409271882496,0.0123429105144568,-1.57247981340919,0.217910701730727
-"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","PE",3.59350810851539,0.00106049785470455,4.52983851388723,3.38235702241816e-05
-"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","PG",0.421267335553267,0.777309870580343,1.37583774085019,0.253862510556462
-"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","PI",-2.38906158935031,0.0256696285309403,-0.961742202031214,0.420572752886546
-"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","PS",-2.390544206684,0.0256696285309403,-1.15199166647815,0.340438646580711
-"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","SM",0.464245581754729,0.777309870580343,0.836028942330988,0.465436575325119
-"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","TG",10.5751176797494,1.95173497290595e-23,7.23642907662493,7.84642523538652e-12
-"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","BMP",0.528807744006097,0.894120262707532,0.779584214304446,0.795801271039014
-"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","Cer",3.09326217490941,0.0153430864826539,3.08829697363087,0.0155987978918128
-"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","CL",-2.05402412341246,0.151068593086079,-2.54195347692224,0.0560179449282708
-"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","DG",-2.22137086053321,0.132969838790019,-1.42981717886525,0.459433314671523
-"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","FA",-0.236231419515533,0.894120262707532,-1.08792318661491,0.692359221339106
-"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","HexCer",-0.208983457798917,0.894120262707532,-0.548365921224463,0.795801271039014
-"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","LPC",-0.026224650562212,0.979084435335103,-0.0809542546383736,0.935497778224489
-"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","PA",-0.24191059250134,0.894120262707532,-0.55568382776027,0.795801271039014
-"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","PC",-1.93778973054542,0.158959612885861,-1.53041505956301,0.459433314671523
-"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","PE",0.999318518299681,0.768420811454465,0.648814836317382,0.795801271039014
-"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","PG",0.261170640959514,0.894120262707532,-0.12244084519575,0.935497778224489
-"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","PI",-0.260639751789474,0.894120262707532,-0.387586772825394,0.873026089890413
-"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","PS",-0.539144795865026,0.894120262707532,-0.647985845080466,0.795801271039014
-"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","SM",4.93960908130431,1.41913885581172e-05,3.87357927158861,0.00173489085113152
-"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","TG",-0.918550964459736,0.768420811454465,-0.231233758407917,0.935497778224489
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","BMP",0.822988823162945,0.513437354544387,1.01184991698446,0.389879540432487
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","Cer",3.80244361801988,0.000768658794479217,3.67387215242269,0.0012708430759687
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","CL",-5.21433655348314,3.4931278292364e-06,-4.91448881176182,1.60787932359194e-05
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","DG",-0.0145794062709247,0.988371219970647,-0.0653538401949883,0.947907956308712
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","FA",-1.93557644822809,0.114123651969517,-1.66334123770702,0.207043486947855
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","HexCer",-1.25240728966172,0.31615948568139,-1.42455398656557,0.257767813560237
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","LPC",2.50612802780738,0.0371872580493846,2.86460758700966,0.0128407595142637
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","PA",-1.37102216536686,0.284562167381188,-1.77162000165223,0.192058009797233
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","PC",-3.06463696792037,0.00843597803823843,-3.25535007821684,0.00441842339528456
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","PE",-0.863803500838308,0.513437354544387,-1.01504698439665,0.389879540432487
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","PG",-1.48109347603444,0.260549635370914,-1.47265588579959,0.257767813560237
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","PI",-0.513189020992479,0.701486743383757,-0.680458251497695,0.572773186456721
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","PS",-0.15440863488093,0.93999101545927,-0.591700196151104,0.593798473371635
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","SM",2.23381529891283,0.0643998461264575,1.32803551807795,0.27679520624873
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","TG",3.89073721598167,0.000768658794479217,4.55437462068434,4.52873303464297e-05
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","BMP",1.25452699975548,0.393754508655033,1.30228150101956,0.362212734811171
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","Cer",4.014956778991,0.000972313162875908,3.94879550426305,0.000638888865155921
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","CL",-2.6042007649662,0.0468645688829537,-2.39690950479695,0.083767225966828
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","DG",-1.03551317488829,0.418655319551592,-0.590690070279176,0.640255760200647
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","FA",-3.17468680863462,0.0116633376087111,-4.31066965871681,0.00027333049392176
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","HexCer",-0.234307126798682,0.81480412965493,-0.011544295345258,0.99079195374668
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","LPC",1.02213469557916,0.418655319551592,0.75717110767507,0.561451839529115
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","PA",-0.459002057242005,0.69252046343907,-0.39388023028873,0.74332528879852
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","PC",-1.83750392610962,0.151529593274713,-1.3248399638882,0.362212734811171
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","PE",2.01085073424781,0.133989039387932,2.02099595215232,0.16349860318565
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","PG",0.818083679875164,0.477165408339707,0.953895576605958,0.539249774812748
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","PI",-2.10310410608119,0.133989039387932,-1.79378810117242,0.219628752587956
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","PS",-0.951657364948374,0.426933524292485,-0.850215060152853,0.539249774812748
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","SM",1.80962802052048,0.151529593274713,1.42868372336005,0.362212734811171
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","TG",1.13054688793732,0.418655319551592,0.870663920256024,0.539249774812748
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","BMP",-2.4565186038581,0.035580206328186,-2.55234517001694,0.0233087688657342
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","Cer",5.32556650511691,4.8583530243592e-07,5.09221186158329,1.64189337659353e-06
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","CL",-1.99353340867974,0.0872414689201721,-1.71186740278605,0.130939979716148
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","DG",1.71445974364972,0.118385848387982,1.0998119108386,0.339664774075577
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","FA",2.02120567974884,0.0872414689201721,3.25626363671926,0.00293627355208817
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","HexCer",-1.73182346310273,0.118385848387982,-1.80038995906683,0.120267903868998
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","LPC",1.34678248771084,0.223020738094174,1.58774479439474,0.153713913253926
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","PA",-1.75445098962909,0.118385848387982,-2.03564104703567,0.0789420327916254
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","PC",0.085279901637382,0.932059361469339,-0.174583638720313,0.861449227696298
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","PE",-7.43244504951443,3.96921025951959e-12,-6.7371669311928,4.51690842977026e-10
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","PG",-5.39870522122397,4.37942423763491e-07,-5.55853243765938,1.83173479600499e-07
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","PI",1.26195860440632,0.239211815580592,0.651022120907846,0.594475093304271
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","PS",-0.323101150410861,0.800035422120232,-0.573675355567713,0.606795383085811
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","SM",-4.14580617409829,0.000111986105506625,-3.91824833874777,0.000289528491789074
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","TG",6.02025691493244,1.95662169530411e-08,5.86341920125246,4.89999094705894e-08
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","BMP",0.310470849607577,0.945350734650423,0.594962629990686,0.665528713165348
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","Cer",-2.94147886415715,0.00839249746202557,-2.49072392305632,0.0323551558495965
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","CL",-1.3866050699703,0.276555316932873,-1.5180678697272,0.277235797358752
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","DG",0.766072694524214,0.605250096447582,1.23589370986505,0.40658714126725
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","FA",-5.31211445887952,5.21840360469181e-07,-9.73230013605728,4.25169718223493e-20
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","HexCer",-3.52777392260462,0.00132598579273048,-2.81421155419402,0.0150148544708691
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","LPC",-0.149022549750974,0.997124299428176,-0.592960967997624,0.665528713165348
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","PA",-0.00360524584235602,0.997124299428176,0.558297098129424,0.665528713165348
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","PC",-2.49732222463061,0.0272260548661335,-0.592729668024895,0.665528713165348
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","PE",5.96010528371365,1.85953493947774e-08,6.15408074433154,8.79245126413407e-09
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","PG",0.081620273745779,0.997124299428176,0.256095616405739,0.854935966694467
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","PI",-1.19336797919692,0.349597582970684,-0.0394396641717954,0.968549307242089
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","PS",-1.87736336821522,0.114032916797483,-0.754356284373817,0.665528713165348
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","SM",-6.14430127912585,9.32654668990723e-09,-3.88260917255192,0.000418199585941218
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","TG",7.74813145843009,4.06529615632794e-13,5.36656505966697,5.20446675902717e-07
-"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","BMP",0.0747507056076524,0.940431010232466,0.442549250923187,0.658206685358284
-"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","Cer",-2.87797198038676,0.00879595223443741,-2.81786277873642,0.0123723279220684
-"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","CL",-3.58737866299332,0.00106049785470455,-3.52090946131512,0.00136026744787889
-"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","DG",-3.15158494158483,0.00420486939586914,-2.30038790920868,0.04644118856551
-"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","FA",-5.56668110917501,1.75107294622297e-07,-8.654597173783,1.89722093899552e-16
-"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","HexCer",0.436771591086906,0.777309870580343,0.709304654806115,0.597917396745451
-"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","LPC",0.162894843948286,0.932829362971752,-0.492535538952675,0.658206685358284
-"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","PA",-5.78943321382586,7.5005215652068e-08,-3.98442792988723,0.000367828223903643
-"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","PC",-2.72409271882496,0.0123429105144568,-1.25385663813689,0.350409803978316
-"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","PE",3.59350810851539,0.00106049785470455,3.61747097031022,0.0011827869270565
-"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","PG",0.421267335553267,0.777309870580343,0.470534789236671,0.658206685358284
-"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","PI",-2.38906158935031,0.0256696285309403,-1.09124862230255,0.413218547281259
-"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","PS",-2.390544206684,0.0256696285309403,-1.6013421616637,0.205650545407842
-"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","SM",0.464245581754729,0.777309870580343,0.792354345812848,0.584154113576795
-"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","TG",10.5751176797494,1.95173497290595e-23,8.66087306725455,1.89722093899552e-16
-"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","BMP",0.528807744006097,0.894120262707532,0.581181238945668,0.897780777832563
-"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","Cer",3.09326217490941,0.0153430864826539,3.335885162948,0.00665933563866478
-"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","CL",-2.05402412341246,0.151068593086079,-2.20645859754041,0.120805597885738
-"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","DG",-2.22137086053321,0.132969838790019,-2.14533189426014,0.120805597885738
-"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","FA",-0.236231419515533,0.894120262707532,-0.493281884688085,0.897780777832563
-"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","HexCer",-0.208983457798917,0.894120262707532,-0.162517665726638,0.897780777832563
-"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","LPC",-0.026224650562212,0.979084435335103,-0.130314444455082,0.897780777832563
-"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","PA",-0.24191059250134,0.894120262707532,-0.240024440809427,0.897780777832563
-"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","PC",-1.93778973054542,0.158959612885861,-1.72290108934113,0.255832630110452
-"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","PE",0.999318518299681,0.768420811454465,1.06703365929138,0.613426677974807
-"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","PG",0.261170640959514,0.894120262707532,0.326461692249562,0.897780777832563
-"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","PI",-0.260639751789474,0.894120262707532,-0.128504471552408,0.897780777832563
-"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","PS",-0.539144795865026,0.894120262707532,-0.431520285013045,0.897780777832563
-"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","SM",4.93960908130431,1.41913885581172e-05,4.2691690962996,0.000328156453176069
-"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","TG",-0.918550964459736,0.768420811454465,-1.26185107336383,0.518388964061514
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","BMP",0.822988823162945,0.513437354544387,1.16712852036634,0.332035174431415
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","Cer",3.80244361801988,0.000768658794479217,4.01097251495811,0.000329517316235984
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","CL",-5.21433655348314,3.4931278292364e-06,-4.81368838564909,2.63890544457964e-05
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","DG",-0.0145794062709247,0.988371219970647,0.688253117218771,0.590441003887952
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","FA",-1.93557644822809,0.114123651969517,-2.68210358854594,0.0279785790913203
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","HexCer",-1.25240728966172,0.31615948568139,-1.31985822400781,0.280867429760009
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","LPC",2.50612802780738,0.0371872580493846,2.50030195290861,0.0320936475121221
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","PA",-1.37102216536686,0.284562167381188,-1.58769691027054,0.211376943802924
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","PC",-3.06463696792037,0.00843597803823843,-2.49362817144655,0.0320936475121221
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","PE",-0.863803500838308,0.513437354544387,-0.623338084282803,0.590441003887952
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","PG",-1.48109347603444,0.260549635370914,-1.74935027224197,0.172711607068462
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","PI",-0.513189020992479,0.701486743383757,-0.596387723735498,0.590441003887952
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","PS",-0.15440863488093,0.93999101545927,-1.41137824217852,0.264177504344742
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","SM",2.23381529891283,0.0643998461264575,-0.373517711895936,0.708858203630053
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","TG",3.89073721598167,0.000768658794479217,4.39227147557887,9.49734557891031e-05
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","BMP",1.25452699975548,0.393754508655033,0.905973502708154,0.547817775994485
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","Cer",4.014956778991,0.000972313162875908,4.14636891703178,0.000558584670528113
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","CL",-2.6042007649662,0.0468645688829537,-2.04591149533288,0.180561421452272
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","DG",-1.03551317488829,0.418655319551592,-0.954988563119003,0.547817775994485
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","FA",-3.17468680863462,0.0116633376087111,-3.8104790214734,0.00111677049878237
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","HexCer",-0.234307126798682,0.81480412965493,0.194687694212269,0.845684917654434
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","LPC",1.02213469557916,0.418655319551592,1.18619102567286,0.547817775994485
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","PA",-0.459002057242005,0.69252046343907,-0.244112091407599,0.845684917654434
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","PC",-1.83750392610962,0.151529593274713,-0.304172965606314,0.845684917654434
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","PE",2.01085073424781,0.133989039387932,1.97895769606307,0.180561421452272
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","PG",0.818083679875164,0.477165408339707,0.74519550792868,0.622314189715998
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","PI",-2.10310410608119,0.133989039387932,-1.42924231134077,0.459928488552447
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","PS",-0.951657364948374,0.426933524292485,-0.989545727610164,0.547817775994485
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","SM",1.80962802052048,0.151529593274713,0.973426839272266,0.547817775994485
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","TG",1.13054688793732,0.418655319551592,-0.210153501983245,0.845684917654434
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","BMP",-2.4565186038581,0.035580206328186,-2.10450666840522,0.0763571433632965
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","Cer",5.32556650511691,4.8583530243592e-07,5.55758120372537,1.84138290991748e-07
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","CL",-1.99353340867974,0.0872414689201721,-1.33504393375016,0.273340052798439
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","DG",1.71445974364972,0.118385848387982,1.07312411689075,0.303778076920173
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","FA",2.02120567974884,0.0872414689201721,3.34371165607291,0.00215890936325061
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","HexCer",-1.73182346310273,0.118385848387982,-1.39552386399307,0.272049677977716
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","LPC",1.34678248771084,0.223020738094174,1.25047543154406,0.276882647689176
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","PA",-1.75445098962909,0.118385848387982,-1.62002497735163,0.198010109321802
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","PC",0.085279901637382,0.932059361469339,-0.148047578832746,0.882341047798501
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","PE",-7.43244504951443,3.96921025951959e-12,-5.79438300662128,7.29097094983195e-08
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","PG",-5.39870522122397,4.37942423763491e-07,-6.0317282085301,3.65609846542178e-08
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","PI",1.26195860440632,0.239211815580592,1.13054798095987,0.298350917584629
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","PS",-0.323101150410861,0.800035422120232,-1.22344901766497,0.276882647689176
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","SM",-4.14580617409829,0.000111986105506625,-3.54703203314711,0.00123407261981748
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","TG",6.02025691493244,1.95662169530411e-08,4.33241755986102,6.2052097227086e-05
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","BMP",0.310470849607577,0.945350734650423,1.2279411306234,0.274769904721196
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","Cer",-2.94147886415715,0.00839249746202557,-4.24193960837031,7.39331881066204e-05
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","CL",-1.3866050699703,0.276555316932873,-1.36251242082822,0.260106723206767
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","DG",0.766072694524214,0.605250096447582,2.43905176534978,0.032000718949269
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","FA",-5.31211445887952,5.21840360469181e-07,-10.0641495003235,2.18494070613113e-21
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","HexCer",-3.52777392260462,0.00132598579273048,-2.76275854882041,0.0146446074231685
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","LPC",-0.149022549750974,0.997124299428176,-1.57980226507596,0.190886300404794
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","PA",-0.00360524584235602,0.997124299428176,0.496465709154814,0.715034833145795
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","PC",-2.49732222463061,0.0272260548661335,-1.71620227157378,0.162181543366133
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","PE",5.96010528371365,1.85953493947774e-08,6.05006197121968,8.1974459749229e-09
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","PG",0.081620273745779,0.997124299428176,-0.354078319774339,0.775039065705378
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","PI",-1.19336797919692,0.349597582970684,-0.268878404617193,0.788089834900877
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","PS",-1.87736336821522,0.114032916797483,-1.25541910359966,0.274769904721196
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","SM",-6.14430127912585,9.32654668990723e-09,-6.09671338486626,8.1974459749229e-09
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","TG",7.74813145843009,4.06529615632794e-13,8.1504702890399,9.93701429255274e-15
-"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","BMP",0.0747507056076524,0.940431010232466,-0.1328057704788,0.894379064307995
-"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","Cer",-2.87797198038676,0.00879595223443741,-2.59604427718534,0.0205639187514122
-"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","CL",-3.58737866299332,0.00106049785470455,-3.44698931927287,0.00170149265671254
-"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","DG",-3.15158494158483,0.00420486939586914,-3.41010917665845,0.00170149265671254
-"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","FA",-5.56668110917501,1.75107294622297e-07,-8.65702565664017,3.7210321617586e-16
-"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","HexCer",0.436771591086906,0.777309870580343,1.42484295037814,0.289832149750521
-"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","LPC",0.162894843948286,0.932829362971752,-0.325597914618094,0.798011098537432
-"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","PA",-5.78943321382586,7.5005215652068e-08,-3.668242207986,0.000974018898343179
-"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","PC",-2.72409271882496,0.0123429105144568,1.10567814000177,0.367070571446459
-"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","PE",3.59350810851539,0.00106049785470455,4.25447031060313,0.000116659216552392
-"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","PG",0.421267335553267,0.777309870580343,1.34594596695811,0.297810214142398
-"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","PI",-2.38906158935031,0.0256696285309403,-0.374571745482682,0.798011098537432
-"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","PS",-2.390544206684,0.0256696285309403,-1.22092067070052,0.333692283964807
-"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","SM",0.464245581754729,0.777309870580343,-0.515439526618355,0.757978348502087
-"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","TG",10.5751176797494,1.95173497290595e-23,6.25458003440271,4.77393261295481e-09
-"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","BMP",0.528807744006097,0.894120262707532,0.763293777901018,0.780536636841181
-"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","Cer",3.09326217490941,0.0153430864826539,2.96359682617215,0.0234545033911595
-"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","CL",-2.05402412341246,0.151068593086079,-2.34952249234661,0.0951506129505306
-"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","DG",-2.22137086053321,0.132969838790019,-1.30088808026705,0.58096950507553
-"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","FA",-0.236231419515533,0.894120262707532,-0.98302415658362,0.780536636841181
-"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","HexCer",-0.208983457798917,0.894120262707532,-0.489764779280636,0.780536636841181
-"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","LPC",-0.026224650562212,0.979084435335103,-0.286981132313934,0.893305540983802
-"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","PA",-0.24191059250134,0.894120262707532,-0.511642939307723,0.780536636841181
-"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","PC",-1.93778973054542,0.158959612885861,-1.30902802948676,0.58096950507553
-"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","PE",0.999318518299681,0.768420811454465,0.671525004676063,0.780536636841181
-"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","PG",0.261170640959514,0.894120262707532,-0.159256833916511,0.893515712162004
-"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","PI",-0.260639751789474,0.894120262707532,-0.62842609566026,0.780536636841181
-"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","PS",-0.539144795865026,0.894120262707532,-0.704389887060077,0.780536636841181
-"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","SM",4.93960908130431,1.41913885581172e-05,3.45285395421705,0.00873981297144085
-"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","TG",-0.918550964459736,0.768420811454465,-0.133897825027247,0.893515712162004
-"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","BMP",0.822988823162945,0.513437354544387,0.603858136669308,0.630118119105847
-"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","Cer",3.80244361801988,0.000768658794479217,4.07667494755926,0.000251518626902159
-"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","CL",-5.21433655348314,3.4931278292364e-06,-4.91456969276705,1.60723446223069e-05
-"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","DG",-0.0145794062709247,0.988371219970647,-0.42182677544407,0.721350318932433
-"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","FA",-1.93557644822809,0.114123651969517,-2.27747695868249,0.0575260602921823
-"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","HexCer",-1.25240728966172,0.31615948568139,-1.13507614335692,0.427783190474211
-"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","LPC",2.50612802780738,0.0371872580493846,2.58397310969958,0.0298083876868217
-"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","PA",-1.37102216536686,0.284562167381188,-1.44301778632691,0.320124392978539
-"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","PC",-3.06463696792037,0.00843597803823843,-2.94472387372018,0.0124588405370559
-"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","PE",-0.863803500838308,0.513437354544387,-0.259459054398832,0.79534517823826
-"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","PG",-1.48109347603444,0.260549635370914,-1.19742266390612,0.427783190474211
-"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","PI",-0.513189020992479,0.701486743383757,-0.672955325770978,0.626452945013047
-"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","PS",-0.15440863488093,0.93999101545927,-0.690894639955055,0.626452945013047
-"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","SM",2.23381529891283,0.0643998461264575,1.0197428896161,0.462219724162555
-"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","TG",3.89073721598167,0.000768658794479217,4.07552609701109,0.000251518626902159
-"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","BMP",1.25452699975548,0.393754508655033,1.08867513944066,0.424249889019692
-"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","Cer",4.014956778991,0.000972313162875908,4.43045413342411,0.000159878435068533
-"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","CL",-2.6042007649662,0.0468645688829537,-1.93516720572318,0.199904890394937
-"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","DG",-1.03551317488829,0.418655319551592,-1.07467094870618,0.424249889019692
-"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","FA",-3.17468680863462,0.0116633376087111,-3.76614866796931,0.00133081989627803
-"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","HexCer",-0.234307126798682,0.81480412965493,0.311875619468315,0.871399725491371
-"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","LPC",1.02213469557916,0.418655319551592,0.754137708750607,0.614972263375632
-"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","PA",-0.459002057242005,0.69252046343907,-0.0448820991576089,0.96421204197648
-"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","PC",-1.83750392610962,0.151529593274713,-1.31754057393882,0.402899458390959
-"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","PE",2.01085073424781,0.133989039387932,2.3739483585218,0.089124129404632
-"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","PG",0.818083679875164,0.477165408339707,1.46661820857147,0.357143370616011
-"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","PI",-2.10310410608119,0.133989039387932,-1.73609757151297,0.248748988404877
-"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","PS",-0.951657364948374,0.426933524292485,-0.681399038885509,0.619760521473153
-"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","SM",1.80962802052048,0.151529593274713,1.1837779647292,0.424249889019692
-"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","TG",1.13054688793732,0.418655319551592,-0.139444833467041,0.952641806622057
-"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","BMP",-2.4565186038581,0.035580206328186,-2.88163877912155,0.0086952629043274
-"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","Cer",5.32556650511691,4.8583530243592e-07,6.32971818705162,6.01421907374726e-09
-"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","CL",-1.99353340867974,0.0872414689201721,-1.20114933884406,0.313683669507721
-"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","DG",1.71445974364972,0.118385848387982,-0.242796494740454,0.80822282122614
-"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","FA",2.02120567974884,0.0872414689201721,4.02713197257618,0.000184848677461721
-"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","HexCer",-1.73182346310273,0.118385848387982,-1.32777600443468,0.276923765592369
-"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","LPC",1.34678248771084,0.223020738094174,1.37364227895422,0.276923765592369
-"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","PA",-1.75445098962909,0.118385848387982,-1.37722355121067,0.276923765592369
-"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","PC",0.085279901637382,0.932059361469339,-0.668878036462587,0.539741359442348
-"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","PE",-7.43244504951443,3.96921025951959e-12,-5.84408009480108,5.47926391479308e-08
-"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","PG",-5.39870522122397,4.37942423763491e-07,-4.87983120616154,6.36139831325988e-06
-"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","PI",1.26195860440632,0.239211815580592,0.806239908969648,0.525418296872978
-"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","PS",-0.323101150410861,0.800035422120232,-0.725123142106031,0.539741359442348
-"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","SM",-4.14580617409829,0.000111986105506625,-3.75795700839544,0.000458127784094483
-"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","TG",6.02025691493244,1.95662169530411e-08,4.67434974294556,1.28935122311861e-05
-"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","BMP",0.310470849607577,0.945350734650423,0.641597252377965,0.651639020802299
-"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","Cer",-2.94147886415715,0.00839249746202557,-1.27246474497661,0.436206658971339
-"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","CL",-1.3866050699703,0.276555316932873,-1.40088850357412,0.404049566907523
-"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","DG",0.766072694524214,0.605250096447582,0.810537485962245,0.622916842202531
-"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","FA",-5.31211445887952,5.21840360469181e-07,-9.33476054456795,1.34429609250237e-18
-"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","HexCer",-3.52777392260462,0.00132598579273048,-2.20733534915762,0.0826877256308979
-"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","LPC",-0.149022549750974,0.997124299428176,-0.744464149568812,0.622916842202531
-"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","PA",-0.00360524584235602,0.997124299428176,0.872835121076111,0.622916842202531
-"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","PC",-2.49732222463061,0.0272260548661335,-0.459133048012596,0.714018087158708
-"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","PE",5.96010528371365,1.85953493947774e-08,7.26111358507303,6.61049202748226e-12
-"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","PG",0.081620273745779,0.997124299428176,0.800509565675594,0.622916842202531
-"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","PI",-1.19336797919692,0.349597582970684,0.311969308569094,0.755141917195312
-"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","PS",-1.87736336821522,0.114032916797483,-0.431224267186267,0.714018087158708
-"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","SM",-6.14430127912585,9.32654668990723e-09,-3.92344972543334,0.000472428256338163
-"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","TG",7.74813145843009,4.06529615632794e-13,3.07239818132099,0.00822208672903278
-"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","BMP",0.0747507056076524,0.940431010232466,0.289220900861136,0.772484303140947
-"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","Cer",-2.87797198038676,0.00879595223443741,-2.50161161725108,0.0313844200327372
-"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","CL",-3.58737866299332,0.00106049785470455,-3.5838721413115,0.00107462357660824
-"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","DG",-3.15158494158483,0.00420486939586914,-1.49864795389972,0.287879653752703
-"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","FA",-5.56668110917501,1.75107294622297e-07,-9.01320586872952,2.0208369193887e-17
-"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","HexCer",0.436771591086906,0.777309870580343,0.862767585741753,0.529791252234561
-"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","LPC",0.162894843948286,0.932829362971752,-0.307918243570428,0.772484303140947
-"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","PA",-5.78943321382586,7.5005215652068e-08,-3.91206166497974,0.000371137911213852
-"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","PC",-2.72409271882496,0.0123429105144568,-0.967295908685232,0.529791252234561
-"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","PE",3.59350810851539,0.00106049785470455,4.34600294909031,7.78835915309868e-05
-"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","PG",0.421267335553267,0.777309870580343,0.562814945051507,0.717140427014559
-"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","PI",-2.38906158935031,0.0256696285309403,-0.875377252804487,0.529791252234561
-"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","PS",-2.390544206684,0.0256696285309403,-1.26189093980365,0.388764834565937
-"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","SM",0.464245581754729,0.777309870580343,0.467713098381669,0.738590893664302
-"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","TG",10.5751176797494,1.95173497290595e-23,7.13618440256597,1.56587974839163e-11
-"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","BMP",0.528807744006097,0.894120262707532,0.423353974188904,0.908925696859082
-"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","Cer",3.09326217490941,0.0153430864826539,2.4832579811733,0.0991083035053863
-"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","CL",-2.05402412341246,0.151068593086079,-1.65841848625856,0.366035607256795
-"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","DG",-2.22137086053321,0.132969838790019,-1.74184546830495,0.366035607256795
-"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","FA",-0.236231419515533,0.894120262707532,-0.437124692370126,0.908925696859082
-"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","HexCer",-0.208983457798917,0.894120262707532,-0.114428500526055,0.908925696859082
-"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","LPC",-0.026224650562212,0.979084435335103,-0.135898125260406,0.908925696859082
-"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","PA",-0.24191059250134,0.894120262707532,-0.21274702267731,0.908925696859082
-"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","PC",-1.93778973054542,0.158959612885861,-1.46508516804033,0.42982500451112
-"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","PE",0.999318518299681,0.768420811454465,0.792459957202633,0.908925696859082
-"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","PG",0.261170640959514,0.894120262707532,0.235554523613359,0.908925696859082
-"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","PI",-0.260639751789474,0.894120262707532,-0.185296375131647,0.908925696859082
-"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","PS",-0.539144795865026,0.894120262707532,-0.420593779147708,0.908925696859082
-"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","SM",4.93960908130431,1.41913885581172e-05,2.77666514727348,0.084228699602825
-"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","TG",-0.918550964459736,0.768420811454465,-1.33756841281198,0.453505608861258
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","BMP",0.822988823162945,0.513437354544387,1.09579216711918,0.372936059434751
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","Cer",3.80244361801988,0.000768658794479217,3.30486515331627,0.00445765269476907
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","CL",-5.21433655348314,3.4931278292364e-06,-5.26458394509916,2.68381641237225e-06
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","DG",-0.0145794062709247,0.988371219970647,0.394719268138993,0.723729126703529
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","FA",-1.93557644822809,0.114123651969517,-3.25280678031046,0.00445765269476907
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","HexCer",-1.25240728966172,0.31615948568139,-1.41192498284493,0.237518231250014
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","LPC",2.50612802780738,0.0371872580493846,2.6711124469149,0.0231226156563739
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","PA",-1.37102216536686,0.284562167381188,-1.63318736153015,0.171345812645831
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","PC",-3.06463696792037,0.00843597803823843,-2.20568782390085,0.0691956197287421
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","PE",-0.863803500838308,0.513437354544387,-0.353598692330191,0.723729126703529
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","PG",-1.48109347603444,0.260549635370914,-1.73702599996436,0.155160424585454
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","PI",-0.513189020992479,0.701486743383757,-0.438992419760209,0.723729126703529
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","PS",-0.15440863488093,0.93999101545927,-0.402669219804984,0.723729126703529
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","SM",2.23381529891283,0.0643998461264575,1.93657131480096,0.113862154242069
-"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","TG",3.89073721598167,0.000768658794479217,3.84881283519107,0.000958279690509975
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","BMP",1.25452699975548,0.393754508655033,1.02278423824258,0.51117800548271
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","Cer",4.014956778991,0.000972313162875908,4.45075706787132,0.000145802189812269
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","CL",-2.6042007649662,0.0468645688829537,-2.02922392368958,0.160323776611941
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","DG",-1.03551317488829,0.418655319551592,-0.899249699683799,0.553169312157809
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","FA",-3.17468680863462,0.0116633376087111,-4.02857667162054,0.000459345719251924
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","HexCer",-0.234307126798682,0.81480412965493,0.393970118422939,0.800427610477412
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","LPC",1.02213469557916,0.418655319551592,0.622393520547251,0.66731683461115
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","PA",-0.459002057242005,0.69252046343907,-0.1746986638562,0.922884502098494
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","PC",-1.83750392610962,0.151529593274713,-1.16150558790153,0.460816989912825
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","PE",2.01085073424781,0.133989039387932,2.16804643372716,0.15218827863826
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","PG",0.818083679875164,0.477165408339707,1.33644851781984,0.441737299925126
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","PI",-2.10310410608119,0.133989039387932,-1.45827918068043,0.435421581612074
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","PS",-0.951657364948374,0.426933524292485,-0.678387648044544,0.66731683461115
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","SM",1.80962802052048,0.151529593274713,1.2652261529979,0.441737299925126
-"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","TG",1.13054688793732,0.418655319551592,-0.0516904537717756,0.958787736351425
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","BMP",-2.4565186038581,0.035580206328186,-2.55500397749828,0.0231328796940294
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","Cer",5.32556650511691,4.8583530243592e-07,5.72398842309729,1.3699584739726e-07
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","CL",-1.99353340867974,0.0872414689201721,-1.65425024278359,0.164089011662683
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","DG",1.71445974364972,0.118385848387982,0.737929711782565,0.531651910632699
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","FA",2.02120567974884,0.0872414689201721,3.27242720571587,0.00333054599284696
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","HexCer",-1.73182346310273,0.118385848387982,-1.33564459433242,0.248223112996637
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","LPC",1.34678248771084,0.223020738094174,1.49531682692285,0.202815762371262
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","PA",-1.75445098962909,0.118385848387982,-1.68054066668177,0.164089011662683
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","PC",0.085279901637382,0.932059361469339,0.0657089708907003,0.947625296341446
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","PE",-7.43244504951443,3.96921025951959e-12,-5.68331868890335,1.3699584739726e-07
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","PG",-5.39870522122397,4.37942423763491e-07,-5.39415151544561,4.48808644254074e-07
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","PI",1.26195860440632,0.239211815580592,1.0162641116498,0.387248387997527
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","PS",-0.323101150410861,0.800035422120232,-0.286850019653036,0.829605530280817
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","SM",-4.14580617409829,0.000111986105506625,-2.61939876088235,0.0224217483563625
-"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","TG",6.02025691493244,1.95662169530411e-08,3.70910233534042,0.000831690411593365
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","BMP",0.310470849607577,0.945350734650423,1.05640529118115,0.485148939562595
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","Cer",-2.94147886415715,0.00839249746202557,-3.31987358285687,0.00352395350953442
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","CL",-1.3866050699703,0.276555316932873,-2.0319525457027,0.0910185790718583
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","DG",0.766072694524214,0.605250096447582,1.91020094506169,0.105844651291011
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","FA",-5.31211445887952,5.21840360469181e-07,-11.4181852854639,5.57822614825148e-27
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","HexCer",-3.52777392260462,0.00132598579273048,-3.09046212855198,0.00619472524844078
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","LPC",-0.149022549750974,0.997124299428176,-0.529763963266194,0.688173181382679
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","PA",-0.00360524584235602,0.997124299428176,0.103905962470508,0.917268986241878
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","PC",-2.49732222463061,0.0272260548661335,-0.364441478994071,0.766736634986206
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","PE",5.96010528371365,1.85953493947774e-08,5.4706360884585,2.96647152442746e-07
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","PG",0.081620273745779,0.997124299428176,-0.555228795999593,0.688173181382679
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","PI",-1.19336797919692,0.349597582970684,-0.583807853799266,0.688173181382679
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","PS",-1.87736336821522,0.114032916797483,-0.940057426462336,0.52119092349648
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","SM",-6.14430127912585,9.32654668990723e-09,-3.02435261460004,0.0064203475542524
-"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","TG",7.74813145843009,4.06529615632794e-13,6.94937322055977,5.55239964420503e-11
-"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","BMP",0.0747507056076524,0.940431010232466,0.182165051763836,0.855497519272105
-"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","Cer",-2.87797198038676,0.00879595223443741,-1.98156845735026,0.102548422251802
-"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","CL",-3.58737866299332,0.00106049785470455,-3.12073728658504,0.00559857026887536
-"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","DG",-3.15158494158483,0.00420486939586914,-2.8830273353285,0.0101003092390349
-"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","FA",-5.56668110917501,1.75107294622297e-07,-8.61889313320125,5.05435494294664e-16
-"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","HexCer",0.436771591086906,0.777309870580343,1.2970646444353,0.300796004596968
-"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","LPC",0.162894843948286,0.932829362971752,-0.630435314537537,0.609903138073341
-"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","PA",-5.78943321382586,7.5005215652068e-08,-3.50576940858446,0.00179853544399008
-"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","PC",-2.72409271882496,0.0123429105144568,-1.58667104705386,0.211812498949912
-"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","PE",3.59350810851539,0.00106049785470455,4.10646017510823,0.000220689454809543
-"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","PG",0.421267335553267,0.777309870580343,1.2258974116832,0.300796004596968
-"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","PI",-2.38906158935031,0.0256696285309403,-0.957550021526889,0.423209417125928
-"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","PS",-2.390544206684,0.0256696285309403,-1.23658750656607,0.300796004596968
-"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","SM",0.464245581754729,0.777309870580343,0.396247110731805,0.741454518995993
-"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","TG",10.5751176797494,1.95173497290595e-23,7.7519980800191,1.97573059709257e-13
-"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","BMP",0.528807744006097,0.894120262707532,0.909236094217216,0.694678559703988
-"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","Cer",3.09326217490941,0.0153430864826539,3.06903465256342,0.016628326686057
-"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","CL",-2.05402412341246,0.151068593086079,-2.73177914578742,0.0321631085785417
-"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","DG",-2.22137086053321,0.132969838790019,-1.55870631023901,0.41127067428463
-"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","FA",-0.236231419515533,0.894120262707532,-1.18463214401253,0.591252003657439
-"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","HexCer",-0.208983457798917,0.894120262707532,-0.440525189920666,0.869176564048781
-"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","LPC",-0.026224650562212,0.979084435335103,-0.079652282761077,0.936532942604479
-"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","PA",-0.24191059250134,0.894120262707532,-0.587820355001147,0.835218291204147
-"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","PC",-1.93778973054542,0.158959612885861,-1.48814834935704,0.41127067428463
-"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","PE",0.999318518299681,0.768420811454465,0.896030686752628,0.694678559703988
-"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","PG",0.261170640959514,0.894120262707532,-0.151599298500063,0.936532942604479
-"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","PI",-0.260639751789474,0.894120262707532,-0.391752554586671,0.869176564048781
-"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","PS",-0.539144795865026,0.894120262707532,-0.68118067255307,0.826577485528217
-"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","SM",4.93960908130431,1.41913885581172e-05,4.5794618371796,8.05980034809704e-05
-"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","TG",-0.918550964459736,0.768420811454465,-0.217955509296466,0.936532942604479
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C16_Cer","IS_classmatched vs pipeline","Cer",2.82580866135709,0.0195539489155458,3.1401862645698,0.00711838382436826
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C16_Cer","IS_classmatched vs pipeline","LPC",1.84491339447311,0.11997094022604,1.91719345747951,0.0891742832227358
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C16_Cer","IS_classmatched vs pipeline","PC",-4.1482205053402,0.000310732156637171,-3.53435567875636,0.00354701620638436
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C16_Cer","IS_classmatched vs pipeline","PG",-1.92961644913089,0.11997094022604,-2.15992073712545,0.062425099764663
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C16_Cer","IS_classmatched vs pipeline","PI",-1.11828505095301,0.301641306019626,-1.15213390264319,0.285450670607645
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C16_Cer","IS_classmatched vs pipeline","PS",-0.638674914563874,0.523301753799146,-1.77711998363743,0.101472149866241
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C16_Cer","IS_classmatched vs pipeline","SM",1.32654217261347,0.246951631885925,-1.02779148976011,0.304502185183469
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C16_Cer","IS_classmatched vs pipeline","TG",1.78397575393827,0.11997094022604,2.55255979194116,0.0292372160795053
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C18_Cer","IS_classmatched vs pipeline","Cer",3.18818021841657,0.0121085756547897,3.29584318973938,0.00835894694158676
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C18_Cer","IS_classmatched vs pipeline","LPC",0.685262650149172,0.657957977024658,0.830623517362666,0.59217056118235
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C18_Cer","IS_classmatched vs pipeline","PC",-2.16769117434717,0.0943216544761382,-0.765796144311823,0.59217056118235
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C18_Cer","IS_classmatched vs pipeline","PG",0.461088629929258,0.73704948228962,0.406984748095012,0.68417839368208
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C18_Cer","IS_classmatched vs pipeline","PI",-2.1093214013282,0.0943216544761382,-1.50070322146114,0.536037249328788
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C18_Cer","IS_classmatched vs pipeline","PS",-1.03917102425335,0.478694910489371,-1.05550797564738,0.583318052234911
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C18_Cer","IS_classmatched vs pipeline","SM",1.25253429415263,0.421820933216236,0.537203981402106,0.675823053359685
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C18_Cer","IS_classmatched vs pipeline","TG",0.137218069733708,0.890908919646501,-1.11149223813268,0.583318052234911
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C22_Cer","IS_classmatched vs pipeline","Cer",4.23494881607121,7.151625347638e-05,4.5972704894752,2.12861725069095e-05
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C22_Cer","IS_classmatched vs pipeline","LPC",0.766807904394751,0.506887487023191,0.829666939602638,0.46524461606011
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C22_Cer","IS_classmatched vs pipeline","PC",-1.20388010206916,0.366650605506169,-0.934789585443831,0.46524461606011
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C22_Cer","IS_classmatched vs pipeline","PG",-5.70223770754394,1.5493298755297e-07,-5.8978827367253,5.16233867249862e-08
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C22_Cer","IS_classmatched vs pipeline","PI",0.484426680091998,0.628276993962017,0.596986231418161,0.550763584943776
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C22_Cer","IS_classmatched vs pipeline","PS",-0.833599957142287,0.506887487023191,-1.43731701729633,0.241919524741093
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C22_Cer","IS_classmatched vs pipeline","SM",-4.72303397141391,1.18278020898443e-05,-3.74277074725934,0.000536673067253534
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C22_Cer","IS_classmatched vs pipeline","TG",3.83882006543088,0.000276143711911921,2.90890691537797,0.00754874259912452
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C24_Cer","IS_classmatched vs pipeline","Cer",-2.98287587037018,0.00795436509696434,-4.41354347622966,3.26805680700459e-05
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C24_Cer","IS_classmatched vs pipeline","LPC",-0.178628935417624,0.967020379426633,-1.65749595697941,0.156788174799293
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C24_Cer","IS_classmatched vs pipeline","PC",-2.64378274228929,0.0168675472114201,-1.98778945462119,0.09466616742006
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C24_Cer","IS_classmatched vs pipeline","PG",0.0413645346324892,0.967020379426633,-0.454421150851727,0.70105793050742
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C24_Cer","IS_classmatched vs pipeline","PI",-1.23205076314282,0.291279285849022,-0.384094146898852,0.70105793050742
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C24_Cer","IS_classmatched vs pipeline","PS",-1.89426881871066,0.0939465060707,-1.34341351760418,0.239593553857816
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C24_Cer","IS_classmatched vs pipeline","SM",-6.25896334656723,3.13360484501991e-09,-6.36340991894318,1.67039570537835e-09
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C24_Cer","IS_classmatched vs pipeline","TG",8.70221891364934,3.06637593809384e-16,9.01198863335786,2.70167508773484e-17
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","LPS","IS_classmatched vs pipeline","Cer",-3.9129139659031,0.000273814983412826,-3.7708632123368,0.000721609935832833
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","LPS","IS_classmatched vs pipeline","LPC",-0.426059969596161,0.754716634393702,-0.990424949930602,0.429872480530898
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","LPS","IS_classmatched vs pipeline","PC",-4.55753902146163,2.55566329518679e-05,-0.51579185545903,0.606208202317913
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","LPS","IS_classmatched vs pipeline","PG",-0.312582987973126,0.754716634393702,0.614120556096325,0.606208202317913
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","LPS","IS_classmatched vs pipeline","PI",-3.35274564735102,0.00171097417928026,-1.32903116343454,0.295026832040727
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","LPS","IS_classmatched vs pipeline","PS",-3.14119746780374,0.00283771581287236,-2.01505947783062,0.118365686388566
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","LPS","IS_classmatched vs pipeline","SM",-0.492847067072099,0.754716634393702,-1.61391374824072,0.214245646384113
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","LPS","IS_classmatched vs pipeline","TG",9.22140546843862,5.05156597536351e-18,4.17189718453773,0.000281029304781762
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","SM","IS_classmatched vs pipeline","Cer",2.48357212912864,0.0532224962511554,2.51166161367433,0.0492134763090968
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","SM","IS_classmatched vs pipeline","LPC",-0.146552238808956,0.945445211534838,-0.387360277030852,0.760331780571817
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","SM","IS_classmatched vs pipeline","PC",-2.0546001557118,0.107712350054586,-1.56927456832881,0.312432619961557
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","SM","IS_classmatched vs pipeline","PG",0.068459078257442,0.945445211534838,-0.305197568468342,0.760331780571817
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","SM","IS_classmatched vs pipeline","PI",-0.403398673410085,0.915750131713673,-0.756176319814186,0.599825355553051
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","SM","IS_classmatched vs pipeline","PS",-0.600676097334976,0.877287263955743,-0.780368095212794,0.599825355553051
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","SM","IS_classmatched vs pipeline","SM",4.07159944263324,0.000428696991490796,2.94840510861939,0.0266451008044236
-"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","SM","IS_classmatched vs pipeline","TG",-1.49500301196213,0.270980637634656,-0.760428213948011,0.599825355553051
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","BMP",0.823114167404238,0.513347956696528,1.13379656364312,0.350735033374348
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","Cer",3.80460707399633,0.000762022517383917,3.40772745458178,0.00343221774334841
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","CL",-5.21651387731397,3.4526735892294e-06,-5.15918900622299,4.65178108040343e-06
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","DG",-0.0148093778374159,0.988187799845286,0.531980252170751,0.686401558136929
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","FA",-1.93719723314107,0.113697022387731,-3.01876656000657,0.00980752975434585
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","HexCer",-1.25347671051009,0.315575314126157,-1.41455514693475,0.236358284970012
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","LPC",2.50644336551131,0.0371536747925733,2.66666647808105,0.02342749561761
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","PA",-1.37204562822487,0.284030270538876,-1.64637058317505,0.187620427473063
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","PC",-3.06662398953487,0.0083804193311466,-2.23059184100444,0.0649336304203915
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","PE",-0.864559999240059,0.513347956696528,-0.782670859813133,0.542553236225804
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","PG",-1.48191648800368,0.260137952279896,-1.80206615464213,0.154062818485945
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","PI",-0.513740689507803,0.701041589645122,-0.460616829112737,0.688041741176026
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","PS",-0.154773519030077,0.939682838486357,-0.40165378417397,0.688041741176026
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","SM",2.2350635572173,0.0641930666263914,1.47769600573065,0.233111149457958
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_global vs pipeline","TG",3.89210128680514,0.000762022517383917,4.09315449795736,0.00035018470588464
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","BMP",1.25654617793309,0.392380959675004,0.978706179379154,0.546681641507715
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","Cer",4.0204917710743,0.000950075647528448,4.49093016284769,0.000121346722935224
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","CL",-2.60095848064996,0.0473051386673533,-2.00266220266233,0.170763099623006
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","DG",-1.03151738542771,0.417169305363172,-0.855225915891346,0.589007560494867
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","FA",-3.17275538164245,0.0117397548957721,-3.87801294830402,0.000851991542648771
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","HexCer",-0.232246347995693,0.81640365797221,0.251670707331626,0.911568935492226
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","LPC",1.0244408124313,0.417169305363172,0.621962238904355,0.667670854572594
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","PA",-0.457458558835921,0.693707812950904,-0.188159140245068,0.911568935492226
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","PC",-1.83222371203529,0.149850085699823,-1.33972818866017,0.366857302438992
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","PE",2.0170250515299,0.132038638355838,2.17340068954394,0.150154551152694
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","PG",0.821355649195524,0.475013587379133,1.35137654033252,0.366857302438992
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","PI",-2.10058981444133,0.132038638355838,-1.47979395738125,0.366857302438992
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","PS",-0.949358687249141,0.428391535348971,-0.669423378438999,0.667670854572594
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","SM",1.81469427883769,0.149850085699823,1.29506199769577,0.366857302438992
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_global vs pipeline","TG",1.14117705157485,0.417169305363172,0.0414693604310897,0.966931644086922
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","BMP",-2.4540131637861,0.0358266226114717,-2.25080395337454,0.0528378950625217
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","Cer",5.3311909787661,4.71365428876991e-07,5.71399703137779,1.15169622641019e-07
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","CL",-1.99080760669401,0.0878024529546934,-1.55054862582536,0.193680200647703
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","DG",1.71955403556029,0.117115305964388,0.970520021473069,0.383156222231088
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","FA",2.02508324473388,0.0878024529546934,3.30642602706601,0.00295601377839965
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","HexCer",-1.7314232298194,0.117115305964388,-1.46965568629601,0.193680200647703
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","LPC",1.34930456074938,0.222006675396106,1.48937251433625,0.193680200647703
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","PA",-1.75419156478373,0.117115305964388,-1.6942625390207,0.169853914651809
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","PC",0.0895269181509962,0.928684656447737,0.158214888074439,0.874325772352187
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","PE",-7.432558919295,3.96186432526877e-12,-6.13288419940461,1.99703749545846e-08
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","PG",-5.3985627701862,4.38141751810789e-07,-5.53684535863088,2.06369164836226e-07
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","PI",1.26493612009667,0.237977949483798,0.978815569427549,0.383156222231088
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","PS",-0.321441464142699,0.801381862649585,-0.312254296478068,0.808848560388428
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","SM",-4.14504293695179,0.000112339215414624,-3.2527550208248,0.0029721634398704
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_global vs pipeline","TG",6.03086805536918,1.83652548408874e-08,4.09664745899001,0.000172523938194106
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","BMP",0.309708206663909,0.946075283458516,0.935588104705146,0.582926864844831
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","Cer",-2.9439329521384,0.0083266546586989,-3.19467919642513,0.00363117194715995
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","CL",-1.38829207943327,0.275698039340652,-1.92591157727984,0.116689414393061
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","DG",0.76495785495857,0.606154144143863,1.85176791104518,0.120773280501016
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","FA",-5.3171963192113,5.07794985005179e-07,-11.1705331178337,6.39704762334573e-26
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","HexCer",-3.53026942938812,0.0013136412255631,-3.22323324437644,0.00363117194715995
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","LPC",-0.149622532553931,0.996719802196983,-0.440210708006884,0.80842853456772
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","PA",-0.00411236241866566,0.996719802196983,0.227627705739813,0.819991469613556
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","PC",-2.50044312126887,0.0269886644596041,-0.312770397286299,0.80842853456772
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","PE",5.9624170549887,1.83363830932894e-08,5.39179367470488,4.54396214534131e-07
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","PG",0.0808092524394008,0.996719802196983,-0.327808024896298,0.80842853456772
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","PI",-1.19530317057592,0.348462557938522,-0.447949963085568,0.80842853456772
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","PS",-1.87917499316692,0.113567074604135,-0.826708974608442,0.61295772963088
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","SM",-6.14950327698772,9.03400285286895e-09,-3.8256723559682,0.000525556971402535
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_global vs pipeline","TG",7.74719114945177,4.08846828151234e-13,6.99024944499704,4.21596458321482e-11
+"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","BMP",0.0712709829626616,0.943199175449357,-0.00821847337251851,0.993444646216642
+"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","Cer",-2.88368587457862,0.00863924534943995,-1.97468946921539,0.104213309287236
+"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","CL",-3.59374077909453,0.00105674165400741,-3.18483629869336,0.00450648949362205
+"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","DG",-3.15847818948036,0.00410767153505528,-3.09778933944036,0.00503756818996108
+"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","FA",-5.57474591741447,1.67405445282756e-07,-8.49915580857574,1.31052563132058e-15
+"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","HexCer",0.434326360238664,0.780528640874844,1.48087182192876,0.231697348279786
+"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","LPC",0.159365795228085,0.935806361844815,-0.655071930889402,0.54921650929677
+"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","PA",-5.79458994150009,7.27936642650834e-08,-3.56080697847896,0.00146493402233399
+"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","PC",-2.73341510661671,0.0120016529800237,-1.58305968013743,0.21335057907938
+"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","PE",3.58830061510982,0.00105674165400741,4.52573392364616,3.44651445583527e-05
+"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","PG",0.417448049716077,0.780528640874844,1.37164919428534,0.255812331940402
+"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","PI",-2.39485742871812,0.0252698581376479,-0.967746427698669,0.41681446648502
+"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","PS",-2.39493466158112,0.0252698581376479,-1.15540479562158,0.338530371039425
+"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","SM",0.459414098520451,0.780528640874844,0.831348743965564,0.468478378861389
+"Lipid treatment Exp3 (in vitro)","LPS","IS_global vs pipeline","TG",10.5586655513787,2.2693954654602e-23,7.21270722685562,9.23845530558876e-12
+"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","BMP",0.528799918319096,0.894089192549851,0.779524800049762,0.79642738490737
+"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","Cer",3.09510130622364,0.0152487548628998,3.08967854586417,0.0155266514614814
+"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","CL",-2.0547639811676,0.150798206680015,-2.54113155158829,0.0561476870013335
+"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","DG",-2.22178078140802,0.132829026083731,-1.42845118933929,0.460609254380136
+"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","FA",-0.236159939854332,0.894089192549851,-1.08676262840421,0.693639294680172
+"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","HexCer",-0.209020538553107,0.894089192549851,-0.547696660213561,0.79642738490737
+"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","LPC",-0.0259821423672473,0.979277797386257,-0.0805456163985176,0.935822641113861
+"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","PA",-0.24198532980033,0.894089192549851,-0.555427039588143,0.79642738490737
+"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","PC",-1.93859146316453,0.158664575424444,-1.52910685543138,0.460609254380136
+"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","PE",1.0002045198017,0.76897879569318,0.6508942140091,0.79642738490737
+"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","PG",0.261379300321124,0.894089192549851,-0.121616850853156,0.935822641113861
+"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","PI",-0.260712774483054,0.894089192549851,-0.386854727763734,0.873703056694666
+"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","PS",-0.539341233984587,0.894089192549851,-0.647450663139518,0.79642738490737
+"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","SM",4.94305916957817,1.39463652936864e-05,3.87630255165097,0.00171578506709239
+"Lipid treatment Exp3 (in vitro)","SM","IS_global vs pipeline","TG",-0.918052547808887,0.76897879569318,-0.228365191290499,0.935822641113861
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","BMP",0.823114167404238,0.513347956696528,1.01171828470977,0.389957742650643
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","Cer",3.80460707399633,0.000762022517383917,3.67452874924893,0.00126753873520335
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","CL",-5.21651387731397,3.4526735892294e-06,-4.91687132692411,1.58863968916636e-05
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","DG",-0.0148093778374159,0.988187799845286,-0.0682601334988871,0.945594920423184
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","FA",-1.93719723314107,0.113697022387731,-1.6665408591003,0.205674031852714
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","HexCer",-1.25347671051009,0.315575314126157,-1.4276621625084,0.256272405089656
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","LPC",2.50644336551131,0.0371536747925733,2.86518352270256,0.0128172786829988
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","PA",-1.37204562822487,0.284030270538876,-1.77634430668663,0.19010171126447
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","PC",-3.06662398953487,0.0083804193311466,-3.26183351657633,0.00431965542753569
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","PE",-0.864559999240059,0.513347956696528,-1.01912443503905,0.389957742650643
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","PG",-1.48191648800368,0.260137952279896,-1.47407941324654,0.256272405089656
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","PI",-0.513740689507803,0.701041589645122,-0.682792964361916,0.57106994773621
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","PS",-0.154773519030077,0.939682838486357,-0.595255199577924,0.591251115816424
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","SM",2.2350635572173,0.0641930666263914,1.32629843945818,0.277655920211711
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_pooled vs pipeline","TG",3.89210128680514,0.000762022517383917,4.5550303833628,4.51423003948815e-05
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","BMP",1.25654617793309,0.392380959675004,1.30551902661588,0.360142861912256
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","Cer",4.0204917710743,0.000950075647528448,3.9550507466858,0.000622642193043476
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","CL",-2.60095848064996,0.0473051386673533,-2.39228628647537,0.0848211574186998
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","DG",-1.03151738542771,0.417169305363172,-0.585631530076285,0.644171061642083
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","FA",-3.17275538164245,0.0117397548957721,-4.30842203546073,0.000276024202616177
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","HexCer",-0.232246347995693,0.81640365797221,-0.00808971489715912,0.993547346406692
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","LPC",1.0244408124313,0.417169305363172,0.760978373289575,0.558606355715525
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","PA",-0.457458558835921,0.693707812950904,-0.392128037877758,0.744711209212854
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","PC",-1.83222371203529,0.149850085699823,-1.317937693205,0.360142861912256
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","PE",2.0170250515299,0.132038638355838,2.0297794490525,0.160109889631789
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","PG",0.821355649195524,0.475013587379133,0.958207292914534,0.541621365789335
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","PI",-2.10058981444133,0.132038638355838,-1.79001719904347,0.221441459326244
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","PS",-0.949358687249141,0.428391535348971,-0.847088145865001,0.541621365789335
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","SM",1.81469427883769,0.149850085699823,1.43563764612975,0.360142861912256
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_pooled vs pipeline","TG",1.14117705157485,0.417169305363172,0.885072062725678,0.541621365789335
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","BMP",-2.4540131637861,0.0358266226114717,-2.54938327429004,0.023505650381687
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","Cer",5.3311909787661,4.71365428876991e-07,5.09904501328721,1.58505491757013e-06
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","CL",-1.99080760669401,0.0878024529546934,-1.70674228928768,0.132363312829613
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","DG",1.71955403556029,0.117115305964388,1.10494352630022,0.336878403234846
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","FA",2.02508324473388,0.0878024529546934,3.26122553016416,0.00288587378473587
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","HexCer",-1.7314232298194,0.117115305964388,-1.80091266203852,0.120129659807479
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","LPC",1.34930456074938,0.222006675396106,1.59113428448179,0.152670417162791
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","PA",-1.75419156478373,0.117115305964388,-2.03705725851202,0.0786742395243682
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","PC",0.0895269181509962,0.928684656447737,-0.170213828048239,0.8648832586391
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","PE",-7.432558919295,3.96186432526877e-12,-6.73839688411374,4.47757339463714e-10
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","PG",-5.3985627701862,4.38141751810789e-07,-5.55543040094919,1.86273260980235e-07
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","PI",1.26493612009667,0.237977949483798,0.653863280930978,0.592361693565218
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","PS",-0.321441464142699,0.801381862649585,-0.573285455837101,0.607077827796677
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","SM",-4.14504293695179,0.000112339215414624,-3.9190672967356,0.000288537467189756
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_pooled vs pipeline","TG",6.03086805536918,1.83652548408874e-08,5.87936293694939,4.4657690811055e-08
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","BMP",0.309708206663909,0.946075283458516,0.594591469840407,0.664047866183791
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","Cer",-2.9439329521384,0.0083266546586989,-2.49108808171099,0.0323216804164859
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","CL",-1.38829207943327,0.275698039340652,-1.5184514826083,0.277027694825624
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","DG",0.76495785495857,0.606154144143863,1.2385515420025,0.404737712671316
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","FA",-5.3171963192113,5.07794985005179e-07,-9.73777479518952,4.03945944424921e-20
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","HexCer",-3.53026942938812,0.0013136412255631,-2.81354268827052,0.0150454101895941
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","LPC",-0.149622532553931,0.996719802196983,-0.592727296752957,0.664047866183791
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","PA",-0.00411236241866566,0.996719802196983,0.56017846021972,0.664047866183791
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","PC",-2.50044312126887,0.0269886644596041,-0.590142924683107,0.664047866183791
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","PE",5.9624170549887,1.83363830932894e-08,6.16400657647608,8.2766746849941e-09
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","PG",0.0808092524394008,0.996719802196983,0.256705822219486,0.854431273757487
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","PI",-1.19530317057592,0.348462557938522,-0.0379597688272887,0.969728842877739
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","PS",-1.87917499316692,0.113567074604135,-0.752605312365385,0.664047866183791
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","SM",-6.14950327698772,9.03400285286895e-09,-3.88312788366718,0.00041728633160387
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_pooled vs pipeline","TG",7.74719114945177,4.08846828151234e-13,5.36855328404365,5.14775516636664e-07
+"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","BMP",0.0712709829626616,0.943199175449357,0.438403497221567,0.661207345394606
+"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","Cer",-2.88368587457862,0.00863924534943995,-2.82390928142701,0.0121431802667391
+"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","CL",-3.59374077909453,0.00105674165400741,-3.52823237443482,0.00132364150387048
+"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","DG",-3.15847818948036,0.00410767153505528,-2.30680691169392,0.0456638750106955
+"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","FA",-5.57474591741447,1.67405445282756e-07,-8.66386850511942,2.08447301093139e-16
+"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","HexCer",0.434326360238664,0.780528640874844,0.709544662297054,0.597731079157098
+"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","LPC",0.159365795228085,0.935806361844815,-0.495868561594871,0.661207345394606
+"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","PA",-5.79458994150009,7.27936642650834e-08,-3.98932794656626,0.000360416588178455
+"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","PC",-2.73341510661671,0.0120016529800237,-1.26166120338528,0.345705785175629
+"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","PE",3.58830061510982,0.00105674165400741,3.61617494847765,0.00118854640679975
+"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","PG",0.417448049716077,0.780528640874844,0.466351311998506,0.661207345394606
+"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","PI",-2.39485742871812,0.0252698581376479,-1.09559914927722,0.410355767114862
+"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","PS",-2.39493466158112,0.0252698581376479,-1.60395346152659,0.204567962619312
+"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","SM",0.459414098520451,0.780528640874844,0.790809936907739,0.585381449114914
+"Lipid treatment Exp3 (in vitro)","LPS","IS_pooled vs pipeline","TG",10.5586655513787,2.2693954654602e-23,8.64266008317513,2.08447301093139e-16
+"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","BMP",0.528799918319096,0.894089192549851,0.580979402733217,0.89790910100984
+"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","Cer",3.09510130622364,0.0152487548628998,3.33601195284154,0.00665599694602364
+"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","CL",-2.0547639811676,0.150798206680015,-2.20612583226357,0.120851875909797
+"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","DG",-2.22178078140802,0.132829026083731,-2.14517364720902,0.120851875909797
+"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","FA",-0.236159939854332,0.894089192549851,-0.492884908027731,0.89790910100984
+"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","HexCer",-0.209020538553107,0.894089192549851,-0.162216842093462,0.89790910100984
+"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","LPC",-0.0259821423672473,0.979277797386257,-0.130131599947779,0.89790910100984
+"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","PA",-0.24198532980033,0.894089192549851,-0.24017111358113,0.89790910100984
+"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","PC",-1.93859146316453,0.158664575424444,-1.72303985890822,0.255755964925327
+"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","PE",1.0002045198017,0.76897879569318,1.06848071945438,0.612027612867011
+"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","PG",0.261379300321124,0.894089192549851,0.326520283939104,0.89790910100984
+"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","PI",-0.260712774483054,0.894089192549851,-0.128342213360186,0.89790910100984
+"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","PS",-0.539341233984587,0.894089192549851,-0.431470999606152,0.89790910100984
+"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","SM",4.94305916957817,1.39463652936864e-05,4.27261657231427,0.000323187910701301
+"Lipid treatment Exp3 (in vitro)","SM","IS_pooled vs pipeline","TG",-0.918052547808887,0.76897879569318,-1.2607450385432,0.519383265910915
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","BMP",0.823114167404238,0.513347956696528,1.16797547231972,0.331568780795513
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","Cer",3.80460707399633,0.000762022517383917,4.01230208763372,0.000327668094616951
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","CL",-5.21651387731397,3.4526735892294e-06,-4.81524325300362,2.61846309894999e-05
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","DG",-0.0148093778374159,0.988187799845286,0.689602684031179,0.589378374937214
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","FA",-1.93719723314107,0.113697022387731,-2.68550551786886,0.0276971578243161
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","HexCer",-1.25347671051009,0.315575314126157,-1.32243093113962,0.279580840303696
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","LPC",2.50644336551131,0.0371536747925733,2.50137601700917,0.0318178096636669
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","PA",-1.37204562822487,0.284030270538876,-1.59187737655903,0.209608481625752
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","PC",-3.06662398953487,0.0083804193311466,-2.49670789496933,0.0318178096636669
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","PE",-0.864559999240059,0.513347956696528,-0.624520266915826,0.589378374937214
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","PG",-1.48191648800368,0.260137952279896,-1.74983465070179,0.172531309139614
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","PI",-0.513740689507803,0.701041589645122,-0.597873751443106,0.589378374937214
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","PS",-0.154773519030077,0.939682838486357,-1.41493182437628,0.262436235868723
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","SM",2.2350635572173,0.0641930666263914,-0.375898931156617,0.707087628789079
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_classmatched vs pipeline","TG",3.89210128680514,0.000762022517383917,4.3960988842815,9.33389978580313e-05
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","BMP",1.25654617793309,0.392380959675004,0.908962580016026,0.545448704526679
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","Cer",4.0204917710743,0.000950075647528448,4.15246902146335,0.000544128582487662
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","CL",-2.60095848064996,0.0473051386673533,-2.04199072852076,0.177408414171569
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","DG",-1.03151738542771,0.417169305363172,-0.949510789241889,0.545448704526679
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","FA",-3.17275538164245,0.0117397548957721,-3.80941387920319,0.00112141461214447
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","HexCer",-0.232246347995693,0.81640365797221,0.197861626509452,0.843711065087198
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","LPC",1.0244408124313,0.417169305363172,1.19001991860894,0.545448704526679
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","PA",-0.457458558835921,0.693707812950904,-0.242949025926158,0.843711065087198
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","PC",-1.83222371203529,0.149850085699823,-0.297948070424309,0.843711065087198
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","PE",2.0170250515299,0.132038638355838,1.98646231338365,0.177408414171569
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","PG",0.821355649195524,0.475013587379133,0.749066668660546,0.619129412888654
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","PI",-2.10058981444133,0.132038638355838,-1.42608188236638,0.462656706492444
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","PS",-0.949358687249141,0.428391535348971,-0.987363394057677,0.545448704526679
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","SM",1.81469427883769,0.149850085699823,0.979299345946063,0.545448704526679
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_classmatched vs pipeline","TG",1.14117705157485,0.417169305363172,-0.197210244381699,0.843711065087198
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","BMP",-2.4540131637861,0.0358266226114717,-2.09980969106413,0.0772403086875437
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","Cer",5.3311909787661,4.71365428876991e-07,5.56467422508321,1.76999288949509e-07
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","CL",-1.99080760669401,0.0878024529546934,-1.32992567122322,0.275859531612464
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","DG",1.71955403556029,0.117115305964388,1.08071555575304,0.300145787964499
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","FA",2.02508324473388,0.0878024529546934,3.34799676858242,0.00212613220087797
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","HexCer",-1.7314232298194,0.117115305964388,-1.39696449619885,0.271326380344608
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","LPC",1.34930456074938,0.222006675396106,1.25366644081298,0.276617980783551
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","PA",-1.75419156478373,0.117115305964388,-1.62157579257645,0.197385321999709
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","PC",0.0895269181509962,0.928684656447737,-0.144044545751289,0.885500092282512
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","PE",-7.432558919295,3.96186432526877e-12,-5.79406070827946,7.30146304964708e-08
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","PG",-5.3985627701862,4.38141751810789e-07,-6.02739020008188,3.74956581126652e-08
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","PI",1.26493612009667,0.237977949483798,1.13276767134943,0.297273901117936
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","PS",-0.321441464142699,0.801381862649585,-1.22400930021947,0.276617980783551
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","SM",-4.14504293695179,0.000112339215414624,-3.55016229654399,0.00121962941150605
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_classmatched vs pipeline","TG",6.03086805536918,1.83652548408874e-08,4.34915047448619,5.75911231636881e-05
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","BMP",0.309708206663909,0.946075283458516,1.2275766369775,0.274940381510839
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","Cer",-2.9439329521384,0.0083266546586989,-4.24253559217072,7.37319470413603e-05
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","CL",-1.38829207943327,0.275698039340652,-1.36133342523809,0.260664024927373
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","DG",0.76495785495857,0.606154144143863,2.44010114120031,0.0319080495393734
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","FA",-5.3171963192113,5.07794985005179e-07,-10.0692552960637,2.07941275580058e-21
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","HexCer",-3.53026942938812,0.0013136412255631,-2.76055250908249,0.0147425798675382
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","LPC",-0.149622532553931,0.996719802196983,-1.57907712351565,0.191162579977989
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","PA",-0.00411236241866566,0.996719802196983,0.499832620833516,0.712297826406868
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","PC",-2.50044312126887,0.0269886644596041,-1.71148520483257,0.163806342636433
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","PE",5.9624170549887,1.83363830932894e-08,6.06140991669559,7.65846899602286e-09
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","PG",0.0808092524394008,0.996719802196983,-0.352997861702551,0.775906330676346
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","PI",-1.19530317057592,0.348462557938522,-0.265601142145794,0.790612044780405
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","PS",-1.87917499316692,0.113567074604135,-1.25259927339852,0.274940381510839
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","SM",-6.14950327698772,9.03400285286895e-09,-6.09780406944714,7.65846899602286e-09
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_classmatched vs pipeline","TG",7.74719114945177,4.08846828151234e-13,8.15221574628142,9.79056479557848e-15
+"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","BMP",0.0712709829626616,0.943199175449357,-0.138613585064197,0.889788969228439
+"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","Cer",-2.88368587457862,0.00863924534943995,-2.60183982319263,0.0202220335245928
+"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","CL",-3.59374077909453,0.00105674165400741,-3.45461605231992,0.00163631482836474
+"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","DG",-3.15847818948036,0.00410767153505528,-3.42088159234991,0.00163631482836474
+"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","FA",-5.57474591741447,1.67405445282756e-07,-8.66631534858808,3.44653790313187e-16
+"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","HexCer",0.434326360238664,0.780528640874844,1.42760685964005,0.288336309012588
+"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","LPC",0.159365795228085,0.935806361844815,-0.329155090894036,0.795129756141756
+"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","PA",-5.79458994150009,7.27936642650834e-08,-3.67295769962994,0.000956425736202972
+"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","PC",-2.73341510661671,0.0120016529800237,1.09920936504608,0.37090085125183
+"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","PE",3.58830061510982,0.00105674165400741,4.25243399486787,0.000117687610263029
+"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","PG",0.417448049716077,0.780528640874844,1.34097334579608,0.30049033474094
+"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","PI",-2.39485742871812,0.0252698581376479,-0.378515340369944,0.795129756141756
+"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","PS",-2.39493466158112,0.0252698581376479,-1.22316852480259,0.332417324802888
+"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","SM",0.459414098520451,0.780528640874844,-0.515889584272695,0.757585330057342
+"Lipid treatment Exp3 (in vitro)","LPS","IS_classmatched vs pipeline","TG",10.5586655513787,2.2693954654602e-23,6.22945863137786,5.56277139255157e-09
+"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","BMP",0.528799918319096,0.894089192549851,0.762590199419163,0.781230467349155
+"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","Cer",3.09510130622364,0.0152487548628998,2.96271746536062,0.0235201104189587
+"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","CL",-2.0547639811676,0.150798206680015,-2.34759618046893,0.0956393248524012
+"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","DG",-2.22178078140802,0.132829026083731,-1.2994459701754,0.582450006896719
+"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","FA",-0.236159939854332,0.894089192549851,-0.981648461665558,0.781230467349155
+"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","HexCer",-0.209020538553107,0.894089192549851,-0.488980062542966,0.781230467349155
+"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","LPC",-0.0259821423672473,0.979277797386257,-0.286503473066569,0.893727334316952
+"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","PA",-0.24198532980033,0.894089192549851,-0.511571246167218,0.781230467349155
+"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","PC",-1.93859146316453,0.158664575424444,-1.30749427724775,0.582450006896719
+"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","PE",1.0002045198017,0.76897879569318,0.672749866293015,0.781230467349155
+"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","PG",0.261379300321124,0.894089192549851,-0.158825071181735,0.894445351265989
+"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","PI",-0.260712774483054,0.894089192549851,-0.627682151723785,0.781230467349155
+"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","PS",-0.539341233984587,0.894089192549851,-0.703740470264249,0.781230467349155
+"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","SM",4.94305916957817,1.39463652936864e-05,3.45602326224258,0.00863863317865982
+"Lipid treatment Exp3 (in vitro)","SM","IS_classmatched vs pipeline","TG",-0.918052547808887,0.76897879569318,-0.132721882041995,0.894445351265989
+"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","BMP",0.823114167404238,0.513347956696528,0.604076216576819,0.629950672695078
+"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","Cer",3.80460707399633,0.000762022517383917,4.07804305038777,0.000251479820228359
+"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","CL",-5.21651387731397,3.4526735892294e-06,-4.91553171599781,1.59923333547777e-05
+"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","DG",-0.0148093778374159,0.988187799845286,-0.42376571112582,0.719834952648921
+"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","FA",-1.93719723314107,0.113697022387731,-2.28107210972489,0.0569888648447895
+"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","HexCer",-1.25347671051009,0.315575314126157,-1.13683326787807,0.426557536447588
+"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","LPC",2.50644336551131,0.0371536747925733,2.58447647211376,0.029764654973013
+"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","PA",-1.37204562822487,0.284030270538876,-1.44709663105886,0.317669173194918
+"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","PC",-3.06662398953487,0.0083804193311466,-2.94878114183304,0.0122977352342821
+"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","PE",-0.864559999240059,0.513347956696528,-0.261322581514847,0.793908272120665
+"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","PG",-1.48191648800368,0.260137952279896,-1.19849976749126,0.426557536447588
+"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","PI",-0.513740689507803,0.701041589645122,-0.675163178036908,0.624699041960522
+"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","PS",-0.154773519030077,0.939682838486357,-0.694655418448216,0.624699041960522
+"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","SM",2.2350635572173,0.0641930666263914,1.01901711032287,0.46273552538621
+"Lipid treatment Exp3 (in vitro)","C16_Cer","facility_BMIS vs pipeline","TG",3.89210128680514,0.000762022517383917,4.07553704341703,0.000251479820228359
+"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","BMP",1.25654617793309,0.392380959675004,1.09186063344652,0.427859057711146
+"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","Cer",4.0204917710743,0.000950075647528448,4.43737554907712,0.000154916642426036
+"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","CL",-2.60095848064996,0.0473051386673533,-1.92994555196452,0.202321584017204
+"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","DG",-1.03151738542771,0.417169305363172,-1.06931004215925,0.427859057711146
+"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","FA",-3.17275538164245,0.0117397548957721,-3.76377303114805,0.00134320978979141
+"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","HexCer",-0.232246347995693,0.81640365797221,0.315690751130475,0.868057186836179
+"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","LPC",1.0244408124313,0.417169305363172,0.757078679189233,0.612568028273817
+"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","PA",-0.457458558835921,0.693707812950904,-0.0427369358209954,0.965921465276804
+"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","PC",-1.83222371203529,0.149850085699823,-1.31052653245063,0.407954048247852
+"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","PE",2.0170250515299,0.132038638355838,2.38219908167065,0.0871642153941157
+"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","PG",0.821355649195524,0.475013587379133,1.47100584886202,0.354166808937872
+"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","PI",-2.10058981444133,0.132038638355838,-1.73249697813233,0.250664411699395
+"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","PS",-0.949358687249141,0.428391535348971,-0.678281966753237,0.62222634718089
+"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","SM",1.81469427883769,0.149850085699823,1.18958757436544,0.427859057711146
+"Lipid treatment Exp3 (in vitro)","C18_Cer","facility_BMIS vs pipeline","TG",1.14117705157485,0.417169305363172,-0.125466077866729,0.964483731198195
+"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","BMP",-2.4540131637861,0.0358266226114717,-2.87731844181519,0.00881374412275421
+"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","Cer",5.3311909787661,4.71365428876991e-07,6.33580481988245,5.78868852102885e-09
+"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","CL",-1.99080760669401,0.0878024529546934,-1.19652012141182,0.316136836401182
+"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","DG",1.71955403556029,0.117115305964388,-0.238124304894221,0.811843175378811
+"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","FA",2.02508324473388,0.0878024529546934,4.03153149847726,0.00018146804008247
+"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","HexCer",-1.7314232298194,0.117115305964388,-1.32828876415114,0.276669140325307
+"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","LPC",1.34930456074938,0.222006675396106,1.37829070227225,0.276669140325307
+"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","PA",-1.75419156478373,0.117115305964388,-1.37895548305805,0.276669140325307
+"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","PC",0.0895269181509962,0.928684656447737,-0.665457815035077,0.542080400616729
+"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","PE",-7.432558919295,3.96186432526877e-12,-5.84442102537084,5.46619343472678e-08
+"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","PG",-5.3985627701862,4.38141751810789e-07,-4.87818240638194,6.41193684209546e-06
+"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","PI",1.26493612009667,0.237977949483798,0.807991474673269,0.524157360210847
+"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","PS",-0.321441464142699,0.801381862649585,-0.726327445882127,0.539817517586878
+"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","SM",-4.14504293695179,0.000112339215414624,-3.75701533687652,0.000459788732776002
+"Lipid treatment Exp3 (in vitro)","C22_Cer","facility_BMIS vs pipeline","TG",6.03086805536918,1.83652548408874e-08,4.68751144707501,1.21094164521941e-05
+"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","BMP",0.309708206663909,0.946075283458516,0.640455416112736,0.652565606875411
+"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","Cer",-2.9439329521384,0.0083266546586989,-1.27130432085335,0.43708895363101
+"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","CL",-1.38829207943327,0.275698039340652,-1.40140896923765,0.403659562427499
+"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","DG",0.76495785495857,0.606154144143863,0.811714702143531,0.62099551342057
+"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","FA",-5.3171963192113,5.07794985005179e-07,-9.33946932522782,1.28810382856257e-18
+"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","HexCer",-3.53026942938812,0.0013136412255631,-2.20558089175222,0.0830563290376095
+"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","LPC",-0.149622532553931,0.996719802196983,-0.746796782486516,0.62099551342057
+"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","PA",-0.00411236241866566,0.996719802196983,0.875552552526543,0.62099551342057
+"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","PC",-2.50044312126887,0.0269886644596041,-0.457616279578479,0.71589461624207
+"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","PE",5.9624170549887,1.83363830932894e-08,7.2700078843132,6.20786466262879e-12
+"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","PG",0.0808092524394008,0.996719802196983,0.801181522907629,0.62099551342057
+"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","PI",-1.19530317057592,0.348462557938522,0.313940223530358,0.753644947345061
+"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","PS",-1.87917499316692,0.113567074604135,-0.428815397154075,0.71589461624207
+"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","SM",-6.14950327698772,9.03400285286895e-09,-3.9245271263638,0.000470313248458054
+"Lipid treatment Exp3 (in vitro)","C24_Cer","facility_BMIS vs pipeline","TG",7.74719114945177,4.08846828151234e-13,3.07451535976322,0.00816429813644784
+"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","BMP",0.0712709829626616,0.943199175449357,0.284467160318475,0.776123012538743
+"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","Cer",-2.88368587457862,0.00863924534943995,-2.50615879913624,0.030986135394852
+"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","CL",-3.59374077909453,0.00105674165400741,-3.59076463322917,0.00104695231992454
+"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","DG",-3.15847818948036,0.00410767153505528,-1.5043050617812,0.284745907515683
+"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","FA",-5.57474591741447,1.67405445282756e-07,-9.02120607133075,1.8867257743245e-17
+"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","HexCer",0.434326360238664,0.780528640874844,0.864363775817919,0.528595387277852
+"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","LPC",0.159365795228085,0.935806361844815,-0.313172226656905,0.776123012538743
+"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","PA",-5.79458994150009,7.27936642650834e-08,-3.91653422817008,0.000364411226222834
+"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","PC",-2.73341510661671,0.0120016529800237,-0.973770443122551,0.528595387277852
+"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","PE",3.58830061510982,0.00105674165400741,4.34562079153332,7.80055646658882e-05
+"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","PG",0.417448049716077,0.780528640874844,0.559451237823459,0.720005008924492
+"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","PI",-2.39485742871812,0.0252698581376479,-0.878513136143109,0.528595387277852
+"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","PS",-2.39493466158112,0.0252698581376479,-1.26315347072608,0.387913207602441
+"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","SM",0.459414098520451,0.780528640874844,0.4649820785304,0.740844999347879
+"Lipid treatment Exp3 (in vitro)","LPS","facility_BMIS vs pipeline","TG",10.5586655513787,2.2693954654602e-23,7.12292642855585,1.71314503548952e-11
+"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","BMP",0.528799918319096,0.894089192549851,0.422487182628783,0.909142393629842
+"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","Cer",3.09510130622364,0.0152487548628998,2.48132426479832,0.0996418084768355
+"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","CL",-2.0547639811676,0.150798206680015,-1.65651922456095,0.36747319294992
+"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","DG",-2.22178078140802,0.132829026083731,-1.74003368848417,0.36747319294992
+"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","FA",-0.236159939854332,0.894089192549851,-0.436618326803571,0.909142393629842
+"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","HexCer",-0.209020538553107,0.894089192549851,-0.114155005961526,0.909142393629842
+"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","LPC",-0.0259821423672473,0.979277797386257,-0.135731698504813,0.909142393629842
+"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","PA",-0.24198532980033,0.894089192549851,-0.212824157588014,0.909142393629842
+"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","PC",-1.93859146316453,0.158664575424444,-1.4643626833651,0.430415112376344
+"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","PE",1.0002045198017,0.76897879569318,0.791941602606063,0.909142393629842
+"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","PG",0.261379300321124,0.894089192549851,0.235016520740734,0.909142393629842
+"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","PI",-0.260712774483054,0.894089192549851,-0.185288999768447,0.909142393629842
+"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","PS",-0.539341233984587,0.894089192549851,-0.420359098603956,0.909142393629842
+"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","SM",4.94305916957817,1.39463652936864e-05,2.77484836384218,0.0846939984444797
+"Lipid treatment Exp3 (in vitro)","SM","facility_BMIS vs pipeline","TG",-0.918052547808887,0.76897879569318,-1.33575127276861,0.454987444076799
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","BMP",0.823114167404238,0.513347956696528,1.09622630604497,0.372676620825531
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","Cer",3.80460707399633,0.000762022517383917,3.30693033230882,0.00439048999730377
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","CL",-5.21651387731397,3.4526735892294e-06,-5.26811510103412,2.63359745765993e-06
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","DG",-0.0148093778374159,0.988187799845286,0.394324127285516,0.723432328187719
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","FA",-1.93719723314107,0.113697022387731,-3.25716025762215,0.00439048999730377
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","HexCer",-1.25347671051009,0.315575314126157,-1.41246845000476,0.237277667598862
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","LPC",2.50644336551131,0.0371536747925733,2.67268395215315,0.0230149874003979
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","PA",-1.37204562822487,0.284030270538876,-1.63357012102862,0.171210940840933
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","PC",-3.06662398953487,0.0083804193311466,-2.20745528523159,0.0688846109830396
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","PE",-0.864559999240059,0.513347956696528,-0.353994702367089,0.723432328187719
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","PG",-1.48191648800368,0.260137952279896,-1.73849491089284,0.15467378801021
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","PI",-0.513740689507803,0.701041589645122,-0.439422978607085,0.723432328187719
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","PS",-0.154773519030077,0.939682838486357,-0.402642003339565,0.723432328187719
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","SM",2.2350635572173,0.0641930666263914,1.93712293676202,0.113716510028007
+"Lipid treatment Exp3 (in vitro)","C16_Cer","IS_from_raw vs pipeline","TG",3.89210128680514,0.000762022517383917,3.84876084474542,0.000958395751254553
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","BMP",1.25654617793309,0.392380959675004,1.02553750238017,0.50901165512013
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","Cer",4.0204917710743,0.000950075647528448,4.45703444129185,0.000141674158116222
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","CL",-2.60095848064996,0.0473051386673533,-2.02537151260189,0.161802266074968
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","DG",-1.03151738542771,0.417169305363172,-0.894339707009479,0.557097266493869
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","FA",-3.17275538164245,0.0117397548957721,-4.02793311026759,0.000460532673735357
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","HexCer",-0.232246347995693,0.81640365797221,0.396572526390843,0.798212497153557
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","LPC",1.0244408124313,0.417169305363172,0.625248667911309,0.664973627919455
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","PA",-0.457458558835921,0.693707812950904,-0.172607326749675,0.924644968450851
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","PC",-1.83222371203529,0.149850085699823,-1.15486086975893,0.46589659899214
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","PE",2.0170250515299,0.132038638355838,2.17434592858013,0.149798253589302
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","PG",0.821355649195524,0.475013587379133,1.34030824191155,0.438144421974935
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","PI",-2.10058981444133,0.132038638355838,-1.45519014099123,0.437978725585741
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","PS",-0.949358687249141,0.428391535348971,-0.675610441444493,0.664973627919455
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","SM",1.81469427883769,0.149850085699823,1.26991980602874,0.438144421974935
+"Lipid treatment Exp3 (in vitro)","C18_Cer","IS_from_raw vs pipeline","TG",1.14117705157485,0.417169305363172,-0.03994575179788,0.968145935693953
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","BMP",-2.4540131637861,0.0358266226114717,-2.5543347754085,0.0231765821058755
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","Cer",5.3311909787661,4.71365428876991e-07,5.7300281112407,1.39615760738023e-07
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","CL",-1.99080760669401,0.0878024529546934,-1.65136355618842,0.165068022601946
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","DG",1.71955403556029,0.117115305964388,0.742599120820292,0.52838483369646
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","FA",2.02508324473388,0.0878024529546934,3.27671170933459,0.0032809010936252
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","HexCer",-1.7314232298194,0.117115305964388,-1.33329558370114,0.249271200427439
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","LPC",1.34930456074938,0.222006675396106,1.49817384321805,0.20169970778974
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","PA",-1.75419156478373,0.117115305964388,-1.67894147398441,0.165068022601946
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","PC",0.0895269181509962,0.928684656447737,0.0715728263432993,0.942959025488644
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","PE",-7.432558919295,3.96186432526877e-12,-5.67988654320178,1.39615760738023e-07
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","PG",-5.3985627701862,4.38141751810789e-07,-5.39426819812303,4.48387505581678e-07
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","PI",1.26493612009667,0.237977949483798,1.02037063249939,0.384810759465352
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","PS",-0.321441464142699,0.801381862649585,-0.283580433476241,0.832288193323287
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","SM",-4.14504293695179,0.000112339215414624,-2.61707771540786,0.0225730270318472
+"Lipid treatment Exp3 (in vitro)","C22_Cer","IS_from_raw vs pipeline","TG",6.03086805536918,1.83652548408874e-08,3.71889696782862,0.000800545375024874
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","BMP",0.309708206663909,0.946075283458516,1.05857049431089,0.483503208331662
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","Cer",-2.9439329521384,0.0083266546586989,-3.31768421013125,0.00355114338591993
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","CL",-1.38829207943327,0.275698039340652,-2.02956695312781,0.0915377883597042
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","DG",0.76495785495857,0.606154144143863,1.91487727179437,0.104718702115488
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","FA",-5.3171963192113,5.07794985005179e-07,-11.4207134546127,5.41190954856753e-27
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","HexCer",-3.53026942938812,0.0013136412255631,-3.09064346751552,0.00619074594010294
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","LPC",-0.149622532553931,0.996719802196983,-0.528003261315597,0.689581759024223
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","PA",-0.00411236241866566,0.996719802196983,0.104790261766204,0.916567433266017
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","PC",-2.50044312126887,0.0269886644596041,-0.359497369516374,0.770693623985274
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","PE",5.9624170549887,1.83363830932894e-08,5.47585461223306,2.88235553671649e-07
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","PG",0.0808092524394008,0.996719802196983,-0.553021425193012,0.689581759024223
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","PI",-1.19530317057592,0.348462557938522,-0.581271393005495,0.689581759024223
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","PS",-1.87917499316692,0.113567074604135,-0.939043668541961,0.521970298074072
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","SM",-6.14950327698772,9.03400285286895e-09,-3.02231814264953,0.0064629502336142
+"Lipid treatment Exp3 (in vitro)","C24_Cer","IS_from_raw vs pipeline","TG",7.74719114945177,4.08846828151234e-13,6.96142905777584,5.11711199138302e-11
+"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","BMP",0.0712709829626616,0.943199175449357,0.179347130380309,0.857708703900298
+"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","Cer",-2.88368587457862,0.00863924534943995,-1.98687272029058,0.101278520367324
+"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","CL",-3.59374077909453,0.00105674165400741,-3.12651530376851,0.00549075423616429
+"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","DG",-3.15847818948036,0.00410767153505528,-2.88960542456893,0.00989315252723268
+"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","FA",-5.57474591741447,1.67405445282756e-07,-8.62865240744348,4.66528169553032e-16
+"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","HexCer",0.434326360238664,0.780528640874844,1.29302345371311,0.302694790230687
+"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","LPC",0.159365795228085,0.935806361844815,-0.633708763374749,0.607436141685175
+"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","PA",-5.79458994150009,7.27936642650834e-08,-3.50881172106392,0.00177827647561607
+"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","PC",-2.73341510661671,0.0120016529800237,-1.59508483889861,0.208260220029126
+"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","PE",3.58830061510982,0.00105674165400741,4.09908811932557,0.000227667437782483
+"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","PG",0.417448049716077,0.780528640874844,1.2222029922832,0.302694790230687
+"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","PI",-2.39485742871812,0.0252698581376479,-0.961974258978183,0.420426692702686
+"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","PS",-2.39493466158112,0.0252698581376479,-1.24116079433182,0.302694790230687
+"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","SM",0.459414098520451,0.780528640874844,0.391033029120169,0.745577886619139
+"Lipid treatment Exp3 (in vitro)","LPS","IS_from_raw vs pipeline","TG",10.5586655513787,2.2693954654602e-23,7.738391649148,2.18062598748032e-13
+"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","BMP",0.528799918319096,0.894089192549851,0.909093250650707,0.69469625946641
+"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","Cer",3.09510130622364,0.0152487548628998,3.07417424169595,0.016347066975515
+"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","CL",-2.0547639811676,0.150798206680015,-2.73038419973295,0.0322974956503808
+"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","DG",-2.22178078140802,0.132829026083731,-1.55764977073253,0.412352848164028
+"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","FA",-0.236159939854332,0.894089192549851,-1.18435851510969,0.591521473500029
+"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","HexCer",-0.209020538553107,0.894089192549851,-0.440235714747751,0.869662919940384
+"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","LPC",-0.0259821423672473,0.979277797386257,-0.0793769818034113,0.936751818290831
+"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","PA",-0.24198532980033,0.894089192549851,-0.587364004105465,0.835677363937363
+"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","PC",-1.93859146316453,0.158664575424444,-1.48677967600373,0.412352848164028
+"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","PE",1.0002045198017,0.76897879569318,0.896012419847057,0.69469625946641
+"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","PG",0.261379300321124,0.894089192549851,-0.151231497566583,0.936751818290831
+"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","PI",-0.260712774483054,0.894089192549851,-0.391225705789218,0.869662919940384
+"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","PS",-0.539341233984587,0.894089192549851,-0.680623379858617,0.827164561221656
+"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","SM",4.94305916957817,1.39463652936864e-05,4.57769701408348,8.12502943466413e-05
+"Lipid treatment Exp3 (in vitro)","SM","IS_from_raw vs pipeline","TG",-0.918052547808887,0.76897879569318,-0.216692169103955,0.936751818290831
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C16_Cer","IS_classmatched vs pipeline","Cer",2.82594309426849,0.0195458644706711,3.1397551707822,0.00712867856071052
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C16_Cer","IS_classmatched vs pipeline","LPC",1.84394920712295,0.11985477211612,1.91712308130599,0.0891886175959282
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C16_Cer","IS_classmatched vs pipeline","PC",-4.14840266371903,0.000310492630287032,-3.53584201739087,0.00352756679185587
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C16_Cer","IS_classmatched vs pipeline","PG",-1.92948048132677,0.11985477211612,-2.15931718047986,0.0625191098567791
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C16_Cer","IS_classmatched vs pipeline","PI",-1.11840241385496,0.301584093118755,-1.15301414749102,0.285037912343717
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C16_Cer","IS_classmatched vs pipeline","PS",-0.638833650365638,0.523198551356429,-1.77957937082159,0.100933261186787
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C16_Cer","IS_classmatched vs pipeline","SM",1.32667419828331,0.246893408223734,-1.02959859347174,0.303653515247785
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C16_Cer","IS_classmatched vs pipeline","TG",1.78442217108944,0.11985477211612,2.55599937184117,0.0289532402694471
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C18_Cer","IS_classmatched vs pipeline","Cer",3.18831120002752,0.0121031927121274,3.29604983165405,0.00835292175744174
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C18_Cer","IS_classmatched vs pipeline","LPC",0.684809088761918,0.658339281823231,0.831057466993389,0.591377904741447
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C18_Cer","IS_classmatched vs pipeline","PC",-2.16782686563456,0.0943304599802432,-0.766796329220491,0.591377904741447
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C18_Cer","IS_classmatched vs pipeline","PG",0.461034903084314,0.737093506212194,0.406972308894742,0.684187524450039
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C18_Cer","IS_classmatched vs pipeline","PI",-2.10928329324431,0.0943304599802432,-1.50110984606383,0.535616585397806
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C18_Cer","IS_classmatched vs pipeline","PS",-1.03907517887294,0.478766157242197,-1.05607152926934,0.582803465296035
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C18_Cer","IS_classmatched vs pipeline","SM",1.25289527931879,0.421558294474453,0.53793293065607,0.675248167649416
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C18_Cer","IS_classmatched vs pipeline","TG",0.137296747531622,0.890846761881006,-1.11107554787757,0.582803465296035
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C22_Cer","IS_classmatched vs pipeline","Cer",4.23508679784327,7.1473752760032e-05,4.59805612545113,2.12090657329313e-05
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C22_Cer","IS_classmatched vs pipeline","LPC",0.766802499724134,0.50689115695148,0.829806535055955,0.465154473931715
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C22_Cer","IS_classmatched vs pipeline","PC",-1.20440224869028,0.366328022256006,-0.93697884008631,0.465154473931715
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C22_Cer","IS_classmatched vs pipeline","PG",-5.7018675796672,1.55250906001998e-07,-5.89453444511372,5.26171714943826e-08
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C22_Cer","IS_classmatched vs pipeline","PI",0.484163503448204,0.628463621897751,0.595342370232009,0.551860856170885
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C22_Cer","IS_classmatched vs pipeline","PS",-0.833802081871529,0.50689115695148,-1.4398317839993,0.240779269898844
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C22_Cer","IS_classmatched vs pipeline","SM",-4.72334602455106,1.18103723238611e-05,-3.74810808915375,0.000525664292587587
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C22_Cer","IS_classmatched vs pipeline","TG",3.83936371217037,0.000275549117377822,2.91365467243162,0.00743664571642782
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C24_Cer","IS_classmatched vs pipeline","Cer",-2.98261943475726,0.00796092376875698,-4.41390545018096,3.26278284062172e-05
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C24_Cer","IS_classmatched vs pipeline","LPC",-0.178418701791154,0.966974141449242,-1.65706329252649,0.156928135520501
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C24_Cer","IS_classmatched vs pipeline","PC",-2.64378358791579,0.0168675056167004,-1.98485927263797,0.0953184412740117
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C24_Cer","IS_classmatched vs pipeline","PG",0.0414225616168853,0.966974141449242,-0.454398808699447,0.702555672584123
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C24_Cer","IS_classmatched vs pipeline","PI",-1.23228479661413,0.291162837852167,-0.382072913319708,0.702555672584123
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C24_Cer","IS_classmatched vs pipeline","PS",-1.89421765460995,0.0939573901837846,-1.34112885126473,0.240580286696072
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C24_Cer","IS_classmatched vs pipeline","SM",-6.25961324096581,3.12144452750891e-09,-6.36377296286936,1.66672216870409e-09
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","C24_Cer","IS_classmatched vs pipeline","TG",8.70247418110509,3.06032179273936e-16,9.0067872843739,2.81557681196103e-17
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","LPS","IS_classmatched vs pipeline","Cer",-3.91281900294363,0.000273919771022853,-3.7708838358208,0.000721551816642853
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","LPS","IS_classmatched vs pipeline","LPC",-0.426415722480967,0.754801016693082,-0.990254015710114,0.429983740524991
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","LPS","IS_classmatched vs pipeline","PC",-4.55771049268974,2.55365483149539e-05,-0.512475517591924,0.60852511609539
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","LPS","IS_classmatched vs pipeline","PG",-0.312471877200056,0.754801016693082,0.613631492882219,0.60852511609539
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","LPS","IS_classmatched vs pipeline","PI",-3.35312686895338,0.00170866705702802,-1.32757817817517,0.295794029127564
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","LPS","IS_classmatched vs pipeline","PS",-3.14117827210933,0.0028378984855349,-2.01295887060435,0.118955752950148
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","LPS","IS_classmatched vs pipeline","SM",-0.492543312663585,0.754801016693082,-1.60790896635963,0.216864250126542
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","LPS","IS_classmatched vs pipeline","TG",9.22171540286014,5.03894334766192e-18,4.16386938113455,0.000290783599126873
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","SM","IS_classmatched vs pipeline","Cer",2.48327646446424,0.0532661907650058,2.51008844173836,0.049430704099279
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","SM","IS_classmatched vs pipeline","LPC",-0.146452989244918,0.945540755130843,-0.387304638173314,0.760257023205826
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","SM","IS_classmatched vs pipeline","PC",-2.05465349142036,0.107698549614387,-1.56889618568117,0.312667714811271
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","SM","IS_classmatched vs pipeline","PG",0.0683389962964448,0.945540755130843,-0.305295784072235,0.760257023205826
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","SM","IS_classmatched vs pipeline","PI",-0.403495803327205,0.915654933457616,-0.756032834980374,0.599939954994409
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","SM","IS_classmatched vs pipeline","PS",-0.600681828734039,0.877281159389435,-0.780171231098111,0.599939954994409
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","SM","IS_classmatched vs pipeline","SM",4.07168198646706,0.000428549561961693,2.95047506995479,0.0264700254322724
+"Lipid treatment Exp3 (in vitro) [class-matched lipids only]","SM","IS_classmatched vs pipeline","TG",-1.49475934460602,0.271107817909136,-0.761201278651016,0.599939954994409

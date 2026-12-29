@@ -10,7 +10,7 @@
 #
 # WHERE IT CAME FROM. Main Figure 3F until the knockdown read-outs became one grid. Two things
 # changed with the move. It is drawn from Table S15 rather than from the saved
-# enzyme_knockdown_class_survey_points.csv, which holds four arms and not the Elovl3-ordered one, so the arm reported
+# enzyme_knockdown_class_survey_points.csv, which holds four arms and not the Elovl1 one, so the arm reported
 # as an Elovl1 knockdown - the arm Figures 3D and 3E are built on -
 # is on the page for the first time. And the page is taller than the 148 pt it had in the main
 # figure, so the background cloud is drawn small again and the marked sets large: at one marker

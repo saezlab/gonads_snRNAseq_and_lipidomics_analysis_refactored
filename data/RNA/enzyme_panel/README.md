@@ -75,7 +75,7 @@ The expanded panel adds three groups to the five of the original panel:
 | **Total** | **97** | **269** | **366** |
 
 All five knockdown arms of Figure 3 are in the expanded panel: *Sgms1* (head group and backbone),
-*Cers6* (sphingoid base and N-acyl length), *Elovl3* and *Elovl6* (elongation cycle) and *Scd1*
+*Cers6* (sphingoid base and N-acyl length), *Elovl1* and *Elovl6* (elongation cycle) and *Scd1*
 (desaturation). The rule readmits 80 of the 97 on its own evidence; the remaining 17 (*Aacs*,
 *Acot13*, *Acsf2*, *Acss3*, *Cbr4*, *Cln5*, *Cyb5a*, *Desi1*, *Desi2*, *Hibch*, *Mblac2*, *Oxsm*,
 *Ppt1*, *Ppt2*, *Slc27a6*, *Them4*, *Them7*) are carried by rule 1 alone. For 26 of the 80 the

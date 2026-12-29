@@ -5,7 +5,7 @@ estimate is read from a released table, or recomputed by the workflow that owns 
 
 | Entry | Script | Panels |
 | --- | --- | --- |
-| `sphingolipid_chain_length_panels` | `scripts/reports/sphingolipid_chain_length_panels.R` | 3A, 3B and the enzyme survey of the supplement |
+| `sphingolipid_chain_length_panels` | `scripts/reports/sphingolipid_chain_length_panels.R` | 1K, 3A, 3B and the enzyme survey of the supplement |
 | `enzyme_knockdown_design_schematic` | `scripts/reports/enzyme_knockdown_design_schematic.R` | 3C |
 | `enzyme_knockdown_arm_grid` | `scripts/reports/enzyme_knockdown_arm_grid.R` | 3D, 3E, 3F |
 
@@ -28,6 +28,8 @@ lipids of each row's own test in 3F.
 
 ## What each panel shows, and what it reads
 
+- **1K** The sphingolipid sex effect by inferred N-acyl chain length, mouse liver over human plasma
+  on one chain-length axis, from the same table and function as 3A, set in Figure 1's type.
 - **3A** The sphingolipid sex effect by inferred N-acyl chain length, mouse liver beside human
   plasma, from `TableS3b_human_plasma_lipidome_comparison.csv` (Workflow 19). Drawn by
   `plasma_sphingolipid_panel()` in `scripts/reports/cohort_panels_plasma.R`.
@@ -44,8 +46,7 @@ lipids of each row's own test in 3F.
 - **3D-F** share four rows, one per depleted gene, in the order Cers6, Sgms1, Elovl1, Scd1 - the two
   female-biased genes first, then the two male-biased - named at the far left of 3D in the colour of the
   sign of its hepatocyte gonadal effect (`pseudobulk/ttop_full_long.csv`, Workflow 02), each with a
-  plain black "KD" under it. The arm ordered against Elovl3 depletes Elovl1 and is reported as an
-  Elovl1 knockdown, as in Table S15.
+  plain black "KD" under it. The elongase arm is Elovl1, as in Table S15.
 - **3D** Expression of the target in the four control and four knockdown wells, from the paired
   RNA-seq, max-normalised to a 0-1 axis with ticks at the quarters.
 - **3E** The change of the sphingolipids from the control by N-acyl chain length: knockdown minus
@@ -78,7 +79,7 @@ lipids of each row's own test in 3F.
 - 3A's one-line x axis title is narrower than the plotting area it sits under.
 - No placed label overlaps a marker or another label; point jitter is drawn under a fixed seed, so
   re-running reproduces the committed pages byte for byte.
-- For 3C: no pictogram is distorted, no label is an arm name, and Elovl3 is never drawn.
+- For 3C: no pictogram is distorted.
 
 ## Running them
 

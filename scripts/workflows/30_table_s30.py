@@ -401,7 +401,7 @@ C["KD_APR2504"] = dict(C["KD_ALL"], pl="Bulk RNA-seq (STAR/HTSeq)",
                              f"({len({r['sirna'] for r in apr_rows})} targets + 1 shared control arm)")
 ek = rd("../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv", "CSB334 enzyme-knockdown lipidomics wells")
 ekc = Counter(r["sirna"] for r in ek)
-C["KD_CSB334"] = dict(ds="Primary hepatocyte siRNA, enzyme knockdown (Cers6, Sgms1, Scd1, Elovl6; Elovl3 not expressed, not shown), CSB334; one preparation pooled from two female mice",
+C["KD_CSB334"] = dict(ds="Primary hepatocyte siRNA, enzyme knockdown (Cers6, Sgms1, Scd1, Elovl1, Elovl6), CSB334; one preparation pooled from two female mice",
                       pl="LC-MS/MS lipidomics + bulk RNA-seq (primary hepatocytes)", unit="wells (technical replicates of 1 pooled preparation)",
                       n=", ".join(f"{k} {v}" for k, v in ekc.items()) + f" wells ({len(set(r['replicate_block'] for r in ek))} replicate sets)",
                       total=f"{len(ek)} wells", ex=EX_KD, conf=V, ev="../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv; Table S19")
@@ -520,6 +520,7 @@ PANELS = [
  ("1", "H", "TG log2FC by carbon number x double bonds", ["FCG_LIP"], "-", "Fig1H"),
  ("1", "I", "Schematic: mouse liver vs human plasma lipid matching", ["FCG_LIP", "PLASMA"], "n = 305 matched species", "Fig1I"),
  ("1", "J", "Class-level mean effects, mouse vs human", ["FCG_LIP", "PLASMA"], "-", "Fig1J"),
+ ("1", "K", "Sphingolipid sex bias by N-acyl chain length, mouse liver vs human plasma", ["FCG_LIP", "PLASMA"], "-", "Fig1K"),
  ("2", "A", "FCG + sci-RNA-seq design schematic", ["FCG_RNA"], "-", "Fig2A"),
  ("2", "B", "Chromosomal sex: cell-type PC1 ridgelines + hepatocyte XY vs XX volcano", ["FCG_RNA_CHR"], "-", "Fig2B"),
  ("2", "C", "Gonadal sex: cell-type PC1 ridgelines + hepatocyte volcano", ["FCG_RNA"], "-", "Fig2C"),
@@ -925,8 +926,8 @@ COHORT = {
          + arms(rna_arm["20250325"], "neg2 sult3a1 abcb1a cyp2a4 mtmr11 mindy3 esco2 kitl", 2), HEP_N),
  "apr": (PREP, "Primary hepatocyte preparation, siRNA round 2025-04-23", HEP, "siRNA against Cyp2b9, Cyp2c38, Cyp2d9, Sult3a1 and Mtmr11; Neg2 control; " + WELLS4, HEP_N),
  "csb334": (PREP, "Primary hepatocyte preparation, enzyme knockdown CSB334", HEP,
-            "siRNA against Cers6, Sgms1, Scd1, Elovl6 and Elovl1 (the siRNA ordered against Elovl3); Neg2 control; "
-            + arms(ekc, "Neg2 Cers6 Elovl3 Elovl6 Scd1 Sgms1", 4), HEP_N),
+            "siRNA against Cers6, Sgms1, Scd1, Elovl6 and Elovl1; Neg2 control; "
+            + arms(ekc, "Neg2 Cers6 Elovl1 Elovl6 Scd1 Sgms1", 4), HEP_N),
  "csb335": (PREP, "Primary hepatocyte preparation, lipid treatment CSB335", HEP,
             "Vehicle, Cer(d18:1/16:0), Cer(d18:1/18:0), Cer(d18:1/22:0), Cer(d18:1/24:1), SM(d18:0/16:0) or LPS(18:0); "
             + arms(ltc, "VO C16-Cer C18-Cer C22-Cer C24-Cer SM LPS", 4), HEP_N),
