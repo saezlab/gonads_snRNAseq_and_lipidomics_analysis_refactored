@@ -79,7 +79,7 @@ repo <- function(...) file.path(FCGL_REPO, ...)
 out_tab <- repo("results/current/03_gonadal_sex_biased_regulatory_circuitry",
                 "in_vitro_validation/chain_specificity/tables")
 dir.create(out_tab, recursive = TRUE, showWarnings = FALSE)
-panel_main <- repo("results/figure_panels/FigureS10")
+panel_main <- repo("results/figure_panels/FigureS11")
 panel_supp <- repo("results/figure_panels/FigureS7")
 panel_unplaced <- repo("results/figure_panels/_candidates")
 panel_fig4 <- repo("results/figure_panels/Figure4")
