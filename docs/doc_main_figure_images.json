@@ -83,17 +83,17 @@
       "width_pt": 451.2755
     },
     "6": {
-      "height_pt": 456.79,
+      "height_pt": 484.55,
       "legend": "Figure 6: Gonadal sex polarizes gene-lipid associations along the portocentral axis",
-      "objectId": "kix.5dclue2rjqaj",
+      "objectId": "kix.u3nn9if4jqmn",
       "png": "FCGL_Fig6.png",
       "png_px": [
         2455,
-        2485
+        2636
       ],
-      "png_sha256": "ba43f224fe55afe220c56e042ea5d1badcb0640b300055887fc86c43800f4663",
-      "pushed_at": "2026-12-29T04:09:45+01:00",
-      "pushed_revision": "AIABs5-PT82VWvX0piirOvOb4kXlWjyz9wOZ388IGBpr3nwDcbu3B5wJiUHK-bo50WaosL9pizVJT-5A3UHI4YWbSsquTqmzPJkxWp-gq7Ke",
+      "png_sha256": "67ef83dd67a8d3bee9820411e3c8a640c67824950951f8d91480228019f3008f",
+      "pushed_at": "2026-12-29T22:07:11+01:00",
+      "pushed_revision": "AIABs5-N6KmgBGVfW5oyBnqnpX_TK0H9xmM4pRftdCmRuJdlhMPqHM-UgY4zIaJ1UDrI5W-dVrBkeiSUs3b2vp_KTdGIAQJ77lj6aWjjr9Je",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/ig1pxjwhkit0at5pt3luc/FCGL_Fig6.png?rlkey=wfwyxfg9whw7oz4zdyattqru9&raw=1",
       "width_pt": 451.2756
