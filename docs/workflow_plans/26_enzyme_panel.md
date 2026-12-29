@@ -2,7 +2,7 @@
 
 The manuscript ("Gonadal sex shapes a coordinated gene-lipid programme in
 hepatocytes") and the reviewer letter (major point 5; R1.12) score apanel of 97 enzymes that set acyl-chain length and saturation. Workflow 26
-produces [Figure 3B](../../results/current_panels.md#fig3b) and
+produces [Figure 3A](../../results/current_panels.md#fig3a) and
 [Figure S7A](../../results/current_panels.md#figs7a), and the panel
 component of Table S15; the knockdown component of Table S15 is
 [Workflow 07](07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s8c)
@@ -102,7 +102,7 @@ OR 2.84, p = 0.109 on the 97-enzyme panel.
 
 The expanded run is published at
 `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel_expanded/`.
-Figures 3B and 3C and the mediation, chromatin and zonation analyses still read
+Figures 3A and S7A and the mediation, chromatin and zonation analyses still read
 the 97-enzyme panel; only Figure S7B is drawn from the expanded one.
 
 ## Vulnerabilities and notes for the text
@@ -156,7 +156,7 @@ its tile, and the cell type itself stays in `enzyme_hepatocyte_expression_highes
 in the full five-cell-type `enzyme_hepatocyte_expression.csv` and in Table S15. On the expanded
 panel the page is 508 × 460 pt in seven columns, with 176 of the 324 genes
 marked as highest elsewhere. The script stops rather than drop below the 7 pt
-type floor, overflow the page or spill onto a second one. Figures 3B
+type floor, overflow the page or spill onto a second one. Figures 3A
 and 3C are redrawn at their main-figure size by
 `scripts/reports/sphingolipid_chain_length_panels.R`, which calls this
 workflow's own fit rather than a stored copy

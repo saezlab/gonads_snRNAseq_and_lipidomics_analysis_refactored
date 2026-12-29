@@ -375,7 +375,7 @@ sorted_maldi_zonation_panel <- function(path) {
       all(fit_ends > y_range[1L] & fit_ends < y_range[2L]))
   plot <- ggplot2::ggplot(ions, ggplot2::aes(sorted_zonation, maldi_zonation)) +
     ggplot2::geom_point(ggplot2::aes(colour = same_sign_zonation), size = 1.05) +
-    # THE TREND LINE, at Figure 3B's weight and colour and fitted on every point drawn. It is drawn
+    # THE TREND LINE, at Figure 3A's weight and colour and fitted on every point drawn. It is drawn
     # AFTER the points, so the reference line stands above the data as it does everywhere else in
     # this paper. The two dashed zero lines this panel used to carry are gone with it (James,
     # 28 December 2026: "remove the 0 dashed lines"); the zero of either axis is still ticked.

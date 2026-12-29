@@ -158,7 +158,7 @@ SORTED_CHAIN_CERS6_BAND <- c(15, 17)
 #        tinting on it would assert a link this work does not have. James, 28 December 2026: leave
 #        Elovl3 out entirely - no tint and no name.
 #   C24+ yes. Elovl1 is male-biased in hepatocytes (t = 5.31, FDR 5.4e-05) AND is one of the four
-#        knockdown arms, and Figure 3E already reports its own set as "C24+ N-acyl vs Other N-acyl,
+#        knockdown arms, and Figure 3G already reports its own set as "C24+ N-acyl vs Other N-acyl,
 #        p = 2e-11"; FKA_OWN_SET in scripts/figures/figure_3.R reads Elovl1 = "C24+ N-acyl
 #        sphingolipid", the exact counterpart of Cers6 = "C16:0 N-acyl sphingolipid".
 # WHAT A TINT MEANS, and the legend must say it in these terms: it marks the stretch of the axis that

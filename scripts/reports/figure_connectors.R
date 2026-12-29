@@ -98,7 +98,7 @@ FIG1D_AT <- c(left = 225.40, top = 19.69)              # the link of Figure 1D o
 # DEPTH is copied from the brackets this paper already draws beside ridge-style rows: the inner
 # pericentral and outer periportal brackets of fcg_composition_panel() in cohort_panels_fcg.R, Figure 5A.
 # Measured on the committed results/figure_panels/Figure5/Figure5A.pdf, their spines stand at x = 153.668
-# and 171.125 and every arm is 1.871 pt long. (Figure 3B is now a gonadectomy scatter and 3C a design
+# and 171.125 and every arm is 1.871 pt long. (Figure 3A is now a gonadectomy scatter and 3D a design
 # schematic, so the brackets James remembers are these.)
 #
 # SPAN is no longer a constant: each bracket is as tall as the ink of its own class's species cloud in

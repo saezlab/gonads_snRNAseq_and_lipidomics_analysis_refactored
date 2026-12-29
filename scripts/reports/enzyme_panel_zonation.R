@@ -205,7 +205,7 @@ epz_panel <- function(d, square) {
     nrow(back) + nrow(front) == nrow(d) && !any(!is.na(back$class)) && !anyNA(front$class))
   # The lead enzyme is drawn over everything, in a dark grey. It was black until 28 December 2026, when
   # James asked for "dark grey instead of black"; the grey is MSP_LEAD_ENZYME_GREY, named once in
-  # manuscript_panel_io.R because Cers6 is marked out in Figure 3B and in the knockdown read-outs too and
+  # manuscript_panel_io.R because Cers6 is marked out in Figure 3A and in the knockdown read-outs too and
   # the three must not drift apart. The colour is still none of the four classes and none of the ground's
   # grey, so the mark says "the gene this figure is about" and nothing else, and both of those are asserted
   # rather than assumed. The gene is also not one Figure 6 selects; if it ever were, the panel's own

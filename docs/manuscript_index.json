@@ -3,7 +3,7 @@
   "figures": {
     "1": "ABCDEFGHIJK",
     "2": "ABCDEFGHIJ",
-    "3": "ABCDEFGHI",
+    "3": "ABCDEFG",
     "4": "ABCDEFGHIJKL",
     "5": "ABCDEFGHIJKL",
     "6": "ABCDEFGHI",
@@ -315,9 +315,7 @@
     },
     {
       "refs": [
-        "Fig1K",
-        "Fig3A",
-        "Fig3I"
+        "Fig1K"
       ],
       "sections": [
         "03",
@@ -343,7 +341,7 @@
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv"
       ],
-      "note": "Figure 1K since 29 December 2026: mouse liver over human plasma on one chain-length axis, 166 x 208 pt at the type of Figure 1, from the same plasma_sphingolipid_panel() object as Figures 3A and 3I. It had been Figure 3A since 26 December 2026, when the new Figure 3 took it. It spent the afternoon as a panel of a lipid Figure 3 that was dropped the same evening, the panel going back to the end of Figure 1 as before; panel letters below are that short-lived figure's. One point per matched species, with the bin mean where a bin holds more than one. Covers every sphingolipid class in the matched table - Cer, SM, HexCer, Hex2Cer, Hex3Cer and GM3, 58 compositions - not sphingomyelin alone, which gave 21 over the same bins. Pooling does not create the chain-length trend, which has the same sign within each class on its own (Spearman rho of mouse log2FC against N-acyl: Cer +0.22, SM +0.27, HexCer +0.53), and it does not move the bands, which still identify C22 in mouse and C24 in human; mouse C22 rests on 8 species rather than 3 and human C24 on 11 rather than 2. Moved from Figure 1K to Figure 3B on 20 December 2026, so the chain-length panel sits with the C22 result it supports, and relettered 3C later the same day when the Pnpla3 knockout lipidome became 3B; the panel itself is unchanged apart from its contrast label, which now reads gonadal male / female rather than testes / ovaries. Relettered one letter up on 20 December 2026, to Fig3D, when a knockout-mouse schematic became Figure 3A and every other panel shuffled along by one letter. Moved out of the main figures on 20 December 2026, when the new lipid Figure 3 was dropped and its content went to the supplement: this panel is now Figure 1K. Drawn into Figure 3A by scripts/reports/sphingolipid_chain_length_panels.R, at 180 x 209 pt for its slot on the Figure 3 artboard; the values and the producer function plasma_sphingolipid_panel() are unchanged.\n\nSPLIT IN TWO on 29 December 2026. Until then this was one panel carrying mouse liver over human plasma on a shared chain-length axis. Figure 3 now runs in three rows - all the mouse data, then two mouse protein panels, then the human validation (James, 29 December 2026) - so the halves stand in different rows and were REDRAWN at their own page sizes, each with its own chain-length axis: Figure 3A is the mouse half at 166 x 199 pt at the head of row 1, Figure 3I the human half at 165 x 210 pt at the foot of row 3, where the figure now ends. Both come from the same plasma_sphingolipid_panel() object, so the 70 matched compositions, the jitter seed, the colours and the facet titles are unchanged; only the rows drawn differ, and each half asserts it still carries all 70."
+      "note": "Figure 1K since 29 December 2026: mouse liver over human plasma on one chain-length axis, 166 x 208 pt at the type of Figure 1, from the same plasma_sphingolipid_panel() object. It had been Figure 3A since 26 December 2026, when the new Figure 3 took it. It spent the afternoon as a panel of a lipid Figure 3 that was dropped the same evening, the panel going back to the end of Figure 1 as before; panel letters below are that short-lived figure's. One point per matched species, with the bin mean where a bin holds more than one. Covers every sphingolipid class in the matched table - Cer, SM, HexCer, Hex2Cer, Hex3Cer and GM3, 58 compositions - not sphingomyelin alone, which gave 21 over the same bins. Pooling does not create the chain-length trend, which has the same sign within each class on its own (Spearman rho of mouse log2FC against N-acyl: Cer +0.22, SM +0.27, HexCer +0.53), and it does not move the bands, which still identify C22 in mouse and C24 in human; mouse C22 rests on 8 species rather than 3 and human C24 on 11 rather than 2. Moved from Figure 1K to Figure 3B on 20 December 2026, so the chain-length panel sits with the C22 result it supports, and relettered 3C later the same day when the Pnpla3 knockout lipidome became 3B; the panel itself is unchanged apart from its contrast label, which now reads gonadal male / female rather than testes / ovaries. Relettered one letter up on 20 December 2026, to Fig3D, when a knockout-mouse schematic became Figure 3A and every other panel shuffled along by one letter. Moved out of the main figures on 20 December 2026, when the new lipid Figure 3 was dropped and its content went to the supplement: this panel is now Figure 1K. Drawn into Figure 3A by scripts/reports/sphingolipid_chain_length_panels.R, at 180 x 209 pt for its slot on the Figure 3 artboard; the values and the producer function plasma_sphingolipid_panel() are unchanged.\n\nSPLIT IN TWO on 29 December 2026. Until then this was one panel carrying mouse liver over human plasma on a shared chain-length axis. Figure 3 now runs in three rows - all the mouse data, then two mouse protein panels, then the human validation (James, 29 December 2026) - so the halves stand in different rows and were REDRAWN at their own page sizes, each with its own chain-length axis: Figure 3A is the mouse half at 166 x 199 pt at the head of row 1, Figure 3I the human half at 165 x 210 pt at the foot of row 3, where the figure now ends. Both come from the same plasma_sphingolipid_panel() object, so the 70 matched compositions, the jitter seed, the colours and the facet titles are unchanged; only the rows drawn differ, and each half asserts it still carries all 70."
     },
     {
       "refs": [
@@ -1368,7 +1366,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/scd1_lipid_set_tests.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/scd1_lipid_set_members.csv"
       ],
-      "note": "The Scd1 lipid set of Figure 3F in CF453: chain-resolved TG and DG carrying a 16:1 or 18:1 chain (183 species) beside the other chain-resolved TG and DG (96), by the chain rule of ekd_chains(). One point per mouse: the mean over the set of log2 abundance, each lipid measured from its mean over all the standard-diet animals. Printed p: diet x sex term of lm(y ~ sex * diet) (0.0069 and 0.0011). Male minus female 0.10 on SD and 0.64 on WD with 16:1 or 18:1, −0.23 and 0.60 without. On Western diet the species carrying 16:1 or 18:1 rise by 1.69 log2 in females and 2.23 in males (diet_female and diet_male of scd1_lipid_set_tests.csv); the other chain-resolved TG and DG do not. The change of the sex difference is not confined that way: it is 0.29 log2 larger without a 16:1 or 18:1 chain than with one, the three-way set x diet x sex contrast, p = 0.034. The panel prints and the Results quote the committed scd1_lipid_set_tests.csv, which the report reads back and checks against every run to 1e-8. The two columns are named again from 28 December 2026 (James: \"its not clear what the two columns/m vs f comparisons represent so please put some concise headings above each\"): the strip carries the set and its species count, \"With 16:1/18:1 (n = 183)\" and \"Without (n = 96)\", on two lines, and the producer asserts that the widest line of a heading fits inside the facet it names. The y axis title reads \"Western diet response\" without the hyphen."
+      "note": "The Scd1 lipid set of Figure 3G in CF453: chain-resolved TG and DG carrying a 16:1 or 18:1 chain (183 species) beside the other chain-resolved TG and DG (96), by the chain rule of ekd_chains(). One point per mouse: the mean over the set of log2 abundance, each lipid measured from its mean over all the standard-diet animals. Printed p: diet x sex term of lm(y ~ sex * diet) (0.0069 and 0.0011). Male minus female 0.10 on SD and 0.64 on WD with 16:1 or 18:1, −0.23 and 0.60 without. On Western diet the species carrying 16:1 or 18:1 rise by 1.69 log2 in females and 2.23 in males (diet_female and diet_male of scd1_lipid_set_tests.csv); the other chain-resolved TG and DG do not. The change of the sex difference is not confined that way: it is 0.29 log2 larger without a 16:1 or 18:1 chain than with one, the three-way set x diet x sex contrast, p = 0.034. The panel prints and the Results quote the committed scd1_lipid_set_tests.csv, which the report reads back and checks against every run to 1e-8. The two columns are named again from 28 December 2026 (James: \"its not clear what the two columns/m vs f comparisons represent so please put some concise headings above each\"): the strip carries the set and its species count, \"With 16:1/18:1 (n = 183)\" and \"Without (n = 96)\", on two lines, and the producer asserts that the widest line of a heading fits inside the facet it names. The y axis title reads \"Western diet response\" without the hyphen."
     },
     {
       "refs": [
@@ -1662,7 +1660,7 @@
         "data/external/beyene_2020/journal.pbio.3000870.s024.csv",
         "data/external/beyene_2020/journal.pbio.3000870.s037__Fig_6.csv"
       ],
-      "note": "Displays the two species-level comparisons, and class means and direction agreement, from the matched Table S3b. The sphingomyelins with one total double bond are drawn in Figure 3A."
+      "note": "Displays the two species-level comparisons, and class means and direction agreement, from the matched Table S3b. The sphingomyelins with one total double bond are drawn in Figure 1K."
     },
     {
       "refs": [
@@ -2130,7 +2128,7 @@
     },
     {
       "refs": [
-        "Fig3B",
+        "Fig3A",
         "FigS7A"
       ],
       "sections": [
@@ -2185,7 +2183,7 @@
     },
     {
       "refs": [
-        "Fig3C"
+        "Fig3D"
       ],
       "sections": [
         "03"
@@ -3736,7 +3734,7 @@
           ],
           "replay_file": "TableS15_enzyme_panel",
           "panels": [
-            "Fig3B",
+            "Fig3A",
             "FigS7B",
             "FigS7A"
           ]
@@ -3753,9 +3751,9 @@
           "replay_file": "TableS15_enzyme_knockdown_lipid_effects",
           "panels": [
             "FigS8C",
-            "Fig3D",
             "Fig3E",
-            "Fig3F"
+            "Fig3F",
+            "Fig3G"
           ]
         }
       },
@@ -4209,9 +4207,9 @@
     },
     {
       "refs": [
-        "Fig3D",
         "Fig3E",
-        "Fig3F"
+        "Fig3F",
+        "Fig3G"
       ],
       "sections": [
         "03"
@@ -4228,7 +4226,7 @@
         "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20a_csb334_Cers6_Elovl1_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv",
         "data/metabolomics/enzyme_kd_csb334_exp2_20261111_merged.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3E_points.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3F_points.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/tables/TableS15_enzyme_knockdown_lipid_effects.csv",
         "scripts/core/validation_enzyme_kd.R",
         "../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md",
@@ -4245,8 +4243,8 @@
     },
     {
       "refs": [
-        "Fig3G",
-        "Fig3H"
+        "Fig3B",
+        "Fig3C"
       ],
       "sections": [
         "03",
@@ -4267,11 +4265,11 @@
         "scripts/core/cyp2c38_protein_pairing.R",
         "data/proteomics/cyp2c38ko_liver_proteomics.csv",
         "data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3G_enzyme_enrichment_three_layers_source.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3H_panel_enzyme_two_proteomes_source.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3B_enzyme_enrichment_three_layers_source.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3C_panel_enzyme_two_proteomes_source.csv",
         "results/revision_controls/enzyme_protein_second_proteome/all_statistics.csv"
       ],
-      "note": "Added 29 December 2026 (James: \"we have two proteomics datasets that we can use to solify this point - the second is the Astral Cyp2c38KO experiment (consider only the control males and females!). please add 1-2 panels to figure 3 on this\"). Figure 3G is the lipid-metabolic enzyme panel's enrichment among sex-biased features, as a conditional odds ratio with its 95% interval, for three layers - FCG hepatocyte RNA, the fractionated TMT liver proteome P3225, and the WILD-TYPE CONTROL ARM of the Astral DIA-NN proteome P4562 (8 female WT, 7 male WT of the CSB327 Cyp2c38 hetKO cohort) - on three universes: each arm's own, the 6,008 genes detected in all three, and that universe stratified into ten deciles of P3225 protein abundance. On the shared universe the protein arms give 3.33 (TMT) and 2.15 (Astral) against the RNA arm's 1.26, and abundance-matched 2.58 and 1.83 against 1.10, so the second proteome REPLICATES the first. The axis is logarithmic because an odds ratio is a ratio; the dashed reference stands at 1; the two proteomes are told apart by marker shape rather than by colour, because red and blue mean a sex everywhere else in this figure and nothing in 3G is one sex or the other. Figure 3H is the same panel enzymes gene by gene: the TMT moderated t against the Astral moderated t, both male minus female, over the 60 panel enzymes both proteomes quantify (Pearson r = +0.82, p = 7.4e-16; 49 of 60 agree in sign, and 37 of the 39 either proteome calls at BH < 0.05). Points are coloured by the sex the enzyme is biased towards where the two proteomes agree and grey where they do not. Of the four enzymes the knockdown read-outs follow, only Elovl1 and Scd1 can be named: Cers6 and Sgms1 are not quantified in the TMT proteome at all. NEITHER protein arm separates gonadal from chromosomal sex - both are intact male against intact female, and both are whole liver rather than hepatocytes - so the protein panels report SEX bias and the gonadal attribution rests on the RNA arm. 190 x 210 pt each."
+      "note": "Added 29 December 2026 (James: \"we have two proteomics datasets that we can use to solify this point - the second is the Astral Cyp2c38KO experiment (consider only the control males and females!). please add 1-2 panels to figure 3 on this\"). Figure 3B is the lipid-metabolic enzyme panel's enrichment among sex-biased features, as a conditional odds ratio with its 95% interval, for three layers - FCG hepatocyte RNA, the fractionated TMT liver proteome P3225, and the WILD-TYPE CONTROL ARM of the Astral DIA-NN proteome P4562 (8 female WT, 7 male WT of the CSB327 Cyp2c38 hetKO cohort) - on three universes: each arm's own, the 6,008 genes detected in all three, and that universe stratified into ten deciles of P3225 protein abundance. On the shared universe the protein arms give 3.33 (TMT) and 2.15 (Astral) against the RNA arm's 1.26, and abundance-matched 2.58 and 1.83 against 1.10, so the second proteome REPLICATES the first. The axis is logarithmic because an odds ratio is a ratio; the dashed reference stands at 1; the two proteomes are told apart by marker shape rather than by colour, because red and blue mean a sex everywhere else in this figure and nothing in 3G is one sex or the other. Figure 3C is the same panel enzymes gene by gene: the TMT moderated t against the Astral moderated t, both male minus female, over the 60 panel enzymes both proteomes quantify (Pearson r = +0.82, p = 7.4e-16; 49 of 60 agree in sign, and 37 of the 39 either proteome calls at BH < 0.05). Points are coloured by the sex the enzyme is biased towards where the two proteomes agree and grey where they do not. Of the four enzymes the knockdown read-outs follow, only Elovl1 and Scd1 can be named: Cers6 and Sgms1 are not quantified in the TMT proteome at all. NEITHER protein arm separates gonadal from chromosomal sex - both are intact male against intact female, and both are whole liver rather than hepatocytes - so the protein panels report SEX bias and the gonadal attribution rests on the RNA arm. 190 x 210 pt each."
     },
     {
       "refs": [

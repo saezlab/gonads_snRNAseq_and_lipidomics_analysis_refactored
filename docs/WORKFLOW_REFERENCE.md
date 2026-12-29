@@ -410,7 +410,7 @@ Fit main cell-type RNA contrasts, pathway/TF activities and optional validation 
 
 **Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 2A](../results/current_panels.md#fig2a), [Figure 2B](../results/current_panels.md#fig2b), [Figure 2C](../results/current_panels.md#fig2c), [Figure 2D](../results/current_panels.md#fig2d), [Figure 2H](../results/current_panels.md#fig2h), [Figure 2I](../results/current_panels.md#fig2i), [Figure 2J](../results/current_panels.md#fig2j), [Figure 7F](../results/current_panels.md#fig7f), [Figure S2E](../results/current_panels.md#figs2e), [Figure S3I](../results/current_panels.md#figs3i), [Figure S4A](../results/current_panels.md#figs4a), [Figure S4B](../results/current_panels.md#figs4b), [Figure S4C](../results/current_panels.md#figs4c), [Figure S4D](../results/current_panels.md#figs4d), [Figure S4E](../results/current_panels.md#figs4e), [Figure S5A](../results/current_panels.md#figs5a), [Figure S5B](../results/current_panels.md#figs5b), [Figure S5C](../results/current_panels.md#figs5c), [Figure S5E](../results/current_panels.md#figs5e), [Figure 3B](../results/current_panels.md#fig3b), [Figure S7A](../results/current_panels.md#figs7a), [Figure S6A](../results/current_panels.md#figs6a), [Figure S6B](../results/current_panels.md#figs6b), [Figure S6C](../results/current_panels.md#figs6c), [Figure S6D](../results/current_panels.md#figs6d), [Figure S6E](../results/current_panels.md#figs6e), [Figure S6F](../results/current_panels.md#figs6f), [Figure S6G](../results/current_panels.md#figs6g), [Figure S6H](../results/current_panels.md#figs6h), [Figure S7B](../results/current_panels.md#figs7b), [Figure S14C](../results/current_panels.md#figs14c), [Figure S14F](../results/current_panels.md#figs14f), [Table S4](../results/current_panels.md#tables4), [Table S6](../results/current_panels.md#tables6), [Table S7](../results/current_panels.md#tables7), [Table S8](../results/current_panels.md#tables8), [Table S9](../results/current_panels.md#tables9), [Table S10](../results/current_panels.md#tables10), [Table S11](../results/current_panels.md#tables11), [Table S12](../results/current_panels.md#tables12), [Table S14](../results/current_panels.md#tables14), [Table S15](../results/current_panels.md#tables15), [Table S32](../results/current_panels.md#tables32).
+**Manuscript references** — [Figure 2A](../results/current_panels.md#fig2a), [Figure 2B](../results/current_panels.md#fig2b), [Figure 2C](../results/current_panels.md#fig2c), [Figure 2D](../results/current_panels.md#fig2d), [Figure 2H](../results/current_panels.md#fig2h), [Figure 2I](../results/current_panels.md#fig2i), [Figure 2J](../results/current_panels.md#fig2j), [Figure 7F](../results/current_panels.md#fig7f), [Figure S2E](../results/current_panels.md#figs2e), [Figure S3I](../results/current_panels.md#figs3i), [Figure S4A](../results/current_panels.md#figs4a), [Figure S4B](../results/current_panels.md#figs4b), [Figure S4C](../results/current_panels.md#figs4c), [Figure S4D](../results/current_panels.md#figs4d), [Figure S4E](../results/current_panels.md#figs4e), [Figure S5A](../results/current_panels.md#figs5a), [Figure S5B](../results/current_panels.md#figs5b), [Figure S5C](../results/current_panels.md#figs5c), [Figure S5E](../results/current_panels.md#figs5e), [Figure 3A](../results/current_panels.md#fig3a), [Figure S7A](../results/current_panels.md#figs7a), [Figure S6A](../results/current_panels.md#figs6a), [Figure S6B](../results/current_panels.md#figs6b), [Figure S6C](../results/current_panels.md#figs6c), [Figure S6D](../results/current_panels.md#figs6d), [Figure S6E](../results/current_panels.md#figs6e), [Figure S6F](../results/current_panels.md#figs6f), [Figure S6G](../results/current_panels.md#figs6g), [Figure S6H](../results/current_panels.md#figs6h), [Figure S7B](../results/current_panels.md#figs7b), [Figure S14C](../results/current_panels.md#figs14c), [Figure S14F](../results/current_panels.md#figs14f), [Table S4](../results/current_panels.md#tables4), [Table S6](../results/current_panels.md#tables6), [Table S7](../results/current_panels.md#tables7), [Table S8](../results/current_panels.md#tables8), [Table S9](../results/current_panels.md#tables9), [Table S10](../results/current_panels.md#tables10), [Table S11](../results/current_panels.md#tables11), [Table S12](../results/current_panels.md#tables12), [Table S14](../results/current_panels.md#tables14), [Table S15](../results/current_panels.md#tables15), [Table S32](../results/current_panels.md#tables32).
 
 **Validation:** No CLI/source guard/validate-only; source or Rscript executes all sections. vsn is loaded even if proteomics input is absent.
 
@@ -460,7 +460,7 @@ Fit lipid mean-abundance contrasts, class enrichment, optional GDX lipid compari
 
 **Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 1A](../results/current_panels.md#fig1a), [Figure 1B](../results/current_panels.md#fig1b), [Figure 1C](../results/current_panels.md#fig1c), [Figure 1D](../results/current_panels.md#fig1d), [Figure 1E](../results/current_panels.md#fig1e), [Figure 1F](../results/current_panels.md#fig1f), [Figure 1G](../results/current_panels.md#fig1g), [Figure 1H](../results/current_panels.md#fig1h), [Figure 1I](../results/current_panels.md#fig1i), [Figure 1J](../results/current_panels.md#fig1j), [Figure 3A](../results/current_panels.md#fig3a), [Figure 4B](../results/current_panels.md#fig4b), [Figure 4C](../results/current_panels.md#fig4c), [Figure S1A](../results/current_panels.md#figs1a), [Figure 6C](../results/current_panels.md#fig6c), [Figure 7F](../results/current_panels.md#fig7f), [Figure 7L](../results/current_panels.md#fig7l), [Figure S1B](../results/current_panels.md#figs1b), [Figure S1C](../results/current_panels.md#figs1c), [Figure S1D](../results/current_panels.md#figs1d), [Figure S1E](../results/current_panels.md#figs1e), [Figure S1F](../results/current_panels.md#figs1f), [Figure S1G](../results/current_panels.md#figs1g), [Figure S1H](../results/current_panels.md#figs1h), [Figure S2A](../results/current_panels.md#figs2a), [Figure S2B](../results/current_panels.md#figs2b), [Figure S2C](../results/current_panels.md#figs2c), [Figure S2D](../results/current_panels.md#figs2d), [Figure S2F](../results/current_panels.md#figs2f), [Figure S5D](../results/current_panels.md#figs5d), [Figure S5F](../results/current_panels.md#figs5f), [Figure S5G](../results/current_panels.md#figs5g), [Figure S5H](../results/current_panels.md#figs5h), [Figure S8A](../results/current_panels.md#figs8a), [Figure S8B](../results/current_panels.md#figs8b), [Figure S8C](../results/current_panels.md#figs8c), [Figure S12A](../results/current_panels.md#figs12a), [Figure S16G](../results/current_panels.md#figs16g), [Table S1](../results/current_panels.md#tables1), [Table S2](../results/current_panels.md#tables2), [Table S3](../results/current_panels.md#tables3), [Table S4](../results/current_panels.md#tables4), [Table S5](../results/current_panels.md#tables5), [Table S10](../results/current_panels.md#tables10), [Figure S19A](../results/current_panels.md#figs19a), [Figure S19C](../results/current_panels.md#figs19c), [Figure S19E](../results/current_panels.md#figs19e), [Figure S19F](../results/current_panels.md#figs19f), [Figure S19G](../results/current_panels.md#figs19g).
+**Manuscript references** — [Figure 1A](../results/current_panels.md#fig1a), [Figure 1B](../results/current_panels.md#fig1b), [Figure 1C](../results/current_panels.md#fig1c), [Figure 1D](../results/current_panels.md#fig1d), [Figure 1E](../results/current_panels.md#fig1e), [Figure 1F](../results/current_panels.md#fig1f), [Figure 1G](../results/current_panels.md#fig1g), [Figure 1H](../results/current_panels.md#fig1h), [Figure 1I](../results/current_panels.md#fig1i), [Figure 1J](../results/current_panels.md#fig1j), [Figure 4B](../results/current_panels.md#fig4b), [Figure 4C](../results/current_panels.md#fig4c), [Figure S1A](../results/current_panels.md#figs1a), [Figure 6C](../results/current_panels.md#fig6c), [Figure 7F](../results/current_panels.md#fig7f), [Figure 7L](../results/current_panels.md#fig7l), [Figure S1B](../results/current_panels.md#figs1b), [Figure S1C](../results/current_panels.md#figs1c), [Figure S1D](../results/current_panels.md#figs1d), [Figure S1E](../results/current_panels.md#figs1e), [Figure S1F](../results/current_panels.md#figs1f), [Figure S1G](../results/current_panels.md#figs1g), [Figure S1H](../results/current_panels.md#figs1h), [Figure S2A](../results/current_panels.md#figs2a), [Figure S2B](../results/current_panels.md#figs2b), [Figure S2C](../results/current_panels.md#figs2c), [Figure S2D](../results/current_panels.md#figs2d), [Figure S2F](../results/current_panels.md#figs2f), [Figure S5D](../results/current_panels.md#figs5d), [Figure S5F](../results/current_panels.md#figs5f), [Figure S5G](../results/current_panels.md#figs5g), [Figure S5H](../results/current_panels.md#figs5h), [Figure S8A](../results/current_panels.md#figs8a), [Figure S8B](../results/current_panels.md#figs8b), [Figure S8C](../results/current_panels.md#figs8c), [Figure S12A](../results/current_panels.md#figs12a), [Figure S16G](../results/current_panels.md#figs16g), [Table S1](../results/current_panels.md#tables1), [Table S2](../results/current_panels.md#tables2), [Table S3](../results/current_panels.md#tables3), [Table S4](../results/current_panels.md#tables4), [Table S5](../results/current_panels.md#tables5), [Table S10](../results/current_panels.md#tables10), [Figure S19A](../results/current_panels.md#figs19a), [Figure S19C](../results/current_panels.md#figs19c), [Figure S19E](../results/current_panels.md#figs19e), [Figure S19F](../results/current_panels.md#figs19f), [Figure S19G](../results/current_panels.md#figs19g).
 
 **Validation:** No CLI/source guard/validate-only; source/Rscript executes body.
 
@@ -673,7 +673,7 @@ Validate original gene-lipid predictions with unchanged KD data, with separate g
 
 **Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 4E](../results/current_panels.md#fig4e), [Figure 4F](../results/current_panels.md#fig4f), [Figure 4G](../results/current_panels.md#fig4g), [Figure 4H](../results/current_panels.md#fig4h), [Figure 6E](../results/current_panels.md#fig6e), [Figure 6F](../results/current_panels.md#fig6f), [Figure 7H](../results/current_panels.md#fig7h), [Figure 7K](../results/current_panels.md#fig7k), [Figure 3C](../results/current_panels.md#fig3c), [Figure S7C](../results/current_panels.md#figs7c), [Figure S8C](../results/current_panels.md#figs8c), [Figure S9B](../results/current_panels.md#figs9b), [Figure S9C](../results/current_panels.md#figs9c), [Figure S10A](../results/current_panels.md#figs10a), [Figure S10D](../results/current_panels.md#figs10d), [Figure S10C](../results/current_panels.md#figs10c), [Figure S10B](../results/current_panels.md#figs10b), [Figure S11B](../results/current_panels.md#figs11b), [Figure S11D](../results/current_panels.md#figs11d), [Figure S12B](../results/current_panels.md#figs12b), [Figure S17D](../results/current_panels.md#figs17d), [Figure S17E](../results/current_panels.md#figs17e), [Table S15](../results/current_panels.md#tables15), [Table S18](../results/current_panels.md#tables18), [Table S19](../results/current_panels.md#tables19), [Table S20](../results/current_panels.md#tables20), [Table S29](../results/current_panels.md#tables29), [Table S31](../results/current_panels.md#tables31), [Figure 3D](../results/current_panels.md#fig3d), [Figure 3E](../results/current_panels.md#fig3e), [Figure 3F](../results/current_panels.md#fig3f), [Figure 6I](../results/current_panels.md#fig6i).
+**Manuscript references** — [Figure 4E](../results/current_panels.md#fig4e), [Figure 4F](../results/current_panels.md#fig4f), [Figure 4G](../results/current_panels.md#fig4g), [Figure 4H](../results/current_panels.md#fig4h), [Figure 6E](../results/current_panels.md#fig6e), [Figure 6F](../results/current_panels.md#fig6f), [Figure 7H](../results/current_panels.md#fig7h), [Figure 7K](../results/current_panels.md#fig7k), [Figure 3D](../results/current_panels.md#fig3d), [Figure S7C](../results/current_panels.md#figs7c), [Figure S8C](../results/current_panels.md#figs8c), [Figure S9B](../results/current_panels.md#figs9b), [Figure S9C](../results/current_panels.md#figs9c), [Figure S10A](../results/current_panels.md#figs10a), [Figure S10D](../results/current_panels.md#figs10d), [Figure S10C](../results/current_panels.md#figs10c), [Figure S10B](../results/current_panels.md#figs10b), [Figure S11B](../results/current_panels.md#figs11b), [Figure S11D](../results/current_panels.md#figs11d), [Figure S12B](../results/current_panels.md#figs12b), [Figure S17D](../results/current_panels.md#figs17d), [Figure S17E](../results/current_panels.md#figs17e), [Table S15](../results/current_panels.md#tables15), [Table S18](../results/current_panels.md#tables18), [Table S19](../results/current_panels.md#tables19), [Table S20](../results/current_panels.md#tables20), [Table S29](../results/current_panels.md#tables29), [Table S31](../results/current_panels.md#tables31), [Figure 3E](../results/current_panels.md#fig3e), [Figure 3F](../results/current_panels.md#fig3f), [Figure 3G](../results/current_panels.md#fig3g), [Figure 6I](../results/current_panels.md#fig6i).
 
 **Supporting role** — Additional lipid structural and knockdown structural-consistency results support interpretation and review. See [section 01](../results/current_panels.md#section-01), [section 03](../results/current_panels.md#section-03), [section 05](../results/current_panels.md#section-05).
 
@@ -1741,7 +1741,7 @@ Rscript scripts/workflows/25_gh_stat5_public_reanalysis.R --output=results/runs/
 
 **Chain-length and saturation enzyme panel — Executable; verified run 12 December 2026**
 
-Score the 97-enzyme acyl-chain panel for hepatocyte gonadal sex bias, male-gonadectomy reversal and cell-type expression on limma-voom fits of raw-count pseudobulks (Figure 3B-C, panel component of Table S15).
+Score the 97-enzyme acyl-chain panel for hepatocyte gonadal sex bias, male-gonadectomy reversal and cell-type expression on limma-voom fits of raw-count pseudobulks (Figures 3A and S7A, panel component of Table S15).
 
 **Entry:** `scripts/workflows/26_enzyme_panel.R`
 
@@ -1763,7 +1763,7 @@ Score the 97-enzyme acyl-chain panel for hepatocyte gonadal sex bias, male-gonad
 | Output | Location | Mode |
 | --- | --- | --- |
 | Table S15 panel component, statistics and checks | `<output>/tables/TableS15_enzyme_panel.csv`<br>`<output>/tables/enzyme_panel_statistics.csv`<br>`<output>/tables/enzyme_panel_cited_values.csv` | --output |
-| Figure 3B-C panels and source data | `<output>/panels/enzyme_{sex_bias_by_group,gonadectomy_reversal,hepatocyte_expression}.pdf`<br>`<output>/source_data/enzyme_{sex_bias_by_group,gonadectomy_reversal,hepatocyte_expression}.csv`<br>`<output>/source_data/enzyme_sex_bias_by_group_background.csv`<br>`<output>/source_data/enzyme_sex_bias_by_group_counts.csv`<br>`<output>/source_data/enzyme_hepatocyte_expression_highest_cell_type.csv` | --output |
+| Figures 3A and S7A panels and source data | `<output>/panels/enzyme_{sex_bias_by_group,gonadectomy_reversal,hepatocyte_expression}.pdf`<br>`<output>/source_data/enzyme_{sex_bias_by_group,gonadectomy_reversal,hepatocyte_expression}.csv`<br>`<output>/source_data/enzyme_sex_bias_by_group_background.csv`<br>`<output>/source_data/enzyme_sex_bias_by_group_counts.csv`<br>`<output>/source_data/enzyme_hepatocyte_expression_highest_cell_type.csv` | --output |
 | Published 12 December 2026 run | `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/` | promoted copy |
 
 **Command examples** (not executed by this documentation audit):
@@ -1788,7 +1788,7 @@ Rscript scripts/workflows/26_enzyme_panel.R --output=results/runs/workflow26_enz
 
 **Important distinctions:**
 
-- The letter quotes Workflow 02 scaled-fit t-values for named enzymes while the manuscript's calls and Figure 3B use voom; Elovl5 and Hacd3 are significant only on voom.
+- The letter quotes Workflow 02 scaled-fit t-values for named enzymes while the manuscript's calls and Figure 3A use voom; Elovl5 and Hacd3 are significant only on voom.
 - The elongation-cycle OR 2.45 in the letter is against all other expressed genes, not the rest of the panel (2.91, p = 0.105).
 - Workflow 26 produces the S9 canon and the Table S15 expression component. Workflow 07 produces the knockdown component.
 
@@ -1980,7 +1980,7 @@ List every cohort of the study with the datasets generated from it and the panel
 | Workflow 24 MALDI ion and matching summaries<br>Sample counts, groups and exclusions for the panels that use them. | `results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4H_points.csv`<br>`results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/FigureS15C_summary.csv` | 24<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | Workflow 14 CF453 roster<br>Sample counts, groups and exclusions for the panels that use them. | `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv` | 14<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | Workflow 29 sorted-nuclei composition per mouse<br>Sample counts, groups and exclusions for the panels that use them. | `results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_nuclear_ploidy/tables/nuclear_ploidy_per_mouse.csv` | 29<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
-| Workflow 26 enzyme panel source data<br>Number of enzymes named in the descriptions of Figures 3B and 3C. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/enzyme_sex_bias_by_group.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/enzyme_gonadectomy_reversal.csv` | 26<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| Workflow 26 enzyme panel source data<br>Number of enzymes named in the descriptions of Figures 3A and S7A. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/enzyme_sex_bias_by_group.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/enzyme_gonadectomy_reversal.csv` | 26<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
@@ -2468,7 +2468,7 @@ Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,5C,5E --
 
 ## Workflow sphingolipid_chain_length_panels
 
-**Figures 1K and 3A-C: sphingolipid chain length and the enzyme panel — Plot-only entry for the revised Figure 3**
+**Figures 1K and 3A: sphingolipid chain length and the enzyme panel — Plot-only entry for the revised Figure 3**
 
 Draw Figure 1K and the data panels of Figure 3's top row at their slot sizes from released tables: the N-acyl chain-length sex bias in mouse liver and human plasma, the chain-length and saturation enzyme panel against the hepatocyte gonadal sex bias, and the same enzymes under male gonadectomy.
 
@@ -2476,7 +2476,7 @@ Draw Figure 1K and the data panels of Figure 3's top row at their slot sizes fro
 
 **Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
 
-**Manuscript references** — [Figure 1K](../results/current_panels.md#fig1k), [Figure 3A](../results/current_panels.md#fig3a), [Figure 3B](../results/current_panels.md#fig3b), [Figure S7A](../results/current_panels.md#figs7a).
+**Manuscript references** — [Figure 1K](../results/current_panels.md#fig1k), [Figure 3A](../results/current_panels.md#fig3a), [Figure S7A](../results/current_panels.md#figs7a).
 
 **Validation:** Re-fits nothing. Checks the enzyme panel still holds 89 expressed enzymes of which 26 are sex-biased and does not contain Sgms1, and that no placed label overlaps a marker or another label. Point jitter is drawn under a fixed seed.
 
@@ -2486,12 +2486,12 @@ Draw Figure 1K and the data panels of Figure 3's top row at their slot sizes fro
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Matched human plasma lipidome comparison<br>Mouse and human sphingolipid sex effects by inferred N-acyl length for 1K and 3A | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv` | 19<br>plot-only | Shipped in Git<br>Shipped in Git. |
-| Hepatocyte pseudobulk gonadal contrasts<br>Sex bias and gonadectomy effect of every enzyme in the panel, for 3B and 3C | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv` | 02<br>plot-only | Shipped in Git<br>Shipped in Git. |
+| Matched human plasma lipidome comparison<br>Mouse and human sphingolipid sex effects by inferred N-acyl length for 1K | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3b_human_plasma_lipidome_comparison.csv` | 19<br>plot-only | Shipped in Git<br>Shipped in Git. |
+| Hepatocyte pseudobulk gonadal contrasts<br>Sex bias and gonadectomy effect of every enzyme in the panel, for 3A and S7A | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv` | 02<br>plot-only | Shipped in Git<br>Shipped in Git. |
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Figure 1K and three Figure 3 panel pages | `results/figure_panels/Figure1/Figure1K.pdf`<br>`results/figure_panels/Figure3/Figure3A.pdf`<br>`results/figure_panels/Figure3/Figure3B.pdf`<br>`results/figure_panels/Figure3/Figure3C.pdf` | plot-only |
+| Figure 1K and one Figure 3 panel page | `results/figure_panels/Figure1/Figure1K.pdf`<br>`results/figure_panels/Figure3/Figure1K.pdf` | plot-only |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -2503,7 +2503,7 @@ Rscript scripts/reports/sphingolipid_chain_length_panels.R --output=results/runs
 
 **Important distinctions:**
 
-- 3B and 3C call Workflow 26's own fit through ep_fits(), so the enzyme panel is recomputed rather than read from a table.
+- 3A and S7A call Workflow 26's own fit through ep_fits(), so the enzyme panel is recomputed rather than read from a table.
 - Each page is drawn at the size it occupies on the artboard and is placed at 100%.
 
 **Code checked:** [scripts/reports/sphingolipid_chain_length_panels.R](../scripts/reports/sphingolipid_chain_length_panels.R), [scripts/reports/manuscript_panel_io.R](../scripts/reports/manuscript_panel_io.R), [scripts/reports/cohort_panels_plasma.R](../scripts/reports/cohort_panels_plasma.R), [scripts/workflows/26_enzyme_panel.R](../scripts/workflows/26_enzyme_panel.R).
@@ -2511,7 +2511,7 @@ Rscript scripts/reports/sphingolipid_chain_length_panels.R --output=results/runs
 
 ## Workflow enzyme_knockdown_design_schematic
 
-**Figure 3C: primary hepatocyte siRNA transfection design — Plot-only entry for the revised Figure 3**
+**Figure 3D: primary hepatocyte siRNA transfection design — Plot-only entry for the revised Figure 3**
 
 Draw the vertical design schematic of the CSB334 knockdown round, with every number on it counted from the sample sheet, the count matrix and the released tables.
 
@@ -2519,11 +2519,11 @@ Draw the vertical design schematic of the CSB334 knockdown round, with every num
 
 **Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
 
-**Manuscript references** — [Figure 3C](../results/current_panels.md#fig3c).
+**Manuscript references** — [Figure 3D](../results/current_panels.md#fig3d).
 
 **Validation:** Every number on the page is recounted at draw time and the script stops if the sample sheet, the count matrix and Table S15 disagree about arms, wells, replicate sets or lipids. Also checks that no pictogram is distorted.
 
-**Writes / overwrite behavior:** Writes only Figure3C.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.
+**Writes / overwrite behavior:** Writes only Figure3E.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
@@ -2534,7 +2534,7 @@ Draw the vertical design schematic of the CSB334 knockdown round, with every num
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| One Figure 3 panel page | `results/figure_panels/Figure3/Figure3C.pdf` | plot-only |
+| One Figure 3 panel page | `results/figure_panels/Figure3/Figure3E.pdf` | plot-only |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -2553,7 +2553,7 @@ Rscript scripts/reports/enzyme_knockdown_design_schematic.R --output=results/run
 
 ## Workflow enzyme_knockdown_arm_grid
 
-**Figures 3D, 3E and 3F: the enzyme-knockdown read-outs, one row per depleted gene — Plot-only entry for the revised Figure 3**
+**Figures 3E, 3F and 3G: the enzyme-knockdown read-outs, one row per depleted gene — Plot-only entry for the revised Figure 3**
 
 Draw the knockdown block of Figure 3 as three pages whose four rows are level: the depletion of each gene, the change of its sphingolipids from the control well by N-acyl chain length, and the effect on its own stated lipid set against the comparison set of that test.
 
@@ -2561,11 +2561,11 @@ Draw the knockdown block of Figure 3 as three pages whose four rows are level: t
 
 **Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
 
-**Manuscript references** — [Figure 3D](../results/current_panels.md#fig3d), [Figure 3E](../results/current_panels.md#fig3e), [Figure 3F](../results/current_panels.md#fig3f).
+**Manuscript references** — [Figure 3E](../results/current_panels.md#fig3e), [Figure 3F](../results/current_panels.md#fig3f), [Figure 3G](../results/current_panels.md#fig3g).
 
-**Validation:** Re-fits nothing but the two-sided Wilcoxon test of each gene’s own depletion. Asserts the N-acyl chain lengths drawn, the species count of each, four wells per condition, that every knockdown well has a control well of its own replicate block, and that every knockdown minus control difference in Figure 3E is the mean logFC of the same species in Table S15. Checks that fewer than one species in a hundred is drawn on the display limit of Figure 3F, that each row of Figure 3F draws the two groups of its own stated test, and that no label is wider than its place. Point jitter is drawn under a fixed seed.
+**Validation:** Re-fits nothing but the two-sided Wilcoxon test of each gene’s own depletion. Asserts the N-acyl chain lengths drawn, the species count of each, four wells per condition, that every knockdown well has a control well of its own replicate block, and that every knockdown minus control difference in Figure 3F is the mean logFC of the same species in Table S15. Checks that fewer than one species in a hundred is drawn on the display limit of Figure 3G, that each row of Figure 3G draws the two groups of its own stated test, and that no label is wider than its place. Point jitter is drawn under a fixed seed.
 
-**Writes / overwrite behavior:** Writes Figure3D.pdf, Figure3E.pdf, Figure3F.pdf and Figure3E_points.csv. The default output is the committed panel shelf and the knockdown source data; pass --output=DIRECTORY to write all four into a scratch directory instead.
+**Writes / overwrite behavior:** Writes Figure3F.pdf, Figure3G.pdf, Figure3B.pdf and Figure3F_points.csv. The default output is the committed panel shelf and the knockdown source data; pass --output=DIRECTORY to write all four into a scratch directory instead.
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
@@ -2576,7 +2576,7 @@ Draw the knockdown block of Figure 3 as three pages whose four rows are level: t
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Three Figure 3 panel pages and the well-level values Figure 3E draws | `results/figure_panels/Figure3/Figure3D.pdf`<br>`results/figure_panels/Figure3/Figure3E.pdf`<br>`results/figure_panels/Figure3/Figure3F.pdf`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3E_points.csv` | plot-only |
+| Three Figure 3 panel pages and the well-level values Figure 3F draws | `results/figure_panels/Figure3/Figure3F.pdf`<br>`results/figure_panels/Figure3/Figure3G.pdf`<br>`results/figure_panels/Figure3/Figure3B.pdf`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3F_points.csv` | plot-only |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -2592,8 +2592,8 @@ Rscript scripts/reports/enzyme_knockdown_arm_grid.R --output=results/runs/figure
 - Reads TableS15_enzyme_knockdown_lipid_effects.csv rather than the saved enzyme_knockdown_class_survey_points.csv, which carries only four of the five arms.
 - Each page is drawn in absolute page points at the size it occupies on the artboard and is placed at 100%.
 - The rows run Cers6, Sgms1, Elovl1, Scd1 - female-biased in hepatocytes first, then male-biased - and all three panels share them.
-- Figure 3E draws the knockdown minus control difference, not the two abundance traces it replaced on 27 December 2026.
-- The in vivo sex effect by chain length, which the panel this replaced drew above its own curve, is not on the page: Figure 3A carries the same pattern per species, two rows above.
+- Figure 3F draws the knockdown minus control difference, not the two abundance traces it replaced on 27 December 2026.
+- The in vivo sex effect by chain length, which the panel this replaced drew above its own curve, is not on the page: Figure 1K carries the same pattern per species.
 
 **Code checked:** [scripts/reports/enzyme_knockdown_arm_grid.R](../scripts/reports/enzyme_knockdown_arm_grid.R), [scripts/reports/figure3_knockdown_block_common.R](../scripts/reports/figure3_knockdown_block_common.R), [scripts/core/validation_enzyme_kd.R](../scripts/core/validation_enzyme_kd.R), [scripts/reports/saved_panels_networks.R](../scripts/reports/saved_panels_networks.R), [scripts/reports/cohort_panels_assay_transcripts.R](../scripts/reports/cohort_panels_assay_transcripts.R), [scripts/reports/manuscript_panel_io.R](../scripts/reports/manuscript_panel_io.R).
 
@@ -2675,7 +2675,7 @@ Rscript scripts/reports/enzyme_panel_zonation.R --output=results/runs/figure6g_p
 
 **Important distinctions:**
 
-- Figure 3's question read on Figure 6's axes: the panel is Figure 3B's gene set and colour, the axes are Figure 6A's, and the ring is Figure 6's own selection.
+- Figure 3's question read on Figure 6's axes: the panel is Figure 3A's gene set and colour, the axes are Figure 6A's, and the ring is Figure 6's own selection.
 - The page is drawn at the size it occupies on the artboard and is placed at 100%.
 
 **Code checked:** [scripts/reports/enzyme_panel_zonation.R](../scripts/reports/enzyme_panel_zonation.R), [scripts/reports/manuscript_panel_io.R](../scripts/reports/manuscript_panel_io.R), [scripts/workflows/26_enzyme_panel.R](../scripts/workflows/26_enzyme_panel.R).

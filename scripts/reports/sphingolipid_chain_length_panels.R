@@ -1,22 +1,18 @@
-# Figure 1K, Figure 3, panels A, B and I, and Figure S7A: the N-acyl chain-length circuit of hepatic
+# Figure 1K, Figure 3, panel A, and Figure S7A: the N-acyl chain-length circuit of hepatic
 # sphingolipids.
 #
 #   Rscript scripts/reports/sphingolipid_chain_length_panels.R                 # to results/figure_panels/
 #   Rscript scripts/reports/sphingolipid_chain_length_panels.R --output=DIR    # to a scratch directory
 #
-# The rest of Figure 3 is drawn elsewhere: panel C, the design schematic of the knockdown round the
-# figure follows, by scripts/reports/enzyme_knockdown_design_schematic.R; and panels D, E and F, the
-# three read-outs of that round, by scripts/reports/enzyme_knockdown_arm_grid.R.
+# The rest of Figure 3 is drawn elsewhere: panel D, the design schematic of the knockdown round the
+# figure follows, by scripts/reports/enzyme_knockdown_design_schematic.R; panels E, F and G, the
+# three read-outs of that round, by scripts/reports/enzyme_knockdown_arm_grid.R; and the protein panels, B and C, by
+# scripts/reports/enzyme_protein_layers_panels.R.
 #
 # WHAT THE PANELS SAY.
 #   Fig 1K    The gonadal sex effect on sphingolipids by N-acyl chain length, mouse liver over human
 #             plasma on one chain-length axis.
-#   Fig 3A    The gonadal sex effect on MOUSE LIVER sphingolipids by N-acyl chain length.
-#   Fig 3I    The same measure in HUMAN PLASMA, closing the figure. Until 29 December 2026 the two
-#             were one panel on a shared chain-length axis; Figure 3 now runs mouse data, then the
-#             protein panels, then the human validation, so the halves stand in different rows and
-#             are redrawn at their own page sizes.
-#   Fig 3B    Every hepatocyte-expressed enzyme of the panel under male gonadectomy against its
+#   Fig 3A    Every hepatocyte-expressed enzyme of the panel under male gonadectomy against its
 #             Four Core Genotypes gonadal sex bias, the sex-biased ones coloured.
 #   Fig S7A  The lipid-structure enzyme panel, by substrate group, against the hepatocyte
 #             gonadal sex bias; the enzymes the knockdown arms follow are set in bold. It stands
@@ -31,10 +27,10 @@
 #
 # ONE TYPE SIZE AND ONE KEY. The panels were drawn for other figures before these took them, so
 # each arrived in its old figure's type. Every axis title is 8 pt with the first-submission bold
-# keyword and everything else is 7 pt; Figure 3A, which came from Figure 1 at base size 9, is
-# re-themed here rather than in its producer, which still draws the supplementary copy. Red and
-# blue are the gonadal palette throughout and nothing else is coloured: in Figures 3A and 3I the
-# sex the lipid is biased towards, in Figure 3B and Figure S7A the sex the gene is biased
+# keyword and everything else is 7 pt; Figure 1K keeps
+# the type of Figure 1. Red and
+# blue are the gonadal palette throughout and nothing else is coloured: in Figure 1K the
+# sex the lipid is biased towards, in Figure 3A and Figure S7A the sex the gene is biased
 # towards. The
 # key is written as coloured words in Figure S7A.
 #
@@ -137,7 +133,7 @@ lbl_clear <- function(cx, cy, hw, hh, o) {
 
 ## lab needs x, y, label, face, own_r; hard/soft need x, y, r - all in data coordinates.
 ## Candidates are tried radius-major, so a name stays as close to its marker as it can.
-## `min_leader` (Figure 3B, 28 December 2026) demands that every accepted box stand at least that
+## `min_leader` (Figure 3A, 28 December 2026) demands that every accepted box stand at least that
 ## many points clear of its own marker's rim, which is what makes an UNCONDITIONAL leader line
 ## possible: a name that sits against its marker has no room for a segment to be drawn in.
 place_labels <- function(geo, lab, hard, soft = NULL, min_leader = 0) {
@@ -297,25 +293,8 @@ sclp_panels <- function(output, supp_output, figure1_output) {
   A <- plasma_sphingolipid_panel(matched,
     c(positive = colors[["Testes"]], negative = colors[["Ovaries"]], post_menopause = "#8c1c1c"),
     point_size = A_POINT)
-  ## Minus signs on the y breaks, and Figure 3's type rather than Figure 1's. The producer sets
-  ## this panel at base size 9, which was Figure 1's size when the panel was Figure 1K: 9 pt axis
-  ## titles, 7.2 pt breaks, a 7.5 pt facet title. Every other panel of Figure 3 titles its axes at
-  ## 8 pt and sets everything else at 7, so A is re-themed here rather than in its producer, which
-  ## still draws the supplementary copy at its own size. At 8 pt the x title fits on one line, as
-  ## it does in Figure 3E, which plots the same axis; the assertion holds it inside the plotting area.
-  ## Values, breaks, jitter seed and colours are the producer's and are untouched.
-  ##
-  ## SPLIT IN TWO, 29 December 2026. Until then this was ONE panel carrying both facets, mouse
-  ## liver stacked over human plasma on a shared chain-length axis. Figure 3 now runs in three
-  ## rows - all the mouse data, then the two protein panels, then the human validation - so the
-  ## two halves stand in different rows and cannot share an artboard any more. They are REDRAWN
-  ## at their own page sizes, each with its own chain-length axis, not cropped or rescaled out of
-  ## the old page: 3A is the mouse half at the head of row 1, 3I the human half at the foot of
-  ## row 3, which is where the figure now ends.
-  ##
-  ## Both halves come from the same `A$plot`, so the species, the jitter seed, the colours and
-  ## the facet titles are the producer's and are untouched; only the rows drawn change. The
-  ## assertions below hold each half to the 70 matched compositions the whole panel carried.
+  ## Values, breaks, jitter seed and colours are the producer's; only the type, the minus signs and
+  ## the one-line x title are set here.
   A_X_TITLE <- "N-acyl chain length (carbons)"
   ## Figure 1K: both species, at Figure 1's type (9 pt axis titles, 7 pt ticks, 7.5 pt headings, as
   ## 1J beside it) and at 1J's page height, so the two x axes stand level.
@@ -332,40 +311,9 @@ sclp_panels <- function(output, supp_output, figure1_output) {
       msp_width_pt(A_X_TITLE, 9) < plotting_width_pt(pK, K_W, K_H))
   save_panel(pK, "Figure1K", K_W, K_H)
 
-  sphingolipid_half <- function(contrast_key, reference, width_pt, height_pt) {
-    d <- A$plot$data
-    stopifnot("the chain-length panel no longer carries the contrast this half draws" =
-                contrast_key %in% levels(d$contrast))
-    d <- d[d$contrast == contrast_key, , drop = FALSE]
-    d$contrast <- droplevels(d$contrast)
-    stopifnot("a half of the chain-length panel has lost one of the 70 matched compositions" =
-                nrow(d) == 70L, nlevels(d$contrast) == 1L)
-    p <- A$plot
-    p$data <- d
-    p <- p +
-      ggplot2::scale_y_continuous(n.breaks = 3, labels = msp_minus) +
-      ggplot2::labs(x = A_X_TITLE) +
-      msp_theme(8) +
-      ggplot2::theme(strip.background = ggplot2::element_blank(),
-        strip.text = ggplot2::element_text(size = 7, colour = "black", lineheight = .95),
-        panel.spacing = grid::unit(2, "mm"))
-    stopifnot("the chain-length x title is wider than the panel it sits under" =
-      msp_width_pt(A_X_TITLE, 8) < plotting_width_pt(p, width_pt, height_pt))
-    save_panel(p, reference, width_pt, height_pt)
-    invisible(p)
-  }
-  ## 3A is 199 pt tall, not the 209 of the two-facet page, so it and Figure 3B stand on one
-  ## height in row 1 and their letters sit on one baseline without either panel being moved.
-  sphingolipid_half("mouse", "Figure3A", 166, 199)
-  ## 3I takes the 250 pt height of the two protein panels beside it in row 3. That height was
-  ## chosen so the last row fills the band under the knockdown row with equal white space above
-  ## and below it, measured on ink: at 210 pt the figure left 88 pt of blank page at the foot
-  ## against the 27 and 40 pt of Figures 1 and 2.
-  sphingolipid_half("sex", "Figure3I", 171, 250)
-
   ## =====================================================================
   ## Figure S7A - enzyme survey by substrate group
-  ## Figure 3B    - the same enzymes under male gonadectomy
+  ## Figure 3A    - the same enzymes under male gonadectomy
   ## =====================================================================
   source("scripts/workflows/26_enzyme_panel.R")
   ## The EXPANDED, Gene Ontology-defined panel since 28 December 2026: 366 genes, of which 324 are
@@ -393,22 +341,22 @@ sclp_panels <- function(output, supp_output, figure1_output) {
               "Sgms2" %in% panel_genes,
             "Sgms2 has become sex-biased, which the legend's isoform contrast denies" =
               !isTRUE(ep_tab$sex_biased[ep_tab$gene == "Sgms2"]))
-  cat(sprintf("S7A/3B emphasise %s (of the arms %s) in the %d-enzyme panel\n",
+  cat(sprintf("S7A/3A emphasise %s (of the arms %s) in the %d-enzyme panel\n",
               paste(FOLLOWED, collapse = ", "), paste(names(ARMS_ORDER), collapse = ", "),
               length(panel_genes)))
   face_of <- function(gene) ifelse(gene %in% FOLLOWED, "bold.italic", "italic")
 
-  ## Figure 3B names the FOUR genes of interest and nothing else (James, 28 December 2026: "label
+  ## Figure 3A names the FOUR genes of interest and nothing else (James, 28 December 2026: "label
   ## fewer points overall... maybe even just the four genes of interest"). It draws 97 sex-biased
   ## markers where it used to draw 26, and a complete set of names cannot be placed clear of that
   ## many; four names with unconditional leaders is what the panel can carry and say unambiguously.
   ## This reverses the six extra names of earlier the same day (Acss3, Acnat2, Cyb5a, Oxsm,
   ## Hsd17b12, Sptlc1), which were added on "label a few more points" and are now withdrawn.
   B_NAMED <- c("Cers6", "Sgms1", "Elovl1", "Scd1")
-  stopifnot("a name of Figure 3B is not a sex-biased enzyme of the panel" =
+  stopifnot("a name of Figure 3A is not a sex-biased enzyme of the panel" =
               all(B_NAMED %in% ep_tab$gene[!is.na(ep_tab$sex_biased) & ep_tab$sex_biased]),
-            "a name is listed twice for Figure 3B" = !anyDuplicated(B_NAMED),
-            "Figure 3B no longer names exactly the four genes the figure follows" =
+            "a name is listed twice for Figure 3A" = !anyDuplicated(B_NAMED),
+            "Figure 3A no longer names exactly the four genes the figure follows" =
               setequal(B_NAMED, FOLLOWED))
 
   B <- enzyme_gonadal_panel(ep_points, ep_colours)
@@ -458,7 +406,7 @@ sclp_panels <- function(output, supp_output, figure1_output) {
       labels = b_labels, expand = ggplot2::expansion(add = .42)) +
     ggplot2::scale_y_continuous(breaks = seq(-15, 10, by = 5),
       expand = ggplot2::expansion(mult = .12), labels = msp_minus) +
-    ## Worded as Figure 3B's x axis is, and as Figures 1C and 2D word the same measure, so the three
+    ## Worded as Figure 3A's x axis is, and as Figures 1C and 2D word the same measure, so the three
     ## panels that carry this contrast agree: the cohort spelled out and bold, the measure after it.
     ggplot2::labs(y = B_Y_TITLE, subtitle = key_B) +
     msp_markdown_titles("y") +
@@ -488,7 +436,7 @@ sclp_panels <- function(output, supp_output, figure1_output) {
   b_named$x <- b_named$plot_x; b_named$y <- b_named$sex_t; b_named$own_r <- B_DOT_R
   stopifnot(nrow(b_named) == length(EP_NAMED))
   ## Every name carries a leader here too: at 324 markers a bare name is no more readable in the
-  ## survey than it was in Figure 3B, and one figure keeps one convention.
+  ## survey than it was in Figure 3A, and one figure keeps one convention.
   b_named <- place_labels(geo_B, b_named, hard = b_obs, min_leader = 3)
   stopifnot("a name in Figure S7A sits on a marker or another name" =
               all(label_overlaps(geo_B, b_named, b_obs) == 0L),
@@ -504,7 +452,7 @@ sclp_panels <- function(output, supp_output, figure1_output) {
   ## only the sex-biased enzymes. That conditions the fit on its own x axis - it keeps the genes with
   ## large |sex t| and drops those near zero - so the r it printed was inflated by the selection, and
   ## the selection was made on a result. James, 28 December 2026: "why are you computing the Pearson
-  ## r for 3B on just 97 sex biased genes and not the full enzyme panel?" and, of the drawing,
+  ## r for 3A on just 97 sex biased genes and not the full enzyme panel?" and, of the drawing,
   ## "showing all of the >200 genes in the lipid metabolism panel, with non-sex-biased ones in grey".
   ## So the panel now draws every expressed enzyme that has a gonadectomy fit and quotes the
   ## unconditioned r over exactly those points: the fit and the cloud are the same set, and a reader
@@ -522,9 +470,9 @@ sclp_panels <- function(output, supp_output, figure1_output) {
   ## no male-GDX t at all. They are dropped from the panel rather than drawn on a line they were
   ## never measured on; all five are non-biased, so no coloured gene leaves the cloud.
   sb <- ep_points[!is.na(ep_points$gdx_t), ]
-  stopifnot("a sex-biased enzyme has no male-gonadectomy fit, so Figure 3B would lose a coloured point" =
+  stopifnot("a sex-biased enzyme has no male-gonadectomy fit, so Figure 3A would lose a coloured point" =
               !any(is.na(ep_points$gdx_t) & ep_points$sex_biased),
-            "Figure 3B no longer draws every expressed enzyme with a gonadectomy fit" =
+            "Figure 3A no longer draws every expressed enzyme with a gonadectomy fit" =
               nrow(sb) == 319L && sum(sb$sex_biased) == 97L)
   ## 28 December 2026: the gonadectomy axis reads **sham - GDX**, as Figure 1C and Figure S1D
   ## already do, so the relationship is drawn as the positive one it is. Only the sign of the axis
@@ -542,17 +490,17 @@ sclp_panels <- function(output, supp_output, figure1_output) {
   r_biased <- stats::cor.test(sb$sex_t[sb$sex_biased], sb$gdx_t[sb$sex_biased], method = "pearson")
   ## The flip is only a sign: a negative r here would mean the axis had been flipped twice, or not
   ## at all, and the panel would again say the opposite of Figures 1C and S1D.
-  stopifnot("Figure 3B's gonadectomy axis no longer reads sham minus GDX" = r$estimate > 0)
-  cat(sprintf("3B: Pearson r %+.4f (p = %.3g) over all %d drawn enzymes; %+.4f (p = %.3g) over the %d sex-biased alone\n",
+  stopifnot("Figure 3A's gonadectomy axis no longer reads sham minus GDX" = r$estimate > 0)
+  cat(sprintf("3A: Pearson r %+.4f (p = %.3g) over all %d drawn enzymes; %+.4f (p = %.3g) over the %d sex-biased alone\n",
               r$estimate, r$p.value, nrow(sb), r_biased$estimate, r_biased$p.value, sum(sb$sex_biased)))
-  ## The p value is set as the Results text sets it, which is how Figure 3F sets its four
+  ## The p value is set as the Results text sets it, which is how Figure 3G sets its four
   ## (James, 28 December 2026: "show the pvalues with the same format as in the results text").
-  ## One figure carries one convention, so this subtitle follows even though the request named 3E.
+  ## One figure carries one convention, so this subtitle follows even though the request named 3F.
   subtitle_C <- sprintf("Pearson r = %s, %s",
     sub("-", "\u2212", sprintf("%.2f", r$estimate), fixed = TRUE),
     msp_p_markdown(r$p.value, bare_mantissa = TRUE))
   ## The two axes are worded as Figures 1C and 2D word the same pair (James, 28 December 2026:
-  ## "make clear in the X axis of 3B that it's FCG... like in 2D and 1C"): the COHORT is spelled out
+  ## "make clear in the X axis of 3A that it's FCG... like in 2D and 1C"): the COHORT is spelled out
   ## and carries the bold, and the measure follows it. Measured from the committed panels, 1C and 2D
   ## print "Four Core Genotypes / gonadal sex bias (t-statistic)" against "GDX gonadal sex bias
   ## (t-statistic, sham - GDX)" since the 28 December decision ("statistic, also in figures")
@@ -586,18 +534,19 @@ sclp_panels <- function(output, supp_output, figure1_output) {
   ## each at least C_LEADER points clear of its own marker's rim so that EVERY one of them carries a
   ## leader line. The names are placed in the page's own points, so a change of page width re-places
   ## them rather than stretching them.
-  ## 240 -> 196 pt on 29 December 2026 (James: "make 3B narrower"), so its plotting area is near square.
-  C_W <- 196; C_H <- 199
+  ## 240 -> 174 pt wide on 29 December 2026 (James: "make new A narrower"), and as tall as the two
+  ## protein panels beside it in the first row.
+  C_W <- 174; C_H <- 257
   C_LEADER <- 3
   C_DOT_R  <- dot_r(C_POINT)
   geo_C <- panel_geometry(pC_base, C_W, C_H)
   ## Each axis title is two lines of markdown; a line must fit the side of the plotting area it is
   ## turned along - the x title against the width, the y title against the height.
-  stopifnot("a line of Figure 3B's x axis title is wider than the plotting area it sits under" =
+  stopifnot("a line of Figure 3A's x axis title is wider than the plotting area it sits under" =
               all(msp_title_line_pt(C_X_TITLE) <= geo_C$w),
-            "a line of Figure 3B's y axis title is longer than the plotting area it stands beside" =
+            "a line of Figure 3A's y axis title is longer than the plotting area it stands beside" =
               all(msp_title_line_pt(C_Y_TITLE) <= geo_C$h))
-  cat(sprintf("3B axis titles: x %s pt of %.1f; y %s pt of %.1f\n",
+  cat(sprintf("3A axis titles: x %s pt of %.1f; y %s pt of %.1f\n",
               paste(sprintf("%.1f", msp_title_line_pt(C_X_TITLE)), collapse = "/"), geo_C$w,
               paste(sprintf("%.1f", msp_title_line_pt(C_Y_TITLE)), collapse = "/"), geo_C$h))
   c_obs <- data.frame(x = sb$sex_t, y = sb$gdx_t, r = C_DOT_R)
@@ -609,23 +558,23 @@ sclp_panels <- function(output, supp_output, figure1_output) {
   c_named$own_r <- C_DOT_R
   stopifnot(nrow(c_named) == length(B_NAMED))
   c_named <- place_labels(geo_C, c_named, hard = c_obs, soft = c_line, min_leader = C_LEADER)
-  stopifnot("a name in Figure 3B sits on a marker or another name" =
+  stopifnot("a name in Figure 3A sits on a marker or another name" =
               all(label_overlaps(geo_C, c_named, c_obs) == 0L),
-            "a name in Figure 3B carries no leader line" = all(c_named$leader))
+            "a name in Figure 3A carries no leader line" = all(c_named$leader))
   pC <- Reduce(`+`, label_layers(geo_C, c_named), pC_base)
-  check_geometry(pC, geo_C, C_W, C_H, "placing Figure 3B's names moved its panel")
-  cat(sprintf("3B names: %s\n", paste(sprintf("%s %+.1f,%+.1f pt%s", c_named$label,
+  check_geometry(pC, geo_C, C_W, C_H, "placing Figure 3A's names moved its panel")
+  cat(sprintf("3A names: %s\n", paste(sprintf("%s %+.1f,%+.1f pt%s", c_named$label,
     c_named$cx - c_named$px, c_named$cy - c_named$py,
     ifelse(c_named$leader, " +leader", "")), collapse = "; ")))
-  save_panel(pC, "Figure3B", C_W, C_H)
+  save_panel(pC, "Figure3A", C_W, C_H)
 
   invisible(saved)
 }
 
 ## ---- run --------------------------------------------------------------------
 
-## Three destinations: Figure 1K, the enzyme survey in the supplement, and the other three panels
-## in Figure 3. --output=DIR sends every panel to one scratch directory: the five
+## Three destinations: Figure 1K, the enzyme survey in the supplement, and the enzyme scatter
+## in Figure 3. --output=DIR sends every panel to one scratch directory: the three
 ## stems are distinct, so nothing is overwritten there.
 sclp_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))

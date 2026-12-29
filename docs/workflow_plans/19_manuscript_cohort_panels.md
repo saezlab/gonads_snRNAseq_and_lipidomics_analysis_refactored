@@ -989,7 +989,7 @@ the bar form of the class summary, so nothing left the paper. The scatters'
 source CSVs retain James's Spearman p-value methods, AS 89 for its untied ranks.
 
 The matched sphingolipids of this comparison are drawn as
-[Figure 3A](../../results/current_panels.md#fig3a), not by `--cohort=plasma`:
+[Figure 1K](../../results/current_panels.md#fig1k), not by `--cohort=plasma`:
 the 70 matched sphingolipid compositions as one point each, placed by N-acyl
 carbons assuming a d18:1 sphingoid base, with the bin mean where a bin holds
 more than one and shaded bands at mouse C22 and human C24. The page is drawn
@@ -998,7 +998,7 @@ from `TableS3b_human_plasma_lipidome_comparison.csv` by
 (see [Figure 3](figure_3_sphingolipid_chain_length.md)), which calls this
 workflow's own `plasma_sphingolipid_panel()`.
 
-Figure 3A covers every sphingolipid class in the matched table - Cer, SM,
+Figure 1K covers every sphingolipid class in the matched table - Cer, SM,
 HexCer, Hex2Cer, Hex3Cer and GM3 - rather than sphingomyelin alone. They share
 the sphingoid backbone, so one N-acyl inference serves all of them, and SM on
 its own left 26 compositions spread over 11 bins, one to three a bin. Pooling

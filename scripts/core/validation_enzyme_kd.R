@@ -167,7 +167,7 @@ ekd_fit <- function(y, samples) {
 #' Since 20 December 2026 that arm is also tested against its own product range
 #' (C24+ N-acyl sphingolipids), which makes the pair of chain tests two-sided: the
 #' female-biased enzyme Cers6 and the male-biased elongase Elovl1 each deplete their
-#' own end of the Figure 3A N-acyl axis, and neither depletes the other's.
+#' own end of the Figure 1K N-acyl axis, and neither depletes the other's.
 ekd_tests <- function(effects, chains) {
   # Each spec is: named arm, test name, set, reference, and whether the test of the
   # NAMED arm is one of the four the repository reports. The last field is not cosmetic.

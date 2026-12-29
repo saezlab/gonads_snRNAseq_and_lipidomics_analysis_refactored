@@ -1,9 +1,7 @@
-# Figures 1J and S2D, and the Figure 3A / Figure 3I chain panel, from the rebuilt human
+# Figures 1J, 1K and S2D, from the rebuilt human
 # plasma lipid comparison.
-# Figure 1 ends at the class panel, 1J; the sphingolipid chain panel this file also draws is
-# Figure 3A and Figure 3I - one object here, split into its mouse and human halves on
-# 29 December 2026 by scripts/reports/sphingolipid_chain_length_panels.R, which draws each at
-# its own page size for a different row of Figure 3. Figure S2D carries both scatters and the
+# The sphingolipid chain panel this file also draws is Figure 1K, set at its page size by
+# scripts/reports/sphingolipid_chain_length_panels.R. Figure S2D carries both scatters and the
 # bar form of the class panel.
 # Every sex contrast drawn here is labelled "male / female", singular and without "gonadal": sex
 # rather than gender throughout the paper, and the legend carries the gonadal/chromosomal
@@ -66,8 +64,8 @@ plasma_scatter_plot <- function(data, palette, supplementary = FALSE) {
 # than the highest bin outright. The human maximum is still C24, now 12 species against 2.
 plasma_sphingolipid_classes <- c("Cer", "SM", "HexCer", "Hex2Cer", "Hex3Cer", "GM3")
 
-# point_size is an argument rather than a constant because Figure 3A and the supplementary copy of
-# this panel are the same drawing at two sizes: James asked for Figure 3A's points to be bigger
+# point_size is an argument rather than a constant because Figure 1K and the supplementary copy of
+# this panel are the same drawing at two sizes: James asked for Figure 1K's points to be bigger
 # (28 December 2026, "3a: make the points bigger") and the supplementary copy, which is smaller
 # again, is not his to change here. Raising the size in this function would move both.
 plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE, point_size = 1.1) {
@@ -111,7 +109,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE, p
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(14, 28, 2)) +  # every second bin, now that each point is a species
     ggplot2::scale_y_continuous(n.breaks = 3) +
-    # The same axis is titled the same way in Figures 3E and S7C (20 December 2026). In Figure 3A
+    # The same axis is titled the same way in Figures 3F and S7C (20 December 2026). In the default
     # the same words are wrapped onto two lines: at the 9 pt title size they run 41 mm on one line,
     # wider than the plotting area, so a single line would reach the page edge.
     ggplot2::labs(x = if (supplementary) "N-acyl chain length (carbons)" else "N-acyl chain length\n(carbons)",
@@ -594,8 +592,7 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
   palette <- c(positive = colors[["Testes"]], negative = colors[["Ovaries"]], post_menopause = "#8c1c1c")
   if ("S2D" %in% panels) classes <- plasma_class_panel(matched, palette)
   # 1J is the class panel, the last panel of Figure 1: the bottom row of the figure is the design
-  # schematic 1I and this panel. The sphingolipid chain panel that stood beside it is now Figures 3A
-  # (mouse liver) and 3I (human plasma),
+  # schematic 1I and this panel. The sphingolipid chain panel beside it is Figure 1K,
   # and the C22 result it supports also sits in supplementary Figure S5. Figure S2D draws both scatters
   # through plasma_scatter_data()/plasma_scatter_plot(), and the bar form of the class panel with its
   # agreement text.

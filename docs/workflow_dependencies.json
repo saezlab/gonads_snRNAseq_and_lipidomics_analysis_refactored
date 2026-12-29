@@ -3988,7 +3988,7 @@
     "scripts/workflows/26_enzyme_panel.R"
    ],
    "plan": "docs/workflow_plans/26_enzyme_panel.md",
-   "purpose": "Score the 97-enzyme acyl-chain panel for hepatocyte gonadal sex bias, male-gonadectomy reversal and cell-type expression on limma-voom fits of raw-count pseudobulks (Figure 3B-C, panel component of Table S15).",
+   "purpose": "Score the 97-enzyme acyl-chain panel for hepatocyte gonadal sex bias, male-gonadectomy reversal and cell-type expression on limma-voom fits of raw-count pseudobulks (Figures 3A and S7A, panel component of Table S15).",
    "status": "Executable; verified run 12 December 2026",
    "inputs": [
     {
@@ -4045,7 +4045,7 @@
      "mode": "--output"
     },
     {
-     "name": "Figure 3B-C panels and source data",
+     "name": "Figures 3A and S7A panels and source data",
      "paths": [
       "<output>/panels/enzyme_{sex_bias_by_group,gonadectomy_reversal,hepatocyte_expression}.pdf",
       "<output>/source_data/enzyme_{sex_bias_by_group,gonadectomy_reversal,hepatocyte_expression}.csv",
@@ -4081,7 +4081,7 @@
     }
    ],
    "notes": [
-    "The letter quotes Workflow 02 scaled-fit t-values for named enzymes while the manuscript's calls and Figure 3B use voom; Elovl5 and Hacd3 are significant only on voom.",
+    "The letter quotes Workflow 02 scaled-fit t-values for named enzymes while the manuscript's calls and Figure 3A use voom; Elovl5 and Hacd3 are significant only on voom.",
     "The elongation-cycle OR 2.45 in the letter is against all other expressed genes, not the rest of the panel (2.91, p = 0.105).",
     "Workflow 26 produces the S9 canon and the Table S15 expression component. Workflow 07 produces the knockdown component."
    ],
@@ -4578,7 +4578,7 @@
      "registry_keys": [],
      "producer": "26",
      "mode": "all",
-     "role": "Number of enzymes named in the descriptions of Figures 3B and 3C.",
+     "role": "Number of enzymes named in the descriptions of Figures 3A and S7A.",
      "availability_note": "Public tracked/nonignored files with the required software environment."
     }
    ],
@@ -5803,7 +5803,7 @@
   },
   {
    "id": "sphingolipid_chain_length_panels",
-   "name": "Figures 1K and 3A-C: sphingolipid chain length and the enzyme panel",
+   "name": "Figures 1K and 3A: sphingolipid chain length and the enzyme panel",
    "entrypoints": [
     "scripts/reports/sphingolipid_chain_length_panels.R"
    ],
@@ -5818,7 +5818,7 @@
      ],
      "producer": "19",
      "mode": "plot-only",
-     "role": "Mouse and human sphingolipid sex effects by inferred N-acyl length for 1K and 3A",
+     "role": "Mouse and human sphingolipid sex effects by inferred N-acyl length for 1K",
      "availability_note": "Shipped in Git."
     },
     {
@@ -5828,18 +5828,16 @@
      ],
      "producer": "02",
      "mode": "plot-only",
-     "role": "Sex bias and gonadectomy effect of every enzyme in the panel, for 3B and 3C",
+     "role": "Sex bias and gonadectomy effect of every enzyme in the panel, for 3A and S7A",
      "availability_note": "Shipped in Git."
     }
    ],
    "outputs": [
     {
-     "name": "Figure 1K and three Figure 3 panel pages",
+     "name": "Figure 1K and one Figure 3 panel page",
      "paths": [
       "results/figure_panels/Figure1/Figure1K.pdf",
-      "results/figure_panels/Figure3/Figure3A.pdf",
-      "results/figure_panels/Figure3/Figure3B.pdf",
-      "results/figure_panels/Figure3/Figure3C.pdf"
+      "results/figure_panels/Figure3/Figure1K.pdf"
      ],
      "mode": "plot-only"
     }
@@ -5856,7 +5854,7 @@
     }
    ],
    "notes": [
-    "3B and 3C call Workflow 26's own fit through ep_fits(), so the enzyme panel is recomputed rather than read from a table.",
+    "3A and S7A call Workflow 26's own fit through ep_fits(), so the enzyme panel is recomputed rather than read from a table.",
     "Each page is drawn at the size it occupies on the artboard and is placed at 100%."
    ],
    "evidence": [
@@ -5868,7 +5866,7 @@
   },
   {
    "id": "enzyme_knockdown_design_schematic",
-   "name": "Figure 3C: primary hepatocyte siRNA transfection design",
+   "name": "Figure 3D: primary hepatocyte siRNA transfection design",
    "entrypoints": [
     "scripts/reports/enzyme_knockdown_design_schematic.R"
    ],
@@ -5927,14 +5925,14 @@
     {
      "name": "One Figure 3 panel page",
      "paths": [
-      "results/figure_panels/Figure3/Figure3C.pdf"
+      "results/figure_panels/Figure3/Figure3E.pdf"
      ],
      "mode": "plot-only"
     }
    ],
    "calls": [],
    "validation": "Every number on the page is recounted at draw time and the script stops if the sample sheet, the count matrix and Table S15 disagree about arms, wells, replicate sets or lipids. Also checks that no pictogram is distorted.",
-   "overwrite": "Writes only Figure3C.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
+   "overwrite": "Writes only Figure3E.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
    "commands": [
     {
      "command": "Rscript scripts/reports/enzyme_knockdown_design_schematic.R --output=results/runs/figure3_panels",
@@ -5952,7 +5950,7 @@
   },
   {
    "id": "enzyme_knockdown_arm_grid",
-   "name": "Figures 3D, 3E and 3F: the enzyme-knockdown read-outs, one row per depleted gene",
+   "name": "Figures 3E, 3F and 3G: the enzyme-knockdown read-outs, one row per depleted gene",
    "entrypoints": [
     "scripts/reports/enzyme_knockdown_arm_grid.R"
    ],
@@ -6006,19 +6004,19 @@
    ],
    "outputs": [
     {
-     "name": "Three Figure 3 panel pages and the well-level values Figure 3E draws",
+     "name": "Three Figure 3 panel pages and the well-level values Figure 3F draws",
      "paths": [
-      "results/figure_panels/Figure3/Figure3D.pdf",
-      "results/figure_panels/Figure3/Figure3E.pdf",
       "results/figure_panels/Figure3/Figure3F.pdf",
-      "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3E_points.csv"
+      "results/figure_panels/Figure3/Figure3G.pdf",
+      "results/figure_panels/Figure3/Figure3B.pdf",
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3F_points.csv"
      ],
      "mode": "plot-only"
     }
    ],
    "calls": [],
-   "validation": "Re-fits nothing but the two-sided Wilcoxon test of each gene’s own depletion. Asserts the N-acyl chain lengths drawn, the species count of each, four wells per condition, that every knockdown well has a control well of its own replicate block, and that every knockdown minus control difference in Figure 3E is the mean logFC of the same species in Table S15. Checks that fewer than one species in a hundred is drawn on the display limit of Figure 3F, that each row of Figure 3F draws the two groups of its own stated test, and that no label is wider than its place. Point jitter is drawn under a fixed seed.",
-   "overwrite": "Writes Figure3D.pdf, Figure3E.pdf, Figure3F.pdf and Figure3E_points.csv. The default output is the committed panel shelf and the knockdown source data; pass --output=DIRECTORY to write all four into a scratch directory instead.",
+   "validation": "Re-fits nothing but the two-sided Wilcoxon test of each gene’s own depletion. Asserts the N-acyl chain lengths drawn, the species count of each, four wells per condition, that every knockdown well has a control well of its own replicate block, and that every knockdown minus control difference in Figure 3F is the mean logFC of the same species in Table S15. Checks that fewer than one species in a hundred is drawn on the display limit of Figure 3G, that each row of Figure 3G draws the two groups of its own stated test, and that no label is wider than its place. Point jitter is drawn under a fixed seed.",
+   "overwrite": "Writes Figure3F.pdf, Figure3G.pdf, Figure3B.pdf and Figure3F_points.csv. The default output is the committed panel shelf and the knockdown source data; pass --output=DIRECTORY to write all four into a scratch directory instead.",
    "commands": [
     {
      "command": "Rscript scripts/reports/enzyme_knockdown_arm_grid.R --output=results/runs/figure3_panels",
@@ -6030,8 +6028,8 @@
     "Reads TableS15_enzyme_knockdown_lipid_effects.csv rather than the saved enzyme_knockdown_class_survey_points.csv, which carries only four of the five arms.",
     "Each page is drawn in absolute page points at the size it occupies on the artboard and is placed at 100%.",
     "The rows run Cers6, Sgms1, Elovl1, Scd1 - female-biased in hepatocytes first, then male-biased - and all three panels share them.",
-    "Figure 3E draws the knockdown minus control difference, not the two abundance traces it replaced on 27 December 2026.",
-    "The in vivo sex effect by chain length, which the panel this replaced drew above its own curve, is not on the page: Figure 3A carries the same pattern per species, two rows above."
+    "Figure 3F draws the knockdown minus control difference, not the two abundance traces it replaced on 27 December 2026.",
+    "The in vivo sex effect by chain length, which the panel this replaced drew above its own curve, is not on the page: Figure 1K carries the same pattern per species."
    ],
    "evidence": [
     "scripts/reports/enzyme_knockdown_arm_grid.R",
@@ -6163,7 +6161,7 @@
     }
    ],
    "notes": [
-    "Figure 3's question read on Figure 6's axes: the panel is Figure 3B's gene set and colour, the axes are Figure 6A's, and the ring is Figure 6's own selection.",
+    "Figure 3's question read on Figure 6's axes: the panel is Figure 3A's gene set and colour, the axes are Figure 6A's, and the ring is Figure 6's own selection.",
     "The page is drawn at the size it occupies on the artboard and is placed at 100%."
    ],
    "evidence": [
@@ -9881,10 +9879,10 @@
      "mode": "--output"
     },
     {
-     "name": "Panel sources for Figure 3G and Figure 3H",
+     "name": "Panel sources for Figure 3B and Figure 3C",
      "paths": [
-      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3G_enzyme_enrichment_three_layers_source.csv",
-      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3H_panel_enzyme_two_proteomes_source.csv"
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3B_enzyme_enrichment_three_layers_source.csv",
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3C_panel_enzyme_two_proteomes_source.csv"
      ],
      "mode": "--source-data"
     },

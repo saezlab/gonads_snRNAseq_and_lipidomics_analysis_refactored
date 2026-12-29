@@ -340,7 +340,7 @@ on SD (+0.02, p = 0.82) and is higher in males on WD (+0.80, q = 2.5 × 10−8).
 females, 2.4 × 10−19 in males). `tables/enzyme_cpm.csv` gives the same genes in counts per million of the whole-hepatocyte
 pseudobulk: *Scd1* 30 on SD and 154 on WD in females, 31 and 472 in males.
 
-**7K.** The *Scd1* lipid set of Figure 3F in this cohort: chain-resolved TG and DG carrying a 16:1 or 18:1 chain (183 species), beside
+**7K.** The *Scd1* lipid set of Figure 3B in this cohort: chain-resolved TG and DG carrying a 16:1 or 18:1 chain (183 species), beside
 the other chain-resolved TG and DG (96). The chain rule is `ekd_chains()` of `scripts/core/validation_enzyme_kd.R`, the one of the
 knockdown test. Each lipid is measured from its mean over all the standard-diet animals and the species of a set are averaged in each
 mouse. Intervals and test are those of S19C.

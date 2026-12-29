@@ -1,5 +1,5 @@
 # Current expanded-marker zonal validation, independent global KD panels and the
-# CSB334 lipid-structure enzyme knockdowns (Figures 3F and S8C) and the CSB335
+# CSB334 lipid-structure enzyme knockdowns (Figures 3G and S8C) and the CSB335
 # lipid-treatment lipidomics (Table S31).
 if(dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"),.libPaths()))
 source("scripts/config/analysis_release.R")
