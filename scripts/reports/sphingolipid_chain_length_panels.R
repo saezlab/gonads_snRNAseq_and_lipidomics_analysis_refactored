@@ -1,4 +1,4 @@
-# Figure 3, panels A and B, and Figure S7A: the N-acyl chain-length circuit of hepatic
+# Figure 3, panels A, B and I, and Figure S7A: the N-acyl chain-length circuit of hepatic
 # sphingolipids.
 #
 #   Rscript scripts/reports/sphingolipid_chain_length_panels.R                 # to results/figure_panels/
@@ -9,7 +9,11 @@
 # three read-outs of that round, by scripts/reports/enzyme_knockdown_arm_grid.R.
 #
 # WHAT THE PANELS SAY.
-#   Fig 3A    The gonadal sex effect on human plasma sphingolipids by inferred N-acyl chain length.
+#   Fig 3A    The gonadal sex effect on MOUSE LIVER sphingolipids by N-acyl chain length.
+#   Fig 3I    The same measure in HUMAN PLASMA, closing the figure. Until 29 December 2026 the two
+#             were one panel on a shared chain-length axis; Figure 3 now runs mouse data, then the
+#             protein panels, then the human validation, so the halves stand in different rows and
+#             are redrawn at their own page sizes.
 #   Fig 3B    Every hepatocyte-expressed enzyme of the panel under male gonadectomy against its
 #             Four Core Genotypes gonadal sex bias, the sex-biased ones coloured.
 #   Fig S7A  The lipid-structure enzyme panel, by substrate group, against the hepatocyte
@@ -27,8 +31,9 @@
 # each arrived in its old figure's type. Every axis title is 8 pt with the first-submission bold
 # keyword and everything else is 7 pt; Figure 3A, which came from Figure 1 at base size 9, is
 # re-themed here rather than in its producer, which still draws the supplementary copy. Red and
-# blue are the gonadal palette throughout and nothing else is coloured: in Figure 3A the sex the
-# lipid is biased towards, in Figure 3B and Figure S7A the sex the gene is biased towards. The
+# blue are the gonadal palette throughout and nothing else is coloured: in Figures 3A and 3I the
+# sex the lipid is biased towards, in Figure 3B and Figure S7A the sex the gene is biased
+# towards. The
 # key is written as coloured words in Figure S7A.
 #
 # GENE NAMES ARE PLACED BY MEASUREMENT, NOT BY ggrepel. ggrepel settles a label at draw time, so the
@@ -296,18 +301,46 @@ sclp_panels <- function(output, supp_output) {
   ## still draws the supplementary copy at its own size. At 8 pt the x title fits on one line, as
   ## it does in Figure 3E, which plots the same axis; the assertion holds it inside the plotting area.
   ## Values, breaks, jitter seed and colours are the producer's and are untouched.
-  A_W <- 166; A_H <- 209
+  ##
+  ## SPLIT IN TWO, 29 December 2026. Until then this was ONE panel carrying both facets, mouse
+  ## liver stacked over human plasma on a shared chain-length axis. Figure 3 now runs in three
+  ## rows - all the mouse data, then the two protein panels, then the human validation - so the
+  ## two halves stand in different rows and cannot share an artboard any more. They are REDRAWN
+  ## at their own page sizes, each with its own chain-length axis, not cropped or rescaled out of
+  ## the old page: 3A is the mouse half at the head of row 1, 3I the human half at the foot of
+  ## row 3, which is where the figure now ends.
+  ##
+  ## Both halves come from the same `A$plot`, so the species, the jitter seed, the colours and
+  ## the facet titles are the producer's and are untouched; only the rows drawn change. The
+  ## assertions below hold each half to the 70 matched compositions the whole panel carried.
   A_X_TITLE <- "N-acyl chain length (carbons)"
-  pA <- A$plot +
-    ggplot2::scale_y_continuous(n.breaks = 3, labels = msp_minus) +
-    ggplot2::labs(x = A_X_TITLE) +
-    msp_theme(8) +
-    ggplot2::theme(strip.background = ggplot2::element_blank(),
-      strip.text = ggplot2::element_text(size = 7, colour = "black", lineheight = .95),
-      panel.spacing = grid::unit(2, "mm"))
-  stopifnot("Figure 3A's x title is wider than the panels it sits under" =
-    msp_width_pt(A_X_TITLE, 8) < plotting_width_pt(pA, A_W, A_H))
-  save_panel(pA, "Figure3A", A_W, A_H)
+  sphingolipid_half <- function(contrast_key, reference, width_pt, height_pt) {
+    d <- A$plot$data
+    stopifnot("the chain-length panel no longer carries the contrast this half draws" =
+                contrast_key %in% levels(d$contrast))
+    d <- d[d$contrast == contrast_key, , drop = FALSE]
+    d$contrast <- droplevels(d$contrast)
+    stopifnot("a half of the chain-length panel has lost one of the 70 matched compositions" =
+                nrow(d) == 70L, nlevels(d$contrast) == 1L)
+    p <- A$plot
+    p$data <- d
+    p <- p +
+      ggplot2::scale_y_continuous(n.breaks = 3, labels = msp_minus) +
+      ggplot2::labs(x = A_X_TITLE) +
+      msp_theme(8) +
+      ggplot2::theme(strip.background = ggplot2::element_blank(),
+        strip.text = ggplot2::element_text(size = 7, colour = "black", lineheight = .95),
+        panel.spacing = grid::unit(2, "mm"))
+    stopifnot("the chain-length x title is wider than the panel it sits under" =
+      msp_width_pt(A_X_TITLE, 8) < plotting_width_pt(p, width_pt, height_pt))
+    save_panel(p, reference, width_pt, height_pt)
+    invisible(p)
+  }
+  ## 3A is 199 pt tall, not the 209 of the two-facet page, so it and Figure 3B stand on one
+  ## height in row 1 and their letters sit on one baseline without either panel being moved.
+  sphingolipid_half("mouse", "Figure3A", 166, 199)
+  ## 3I takes the 210 pt height of the protein panels beside it in row 3.
+  sphingolipid_half("sex", "Figure3I", 165, 210)
 
   ## =====================================================================
   ## Figure S7A - enzyme survey by substrate group
@@ -570,9 +603,9 @@ sclp_panels <- function(output, supp_output) {
 
 ## ---- run --------------------------------------------------------------------
 
-## Two destinations, because the enzyme survey stands in the supplement while the other two panels
-## stand in Figure 3. --output=DIR sends every panel to one scratch directory: the three stems are
-## distinct, so nothing is overwritten there.
+## Two destinations, because the enzyme survey stands in the supplement while the other three
+## panels stand in Figure 3. --output=DIR sends every panel to one scratch directory: the four
+## stems are distinct, so nothing is overwritten there.
 sclp_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
     stop("Usage: sphingolipid_chain_length_panels.R [--output=DIRECTORY]", call. = FALSE)
