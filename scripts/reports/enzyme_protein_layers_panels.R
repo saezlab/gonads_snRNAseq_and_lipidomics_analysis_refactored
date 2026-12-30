@@ -99,7 +99,7 @@ epl_panels <- function(output) {
       strip.text = ggplot2::element_text(size = 7, colour = "black", hjust = 0),
       axis.ticks.y = ggplot2::element_blank(),
       panel.spacing = grid::unit(2.2, "mm"))
-  B_W <- 166; B_H <- 212
+  B_W <- 154; B_H <- 212
   ## Three facets, so the single-panel geometry helper does not apply: the width of the
   ## plotting area is taken by plotting_width_pt(), which answers for a faceted plot.
   g_plot_w <- plotting_width_pt(pB, B_W, B_H)
@@ -131,9 +131,9 @@ epl_panels <- function(output) {
               r$estimate > 0 && r$p.value < 0.05)
   cat(sprintf("3C: %d enzymes, Pearson r %+.4f (p = %.3g), %d of %d share sign\n",
               nrow(h), r$estimate, r$p.value, concord, nrow(h)))
-  subtitle_C <- sprintf("Pearson r = %s, %s",
-    sub("-", "\u2212", sprintf("%.2f", r$estimate), fixed = TRUE),
-    msp_p_markdown(r$p.value, bare_mantissa = TRUE))
+  ## James, 30 December 2026: the correlation keeps its r; the p value and the grey zero lines go.
+  subtitle_C <- sprintf("Pearson r = %s",
+    sub("-", "\u2212", sprintf("%.2f", r$estimate), fixed = TRUE))
   C_POINT <- 1.3
   ## The axes stop at +/-C_LIM, so that the packed middle of the cloud can be read (James, 29 December
   ## 2026: "cropped x and y axes to better show off the packed cloud in the middle"). An enzyme beyond
@@ -155,8 +155,6 @@ epl_panels <- function(output) {
   symbols <- function(title) sub("\u2640", sprintf("<b style='color:%s;font-size:9.5pt'>\u2640</b>", FEMALE),
     sub("\u2642", sprintf("<b style='color:%s;font-size:9.5pt'>\u2642</b>", MALE), title))
   pC_base <- ggplot2::ggplot(h, ggplot2::aes(x, y)) +
-    ggplot2::geom_hline(yintercept = 0, linewidth = .24, colour = "grey68") +
-    ggplot2::geom_vline(xintercept = 0, linewidth = .24, colour = "grey68") +
     ggplot2::geom_point(ggplot2::aes(colour = direction), size = C_POINT) +
     ## The fit is drawn AFTER the points, so the reference line stands above the data as it
     ## does everywhere else in this paper, and it is fitted on every point drawn.

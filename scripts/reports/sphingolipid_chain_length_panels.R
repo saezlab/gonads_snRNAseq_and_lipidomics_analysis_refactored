@@ -497,9 +497,9 @@ sclp_panels <- function(output, supp_output, figure1_output) {
   ## The p value is set as the Results text sets it, which is how Figure 3G sets its four
   ## (James, 28 December 2026: "show the pvalues with the same format as in the results text").
   ## One figure carries one convention, so this subtitle follows even though the request named 3F.
-  subtitle_C <- sprintf("Pearson r = %s, %s",
-    sub("-", "\u2212", sprintf("%.2f", r$estimate), fixed = TRUE),
-    msp_p_markdown(r$p.value, bare_mantissa = TRUE))
+  ## James, 30 December 2026: the correlation keeps its r; the p value and the grey zero lines go.
+  subtitle_C <- sprintf("Pearson r = %s",
+    sub("-", "\u2212", sprintf("%.2f", r$estimate), fixed = TRUE))
   ## The two axes are worded as Figures 1C and 2D word the same pair (James, 28 December 2026:
   ## "make clear in the X axis of 3A that it's FCG... like in 2D and 1C"): the COHORT is spelled out
   ## and carries the bold, and the measure follows it. Measured from the committed panels, 1C and 2D
@@ -514,8 +514,6 @@ sclp_panels <- function(output, supp_output, figure1_output) {
   C_X_TITLE <- "**Four Core Genotypes**<br>gonadal sex bias (t-statistic)"
   C_Y_TITLE <- "**Male GDX** gonadal sex bias<br>(t-statistic, sham \u2212 GDX)"
   pC_base <- ggplot2::ggplot(sb, ggplot2::aes(sex_t, gdx_t)) +
-    ggplot2::geom_hline(yintercept = 0, linewidth = .24, colour = "grey68") +
-    ggplot2::geom_vline(xintercept = 0, linewidth = .24, colour = "grey68") +
     ## The markers came down from 1.35 to C_POINT on 28 December 2026, when the panel went from 26
     ## points to 319: at 1.35 the cloud read as a band rather than as enzymes. The fit is drawn
     ## AFTER the points, so the reference line stands above the data as it does everywhere else in

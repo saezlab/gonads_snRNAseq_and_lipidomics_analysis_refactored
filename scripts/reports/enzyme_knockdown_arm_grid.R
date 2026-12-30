@@ -78,15 +78,15 @@ FKA_SEED <- 11L
 FKA_ROW_HEIGHT <- 42
 # 14 -> 28 pt on 29 December 2026 (James: "increase the distance between each of the four rows in D-F so
 # its easier to appreciate that each one is a different RNAi condition").
-FKA_ROW_GAP <- 28
-FKA_ROW_TOP <- 10 + (seq_along(FKA_ARMS) - 1L) * (FKA_ROW_HEIGHT + FKA_ROW_GAP)
+FKA_ROW_GAP <- 34
+FKA_ROW_TOP <- 30 + (seq_along(FKA_ARMS) - 1L) * (FKA_ROW_HEIGHT + FKA_ROW_GAP)
 FKA_BLOCK <- c(FKA_ROW_TOP[1L], max(FKA_ROW_TOP) + FKA_ROW_HEIGHT)
-FKA_HEIGHT_PT <- 310
+FKA_HEIGHT_PT <- 340
 # F came down from 173 to 145 pt on 28 December 2026, when the four bars per chain length were
 # dropped (James: "i dont like the bar plots as they use alot of space to show four points side by
 # side"). A cell no longer has to be wide enough to read a bar across, only wide enough for the four
 # wells and their mean tick, so the nine lengths pack into a 113.5 pt axis instead of a 141.5 pt one.
-FKA_WIDTH_PT <- c(E = 130, F = 192, G = 195)
+FKA_WIDTH_PT <- c(E = 80, F = 126, G = 126)
 FKA_RIGHT_X <- FKA_WIDTH_PT - c(3, 3, 3)          # the right end of each x axis
 FKA_NAME_X <- 11.5                                # baseline of the turned gene names, on E
 
@@ -128,18 +128,19 @@ FKA_ABOVE <- 2.8                                  # a label in the clear band st
 # guessed; the p values are not known until the tests are read, and fka_sets() asserts that none of
 # them is wider than the lines measured here.
 FKA_G_AXIS_WAS <- 263 - 3 - 28.5                  # the axis the 27 December pass cut to a third
-FKA_G_INK_PT <- 186                               # the room the second row leaves this panel
+FKA_G_INK_PT <- 117                               # the room the second row leaves this panel
 FKA_G_TEXT_GAP <- 9                               # from the end of the axis to the text block
 FKA_G_LEADING <- 9                                # between the three lines of that block
 FKA_G_TEXT_WIDEST <- max(vapply(c(unname(FKA_SET_LABEL), paste("vs", unname(FKA_REFERENCE_LABEL))),
   msp_width_pt, 0, size = FKA_TEXT_PT))
-FKA_G_AXIS_PT <- FKA_G_INK_PT + (FKA_TITLE_X[["G"]] - FKA_CAP * FKA_TITLE_PT) -
-  FKA_AXIS_X[["G"]] - FKA_G_TEXT_GAP - FKA_G_TEXT_WIDEST
+FKA_G_AXIS_PT <- FKA_G_INK_PT + (FKA_TITLE_X[["G"]] - FKA_CAP * FKA_TITLE_PT) - FKA_AXIS_X[["G"]]
 FKA_RIGHT_X[["G"]] <- FKA_AXIS_X[["G"]] + FKA_G_AXIS_PT
 FKA_G_TEXT_X <- FKA_RIGHT_X[["G"]] + FKA_G_TEXT_GAP
 stopifnot("Figure 3G's narrowed x axis is less than half the one it replaced" =
   FKA_G_AXIS_PT > FKA_G_AXIS_WAS / 6)
 
+## The two columns of E are named by sign: the control well and the knockdown well of the row.
+FKA_E_GROUPS <- c("\u2212", "+")
 FKA_CONTROL <- "grey55"
 FKA_ZERO <- "grey70"
 FKA_REFERENCE <- "grey45"                         # the comparison group of F
@@ -255,16 +256,26 @@ fka_depletion <- function(colour_of) {
   ## where that panel printed its own. The band is FKA_ROW_GAP tall, so the label stands clear of the row
   ## above as well as of its own.
   p_rows <- match(FKA_ARMS, FKA_ARMS)
-  p_text <- data.frame(x = mean(centre),
-                       baseline = FKA_ROW_TOP[p_rows] - FKA_ABOVE,
-                       label = msp_p_markdown(p[FKA_ARMS], bare_mantissa = TRUE),
+  ## James, 30 December 2026: stars over the knockdown column rather than a printed p value.
+  fka_stars <- function(p) ifelse(p < .001, "***", ifelse(p < .01, "**",
+                           ifelse(p < .05, "*", "n.s.")))
+  ## James, 30 December 2026: the star stands just above the knockdown column's own points, inside
+  ## the row, and is drawn bold.
+  star_top <- vapply(FKA_ARMS, function(g)
+    min(eff$py[eff$gene == g & as.integer(eff$group) == 2L]), 0)
+  p_text <- data.frame(x = centre[2L],
+                       baseline = pmax(unname(star_top) - FKA_ABOVE,
+                                       FKA_ROW_TOP[p_rows] + FKA_CAP * FKA_TEXT_PT),
+                       label = unname(fka_stars(p[FKA_ARMS])),
+                       p = unname(p[FKA_ARMS]),
                        stringsAsFactors = FALSE)
-  p_text$width <- vapply(gsub("<[^>]*>|[*]", "", p_text$label), msp_width_pt, 0,
-                         size = FKA_TEXT_PT)
-  stopifnot("a p value of Figure 3E is wider than the plot it stands over" =
+  p_text$width <- vapply(p_text$label, msp_width_pt, 0, size = FKA_TEXT_PT)
+  stopifnot("a star of Figure 3E is wider than the plot it stands over" =
               all(p_text$width <= FKA_RIGHT_X[["E"]] - left),
-            "a p value of Figure 3E does not clear the row above it" =
-              all(p_text$baseline - FKA_CAP * FKA_TEXT_PT >= FKA_ROW_TOP - FKA_ROW_GAP))
+            "a star of Figure 3E stands outside the row it belongs to" =
+              all(p_text$baseline - FKA_CAP * FKA_TEXT_PT >= FKA_ROW_TOP) &&
+              all(p_text$baseline + FKA_DESCENDER * FKA_TEXT_PT <=
+                    FKA_ROW_TOP + FKA_ROW_HEIGHT))
   feet <- FKA_ROW_TOP + FKA_ROW_HEIGHT + FKA_TICK + 1.6 + FKA_CAP * FKA_TEXT_PT
   ## The knockdown is named si<Gene>, upright, turned and in the gene's color, centred on its row; the two
   ## groups of each row are siCtrl and that name (James, 30 December 2026).
@@ -280,7 +291,7 @@ fka_depletion <- function(colour_of) {
               max(vapply(c("0", "1"), msp_width_pt, 0, size = FKA_TEXT_PT)) <
               FKA_AXIS_X[["E"]] - FKA_TICK - 1.4 - (FKA_TITLE_X[["E"]] + FKA_DESCENDER * FKA_TITLE_PT),
             "a group label of Figure 3E is wider than its column" =
-              max(vapply(c("siCtrl", kd), msp_width_pt, 0, size = FKA_TEXT_PT)) < pitch,
+              max(vapply(FKA_E_GROUPS, msp_width_pt, 0, size = FKA_TEXT_PT)) < pitch,
             "a group label of Figure 3E runs into the p value of the row under it" =
               FKA_TICK + 1.6 + (FKA_CAP + FKA_DESCENDER) * FKA_TEXT_PT <
               FKA_ROW_GAP - FKA_ABOVE - FKA_CAP * FKA_TEXT_PT)
@@ -300,9 +311,10 @@ fka_depletion <- function(colour_of) {
            ymin = y_q3, ymax = y_q1, colour = ink), fill = NA,
            linewidth = msp_pt_to_linewidth(FKA_AXIS_PT)),
          fka_bars(med, .9), fka_dots(eff, 1.2),
-         msp_richtext_pt(p_text$x, p_text$baseline, p_text$label, FKA_TEXT_PT, hjust = .5),
-         msp_text_pt(centre[1L], feet, "siCtrl", FKA_TEXT_PT),
-         msp_text_pt(centre[2L], feet, unname(kd), FKA_TEXT_PT))), list(points = eff, boxes = box, tests = p_text))
+         msp_text_pt(p_text$x, p_text$baseline, p_text$label, FKA_TEXT_PT, fontface = "bold"),
+         msp_text_pt(rep(centre, each = length(feet)), rep(feet, times = 2L),
+                     rep(FKA_E_GROUPS, each = length(feet)), FKA_TEXT_PT))),
+    list(points = eff, boxes = box, tests = p_text))
 }
 
 ## ---- F: the change from control along the chain axis ---------------------------
@@ -357,9 +369,10 @@ fka_change <- function(colour_of) {
   zero <- fka_y(0, FKA_ARMS, FKA_CHANGE)
   foot <- FKA_BLOCK[2L]
   label_y <- foot + FKA_TICK + 1.6 + FKA_CAP * FKA_TEXT_PT
-  title <- "N-acyl chain length (carbons)"
+  title <- c("N-acyl chain length", "(carbons)")
   stopifnot("Figure 3F's x title is wider than its axis" =
-              msp_width_pt(title, FKA_TITLE_PT) < FKA_RIGHT_X[["F"]] - left,
+              all(vapply(title, msp_width_pt, 0, size = FKA_TITLE_PT) <
+                    FKA_RIGHT_X[["F"]] - left),
             "a length label of Figure 3F is wider than its column" =
               max(vapply(as.character(lengths), msp_width_pt, 0, size = FKA_TEXT_PT)) < pitch)
   shift <- xtabs(delta ~ gene + n_acyl_carbons, mean_of)[FKA_ARMS, ]
@@ -370,8 +383,10 @@ fka_change <- function(colour_of) {
     fka_axes("F", centre, c(-1, 0, 1), FKA_CHANGE, y_minor = c(-1.5, -.5, .5, 1.5)),
     list(msp_line_pt(left, zero, FKA_RIGHT_X[["F"]], zero, .3, colour = "grey35"),
          fka_dots(d, 1.2), fka_bars(mean_of, .9),
-         msp_text_pt(centre, label_y, lengths, FKA_TEXT_PT),
-         msp_text_pt((left + FKA_RIGHT_X[["F"]]) / 2, label_y + 10.2, title, FKA_TITLE_PT))),
+         lapply(FKA_ROW_TOP + FKA_ROW_HEIGHT + FKA_TICK + 1.6 + FKA_CAP * FKA_TEXT_PT,
+                function(y) msp_text_pt(centre, y, lengths, FKA_TEXT_PT)),
+         msp_text_pt((left + FKA_RIGHT_X[["F"]]) / 2, label_y + 10.2 + c(0, 9.2), title,
+                     FKA_TITLE_PT))),
     list(points = d, means = mean_of))
   c(panel, list(source = wells))
 }
@@ -387,7 +402,7 @@ fka_change <- function(colour_of) {
 # column to the RIGHT of that axis, three lines to a row, on that row's own band: the set the row's
 # gene is expected to set, in the row's colour; what the test compared it with, in grey; and the one
 # p value. Nothing is printed over the plot or under it.
-FKA_COLUMN_X <- FKA_AXIS_X[["G"]] + FKA_G_AXIS_PT * c(set = .25, reference = .75)
+FKA_COLUMN_X <- FKA_AXIS_X[["G"]] + FKA_G_AXIS_PT * c(set = .75, reference = .25)
 FKA_JITTER <- .36 * FKA_G_AXIS_PT / 2           # the half-width a column's cloud spreads over
 FKA_BAR_HALF <- .40 * FKA_G_AXIS_PT / 2         # and the half-width of its median bar
 
@@ -432,7 +447,7 @@ fka_sets <- function(colour_of) {
               min(centre) - FKA_BAR_HALF > left &&
               max(centre) + FKA_BAR_HALF < FKA_RIGHT_X[["G"]],
             "the two columns of a row of Figure 3G run into each other" =
-              diff(centre) > 2 * FKA_BAR_HALF && diff(centre) > 2 * FKA_JITTER)
+              abs(diff(centre)) > 2 * FKA_BAR_HALF && abs(diff(centre)) > 2 * FKA_JITTER)
 
   bars <- data.frame(
     px = rep(centre, each = nrow(own)), half = FKA_BAR_HALF,
@@ -443,28 +458,47 @@ fka_sets <- function(colour_of) {
   ## The text block of each row, in the column right of the axis: three lines, left-aligned on one
   ## edge and centred on the row they belong to, so a row reads straight across from its own plot.
   rows <- match(own$gene, FKA_ARMS)
-  middle <- FKA_ROW_TOP[rows] + FKA_ROW_HEIGHT / 2 + FKA_CAP * FKA_TEXT_PT / 2
+  above <- FKA_ROW_TOP[rows] - FKA_ABOVE
+  ## One line a row, centred over the plot (James, 30 December 2026): the row's own set in its
+  ## colour, then what the test compared it with, in grey. The p value stands under that line, over
+  ## the coloured column, which is now the right-hand one.
+  mid_x <- (FKA_AXIS_X[["G"]] + FKA_RIGHT_X[["G"]]) / 2
+  set_w <- vapply(own$set_label, msp_width_pt, 0, size = FKA_TEXT_PT)
+  ref_w <- vapply(own$reference_label, msp_width_pt, 0, size = FKA_TEXT_PT)
+  space_w <- msp_width_pt(" ", FKA_TEXT_PT)
+  line_w <- set_w + space_w + ref_w
+  start_x <- mid_x - line_w / 2
   text <- data.frame(
-    x = FKA_G_TEXT_X,
-    baseline = c(middle - FKA_G_LEADING, middle, middle + FKA_G_LEADING),
-    label = c(own$set_label, own$reference_label, own$label),
-    colour = c(own$colour, rep(FKA_REFERENCE, nrow(own)), own$colour),
+    x = c(start_x + set_w / 2, start_x + set_w + space_w + ref_w / 2),
+    baseline = rep(above - FKA_G_LEADING, 2L),
+    label = c(own$set_label, own$reference_label),
+    colour = c(own$colour, rep(FKA_REFERENCE, nrow(own))),
     stringsAsFactors = FALSE)
+  text$width <- vapply(text$label, msp_width_pt, 0, size = FKA_TEXT_PT)
   ## Measured with the markup stripped: a raised exponent is narrower than the digits it is
   ## measured as, so the width the page is checked against is never an under-estimate.
-  text$width <- vapply(gsub("<[^>]*>|[*]", "", text$label), msp_width_pt, 0, size = FKA_TEXT_PT)
+  ## James, 30 December 2026: the p value stands just above the cloud it belongs to, not at the top
+  ## of the row. The cloud's top is the smallest drawn y of the coloured column of that row.
+  cloud_top <- vapply(own$gene, function(g) min(d$py[d$role == "set" & d$gene == g]), 0)
+  p_text <- data.frame(baseline = pmax(cloud_top - FKA_ABOVE,
+                                       FKA_ROW_TOP[rows] + FKA_CAP * FKA_TEXT_PT),
+                       label = own$label, colour = own$colour, stringsAsFactors = FALSE)
+  p_text$width <- vapply(gsub("<[^>]*>|[*]", "", p_text$label), msp_width_pt, 0, size = FKA_TEXT_PT)
+  p_text$x <- pmin(pmax(unname(FKA_COLUMN_X[["set"]]), left + p_text$width / 2),
+                   FKA_RIGHT_X[["G"]] - p_text$width / 2)
   stopifnot("a line of Figure 3G's text runs past its page" =
-              all(text$x + text$width <= FKA_WIDTH_PT[["G"]] - 3),
-            "Figure 3G's text does not clear the axis it stands beside" =
-              FKA_G_TEXT_X > FKA_RIGHT_X[["G"]],
-            "a text block of Figure 3G runs past the row it belongs to" =
-              all(text$baseline - FKA_CAP * FKA_TEXT_PT >= FKA_ROW_TOP[rows]) &&
-              all(text$baseline + FKA_DESCENDER * FKA_TEXT_PT <=
+              all(start_x >= 3) && all(start_x + line_w <= FKA_WIDTH_PT[["G"]] - 3),
+            "a line of Figure 3G's text does not clear the row above it" =
+              all(text$baseline - FKA_CAP * FKA_TEXT_PT >=
+                    FKA_ROW_TOP[rows] - FKA_ROW_GAP),
+            "a p value of Figure 3G stands outside the row it names" =
+              all(p_text$baseline - FKA_CAP * FKA_TEXT_PT >= FKA_ROW_TOP[rows]) &&
+              all(p_text$baseline + FKA_DESCENDER * FKA_TEXT_PT <=
                     FKA_ROW_TOP[rows] + FKA_ROW_HEIGHT),
-            "a p value of Figure 3G is wider than the text block the axis was solved against" =
-              max(text$width) <= FKA_G_TEXT_WIDEST,
+            "a p value of Figure 3G runs past its plot" =
+              all(p_text$x + p_text$width / 2 <= FKA_RIGHT_X[["G"]]),
             "Figure 3G is not the width the second row leaves it" =
-              abs((max(text$x + text$width) - (FKA_TITLE_X[["G"]] -
+              abs((FKA_RIGHT_X[["G"]] - (FKA_TITLE_X[["G"]] -
                      FKA_CAP * FKA_TITLE_PT)) - FKA_G_INK_PT) < 1e-6)
 
   zero <- fka_y(0, FKA_ARMS, limits)
@@ -473,19 +507,16 @@ fka_sets <- function(colour_of) {
   cat(sprintf("3G rows: %s\n", paste(sprintf("%s %s (n = %d, median %.2f) %s (n = %d, %.2f), p = %s",
     own$gene, own$set_label, own$n_set, own$median_t_set, own$reference_label, own$n_reference,
     own$median_t_reference, fka_p(own$p_ranksum)), collapse = "; ")))
-  cat(sprintf("3G: ink %.4f against the %.4f the row leaves; widest drawn line %.4f against %.4f\n",
-    max(text$x + text$width) - (FKA_TITLE_X[["G"]] - FKA_CAP * FKA_TITLE_PT), FKA_G_INK_PT,
-    max(text$width), FKA_G_TEXT_WIDEST))
-  cat(sprintf("3G: axis %.2f to %.2f pt (%.2f wide), text from %.2f to %.2f pt of a %g pt page\n",
-              left, FKA_RIGHT_X[["G"]], FKA_G_AXIS_PT, FKA_G_TEXT_X, max(text$x + text$width),
-              FKA_WIDTH_PT[["G"]]))
+  cat(sprintf("3G: axis %.2f to %.2f pt (%.2f wide); widest line %.2f pt of a %g pt page\n",
+              left, FKA_RIGHT_X[["G"]], FKA_G_AXIS_PT, max(line_w), FKA_WIDTH_PT[["G"]]))
   fka_page("G", c(
     fka_title("G", "Knockdown effect (t-statistic, siGene \u2212 siCtrl)"),
     list(msp_line_pt(left, zero, FKA_RIGHT_X[["G"]], zero, .3, colour = FKA_ZERO)),
     fka_axes("G", centre, c(-20, 0, 20), limits),
     list(fka_dots(d[order(d$role == "set"), ], 1.05), fka_bars(bars, 1),
-         msp_richtext_pt(text$x, text$baseline, text$label, FKA_TEXT_PT, hjust = 0,
-                         colour = text$colour))), list(points = d, tests = own, text = text))
+         msp_text_pt(text$x, text$baseline, text$label, FKA_TEXT_PT, colour = text$colour),
+         msp_richtext_pt(p_text$x, p_text$baseline, p_text$label, FKA_TEXT_PT, hjust = .5,
+                         colour = p_text$colour))), list(points = d, tests = own, text = text))
 }
 
 ## ---- run --------------------------------------------------------------------

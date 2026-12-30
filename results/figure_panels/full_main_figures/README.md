@@ -51,8 +51,5 @@ print clear of it. Compare the list with the artwork before treating one as a co
 
 | Figure | Panels | Overlap (pt) |
 | --- | --- | --- |
-| 3 | 3E and 3H | 14.3 × 17.8 |
-| 3 | 3F and 3H | 192.0 × 17.8 |
-| 3 | 3G and 3H | 68.2 × 17.8 |
 | 4 | 4G and 4G_male | 4.1 × 218.0 |
 | 6 | 6C and 6B | 43.4 × 154.0 |
