@@ -37,14 +37,16 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import matplotlib.patheffects as patheffects
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from sex_symbol import draw_sex_symbol, width_pt  # noqa: E402
 
 NPZ, OUT = sys.argv[1:3]
 COLOURS = {"Female": ("#bf2e2e", "#ff6969"), "Male": ("#205cbc", "#7ba7ff")}   # pericentral, periportal (Figure 5)
-# Each column is keyed by its own two sex-by-zone colours, written as coloured words: the four colours of
+# Each column is keyed by its own two sex-by-zone colours, a sex symbol and a zone each: the four colours of
 # ZONATION_GONAD_COLORS_FULL in scripts/config/plotting_themes.R, used by Figures 5A and 5J and by the FISH tiles.
-SEX_KEY = {"Female": (("F PC", "#bf2e2e"), ("F PP", "#ff6969")),
-           "Male": (("M PC", "#205cbc"), ("M PP", "#7ba7ff"))}
+SEX_KEY = {"Female": (("PC", "#bf2e2e"), ("PP", "#ff6969")),
+           "Male": (("PC", "#205cbc"), ("PP", "#7ba7ff"))}
 MZ = {"CerP 40:1;O2": "700.56", "SM 40:1;O2": "771.64", "PI 36:2": "861.55", "PI 40:6": "909.55"}
 # Only the two lipids whose sex-by-zone pattern the sorted hepatocytes reproduce (Figure 5J). James, 29 December 2026:
 # "here show only lipids with corroborating spatial sorting data as the highest confidence hits".
@@ -138,7 +140,8 @@ def check_labels_fit(fig, axes, keys, labels):
     for column, texts in enumerate(keys):           # each sex's key, inside its own column and not overlapping
         tile = axes[0][column].get_window_extent()
         boxes = [t.get_window_extent(renderer) for t in texts]
-        assert tile.x0 <= boxes[0].x0 and boxes[0].x1 < boxes[1].x0 and boxes[1].x1 <= tile.x1, "a sex-by-zone key does not fit"
+        assert all(abs(b.width / fig.dpi * 72 - 9.8) < 0.7 for b in boxes), "PC or PP is not as wide as its place"
+        assert tile.x0 + 8 <= boxes[0].x0 and boxes[0].x1 < boxes[1].x0 and boxes[1].x1 <= tile.x1, "a sex-by-zone key does not fit"
     left = axes[0][0].get_window_extent().x0
     for row, text in enumerate(labels):             # each row label, in the left column and on its own row
         tile, box = axes[row][0].get_window_extent(), text.get_window_extent(renderer)
@@ -163,9 +166,16 @@ for panel, lipids in PANELS.items():
     keys = []
     for j, sex in enumerate(sexes):
         centre = LEFT_PT + j * (TILE_W_PT + GAP_PT) + TILE_W_PT / 2
-        keys.append([page_text(fig, centre + side * 3.0, HEAD_BASELINE_PT, label, LABEL_PT, va="baseline",
-                               ha="right" if side < 0 else "left", color=colour)
-                     for side, (label, colour) in zip((-1, 1), SEX_KEY[sex])])
+        # Symbol, 1.5 pt, zone name; the two pairs stand 8 pt apart about the middle of the tile.
+        name_w = 9.8                                      # "PC" and "PP" at 7 pt, checked below
+        pair_w = width_pt(sex.lower()) + 1.5 + name_w
+        pair = []
+        for left, (label, colour) in zip((centre - 4.0 - pair_w, centre + 4.0), SEX_KEY[sex]):
+            draw_sex_symbol(fig, sex.lower(), left + width_pt(sex.lower()) / 2, PAGE_H - HEAD_BASELINE_PT + 0.358 * LABEL_PT,
+                            colour)
+            pair.append(page_text(fig, left + pair_w - name_w, HEAD_BASELINE_PT, label, LABEL_PT, va="baseline", ha="left",
+                                  color=colour))
+        keys.append(pair)
     # The m/z values are in the legend and in source_data/Figure5I_display.csv.
     labels = [page_text(fig, LEFT_PT - 3.0, TILES_TOP_PT + i * (TILE_H_PT + GAP_PT) + TILE_H_PT / 2,
                         "RNA FISH" if row == "FISH" else row, LABEL_PT, ha="right", va="center", rotation=90)
@@ -180,7 +190,7 @@ for panel, lipids in PANELS.items():
             else:
                 tile = lipid_tile(core, column)
                 ax.imshow(tile, cmap="gray", vmin=0, vmax=1, interpolation="none")
-                scale_bar(ax, tile.shape, pixel_um, "black")
+                scale_bar(ax, tile.shape, pixel_um, "white" if sex == "Male" else "black")
             ax.set_xticks([]); ax.set_yticks([])
             for spine in ax.spines.values():
                 spine.set_visible(False)

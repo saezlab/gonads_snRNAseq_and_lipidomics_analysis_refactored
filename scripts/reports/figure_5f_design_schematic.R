@@ -134,8 +134,9 @@ FIG5F_CORE_R <- 1.9
 # machines take 8.74 and 12.64, and the 58.62 left are three equal steps of 19.54, each an 11.54 pt
 # arrow with 4 pt either side of it.
 FIG5F_ARROWS <- data.frame(x = c(45, 73.28, 105.46), xend = c(56.54, 84.82, 117), y = 9, yend = 9)
-FIG5F_STEPS <- data.frame(label = c("MALDI-MSI", "RNA", "FISH"), x = c(64.91, 95.14, 95.14),
-  baseline = c(24, 24, 32), stringsAsFactors = FALSE)
+# Two rows of two, so "-MSI" stands level with "FISH" (James, 29 December 2026).
+FIG5F_STEPS <- data.frame(label = c("MALDI", "RNA", "-MSI", "FISH"), x = c(64.91, 95.14, 64.91, 95.14),
+  baseline = c(24, 24, 32, 32), stringsAsFactors = FALSE)
 # PC lipids and PP lipids are the read-outs of BOTH chains since 28 December 2026: the sorting row
 # below ends on Lipidomics and RNA-seq, and a riser carries those up to these two words, which is
 # what makes the panel one experiment in two parts rather than two stacked cartoons. The x is the
@@ -148,7 +149,7 @@ FIG5F_READOUT_Y <- c(7, 15)
 # imager is the slide scanner Figure 5B's heading row already uses, the same drawing to the byte, so
 # it is used from there rather than copied into a second place.
 FIG5F_PICTURES <- data.frame(
-  step = c("MALDI-MSI", "RNA"),
+  step = c("MALDI", "RNA"),
   file = c("support/artwork/instruments/fig4g_maldi_source.png",
     "data/RNA_FISH/gdx_csb177/artwork/slide_scanner.png"),
   x = c(60.54, 88.82), y = c(1.5, 2.5), width = c(8.74, 12.64),
@@ -331,7 +332,7 @@ fig5f_panel <- function(sections, cohort) {
     label = c(FIG5F_STEPS$label, readout, FIG5F_READOUTS),
     x = c(FIG5F_STEPS$x, rep(FIG5F_READOUT_X, 2L), rep(at$readout[["x"]], 2L)),
     baseline = c(FIG5F_STEPS$baseline, FIG5F_READOUT_Y, at$readout[["baseline1"]], at$readout[["baseline2"]]),
-    hjust = c(.5, .5, .5, 0, 0, 0, 0), stringsAsFactors = FALSE)
+    hjust = c(.5, .5, .5, .5, 0, 0, 0, 0), stringsAsFactors = FALSE)
   labels$width <- vapply(labels$label, msp_width_pt, numeric(1L), size = type)
   labels$left <- labels$x - labels$hjust * labels$width
   labels$right <- labels$left + labels$width
@@ -357,12 +358,12 @@ fig5f_panel <- function(sections, cohort) {
     (cells$y[pairs[1L, ]] - cells$y[pairs[2L, ]])^2) >= 2 * FIG5F_TUBE_CELL_R
   # The two rows, by the ink each covers: the MALDI row ends where its words do, the sorting row
   # begins at the highest of its stages, and they must not touch.
-  maldi_bottom <- max(labels$bottom[1:5], slide_bottom, FIG5F_PICTURES$y + FIG5F_PICTURES$height)
+  maldi_bottom <- max(labels$bottom[1:6], slide_bottom, FIG5F_PICTURES$y + FIG5F_PICTURES$height)
   sorting_top <- min(isolation$y, tube[["tube_top"]], magnet$top, ab$top,
     fr[["pc_y"]] - fr[["radius"]] - SSD_FRACTION_BEAD_PT)
   stopifnot(
     "Figure 5F is no longer two rows, one per assay" = maldi_bottom + 4 < sorting_top,
-    "The names of Figure 5F's two machines read as one word" = labels$left[3L] - labels$right[1L] > 3,
+    "The names of Figure 5F's two machines read as one word" = min(labels$left[c(2L, 4L)]) - max(labels$right[c(1L, 3L)]) > 3,
     "A label of Figure 5F runs past its page" =
       all(labels$left >= 1) && all(labels$right <= width - 1) &&
       all(labels$top >= 0) && all(labels$bottom <= height),
@@ -419,8 +420,8 @@ fig5f_panel <- function(sections, cohort) {
     "Figure 5F's riser does not run up the page" = riser[["yend"]] < riser[["y"]],
     "Figure 5F's riser does not stand inside both read-out blocks" =
       riser[["x"]] > max(FIG5F_READOUT_X, at$readout[["x"]]) &&
-      riser[["x"]] < min(FIG5F_READOUT_X + min(labels$width[4:5]),
-        at$readout[["x"]] + min(labels$width[6:7])),
+      riser[["x"]] < min(FIG5F_READOUT_X + min(labels$width[5:6]),
+        at$readout[["x"]] + min(labels$width[7:8])),
     "Figure 5F's riser runs into the type at either end" =
       riser[["y"]] < at$readout[["baseline1"]] - cap &&
       riser[["yend"]] > FIG5F_READOUT_Y[2L] + FIG5F_DESCENDER * type,
@@ -476,9 +477,9 @@ fig5f_panel <- function(sections, cohort) {
       SSD_MAGNET_COLOUR != SSD_BEAD_COLOUR && fig5f_luminance(SSD_MAGNET_COLOUR) < .1,
     # No count reaches the page: the n of either assay belongs in the legend.
     "Figure 5F prints a number" = !any(grepl("[0-9]", labels$label)),
-    "Figure 5F has grown words again" = nrow(labels) == 7L,
+    "Figure 5F has grown words again" = nrow(labels) == 8L,
     "Figure 5F no longer names both assays of its top row" =
-      all(c("MALDI-MSI", "RNA", "FISH") %in% labels$label),
+      all(c("MALDI", "-MSI", "RNA", "FISH") %in% labels$label),
     "Figure 5F no longer reads out both lipidomics and RNA-seq" =
       all(FIG5F_READOUTS %in% labels$label),
     "Figure 5F has drawn the wild-type liver row again" =

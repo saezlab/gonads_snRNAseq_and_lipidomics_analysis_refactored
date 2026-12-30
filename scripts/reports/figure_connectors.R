@@ -312,6 +312,10 @@ FIG5_BOXES <- data.frame(
   right = c(590.640, 590.572), bottom = c(443.738, 738.662),
   pad = c(6, 7), stringsAsFactors = FALSE)
 
+# The middle of the ink of the panels that are centred under a heading, in points from the left of their own page
+# (gs -sDEVICE=bbox).
+FIG5_INK_CENTRE_PT <- c(Fig5E = 82.56, Fig5E_plot = 92.49, Fig5F = 78.30)
+
 # How far the L's notch stands off the Xenium box, on both of the notch's edges.
 FIG5_NOTCH_CLEARANCE_PT <- 5
 
@@ -332,16 +336,16 @@ fig5_point_in_ring <- function(px, py, x, y) {
 }
 
 connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv") {
-  # The two assay headings, 12 pt Arial Bold on one baseline, each 37.522 pt right of the panel letter that opens its
-  # row. XENIUM was in the scatter's own page until 29 December 2026, when the Cyp2c38 images became panel D and
+  # The two assay headings, 12 pt Arial Bold on one baseline, each centred on what stands under it (James, 29 December
+  # 2026): SPATIAL LIPIDOMICS on the left arm of the L, which 5F is centred in, and XENIUM on the ink of 5E's images
+  # and plot. XENIUM was in the scatter's own page until 29 December 2026, when the Cyp2c38 images became panel D and
   # took the left of the box: a heading that names both panels stands at the start of their row. The top row of the
   # figure has no heading (James). Drawn as grobs because the 7 to 9 pt rule for panel text applies to text layers.
   letters <- utils::read.csv(layout)
   letters <- letters[letters$figure == "5" & nzchar(trimws(letters$letter)), ]
-  heading <- data.frame(x = letters$letter_x_pt[match(c("F", "E"), letters$letter)] + 37.522, baseline = 267.61,
-    label = c("SPATIAL LIPIDOMICS", "XENIUM"))
-  text <- msp_page_text(heading$label, heading$x, heading$baseline, 12, face = "bold")
-  heading_width <- msp_width_pt(heading$label[1L], 12, face = "bold")
+  pages <- utils::read.csv(layout)
+  images <- pages[pages$reference == "Fig5E", ]
+  centre_of <- function(reference) pages$left_pt[pages$reference == reference] + FIG5_INK_CENTRE_PT[[reference]]
   boxes <- FIG5_BOXES
   boxes$left <- connector_snap_pt(boxes$left - boxes$pad)
   boxes$top <- connector_snap_pt(boxes$top - boxes$pad)
@@ -355,6 +359,12 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
   # them is square and mitred - answer 14, matching the box round D and every other rule in the paper.
   notch_x <- connector_snap_pt(boxes$left[xenium] - FIG5_NOTCH_CLEARANCE_PT)
   notch_y <- connector_snap_pt(boxes$bottom[xenium] + FIG5_NOTCH_CLEARANCE_PT)
+  heading <- data.frame(centre = c((boxes$left[outer] + notch_x) / 2, centre_of("Fig5E")), baseline = 267.61,
+    label = c("SPATIAL LIPIDOMICS", "XENIUM"))
+  heading_widths <- vapply(heading$label, msp_width_pt, numeric(1L), size = 12, face = "bold")
+  heading$x <- heading$centre - heading_widths / 2
+  heading_width <- heading_widths[[1L]]
+  text <- msp_page_text(heading$label, heading$x, heading$baseline, 12, face = "bold")
   ring_x <- c(boxes$left[outer], notch_x, notch_x, boxes$right[outer], boxes$right[outer], boxes$left[outer])
   ring_y <- c(boxes$top[outer], boxes$top[outer], notch_y, notch_y, boxes$bottom[outer], boxes$bottom[outer])
 
@@ -363,9 +373,10 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
   cap <- .716 * letters$letter_size_pt
   held <- fig5_point_in_ring(letters$letter_x_pt, letters$letter_baseline_pt, ring_x, ring_y) &
     fig5_point_in_ring(letters$letter_x_pt, letters$letter_baseline_pt - cap, ring_x, ring_y)
-  pages <- utils::read.csv(layout)
-  images <- pages[pages$reference == "Fig5E", ]
   stopifnot(
+    "Figure 5F is not centred in the left arm of the L" = abs(centre_of("Fig5F") - heading$centre[1L]) < .3,
+    "The images and the plot of Figure 5E are not on one centre line" =
+      abs(centre_of("Fig5E") - centre_of("Fig5E_plot")) < .3,
     "A box of Figure 5 is wider than the artboard's art span" = all(boxes$right < 598.92),
     "A box of Figure 5 runs off the page" = all(boxes$left > 0 & boxes$top > 0 & boxes$bottom < 792),
     # The notch is cut out of the ring, so the Xenium box now stands OUTSIDE the L, in the cut-out, and the

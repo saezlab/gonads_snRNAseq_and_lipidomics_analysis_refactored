@@ -116,7 +116,7 @@ mkdir -p "$OUTPUT"
 OUT=$(cd "$OUTPUT" && pwd)
 mkdir -p "$OUT"/{code,work/parts,logs,segment_maps,tables,figures,qc_segment,panels,source_data}
 # LSF jobs and later steps run this frozen copy, so editing the repository mid-run is harmless
-cp -p "$CORE"/*.py "$CORE"/*.sh "$CORE"/environment.yml "$OUT/code/"
+cp -p "$CORE"/*.py "$CORE"/*.sh "$CORE"/environment.yml "$ROOT/scripts/core/sex_symbol.py" "$OUT/code/"
 RUNPY="$PY -I -W ignore"
 cd "$OUT"
 

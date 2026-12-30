@@ -68,7 +68,13 @@ fig5e_zonation_panel <- function(path = FIG5E_PLOT_SOURCE) {
   span <- range(d$mean_log_normalised)
   limits <- c(floor(span[1L] * 2) / 2, ceiling(span[2L] * 2) / 2)
   room <- diff(limits) * .48                      # the test stands to the right of the data
-  sexes <- data.frame(label = c("Female", "Male"), y = c(3.5, 1.3), colour = unname(colours[c("Ovaries", "Testes")]))
+  # The symbols of the two images above, in msp_sex_symbol()'s strokes, beside the middle of each pair of rows.
+  y_limits <- c(.3, 4.5)
+  sex_at <- function(y, up_mm) grid::unit((y - y_limits[1L]) / diff(y_limits), "npc") + grid::unit(up_mm * .72, "mm")
+  symbols <- list(
+    msp_sex_symbol("female", grid::unit(-19, "bigpts"), sex_at(3.5, .95), colours[["Ovaries"]], size = .72),
+    msp_sex_symbol("male", grid::unit(-19, "bigpts") - grid::unit(.5 * .72, "mm"), sex_at(1.3, -.5), colours[["Testes"]],
+      size = .72))
   # The EXACT p is the one drawn. With five cores a sex the t test reads 4.5e-11, which no ten-point design can
   # support; the permutation over the 252 relabellings is what the cores show, and 0.0079 is its floor of 2/252.
   test <- data.frame(x = limits[2L] + room * .56, y = c(2.75, 1.85),
@@ -79,12 +85,11 @@ fig5e_zonation_panel <- function(path = FIG5E_PLOT_SOURCE) {
     ggtext::geom_richtext(data = test, ggplot2::aes(x, y, label = label), inherit.aes = FALSE, fill = NA,
       label.colour = NA, label.padding = grid::unit(rep(0, 4L), "pt"), size = 7 / ggplot2::.pt,
       family = manuscript_panel_font) +
-    ggplot2::geom_text(data = sexes, ggplot2::aes(limits[1L] - diff(limits) * .17, y, label = label), inherit.aes = FALSE,
-      colour = sexes$colour, fontface = "bold", hjust = 1, size = 7, size.unit = "pt", family = manuscript_panel_font) +
+    symbols +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::scale_y_continuous(breaks = c(4, 3, 1.8, .8), labels = c("PC", "PP", "PC", "PP")) +
     ggplot2::scale_x_continuous(breaks = seq(limits[1L], limits[2L], by = .5), labels = msp_minus) +
-    ggplot2::coord_cartesian(xlim = c(limits[1L], limits[2L] + room), ylim = c(.3, 4.5), expand = FALSE, clip = "off") +
+    ggplot2::coord_cartesian(xlim = c(limits[1L], limits[2L] + room), ylim = y_limits, expand = FALSE, clip = "off") +
     ggplot2::labs(x = "***Aox3*** (log-normalised)", y = NULL) +
     msp_theme() + msp_markdown_titles("x") +
     ggplot2::theme(axis.ticks.y = ggplot2::element_blank(), axis.text.y = ggplot2::element_text(size = 7),

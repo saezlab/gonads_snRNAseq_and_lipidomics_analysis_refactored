@@ -51,10 +51,16 @@ import matplotlib.pyplot as plt
 from scipy import stats
 from scipy.signal import fftconvolve
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # sex_symbol.py stands beside the frozen copy
+sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from sex_symbol import draw_sex_symbol, width_pt  # noqa: E402
+
 parts_dir, samples_csv, seg_csv, tests_csv, out = sys.argv[1:6]
 art_dir = sys.argv[6] if len(sys.argv) > 6 else os.path.join(os.path.dirname(samples_csv), "artwork")
 PAL = {"f_s_v": ("#bf2e2e", "#ff6969"), "m_s_v": ("#205cbc", "#7ba7ff"), "m_g_v": ("#205cbc", "#7ba7ff")}
-GLAB = {"f_s_v": "♀ sham", "m_s_v": "♂ sham", "m_g_v": "♂ GDX"}
+# A row is a sex symbol, drawn by add_symbols(), and its treatment.
+GLAB = {"f_s_v": "sham", "m_s_v": "sham", "m_g_v": "GDX"}
+GSEX = {"f_s_v": "female", "m_s_v": "male", "m_g_v": "male"}
 GROUPS = ["f_s_v", "m_s_v", "m_g_v"]
 NCOL = 6
 FIELD_MM = 3.0          # diameter of the circular field shown per section
@@ -182,6 +188,15 @@ CH, CW = comp.shape[:2]
 P_TEXT = []
 
 
+def add_symbols(fig, texts, groups):
+    """The sex symbol of each row label, 1 pt left of its word and in its colour."""
+    fig.canvas.draw()
+    for t, grp in zip(texts, groups):
+        box, sex = t.get_window_extent(), GSEX[grp]
+        draw_sex_symbol(fig, sex, box.x0 / fig.dpi * 72 - 1.0 - width_pt(sex) / 2,
+                        (box.y0 + box.y1) / 2 / fig.dpi * 72, t.get_color())
+
+
 def draw_plot(ax, fs, k=1):
     """Dot plot with type of fs points; k scales the points and the lines that carry data."""
     rng = np.random.default_rng(1)
@@ -267,9 +282,11 @@ for sx, colour in ((32.070, "#e54141"), (38.156, "#4173d8")):
 axi = axes_at(29.12, 48.39, 101.92, 101.92 * CH / CW)      # centred over the dot-plot axes
 axi.imshow(comp, interpolation="none", aspect="equal")
 axi.set_axis_off()
+image_labels = []
 for r_i, grp in enumerate(GROUPS):
     yc = (gap + r_i * (h + gap) + h / 2) / CH
-    axi.text(-0.03, 1 - yc, GLAB[grp], transform=axi.transAxes, ha="right", va="center", fontsize=FS_PANEL)
+    image_labels.append(axi.text(-0.012, 1 - yc, GLAB[grp], transform=axi.transAxes, ha="right", va="center",
+                                 fontsize=FS_PANEL))
 # scale bar in the empty last cell of the GDX row, a little left of its middle so that the label clears the edge
 bar = SCALE_MM * 1000 / um
 x1 = CW - 1.6 * gap - w / 2 + bar / 2
@@ -282,6 +299,8 @@ axp.tick_params(axis="x", length=3.5 * K, pad=3.5 * K)
 axp.tick_params(labelsize=FS_PANEL)
 axp.xaxis.labelpad = 2.4
 axp.xaxis.label.set_size(FS_PANEL)
+add_symbols(fig, image_labels, GROUPS)
+add_symbols(fig, axp.get_yticklabels(), [g for g, _ in rows])
 # The p values run outside the axes on purpose (clip_on=False), so they are the one
 # thing in the panel that can leave the page without matplotlib saying so. Measured on the real
 # renderer, at the real type, and the page is 152 pt wide.
@@ -296,6 +315,7 @@ plt.close(fig)
 fig, ax = plt.subplots(figsize=(62 / 25.4, 56 / 25.4))
 fig.subplots_adjust(left=0.27, right=0.83, top=0.97, bottom=0.18)      # room for the p value right of the axis
 draw_plot(ax, FS)
+add_symbols(fig, ax.get_yticklabels(), [g for g, _ in rows])
 fig.savefig(f"{out}_plot.pdf")
 plt.close(fig)
 

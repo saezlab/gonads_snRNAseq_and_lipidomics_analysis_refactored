@@ -320,7 +320,15 @@ sorted_maldi_zonation_panel <- function(path) {
         ions$maldi_zonation >= SORTED_MALDI_ZONATION_LIMITS$maldi[1L] - 1e-6 &
         ions$maldi_zonation <= SORTED_MALDI_ZONATION_LIMITS$maldi[2L] + 1e-6))
   mean_row <- rho[rho$contrast == "mean of sexes", ]
-  ions <- ions[order(ions$same_sign_zonation), ]   # the agreeing ions on top, as S16F stacks its own
+  # One point is one ion averaged over both sexes, so it is not itself male or female, pericentral or periportal. The
+  # colour is the group Figure 5H puts the same ion in (which sex and which zone it is higher in, at 5H's cutoffs),
+  # in 5H's colours (James, 29 December 2026: "colour points according to whether they are M PC, M PP, F PC, F PP?").
+  maldi <- new.env()
+  sys.source("scripts/core/maldi_msi/maldi_msi_analysis.R", envir = maldi)
+  group_colours <- maldi$MALDI_ZONE_SEX_COLOURS
+  stopifnot("A Figure 5G ion has no Figure 5H group" = all(ions$maldi_category %in% names(group_colours)))
+  ions$maldi_category <- factor(ions$maldi_category, levels = rev(names(group_colours)))
+  ions <- ions[order(ions$maldi_category), ]       # grey below, as in 5H
   # The Figure 5 ions, named on their own points as Figure 5H names them. The leader leaves the end of
   # the name that hjust does not set, so the words never cross the line that points at the marker.
   named <- ions[!is.na(ions$maldi_figure4_lipid) & nzchar(ions$maldi_figure4_lipid), , drop = FALSE]
@@ -334,6 +342,8 @@ sorted_maldi_zonation_panel <- function(path) {
     "CerP 40:1;O2 has appeared in the sorted-to-MALDI matches and now needs a spot of its own" =
       !"CerP 40:1;O2" %in% ions$maldi_figure4_lipid)
   named <- merge(named, spots, by = "label")
+  named$label_colour <- ifelse(grepl("only|Not", named$maldi_category), "grey30",
+    group_colours[as.character(named$maldi_category)])
   named$segment_x <- named$text_x + ifelse(named$hjust == 1, .01, -.01)
   # A name must not be set on top of a marker. The box each name covers is measured in data units from
   # the real Arial metrics and the axis spans the panel was laid out for, and no point may fall in it.
@@ -352,17 +362,17 @@ sorted_maldi_zonation_panel <- function(path) {
       all(named$left > x_range[1L] + 2 * per_pt[1L] & named$left + named$width < x_range[2L] &
         abs(named$text_y) + named$half < y_range[2L] - 2 * per_pt[2L]))
   plot <- ggplot2::ggplot(ions, ggplot2::aes(sorted_zonation, maldi_zonation)) +
-    ggplot2::geom_point(ggplot2::aes(colour = same_sign_zonation), size = 1.05) +
+    ggplot2::geom_point(ggplot2::aes(colour = maldi_category), size = 1.05) +
     # Figure 5H's zonation cutoff, on both axes because both are zonation, in 5H's own line style (James,
     # 29 December 2026: "get rid of trend line, put the same threshold lines in as H").
     ggplot2::geom_vline(xintercept = c(-1, 1) * FIG5G_THRESHOLD, linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_hline(yintercept = c(-1, 1) * FIG5G_THRESHOLD, linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_segment(data = named, ggplot2::aes(x = segment_x, y = text_y, xend = sorted_zonation,
-      yend = maldi_zonation), colour = "black", linewidth = .25, inherit.aes = FALSE) +
+      yend = maldi_zonation), colour = named$label_colour, linewidth = .25, inherit.aes = FALSE) +
     ggplot2::geom_text(data = named, ggplot2::aes(x = text_x, y = text_y, label = label, hjust = hjust),
-      colour = "black", size = 7, size.unit = "pt", fontface = "bold", family = manuscript_panel_font,
+      colour = named$label_colour, size = 7, size.unit = "pt", fontface = "bold", family = manuscript_panel_font,
       inherit.aes = FALSE) +
-    ggplot2::scale_colour_manual(values = c(`TRUE` = "black", `FALSE` = "grey72"), guide = "none") +
+    ggplot2::scale_colour_manual(values = group_colours, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(-.5, .5, .25), labels = msp_sparse_labels(c(-.5, 0, .5))) +
     ggplot2::scale_y_continuous(breaks = c(-.4, -.2, 0, .2, .4), labels = msp_sparse_labels(c(-.4, 0, .4))) +
     ggplot2::coord_cartesian(xlim = FIG5G_LIMITS$x, ylim = FIG5G_LIMITS$y, clip = "off") +
@@ -376,6 +386,6 @@ sorted_maldi_zonation_panel <- function(path) {
     paste(sort(named$label), collapse = ", ")))
   msp_panel(plot, list(sorted_maldi_zonation_ions = ions[, c("species", "class", "tier", "maldi_id", "maldi_mz",
     "sorted_female_log2_PC_PP", "sorted_male_log2_PC_PP", "sorted_zonation", "maldi_log2_PC_PP_female",
-    "maldi_log2_PC_PP_male", "maldi_zonation", "same_sign_zonation", "maldi_figure4_lipid")],
+    "maldi_log2_PC_PP_male", "maldi_zonation", "same_sign_zonation", "maldi_category", "maldi_figure4_lipid")],
     sorted_maldi_zonation_rho = rho), 61.8, 61.8)
 }

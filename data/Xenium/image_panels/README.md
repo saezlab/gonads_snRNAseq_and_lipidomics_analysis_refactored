@@ -68,7 +68,7 @@ tables (`20260414/`, `20260520/`, `20260315/`) are the dates of the exports.
   boundaries, colours the repository's `cell_type_annotations.csv`. A nucleus missing there because its
   pair was merged takes its partner's type (within 1 µm). The periportal field holds the portal vessel
   outlined in S13C.
-- **5E.** `*_viridisdensity.png`, pixels unchanged. Both sexes share one scale: their
+- **5E.** `*_viridisdensity.png`; the 22 viridis steps are replaced by 22 even greys, white (≤ 1) to black (≥ 22). Both sexes share one scale: their
   discrete bin colours are identical, and the script stops if they are not.
 
 ## Verification (24 December 2026)

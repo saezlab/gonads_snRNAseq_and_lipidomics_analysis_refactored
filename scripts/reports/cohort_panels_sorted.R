@@ -293,14 +293,16 @@ fig5j_zonation_panel <- function(path) {
   colours <- stats::setNames(unname(palette[FIG5J_GROUPS]), groups)
   key <- unname(sprintf("<span style='color:%s'>%s</span>", colours, sub("^[FM] ", "", groups)))
   sexes <- get_color_palette("gonadal")[c("Ovaries", "Testes")]
-  sex_names <- merge(data.frame(lipid = factor(lipids, levels = lipids)),
-    data.frame(x = unname(middle), label = names(middle), colour = unname(sexes)))
+  # The sex under each pair of boxes, in msp_sex_symbol()'s strokes, 16 pt below the axis to the middle of the symbol.
+  across <- function(x) grid::unit((x - FIG5J_XLIM[1L]) / diff(FIG5J_XLIM), "npc")
+  symbols <- list(
+    msp_sex_symbol("female", across(middle[["Female"]]), grid::unit(-16, "bigpts") + grid::unit(.95 * .72, "mm"),
+      sexes[["Ovaries"]], size = .72),
+    msp_sex_symbol("male", across(middle[["Male"]]) - grid::unit(.5 * .72, "mm"),
+      grid::unit(-16, "bigpts") - grid::unit(.5 * .72, "mm"), sexes[["Testes"]], size = .72))
   facet_pt <- FIG5J_PAGE_PT[["width"]] - 34   # the page less margins and y axis
-  unit_pt <- facet_pt / diff(FIG5J_XLIM)
   width <- function(label, face = "plain") vapply(label, msp_width_pt, numeric(1L), size = 7, face = face)
-  stopifnot("A Figure 5J lipid name is wider than its plot" = all(width(lipids) < facet_pt + 2),
-    "The two sex names of Figure 5J run into each other" =
-      sum(width(names(middle), "bold")) / 2 + 1 < diff(middle) * unit_pt)
+  stopifnot("A Figure 5J lipid name is wider than its plot" = all(width(lipids) < facet_pt + 2))
   text <- function(...) ggplot2::geom_text(..., inherit.aes = FALSE, size = 7, size.unit = "pt",
     family = manuscript_panel_font)
   plot <- ggplot2::ggplot(points, ggplot2::aes(x, scaled)) +
@@ -310,8 +312,7 @@ fig5j_zonation_panel <- function(path) {
     ggplot2::geom_path(data = bracket, ggplot2::aes(x, y), inherit.aes = FALSE, linewidth = .2) +
     text(data = tests, ggplot2::aes(x, 1.13, label = label), parse = TRUE, vjust = 0) +
     text(data = tests, ggplot2::aes(x, 1.25, label = "Sex \u00d7 zone"), vjust = 0) +
-    text(data = sex_names, ggplot2::aes(x, -.225, label = label), colour = sex_names$colour, fontface = "bold",
-      vjust = 0) +
+    symbols +
     ggplot2::facet_wrap(~lipid, ncol = 1L, axes = "all_x") +
     ggplot2::scale_x_continuous(breaks = unname(at), labels = key) +
     ggplot2::scale_y_continuous(breaks = c(0, .5, 1), labels = msp_sparse_labels(c(0, 1))) +
@@ -319,10 +320,11 @@ fig5j_zonation_panel <- function(path) {
     ggplot2::scale_fill_manual(values = colours, guide = "none") +
     ggplot2::labs(x = NULL, y = "Sorted hepatocytes\n(max-normalised)") +
     msp_theme() + ggplot2::theme(
+      plot.background = ggplot2::element_blank(),   # the frame of Figure 5 runs along the foot of this page
       strip.text = ggplot2::element_text(size = 7, margin = ggplot2::margin(b = 2), colour = "black"),
       strip.background = ggplot2::element_blank(), strip.clip = "off",
       axis.text.x = ggtext::element_markdown(size = 7),
-      panel.spacing.y = grid::unit(20, "pt"), plot.margin = ggplot2::margin(1, 1, 4.65, 1, "mm"))
+      panel.spacing.y = grid::unit(22, "pt"), plot.margin = ggplot2::margin(1, 1, 5.95, 1, "mm"))
   message(sprintf("Figure 5J: %s sex x zone p = %.3g (exact %.3g)", stats$lipid,
     stats$interaction_p, stats$interaction_exact_p))
   msp_panel(plot, list(zonation_points = points, zonation_stats = stats),

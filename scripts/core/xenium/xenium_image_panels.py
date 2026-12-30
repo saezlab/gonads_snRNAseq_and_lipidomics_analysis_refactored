@@ -15,7 +15,8 @@ Sex: the slide position of the export, with Xist-positive hepatocytes counted in
 Image changes, each applied to every pixel of both compared tiles:
   S13C  inverted (255 - value), so transcripts are black on white, as in the first submission
   S13D  none
-  5E    none; the two Aox3 density exports, cropped to AOX3_FIELDS
+  5E    the exports' 22 viridis steps replaced by 22 greys, white (<= 1) to black (>= 22), as in Figure 5I; the
+        count behind each step and the two ends of the scale are the exports' own
 """
 import sys
 from pathlib import Path
@@ -33,6 +34,9 @@ from PIL import Image
 from scipy.ndimage import binary_fill_holes, gaussian_filter, label
 
 REPO = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO / "scripts/core"))
+from sex_symbol import draw_sex_symbol  # noqa: E402
+
 INPUT = REPO / "data/Xenium/image_panels"
 SRC, DATA = INPUT / "source_images", INPUT / "panel_data"
 if len(sys.argv) > 2 or (len(sys.argv) == 2 and not sys.argv[1].startswith("--output=")):
@@ -207,30 +211,46 @@ def fig5e():
     tile_h = tile_w * 1580 / 1131
     assert top_pt + tile_h < page_h, "the Aox3 tiles run off the foot of their page"
     fig, tile, text = page(page_w * PT, page_h * PT)
-    palettes = []
+    palettes = [flat_colours(export(f"20260520/{sex}_aox3_viridisdensity")[0]) for sex in AOX3_FIELDS]
+    steps = max(palettes, key=len)
+    assert len(steps) == hi - lo + 1 and set(map(tuple, min(palettes, key=len))) <= set(map(tuple, steps)), \
+        "Aox3: the two sexes were exported on different colour scales"
     for i, (sex, field) in enumerate(AOX3_FIELDS.items()):
         name = f"20260520/{sex}_aox3_viridisdensity"
         assert REG.loc[name].sex == sex, f"{name} is not a {sex} export"
         x = left_pt + i * (tile_w + gap_pt)
-        text((x + tile_w / 2) * PT, 7.5 * PT, sex.capitalize(), ha="center", va="baseline", fontsize=7,
-             fontweight="bold", color=AOX3_COLOURS[sex])
+        draw_sex_symbol(fig, sex, x + tile_w / 2, page_h - 5.0, AOX3_COLOURS[sex])
         ax = tile(x * PT, top_pt * PT, tile_w * PT, tile_h * PT)
-        show(ax, crop(name, *field), *field)
-        scale_bar(ax, field, 200, "white", mm_per_um=tile_w * PT / field[2])
-        palettes.append(flat_colours(export(name)[0]))
+        show(ax, grey_scale(crop(name, *field), steps), *field)
+        scale_bar(ax, field, 200, "black", mm_per_um=tile_w * PT / field[2])
         LOG.append({"panel": "5E", "tile": sex, "x_um": field[0], "y_um": field[1], "width_um": field[2],
                     "height_um": field[3]})
-    steps = max(palettes, key=len)
-    assert len(steps) == hi - lo + 1 and set(map(tuple, min(palettes, key=len))) <= set(map(tuple, steps)), \
-        "Aox3: the two sexes were exported on different colour scales"
     bar_x, bar_h = left_pt + 2 * tile_w + gap_pt + 5.0, 48.0
     bar_y = top_pt + (tile_h - bar_h) / 2
     text((bar_x - 1.0) * PT, (bar_y - 7.0) * PT, "Aox3", fontsize=8, fontstyle="italic", fontweight="bold", va="baseline")
-    ax = tile(bar_x * PT, bar_y * PT, 4.5 * PT, bar_h * PT)
-    ax.imshow(np.array(steps, dtype=np.uint8)[::-1, None], aspect="auto", extent=(0, 1, 0, 1))
+    ax = tile(bar_x * PT, bar_y * PT, 4.5 * PT, bar_h * PT, frame=True)      # the white end needs an outline
+    for sp in ax.spines.values():
+        sp.set_linewidth(0.2)
+    ax.imshow(grey_scale(steps[::-1, None].astype(np.uint8), steps), aspect="auto", extent=(0, 1, 0, 1))
     for v, s in ((0, f"\u2264{lo}"), (1, f"\u2265{hi}")):
         ax.text(1.4, v, s, ha="left", va="center", fontsize=7)
     save(fig, "Figure5E")
+
+
+def grey_scale(img, steps):
+    """A density export with its colour steps, first to last, replaced by even greys from white to black.
+
+    Each pixel takes the grey of the nearest point on the line through the steps, so the pixels the export blended
+    between two neighbouring bins stay between them.
+    """
+    colours, back = np.unique(img.reshape(-1, 3), axis=0, return_inverse=True)
+    a, d = steps[:-1].astype(float), np.diff(steps.astype(float), axis=0)
+    along = np.clip(((colours[:, None] - a) * d).sum(2) / (d ** 2).sum(1), 0, 1)
+    away = ((colours[:, None] - (a + along[..., None] * d)) ** 2).sum(2)
+    k = away.argmin(1)
+    level = (k + along[np.arange(len(k)), k]) / (len(steps) - 1)
+    grey = np.round(255 * (1 - level)).astype(np.uint8)[back.ravel()].reshape(img.shape[:2])
+    return np.repeat(grey[..., None], 3, axis=2)
 
 
 def flat_colours(img):

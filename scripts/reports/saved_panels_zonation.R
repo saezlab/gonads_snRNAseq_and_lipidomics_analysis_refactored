@@ -112,7 +112,7 @@ msp_zone_scatter <- function(panel, io, paths) {
       msp_lobule_wedge(dx + 29.02, 104.98, 57.4, 14.88, msp_wedge_colours("Testes"), towards = "down",
         boundary = c(.53, .35), labels = NA_character_),
       msp_page_bracket(dx + 9.89, c(60.99, 96.55)), msp_page_bracket(dx + 9.89, c(113.19, 148.75)),
-      msp_page_sex("female", dx + 4.61, 77.04), msp_page_sex("male", dx + 4.1, 132.63),
+      msp_page_sex("female", dx + 4.61, 77.04, line = .6), msp_page_sex("male", dx + 4.1, 132.63, line = .6),
       msp_lobule_wedge(dx + 133.79, 211.66, 30.6, 14.86, grey, "left", "top", boundary = c(1, .768), zones = "PC",
         labels = NA_character_),
       msp_lobule_wedge(dx + 116.67, 211.66, 55.24, 14.86, grey, "right", "top", boundary = c(.554, .403), short = .848,
