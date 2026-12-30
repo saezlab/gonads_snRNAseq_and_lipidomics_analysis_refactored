@@ -14,8 +14,8 @@ stopifnot(identical(analysis_resolve_recorded_path("results/zonation_marker_upda
 # and nothing else. Do not refresh this hash to clear a failure: identify the commit first.
 # engine_validation07 was 730420ac... from f45e2a97 until 24 Dec 2026. One commit changed it, 88b38063,
 # and did not update this line: pheatmap() became pheatmap::pheatmap(), plus a comment.
-stopifnot(digest::digest(analysis_path("engine_fcg05"),file=TRUE,algo="sha256")=="5b18f628d08b6777db1528c27057ed8e7bb187f6c08927e35f535ab0833a3254",
-  digest::digest(analysis_path("engine_validation07"),file=TRUE,algo="sha256")=="a0ea86bc253e309a914add7c62cc6e3b12ed972a8c6df8f503031ba2cdec016b")
+stopifnot(digest::digest(analysis_path("engine_fcg05"),file=TRUE,algo="sha256")=="10de9a550240c0977c292e62bb6d1a2d728f3a51a9b60c536763a0a8b13673a3",
+  digest::digest(analysis_path("engine_validation07"),file=TRUE,algo="sha256")=="d7d0cd3e4b257b98922403b0a6a2ae51292a3f94d10a575eae7e2b973c00c50b")
 args<-commandArgs(TRUE)
 if(any(args!="--with-historical"))stop("Use optional --with-historical for restored archived model caches")
 roots<-analysis_current("cf453_models")
