@@ -62,8 +62,10 @@ banks, distribution and previous-bootstrap variance diagnostics, nested null
 and injection tables in `diagnostics/`, input/code SHA256, provenance/session,
 three-page `plots/ULM_concordance.pdf` and self-contained `README.md`.
 `scripts/reports/build_cyp2c38_ulm_pdf.py` renders that Markdown with the vector
-figure appendix. It needs reportlab/pypdf and DejaVu fonts; the bundled Codex
-Python runtime is suitable. Report copies are saved in sibling Meeting_Summaries.
+figure appendix, and with `--report=validation` the Workflow 07b report
+`WP1_Cyp2c38_in_vivo_results.pdf`. It needs the packages of
+`envs/python_figure_reports.txt` and `--font-dir`, a folder with the DejaVu Sans
+fonts (matplotlib ships them in `mpl-data/fonts/ttf`).
 
 Calibration simulates global absence of KO effects using fitted whole-mouse
 HC2 vectors with sign-symmetric errors, then performs a fresh contrast-specific

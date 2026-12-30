@@ -1,9 +1,9 @@
 {
-  "completed_at": "2026-12-22 12:07:58 UTC",
+  "completed_at": "2026-12-30 22:05:59 UTC",
   "seed": 20261006,
   "permutations": 1999,
   "bootstraps": 999,
-  "workers": 8,
+  "workers": 3,
   "primary_features": 1055,
   "QC30_features": 1034,
   "shared_reference_features": 487,
@@ -16,7 +16,7 @@
   },
   "checks": {
     "reference_replay_max_difference": 4.4797e-14,
-    "weighted_unweighted_logFC_max_difference": 1.7764e-14,
+    "weighted_unweighted_logFC_max_difference": 2.1316e-14,
     "pooled_identity_max_difference": 8.8818e-16,
     "interaction_identity_max_difference": 1.7764e-15
   },

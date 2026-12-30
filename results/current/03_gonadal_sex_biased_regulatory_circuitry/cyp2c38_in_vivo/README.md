@@ -1,6 +1,6 @@
 # Cyp2c38 in vivo heterozygous knockout: lipidomics and predictive validation
 
-Completed run: 2026-12-22 12:07:58 UTC. All numerical statements below are read from the saved result tables.
+Completed run: 2026-12-30 22:05:59 UTC. All numerical statements below are read from the saved result tables.
 
 **This dataset does not establish robust in vivo validation of the fixed Cyp2c38–lipid predictions.** None of the three primary animal-calibrated concordance tests passes BH FDR 0.05, and no individual primary lipid contrast produces an FDR discovery. This is inconclusive evidence, not proof that Cyp2c38 has no lipid effect.
 
@@ -11,8 +11,8 @@ The validation statistic compares the original gene–lipid Pearson coefficient 
 | KO contrast / original reference | Pearson r | Signed score | Combined-bootstrap 95% score interval | Animal permutation p, two-sided | BH FDR, three tests |
 | --- | ---: | ---: | --- | ---: | ---: |
 | Pooled KO − WT / pooled reference | -0.040 | 0.040 | [-0.312, 0.324] | 0.8975 | 0.8975 |
-| Female KO − WT / female reference | -0.078 | 0.078 | [-0.271, 0.323] | 0.7000 | 0.8975 |
-| Male KO − WT / male reference | -0.126 | 0.126 | [-0.242, 0.382] | 0.7440 | 0.8975 |
+| Female KO − WT / female reference | -0.078 | 0.078 | [-0.271, 0.322] | 0.6995 | 0.8975 |
+| Male KO − WT / male reference | -0.126 | 0.126 | [-0.242, 0.383] | 0.7435 | 0.8975 |
 
 Each primary comparison uses 487 fixed shared lipid features. All three intervals include zero in this run. These intervals independently resample animals in both the KO and original paired reference cohorts; they remain conditional on the established feature selection.
 
@@ -40,15 +40,15 @@ The supplied-scale sensitivity uses the original positive numerical intensities 
 
 | Main signed score | Range omitting one KO-cohort animal | Range omitting one paired FCG animal |
 | --- | --- | --- |
-| Pooled KO − WT | [-0.125, 0.111] | [0.031, 0.054] |
+| Pooled KO − WT | [-0.125, 0.111] | [0.031, 0.053] |
 | Female KO − WT | [-0.008, 0.163] | [-0.010, 0.220] |
 | Male KO − WT | [-0.073, 0.208] | [0.091, 0.174] |
 
 Omitting male control **Cyp-15_M-Ctrl** changes the pooled score to -0.125 and the male sex-matched score to -0.073, reversing their observed positive signs. This is an observational influence finding, not evidence that the animal is technically invalid. It remains in all primary analyses. Female reference leave-one-out scores also cross zero. Sample identities and all omission results are retained for review.
 
-The male sex-matched ULM score is -2.793 with edge-level p = 5.43e-03. That apparent significance treats lipid targets as independent and is **descriptive**. The whole-animal permutation p for the corresponding main comparison is 0.7440; it governs the inferential conclusion.
+The male sex-matched ULM score is -2.795 with edge-level p = 5.39e-03. That apparent significance treats lipid targets as independent and is **descriptive**. The whole-animal permutation p for the corresponding main comparison is 0.7435; it governs the inferential conclusion.
 
-Secondary sex-specific effects versus the pooled reference are also reported: Female KO − WT: r = 0.279, score = -0.279, two-sided animal p = 0.1240; Male KO − WT: r = -0.216, score = 0.216, two-sided animal p = 0.5275. These comparisons have no BH value in the primary three-test family. Their direction differs between sexes; reporting both prevents selecting only the more favorable pooled-reference comparison.
+Secondary sex-specific effects versus the pooled reference are also reported: Female KO − WT: r = 0.279, score = -0.279, two-sided animal p = 0.1240; Male KO − WT: r = -0.216, score = 0.216, two-sided animal p = 0.5270. These comparisons have no BH value in the primary three-test family. Their direction differs between sexes; reporting both prevents selecting only the more favorable pooled-reference comparison.
 
 ## Samples, matching and preprocessing
 
@@ -62,13 +62,13 @@ Original reference measurements are already scaled hepatocyte RNA paired with lo
 
 ## Models and animal-level uncertainty
 
-A joint four-group limma design estimates F_WT, F_KO, M_WT and M_KO means. Female effect is F_KO−F_WT; male effect is M_KO−M_WT; pooled effect is **0.5×(female effect+male effect)**; interaction is male effect−female effect. The pooled estimand gives the sexes equal weight despite unequal male genotype counts. It is not an average of t-statistics. Sex-group precision weights from `arrayWeights(var.group=sex)` are 1.4728 for female and 0.6790 for male samples. These weights affect precision, not the pooled estimand. Weighted/unweighted group-mean coefficients agree to 1.78e-14.
+A joint four-group limma design estimates F_WT, F_KO, M_WT and M_KO means. Female effect is F_KO−F_WT; male effect is M_KO−M_WT; pooled effect is **0.5×(female effect+male effect)**; interaction is male effect−female effect. The pooled estimand gives the sexes equal weight despite unequal male genotype counts. It is not an average of t-statistics. Sex-group precision weights from `arrayWeights(var.group=sex)` are 1.4728 for female and 0.6790 for male samples. These weights affect precision, not the pooled estimand. Weighted/unweighted group-mean coefficients agree to 2.13e-14.
 
 Models use robust, intensity-trend empirical Bayes moderation. Full tables contain effects, confidence intervals, moderated t, P values and BH FDR. Separate-sex sensitivity fits moderate each sex independently. Per-lipid signed consistency is `−reference_r × KO_t`; it is an agreement score, not a direct causal or enzyme-substrate estimate.
 
 For inference, **1999 genotype permutations within sex** preserve the original counts and refit precision weights and moderation. Two-sided empirical p values use the +1 numerator/denominator correction; BH adjusts only the three primary tests. **999 combined whole-animal bootstraps** independently resample KO mice within four sex/genotype groups and paired FCG mice within XXO=10, XYO=11, XXT=11 and XYT=11. Reference RNA and lipids remain paired. Established feature selection is held fixed. Percentile 2.5%/97.5% score limits are conditional intervals.
 
-For the three main comparisons, invalid permutation draws are 0/0/0 and invalid bootstrap draws are 0/0/0 (pooled/female/male). Seed 20261006 and 8 workers are recorded; each draw has a saved seed. Whole-animal leave-one-out checks refit KO models or recompute reference correlations as appropriate.
+For the three main comparisons, invalid permutation draws are 0/0/0 and invalid bootstrap draws are 0/0/0 (pooled/female/male). Seed 20261006 and 3 workers are recorded; each draw has a saved seed. Whole-animal leave-one-out checks refit KO models or recompute reference correlations as appropriate.
 
 Permutation inference assumes genotype labels are exchangeable within sex. Unavailable litter/batch metadata cannot be controlled. Small cohorts, heterozygous protein reduction, upstream processing uncertainty and dependent lipid species limit interpretation. A null result here neither establishes biological equivalence nor rules out smaller, context-dependent or indirect effects. This in vivo heterozygous experiment is distinct from Workflow 07’s earlier siRNA knockdown in primary hepatocytes. Neither experiment alone identifies direct substrates, metabolic flux or the full impact of complete deletion.
 
@@ -89,7 +89,7 @@ Run from the analysis repository root with the recorded packages available. Use 
 
 ```sh
 Rscript scripts/workflows/07b_cyp2c38_in_vivo_validation.R \
-  --permutations=1999 --bootstraps=999 --seed=20261006 --workers=8 \
+  --permutations=1999 --bootstraps=999 --seed=20261006 --workers=3 \
   --output=results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/cyp2c38_in_vivo_replay
 ```
 
