@@ -60,7 +60,8 @@ enzyme has a larger |t| than another gene, tested by permuting samples.
 
 `results/current/<section>/cross_cohort_conservation/`: 01 lipids, 02 genes, 03 enzymes, 04
 zonation; each a summary table and the per-feature table behind it. `cohorts.csv` is in 01.
-Panels: `scripts/reports/cross_cohort_conservation_panels.R`.
+Panels: S1I (lipids), S5F (genes), S7C (enzymes) and S17A (zonation), drawn by
+`scripts/reports/cross_cohort_conservation_panels.R`.
 
 ## Limits
 
