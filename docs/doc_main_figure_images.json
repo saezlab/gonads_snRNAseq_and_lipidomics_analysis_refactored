@@ -51,17 +51,17 @@
       "width_pt": 451.2754
     },
     "4": {
-      "height_pt": 492.69,
+      "height_pt": 502.55,
       "legend": "Figure 4: Gonadal sex organizes a hepatocyte gene-lipid network",
-      "objectId": "kix.69bkd4ky6rhh",
+      "objectId": "kix.cvv9vjff7hz0",
       "png": "FCGL_Fig4.png",
       "png_px": [
         2462,
-        2697
+        2751
       ],
-      "png_sha256": "ef433c656da6fbf3672efac0a6fe1b835484f066f39389ac43a65bb4b4f4b05e",
-      "pushed_at": "2026-12-30T07:21:56+01:00",
-      "pushed_revision": "AIABs59_jT0FOTxSPLQXNNDQsjs7sC56DXK3zsM1k_GmDHe3iJxQTmEgr5xnB_IAGGBBneNA6LCBFvRQ0RdAMlmkR1JtpH59WI5OsIU9Pz4j",
+      "png_sha256": "80db19239d090580f0c792cf2a9824c230033838b3819941ca3f2f67e0bdb350",
+      "pushed_at": "2026-12-30T09:07:39+01:00",
+      "pushed_revision": "AIABs5-Fo-OTvfHdDSj3l5Q0fB3P2p8w31nPTqKtJPMI6ezMU3igk4mbOZLk0_xCAMxRB5Rb-PK5Ep-dc3TTAwWFDQHhyweki_3n55E2dPYY",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/5hbtxfv1iv8gpuztrfhvv/FCGL_Fig4.png?rlkey=sa1ni1b0pgcych9eo3ibftp5t&raw=1",
       "width_pt": 449.7567
