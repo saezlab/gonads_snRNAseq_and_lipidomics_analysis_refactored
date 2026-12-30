@@ -15,6 +15,7 @@
 #' - Exact numeric values (within floating point tolerance)
 #' - Exact view assignments
 
+if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 library(readr)
 library(reshape2)
 library(dplyr)
