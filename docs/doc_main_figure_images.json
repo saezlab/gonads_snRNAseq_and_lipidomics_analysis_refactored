@@ -35,17 +35,17 @@
       "width_pt": 451.2755
     },
     "3": {
-      "height_pt": 402.04,
+      "height_pt": 543.3,
       "legend": "Figure 3: Gonadal sex bias falls on individual lipid enzymes that set acyl chain length",
-      "objectId": "kix.cib5hm18wlki",
+      "objectId": "kix.jeyzxbbc9xgb",
       "png": "FCGL_Fig3.png",
       "png_px": [
         2447,
-        2180
+        2946
       ],
-      "png_sha256": "02008347349829dbbc2d2396c13c3dd5f6372be7c693ce7adc58fb05ec5c2b95",
-      "pushed_at": "2026-12-29T20:56:13+01:00",
-      "pushed_revision": "AIABs58aL7Sa1RNwfrg2LD5CYqqG4qLrJDUX0QGUm2-BTfPDGefSBkYsOa-b29MeXPFp6J2KbqhH2FMrBMTbBw-ise543aj5DqX_lWZKUIYM",
+      "png_sha256": "f2bf87b1939dd29fdaacf099d673044f4bedf573da504bed3be96c6a2fdc6175",
+      "pushed_at": "2026-12-30T07:40:13+01:00",
+      "pushed_revision": "AIABs58TYrh098vYRPxaIeriXEcUFRxbQpJ5XOSFiPhty0IdnERHEOB80-g-MVu0nxhObJRFSnOWU3oEuqNngqKz7pcngZp3QS0gJMIgnLr1",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/6veq4oqf6oq0ahhw7g7kh/FCGL_Fig3.png?rlkey=vmbhi8xssxsuz8pjtc4t23uwi&raw=1",
       "width_pt": 451.2754
