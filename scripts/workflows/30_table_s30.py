@@ -809,7 +809,8 @@ def samples(experiment):
 
 def ids(prefix, names):
     """Animal ids as prefix_N, whatever separator, case and zero padding the sample name uses."""
-    return {f"{prefix}_{int(re.match(rf'(?i){prefix}[-_ ]?(\d+)', n).group(1))}" for n in names}
+    pattern = re.compile(rf"(?i){prefix}[-_ ]?(\d+)")
+    return {f"{prefix}_{int(pattern.match(n).group(1))}" for n in names}
 
 
 def fractions(names):
