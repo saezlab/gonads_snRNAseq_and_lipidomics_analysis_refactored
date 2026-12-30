@@ -5142,7 +5142,7 @@
       "scripts/runners": "15c31bbcc91e9d0a679d5f3b7c2c9604505b01d5b17e71e8fa8d2ab8809015cb",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "c2bea239d707b359a9fbdf6754a10af0f888893229b1adad6edafec2a40911c6"
+      "tests": "fe30ff90997e5fbff940cde15fd2dd2a50151df8de7d18bd8686a621b7162c20"
     }
   }
 }
