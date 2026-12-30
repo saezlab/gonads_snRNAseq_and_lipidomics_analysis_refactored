@@ -1,0 +1,8 @@
+"cohort","measure","set","n_matched","n_set","n_same","pct_same","chance_pct","chance_low_pct","chance_high_pct","p_permutation","relabellings","r_all","r_set","males","females","cohort_significant","n_classes","classes_same","r_classes"
+"B6 38 wk","lipid sex effect (log2FC)","FCG FDR <= 0.05",805,503,420,83.499,50,14.5427,85.4573,0.0497835,924,0.689222,0.776273,6,6,487,18,16,0.749924
+"Cyp2c38 WT","lipid sex effect (log2FC)","FCG FDR <= 0.05",745,448,402,89.7321,49.8952,11.6071,88.3929,0.0142968,6435,0.845541,0.894889,7,8,331,16,15,0.900118
+"Pnpla3 WT","lipid sex effect (log2FC)","FCG FDR <= 0.05",601,368,323,87.7717,49.7718,12.2283,87.7717,0.030303,792,0.757985,0.794359,5,7,312,16,15,0.812124
+"GDX sham","lipid sex effect (log2FC)","FCG FDR <= 0.05",696,429,316,73.6597,50,20.0641,79.9359,0.0984848,924,0.637894,0.717454,6,6,205,17,13,0.741887
+"Sorted hepatocytes","lipid sex effect (log2FC)","FCG FDR <= 0.05",581,363,298,82.0937,50,18.1818,81.8182,0.0198413,252,0.543783,0.647245,5,5,282,17,14,0.649553
+"CF453 SD","lipid sex effect (log2FC)","FCG FDR <= 0.05",690,427,315,73.7705,50,20.8431,79.1569,0.112471,3432,0.652324,0.742107,7,7,230,17,12,0.851239
+"CF453 WD","lipid sex effect (log2FC)","FCG FDR <= 0.05",690,427,366,85.7143,50,15.9251,84.0749,0.00728438,3432,0.678917,0.742797,7,7,448,17,13,0.658282

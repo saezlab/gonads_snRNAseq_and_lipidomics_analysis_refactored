@@ -9961,6 +9961,203 @@
      "mode": "--source-data"
     }
    ]
+  },
+  {
+   "id": "55",
+   "name": "Cross-cohort conservation of the Four Core Genotypes results",
+   "entrypoints": [
+    "scripts/workflows/55_cross_cohort_conservation.R"
+   ],
+   "plan": "docs/workflow_plans/55_cross_cohort_conservation.md",
+   "purpose": "Tests whether the FCG lipid, gene, transcription factor, enzyme and zonation results recur in every other adult cohort that has the measurement. Feature sets come from FCG, and direction agreement is tested by relabelling samples. scripts/reports/cross_cohort_conservation_panels.R draws the four panels.",
+   "status": "Executable; run 30 December 2026 from committed inputs and the Workflow 50 crosswalk. Direction agreement with FCG: lipids 74-90% in seven cohorts, genes 73-93% and transcription factors 89-100% in seven, zonation 71-92% and its sex dependence 70-77%. Enzyme enrichment is significant in both proteomes and in one of six transcriptomes on the shared universe.",
+   "validation": "Stops unless FCG has 648 sex-biased lipids and 4,103 genes and the panel is 324 of 13,827 genes. The permutation statistic must equal limma's moderated t, the regulon score must equal decoupleR's, and both proteome fits must match the saved ones (r > 0.999).",
+   "overwrite": "Writes into --output, which defaults to results/current. Inputs are read-only.",
+   "calls": [],
+   "evidence": [
+    "scripts/reports/cross_cohort_conservation_panels.R",
+    "scripts/core/lipid_crosswalk.R",
+    "scripts/core/lipid_classes.R",
+    "scripts/core/cyp2c38_models.R",
+    "scripts/core/cyp2c38_protein_pairing.R"
+   ],
+   "inputs": [
+    {
+     "name": "Liver lipidomes of six cohorts",
+     "paths": [
+      "data/metabolomics/b6_38wk_liver_csb343_merged.csv",
+      "data/metabolomics/cyp2c38ko_liver_20260609_merged.csv",
+      "data/metabolomics/pnpla3ko_liver_20250424_merged.csv",
+      "data/metabolomics/gdx_hormone_csb177_merged.csv",
+      "data/metabolomics/sorted_hepatocytes_exp1_20261106_merged.csv",
+      "data/metabolomics/cf453_liver_diet_20260617_merged.csv"
+     ],
+     "producer": "49",
+     "mode": "all",
+     "role": "Male and female control mice of each cohort.",
+     "availability_note": "Tracked."
+    },
+    {
+     "name": "Sorted-fraction lipidome by ion mode",
+     "paths": [
+      "data/metabolomics/sorted_hepatocytes_exp1_20261106_neg.csv",
+      "data/metabolomics/sorted_hepatocytes_exp1_20261106_pos.csv"
+     ],
+     "producer": "external",
+     "mode": "all",
+     "role": "Per-mouse zonation of the ions matched to imaging.",
+     "availability_note": "Tracked."
+    },
+    {
+     "name": "Lipid name crosswalk",
+     "paths": [
+      "../misc/data/metabolomics/lipid_crosswalk.csv"
+     ],
+     "producer": "50",
+     "mode": "all",
+     "role": "Names each cohort's lipids as in FCG.",
+     "availability_note": "Outside the repository."
+    },
+    {
+     "name": "FCG lipid sex effects",
+     "paths": [
+      "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"
+     ],
+     "producer": "03",
+     "mode": "all",
+     "role": "The 648 sex-biased lipids and all effects.",
+     "availability_note": "Tracked."
+    },
+    {
+     "name": "FCG hepatocyte sex effects and TMT proteome fit",
+     "paths": [
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv",
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/tval_full_df.csv",
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/proteomics_differential_results.csv"
+     ],
+     "producer": "02",
+     "mode": "all",
+     "role": "The 4,103 sex-biased genes; the saved proteome fit to match.",
+     "availability_note": "Tracked."
+    },
+    {
+     "name": "Hepatocyte pseudobulk and sorted-hepatocyte counts",
+     "paths": [
+      "data/RNA/cell_type_counts/gdx_cell_types/counts.csv",
+      "data/RNA/cell_type_counts/gdx_zonation/counts.csv",
+      "data/RNA/pseudobulk_csv/wdsd_hepatocytes/counts_part001.csv",
+      "data/RNA/pseudobulk_csv/current_wdsd_zonation/counts_part001.csv",
+      "data/RNA/sorted_hepatocytes/tfn29/salmon.merged.gene_counts_length_scaled.tsv"
+     ],
+     "producer": "external",
+     "mode": "all",
+     "role": "Per-mouse counts, whole hepatocytes and by zone.",
+     "availability_note": "Tracked."
+    },
+    {
+     "name": "Pnpla3 control contrasts",
+     "paths": [
+      "results/current/04_pericentral_and_periportal_hepatocyte_bias/pnpla3_zonation/sex_contrast_controls_hepatocytes.csv",
+      "results/current/04_pericentral_and_periportal_hepatocyte_bias/pnpla3_zonation/sex_contrast_controls_by_zone.csv"
+     ],
+     "producer": "external",
+     "mode": "all",
+     "role": "Saved sex contrasts; no per-mouse data.",
+     "availability_note": "Tracked."
+    },
+    {
+     "name": "Liver proteomes",
+     "paths": [
+      "data/proteomics/wt_liver_proteomics.csv",
+      "data/proteomics/cyp2c38ko_liver_proteomics.csv",
+      "data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv"
+     ],
+     "producer": "external",
+     "mode": "all",
+     "role": "Wild-type mice of both proteomes.",
+     "availability_note": "Tracked."
+    },
+    {
+     "name": "Saved Astral proteome fit",
+     "paths": [
+      "results/revision_controls/enzyme_protein_second_proteome/p4562_wt_differential.csv"
+     ],
+     "producer": "53",
+     "mode": "all",
+     "role": "The fit the refit must match.",
+     "availability_note": "Tracked."
+    },
+    {
+     "name": "Lipid-enzyme panel",
+     "paths": [
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel_expanded/source_data/enzyme_sex_bias_by_group_background.csv"
+     ],
+     "producer": "26",
+     "mode": "all",
+     "role": "The 324 enzymes and the FCG background.",
+     "availability_note": "Tracked."
+    },
+    {
+     "name": "Regulons",
+     "paths": [
+      "support/TF_regulons.RData",
+      "support/Gonadal_Hormone_Genes.csv"
+     ],
+     "producer": "external",
+     "mode": "all",
+     "role": "CollecTRI with the curated ESR1 and AR sets.",
+     "availability_note": "Tracked."
+    },
+    {
+     "name": "FCG zonation contrasts and zone markers",
+     "paths": [
+      "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_differential_results.csv",
+      "data/RNA/zonation/current/Zonation_Genes.csv"
+     ],
+     "producer": "05",
+     "mode": "all",
+     "role": "Zonation in each sex, its interaction with sex, and the marker genes left out.",
+     "availability_note": "Tracked."
+    },
+    {
+     "name": "Ions matched between imaging and sorted fractions",
+     "paths": [
+      "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS16F_sorted_maldi_ions.csv"
+     ],
+     "producer": "19",
+     "mode": "all",
+     "role": "The 126 ions of Figures 5G and S16F.",
+     "availability_note": "Tracked."
+    },
+    {
+     "name": "MALDI-MSI ion statistics",
+     "paths": [
+      "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv"
+     ],
+     "producer": "24",
+     "mode": "all",
+     "role": "The imaging reference for lipid zonation.",
+     "availability_note": "Tracked."
+    }
+   ],
+   "outputs": [
+    {
+     "name": "Summary and per-feature tables",
+     "paths": [
+      "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/cross_cohort_conservation/lipid_summary.csv",
+      "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/cross_cohort_conservation/lipid_points.csv",
+      "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/cross_cohort_conservation/cohorts.csv",
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/cross_cohort_conservation/gene_and_tf_summary.csv",
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/cross_cohort_conservation/gene_t.csv",
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/cross_cohort_conservation/tf_activity.csv",
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/cross_cohort_conservation/enzyme_enrichment.csv",
+      "results/current/04_pericentral_and_periportal_hepatocyte_bias/cross_cohort_conservation/gene_zonation_summary.csv",
+      "results/current/04_pericentral_and_periportal_hepatocyte_bias/cross_cohort_conservation/gene_zonation_t.csv",
+      "results/current/04_pericentral_and_periportal_hepatocyte_bias/cross_cohort_conservation/lipid_zonation_summary.csv"
+     ],
+     "mode": "--output"
+    }
+   ]
   }
  ]
 }
