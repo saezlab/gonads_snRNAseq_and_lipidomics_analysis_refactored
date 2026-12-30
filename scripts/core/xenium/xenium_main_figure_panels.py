@@ -56,8 +56,8 @@ RED, BLUE, INK = (.898, .255, .255), (.255, .451, .847), (.137, .122, .125)
 # is now the supplementary panel FigureS13F. Nothing about the drawing changed, only its name and figure.
 # Its rows of panel_data/main_figure_tiles.csv keep the panel name "5D", which is where those tiles were
 # measured; renaming them would invalidate the placement check in main_figure_check.csv for no gain.
-# Figure 5E is the Aox3 pair, drawn from the density exports by xenium_image_panels.py, beside the
-# per-core plot of figure_5e_zonation_panel.R.
+# Figure 5D is the Aox3 pair, drawn from the density exports by xenium_image_panels.py, beside the
+# per-core plot of figure_5d_zonation_panel.R.
 # These are windows on to the ARTWORK's coordinates, not where the panels sit today. On 28 December 2026 the
 # Xenium C9 images left Figure 5 for the supplement as Figure S13E and the Cyp2c38 images slid right into the
 # space C9 left. They are Figure 5D. A main panel is placed from results/figure_panels/main_figure_layout.csv; a

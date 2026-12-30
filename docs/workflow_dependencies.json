@@ -1780,7 +1780,7 @@
     "scripts/workflows/10_xenium_analysis.py"
    ],
    "plan": "docs/workflow_plans/10_xenium_analysis.md",
-   "purpose": "Rebuild the Xenium differential-expression workbooks behind Table S25 and Figures 2F and 5D, and write Table S13, from the public BioImage Archive deposit S-BIAD3448; check every sheet against the retained collaborator workbooks. Place the Xenium Explorer exports of Figures 2G, 5D, S13C, S13D and S17C.",
+   "purpose": "Rebuild the Xenium differential-expression workbooks behind Table S25 and Figures 2F and 5E, and write Table S13, from the public BioImage Archive deposit S-BIAD3448; check every sheet against the retained collaborator workbooks. Place the Xenium Explorer exports of Figures 2G, 5E, S13C, S13D and S17C.",
    "status": "Executable; verified rerun 9 December 2026",
    "inputs": [
     {
@@ -1830,7 +1830,7 @@
      "role": "Reference that every rebuilt sheet is compared with; the run stops if any sheet differs."
     },
     {
-     "name": "Xenium Explorer exports of Figures 2G, 5E, S13E and S13F and their placement",
+     "name": "Xenium Explorer exports of Figures 2G, 5D, S13E and S13F and their placement",
      "paths": [
       "data/Xenium/image_panels/source_images",
       "data/Xenium/image_panels/panel_data/main_figure_tiles.csv"
@@ -1861,7 +1861,7 @@
       "<output>/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx",
       "<output>/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_Doublets_results.xlsx"
      ],
-     "mode": "all; read by render_saved_manuscript_panels.R --input-root=<output> for Figures 2F and 5D"
+     "mode": "all; read by render_saved_manuscript_panels.R --input-root=<output> for Figures 2F and 5E"
     },
     {
      "name": "Table S13",
@@ -1936,8 +1936,8 @@
      "effect": "Full run in the scripts/core/xenium/environment.yml environment; about a minute on one core."
     },
     {
-     "command": "Rscript scripts/reports/render_saved_manuscript_panels.R --input-root=results/runs/workflow10_xenium_DATE --panels=2F,5D --output=results/runs/workflow10_panels_DATE",
-     "effect": "Draws Figures 2F and 5D from the rebuilt workbooks."
+     "command": "Rscript scripts/reports/render_saved_manuscript_panels.R --input-root=results/runs/workflow10_xenium_DATE --panels=2F,5E --output=results/runs/workflow10_panels_DATE",
+     "effect": "Draws Figures 2F and 5E from the rebuilt workbooks."
     },
     {
      "command": "python -s scripts/core/xenium/xenium_image_panels.py",
@@ -5706,7 +5706,7 @@
      ],
      "producer": "external",
      "mode": "plot-only",
-     "role": "Workflow 10 assay context for Figures 2F and 5D"
+     "role": "Workflow 10 assay context for Figures 2F and 5E"
     },
     {
      "name": "Panel design and published zonation markers",
@@ -5716,7 +5716,7 @@
      ],
      "producer": "curated",
      "mode": "plot-only",
-     "role": "Gene definitions for 2F, 5D and S14C"
+     "role": "Gene definitions for 2F, 5E and S14C"
     },
     {
      "name": "Drawn node positions of Figure 4B",
@@ -5784,7 +5784,7 @@
      "effect": "Render all 46 verified panel labels from the selected release. Figure 4A needs rhdf5 or Python with h5py. Figure S9A needs xml2."
     },
     {
-     "command": "Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,5C,5D --output=results/runs/selected_manuscript_panels",
+     "command": "Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,5C,5E --output=results/runs/selected_manuscript_panels",
      "effect": "Render only the requested labels and record their inputs."
     }
    ],

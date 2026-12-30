@@ -274,9 +274,12 @@ SORTED_MALDI_ZONATION_N <- 126L
 # no ceramide-phosphate species and the ion is therefore not among the 126 matches (see above).
 SORTED_MALDI_ZONATION_IONS <- c("CerP 40:1;O2", "SM 40:1;O2", "PI 36:2", "PI 40:6")
 SORTED_MALDI_ZONATION_SPOTS <- utils::read.csv(text = "label,text_x,text_y,hjust
-SM 40:1;O2,.30,.410,0
-PI 40:6,-.10,.410,1
-PI 36:2,.06,-.380,0")
+SM 40:1;O2,-.12,.330,1
+PI 40:6,-.12,.410,1
+PI 36:2,.06,-.380,0
+PE 40:3,.47,.410,0
+CL 74:8,-.42,-.330,1
+PS 38:6,-.30,-.410,1")
 # The envelope the panel was laid out for, a hundredth of a unit outside the data as it stands
 # (sorted -.533 to .750, MALDI -.300 to .431). The axes are left to ggplot's expansion rather than
 # fixed to these numbers, so this is an assertion and not a clipping rule: a point that leaves the
@@ -320,30 +323,34 @@ sorted_maldi_zonation_panel <- function(path) {
         ions$maldi_zonation >= SORTED_MALDI_ZONATION_LIMITS$maldi[1L] - 1e-6 &
         ions$maldi_zonation <= SORTED_MALDI_ZONATION_LIMITS$maldi[2L] + 1e-6))
   mean_row <- rho[rho$contrast == "mean of sexes", ]
-  # One point is one ion averaged over both sexes, so it is not itself male or female, pericentral or periportal. The
-  # colour is the group Figure 5H puts the same ion in (which sex and which zone it is higher in, at 5H's cutoffs),
-  # in 5H's colours (James, 29 December 2026: "colour points according to whether they are M PC, M PP, F PC, F PP?").
+  # One point is one ion averaged over both sexes, so it is not itself male or female and takes no sex colour: every
+  # point is grey, and the named ones are black (James, 30 December 2026: "feels a bit weird to use the colours from
+  # H before H"). The group Figure 5H puts the ion in stays in the source table and serves the naming rule.
   maldi <- new.env()
   sys.source("scripts/core/maldi_msi/maldi_msi_analysis.R", envir = maldi)
-  group_colours <- maldi$MALDI_ZONE_SEX_COLOURS
-  stopifnot("A Figure 5G ion has no Figure 5H group" = all(ions$maldi_category %in% names(group_colours)))
-  ions$maldi_category <- factor(ions$maldi_category, levels = rev(names(group_colours)))
-  ions <- ions[order(ions$maldi_category), ]       # grey below, as in 5H
+  stopifnot("A Figure 5G ion has no Figure 5H group" = all(ions$maldi_category %in% names(maldi$MALDI_ZONE_SEX_COLOURS)))
   # The Figure 5 ions, named on their own points as Figure 5H names them. The leader leaves the end of
   # the name that hjust does not set, so the words never cross the line that points at the marker.
   named <- ions[!is.na(ions$maldi_figure4_lipid) & nzchar(ions$maldi_figure4_lipid), , drop = FALSE]
   named$label <- named$maldi_figure4_lipid
+  # Beside them, in plain type, one ion for each group of Figure 5H that has none of them, found by the rule and
+  # checked against the three Figure 5H names.
+  rule <- maldi$maldi_rule_ions(ions)
+  stopifnot("The naming rule of Figures 5G and 5H no longer gives the three ions they name" =
+    setequal(paste(rule$maldi_id, rule$species), paste(maldi$MALDI_RULE_IONS$expt4_id, maldi$MALDI_RULE_IONS$species)))
+  rule$label <- maldi$MALDI_RULE_IONS$lipid[match(rule$maldi_id, maldi$MALDI_RULE_IONS$expt4_id)]
+  confirmed <- named$label
+  named <- rbind(named, rule)
   spots <- SORTED_MALDI_ZONATION_SPOTS
   stopifnot(
-    "The Figure 5 ions this panel can name are no longer the three with a sorted measurement" =
+    "The ions Figure 5G names are not the ones with a place for their name" =
       setequal(named$label, spots$label) && nrow(named) == nrow(spots),
     "An ion named here is no longer one of the four Figure 5H names" =
-      all(named$label %in% SORTED_MALDI_ZONATION_IONS),
+      all(confirmed %in% SORTED_MALDI_ZONATION_IONS),
     "CerP 40:1;O2 has appeared in the sorted-to-MALDI matches and now needs a spot of its own" =
       !"CerP 40:1;O2" %in% ions$maldi_figure4_lipid)
   named <- merge(named, spots, by = "label")
-  named$label_colour <- ifelse(grepl("only|Not", named$maldi_category), "grey30",
-    group_colours[as.character(named$maldi_category)])
+  named$face <- ifelse(named$label %in% confirmed, "bold", "plain")
   named$segment_x <- named$text_x + ifelse(named$hjust == 1, .01, -.01)
   # A name must not be set on top of a marker. The box each name covers is measured in data units from
   # the real Arial metrics and the axis spans the panel was laid out for, and no point may fall in it.
@@ -362,17 +369,16 @@ sorted_maldi_zonation_panel <- function(path) {
       all(named$left > x_range[1L] + 2 * per_pt[1L] & named$left + named$width < x_range[2L] &
         abs(named$text_y) + named$half < y_range[2L] - 2 * per_pt[2L]))
   plot <- ggplot2::ggplot(ions, ggplot2::aes(sorted_zonation, maldi_zonation)) +
-    ggplot2::geom_point(ggplot2::aes(colour = maldi_category), size = 1.05) +
+    ggplot2::geom_point(colour = "grey68", size = 1.05) +
     # Figure 5H's zonation cutoff, on both axes because both are zonation, in 5H's own line style (James,
     # 29 December 2026: "get rid of trend line, put the same threshold lines in as H").
     ggplot2::geom_vline(xintercept = c(-1, 1) * FIG5G_THRESHOLD, linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_hline(yintercept = c(-1, 1) * FIG5G_THRESHOLD, linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_segment(data = named, ggplot2::aes(x = segment_x, y = text_y, xend = sorted_zonation,
-      yend = maldi_zonation), colour = named$label_colour, linewidth = .25, inherit.aes = FALSE) +
+      yend = maldi_zonation), linewidth = .25, inherit.aes = FALSE) +
+    ggplot2::geom_point(data = named, size = 1.05) +
     ggplot2::geom_text(data = named, ggplot2::aes(x = text_x, y = text_y, label = label, hjust = hjust),
-      colour = named$label_colour, size = 7, size.unit = "pt", fontface = "bold", family = manuscript_panel_font,
-      inherit.aes = FALSE) +
-    ggplot2::scale_colour_manual(values = group_colours, guide = "none") +
+      size = 7, size.unit = "pt", fontface = named$face, family = manuscript_panel_font, inherit.aes = FALSE) +
     ggplot2::scale_x_continuous(breaks = seq(-.5, .5, .25), labels = msp_sparse_labels(c(-.5, 0, .5))) +
     ggplot2::scale_y_continuous(breaks = c(-.4, -.2, 0, .2, .4), labels = msp_sparse_labels(c(-.4, 0, .4))) +
     ggplot2::coord_cartesian(xlim = FIG5G_LIMITS$x, ylim = FIG5G_LIMITS$y, clip = "off") +

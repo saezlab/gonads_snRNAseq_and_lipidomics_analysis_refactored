@@ -1,4 +1,4 @@
-"""Xenium image panels: Figures 5E, S13C and S13D.
+"""Xenium image panels: Figures 5D, S13C and S13D.
 
 Places Xenium Explorer exports; nothing is drawn by hand. All exports show one run
 (BioImage Archive S-BIAD3448, slide 0018188, Region_1).
@@ -15,7 +15,7 @@ Sex: the slide position of the export, with Xist-positive hepatocytes counted in
 Image changes, each applied to every pixel of both compared tiles:
   S13C  inverted (255 - value), so transcripts are black on white, as in the first submission
   S13D  none
-  5E    the exports' 22 viridis steps replaced by 22 greys, white (<= 1) to black (>= 22), as in Figure 5I; the
+  5D    the exports' 22 viridis steps replaced by 22 greys, white (<= 1) to black (>= 22), as in Figure 5I; the
         count behind each step and the two ends of the scale are the exports' own
 """
 import sys
@@ -195,20 +195,22 @@ def s13d():
 S13D_OFFSET = {"20260315/fpc_dapi": (103.0, 45.0), "20260315/fpp_dapi": (103.0, 45.0)}
 
 
-# ---- Figure 5E: Aox3 in a female and a male core ---------------------------------------------------
-# James, 29 December 2026: "use the full Aox3 Xenium images from the Supp, not these tiny ROIs". These are the two
-# fields Figure S17C showed until that day, 1131 x 1580 um of each core on one colour scale; the panel left the
-# supplement when they came here. The plot under this page (Figure5E_plot.pdf) carries the numbers for all ten cores.
-AOX3_FIELDS = {"female": (8312.0, 1236.0, 1131.0, 1580.0), "male": (2344.0, 1236.0, 1131.0, 1580.0)}
+# ---- Figure 5D: Aox3 in a female and a male core ---------------------------------------------------
+# The middle 1131 x 1131 um of the two fields Figure S17C showed until 29 December 2026 (1131 x 1580 um), one crop
+# size and one colour scale for both sexes. Square since 30 December 2026: a smaller crop, not a stretched image. The plot under this page (Figure5D_plot.pdf) carries the numbers for all ten cores.
+AOX3_FIELDS = {"female": (8312.0, 1460.5, 1131.0, 1131.0), "male": (2344.0, 1460.5, 1131.0, 1131.0)}
 AOX3_SCALE = (1, 22)                         # transcripts per 10 x 10 um bin at the ends of the colour scale
 AOX3_COLOURS = {"female": "#e54141", "male": "#4173d8"}
 PT = 25.4 / 72
 
 
-def fig5e():
+def fig5d():
     lo, hi = AOX3_SCALE
-    page_w, page_h, left_pt, top_pt, tile_w, gap_pt = 168.0, 107.0, 1.5, 10.5, 67.5, 3.5
-    tile_h = tile_w * 1580 / 1131
+    # The pair runs from 28 to 150 pt of the page: the span of the x axis under it (FIG5D_AXIS_PT in
+    # scripts/reports/figure_5d_zonation_panel.R, whose page has the same left edge and width).
+    page_w, page_h, left_pt, top_pt, tile_w, gap_pt = 180.0, 74.0, 28.0, 17.0, 54.0, 14.0
+    tile_h = tile_w
+    assert all(f[2] == f[3] for f in AOX3_FIELDS.values()), "an Aox3 field is not square"
     assert top_pt + tile_h < page_h, "the Aox3 tiles run off the foot of their page"
     fig, tile, text = page(page_w * PT, page_h * PT)
     palettes = [flat_colours(export(f"20260520/{sex}_aox3_viridisdensity")[0]) for sex in AOX3_FIELDS]
@@ -219,14 +221,14 @@ def fig5e():
         name = f"20260520/{sex}_aox3_viridisdensity"
         assert REG.loc[name].sex == sex, f"{name} is not a {sex} export"
         x = left_pt + i * (tile_w + gap_pt)
-        draw_sex_symbol(fig, sex, x + tile_w / 2, page_h - 5.0, AOX3_COLOURS[sex])
+        draw_sex_symbol(fig, sex, x + tile_w / 2, page_h - 8.0, AOX3_COLOURS[sex])
         ax = tile(x * PT, top_pt * PT, tile_w * PT, tile_h * PT)
         show(ax, grey_scale(crop(name, *field), steps), *field)
         scale_bar(ax, field, 200, "black", mm_per_um=tile_w * PT / field[2])
-        LOG.append({"panel": "5E", "tile": sex, "x_um": field[0], "y_um": field[1], "width_um": field[2],
+        LOG.append({"panel": "5D", "tile": sex, "x_um": field[0], "y_um": field[1], "width_um": field[2],
                     "height_um": field[3]})
-    bar_x, bar_h = left_pt + 2 * tile_w + gap_pt + 5.0, 48.0
-    bar_y = top_pt + (tile_h - bar_h) / 2
+    bar_x, bar_h = left_pt + 2 * tile_w + gap_pt + 7.0, 36.0
+    bar_y = top_pt + tile_h - bar_h
     text((bar_x - 1.0) * PT, (bar_y - 7.0) * PT, "Aox3", fontsize=8, fontstyle="italic", fontweight="bold", va="baseline")
     ax = tile(bar_x * PT, bar_y * PT, 4.5 * PT, bar_h * PT, frame=True)      # the white end needs an outline
     for sp in ax.spines.values():
@@ -234,7 +236,7 @@ def fig5e():
     ax.imshow(grey_scale(steps[::-1, None].astype(np.uint8), steps), aspect="auto", extent=(0, 1, 0, 1))
     for v, s in ((0, f"\u2264{lo}"), (1, f"\u2265{hi}")):
         ax.text(1.4, v, s, ha="left", va="center", fontsize=7)
-    save(fig, "Figure5E")
+    save(fig, "Figure5D")
 
 
 def grey_scale(img, steps):
@@ -264,7 +266,7 @@ def flat_colours(img):
 
 
 OUT.mkdir(parents=True, exist_ok=True)
-for draw in (s13c, s13d, fig5e):
+for draw in (s13c, s13d, fig5d):
     draw()
 pd.DataFrame(LOG).to_csv(LOG_FILE, index=False)
 print(pd.DataFrame(LOG).to_string())

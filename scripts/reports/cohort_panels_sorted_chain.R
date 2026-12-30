@@ -199,7 +199,7 @@ SORTED_CHAIN_ENZYMES$colour <- unname(GONADAL_COLORS[SORTED_CHAIN_ENZYMES$sex])
 SORTED_CHAIN_ENZYMES$tint <- vapply(SORTED_CHAIN_ENZYMES$colour, sorted_chain_tint, "", USE.NAMES = FALSE)
 # The heading James asked for over this panel on 28 December 2026 - "write 'Spatially sorted
 # hepatocytes' above J" - and the strip of the page it is drawn in. It is paid for in HEIGHT, not
-# width (James: "make the pannel a bit shorter to accomodate it"), exactly as Figure 5D carries
+# width (James: "make the pannel a bit shorter to accomodate it"), exactly as Figure 5E carries
 # XENIUM: the PAGE keeps the row's height, because the row shares one bottom edge, and the PLOT inside it
 # gets shorter by SORTED_CHAIN_HEADING_STRIP_PT.
 # 10 pt Arial Bold since 28 December 2026: James asked for this heading to be "2pt bigger than the y axis
@@ -486,7 +486,7 @@ sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
   # The heading, in the strip the plot gives up at the top of the SAME page. CENTRED OVER THE X AXIS,
   # since 28 December 2026 (James: "make it smaller... and centred above the x axis"). It was centred on
   # the PAGE until then, on the argument that the heading names the whole panel and the panel is the
-  # page, unlike Figure 5D's XENIUM, which names the assay one scatter was made on and is hung on that
+  # page, unlike Figure 5E's XENIUM, which names the assay one scatter was made on and is hung on that
   # scatter's own zero. The page is not what the reader sees, though: the y axis title and its tick
   # labels take 25 pt off the left of it and nothing balances them on the right, so a heading centred on
   # the page stands visibly right of the plot it names. It is centred on the plotting rectangle measured

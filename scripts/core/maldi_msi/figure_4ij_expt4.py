@@ -3,7 +3,7 @@
 A 3 (image) down x 2 (sex) across grid: RNA FISH, SM 40:1;O2 and PI 36:2. The sorted-hepatocyte abundance of the
 same two lipids is Figure 5J, drawn beside it by scripts/reports/cohort_panels_sorted.R.
 
-EACH CORE IS CROPPED TO A RECTANGLE INSCRIBED IN IT, 261 x 193 MALDI pixels (3.915 x 2.895 mm) about the core's
+EACH CORE IS CROPPED TO A SQUARE INSCRIBED IN IT, 193 x 193 MALDI pixels (2.895 x 2.895 mm) about the core's
 own centroid, asserted at run time to lie wholly inside that core's mask. One common crop is used for every tile
 so that the sexes keep one spatial scale. The tile has the crop's own shape, so the pixels stay square.
 
@@ -52,16 +52,16 @@ MZ = {"CerP 40:1;O2": "700.56", "SM 40:1;O2": "771.64", "PI 36:2": "861.55", "PI
 # "here show only lipids with corroborating spatial sorting data as the highest confidence hits".
 PANELS = {"Figure5I": ["SM 40:1;O2", "PI 36:2"]}
 # One row per image, one column per sex. The page is in points and is placed at 100%, so printed type is drawn type.
-#   down:   TILES_TOP_PT + 3 x TILE_H_PT + 2 x GAP_PT = 270.13, the 738.66 pt the figure's columns end on.
+#   down:   TILES_TOP_PT + 3 x TILE_H_PT + 2 x GAP_PT = 270.14, the 738.66 pt the figure's columns end on.
 #   across: LEFT_PT + 2 x TILE_W_PT + GAP_PT = PAGE_W.
-LEFT_PT = 13.0                       # the row-label column, left of the tiles
-CROP_W_PX, CROP_H_PX = 261, 193      # the crop, in MALDI pixels, across and down; both odd
-TILE_H_PT = 84.877
+LEFT_PT = 15.0                       # the row-label column, left of the tiles
+CROP_W_PX, CROP_H_PX = 193, 193      # the crop, in MALDI pixels, across and down; both odd
+TILE_H_PT = 74.88
 TILE_W_PT = TILE_H_PT * CROP_W_PX / CROP_H_PX
-GAP_PT = 3.0                         # between tiles, both ways
+GAP_PT = 14.0                        # between tiles, both ways
 PAGE_W, PAGE_H = LEFT_PT + 2 * TILE_W_PT + GAP_PT, 273.0
-HEAD_BASELINE_PT = 7.0               # the sex-by-zone key, baseline from the page top
-TILES_TOP_PT = 9.5                   # top of the first tile row, from the page top
+HEAD_BASELINE_PT = 10.5              # the sex-by-zone key, baseline from the page top
+TILES_TOP_PT = 17.5                  # top of the first tile row, from the page top
 # 7 pt is the paper's floor for in-panel type (MSP_TEXT_PT in scripts/reports/manuscript_panel_io.R) and 9 pt the
 # ceiling. The headings and the zone keys are at the floor. Nothing here may go below
 # 7 pt: a label that does not fit is wrapped or shortened instead.
@@ -177,8 +177,9 @@ for panel, lipids in PANELS.items():
                                   color=colour))
         keys.append(pair)
     # The m/z values are in the legend and in source_data/Figure5I_display.csv.
-    labels = [page_text(fig, LEFT_PT - 3.0, TILES_TOP_PT + i * (TILE_H_PT + GAP_PT) + TILE_H_PT / 2,
-                        "RNA FISH" if row == "FISH" else row, LABEL_PT, ha="right", va="center", rotation=90)
+    labels = [page_text(fig, LEFT_PT - 5.0, TILES_TOP_PT + i * (TILE_H_PT + GAP_PT) + TILE_H_PT / 2,
+                        "RNA FISH" if row == "FISH" else row, LABEL_PT, ha="right", va="center", rotation=90,
+                        fontweight="normal" if row == "FISH" else "bold")
               for i, row in enumerate(rows)]
     for i, column in enumerate(rows):
         for j, (core, sex) in enumerate(zip(cores, sexes)):

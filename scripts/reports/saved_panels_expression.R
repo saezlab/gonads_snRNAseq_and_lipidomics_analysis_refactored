@@ -452,7 +452,7 @@ msp_xenium <- function(panel, io, paths) {
 msp_expression <- function(panel, io, paths) {
   if (panel %in% c("2B", "2C", "cell_type_pseudobulk_pca")) return(msp_expression_pca(panel, io, paths))
   if (panel %in% c("2D", "S4E")) return(msp_expression_agreement(panel, io, paths))
-  if (panel %in% c("2F", "5D")) return(msp_xenium(panel, io, paths))
+  if (panel %in% c("2F", "5E")) return(msp_xenium(panel, io, paths))
   if (panel == "S3I") return(msp_pathway_heatmap(io, paths))
   if (panel == "xx_testes_vs_ovaries_hepatocyte_genes") {
     result <- msp_volcano(msp_rna_effects(io, paths, "XXT vs XXO"), "Difference, XXT vs XXO (SD)",

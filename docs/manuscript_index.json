@@ -30,7 +30,7 @@
   },
   "continuation_panels": [
     "Fig4G_male",
-    "Fig5E_plot"
+    "Fig5D_plot"
   ],
   "table_count": 33,
   "sections": [
@@ -864,7 +864,7 @@
     },
     {
       "refs": [
-        "Fig5E"
+        "Fig5D"
       ],
       "sections": [
         "04"
@@ -881,20 +881,20 @@
         "data/Xenium/image_panels/panel_data/panel_log.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/xenium_manuscript_statistics.csv"
       ],
-      "note": "Aox3 transcript density in one female and one male core, 1131 x 1580 um each, from the Xenium Explorer exports of the S-BIAD3448 run on one colour scale; 200 um scale bars. Fig5E_plot is its other page. The exports' 22 viridis steps are redrawn as 22 even greys, white (<= 1 transcript per bin) to black (>= 22); the counts and the ends of the scale are unchanged."
+      "note": "Aox3 transcript density in one female and one male core, 1131 x 1131 um each, from the Xenium Explorer exports of the S-BIAD3448 run on one colour scale; 200 um scale bars. Fig5D_plot is its other page. The exports' 22 viridis steps are redrawn as 22 even greys, white (<= 1 transcript per bin) to black (>= 22); the counts and the ends of the scale are unchanged."
     },
     {
       "refs": [
-        "Fig5E_plot"
+        "Fig5D_plot"
       ],
       "sections": [
         "02"
       ],
-      "title": "Aox3 zonation in each Xenium core, under the images of Figure 5E",
+      "title": "Aox3 zonation in each Xenium core, under the images of Figure 5D",
       "state": "output",
       "workflows": [],
       "assets": [
-        "scripts/reports/figure_5e_zonation_panel.R",
+        "scripts/reports/figure_5d_zonation_panel.R",
         "scripts/core/xenium/aox3_panel_sources.py",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/aox3_zonation_by_core.csv"
       ],
@@ -903,7 +903,7 @@
     },
     {
       "refs": [
-        "Fig5D"
+        "Fig5E"
       ],
       "sections": [
         "04"
@@ -918,7 +918,7 @@
         "support/FCGL_Xenium_Panel.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx"
       ],
-      "note": "The retained Portal_vs_Central and All_Hepatocytes_Sex sheets are joined by gene. The colours use the display cutoff |logFC| > 0.5 on each axis. Workflow 10 rebuilds both sheets from BioImage Archive S-BIAD3448, and the saved-panel renderer draws 5D from that run with --input-root: 41 of the 81 gdg genes pass the cutoff on both axes.",
+      "note": "The retained Portal_vs_Central and All_Hepatocytes_Sex sheets are joined by gene. The colours use the display cutoff |logFC| > 0.5 on each axis. Workflow 10 rebuilds both sheets from BioImage Archive S-BIAD3448, and the saved-panel renderer draws 5E from that run with --input-root: 41 of the 81 gdg genes pass the cutoff on both axes.",
       "producer": "saved_manuscript_panels"
     },
     {
@@ -958,7 +958,7 @@
         "docs/workflow_plans/19_manuscript_cohort_panels.md",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS16F_sorted_maldi_ions.csv"
       ],
-      "note": "New on 28 December 2026, in the corner the three-way comparison held for a day, which went to the supplement as Figure S16G. James: \"replace the new 5H with a plot showing MALDI-MSI zonation bias vs spatial sorting zonation bias for all matched lipids; theme-wise as close as possible to E\". The prior question to Figure S16F's: before the sex x zone interaction is believed to replicate between the two spatial assays, do they agree about zonation itself? One point per matched ion over the same 126 sorted-to-MALDI matches that S16F draws, read from the committed FigureS16F_sorted_maldi_ions.csv so the two panels cannot drift apart; nothing is recomputed from the deliveries. The plotted value is the mean of the female and the male log2 PC / PP in each assay, so the panel is about zonation and not about sex, and the two sexes' correlations are printed as well because a mean can agree while neither sex does: Spearman rho +0.299 (p 6.8e-4), 79 of 126 ions agreeing in sign, +0.251 in females and +0.324 in males. Both axes are log2 pericentral over periportal as the saved table holds them, neither negated as Figure 5D negates its zonation axis nor taken as male minus female as S16F draws its interaction, because the panel is read as an agreement plot between two measurements of one quantity. The three correlations, the match count and the envelope the points were laid out for are asserted, so a change in the matching or the source table fails the render instead of printing a new number. Themed on the MALDI scatter beside it (Figure 5F): the same msp_theme sizes, the same 0.24 pt dashed zero lines and 1.05 pt points, no legend box, the agreeing ions in black over the rest in grey. It was drawn at 176 x 204 pt for one day so that its ink ended level with the two MALDI image panels at 738.66 pt. SWAPPED WITH THE MALDI SEX-BIAS SCATTER ON 28 DECEMBER 2026 and SQUARED TO 175 x 175 pt. James: \"swap f and g, because sex-agnostic (g) should come before sex-biased (f)\", \"5g: can you make it format-wise as close as possible to 5f\", \"5g: label the four specific points that will be shown in h-i\", and answer 18, \"5G becomes shorter, like 5F\". So this panel is Figure 5F, it has moved up into the middle of the left column, and it is redrawn at the square of the panel it is matched to rather than scaled to it; the 29 pt of height that frees is what pays for the merged Figure 5E cartoon. Brought into line with Figure 5G: one-line bold-keyword axis titles (\"Sorted hepatocytes (log2 PC / PP)\", \"MALDI-MSI (log2 PC / PP)\") in place of the two-line markdown ones, and the Figure 5 ions named on their points in 7 pt bold with a leader, by hand-placed spots, exactly as maldi_scatter_labels() names them in 5G. ONLY THREE OF THE FOUR NAMES CAN BE DRAWN: CerP 40:1;O2 has no sorted measurement at all - the sorted lipidome holds no ceramide-phosphate species - so it is not one of the 126 matched ions and has no point to label, for the same reason its facet left the Figure 5H zonation plot. SM 40:1;O2 (sorted 0.178, MALDI 0.309), PI 40:6 (0.158, 0.380) and PI 36:2 (-0.108, -0.049) are named, and the producer asserts both the set and that no name is set on top of a marker. The statistics block stays in the top left corner, where its widest line (86 pt against a 140 pt plotting area) is the only place it fits, and the head room went from 0.20 to 0.30 of the data range because at 175 pt the topmost ion (0.226, 0.431) printed through its third line. Page 175 x 175 pt, placed at 100%. 29 December 2026: this panel was Figure 5F and is Figure 5G, redrawn in the format of the MALDI scatter below it (Figure 5H): symmetric axes, and no coefficient on the page. The least-squares line stays; its Pearson r is 0.25 and belongs to the legend. Dashed lines mark |log2 PC / PP| = 0.05 on both axes, the zonation cutoff of Figure 5H. The colour of a point is the group Figure 5H puts the same ion in, in 5H's colours (30 December 2026); a point itself averages both sexes."
+      "note": "New on 28 December 2026, in the corner the three-way comparison held for a day, which went to the supplement as Figure S16G. James: \"replace the new 5H with a plot showing MALDI-MSI zonation bias vs spatial sorting zonation bias for all matched lipids; theme-wise as close as possible to E\". The prior question to Figure S16F's: before the sex x zone interaction is believed to replicate between the two spatial assays, do they agree about zonation itself? One point per matched ion over the same 126 sorted-to-MALDI matches that S16F draws, read from the committed FigureS16F_sorted_maldi_ions.csv so the two panels cannot drift apart; nothing is recomputed from the deliveries. The plotted value is the mean of the female and the male log2 PC / PP in each assay, so the panel is about zonation and not about sex, and the two sexes' correlations are printed as well because a mean can agree while neither sex does: Spearman rho +0.299 (p 6.8e-4), 79 of 126 ions agreeing in sign, +0.251 in females and +0.324 in males. Both axes are log2 pericentral over periportal as the saved table holds them, neither negated as Figure 5E negates its zonation axis nor taken as male minus female as S16F draws its interaction, because the panel is read as an agreement plot between two measurements of one quantity. The three correlations, the match count and the envelope the points were laid out for are asserted, so a change in the matching or the source table fails the render instead of printing a new number. Themed on the MALDI scatter beside it (Figure 5F): the same msp_theme sizes, the same 0.24 pt dashed zero lines and 1.05 pt points, no legend box, the agreeing ions in black over the rest in grey. It was drawn at 176 x 204 pt for one day so that its ink ended level with the two MALDI image panels at 738.66 pt. SWAPPED WITH THE MALDI SEX-BIAS SCATTER ON 28 DECEMBER 2026 and SQUARED TO 175 x 175 pt. James: \"swap f and g, because sex-agnostic (g) should come before sex-biased (f)\", \"5g: can you make it format-wise as close as possible to 5f\", \"5g: label the four specific points that will be shown in h-i\", and answer 18, \"5G becomes shorter, like 5F\". So this panel is Figure 5F, it has moved up into the middle of the left column, and it is redrawn at the square of the panel it is matched to rather than scaled to it; the 29 pt of height that frees is what pays for the merged Figure 5E cartoon. Brought into line with Figure 5G: one-line bold-keyword axis titles (\"Sorted hepatocytes (log2 PC / PP)\", \"MALDI-MSI (log2 PC / PP)\") in place of the two-line markdown ones, and the Figure 5 ions named on their points in 7 pt bold with a leader, by hand-placed spots, exactly as maldi_scatter_labels() names them in 5G. ONLY THREE OF THE FOUR NAMES CAN BE DRAWN: CerP 40:1;O2 has no sorted measurement at all - the sorted lipidome holds no ceramide-phosphate species - so it is not one of the 126 matched ions and has no point to label, for the same reason its facet left the Figure 5H zonation plot. SM 40:1;O2 (sorted 0.178, MALDI 0.309), PI 40:6 (0.158, 0.380) and PI 36:2 (-0.108, -0.049) are named, and the producer asserts both the set and that no name is set on top of a marker. The statistics block stays in the top left corner, where its widest line (86 pt against a 140 pt plotting area) is the only place it fits, and the head room went from 0.20 to 0.30 of the data range because at 175 pt the topmost ion (0.226, 0.431) printed through its third line. Page 175 x 175 pt, placed at 100%. 29 December 2026: this panel was Figure 5F and is Figure 5G, redrawn in the format of the MALDI scatter below it (Figure 5H): symmetric axes, and no coefficient on the page. The least-squares line stays; its Pearson r is 0.25 and belongs to the legend. Dashed lines mark |log2 PC / PP| = 0.05 on both axes, the zonation cutoff of Figure 5H. Points are grey and the labelled ones black, because a point averages both sexes (30 December 2026). Bold names are the MS/MS-confirmed ions; the plain ones come from maldi_rule_ions(), one per 5H group that has no confirmed ion."
     },
     {
       "refs": [
@@ -976,7 +976,7 @@
         "scripts/core/maldi_msi/maldi_msi_analysis.R",
         "data/maldi_msi/README.md"
       ],
-      "note": "Workflow 24 plots the 497 unflagged ions of Experiment 4 (3 mice per sex; per-mouse means, FISH zones): combined zonation against combined sex log2 F / M, with the text thresholds |zonation| > 0.05 and |sex| > 0.2. Counts 115 / 57 / 22 / 41 (F-PC / F-PP / M-PC / M-PP). Formatted like Figure 4D (13 December 2026): the x axis is PP vs PC (pericentral on the left), so the quadrant colours match 4C-D; the saved zonation_log2fc_combined column remains log2 PC / PP. Relettered on 28 December 2026, when Figure 5F (the Xenium C9 images) went to the supplement as Figure S13E: the Xenium pair slid right into the space it left, the MALDI workflow schematic and scatter rose into the left of the same band, and a new three-way panel took the bottom left. Only letters and placements changed; every panel is the page its own script already drew. This panel was Figure 5H. Relettered on 28 December 2026, when James asked that the Xenium scatter and the Cyp2c38 images become one panel D and the rest of Figure 5 follow in the order the page is read: \"leave panels where they are, combine f and g into d, d-->e, e-->f, h-->g, i-->h, j-->i\". No panel moved and none was redrawn for it. This panel was Figure 5H, then Figure 5E. SWAPPED WITH THE CROSS-ASSAY PANEL ON 28 DECEMBER 2026. James: \"swap f and g, because sex-agnostic (g) should come before sex-biased (f)\". This sex-biased scatter is Figure 5G now and sits at the foot of the left column; the sex-agnostic cross-assay panel that was 5G is Figure 5F and sits above it. Nothing was redrawn: the page is the one Workflow 24 already wrote, under its new name. 29 December 2026: this scatter was Figure 5G and is Figure 5H. Every ion name stands inside the plotting area, clear of both axes."
+      "note": "Workflow 24 plots the 497 unflagged ions of Experiment 4 (3 mice per sex; per-mouse means, FISH zones): combined zonation against combined sex log2 F / M, with the text thresholds |zonation| > 0.05 and |sex| > 0.2. Counts 115 / 57 / 22 / 41 (F-PC / F-PP / M-PC / M-PP). Formatted like Figure 4D (13 December 2026): the x axis is PP vs PC (pericentral on the left), so the quadrant colours match 4C-D; the saved zonation_log2fc_combined column remains log2 PC / PP. Relettered on 28 December 2026, when Figure 5F (the Xenium C9 images) went to the supplement as Figure S13E: the Xenium pair slid right into the space it left, the MALDI workflow schematic and scatter rose into the left of the same band, and a new three-way panel took the bottom left. Only letters and placements changed; every panel is the page its own script already drew. This panel was Figure 5H. Relettered on 28 December 2026, when James asked that the Xenium scatter and the Cyp2c38 images become one panel D and the rest of Figure 5 follow in the order the page is read: \"leave panels where they are, combine f and g into d, d-->e, e-->f, h-->g, i-->h, j-->i\". No panel moved and none was redrawn for it. This panel was Figure 5H, then Figure 5E. SWAPPED WITH THE CROSS-ASSAY PANEL ON 28 DECEMBER 2026. James: \"swap f and g, because sex-agnostic (g) should come before sex-biased (f)\". This sex-biased scatter is Figure 5G now and sits at the foot of the left column; the sex-agnostic cross-assay panel that was 5G is Figure 5F and sits above it. Nothing was redrawn: the page is the one Workflow 24 already wrote, under its new name. 29 December 2026: this scatter was Figure 5G and is Figure 5H. Every ion name stands inside the plotting area, clear of both axes. 30 December 2026: PE 40:3, CL 74:8 and PS 38:6 are named beside the four confirmed ions, by the rule of Figure 5G."
     },
     {
       "refs": [
@@ -1016,7 +1016,7 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure5J_zonation_points.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure5J_zonation_stats.csv"
       ],
-      "note": "Negative-ion TIC-normalised abundance in each sorted fraction of five female and five male mice, scaled to the maximum of each lipid. The sex x zone p compares the per-mouse log2 PC / PP of the two sexes (two-sided t test): 0.016 for SM 40:1;O2 and 0.0022 for PI 36:2, checked against the Figure S16F species table."
+      "note": "Negative-ion TIC-normalised abundance in each sorted fraction of five female and five male mice, scaled to the maximum of each lipid; one plot per lipid, each with its own y axis title. The sex x zone p compares the per-mouse log2 PC / PP of the two sexes (two-sided t test): 0.016 for SM 40:1;O2 and 0.0022 for PI 36:2, checked against the Figure S16F species table."
     },
     {
       "refs": [
@@ -3337,7 +3337,7 @@
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/fig5_zonation_genes_vehicle.csv",
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
       ],
-      "note": "The whole bottom row of Figure 5, in one panel since 25 December 2026: the former 5I was deleted and the former 5G and 5H, which repeated the same x axis, were rotated and brought together into one panel G with a single FCG axis and two bottom axes, GDX and GDX+T. The zonation equivalent of Figures 1C and 2D, which are both titled \"FCG versus male gonadectomy\", drawn for both arms of the wild-type gonadectomy cohort: left, zonation in gonadectomised versus sham males, ρ = −0.54; right, the same genes under testosterone replacement, ρ = 0.59. Removing the testes reverses the FCG axis and testosterone restores it. The FCG sex × zone interaction is the shared vertical axis, drawn once on the left, where every other axis of the paper sits (moved there from the right on 25 December 2026); each plot keeps its own horizontal zonation axis, named by the strip beneath it. The two plots share the FCG scale, which is one per-gene value from the FCG cohort, but NOT a gene set: the left plot is the rule-B vehicle fit (22 mice, 153 of the 173 Figure 5 genes testable) and the right the rule-A hormone fit (38 mice, 160), so each carries its own points, its own fit and its own ρ, and no gene is joined across the gutter. The per cent of genes keeping the direction of the FCG interaction (24% and 86%) is reported in the text, not on the panel, which would otherwise be too crowded (25 December 2026). t values are drawn at +/- 15 as in 5A and 5F; the printed statistics are unclamped. There are no dashed zero lines, which makes this the one scatter of its kind in the paper without them (dropped on 25 December 2026); they are not to be restored for consistency with 5A, 5C and 5D. The colour key sits in the bottom left corner on the x-axis title's own line, and the axis titles are 8 pt, the top of the first-submission band, on one line each, so the axis titles do not run too big; the PC/PP colour key was first set in the bottom right corner at the height of the zonation x-axis title and then moved to the bottom left. Page 328 x 179 pt, placed at 100%, which is narrower than a supplementary row, so the assembler does not scale it; the two plots come to about 141 x 138 pt. It is drawn in the first-submission main-figure style rather than the supplementary theme, because the panels it is read against are."
+      "note": "The whole bottom row of Figure 5, in one panel since 25 December 2026: the former 5I was deleted and the former 5G and 5H, which repeated the same x axis, were rotated and brought together into one panel G with a single FCG axis and two bottom axes, GDX and GDX+T. The zonation equivalent of Figures 1C and 2D, which are both titled \"FCG versus male gonadectomy\", drawn for both arms of the wild-type gonadectomy cohort: left, zonation in gonadectomised versus sham males, ρ = −0.54; right, the same genes under testosterone replacement, ρ = 0.59. Removing the testes reverses the FCG axis and testosterone restores it. The FCG sex × zone interaction is the shared vertical axis, drawn once on the left, where every other axis of the paper sits (moved there from the right on 25 December 2026); each plot keeps its own horizontal zonation axis, named by the strip beneath it. The two plots share the FCG scale, which is one per-gene value from the FCG cohort, but NOT a gene set: the left plot is the rule-B vehicle fit (22 mice, 153 of the 173 Figure 5 genes testable) and the right the rule-A hormone fit (38 mice, 160), so each carries its own points, its own fit and its own ρ, and no gene is joined across the gutter. The per cent of genes keeping the direction of the FCG interaction (24% and 86%) is reported in the text, not on the panel, which would otherwise be too crowded (25 December 2026). t values are drawn at +/- 15 as in 5A and 5F; the printed statistics are unclamped. There are no dashed zero lines, which makes this the one scatter of its kind in the paper without them (dropped on 25 December 2026); they are not to be restored for consistency with 5A, 5C and 5E. The colour key sits in the bottom left corner on the x-axis title's own line, and the axis titles are 8 pt, the top of the first-submission band, on one line each, so the axis titles do not run too big; the PC/PP colour key was first set in the bottom right corner at the height of the zonation x-axis title and then moved to the bottom left. Page 328 x 179 pt, placed at 100%, which is narrower than a supplementary row, so the assembler does not scale it; the two plots come to about 141 x 138 pt. It is drawn in the first-submission main-figure style rather than the supplementary theme, because the panels it is read against are."
     },
     {
       "refs": [
@@ -4927,7 +4927,7 @@
       "02": "39e13dfcc405df99074eb7aa35261a2864978d91fb69e2c7c8e1ddcdf525bc35",
       "03": "fbb48eeebedfc230e8d573400f410a79184c115e51e7ae8653e20d643faed6c3",
       "04": "4a71874b5a4fc74f8a330fc8f60565ec26ed2e050592206bbbfd217f51962567",
-      "05": "df131027598c412f2a1e7243e87db8db937961c6bd1ec0965bd5d1f42b0fd1d3",
+      "05": "48d18f9e1c47e1f9907c1f687fe6c354c63fb78963c629e82df5c68cae779e68",
       "05b": "e49c061b8cf9041219bda85e72dbdb1f70d266b7e2475b62667da115d953be9a",
       "05c": "1739cea32c99cd68c158f5e6ed0d9963ca49fdb10d3309c9a61a4ddb30471229",
       "06": "713b3d5922f33c2c2e1fe517f613a50fbab421c35cbe0e1a412b037a29bb84fe",
@@ -4936,26 +4936,26 @@
       "07c": "e6a6c532b4ed894f1744d66a07f7c21e3d3e6f75ee8f67f54e385f2d638ed5e0",
       "08": "732dc89f0f119bc8d3a4a78f8e66a155aa8d3fc24238e2831c8b723e423ca8d4",
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
-      "10": "de786e7479330dc4097612cc3486d9bd2865a8e4e18b5a135418b8fed41a77d7",
+      "10": "e1d134f76c04160fb21cdfc8f10036ac4cab1307179aca2bf0ebfd7fb7022475",
       "11": "72056298da00e9a0ee5a850dbb8753805dbd4d86bf25b693aa60505ed313054d",
       "12": "92a055e5773413be0fd8364187264d3e0891b27dd5ff7d46c54912d94109bf85",
       "14": "86ff9c5a80bbf58fb034831941356f50fbac1af8112be4da920928a178f36dd1",
       "15": "164c8a0b758196db8c27ecb6a7913089c56ead9b86a3a5fd252e2aa439837eb3",
       "16": "9dd53026ab2bba538a5cb29e8f3d096121e3e248b05d475b92ccc133e11db09c",
       "17": "24593ceadaf80f2fa22eeefc96e23a1f8ba5477bad7c6fd969d4383210da4047",
-      "18": "e780b35f28058e661e7047d89461d11588ca3281594485fc051139632a62fb88",
-      "19": "d6737f4c60ef2e56d12b2b2c5151efadc7da85d64199354e244747d5f4ad4e19",
-      "23": "058de89b4c5b2d8b6aebcda80458643aeebf0538ed5de6ac8f1c41d8a83aeea9",
-      "24": "6bfa5c76c4ad35e7af410d30dd83ae1d9661ede7abcbeeb56c0c8012b528ef00",
+      "18": "d994f2d43ab9f90ca147b1b886f393f270a14f2cf24546b23b1692e09fa156fc",
+      "19": "3fc8f714c84da424bdcf3a96698d02005fe72e4fee10d4304df8e76ff1d0b504",
+      "23": "91e5f7a113bfb28cc09083e19d012340b1ff9cbca55e9670eb85a8c50ee291b8",
+      "24": "204e4bf1fc36c10f4a48e77e5f7caa7e5679c259afba0c35a78ce6a6b2c69b6b",
       "25": "3232628295c3ee76d5d3d802e4ad6c7859c21879c3ae78c14e37d407e26ab708",
-      "26": "de314c45d3f704d467f11c8e00fe912c7644d8d74b018279017a703975e6110c",
+      "26": "9ba0d1ab50e05d1a23db22f7ac48641ecd31cf5caa8c939c530171d3f0418b7b",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "4252085c5818b0675482b7bcfc11f0451a1d17bb4ffd7f85ab182b100992b2a3",
       "29": "a78bb21b8a3ba1da8b445516c991d8a12936d9fa7bd97be304d5aac4ea927e03",
-      "30": "69763e23d855297073ab88bb6024c375f9a28981f22a745d039d5f91939ecf87",
+      "30": "9b3a813702399e624433cf35847f438f8e316bdc8e912d40ec794caaa94d1938",
       "31": "2532db14a015bddd9bf3591e338465887b0d467014bb9047957415522a0d4cb0",
       "32": "7e64b8f80cde1d67393af78c04487c30b41fd7113aafad400c5b53f1b9c9f82b",
-      "33": "1d6fe36b2acd6816448ae01a343a6aea998f6ee3ae58c546b0288a9f0a2dd668",
+      "33": "84410a6402025ff949d34de9acbe589849ceaf64b1913381a99711b7e5cfa962",
       "34": "58a08bec38e3305dde28d2e6ffb45c5efe751d54013043406675574b0943f36b",
       "35": "7e114515053958a20613b1b8f7ed9cc0417bf28c4e28729dedc3784f009513ce",
       "35b": "72743c98597010306da67ad0e2698ebf1c35cc4c549391af0e5254d1e7044be1",
@@ -4981,21 +4981,21 @@
       "54": "819b49a2ac6dbfc95041e6dca6d2733f468e0e136e3b87ac31a10c56f0975b9c",
       "6A_layouts": "0e47d5e2bcf1ec6decfe11d1423002f3d6f91581ab397dbac057cfb3aeb52fd3",
       "6BE_manuscript": "a0fc6b5ca823edfbcf655a00cd041d506d52cdc9c116a5ab9d9de5e993e3de8f",
-      "6BE_revised": "580f290f7ea29e8077a7402a750bc95a8431ae9ac5adcf6efed12fff09d2961e",
+      "6BE_revised": "edce7f6e9b5cddf62bc44278f18e145e53c9cbfca85563047b919a3678bbd363",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "053d19c43dcf91c3d3f1d52ca30b48df753108e929c907aa1ba0285674474795",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "7583cc3b64162b83f0b7fbd264c3c02fb9e63abfe40a9dcc0bebb218eb060d51",
+      "MOON_MANUSCRIPT": "4526cb013c52c0da895d8965c306eb70639a08997939f261387af9b7a9914b5b",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "8549c694bc70b5975f9bef1c0c72aaa3f5c7bf1e2279e1c9f90a7567dc8bd364",
-      "enzyme_knockdown_arm_grid": "6a6156711bf1db4437d1b41d17f09a2cb9a7abdd41bc0f05af363010bf0e2f03",
+      "enzyme_knockdown_arm_grid": "06787ac797d5b4df892fa32bf3311ceb8510bd18df4151b43bc1b03fdfe37ee6",
       "enzyme_knockdown_class_survey": "3cbd420d7fbaf0a1bfc6fa818e4d5275e047a12f3b53314139a84318d5b0b267",
-      "enzyme_knockdown_design_schematic": "8ae333ffb79afafb71da43b1818b927364769c6b6f968ec0b84968810944f1b2",
-      "enzyme_panel_zonation": "b73c3664845e7451d12b825965261b86529e5ec2a3999d569c20047ccf3e9755",
-      "saved_manuscript_panels": "270899c5acdf48fdce01931dee015a2b5abbbea7c9fa881a2b1ab9260c25f023",
-      "spatial_sorting_design_schematic": "46df8e13dd998937ec02c8198cc7d941b595c2784fbeb8476f210ec650010376",
-      "sphingolipid_chain_length_panels": "efc517bf200a21a118783a7ec01f9a18070062c81df09c1b6a134de1c5a0b37b"
+      "enzyme_knockdown_design_schematic": "afcb8c39b2519ea8d39a63b7339de4cc9d146ad647c41eecb71fc36b739ddcce",
+      "enzyme_panel_zonation": "ddc6b8fdea7832003c890e51c6c8e3c46b54e1ba2ec9e33f92befc88984a3f89",
+      "saved_manuscript_panels": "02a394aabf741fb8100217f2954e3ec93ab0e87cf3739d9e036cf99867854391",
+      "spatial_sorting_design_schematic": "b3c813e8c48309de4ccdddc65b0d4e63eaa4d297a55d84cfe84a4c6fdf669205",
+      "sphingolipid_chain_length_panels": "efd4e1980ffa48034c119e5a1930457b003d7e4c7cd9428679a28312dfe2614f"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -5005,17 +5005,17 @@
       "data/RNA/zonation/current/james_scripts_20261104": "1ce803358a30ad5b40280481a4051c64d23462f39667fd5ab5eb8179eba341e0",
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
       "scripts/config": "c2bdd03e4204308cebbfe202e1ddf6ec34e4a69ad7aa5915872291ca32753508",
-      "scripts/core": "54a04a0486d480f54d0ad8b382a75d7c1c9a65c5c685fcbf86d534bc7cbaa202",
+      "scripts/core": "b8b6c3e74504852052c48094daec1f0d981435d2ae7405cf0a4e99477b025e43",
       "scripts/core/maldi_msi": "67410542de81e2d92409dc0345d36e6d34e836d8a63f61382337f84a99fdad7c",
       "scripts/core/sorted_hepatocytes": "0f70a5ca4125655ba6f5ce7d06a87a7886763217b3ba3738d452357f02c1dcdf",
-      "scripts/core/xenium": "79f016f1eb3e617c4812368025c9217e20946ce062d710788529ebd62d3b20aa",
+      "scripts/core/xenium": "729de8e0cc7f634e7910432b3d88b6ff79ccb87bb5c078c81e0c07ad8e4152b4",
       "scripts/figures": "b15856d7816b3897107c8afd9c1a7e48d2e075b78f7e5e640b13031db5d4ff82",
       "scripts/figures/assemble": "9b80c26838cce7554ee11d5e6e49f557a185115af473d16b5816884be97cf237",
       "scripts/maintenance": "0ffc05b00f6afadc3842699e0a800ac5c978bbce2ed690b9dcdca4b8f257a4a4",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "dd0c313bad8a7387a1df09345bbb5b77ccaee8f30c502a9a91788fce9388d03c",
+      "scripts/reports": "203caa71831da58e956a03117c9bb3517aa14f0329f20e91574dd0f3fd84c881",
       "scripts/runners": "15c31bbcc91e9d0a679d5f3b7c2c9604505b01d5b17e71e8fa8d2ab8809015cb",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "scripts/workflows": "3c3e04078f5ce7430964f7cd32112e2e090751cc2939e88a197c9067b2cb0399",

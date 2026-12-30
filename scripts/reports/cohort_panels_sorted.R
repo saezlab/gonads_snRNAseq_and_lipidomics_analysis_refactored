@@ -202,10 +202,11 @@ FIG5J_FEATURES <- c("SM 40:1;O2" = "SM(18:1;O2/22:0)", "PI 36:2" = "PI(18:0_18:2
 # symbols with M PP, M PC, F PP, F PC in the usual 4 colours".
 FIG5J_GROUPS <- c("F PC" = "Ovaries_Pericentral", "F PP" = "Ovaries_Periportal",
   "M PC" = "Testes_Pericentral", "M PP" = "Testes_Periportal")
-# The page, in points: the right-hand third of the 389.85 pt from the letter I to the right edge the main figures
-# share, and as tall as the image panel beside it.
-FIG5J_PAGE_PT <- c(width = 133.0, height = 273.0)
-FIG5J_XLIM <- c(.5, 4.65)
+# The page, in points: from the letter J to the right edge the main figures share, and as tall as the image panel
+# beside it; then the two plots on it, as left, top, width and height.
+FIG5J_PAGE_PT <- c(width = 149.0, height = 273.0)
+FIG5J_PLOTS_PT <- list(c(0, 16, 149, 124), c(0, 146, 149, 124))
+FIG5J_XLIM <- c(.5, 4.55)
 
 fig5j_zonation_values <- function(path) {
   profiles <- sorted_fraction_profiles(path, "neg", "Normalized_TIC/Normalized-TIC_curated_TIC.txt",
@@ -267,7 +268,7 @@ fig5j_zonation_panel <- function(path) {
   lipids <- names(FIG5J_FEATURES)
   groups <- names(FIG5J_GROUPS)
   # Two boxes per sex, with a little more room between the sexes than inside one.
-  at <- stats::setNames(c(1, 2, 3.15, 4.15), groups)
+  at <- stats::setNames(c(1, 1.95, 3.1, 4.05), groups)
   points <- found$long
   points$scaled <- 2^(points$log2_area - stats::ave(points$log2_area, points$lipid, FUN = max))
   stopifnot("The sorted cohort is not five samples in each of the four sex-by-zone groups" =
@@ -286,9 +287,9 @@ fig5j_zonation_panel <- function(path) {
   # The test compares the two sexes' zonation, so its bracket joins the middles of the two pairs.
   middle <- c(Female = mean(at[1:2]), Male = mean(at[3:4]))
   tests <- data.frame(lipid = factor(stats$lipid, levels = lipids), x = mean(middle),
-    label = sprintf('italic(p) == "%s"', formatC(stats$interaction_p, digits = 2, format = "g")))
+    label = sprintf('"Sex \u00d7 zone, " * italic(p) == "%s"', formatC(stats$interaction_p, digits = 2, format = "g")))
   bracket <- data.frame(lipid = rep(tests$lipid, each = 4L), x = rep(middle[c(1, 1, 2, 2)], nrow(tests)),
-    y = rep(c(1.06, 1.10, 1.10, 1.06), nrow(tests)))
+    y = rep(c(1.05, 1.09, 1.09, 1.05), nrow(tests)))
   palette <- get_color_palette("zonation_gonad", alternative = TRUE)
   colours <- stats::setNames(unname(palette[FIG5J_GROUPS]), groups)
   key <- unname(sprintf("<span style='color:%s'>%s</span>", colours, sub("^[FM] ", "", groups)))
@@ -300,36 +301,34 @@ fig5j_zonation_panel <- function(path) {
       sexes[["Ovaries"]], size = .72),
     msp_sex_symbol("male", across(middle[["Male"]]) - grid::unit(.5 * .72, "mm"),
       grid::unit(-16, "bigpts") - grid::unit(.5 * .72, "mm"), sexes[["Testes"]], size = .72))
-  facet_pt <- FIG5J_PAGE_PT[["width"]] - 34   # the page less margins and y axis
-  width <- function(label, face = "plain") vapply(label, msp_width_pt, numeric(1L), size = 7, face = face)
-  stopifnot("A Figure 5J lipid name is wider than its plot" = all(width(lipids) < facet_pt + 2))
   text <- function(...) ggplot2::geom_text(..., inherit.aes = FALSE, size = 7, size.unit = "pt",
     family = manuscript_panel_font)
-  plot <- ggplot2::ggplot(points, ggplot2::aes(x, scaled)) +
-    ggplot2::geom_boxplot(ggplot2::aes(group = group, fill = group), width = .72, outlier.shape = NA,
-      linewidth = .2, median.linewidth = .2) +
-    ggplot2::geom_point(position = ggplot2::position_jitter(width = .1, height = 0, seed = 1L), shape = 16, size = 1) +
-    ggplot2::geom_path(data = bracket, ggplot2::aes(x, y), inherit.aes = FALSE, linewidth = .2) +
-    text(data = tests, ggplot2::aes(x, 1.13, label = label), parse = TRUE, vjust = 0) +
-    text(data = tests, ggplot2::aes(x, 1.25, label = "Sex \u00d7 zone"), vjust = 0) +
-    symbols +
-    ggplot2::facet_wrap(~lipid, ncol = 1L, axes = "all_x") +
-    ggplot2::scale_x_continuous(breaks = unname(at), labels = key) +
-    ggplot2::scale_y_continuous(breaks = c(0, .5, 1), labels = msp_sparse_labels(c(0, 1))) +
-    ggplot2::coord_cartesian(xlim = FIG5J_XLIM, ylim = c(0, 1.36), expand = FALSE, clip = "off") +
-    ggplot2::scale_fill_manual(values = colours, guide = "none") +
-    ggplot2::labs(x = NULL, y = "Sorted hepatocytes\n(max-normalised)") +
-    msp_theme() + ggplot2::theme(
-      plot.background = ggplot2::element_blank(),   # the frame of Figure 5 runs along the foot of this page
-      strip.text = ggplot2::element_text(size = 7, margin = ggplot2::margin(b = 2), colour = "black"),
-      strip.background = ggplot2::element_blank(), strip.clip = "off",
-      axis.text.x = ggtext::element_markdown(size = 7),
-      panel.spacing.y = grid::unit(22, "pt"), plot.margin = ggplot2::margin(1, 1, 5.95, 1, "mm"))
+  # One plot per lipid, each with the lipid in its own y axis title (James, 30 December 2026).
+  one <- function(lipid) {
+    mine <- function(d) d[d$lipid == lipid, , drop = FALSE]
+    ggplot2::ggplot(mine(points), ggplot2::aes(x, scaled)) +
+      ggplot2::geom_boxplot(ggplot2::aes(group = group, fill = group), width = .8, outlier.shape = NA,
+        linewidth = .2, median.linewidth = .2) +
+      ggplot2::geom_point(position = ggplot2::position_jitter(width = .1, height = 0, seed = 1L), shape = 16, size = 1) +
+      ggplot2::geom_path(data = mine(bracket), ggplot2::aes(x, y), inherit.aes = FALSE, linewidth = .2) +
+      text(data = mine(tests), ggplot2::aes(x, 1.12, label = label), parse = TRUE, vjust = 0) +
+      symbols +
+      ggplot2::scale_x_continuous(breaks = unname(at), labels = key) +
+      ggplot2::scale_y_continuous(breaks = c(0, .5, 1), labels = msp_sparse_labels(c(0, 1))) +
+      ggplot2::coord_cartesian(xlim = FIG5J_XLIM, ylim = c(0, 1.23), expand = FALSE, clip = "off") +
+      ggplot2::scale_fill_manual(values = colours, guide = "none") +
+      ggplot2::labs(x = NULL, y = sprintf("**%s** abundance<br>(max-normalised)", lipid)) +
+      msp_theme() + msp_markdown_titles("y") + ggplot2::theme(axis.text.x = ggtext::element_markdown(size = 7),
+        plot.margin = ggplot2::margin(1, 1, 15, 1, "pt"))
+  }
+  heading_x <- FIG5J_PAGE_PT[["width"]] / 2 + 14           # the middle of the two axes
+  plot <- msp_page(FIG5J_PAGE_PT[["width"]], FIG5J_PAGE_PT[["height"]],
+    list(msp_page_text("Sorted hepatocytes", heading_x, 10.5, size = 8, face = "bold", hjust = .5)),
+    lapply(lipids, one), FIG5J_PLOTS_PT)
   message(sprintf("Figure 5J: %s sex x zone p = %.3g (exact %.3g)", stats$lipid,
     stats$interaction_p, stats$interaction_exact_p))
   msp_panel(plot, list(zonation_points = points, zonation_stats = stats),
-    FIG5J_PAGE_PT[["width"]] / 72 * 25.4, FIG5J_PAGE_PT[["height"]] / 72 * 25.4,
-    bg = "transparent")
+    msp_page_mm(FIG5J_PAGE_PT[["width"]]), msp_page_mm(FIG5J_PAGE_PT[["height"]]), bg = "transparent")
 }
 
 sorted_cohort_panels <- function(input, panels, overrides = character()) {

@@ -210,7 +210,7 @@ hz_scatter <- function(sides, breaks, labelled, font) {
     "Figure S17B's y-axis title is longer than the axis it is rotated against" =
     wide(y_title, HZ_TITLE_PT) < HZ_PAGE_S17B_PT[["height"]] - HZ_FURNITURE_PT)
   # NO dashed zero lines in this panel. It is now the exception in the paper: dashed zero references are drawn in 57 panels,
-  # 5A, 5C and 5D among them, and msp_reference_lines_on_top() exists to keep them above dense
+  # 5A, 5C and 5E among them, and msp_reference_lines_on_top() exists to keep them above dense
   # points. 5G has been reviewed with them and without, and they are deliberately out; do not put
   # them back to make the figure consistent; the two scatters carry their fitted lines and their rho instead.
   # The fitted line is set to the AXIS WEIGHT, 0.2 pt, as Figure 1C's is;

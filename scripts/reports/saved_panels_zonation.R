@@ -107,12 +107,15 @@ msp_zone_scatter <- function(panel, io, paths) {
     # 4C ends where that of 4F below it does, at 590.24 pt of the artboard (measured at 600 dpi; it ended at 585.26).
     # The drawing moves and the page does not, so main_figure_layout.csv and the panel letter stay as they are.
     dx <- 4.98
+    # The slice along the y axis stands as far from the y axis title as the x axis title does from the 0 above it,
+    # 3.4 pt of white (James, 30 December 2026); its brackets and sex symbols move with it.
+    wx <- dx + 4.92
     furniture <- list(
-      msp_lobule_wedge(dx + 29.02, 103.16, 57.5, 14.88, msp_wedge_colours("Ovaries"), labels = NA_character_),
-      msp_lobule_wedge(dx + 29.02, 104.98, 57.4, 14.88, msp_wedge_colours("Testes"), towards = "down",
+      msp_lobule_wedge(wx + 29.02, 103.16, 57.5, 14.88, msp_wedge_colours("Ovaries"), labels = NA_character_),
+      msp_lobule_wedge(wx + 29.02, 104.98, 57.4, 14.88, msp_wedge_colours("Testes"), towards = "down",
         boundary = c(.53, .35), labels = NA_character_),
-      msp_page_bracket(dx + 9.89, c(60.99, 96.55)), msp_page_bracket(dx + 9.89, c(113.19, 148.75)),
-      msp_page_sex("female", dx + 4.61, 77.04, line = .6), msp_page_sex("male", dx + 4.1, 132.63, line = .6),
+      msp_page_bracket(wx + 9.89, c(60.99, 96.55)), msp_page_bracket(wx + 9.89, c(113.19, 148.75)),
+      msp_page_sex("female", wx + 4.61, 77.04, line = .6), msp_page_sex("male", wx + 4.1, 132.63, line = .6),
       msp_lobule_wedge(dx + 133.79, 211.66, 30.6, 14.86, grey, "left", "top", boundary = c(1, .768), zones = "PC",
         labels = NA_character_),
       msp_lobule_wedge(dx + 116.67, 211.66, 55.24, 14.86, grey, "right", "top", boundary = c(.554, .403), short = .848,

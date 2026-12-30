@@ -1,6 +1,6 @@
-"""The source of Figure 5E's plot: Aox3 zonation per Xenium core.
+"""The source of Figure 5D's plot: Aox3 zonation per Xenium core.
 
-Figure 5E shows that Aox3 is pericentral in females and periportal in males. This writes the numbers behind the plot:
+Figure 5D shows that Aox3 is pericentral in females and periportal in males. This writes the numbers behind the plot:
 
   results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/aox3_zonation_by_core.csv
       per core and zone: cells, mean log-normalised Aox3, and Portal minus Central

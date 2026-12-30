@@ -870,7 +870,7 @@ does:
 All three, the match count and the envelope the points were laid out for are asserted, so
 a change in the matching or in the source table fails the render rather than printing a
 new number. Both axes are log2 pericentral over periportal as the saved table holds them:
-neither is negated as Figure 5D negates its zonation axis, and neither is taken as male
+neither is negated as Figure 5E negates its zonation axis, and neither is taken as male
 minus female as S16F draws its interaction, because the panel is read as an agreement
 plot between two measurements of one quantity. The caveats of S16F apply unchanged: the
 cohorts are wild-type, matching is by m/z alone and a match is a candidate, not an

@@ -247,6 +247,20 @@ maldi_msms_table <- function(msms, expt4, expt2, matches) {
 # of the data (PI 36:2 to its lower right) with long straight connectors, so each label is unambiguously
 # tied to its point. The supplementary version (maldi_whole_section_ions) places them the same way, in the space below the
 # data: CerP and SM 40:1;O2 lie on almost the same point, and repelled labels landed on the cloud.
+# Beside the four confirmed ions (bold), Figures 5G and 5H name one ion for each sex-by-zone group that has none of
+# them (plain): of the group's ions matched to a sorted lipid, the one whose zonation the two assays agree on most
+# strongly - same direction, and the largest smaller of the two |log2 PC / PP|. maldi_rule_ions() applies the rule to
+# the ions of Figure 5G, and that panel stops if the outcome is no longer these three. The names are m/z matches.
+MALDI_RULE_IONS <- data.frame(lipid = c("PE 40:3", "CL 74:8", "PS 38:6"), expt4_id = c("3765", "4046", "3776"),
+  species = c("PE(20:0_20:3)", "CL(18:1_18:2_18:2_20:3)", "PS(16:0_22:6)"),
+  category = c("Female pericentral", "Female periportal", "Male periportal"), stringsAsFactors = FALSE)
+maldi_rule_ions <- function(ions) {
+  groups <- setdiff(names(MALDI_ZONE_SEX_COLOURS)[1:4], ions$maldi_category[nzchar(ions$maldi_figure4_lipid) &
+    !is.na(ions$maldi_figure4_lipid)])
+  agreed <- ifelse(sign(ions$sorted_zonation) == sign(ions$maldi_zonation),
+    pmin(abs(ions$sorted_zonation), abs(ions$maldi_zonation)), 0)
+  ions[vapply(groups, function(g) which.max(ifelse(ions$maldi_category == g, agreed, -1)), 1L), , drop = FALSE]
+}
 # The side of the plotting area on the 62 x 62 mm page, rounded down.
 MALDI_SCATTER_AREA_PT <- 134
 maldi_scatter_labels <- function(labels, main_figure) {
@@ -259,6 +273,8 @@ maldi_scatter_labels <- function(labels, main_figure) {
     spots$text_y <- c(-1.07, -3.40, -2.60, -2.60)
     spots$hjust <- c(1, 0, 1, 0)
   }
+  if (main_figure) spots <- rbind(spots, data.frame(label = MALDI_RULE_IONS$lipid,
+    text_x = c(-.56, .46, .50), text_y = c(1.32, 1.20, -.90), hjust = c(1, 0, 0)))
   stopifnot(setequal(spots$label, labels$label))
   labels <- merge(labels, spots, by = "label")
   labels$segment_x <- labels$text_x + ifelse(labels$hjust == 1, .01, -.01)
@@ -276,13 +292,13 @@ maldi_scatter_labels <- function(labels, main_figure) {
     ggplot2::geom_segment(data = labels, ggplot2::aes(x = segment_x, y = text_y, xend = zonation_pp_vs_pc,
       yend = sex_log2fc_combined), colour = labels$label_colour, linewidth = .25, inherit.aes = FALSE),
     ggplot2::geom_text(data = labels, ggplot2::aes(x = text_x, y = text_y, label = label, hjust = hjust),
-      colour = labels$label_colour, size = 7 / ggplot2::.pt, fontface = if (main_figure) "bold" else "plain", family = manuscript_panel_font,
+      colour = labels$label_colour, size = 7 / ggplot2::.pt, fontface = if (main_figure) ifelse(labels$label %in% MALDI_FIG4$lipid, "bold", "plain") else "plain", family = manuscript_panel_font,
       inherit.aes = FALSE))
   if (!main_figure) return(layers)
   c(layers, list(ggplot2::coord_cartesian(xlim = c(-1.14, 1.14), ylim = c(-1.55, 1.55), clip = "off")))  # symmetric, as in 4D (21 Dec)
 }
 
-# Formatted like Figure 5D: x = zonation as PP vs PC (pericentral on the left), so the quadrant colours sit
+# Formatted like Figure 5E: x = zonation as PP vs PC (pericentral on the left), so the quadrant colours sit
 # where they do in 4C-D (female PC top left dark red, male PC bottom left dark blue). The saved
 # zonation_log2fc_combined column stays log2 PC / PP; only the plotted axis is negated.
 maldi_scatter <- function(table, title_n, label_ids, main_figure = FALSE) {
@@ -292,13 +308,19 @@ maldi_scatter <- function(table, title_n, label_ids, main_figure = FALSE) {
   shown$zonation_pp_vs_pc <- -shown$zonation_log2fc_combined
   labels <- shown[match(label_ids, shown$id), , drop = FALSE]
   labels$label <- MALDI_FIG4$lipid
+  if (main_figure) {
+    rule <- shown[match(MALDI_RULE_IONS$expt4_id, as.character(shown$id)), , drop = FALSE]
+    rule$label <- MALDI_RULE_IONS$lipid
+    stopifnot("An ion named in Figure 5H has left its group" = identical(as.character(rule$category), MALDI_RULE_IONS$category))
+    labels <- rbind(labels, rule)
+  }
   ggplot2::ggplot(shown, ggplot2::aes(zonation_pp_vs_pc, sex_log2fc_combined, colour = category)) +
     ggplot2::geom_vline(xintercept = c(-1, 1) * MALDI_ZONE_THRESHOLD, linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_hline(yintercept = c(-1, 1) * MALDI_SEX_THRESHOLD, linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_point(size = 1.05) +
     maldi_scatter_labels(labels, main_figure) +
     ggplot2::scale_colour_manual(values = MALDI_ZONE_SEX_COLOURS, guide = "none") +
-    # Axis titles follow Figure 5D and first-submission 4G. The main-figure panel (now 5H) also drops the
+    # Axis titles follow Figure 5E and first-submission 4G. The main-figure panel (now 5H) also drops the
     # in-panel title, which its legend states, and uses first-submission 4G's ticks and bold lipid names; maldi_whole_section_ions keeps its title to tell
     # Experiment 2 from Experiment 4 and default ticks to reach its outlying ion.
     (if (main_figure) list(
