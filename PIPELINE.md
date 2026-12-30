@@ -116,6 +116,10 @@ repository now passes `adaptive.span = FALSE`, which is what makes the fits the
 same under limma 3.62.2 and 3.68.5; that argument, not the pin, is the thing to
 keep when adding a fit.
 
+Run R in a UTF-8 locale, for example `LC_ALL=en_US.UTF-8`. The panel text contains characters
+(♀, ♂, ×, −) that R cannot draw in the C locale, where Workflow 19 and the sex-by-diet report stop,
+and the sort order of the locale decides which permutations Workflow 48 draws.
+
 ### Lipid tables first
 
 Every lipid analysis reads the tables under `data/metabolomics/`. They are committed,
