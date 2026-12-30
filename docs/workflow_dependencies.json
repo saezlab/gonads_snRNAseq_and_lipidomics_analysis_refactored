@@ -510,6 +510,79 @@
    ]
   },
   {
+   "id": "00h",
+   "name": "Pnpla3-knockout adult liver sci-RNA-seq preprocessing",
+   "entrypoints": [
+    "scripts/workflows/00h_pnpla3_zonation_preprocessing.R"
+   ],
+   "purpose": "Import the two sci-RNA-seq alignment runs of the csb264 Pnpla3-knockout liver cohort, merge them, filter, cluster, remove doublets, annotate broad cell types, assign sex from expression, check Pnpla3 against the recorded genotype, score hepatocyte zonation with the published markers and report the hepatocyte sex contrast in the control animals.",
+   "status": "optional_external_inactive_reference",
+   "inputs": [
+    {
+     "name": "Pnpla3 alignments, workbook and annotation",
+     "paths": [
+      "/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20261127_42888/42888/alignment",
+      "/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20261127_44767/44767/alignment",
+      "<FCGL_MISC_ROOT>/pnpla3ko_sci/metadata_pnpla3ko_sci.xlsx",
+      "<FCGL_GTF_VM34>"
+     ],
+     "registry_keys": [],
+     "producer": "external",
+     "mode": "import",
+     "role": "Raw counts for both runs, the recorded sex and genotype of each animal, and the shared GTF.",
+     "availability_note": "External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT, FCGL_MISC_ROOT and FCGL_GTF_VM34 to point at copies."
+    },
+    {
+     "name": "Published zonation marker list",
+     "paths": [
+      "data/RNA/zonation/current/Zonation_Genes.csv"
+     ],
+     "registry_keys": [],
+     "producer": "curated",
+     "mode": "zonation",
+     "role": "The same published markers Figure 5A uses.",
+     "availability_note": "Shipped in Git; the script resolves it relative to the repository root, so run from there."
+    }
+   ],
+   "outputs": [
+    {
+     "name": "Pnpla3 objects, sex calls, genotype check, QC and pseudobulks",
+     "paths": [
+      "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/pnpla3_sci/{imported,filtered,clustered,doubletless,annotated,pnpla3_pseudobulks}.rds",
+      "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/pnpla3_sci/sex_assignment.csv",
+      "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/pnpla3_sci/genotype_check.csv",
+      "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/pnpla3_sci/qc_summary.csv",
+      "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/pnpla3_sci/cell_type_by_sample.csv"
+     ],
+     "registry_keys": [],
+     "mode": "import, main"
+    },
+    {
+     "name": "Hepatocyte zonation and control-only sex contrasts",
+     "paths": [
+      "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/pnpla3_sci/{pcppheps_score,pnpla3_zonation_pseudobulks_score}.rds",
+      "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/pnpla3_sci/zonation_score_marker_detection.csv",
+      "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/pnpla3_sci/zonation_score_per_nucleus.csv.gz",
+      "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/pnpla3_sci/per_mouse_zonation.csv",
+      "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/pnpla3_sci/sex_contrast_controls_hepatocytes.csv",
+      "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data/pnpla3_sci/sex_contrast_controls_by_zone.csv"
+     ],
+     "registry_keys": [],
+     "mode": "zonation"
+    }
+   ],
+   "calls": [],
+   "validation": "PNPLA3_STAGE selects import, main, zonation or all; there is no validate-only mode. The run stops if an animal is missing from both runs, if the two runs share a barcode, if Xist fails to separate the sexes tenfold or chrY threefold, if Pnpla3 is not lower in the knockout animals, or if the control contrast does not hold seven females and five males. A sex call that disagrees with the record is a warning.",
+   "overwrite": "Writes fixed filenames under the cohort directory and overwrites them in place. Override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere.",
+   "notes": [
+    "21 animals: seven female controls, nine female knockouts and five male controls. There are no male knockouts, so sex is contrasted in controls only and genotype in females only.",
+    "Each run aligned 17 of the 21 libraries; together they cover all 21. Thirteen animals have nuclei from both runs and eight from one, which is recorded per animal and not corrected for."
+   ],
+   "evidence": [
+    "scripts/workflows/00h_pnpla3_zonation_preprocessing.R"
+   ]
+  },
+  {
    "id": "01",
    "name": "Local pseudobulk preparation and QC",
    "entrypoints": [
@@ -3367,7 +3440,7 @@
      "producer": "curated",
      "mode": "xo",
      "role": "Curated TIC abundance and matched sample assignments for the XO minus XX fit. The curated BMIS tables supply the sensitivity columns.",
-     "availability_note": "Tracked: the four curated MS-DIAL tables extracted byte for byte from the two delivered archives (../misc/data/metabolomics/xx_vs_xo_20260619/README.md). The archives themselves (TIFF-heavy, 103 MB) are not needed."
+     "availability_note": "Held outside Git, in the misc folder beside the repository: the four curated MS-DIAL tables extracted byte for byte from the two delivered archives (../misc/data/metabolomics/xx_vs_xo_20260619/README.md). The archives themselves (TIFF-heavy, 103 MB) are not needed."
     },
     {
      "name": "Released FCG chromosome lipid fit",
@@ -7655,7 +7728,7 @@
      "producer": "curated",
      "mode": "all",
      "role": "Maps each lipidomics run to its well, arm and plate block.",
-     "availability_note": "Tracked."
+     "availability_note": "Held outside Git, in the misc folder beside the repository."
     },
     {
      "name": "Enzyme-knockdown lipidomics",
@@ -7666,7 +7739,7 @@
      "producer": "49",
      "mode": "all",
      "role": "758 lipids x 24 wells after ekd_merge(); log2 TIC-normalised intensities, the same matrix the tracked chain tests use.",
-     "availability_note": "Tracked."
+     "availability_note": "The data/ files ship in Git; the ../misc/ files are held outside Git, in the misc folder beside the repository."
     }
    ],
    "outputs": [
@@ -7737,7 +7810,7 @@
      "producer": "49",
      "mode": "all",
      "role": "456 features per round. Fitted here for the first time: log2 intensities, limma with one coefficient per siRNA and an additive replicate block, each siRNA against its round's own lipidomics control (luciferase on 19 March, Neg2 on 25 March).",
-     "availability_note": "Tracked."
+     "availability_note": "The data/ files ship in Git; the ../misc/ files are held outside Git, in the misc folder beside the repository."
     },
     {
      "name": "Round-1 RNA-seq counts and sample sheets",
@@ -7953,7 +8026,7 @@
      "producer": "31",
      "mode": "all",
      "role": "The lipid side of every edge, one row per mouse; log2 transformed here exactly as Workflow 04 does.",
-     "availability_note": "Tracked."
+     "availability_note": "Held outside Git, in the misc folder beside the repository."
     },
     {
      "name": "RNA sample metadata",
@@ -8115,7 +8188,7 @@
      "producer": "31",
      "mode": "all",
      "role": "The lipid side of every edge, and the ovaries lipids for the zonal reproduction.",
-     "availability_note": "Tracked."
+     "availability_note": "Held outside Git, in the misc folder beside the repository."
     },
     {
      "name": "RNA sample metadata",
@@ -8340,7 +8413,7 @@
      "producer": "31",
      "mode": "all",
      "role": "The lipid side of the gene-lipid step.",
-     "availability_note": "Tracked."
+     "availability_note": "Held outside Git, in the misc folder beside the repository."
     }
    ],
    "outputs": [
@@ -8701,7 +8774,7 @@
      "producer": "31",
      "mode": "all",
      "role": "Outcome, one row per mouse; log2 transformed in the script.",
-     "availability_note": "Tracked."
+     "availability_note": "Held outside Git, in the misc folder beside the repository."
     },
     {
      "name": "FCG RNA metadata",
@@ -8734,7 +8807,7 @@
      "producer": "49",
      "mode": "all",
      "role": "Outcome in the out-of-sample cohort, one column per mouse; the mouse identity and group are recovered from the column names and checked against the RNA metadata.",
-     "availability_note": "Tracked."
+     "availability_note": "The data/ files ship in Git; the ../misc/ files are held outside Git, in the misc folder beside the repository."
     },
     {
      "name": "GDX RNA metadata",
@@ -8856,7 +8929,7 @@
      "producer": "curated",
      "mode": "all",
      "role": "Scanned for internal-standard rows and found to carry none (1,386 rows, 0 with Metabolite name beginning 'IS:' or Ontology 'IS'). This is why the Figure 1D class-level ULM cannot be renormalised; nothing was substituted for the missing standards.",
-     "availability_note": "Tracked."
+     "availability_note": "Held outside Git, in the misc folder beside the repository."
     },
     {
      "name": "CF453 / WDSD lipidomics",
@@ -8866,7 +8939,7 @@
      "producer": "curated",
      "mode": "all",
      "role": "Figure 6 cohort: 14 internal standards (9 negative mode, 5 positive), 1,129 lipids, 28 mice. The cohort where renormalisation changes something substantive, because a total-ion-current denominator compresses the diet effect in a steatosis model.",
-     "availability_note": "Tracked."
+     "availability_note": "Held outside Git, in the misc folder beside the repository."
     },
     {
      "name": "Cyp2c38 knockout in vivo lipidomics",
@@ -8876,7 +8949,7 @@
      "producer": "curated",
      "mode": "all",
      "role": "Figure 3 cohort: 16 standards, 1,237 lipids, 32 mice. The cohort that fails the stated rule most clearly in the mode-split arm.",
-     "availability_note": "Tracked."
+     "availability_note": "Held outside Git, in the misc folder beside the repository."
     },
     {
      "name": "Gonadectomy lipidomics",
@@ -8886,7 +8959,7 @@
      "producer": "curated",
      "mode": "all",
      "role": "Vehicle arms only: 3 standards, 1,138 lipids, 22 mice. The smallest standard roster, kept because it is an in vivo sex contrast.",
-     "availability_note": "Tracked."
+     "availability_note": "Held outside Git, in the misc folder beside the repository."
     },
     {
      "name": "XX versus XO lipidomics",
@@ -8897,7 +8970,7 @@
      "producer": "curated",
      "mode": "all",
      "role": "Figure S1F cohort: 18 standards, 881 lipids, 24 mice. Carries one of the two published nulls, which holds in every arm.",
-     "availability_note": "Tracked. MS-DIAL exports with a four-line preamble before the header."
+     "availability_note": "Held outside Git, in the misc folder beside the repository. MS-DIAL exports with a four-line preamble before the header."
     },
     {
      "name": "Sorted hepatocyte lipidomics, Experiment 1",
@@ -8908,7 +8981,7 @@
      "producer": "curated",
      "mode": "all",
      "role": "Figure S15A, E-F cohort: 20 standards, 914 lipids, 20 fractions. Both sex contrasts are untouched by renormalisation.",
-     "availability_note": "Tracked."
+     "availability_note": "Held outside Git, in the misc folder beside the repository."
     },
     {
      "name": "Enzyme knockdown lipidomics, Experiment 2",
@@ -8919,7 +8992,7 @@
      "producer": "curated",
      "mode": "all",
      "role": "In vitro knockdown cohort: 14 standards, 758 lipids, 24 wells. Passes the stated rule.",
-     "availability_note": "Tracked."
+     "availability_note": "Held outside Git, in the misc folder beside the repository."
     },
     {
      "name": "Lipid treatment lipidomics, Experiment 3",
@@ -8931,7 +9004,7 @@
      "producer": "curated",
      "mode": "all",
      "role": "In vitro treatment cohort: 18 standards, 700 lipids, 28 wells. The only run that ships both a raw and a TIC-normalised export of the same injections, which is what lets the script prove the pipeline normalisation is a single per-sample scalar.",
-     "availability_note": "Tracked."
+     "availability_note": "Held outside Git, in the misc folder beside the repository."
     },
     {
      "name": "Published CF453 lipid results",
@@ -9566,7 +9639,7 @@
      "producer": "49",
      "mode": "all",
      "role": "Six female and six male 38-week-old C57BL/6J livers on standard diet, one batch; 1,492 lipids pass the QC-CV <= 30 % cut.",
-     "availability_note": "Tracked."
+     "availability_note": "The data/ files ship in Git; the ../misc/ files are held outside Git, in the misc folder beside the repository."
     },
     {
      "name": "Chronic diet cohort lipidome (CF453)",
@@ -9577,7 +9650,7 @@
      "producer": "49",
      "mode": "all",
      "role": "Seven mice per sex on each of standard and Western diet; the cohort Figure 7 is built on. 1,015 lipids pass the same cut, 812 are measured in both cohorts.",
-     "availability_note": "Tracked."
+     "availability_note": "The data/ files ship in Git; the ../misc/ files are held outside Git, in the misc folder beside the repository."
     },
     {
      "name": "Lipid name crosswalk",
@@ -9587,7 +9660,7 @@
      "producer": "50",
      "mode": "all",
      "role": "Harmonises the two cohorts' annotations and carries the retention-time status that defines the conservative subset.",
-     "availability_note": "Tracked."
+     "availability_note": "Held outside Git, in the misc folder beside the repository."
     },
     {
      "name": "FCG lipid fit",
