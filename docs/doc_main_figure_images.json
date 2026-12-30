@@ -67,17 +67,17 @@
       "width_pt": 449.7567
     },
     "5": {
-      "height_pt": 558.4,
+      "height_pt": 562.17,
       "legend": "Figure 5: Pericentral and periportal hepatocytes carry distinct gonadal sex biases",
-      "objectId": "kix.mk8e9ndjuj7m",
+      "objectId": "kix.9xsfy9869z39",
       "png": "FCGL_Fig5.png",
       "png_px": [
         2515,
-        3112
+        3133
       ],
-      "png_sha256": "500508f79278ec5d84387231efa2515b5b433512fc7051fe4c2bb6691e422483",
-      "pushed_at": "2026-12-30T22:41:49+01:00",
-      "pushed_revision": "AIABs5_N5VN1APGlfYb4YIa1cdr7ekooiq8WyTo2cFPT8DyAepIYPJsWcXWGwIXWHYP4YUI-b1Uj3a1fUpL9hNcPAcBDtVPGtpkueL1qoPof",
+      "png_sha256": "4642054bd024d8deb0da634f3c88ce425b8aee3bb6569d8f735a8293e6ff46eb",
+      "pushed_at": "2026-12-31T00:22:39+01:00",
+      "pushed_revision": "AIABs5-3mBWZTRvo60bUnLRb7_iq21mUzsSsUCEErqpjuBaMcXEHS4QCL8HpIz3boBH_CtVNKzue1shIJKWSevbU-ELoTg_470TiGULHCbGx",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/j3xx523yo0r9jm3w352wb/FCGL_Fig5.png?rlkey=orvcw94ahayjxqmc6xw80aicr&raw=1",
       "width_pt": 451.2755
