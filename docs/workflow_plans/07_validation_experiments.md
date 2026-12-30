@@ -52,7 +52,7 @@ this is deliberate rather than an inconsistency:
 **Why the 2025-03-19 lipidomics uses luciferase.** One of the two Neg2 replicates of that
 round was lost, so Neg2 was dropped from the lipidomics of that experiment and the
 luciferase siRNA, transfected alongside as a second non-targeting control, became the
-control for it. `../misc/data/metabolomics/lipidomics_20250319transfections.csv` accordingly has
+control for it. `data/metabolomics/lipidomics_20250319transfections.csv` accordingly has
 no Neg2 column at all: its conditions are `luc`, `cyp2b9`, `cyp2b13`, `cyp2c38`, `cyp2d9`.
 The RNA-seq of the same round keeps both Neg2 replicates, which is why the RNA side is
 fitted against Neg2 and only the lipid side falls back on luciferase.
@@ -114,7 +114,7 @@ previously named only the 48 h, so anyone reading it alone would get the shorter
 the 2.5 days. its actually slightly more. usually 14h overnight, and before that 3h in
 plating media."). Inputs, delivery hashes
 and the roster are described in
-[`../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md`](../../../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md).
+[`data/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md`](../../data/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md).
 
 ```sh
 Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --validate-only
@@ -210,7 +210,7 @@ experiment: primary hepatocytes treated with Cer(d18:1/16:0), Cer(d18:1/18:0),
 Cer(d18:1/22:0), Cer(d18:1/24:1(15Z)), SM(d18:0/16:0) or LPS(18:0), against vehicle, in 28
 wells as four consecutive sets of the seven conditions. The paired RNA-seq is Figure S11B
 and Table S21 (Workflow 19). Inputs, delivery hashes and the roster are described in
-[`../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md`](../../../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md).
+[`data/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md`](../../data/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md).
 
 ```sh
 Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --validate-only

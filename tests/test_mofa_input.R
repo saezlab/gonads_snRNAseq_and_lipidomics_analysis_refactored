@@ -44,7 +44,7 @@ cat("Loading data...\n")
 scaled_RNA <- load_rna_data(verbose = FALSE)
 
 # Load lipidomic data
-load("../misc/data/metabolomics/lipidomic.RData")
+lipidomic <- read.csv("data/metabolomics/lipidomic_log2_1254x48.csv.gz", row.names = 1, check.names = FALSE)
 
 cat("  RNA:", nrow(scaled_RNA), "genes x", ncol(scaled_RNA), "samples\n")
 cat("  Lipidomic:", nrow(lipidomic), "lipids x", ncol(lipidomic), "samples\n\n")

@@ -19,9 +19,12 @@ Run [Workflow 29](../../scripts/workflows/29_zonation_sex_neutral_markers.R) fro
 - `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv`:
   the Workflow 02 hepatocyte fit, Testes vs Ovaries, which decides which markers
   are sex-biased (BH FDR < 0.05).
-- `$FCGL_ROOT/fcg_sci/pcppheps_score.rds`: the scored FCG hepatocyte object
-  (280,620 nuclei, 43 mice; 2.7 GB). It is a local input and is not in the
-  repository. The workflow needs about 40 GB of memory and 20 minutes.
+- `data/cohorts/fcg/zonation_marker_counts_per_nucleus.csv.gz` and
+  `zonation_marker_ranks_per_nucleus.csv.gz`: the count of each candidate marker
+  in the 280,620 hepatocyte nuclei of the 43 mice, and its rank among all genes
+  of the nucleus. `scripts/maintenance/export_fcg_marker_nuclei.R` writes them
+  from the scored object of Workflow 00b.
+- `data/cohorts/fcg/zonation_score_per_nucleus.csv.gz`: the published score.
 
 ## Method
 
@@ -37,8 +40,7 @@ The score is rebuilt exactly as published
   and a nucleus is pericentral when its score is above 0.
 
 The rebuilt published score is checked against the stored per-nucleus score
-and must match exactly. All marker sets are scored in one UCell call, so the
-ranks are shared. Per mouse, the pericentral fraction is computed with all
+and must match exactly. All marker sets are scored from the same stored ranks. Per mouse, the pericentral fraction is computed with all
 hepatocyte nuclei as the denominator (Figure 5A) and with assigned nuclei as the
 denominator (Table S22), and the groups are compared with a two-sided Wilcoxon
 test (21 ovary-bearing, 22 testis-bearing mice).

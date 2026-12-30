@@ -75,6 +75,10 @@
       "to": "miscellaneous/older_inputs/two_marker_zonation/RNA/meta_data_df_zonation.csv"
     },
     {
+      "from": "data/metabolomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv",
+      "to": "data/metabolomics/cf453_liver_diet_20260617_merged.csv"
+    },
+    {
       "from": "data/RNA/legacy",
       "to": "miscellaneous/older_inputs/legacy_rna"
     },

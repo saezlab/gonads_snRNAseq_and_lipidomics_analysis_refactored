@@ -131,7 +131,7 @@ xo_lipid_panel <- function(table, tic) {
 
 xo_cohort_panels <- function(input, panels, overrides = character()) {
   # Default input: the curated TIC and BMIS tables extracted from the two
-  # MS-DIAL archives (data/metabolomics/xx_vs_xo_20260619; provenance in ../misc/data/metabolomics/xx_vs_xo_20260619/README.md).
+  # MS-DIAL archives (data/metabolomics/xx_vs_xo_20260619; provenance in data/metabolomics/xx_vs_xo_20260619/README.md).
   if (identical(input, ".")) input <- "data/metabolomics/xx_vs_xo_20260619"
   files <- c("xo-neg" = "raw/neg", "xo-pos" = "raw/pos")
   paths <- c(cohort_paths(input, files, overrides),

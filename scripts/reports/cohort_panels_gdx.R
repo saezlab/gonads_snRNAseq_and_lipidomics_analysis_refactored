@@ -210,7 +210,8 @@ gdx_cohort_panels <- function(input, panels, overrides = character()) {
   roster_file <- "gdx_hormone_roster_44mice_pump_status.csv"
   if (!file.exists(file.path(input, roster_file))) roster_file <- "sci_metadata.xlsx"
   needed <- c(metadata = roster_file)
-  if ("S5C" %in% panels) needed <- c(needed, rna = "gdx_pseudobulks_8group.rds")
+  if (!"rna" %in% names(overrides)) overrides[["rna"]] <- "data/RNA/cell_type_counts/gdx_hormone_cell_types/counts.csv"
+  if (!"S5C" %in% panels) overrides <- overrides[names(overrides) != "rna"]
   path <- cohort_paths(input, needed, overrides)
   wf49 <- file.path("data/metabolomics", paste0(GDX_EXPERIMENT, "_merged.csv"))
   provenance <- analysis_provenance(c(path, if ("S5D" %in% panels) c(workflow49 = wf49)))

@@ -18,7 +18,7 @@
 # against each other, which would correlate their errors through the shared group.
 # The delivery's label is "KO"; the mice are heterozygous knockouts of the allele
 # B6N.129S6-Pnpla3tm1Eek/J, JAX 020621. Age and diet are not
-# recorded in the delivery (../misc/data/metabolomics/pnpla3ko_liver_20250424/README.md).
+# recorded in the delivery (data/metabolomics/pnpla3ko_liver_20250424/README.md).
 #
 # Cleaning follows the other hepatocyte lipidomics exactly: scripts/core/
 # validation_enzyme_kd.R::ekd_merge reads the deduplicated Workflow 49 table (modes merged,

@@ -41,11 +41,10 @@
 # same design to the same counts; the two agree to r = 0.998 gene by gene, and only the null needs
 # re-fitting 5,000 times.
 #
-# Inputs, all tracked except the FCG pseudobulk object, which is too large to track and lives in
-# misc/data beside the objects the other figure scripts read:
+# Inputs, all tracked:
 #   results/current/03_.../supplementary_tables/TableS21_csb335_...csv   CSB335 limma vs vehicle
 #   results/current/02_.../pseudobulk/ttop_full_long.csv                 FCG hepatocyte sex effect
-#   ../misc/data/fcg_sci/fcg_pseudobulks.rds                             43 FCG mice, per mouse
+#   data/RNA/cell_type_counts/fcg_cell_types/                            43 FCG mice, per mouse
 #   data/RNA/primary_hepatocytes/salmon/salmon.merged...csb335.tsv        CSB335 counts, 28 wells
 #   data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv
 #
@@ -57,6 +56,7 @@ source("scripts/config/analysis_release.R")
 source("scripts/config/plotting_themes.R")
 source("scripts/reports/manuscript_panel_io.R")
 source("scripts/reports/saved_panels_common.R")
+source("scripts/core/cell_type_counts.R")
 suppressPackageStartupMessages({
   library(ggplot2); library(patchwork); library(limma); library(edgeR)
 })
@@ -71,7 +71,7 @@ C22K_FCG <- file.path("results/current/02_gonadal_sex_and_hepatocyte_gene_expres
   "pseudobulk/ttop_full_long.csv")
 C22K_COUNTS <- "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv"
 C22K_SAMPLES <- "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv"
-C22K_PSEUDOBULK <- "../misc/data/fcg_sci/fcg_pseudobulks.rds"
+C22K_PSEUDOBULK <- "data/RNA/cell_type_counts/fcg_cell_types/counts.csv"
 
 ## ---- the two saved fits, joined gene by gene --------------------------------
 
@@ -106,13 +106,11 @@ c22k_examples <- function(effects, n = C22K_N_PER_SIDE) {
 
 ## ---- the drawn replicates ---------------------------------------------------
 
-# One row per hepatocyte pseudobulk of the named genes. The object is read once.
+# One row per hepatocyte pseudobulk of the named genes. The counts are read once.
 c22k_fcg_cpm <- function(genes) {
-  stopifnot("Missing cohort object" = file.exists(C22K_PSEUDOBULK))
-  object <- readRDS(C22K_PSEUDOBULK)
-  meta <- object@meta.data[object@meta.data$cell_type == "Hepatocytes", , drop = FALSE]
-  counts <- as.matrix(SeuratObject::LayerData(object, assay = "RNA", layer = "counts"))[,
-    rownames(meta), drop = FALSE]
+  object <- ctc_counts_and_metadata(C22K_PSEUDOBULK)
+  meta <- object$metadata[object$metadata$cell_type == "Hepatocytes", , drop = FALSE]
+  counts <- object$counts[, rownames(meta), drop = FALSE]
   rm(object)
   stopifnot("A drawn gene is missing from the FCG pseudobulks" = all(genes %in% rownames(counts)),
     all(colSums(counts) > 0))

@@ -207,47 +207,32 @@ fcg_score_panel <- function(d) {
   msp_panel(plot, list(bins = bins, counts = counts), 85, 82)
 }
 
-fcg_reduced_marker_scores <- function(d, markers, counts, batch_size = 4000L) {
-  columns <- match(d$cell, colnames(counts))
+fcg_reduced_marker_scores <- function(d, markers, nuclei) {
+  counts <- nuclei$counts
   candidate_genes <- names(markers$detection)
-  stopifnot(!anyNA(columns), all(candidate_genes %in% rownames(counts)))
+  stopifnot(identical(colnames(counts), d$cell), all(candidate_genes %in% rownames(counts)))
   reduced <- Map(setdiff, markers$retained, as.list(markers$top))
   signatures <- stats::setNames(reduced, c("PC", "PP"))
-  batches <- split(seq_along(columns), (seq_along(columns) - 1L) %/% batch_size)
-  layer_features <- numeric(nrow(d))
-  for (rows in batches) {
-    layer_features[rows] <- Matrix::colSums(counts[, columns[rows], drop = FALSE] > 0)
-  }
-  layer_median <- stats::median(layer_features)
+  layer_median <- stats::median(nuclei$genes_detected)
   max_rank <- max(1000L, round(layer_median))
-  message("FCG UCell maxRank from the provided count layer: ", max_rank, ".")
-  detection_totals <- numeric(length(candidate_genes))
-  scores <- matrix(NA_real_, nrow(d), 2L, dimnames = list(NULL, c("PC_UCell", "PP_UCell")))
-  scorable <- logical(nrow(d))
-  for (rows in batches) {
-    batch <- counts[, columns[rows], drop = FALSE]
-    detected <- batch[candidate_genes, , drop = FALSE] > 0
-    detection_totals <- detection_totals + as.numeric(Matrix::rowSums(detected))
-    stopifnot(all(d$n_pc_detected[rows] == Matrix::colSums(detected[markers$retained$Pericentral, , drop = FALSE])),
-      all(d$n_pp_detected[rows] == Matrix::colSums(detected[markers$retained$Periportal, , drop = FALSE])))
-    score <- UCell::ScoreSignatures_UCell(batch, features = signatures, maxRank = max_rank,
-      name = "_UCell", BPPARAM = BiocParallel::SerialParam())
-    stopifnot(setequal(rownames(score), d$cell[rows]))
-    scores[rows, ] <- as.matrix(score[d$cell[rows], colnames(scores), drop = FALSE])
-    scorable[rows] <- Matrix::colSums(detected[reduced$Pericentral, , drop = FALSE]) > 0 &
-      Matrix::colSums(detected[reduced$Periportal, , drop = FALSE]) > 0
-  }
-  stopifnot(isTRUE(all.equal(detection_totals / nrow(d), unname(markers$detection), tolerance = 1e-10)))
+  message("FCG UCell maxRank from the count layer: ", max_rank, ".")
+  detected <- counts[candidate_genes, , drop = FALSE] > 0
+  n_detected <- function(genes) Matrix::colSums(detected[genes, , drop = FALSE])
+  stopifnot(all(d$n_pc_detected == n_detected(markers$retained$Pericentral)),
+    all(d$n_pp_detected == n_detected(markers$retained$Periportal)),
+    isTRUE(all.equal(unname(Matrix::rowMeans(detected)), unname(markers$detection), tolerance = 1e-10)))
+  scores <- fmn_score(nuclei$ranks, signatures)
+  scorable <- n_detected(reduced$Pericentral) > 0 & n_detected(reduced$Periportal) > 0
   # Rank each nucleus independently, then standardise over the complete cohort.
   result <- as.numeric(scale(scores[, "PC_UCell"]) - scale(scores[, "PP_UCell"]))
   result[!scorable] <- NA_real_
-  list(score = result, audit = data.frame(n_nuclei = nrow(d), genes_in_count_layer = nrow(counts),
+  list(score = result, audit = data.frame(n_nuclei = nrow(d), genes_in_count_layer = FMN_GENES_IN_LAYER,
     median_detected_genes_count_layer = layer_median, median_nFeature_RNA_metadata = stats::median(d$nFeature_RNA),
     ucell_max_rank = max_rank))
 }
 
-fcg_variant_counts <- function(d, markers, counts) {
-  reduced <- fcg_reduced_marker_scores(d, markers, counts)
+fcg_variant_counts <- function(d, markers, nuclei) {
+  reduced <- fcg_reduced_marker_scores(d, markers, nuclei)
   cut <- function(score, value = 0) ifelse(score > value, "Pericentral", "Periportal")
   band <- function(score, value) cut(ifelse(abs(score) > value, score, NA))
   deep_mouse <- as.logical(stats::ave(d$nCount_RNA, d$sample_name, FUN = function(x) x >= stats::quantile(x, .75)))
@@ -335,7 +320,9 @@ fcg_marker_panel <- function(d, candidates, expression) {
 
 fcg_cohort_panels <- function(input, panels, overrides = character()) {
   needed <- c(scores = "zonation_score_per_nucleus.csv.gz", markers = "zonation_score_marker_detection.csv")
-  if (any(panels %in% c("S13A", "S14A"))) needed <- c(needed, object = "pcppheps_score.rds")
+  if (any(panels %in% c("S13A", "S14A"))) {
+    needed <- c(needed, marker_counts = basename(FMN_COUNTS), marker_ranks = basename(FMN_RANKS))
+  }
   path <- cohort_paths(input, needed, overrides)
   reference <- file.path(dirname(analysis_path("current_fcg_zonation_transport", mustWork = TRUE)), "metadata_part001.csv")
   candidates <- "data/RNA/zonation/current/Zonation_Genes.csv"
@@ -356,27 +343,17 @@ fcg_cohort_panels <- function(input, panels, overrides = character()) {
       "Workflow 05 analyses the adjacent frozen paired zonal pseudobulks."), provenance = provenance)
   if ("5A" %in% panels) out$panels[["5A"]] <- fcg_composition_panel(nuclei)
   if ("S13B" %in% panels) out$panels[["S13B"]] <- fcg_score_panel(nuclei)
-  if ("object" %in% names(path)) {
-    message("Loading the scored FCG hepatocyte object.")
-    object <- readRDS(path[["object"]])
-    md <- object[[]][nuclei$cell, , drop = FALSE]
-    stopifnot(all(nuclei$cell %in% colnames(object)),
-      identical(as.character(md$zonation_type_score), nuclei$zonation_type_score),
-      all(md$nCount_RNA == nuclei$nCount_RNA), all(md$nFeature_RNA == nuclei$nFeature_RNA))
+  if ("marker_counts" %in% names(path)) {
+    marker_nuclei <- fmn_read(input, cells = nuclei$cell)
     if ("S13A" %in% panels) {
       genes <- cohort_csv(candidates)
-      layers <- object[["RNA"]]
-      expression <- SeuratObject::LayerData(layers, layer = "data",
-        features = intersect(genes[["Gene name"]], rownames(layers)))
+      expression <- marker_nuclei$counts
+      expression@x <- log1p(expression@x / rep(marker_nuclei$umis, diff(expression@p)) * 1e4)
       out$panels[["S13A"]] <- fcg_marker_panel(nuclei, genes, expression)
-      rm(layers, expression)
     }
     if ("S14A" %in% panels) {
-      raw <- SeuratObject::LayerData(object[["RNA"]], layer = "counts")
-      rm(object)
-      invisible(gc())
       message("Re-scoring FCG nuclei without the top marker from each pole.")
-      variants <- fcg_variant_counts(nuclei, markers, raw)
+      variants <- fcg_variant_counts(nuclei, markers, marker_nuclei)
       panel <- fcg_variants_panel(variants$per_mouse)
       out$panels[["S14A"]] <- panel$panel
       out$tables[["TableS22_zonation_assignment_robustness_per_mouse"]] <- variants$per_mouse

@@ -153,7 +153,7 @@ DATASETS <- list(
 
   validation_expt2 = list(
     lipid = list(
-      file = "../misc/data/metabolomics/lipidomics_expt2.csv",  # not remapped 22 Dec: sx42 wells, no Workflow 49 table
+      file = "data/metabolomics/lipidomics_expt2.csv",  # not remapped 22 Dec: sx42 wells, no Workflow 49 table
       log_transform = TRUE,
       clean_names = TRUE
     ),

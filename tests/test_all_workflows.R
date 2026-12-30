@@ -47,8 +47,7 @@ test_file_exists <- function(filepath, description = NULL) {
 
   if (file.exists(filepath)) {
     test_that(paste("File not empty:", desc), {
-      expect_gt(file.size(filepath), 0,
-                info = paste("File is empty:", filepath))
+      expect_gt(file.size(filepath), 0, label = paste("File is empty:", filepath))
     })
   }
 }
@@ -71,14 +70,13 @@ test_rdata_contents <- function(filepath, expected_objects, description = NULL) 
 #' Check that a differential expression result has expected structure
 check_de_result_structure <- function(ttop_df, min_genes = 100) {
   # Check required columns
-  required_cols <- c("gene", "logFC", "AveExpr", "t", "P.Value", "adj.P.Val")
+  required_cols <- c("ID", "logFC", "AveExpr", "t", "P.Value", "adj.P.Val")
   expect_true(all(required_cols %in% names(ttop_df)),
               info = paste("Missing required columns:",
                           paste(setdiff(required_cols, names(ttop_df)), collapse = ", ")))
 
   # Check minimum number of genes
-  expect_gte(nrow(ttop_df), min_genes,
-             info = paste("Too few genes:", nrow(ttop_df)))
+  expect_gte(nrow(ttop_df), min_genes, label = paste("Too few genes:", nrow(ttop_df)))
 
   # Check no NAs in critical columns
   expect_false(any(is.na(ttop_df$logFC)),
@@ -161,7 +159,7 @@ if (RUN_FULL_WORKFLOWS) {
 
 # Check expected output files
 cat("\nChecking expected output files...\n")
-test_file_exists("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/data_summary.txt", "Data summary report")
+test_file_exists("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/data_quality_report.txt", "Data summary report")
 
 # ==============================================================================
 # Test 2: Pseudobulk RNA-seq Analysis
@@ -219,10 +217,8 @@ if (RUN_FULL_WORKFLOWS) {
 
       # Should have ~4,000 DEGs at FDR <= 0.05
       n_sig <- sum(hepa_gonad$adj.P.Val <= 0.05)
-      expect_gte(n_sig, 3000,
-                 info = paste("Expected ~4,000 gonad-dependent genes, found:", n_sig))
-      expect_lte(n_sig, 5000,
-                 info = paste("Too many DEGs (expected ~4,000), found:", n_sig))
+      expect_gte(n_sig, 3000, label = paste("Expected ~4,000 gonad-dependent genes, found:", n_sig))
+      expect_lte(n_sig, 5000, label = paste("Too many DEGs (expected ~4,000), found:", n_sig))
     })
 
     # Check PCA plots generated
@@ -261,8 +257,8 @@ if (RUN_FULL_WORKFLOWS) {
 
     result <- run_differential_analysis(
       data = hepa_data$data,
-      targets = hepa_data$targets,
-      group_variable = "gonadal_type",
+      targets = data.frame(sample = hepa_data$targets$sample,
+                           condition = hepa_data$targets$gonadal_type),
       comparisons = comparisons,
       verbose = FALSE
     )
@@ -273,8 +269,7 @@ if (RUN_FULL_WORKFLOWS) {
 
     # Check for expected number of DEGs
     n_sig <- sum(ttop$adj.P.Val <= 0.05)
-    expect_gte(n_sig, 3000,
-               info = paste("Expected ~4,000 gonad-dependent genes, found:", n_sig))
+    expect_gte(n_sig, 3000, label = paste("Expected ~4,000 gonad-dependent genes, found:", n_sig))
   })
 }
 
@@ -315,16 +310,13 @@ if (RUN_FULL_WORKFLOWS) {
 
       # Should have 733 significant lipids at FDR <= 0.05 (53.9% of 1,386)
       n_sig <- sum(gonad_results$adj.P.Val <= 0.05)
-      expect_gte(n_sig, 650,
-                 info = paste("Expected ~733 gonad-dependent lipids, found:", n_sig))
-      expect_lte(n_sig, 850,
-                 info = paste("Too many significant lipids, found:", n_sig))
+      expect_gte(n_sig, 650, label = paste("Expected ~733 gonad-dependent lipids, found:", n_sig))
+      expect_lte(n_sig, 850, label = paste("Too many significant lipids, found:", n_sig))
 
       # Check allosome_type results (should be minimal)
       allosome_results <- ttop_full_list$allosome_type
       n_sig_chromo <- sum(allosome_results$adj.P.Val <= 0.05)
-      expect_lte(n_sig_chromo, 50,
-                 info = paste("Expected ~0 chromosome-dependent lipids, found:", n_sig_chromo))
+      expect_lte(n_sig_chromo, 50, label = paste("Expected ~0 chromosome-dependent lipids, found:", n_sig_chromo))
     })
   }
 } else {
@@ -406,7 +398,7 @@ if (RUN_FULL_WORKFLOWS) {
     # Check structural analysis outputs
     test_file_exists("results/multi-omic/structural_model/hepatocyte_cor_mat_RNA_lip.csv",
                     "Gene-lipid correlation matrix")
-    test_file_exists("results/multi-omic/structural_model/lipids_with_structure.csv",
+    test_file_exists("results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv",
                     "Lipid structural features")
   }
 } else {
@@ -422,18 +414,8 @@ cat(paste(rep("=", 80), collapse = ""), "\n")
 cat("TEST SUMMARY\n")
 cat(paste(rep("=", 80), collapse = ""), "\n\n")
 
-test_results <- test_results()
-cat("Total tests:", test_results$n_tests, "\n")
-cat("Passed:", test_results$n_pass, "\n")
-cat("Failed:", test_results$n_fail, "\n")
-cat("Warnings:", test_results$n_warn, "\n")
-cat("Skipped:", test_results$n_skip, "\n")
-
-if (test_results$n_fail > 0) {
-  cat("\n❌ TESTS FAILED - Please review errors above\n")
-} else {
-  cat("\n✓ ALL TESTS PASSED\n")
-}
+# Outside a test runner test_that() stops the script at the first failure, so this line is reached only on success.
+cat("\n✓ ALL TESTS PASSED\n")
 
 # Cleanup if requested
 if (CLEANUP_AFTER_TESTS && RUN_FULL_WORKFLOWS) {

@@ -551,7 +551,7 @@ human_zone_composition <- function(cells, roster) {
 
 human_cohort_panels <- function(input, panels, overrides = character()) {
   need_model <- any(panels != "S6G")
-  needed <- if (need_model) c(pseudobulk = "human_rahman_zone_pseudobulk.rds",
+  needed <- if (need_model) c(pseudobulk = "zone_pseudobulk/counts.csv",
     orthologs = "human_rahman_orthologs_resolved.csv") else character()
   if ("S6G" %in% panels) needed <- c(needed, cells = "human_rahman_cells.csv.gz")
   donor_export <- "human_rahman_fitted_donors.csv"
@@ -577,7 +577,8 @@ human_cohort_panels <- function(input, panels, overrides = character()) {
     out$panels[["S6G"]] <- human_zone_composition(cells, roster)
   }
   if (need_model) {
-    input <- readRDS(paths[["pseudobulk"]])
+    input <- ctc_counts_and_metadata(paths[["pseudobulk"]])
+    input$meta <- data.frame(group = input$metadata$profile_id, input$metadata[names(input$metadata) != "profile_id"])
     if (check_handoff) human_check_handoff_counts(roster, input$meta)
     orth <- human_reciprocal_pairs(cohort_csv(paths[["orthologs"]]))
     fits <- stats::setNames(lapply(names(human_age_runs), function(run) human_donor_fit(input, roster, run)), names(human_age_runs))

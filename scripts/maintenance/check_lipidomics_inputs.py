@@ -13,9 +13,8 @@ Checks, per experiment:
              co-elution rule (same formula, same mode within 0.05 min, or across
              modes within 0.05 min of the local offset); no X / X/0:0 pair co-elutes
   sanity     no missing, negative or non-numeric value; avg_qc finite and > 0
-Only the ledger of the sorted hepatocytes is committed. Workflow 49 writes all of them;
---ledgers=DIRECTORY points at its output, and the ledger and duplicates checks then cover
-every experiment. Without a ledger they are skipped and the duplicate column reads "-".
+The Workflow 49 ledger of every experiment is beside its tables; --ledgers=DIRECTORY checks
+the output of a new Workflow 49 run instead.
 Exit status 1 if anything fails.  Run from the repository root.
 """
 import csv, hashlib, math, os, sys
@@ -42,13 +41,8 @@ def sha(p):
     return h.hexdigest()
 
 
-# The manifest names two files per experiment: `output`, the deduplicated table committed here,
-# and `source`, the facility export it came from. The exports live outside the repository and are
-# not shipped, so in a clone they are absent by design and their absence is not a fault -- it was
-# reported as one until 22 Dec 2026, which made a correct clone fail this check. A missing export
-# is counted and named; a present one is still hashed, because that is the stronger check when it
-# can be made. --require-sources demands them all, as verify_repository_organization.py's
-# --require-full-archive demands its historical payloads.
+# The manifest names two files per experiment and mode: `source`, the facility export, and `output`,
+# the table built from it. Both are committed. --require-sources is kept for older commands.
 REQUIRE_SOURCES = "--require-sources" in sys.argv
 LEDGERS = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--ledgers=")), None)
 absent_sources = []

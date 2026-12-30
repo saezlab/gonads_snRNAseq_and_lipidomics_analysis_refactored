@@ -1,16 +1,17 @@
+source("scripts/core/cell_type_counts.R", local = TRUE)
 # Hepatocyte inputs and shared limma-voom models for the follow-up panels.
 followup_hepatocyte_counts <- function(path) {
-  object <- readRDS(path)
-  meta <- object[[]]
+  object <- ctc_counts_and_metadata(path)
+  meta <- object$metadata
   stopifnot(all(c("sample_name", "cell_type") %in% names(meta)), !anyNA(meta$cell_type))
   meta <- meta[meta$cell_type == "Hepatocytes", , drop = FALSE]
-  counts <- SeuratObject::LayerData(object[["RNA"]], layer = "counts")
+  counts <- object$counts
   stopifnot(nrow(meta) > 0L, !anyDuplicated(meta$sample_name), !anyNA(meta$sample_name),
     all(rownames(meta) %in% colnames(counts)), !anyDuplicated(rownames(counts)))
-  counts <- as.matrix(counts[, rownames(meta), drop = FALSE])
+  counts <- counts[, rownames(meta), drop = FALSE]
   stopifnot(identical(colnames(counts), rownames(meta)), all(is.finite(counts) & counts >= 0 & counts == floor(counts)),
     all(colSums(counts) > 0))
-  message(basename(path), ": ", nrow(counts), " features × ", ncol(counts), " hepatocyte samples (",
+  message(basename(if (basename(path) == "counts.csv") dirname(path) else path), ": ", nrow(counts), " features × ", ncol(counts), " hepatocyte samples (",
     paste(utils::head(meta$sample_name, 4L), collapse = ", "), ", …)")
   list(counts = counts, metadata = meta)
 }

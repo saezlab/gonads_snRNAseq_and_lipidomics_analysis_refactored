@@ -25,7 +25,7 @@ wp1_run <- function(args = commandArgs(trailingOnly = TRUE)) {
   # 22 Dec 2026 (task 28/30, option 1): the deduplicated Workflow 49 table (modes merged, one row
   # per compound, highest-QC ion; standards, labelled features and non-lipids removed), named
   # through the Workflow 50 crosswalk, replaces the facility merge
-  # ../misc/data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv. QC CV comes from Workflow 49; Fill % is
+  # data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv. QC CV comes from Workflow 49; Fill % is
   # carried over from the curated export of the ion the row was taken from.
   ko_exp <- "cyp2c38ko_liver_20260609"
   input <- file.path("data/metabolomics", paste0(ko_exp, "_merged.csv"))
@@ -354,8 +354,9 @@ wp1_ulm_run <- function(args = commandArgs(trailingOnly = TRUE),
   primary <- wp1_fit(y, meta)
   replay_difference <- NA_real_
   if (is.null(intake)) {
-    saved_fit <- readRDS(file.path(previous, "limma_fits.rds"))$primary$fit
-    replay_difference <- max(abs(primary$fit$t - saved_fit$t))
+    saved_t <- utils::read.csv(file.path(previous, "t_statistic_matrix.csv"), check.names = FALSE)
+    stopifnot(identical(saved_t$feature_id, rownames(primary$fit$t)), all(colnames(primary$fit$t) %in% names(saved_t)))
+    replay_difference <- max(abs(primary$fit$t - as.matrix(saved_t[colnames(primary$fit$t)])))
     stopifnot(replay_difference < 1e-10)
   }
   stopifnot(all(is.finite(primary$fit$t)))
@@ -507,7 +508,7 @@ wp1_ulm_run <- function(args = commandArgs(trailingOnly = TRUE),
                      nominal_ULM = "OLS-with-intercept slope t; nominal p treats lipid residual observations as independent",
                      scope = "No signed correlation score, confidence intervals or FDR in follow-up concordance reporting; previous outputs retained")
   jsonlite::write_json(provenance, file.path(out, "provenance.json"), auto_unbox = TRUE, pretty = TRUE)
-  inputs <- c(file.path(previous, c("log2_analysis_matrix.csv", "sample_manifest.csv", "feature_annotation_and_QC_ledger.csv", "limma_fits.rds", "combined_bootstrap_draws.csv", "permutation_draws.csv")),
+  inputs <- c(file.path(previous, c("log2_analysis_matrix.csv", "sample_manifest.csv", "feature_annotation_and_QC_ledger.csv", "t_statistic_matrix.csv", "combined_bootstrap_draws.csv", "permutation_draws.csv")),
               "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv", paste0("data/RNA/scaled_RNA_", 1:3, ".csv"), "data/RNA/meta_data_df.csv", "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/PCA_sample_coord_RNA_HEPA.csv",
               "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv", "scripts/workflows/11_cyp2c38_in_vivo_validation.R", "scripts/core/wp1_workflow.R",
               file.path("scripts/core", c("cyp2c38_reference.R", "cyp2c38_models.R", "cyp2c38_sex_networks.R", "cyp2c38_ulm_bootstrap.R", "cyp2c38_ulm_calibration.R", "cyp2c38_ulm_presentation.R")))

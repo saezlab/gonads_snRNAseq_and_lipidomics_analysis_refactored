@@ -21,7 +21,15 @@ if(any(args!="--with-historical"))stop("Use optional --with-historical for resto
 roots<-analysis_current("cf453_models")
 if("--with-historical"%in%args)roots<-c(roots,analysis_path("historical_cf453_models"))
 for(root in roots){
-  a<-readRDS(file.path(root,"models.rds"));p<-utils::read.csv(file.path(root,"provenance_sha256.csv"))
+  p<-utils::read.csv(file.path(root,"provenance_sha256.csv"))
+  # Every data file the models were fitted on is committed and must still carry its recorded hash.
+  d<-p[startsWith(p$path,"data/"),]
+  stopifnot(nrow(d)>0L,!anyDuplicated(p$path),all(analysis_verify_inputs(d$path,d$sha256)$verified))
+  # The fitted object itself is not distributed; Workflow 14 --models-only writes it.
+  if(!file.exists(file.path(root,"models.rds"))){
+    cat("Verified the recorded inputs; no local models.rds to link:",root,"\n");next
+  }
+  a<-readRDS(file.path(root,"models.rds"))
   # models.rds keeps the absolute paths of the checkout that fitted it: relocate before matching.
   recorded<-unname(a$input_paths);key<-function(x)analysis_portable_path(analysis_resolve_recorded_path(x))
   expected<-p$sha256[match(key(recorded),key(p$path))]

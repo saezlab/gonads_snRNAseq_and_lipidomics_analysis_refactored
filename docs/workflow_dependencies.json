@@ -166,7 +166,7 @@
    "overwrite": "The zonation script writes fixed filenames under the cohort directory and overwrites them in place; override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere. The nucleus exporter writes only to a new --output directory, through a staging directory beside it.",
    "notes": [
     "Producer of all three 1_fcg_zonation handoff files that Workflow 19 --cohort=fcg reads (4A, S13B, S13A, S14A, Table S22).",
-    "fcg_pseudobulks.rds is the original local count object Workflow 19 reads for S4C/S4D; it is not shipped.",
+    "Its counts are committed as data/RNA/cell_type_counts/fcg_cell_types, which Workflow 19 reads for S4C/S4D.",
     "Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended.",
     "00b_fcg_nucleus_exports.R (added 2026-12-09) supplies Workflow 19 --cohort=atlas (S3A–E, S3F, S3G, S3H). It exports all 466,412 nuclei, XYT-WT included; Workflow 19 selects the 43 FCG mice. The S3G markers are computed on the 43 FCG mice only; they select the same 25 genes as the executed all-nuclei table, with three stellate-cell markers in a different order. Its 9 December 2026 run is hashed in docs/provenance/fcg_nucleus_exports_20261209.csv and stays local."
    ],
@@ -238,7 +238,7 @@
    "overwrite": "Writes fixed filenames under the cohort directory and overwrites them in place. Override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere.",
    "notes": [
     "Of the 2_gdx_hormone_replacement handoff it produces only gdx_pseudobulks_8group.rds and mice_used_38.csv (written as hormone_arms/mice_used.csv). The roster, workbook and lipid files come from elsewhere.",
-    "gdx_pseudobulks.rds is the original local count object Workflow 19 reads for S4C/S4D; it is not shipped.",
+    "Its counts are committed as data/RNA/cell_type_counts/gdx_cell_types, which Workflow 19 reads for S4C/S4D.",
     "Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended."
    ],
    "evidence": [
@@ -3117,16 +3117,17 @@
      "availability_note": "Repository manifest for the 4 December handoff. The original payloads are stored alongside the repository."
     },
     {
-     "name": "FCG scored nuclei, marker filter ledger and scored Seurat object",
+     "name": "FCG scored nuclei, marker filter ledger and marker counts and ranks",
      "paths": [
-      "<fcg-handoff>/zonation_score_per_nucleus.csv.gz",
-      "<fcg-handoff>/zonation_score_marker_detection.csv",
-      "<fcg-handoff>/pcppheps_score.rds"
+      "data/cohorts/fcg/zonation_score_per_nucleus.csv.gz",
+      "data/cohorts/fcg/zonation_score_marker_detection.csv",
+      "data/cohorts/fcg/zonation_marker_counts_per_nucleus.csv.gz",
+      "data/cohorts/fcg/zonation_marker_ranks_per_nucleus.csv.gz"
      ],
-     "producer": "external",
+     "producer": "00b",
      "mode": "fcg",
-     "role": "4A and S13B use nucleus scores and the executed marker ledger. S13A and S14A use the object for expression and the UCell rerun.",
-     "availability_note": "Supplied in 1_fcg_zonation. The 2.5 GiB local object is required for the last two panels."
+     "role": "5A and S13B use nucleus scores and the executed marker ledger. S13A and S14A use the marker counts and within-nucleus ranks.",
+     "availability_note": "Tracked; the marker tables are written by scripts/maintenance/export_fcg_marker_nuclei.R."
     },
     {
      "name": "Approved FCG zonal roster and published marker candidates",
@@ -3142,7 +3143,7 @@
      "name": "GDX hormone-arm metadata, RNA counts and merged lipids",
      "paths": [
       "<gdx-handoff>/gdx_hormone_roster_44mice_pump_status.csv",
-      "<gdx-handoff>/gdx_pseudobulks_8group.rds",
+      "data/RNA/cell_type_counts/gdx_hormone_cell_types/counts.csv",
       "<gdx-handoff>/lipidomics_gdxhr_merged_38mice.csv"
      ],
      "producer": "external",
@@ -3195,25 +3196,25 @@
      "role": "Group roster and lipid normalization metrics for S18A."
     },
     {
-     "name": "Adult FCG and vehicle GDX whole-cell count objects",
+     "name": "Adult FCG and vehicle GDX whole-cell counts",
      "paths": [
-      "data/RNA/fcg_pseudobulks.rds",
-      "data/RNA/gdx_pseudobulks.rds"
+      "data/RNA/cell_type_counts/fcg_cell_types/counts.csv",
+      "data/RNA/cell_type_counts/gdx_cell_types/counts.csv"
      ],
      "producer": "external",
      "mode": "p14 and assays S4C/S4D",
      "role": "Receptor CPM and shared count-based FCG gonad and male GDX contrasts for S4D and the adult-reference reversal calculation.",
-     "availability_note": "Original local count objects. Relative to this entry's defaults, supply byte-matched originals using --fcg and --gdx."
+     "availability_note": "Tracked defaults of --fcg and --gdx."
     },
     {
      "name": "Pre-pubertal hepatocyte count transport",
      "paths": [
-      "<p14-handoff>/p14_pseudobulks.rds"
+      "data/RNA/cell_type_counts/p14_cell_types/counts.csv"
      ],
-     "producer": "external",
+     "producer": "00f",
      "mode": "p14",
      "role": "Six P14 mice, with three per sex, used for S5A–B and Table S9.",
-     "availability_note": "Supplied in 4_p14 from James's AggregateExpression run."
+     "availability_note": "Tracked default of --p14."
     },
     {
      "name": "Human public metadata and provenance",
@@ -3229,15 +3230,15 @@
     {
      "name": "Human processed donor-zone counts, resolved orthology, nucleus scores and fitted roster",
      "paths": [
-      "<human-handoff>/human_rahman_zone_pseudobulk.rds",
-      "<human-handoff>/human_rahman_orthologs_resolved.csv",
-      "<human-handoff>/human_rahman_cells.csv.gz",
-      "<human-handoff>/human_rahman_fitted_donors.csv"
+      "data/external/GSE210077/zone_pseudobulk/counts.csv",
+      "data/external/GSE210077/human_rahman_orthologs_resolved.csv",
+      "data/external/GSE210077/human_rahman_cells.csv.gz",
+      "data/external/GSE210077/human_rahman_fitted_donors.csv"
      ],
-     "producer": "external",
+     "producer": "00e",
      "mode": "human",
      "role": "GSE210077 hepatocyte counts by donor and zone, orthologue matching, S6G nucleus assignments and the 36-to-35 donor reconciliation.",
-     "availability_note": "Supplied in 5_human_snrnaseq. The workflow compares its calculated donor membership with the fitted roster when available."
+     "availability_note": "Tracked. The workflow compares its calculated donor membership with the fitted roster."
     },
     {
      "name": "Whole-hepatocyte mouse effects",
@@ -3453,7 +3454,7 @@
      "producer": "curated",
      "mode": "xo",
      "role": "Curated TIC abundance and matched sample assignments for the XO minus XX fit. The curated BMIS tables supply the sensitivity columns.",
-     "availability_note": "Held outside Git, in the misc folder beside the repository: the four curated MS-DIAL tables extracted byte for byte from the two delivered archives (../misc/data/metabolomics/xx_vs_xo_20260619/README.md). The archives themselves (TIFF-heavy, 103 MB) are not needed."
+     "availability_note": "Held outside Git, in the misc folder beside the repository: the four curated MS-DIAL tables extracted byte for byte from the two delivered archives (../data/metabolomics/xx_vs_xo_20260619/README.md). The archives themselves (TIFF-heavy, 103 MB) are not needed."
     },
     {
      "name": "Released FCG chromosome lipid fit",
@@ -3663,7 +3664,7 @@
      "effect": "Fit XO minus XX on the curated TIC exports, match the FCG chromosome effects and export S1F and Table S5."
     },
     {
-     "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assignment --input=B1_EXPORTS --output=results/runs/zonation_assignment",
+     "command": "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assignment --output=results/runs/zonation_assignment",
      "effect": "Check all seven assignment summaries and export S14B and both Table S23 files."
     },
     {
@@ -4375,15 +4376,17 @@
      "availability_note": "Public tracked/nonignored files with the required software environment."
     },
     {
-     "name": "Scored FCG hepatocyte object",
+     "name": "Scored FCG hepatocyte nuclei",
      "paths": [
-      "$FCGL_ROOT/fcg_sci/pcppheps_score.rds"
+      "data/cohorts/fcg/zonation_score_per_nucleus.csv.gz",
+      "data/cohorts/fcg/zonation_marker_counts_per_nucleus.csv.gz",
+      "data/cohorts/fcg/zonation_marker_ranks_per_nucleus.csv.gz"
      ],
      "registry_keys": [],
-     "producer": "00c",
+     "producer": "00b",
      "mode": "--output",
-     "role": "280,620 hepatocyte nuclei, 43 mice; count layer and the stored published score.",
-     "availability_note": "Local input (2.7 GB), not in the repository; --validate-only runs without it."
+     "role": "280,620 hepatocyte nuclei, 43 mice; the published score, the marker counts and the within-nucleus marker ranks.",
+     "availability_note": "Tracked."
     },
     {
      "name": "Sorted 2n/4n hepatocyte nuclei",
@@ -5415,13 +5418,13 @@
       "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/log2_analysis_matrix.csv",
       "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/sample_manifest.csv",
       "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/feature_annotation_and_QC_ledger.csv",
-      "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/limma_fits.rds"
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/t_statistic_matrix.csv"
      ],
      "registry_keys": [],
      "producer": "07b",
      "mode": "all",
      "role": "required",
-     "availability_note": "Required even validate-only; fit RDS ignored, must restore/regenerate"
+     "availability_note": "Required even validate-only"
     },
     {
      "name": "Previous resampling banks",
@@ -6601,7 +6604,7 @@
     {
      "name": "Original count evidence",
      "paths": [
-      "data/RNA/fcg_pseudobulks.rds",
+      "data/RNA/cell_type_counts/fcg_cell_types/counts.csv",
       "miscellaneous/older_inputs/legacy_rna/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv"
      ],
      "registry_keys": [],
@@ -8949,7 +8952,7 @@
     {
      "name": "CF453 / WDSD lipidomics",
      "paths": [
-      "../misc/data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv"
+      "data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv"
      ],
      "producer": "curated",
      "mode": "all",
@@ -8959,7 +8962,7 @@
     {
      "name": "Cyp2c38 knockout in vivo lipidomics",
      "paths": [
-      "../misc/data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv"
+      "data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv"
      ],
      "producer": "curated",
      "mode": "all",
@@ -9014,7 +9017,7 @@
      "paths": [
       "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/neg/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
       "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt",
-      "../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/pos/RawData/RawData_curated_raw.txt"
+      "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/pos/RawData/RawData_curated_raw.txt"
      ],
      "producer": "curated",
      "mode": "all",

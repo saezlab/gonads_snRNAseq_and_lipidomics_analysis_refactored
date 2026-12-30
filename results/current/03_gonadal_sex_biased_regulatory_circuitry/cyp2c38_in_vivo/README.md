@@ -1,6 +1,6 @@
 # Cyp2c38 in vivo heterozygous knockout: lipidomics and predictive validation
 
-Completed run: 2026-12-30 22:05:59 UTC. All numerical statements below are read from the saved result tables.
+Completed run: 2026-12-30 23:19:18 UTC. All numerical statements below are read from the saved result tables.
 
 **This dataset does not establish robust in vivo validation of the fixed Cyp2c38–lipid predictions.** None of the three primary animal-calibrated concordance tests passes BH FDR 0.05, and no individual primary lipid contrast produces an FDR discovery. This is inconclusive evidence, not proof that Cyp2c38 has no lipid effect.
 
@@ -77,7 +77,7 @@ For context, the [existing Workflow 07 siRNA scores](../../current/03_gonadal_se
 ## Artifacts
 
 - Inputs and QC: [sample manifest](sample_manifest.csv), [complete annotation/QC ledger](feature_annotation_and_QC_ledger.csv), [log2 analysis matrix](log2_analysis_matrix.csv), [reference matching ledger](fixed_reference_and_matching_ledger.csv), [paired FCG mouse manifest](FCG_paired_reference_mouse_manifest.csv), [contrast matrix](contrast_matrix.csv).
-- Differential results: [complete primary table](differential_primary_all.csv), [t-statistic matrix](t_statistic_matrix.csv), [discovery summary](differential_discovery_summary.csv), [pooled](differential_pooled_KO_vs_WT.csv), [female](differential_female_KO_vs_WT.csv), [male](differential_male_KO_vs_WT.csv), [interaction](differential_interaction_M_minus_F.csv), [all sensitivities](differential_sensitivities_all.csv), [saved model fits](limma_fits.rds).
+- Differential results: [complete primary table](differential_primary_all.csv), [t-statistic matrix](t_statistic_matrix.csv), [discovery summary](differential_discovery_summary.csv), [pooled](differential_pooled_KO_vs_WT.csv), [female](differential_female_KO_vs_WT.csv), [male](differential_male_KO_vs_WT.csv), [interaction](differential_interaction_M_minus_F.csv), [all sensitivities](differential_sensitivities_all.csv), saved model fits (`limma_fits.rds`, not committed).
 - Validation: [main/secondary concordance](concordance_primary_and_secondary.csv), [sensitivity concordance](concordance_sensitivities.csv), [per-lipid predictive consistency](per_lipid_predictive_consistency.csv), [sensitivity consistency](per_lipid_consistency_sensitivities.csv), [descriptive signed ULM](signed_ULM_descriptive_scores.csv), [descriptive lipid-class summary](lipid_class_descriptive_summary.csv).
 - Uncertainty: [all permutation draws](permutation_draws.csv), [all combined-bootstrap draws](combined_bootstrap_draws.csv), [KO omission checks](leave_one_KO_mouse_out.csv), [FCG omission checks](leave_one_FCG_mouse_out.csv).
 - Figures: [QC/PCA and model diagnostics](plots/QC_PCA.pdf), [differential analysis](plots/differential.pdf), [predictive validation](plots/concordance.pdf).

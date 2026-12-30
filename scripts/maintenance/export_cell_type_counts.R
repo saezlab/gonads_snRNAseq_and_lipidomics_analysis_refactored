@@ -8,17 +8,14 @@
 # edgeR filterByExpr, TMM and voom can be rerun. Only the counts layer is
 # exported: `data` and `scale.data` derive from it and would add ~250 MB.
 #
-# The two eight-group roles were added on 17 December 2026 for the hormone
-# replacement arm of the gonadectomy cohort (38 mice; Workflow 33). They are a
-# different cohort from gdx_cell_types, which holds the 22 vehicle mice only:
-# never substitute one for the other. `gdx_hormone_zonation` is zone-level
-# (paired pericentral/periportal per mouse), not cell-type level.
-#
-# `gdx_zonation` was added on 24 December 2026: the same zone-level profiles for
-# the 22 VEHICLE mice (original alignment), so that the sham-versus-gonadectomy
-# zonation contrasts of Figure S17C can be fitted under rule B (no mouse excluded
-# for a lost pump). It is the
-# zone-level sibling of gdx_cell_types, not of gdx_hormone_zonation.
+# The two eight-group roles are the hormone replacement arm of the gonadectomy
+# cohort (38 mice; Workflow 33), a different cohort from gdx_cell_types, which
+# holds the 22 vehicle mice only: never substitute one for the other.
+# `gdx_hormone_zonation` and `gdx_zonation` (22 vehicle mice, original
+# alignment) are zone-level, with a pericentral and a periportal profile per
+# mouse. The two-marker roles hold the zones assigned by Cyp2e1 and Cyp2f2
+# alone (Figure S14B, Table S23). The P14 and ploidy roles hold the cohorts of
+# Workflows 00f and 00g.
 #
 # Sources are local, untracked Seurat objects; set FCGL_ROOT to the folder
 # holding fcg_sci/ and gdx_sci/ (default: the fcgl_paper misc/data folder).
@@ -36,6 +33,11 @@ if (any(!args %in% "--validate-only")) stop("Usage: export_cell_type_counts.R [-
 root <- Sys.getenv("FCGL_ROOT", "/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data")
 sources <- c(fcg_cell_types = "fcg_sci/fcg_pseudobulks.rds", gdx_cell_types = "gdx_sci/gdx_pseudobulks.rds",
   gdx_zonation = "gdx_sci/gdx_zonation_pseudobulks_score.rds",
+  fcg_two_marker_zonation = "fcg_sci/fcg_zonation_pseudobulks.rds",
+  gdx_two_marker_zonation = "gdx_sci/gdx_zonation_pseudobulks.rds",
+  p14_cell_types = "p14_sci/p14_pseudobulks.rds",
+  ploidy_cell_types = "ploidy_sci/ploidy_pseudobulks.rds",
+  ploidy_zonation = "ploidy_sci/ploidy_zonation_pseudobulks_score.rds",
   gdx_hormone_cell_types = "gdx_sci/hormone_arms/gdx_pseudobulks_8group.rds",
   gdx_hormone_zonation = "gdx_sci/hormone_arms/gdx_zonation_pseudobulks_score_8group.rds")
 

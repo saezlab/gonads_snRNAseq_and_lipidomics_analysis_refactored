@@ -9,8 +9,7 @@ where it is a reference database. Each folder keeps its own `PROVENANCE.md` or
 Nothing here is raw third-party bulk: each folder holds the published tables, or
 the minimal derived slice of them, that the analyses actually read, so that no
 number in the manuscript rests on a file outside the repository. Large payloads
-(the GENCODE GTF, the GEO matrices, the multiome h5 files) stay out; their URL
-and SHA-256 are recorded in the folder instead.
+(the GENCODE GTF, the GEO matrices, the multiome h5 files) stay out.
 
 Where each copy came from is recorded per file:
 [`docs/provenance/offrepo_data_import_20261212.csv`](../../docs/provenance/offrepo_data_import_20261212.csv)
@@ -20,6 +19,20 @@ tree, [`source_data_import_20261225.csv`](../../docs/provenance/source_data_impo
 and [`jaspar_core_vertebrates_import_20261223.csv`](../../docs/provenance/jaspar_core_vertebrates_import_20261223.csv)
 for the later downloads, and the workflow's own `input_inventory.csv` for the
 slices a revision-control workflow writes itself.
+
+`public_downloads.csv` lists the files that are downloaded, with address, size and SHA-256:
+
+```sh
+python3 scripts/maintenance/fetch_public_inputs.py --list
+python3 scripts/maintenance/fetch_public_inputs.py --set=rampersaud_2023 --output=FOLDER
+```
+
+| Set | Reader |
+| --- | --- |
+| `rampersaud_2023` | `Rscript scripts/workflows/46_waxman_dhs_sex_chromatin.R --downloads=FOLDER` |
+| `GSE328206` | `scripts/reports/ncb_young_multiome_crossval.R FOLDER OUTPUT`, `ncb_multiome_atac_sex_contrast.R FOLDER OUTPUT` and `ncb_tf_activity_sex_concordance.R OUTPUT FOLDER` |
+| `GSE210077` | [Workflow 00e](../../docs/workflow_plans/00e_human_snrnaseq_preprocessing.md) |
+| `GSE202379` | `Rscript scripts/workflows/47_human_fig6_support.R --stage=prepare --snrna-dir=FOLDER`, then `--stage=slice` |
 
 | Folder | Source | Licence | Content here | Used for |
 | --- | --- | --- | --- | --- |

@@ -106,7 +106,7 @@ scored profiles are checked against the paired mouse roster used by
 | --- | --- | --- |
 | `zonation_score_per_nucleus.csv.gz` | `--scores` | The complete hepatocyte nucleus score export including ID, raw UCell scores, assignments, metadata and per-pole detection counts |
 | `zonation_score_marker_detection.csv` | `--markers` | Detection fractions and executed marker-retention flags for the same FCG scoring run |
-| `pcppheps_score.rds` | `--object` | RNA normalised and counts layers for S13A and the marker-removal case in S14A |
+| `zonation_marker_counts_per_nucleus.csv.gz`, `zonation_marker_ranks_per_nucleus.csv.gz` | none | Counts of the 35 candidate markers and their ranks within each nucleus, for S13A and the marker-removal case in S14A |
 
 - 4A divides each zone's count by **all** hepatocyte nuclei from that mouse.
   The exported tests compare gonadal groups per zone with two-sided
@@ -162,7 +162,7 @@ the eight-group csb177 branch of `preprocessing_02_gdx_snrnaseq.R` and Data
 | Filename under `--input` | Override | Use |
 | --- | --- | --- |
 | `gdx_hormone_roster_44mice_pump_status.csv` | `--metadata` | Preferred mouse/group/pump roster with fitted inclusion flags. The fallback is `sci_metadata.xlsx`, sheet `metadata`. |
-| `gdx_pseudobulks_8group.rds` | `--rna` | S5C raw hepatocyte pseudobulk counts for the eight retained groups |
+| `data/RNA/cell_type_counts/gdx_hormone_cell_types/counts.csv` (default) | `--rna` | S5C raw hepatocyte pseudobulk counts for the eight retained groups |
 | `lipidomics_gdxhr_merged_38mice.csv` | `--lipids` | S5D source named species table. The original 44-mouse merged export also works with the confirmed roster. |
 
 The six failed-pump exclusions leave group sizes 6, 6, 5, 6, 3, 4, 4 and 4
@@ -176,7 +176,7 @@ rows of Tables S10a and S10b, and the two `GDX vs sham` rows of S5C–D, are fit
 on 22 mice; the four hormone contrasts keep rule A's 38. Every row carries `fit`
 (`vehicle_22` or `hormone_38`) and `n_mice`. The lipid rule-B fit reads the same
 Workflow 49 table, three columns wider. The gene rule-B fit cannot: the three
-pumpless vehicle males are absent from `gdx_pseudobulks_8group.rds`, so it reads
+pumpless vehicle males are absent from the eight-group counts, so it reads
 the tracked `data/RNA/cell_type_counts/gdx_cell_types/` transport
 (`gdx_sci/gdx_pseudobulks.rds`, the original alignment) with identical
 `filterByExpr` / TMM / voom / eBayes steps. That is the same fit behind every
@@ -326,10 +326,10 @@ One missing liver weight affects the liver-weight and liver/body facets.
 
 [S5A](../../results/current_panels.md#figs5a),
 [S5B](../../results/current_panels.md#figs5b) and
-[Table S9](../../results/current_panels.md#tables9) use `p14_pseudobulks.rds`
-from James's `preprocessing_05_p14_snrnaseq.R` (override `--p14`). The local
-original adult count objects are `data/RNA/fcg_pseudobulks.rds` and
-`data/RNA/gdx_pseudobulks.rds` (overrides `--fcg` and `--gdx`).
+[Table S9](../../results/current_panels.md#tables9) read the P14 counts of
+[Workflow 00f](00f_p14_preprocessing.md), `data/RNA/cell_type_counts/p14_cell_types/counts.csv` (override `--p14`),
+and the adult counts `fcg_cell_types/counts.csv` and `gdx_cell_types/counts.csv` beside it (overrides `--fcg` and
+`--gdx`).
 They are the 43-mouse FCG and 22-mouse vehicle GDX branches of
 [Workflow 02](02_fcg_pseudobulk_analysis.md). They supply the count-based
 adult reference used by James's Data 1–2 in `figure_s8.R`.
@@ -384,7 +384,7 @@ The 05 interaction t is reversed on import to report PC sex bias minus PP.
 
 | Filename under `--input` | Override |
 | --- | --- |
-| `human_rahman_zone_pseudobulk.rds` | `--pseudobulk` |
+| `zone_pseudobulk/counts.csv` | `--pseudobulk` |
 | `human_rahman_orthologs_resolved.csv` | `--orthologs` |
 | `human_rahman_cells.csv.gz` for S6G | `--cells` |
 | `human_rahman_fitted_donors.csv`, automatically used when present | `--donors` |
@@ -489,7 +489,7 @@ section above.
 | `data/proteomics/cyp2c38ko_liver_proteomics.csv` | `--ko-proteome` |
 | `data/metabolomics/sorted_hepatocytes_exp1_20261106/raw` (tracked) | `--sorted-lipids` also accepts the original tar or its negative-ion `RawData_curated_raw.txt` |
 | Released Workflow 03 `lipidomic/ttop_full_list.RData` | `--fcg-lipids` |
-| `data/RNA/fcg_pseudobulks.rds` and `data/RNA/gdx_pseudobulks.rds` | `--fcg` and `--gdx` |
+| `data/RNA/cell_type_counts/fcg_cell_types/counts.csv` and `gdx_cell_types/counts.csv` | `--fcg` and `--gdx` |
 | `data/RNA/zonation/current/Zonation_Genes.csv` | `--markers` |
 
 ```sh
@@ -510,8 +510,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
   --output=results/runs/workflow19_sirna_responses
 ```
 
-S4C and S4D also need the Seurat objects `data/RNA/fcg_pseudobulks.rds` and
-`data/RNA/gdx_pseudobulks.rds`, which are not in the published tree.
+S4C and S4D read the FCG and gonadectomy cell-type counts in `data/RNA/cell_type_counts/`.
 The override paths are the tracked copies; `--input=` with the original delivery
 folder does the same where that folder exists. Both commands were run from a clean
 clone on 25 December 2026 and all thirteen panels match the published ones.
@@ -679,7 +678,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels
 ```
 
 The sorted inputs are the tracked curated exports in
-[`data/metabolomics/sorted_hepatocytes_exp1_20261106/`](../../../misc/data/metabolomics/sorted_hepatocytes_exp1_20261106/README.md);
+[`data/metabolomics/sorted_hepatocytes_exp1_20261106/`](../../data/metabolomics/sorted_hepatocytes_exp1_20261106/README.md);
 `--input` is not needed in this mode. Override them with
 `--sorted-metabolites` and `--sorted-lipids`, which also accept the original
 core-facility tar files.
@@ -1101,9 +1100,8 @@ curl --fail --location --retry 2 \
   'https://infoscience.epfl.ch/server/api/core/bitstreams/b21fd14a-ffd2-4272-8e5d-af683e4ec44d/content' \
   --output "$input/soares2017_nbm3761.pdf"
 curl --fail --location --retry 2 \
-  'https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8481471/supplementaryFiles' \
-  --output "$input/surma_supplementary.zip"
-unzip -j -n "$input/surma_supplementary.zip" 41598_2021_98702_MOESM1_ESM.xlsx -d "$input"
+  'https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-021-98702-5/MediaObjects/41598_2021_98702_MOESM1_ESM.xlsx' \
+  --output "$input/41598_2021_98702_MOESM1_ESM.xlsx"
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=mouse \
   --input="$input" --output=results/runs/workflow19_mouse_lipidomes_20261208_verified
 ```
@@ -1185,15 +1183,16 @@ the roster, the selected features and the points behind the panel.
 [Figure S14B](../../results/current_panels.md#figs14b) and
 [Table S23](../../results/current_panels.md#tables23) belong to
 **Distinct gonadal sex biases in pericentral and periportal hepatocytes**.
-The executed B1 files arrived as `TableS23_score_vs_two_marker_per_gene_t.csv.gz`
-and `TableS23_score_vs_two_marker_summary.csv` in the 8 December exports.
-Use `--per-gene` and `--summary` to override them. The older Workflow 17
+They read the per-gene statistics of the two assignments,
+`results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_assignment_comparison/fcg/B1_per_gene_tstats.csv.gz`,
+and the committed Table S23 summary (overrides `--per-gene` and `--summary`).
+`scripts/reports/zonation_assignment_contrasts.R` fits those statistics from the zone-level counts of both assignments. The older Workflow 17
 comparison used a different gene universe.
 
 ```sh
-handoff=PATH  # folder with the two Table S23 files; not distributed with the repository
+Rscript scripts/reports/zonation_assignment_contrasts.R --output=results/runs/zonation_assignment_contrasts
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assignment \
-  --input="$handoff/exports" --output=results/runs/workflow19_zonation_assignment_20261208_verified
+  --output=results/runs/workflow19_zonation_assignment_20261208_verified
 ```
 
 The replay retains both sets of t statistics and their original FDR in
@@ -1276,5 +1275,4 @@ member from a connection pre-opened with `unz(..., open = "rt")` ("seek not enab
 `xo_curated_lipids()` now lets `readLines()` open the member itself; the output is unchanged
 (S1F byte-identical).
 
-The p14 cohort needs `--fcg=` and `--gdx=` for the local whole-cell count objects
-(`fcg_sci/fcg_pseudobulks.rds` and `gdx_sci/gdx_pseudobulks.rds` under `FCGL_ROOT`).
+The p14 cohort reads its three count tables from `data/RNA/cell_type_counts/`.

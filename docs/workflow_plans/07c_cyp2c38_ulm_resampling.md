@@ -10,12 +10,11 @@ destination. There is no CLI `--previous`/`--parent`, report-only or resume mode
 
 Even `--validate-only` reads base `log2_analysis_matrix.csv`,
 `sample_manifest.csv`, `feature_annotation_and_QC_ledger.csv` and
-`limma_fits.rds`; it refits/replays the observed KO model but performs no
-resampling or writes. A full follow-up additionally reads base
-`combined_bootstrap_draws.csv` and `permutation_draws.csv`. The generated fit RDS
-is ignored in Git: restore/regenerate this fixed parent or use the complete
-Workflow11, which passes fresh intake during validation and its fresh base
-outputs during execution. The new follow-up destination must be empty.
+`t_statistic_matrix.csv`; it refits the observed KO model and compares its
+t statistics with that table, but performs no resampling or writes. A full follow-up additionally reads base
+`combined_bootstrap_draws.csv` and `permutation_draws.csv`. All these inputs are committed. The complete
+Workflow11 passes fresh intake during validation and its fresh base outputs
+during execution. The new follow-up destination must be empty.
 
 Options are `--bootstraps`, `--permutations`, `--seed`, `--workers`, `--output`,
 `--calibration-datasets`, `--calibration-inner`, `--injection-datasets` and

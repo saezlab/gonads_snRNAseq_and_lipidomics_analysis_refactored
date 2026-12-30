@@ -322,7 +322,7 @@ C["PNPLA3KO"] = dict(ds="Pnpla3 heterozygous knockout (hetKO, +/-) and control (
                      n=", ".join(f"{k} {v}" for k, v in sorted(pkc.items())).replace("KO", "hetKO") + " mice, one batch, 8 pooled QC injections",
                      total=f"{len(pk)} mice",
                      ex="None: all 21 mice of the two notebook animal lists were analysed. Diet and body weight are recorded neither in the delivery nor in the notebook.",
-                     conf=V, ev="data/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv; ../misc/data/metabolomics/pnpla3ko_liver_20250424/README.md; laboratory notebook entries CSB245 and CSB256 (birth and collection dates) and CSB263 (dates of death)")
+                     conf=V, ev="data/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv; data/metabolomics/pnpla3ko_liver_20250424/README.md; laboratory notebook entries CSB245 and CSB256 (birth and collection dates) and CSB263 (dates of death)")
 C["KO"] = dict(ds="Cyp2c38 heterozygous KO (+/-) and WT littermates, whole-liver lipidomics + DIA proteomics (P4562; csb327)",
                pl="LC-MS/MS lipidomics; DIA proteomics (Orbitrap Astral)", unit="mice",
                n=fmt(kc, KO).replace("_", " ").replace("KO", "hetKO"), total=str(len(pm)),

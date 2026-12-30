@@ -53,7 +53,7 @@ limma, statmod, digest, jsonlite, decoupleR and the existing plot dependencies.
 
 | Repository input | Role |
 |---|---|
-| `../misc/data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv` | Integrated KO export, including nine analytical QC injections |
+| `data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv` | Integrated KO export, including nine analytical QC injections |
 | `data/RNA/scaled_RNA_{1,2,3}.csv`, `data/RNA/meta_data_df.csv` | Original whole-hepatocyte FCG profiles/metadata |
 | `data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv` | FCG lipid matrix, 1,069 features since the 22 December 2026 deduplication (Workflow 49); 1,254 before it |
 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/PCA_sample_coord_RNA_HEPA.csv`, `data/Suppl_Table_1_OverviewData.xlsx` | Independently checked original FCG groups |
@@ -300,9 +300,8 @@ wrapper calls only `wp1_ulm_run()` with `previous` fixed to
 `results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/`; `--output` changes its destination, not its
 base parent. Its standalone validation needs base `log2_analysis_matrix.csv`,
 `sample_manifest.csv`, `feature_annotation_and_QC_ledger.csv` and
-`limma_fits.rds`; a full follow-up additionally reads
-`combined_bootstrap_draws.csv` and `permutation_draws.csv`. The base fit RDS is an
-ignored generated cache and must be regenerated/restored in a public clone.
+`t_statistic_matrix.csv`; a full follow-up additionally reads
+`combined_bootstrap_draws.csv` and `permutation_draws.csv`, all committed.
 There is no `--report-only` mode in Workflow11 or either phase wrapper. Python
 PDF builders are optional separate commands with their own dependencies.
 

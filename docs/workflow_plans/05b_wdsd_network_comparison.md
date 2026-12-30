@@ -33,7 +33,7 @@ WP1, and unrelated working-tree changes. Write new results only to
 ## Inputs and pairing
 
 - WDSD CF453 lipidomics:
-  `../misc/data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv`.
+  `data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv`.
 - Updated WDSD pseudobulks:
   `wdsd_hepatocytes_transport` and `historical_wdsd_zonation_transport`
   from the release registry (CSV manifests plus all payloads).

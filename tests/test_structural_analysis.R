@@ -71,7 +71,7 @@ cat("  Factors:", paste(sort(unique(weight_RNA_and_lip$factor)), collapse = ", "
 
 # Load RNA and lipidomic data
 scaled_RNA <- load_rna_data(verbose = FALSE)
-load("../misc/data/metabolomics/lipidomic.RData")
+lipidomic <- read.csv("data/metabolomics/lipidomic_log2_1254x48.csv.gz", row.names = 1, check.names = FALSE)
 
 cat("  RNA data:", nrow(scaled_RNA), "genes x", ncol(scaled_RNA), "samples\n")
 cat("  Lipidomic data:", nrow(lipidomic), "lipids x", ncol(lipidomic), "samples\n\n")
@@ -143,9 +143,9 @@ cat(paste(rep("-", 80), collapse = ""), "\n")
 
 cat("  Running NEW method (load_lipid_structural_features)...\n")
 
-if (dir.exists("../misc/data/metabolomics/for_bubbles_with_names/")) {
+if (dir.exists("data/metabolomics/for_bubbles_with_names/")) {
   lipid_structure <- load_lipid_structural_features(
-    data_dir = "../misc/data/metabolomics/for_bubbles_with_names/",
+    data_dir = "data/metabolomics/for_bubbles_with_names/",
     verbose = FALSE
   )
 
@@ -179,7 +179,7 @@ if (dir.exists("../misc/data/metabolomics/for_bubbles_with_names/")) {
   }
 } else {
   cat("\n  ⚠ Test 2 SKIPPED: Structural data directory not found\n")
-  cat("    Expected: ../misc/data/metabolomics/for_bubbles_with_names/\n")
+  cat("    Expected: data/metabolomics/for_bubbles_with_names/\n")
   test2_pass <- NA  # skipped, not passed
   lipid_structure <- NULL
 }

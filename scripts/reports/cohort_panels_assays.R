@@ -16,7 +16,8 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     "ko-proteome" = "data/proteomics/cyp2c38ko_liver_proteomics.csv",
     "sorted-lipids" = SORTED_DELIVERIES[["lipids"]],
     "fcg-lipids" = analysis_current("01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"),
-    fcg = "data/RNA/fcg_pseudobulks.rds", gdx = "data/RNA/gdx_pseudobulks.rds",
+    fcg = "data/RNA/cell_type_counts/fcg_cell_types/counts.csv",
+    gdx = "data/RNA/cell_type_counts/gdx_cell_types/counts.csv",
     markers = "data/RNA/zonation/current/Zonation_Genes.csv",
     # Figure 4I reads tracked files only. The sample sheet stands for them in the input ledger:
     # it is what says which well had which treatment, and the panel is wrong if it changes. The

@@ -31,7 +31,7 @@ local R-library preference, not part of the distributed environment.
 | Input/artifact | Producer and role | Public-clone status |
 |---|---|---|
 | `current_fcg_zonation_transport`, `current_gdx_zonation_transport`, `current_wdsd_zonation_transport` | Supplied expanded-marker counts/data/scale CSV transports | Shipped manifests and all payloads under `data/RNA/pseudobulk_csv/`; original RDS identities retained only as provenance |
-| `wdsd_hepatocytes_transport` and `../misc/data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv` | Mandatory additional Workflow14 intake, even in models-only mode | Shipped; not replaced by `--source-root` or the staged WDSD zones |
+| `wdsd_hepatocytes_transport` and `data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv` | Mandatory additional Workflow14 intake, even in models-only mode | Shipped; not replaced by `--source-root` or the staged WDSD zones |
 | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | Original FCG whole-liver lipids used by the current FCG gene-lipid calculations | Shipped; loaded directly, with the established log2 transform |
 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData` | Workflow03 gonadal lipid effects used by class/sex displays | Required full-run upstream output; shipped current artifact |
 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_scores.RData` | Workflow03 lipid-class enrichment display source | Required full-run upstream output; shipped current artifact |

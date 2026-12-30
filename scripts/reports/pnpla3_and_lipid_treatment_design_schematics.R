@@ -26,7 +26,7 @@
 #    against controls, of the allele B6N.129S6-Pnpla3tm1Eek/J, JAX 020621.
 #    The delivery itself writes only Ctrl and KO; the panel prints that KO as hetKO, the word that design
 #    uses for the Cyp2c38 mice. samples.csv keeps the facility's own labels
-#    (../misc/data/metabolomics/pnpla3ko_liver_20250424/README.md).
+#    (data/metabolomics/pnpla3ko_liver_20250424/README.md).
 #
 # 2. No male hetKO cell in pnpla3_hetko_design. The cohort is Female-Ctrl 7, Female-KO 9, Male-Ctrl 5 and nothing
 #    else; a 2 x 2 grid copied from it would invent a group that does not exist. The fourth cell

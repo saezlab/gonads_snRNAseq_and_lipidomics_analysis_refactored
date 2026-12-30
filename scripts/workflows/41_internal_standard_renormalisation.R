@@ -13,7 +13,7 @@
 # missing standards. The identical class-level ULM is instead run, under both normalisations, in the six
 # cohorts that do carry standards.
 #
-# Usage: Rscript scripts/workflows/41_internal_standard_renormalisation.R [--quick]
+# Usage: Rscript scripts/workflows/41_internal_standard_renormalisation.R [--quick] [--output=DIRECTORY]
 #   --quick skips the leave-one-standard-out and bootstrap sensitivities.
 
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
@@ -26,7 +26,7 @@ source("scripts/reports/manuscript_panel_io.R")
 
 ARGS <- commandArgs(trailingOnly = TRUE)
 QUICK <- "--quick" %in% ARGS
-OUT <- "results/revision_controls/task07_internal_standard"
+OUT <- sub("^--output=", "", c(grep("^--output=.+", ARGS, value = TRUE), "results/revision_controls/task07_internal_standard")[[1L]])
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 SEED <- 20261219L
 BOOT <- 2000L
@@ -444,13 +444,13 @@ say("Plan: docs/workflow_plans/41_internal_standard_renormalisation.md")
 
 # ---- 1. Inventory of every tracked lipidomics export.
 inventory_paths <- unique(c(
-  "../misc/data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv", "../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
-  "../misc/data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv", "../misc/data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv",
+  "data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv", "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+  "data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv", "data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv",
   # data/metabolomics/wd/lipidomics_wd.csv (CF459) was dropped with that cohort on 22 Dec 2026.
-  "../misc/data/metabolomics/lipidomics_gdxhr.csv",
-  "../misc/data/metabolomics/lipidomics_expt2.csv", "../misc/data/metabolomics/lipidomics_20250319transfections.csv",
-  "../misc/data/metabolomics/lipidomics_20250325transfections.csv",
-  "../misc/data/metabolomics/lipidomics_20250423transfections.csv",
+  "data/metabolomics/lipidomics_gdxhr.csv",
+  "data/metabolomics/lipidomics_expt2.csv", "data/metabolomics/lipidomics_20250319transfections.csv",
+  "data/metabolomics/lipidomics_20250325transfections.csv",
+  "data/metabolomics/lipidomics_20250423transfections.csv",
   list.files("data", pattern = "curated.*\\.txt$", recursive = TRUE, full.names = TRUE)))
 inventory <- do.call(rbind, lapply(sort(inventory_paths[file.exists(inventory_paths)]), function(p) {
   if (grepl("\\.txt$", p)) {
@@ -476,7 +476,7 @@ say("\nInventory: ", nrow(inventory), " lipidomics exports; ",
     sum(inventory$internal_standards == 0), " carry no internal standards.")
 print(inventory[, c("file", "rows", "internal_standards", "tracked")], row.names = FALSE)
 
-fcg_is <- inventory$internal_standards[inventory$file == "../misc/data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv"]
+fcg_is <- inventory$internal_standards[inventory$file == "data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv"]
 if (length(fcg_is) != 1L || fcg_is != 0L) stop("The FCG internal-standard count changed; re-read the plan.")
 say("\nFCG (Figure 1D cohort): ", fcg_is, " internal standards.",
     " The Figure 1D class ULM CANNOT be renormalised; nothing is substituted for it.")
@@ -484,8 +484,8 @@ record("FCG (Figure 1D)", "gonadal", "-", "standards_available", "features", 0,
        note = "no internal standards in any tracked FCG file; Figure 1D cannot be renormalised")
 
 # ---- 2. Is the pipeline normalisation one scalar per sample?
-rr <- tis_read_txt("../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/pos/RawData/RawData_curated_raw.txt")
-tt <- tis_read_txt("../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt")
+rr <- tis_read_txt("data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/pos/RawData/RawData_curated_raw.txt")
+tt <- tis_read_txt("data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/pos/Normalized_TIC/Normalized-TIC_curated_TIC.txt")
 labelled <- function(x) names(x$table)[x$class_row != "" & x$class_row != "Class"]
 cols <- intersect(labelled(rr), labelled(tt))
 if (!length(cols)) stop("No shared injections between the raw and TIC exports.")
@@ -508,7 +508,7 @@ record("ULM probe", "-", "shifted vs unshifted", "class_ulm_max_abs_score_change
        note = "run_ulm carries an intercept, so a shift common to every lipid leaves the scores unchanged")
 
 # ---- 4. CF453 / WDSD (Figure 7).
-cf <- tis_cohort_csv("../misc/data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv", "^CF453-[0-9]+_[FM]-(SD|WD)$")
+cf <- tis_cohort_csv("data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv", "^CF453-[0-9]+_[FM]-(SD|WD)$")
 cf_group <- paste(ifelse(grepl("_F-", cf$samples), "female", "male"),
                   tolower(sub("^.*-", "", cf$samples)), sep = "_")
 cf_order <- order(factor(cf_group, levels = c("female_sd", "female_wd", "male_sd", "male_wd")))
@@ -542,7 +542,7 @@ tis_run_cohort("CF453 (Figure 7)", cf, cf_group, cf_contrasts, trend = FALSE, ro
                feature_filter = cf$feature_qc_cv <= 30, reproduction = cf_check)
 
 # ---- 5. Cyp2c38 KO in vivo (Figure 4).
-ko <- tis_cohort_csv("../misc/data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv", "^Cyp-[0-9]+_[FM]-(Ctrl|KO)$")
+ko <- tis_cohort_csv("data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv", "^Cyp-[0-9]+_[FM]-(Ctrl|KO)$")
 ko_group <- paste(ifelse(grepl("_F-", ko$samples), "F", "M"),
                   ifelse(grepl("-KO$", ko$samples), "KO", "WT"), sep = "_")
 ko_order <- order(factor(ko_group, levels = c("F_WT", "F_KO", "M_WT", "M_KO")))
@@ -615,7 +615,7 @@ for (i in seq_len(nrow(ko_specs))) {
 say("  signed Cyp2c38 network ULM, published vs this script's pipeline arm vs the IS arm: see all_statistics.csv")
 
 # ---- 6. GDX vehicle arms (three standards; a sensitivity, not evidence).
-gd <- tis_cohort_csv("../misc/data/metabolomics/lipidomics_gdxhr.csv", "^csb177-[0-9]+_[fm]_[gs]_v$")
+gd <- tis_cohort_csv("data/metabolomics/lipidomics_gdxhr.csv", "^csb177-[0-9]+_[fm]_[gs]_v$")
 gd_group <- sub("^csb177-[0-9]+_", "", gd$samples)
 gd_order <- order(factor(gd_group, levels = c("f_s_v", "f_g_v", "m_s_v", "m_g_v")))
 gd$primary <- gd$primary[, gd_order, drop = FALSE]; gd$standards <- gd$standards[, gd_order, drop = FALSE]
@@ -625,12 +625,12 @@ tis_run_cohort("GDX vehicle (3 standards)", gd, gd_group,
 
 # ---- 7-10. The facility runs supplied per ion mode.
 txt_cohorts <- list(
-  list(name = "XX vs XO (Figure S1)", root = "../misc/data/metabolomics/xx_vs_xo_20260619/raw/%s",
+  list(name = "XX vs XO (Figure S1)", root = "data/metabolomics/xx_vs_xo_20260619/raw/%s",
        file = "Normalized_TIC/Normalized-TIC_curated.txt",
        bmis = "Normalized_BMIS/Normalized-BMIS_curated.txt", raw = NA_character_,
        levels = c("XX", "XO"), contrasts = c(karyotype = "XO - XX")),
   list(name = "Sorted hepatocytes Exp1",
-       root = "../misc/data/metabolomics/sorted_hepatocytes_exp1_20261106/raw",
+       root = "data/metabolomics/sorted_hepatocytes_exp1_20261106/raw",
        file = "Normalized_TIC/Normalized-TIC_curated_TIC.txt",
        bmis = "Normalized_BMIS/Normalized-BMIS_curated_BMIS.txt",
        raw = "RawData/RawData_curated_raw.txt",
@@ -640,7 +640,7 @@ txt_cohorts <- list(
                      sex_periportal = "male_periportal - female_periportal",
                      sex_pericentral = "male_pericentral - female_pericentral")),
   list(name = "Enzyme knockdown Exp2 (in vitro)",
-       root = "../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw",
+       root = "data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw",
        file = "Normalized_TIC/Normalized-TIC_curated_TIC.txt",
        bmis = "Normalized_BMIS/Normalized-BMIS_curated_BMIS.txt",
        raw = "RawData/RawData_curated_raw.txt",
@@ -649,7 +649,7 @@ txt_cohorts <- list(
                      Elovl6 = "Elovl6_KD - Control_KD", Scd1 = "Scd1_KD - Control_KD",
                      Sgms1 = "Sgms1_KD - Control_KD")),
   list(name = "Lipid treatment Exp3 (in vitro)",
-       root = "../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw",
+       root = "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw",
        file = "Normalized_TIC/Normalized-TIC_curated_TIC.txt",
        bmis = "Normalized_BMIS/Normalized-BMIS_curated_BMIS.txt",
        raw = "RawData/RawData_curated_raw.txt",

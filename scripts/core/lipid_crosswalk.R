@@ -28,7 +28,7 @@ lipid_crosswalk_names <- function(experiment, lipids, matrix = TRUE, cw = lipid_
 # column per sample (see `columns` below).
 #
 # `columns` selects and orders the samples. It defaults to the column order of the retired
-# ../misc/data/metabolomics/lipidomics_<date>transfections.csv file where one existed, so code written
+# data/metabolomics/lipidomics_<date>transfections.csv file where one existed, so code written
 # against those files keeps its layout (condition levels follow first appearance there). The
 # 19 March round also has a neg2 well its analysis never used; the legacy order leaves it out.
 LIPID_LEGACY_COLUMNS <- list(

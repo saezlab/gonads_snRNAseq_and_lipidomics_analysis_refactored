@@ -27,8 +27,8 @@
 #                        filtered -> 17
 #   neutral20_all        the same 20 without the filter
 #
-# Input: the local hepatocyte object $FCGL_ROOT/fcg_sci/pcppheps_score.rds
-# (2.7 GB, not in the repository). Heavy: ~20 min, ~40 GB RAM, serial batches.
+# Input: the marker counts and within-nucleus marker ranks of the 280,620 hepatocyte nuclei in
+# data/cohorts/fcg (scripts/core/fcg_marker_nuclei.R). About 2 minutes and 8 GB of memory.
 # See docs/workflow_plans/29_zonation_sex_neutral_markers.md.
 #
 # Second step: --chromosomal-sex (chromosomal_sex_zone_share)
@@ -89,10 +89,9 @@ source("scripts/config/analysis_release.R")
 
 ZN_ZONATION_GENES <- "data/RNA/zonation/current/Zonation_Genes.csv"
 ZN_WF02 <- "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv"
-ZN_RDS <- file.path(Sys.getenv("FCGL_ROOT", "data/local"), "fcg_sci/pcppheps_score.rds")
+source("scripts/core/fcg_marker_nuclei.R")
 ZN_NEUTRAL20 <- c("Cyp1a2", "Cyp27a1", "Cyp7a1", "Gsta3", "Gstm3", "Hsd3b7", "Oat",
   "Acly", "Alb", "Arg1", "Ass1", "Cps1", "G6pc", "Gls2", "Hal", "Hsd17b13", "Igf1", "Pigr", "Sdhd", "Uox")
-ZN_BATCH <- 2500L
 
 # --chromosomal-sex reads only tracked files.
 ZN_METADATA <- "data/cohorts/fcg/sci_metadata.csv"
@@ -670,23 +669,21 @@ run_zonation_sex_neutral <- function(args = commandArgs(TRUE)) {
   if (!validate && !(length(args) == 1L && startsWith(args, "--output="))) stop(usage, call. = FALSE)
   stopifnot(file.exists(ZN_ZONATION_GENES), file.exists(ZN_WF02))
   if (validate) {
-    message("Inputs present; the heavy input ", ZN_RDS, if (file.exists(ZN_RDS)) " is present." else " is NOT present.")
+    stopifnot(file.exists(FMN_SCORES), file.exists(FMN_COUNTS), file.exists(FMN_RANKS))
+    message("Inputs present.")
     return(invisible(TRUE))
   }
   output <- analysis_assert_not_approved_output(sub("^--output=", "", args))
   if (file.exists(output)) stop("Choose a fresh output directory: ", output, call. = FALSE)
-  if (!file.exists(ZN_RDS)) stop("Missing local input ", ZN_RDS, " (set FCGL_ROOT).", call. = FALSE)
-  suppressPackageStartupMessages({ library(Seurat); library(Matrix); library(UCell) })
+  suppressPackageStartupMessages(library(Matrix))
 
-  obj <- readRDS(ZN_RDS)
-  if (sum(grepl("^counts", SeuratObject::Layers(obj, assay = "RNA"))) > 1) obj <- SeuratObject::JoinLayers(obj, assay = "RNA")
-  md <- obj[[]]
-  counts <- SeuratObject::GetAssayData(obj, assay = "RNA", layer = "counts")
-  rm(obj); invisible(gc())
-  keep <- md$group != "XYT-WT"
-  md <- md[keep, ]; counts <- counts[, keep]
+  md <- utils::read.csv(FMN_SCORES, check.names = FALSE)
+  names(md)[1L] <- "cell"
+  md <- md[md$group != "XYT-WT", ]
   md$sample_name <- gsub("_", "-", md$sample_name, fixed = TRUE)
-  stopifnot(ncol(counts) == 280620L, length(unique(md$sample_name)) == 43L, inherits(counts, "dgCMatrix"))
+  nuclei <- fmn_read(cells = md$cell)
+  counts <- nuclei$counts
+  stopifnot(ncol(counts) == 280620L, length(unique(md$sample_name)) == 43L)
 
   zg <- zn_markers(rownames(counts))
   zg$detection <- Matrix::rowMeans(counts[zg$gene, ] > 0)
@@ -704,16 +701,10 @@ run_zonation_sex_neutral <- function(args = commandArgs(TRUE)) {
   pp <- function(g) intersect(g, zg$gene[zg$zone == "Periportal"])
   features <- unlist(lapply(names(sets), function(s) stats::setNames(list(pc(sets[[s]]), pp(sets[[s]])),
     paste0(s, c("__PC", "__PP")))), recursive = FALSE)
-  max_rank <- max(1000L, round(stats::median(diff(counts@p))))
+  max_rank <- max(1000L, round(stats::median(nuclei$genes_detected)))
   stopifnot(max_rank == 1659L)
 
-  batches <- split(seq_len(ncol(counts)), ceiling(seq_len(ncol(counts)) / ZN_BATCH))
-  sc <- do.call(rbind, lapply(batches, function(idx) {
-    s <- UCell::ScoreSignatures_UCell(counts[, idx, drop = FALSE], features = features, maxRank = max_rank,
-      name = "_UCell", BPPARAM = BiocParallel::SerialParam())
-    s[colnames(counts)[idx], , drop = FALSE]
-  }))
-  stopifnot(identical(rownames(sc), colnames(counts)))
+  sc <- fmn_score(nuclei$ranks, features)
 
   calls <- list(); scores <- list(); summ <- list(); per_mouse <- list(); audit <- NULL
   for (s in names(sets)) {
@@ -763,9 +754,9 @@ run_zonation_sex_neutral <- function(args = commandArgs(TRUE)) {
   w(summary_df, "rescore_summary.csv")
   w(do.call(rbind, per_mouse), "per_mouse_composition.csv")
   w(audit, "published_score_rebuild_audit.csv")
-  paths <- c(ZN_ZONATION_GENES, ZN_WF02)
-  utils::write.csv(data.frame(path = c(paths, "$FCGL_ROOT/fcg_sci/pcppheps_score.rds"),
-    sha256 = c(vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256"), "local input, not hashed (2.7 GB)")),
+  paths <- c(ZN_ZONATION_GENES, ZN_WF02, FMN_SCORES, FMN_COUNTS, FMN_RANKS)
+  utils::write.csv(data.frame(path = paths,
+    sha256 = vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),
     file.path(staging, "input_provenance.csv"), row.names = FALSE)
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staging, "session_info.txt"))
   if (file.exists(output) || !file.rename(staging, output)) stop("Could not publish to fresh directory: ", output)

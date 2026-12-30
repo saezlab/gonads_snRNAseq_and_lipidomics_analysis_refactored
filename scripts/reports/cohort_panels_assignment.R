@@ -50,9 +50,11 @@ assignment_comparison_panel <- function(data, summary) {
 }
 
 assignment_cohort_panels <- function(input, panels, overrides = character()) {
-  files <- c("per-gene" = "TableS23_score_vs_two_marker_per_gene_t.csv.gz",
-    summary = "TableS23_score_vs_two_marker_summary.csv")
-  paths <- cohort_paths(input, files, overrides)
+  files <- c("per-gene" = file.path("results/current/04_pericentral_and_periportal_hepatocyte_bias",
+    "zonation_assignment_comparison/fcg/B1_per_gene_tstats.csv.gz"),
+    summary = "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_summary.csv")
+  files[names(overrides)] <- overrides
+  paths <- cohort_paths(input, character(), files)
   paths[] <- normalizePath(paths, winslash = "/", mustWork = TRUE)
   provenance <- data.frame(path = unname(paths), resolved_path = unname(paths),
     sha256 = unname(vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),

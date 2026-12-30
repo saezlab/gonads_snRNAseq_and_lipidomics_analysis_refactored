@@ -6,7 +6,8 @@ source("scripts/config/plotting_themes.R")
 source("scripts/reports/manuscript_panel_io.R")
 source("scripts/reports/cohort_panel_io.R")
 source("scripts/core/followup_pseudobulk.R")
-source("scripts/core/cell_type_counts.R")   # gdx: the 22-vehicle-mouse rule-B transport
+source("scripts/core/cell_type_counts.R")
+source("scripts/core/fcg_marker_nuclei.R")
 
 run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
   panel_sets <- list(fcg = c("5A", "S13B", "S13A", "S14A"), atlas = c("S3A", "S3B", "S3C", "S3D", "S3E", "S3F", "S3G", "S3H"),
@@ -18,7 +19,7 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
     assays = c("4D", "cyp2d9_knockdown_efficiency", "4E", "4I", "6E", "S1H", "S4C", "S4D", "S9B", "prespecified_knockdown_efficiency", "S10C", "S10A", "S11B", "S11C", "S17D"),
     plasma = c("1J", "S2D"), subclass = c("S2E", "S2B", "S2C"), mouse = "S2A", xo = "S1F", binding = "S4B",
     sorted = c("S15A", "S15E", "S15F", "S15G", "6I", "5G", "5J"), assignment = "S14B", phenotype = "S11A", sirna = "S10B")
-  files <- list(fcg = c("scores", "markers", "object"), atlas = c("nuclei", "genes", "markers", "expression"),
+  files <- list(fcg = c("scores", "markers"), atlas = c("nuclei", "genes", "markers", "expression"),
     cf453 = c("cells", "scores", "phenotype"),
     gdx = c("metadata", "rna", "lipids"), p14 = c("p14", "fcg", "gdx"),
     human = c("pseudobulk", "orthologs", "cells", "donors"),

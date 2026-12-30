@@ -1,0 +1,23 @@
+{
+  "format": "cell_type_counts_csv",
+  "format_version": 1,
+  "layer": "counts",
+  "recorded_source": "$FCGL_ROOT/ploidy_sci/ploidy_pseudobulks.rds",
+  "source_sha256": "2bdd2e8768ae27232f12402f045fa691bdce018b46444c9e0fb3ccbaefbe44a7",
+  "n_genes": 20123,
+  "n_profiles": 63,
+  "counts_digest": "3792138eea77e63fc701c576a168437dad930a611ac5a1ddf5c50fefb6469d08",
+  "profile_columns": ["profile_id", "orig.ident", "sample_name", "cell_type", "sex"],
+  "files": [
+    {
+      "file": "counts.csv",
+      "bytes": 3426555,
+      "sha256": "0bacc47ef96bc23e72101b05efce48d87f069e5821fb1ae2cd8544d0c7a26914"
+    },
+    {
+      "file": "profiles.csv",
+      "bytes": 6553,
+      "sha256": "1455906040d378695cbb4fde94d22ffb9b7ab6022e9e67deb94120fcbda579b8"
+    }
+  ]
+}

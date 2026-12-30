@@ -889,7 +889,7 @@ if (file.exists("support/linex2_adjacency_matrix_OT.csv")) {
 }
 
 # STEP 7.5 (removed 22 December 2026): per-class chain-length vs double-bond bubble PDFs.
-# It drew ../misc/data/metabolomics/for_bubbles/*.csv, whose C, DB and LogFC columns were precomputed
+# It drew data/metabolomics/for_bubbles/*.csv, whose C, DB and LogFC columns were precomputed
 # from the pre-deduplication Testes-vs-Ovaries fit, so the 34 PDFs it wrote into
 # lipidomic/bubbles_DBC/ carried stale fold changes after Workflow 49. Nothing read them: they
 # are in no panel manifest and no supplementary table, and the manuscript's chain-length vs

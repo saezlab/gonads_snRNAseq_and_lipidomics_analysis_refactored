@@ -101,7 +101,7 @@ results$wf01 <- run_workflow(
 
 if (results$wf01) {
   cat("\nChecking outputs:\n")
-  check_file("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/data_summary.txt", "Data summary report")
+  check_file("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/data_quality_report.txt", "Data summary report")
   check_file("data/RNA/scaled_RNA_1.csv", "RNA data part 1")
   check_file("data/RNA/scaled_RNA_2.csv", "RNA data part 2")
   check_file("data/RNA/scaled_RNA_3.csv", "RNA data part 3")
@@ -291,7 +291,7 @@ if (results$wf06) {
   cat("\nChecking outputs:\n")
   check_file("results/multi-omic/structural_model/hepatocyte_cor_mat_RNA_lip.csv",
             "Gene-lipid correlation matrix")
-  check_file("results/multi-omic/structural_model/lipids_with_structure.csv",
+  check_file("results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv",
             "Lipid structural features")
   check_file("results/multi-omic/structural_model/significant_gene_lipid_class_associations.csv",
             "Significant gene-lipid associations")

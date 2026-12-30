@@ -496,7 +496,7 @@ ggsave(
 # double bonds, logfc = Testes vs Ovaries logFC); checked here to equal the
 # logFC in ttop_full_list.RData. Lipids sharing a (C, DB) cell overlap; the
 # last one in the table is drawn on top, as in his bubbles_DBC plots.
-# (His bubbles_DBC PDFs use the older ../misc/data/metabolomics/for_bubbles tables,
+# (His bubbles_DBC PDFs use the older data/metabolomics/for_bubbles tables,
 # whose LogFC is a different, ovary-positive fold change; not used here.)
 # Writes Fig1E (SM, with the colour legend), Fig1F (BMP), Fig1G (PG), Fig1H (TG).
 

@@ -76,7 +76,7 @@ source("scripts/visualization/heatmaps.R")
 | 5 | Lipid Class Enrichment | 507-568 | Build t-stat matrix and run class enrichment with `minsize = 5`. |
 | 6 | Enrichment Plot | 570-678 | Jitter/crossbar lipid-class plot for the gonadal contrast. |
 | 7 | LINEX2 Network | 681-778 | Convert LINEX2 adjacency to edge list and save significant-lipid subnetwork. |
-| 7.5 | Bubble Plots | 781-864 | Plot chain length (C) vs DB for every CSV in `../misc/data/metabolomics/for_bubbles/`. |
+| 7.5 | Bubble Plots | 781-864 | Plot chain length (C) vs DB for every CSV in `data/metabolomics/for_bubbles/`. |
 | 8 | Summary Statistics | 867-953 | Print key lipidomic findings and output list. |
 
 ## Input Files
@@ -86,7 +86,7 @@ source("scripts/visualization/heatmaps.R")
 - `data/RNA/meta_data_df.csv` - Used to keep lipid samples shared with RNA.
 - `data/metabolomics/lipidomics_gdxhr.csv` - Optional GDX lipid validation input.
 - `support/linex2_adjacency_matrix_OT.csv`
-- `../misc/data/metabolomics/for_bubbles/*.csv`
+- `data/metabolomics/for_bubbles/*.csv`
 
 ## Output Files
 
@@ -143,7 +143,7 @@ lipid in every contrast, one `<contrast>_tval` column each.
 
 1. WF03's `ttop_full_list.RData` is nested (`contrast -> comparison`) and is handled tolerantly in workflow 05.
 2. LINEX2 outputs are in `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/network/`; older root-level network CSVs may exist but are not written by the current script.
-3. Bubble plots use `../misc/data/metabolomics/for_bubbles/`, while workflow 06 parses lipid names directly from limma results.
+3. Bubble plots use `data/metabolomics/for_bubbles/`, while workflow 06 parses lipid names directly from limma results.
 
 ## Lipid class harmonisation (18 December 2026)
 

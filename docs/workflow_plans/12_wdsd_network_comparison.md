@@ -48,7 +48,7 @@ on earlier WP2 outputs or the zonation phase.
 
 | Repository input | Role |
 |---|---|
-| `../misc/data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv` | CF453 lipidomics, controls and raw annotations |
+| `data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv` | CF453 lipidomics, controls and raw annotations |
 | `wdsd_hepatocytes_transport` = `data/RNA/pseudobulk_csv/wdsd_hepatocytes/manifest.json` | Whole-hepatocyte profiles and complete layers/metadata |
 | `historical_wdsd_zonation_transport` = `data/RNA/pseudobulk_csv/historical_wdsd_zonation/manifest.json` | Frozen two-marker CF453 zones; required by shared intake even in pooled-only phase |
 | `data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv` | Original raw annotation audit |

@@ -47,7 +47,7 @@ csv.field_size_limit(10 ** 9)
 # is the Workflow 49 intake and is never a hit.
 RAW = re.compile(
     r'''["']([^"'\n]*?(?:(?:data|support)/metabolomics/[^"'\n]*?/raw[^"'\n]*'''
-    r'''|../misc/data/metabolomics/for_bubbles[^"'\n]*'''
+    r'''|data/metabolomics/for_bubbles[^"'\n]*'''
     r'''|(?:data|support)/metabolomics/[^"'\n]*?lipidomic[^"'\n]*'''
     r'''|(?:data|support)/metabolomics/Normalized-mTIC_curated[^"'\n]*'''
     r'''|Lipid_data_file_JPC_cleaned\.csv'''

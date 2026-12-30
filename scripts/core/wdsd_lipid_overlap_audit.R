@@ -258,7 +258,7 @@ wp2_load_lipid_overlap_audit <- function(root = ".", data = NULL) {
     original_annotation = file.path(root, "data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv"),
     # The ledger comes from Workflow 49 since 22 Dec 2026 (wdsd_intake.R calls lipid_intake_wf49),
     # so this guard reads the table the ledger is now built from. It was the facility merge
-    # ../misc/data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv, 1,239 rows, which a 1,058-row ledger can never
+    # data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv, 1,239 rows, which a 1,058-row ledger can never
     # replay. That file is unchanged and is still the recorded export for Workflows 41 and S24.
     new_annotation = file.path(root, "data/metabolomics/cf453_liver_diet_20260617_merged.csv"),
     new_annotation_neg = file.path(root, "data/metabolomics/cf453_liver_diet_20260617_neg.csv"),

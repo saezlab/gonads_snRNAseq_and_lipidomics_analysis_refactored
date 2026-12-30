@@ -264,9 +264,9 @@ sorted_lipid_sex_bias_table <- function(effects) {
 assay_receptor_panel <- function(path) {
   receptors <- c("Ghr", "Esr1", "Ar", "Esr2", "Gper1")
   cell_types <- c("Hepatocytes", "Endothelial cells", "Stellate cells", "Immune cells", "Cholangiocytes")
-  object <- readRDS(path)
-  metadata <- object[[]]
-  counts <- SeuratObject::LayerData(object[["RNA"]], layer = "counts")
+  object <- ctc_counts_and_metadata(path)
+  metadata <- object$metadata
+  counts <- object$counts
   rm(object)
   msp_require(metadata, c("cell_type", "gonadal_type"), c("sample_name", "cell_type"))
   stopifnot(identical(rownames(metadata), colnames(counts)), all(receptors %in% rownames(counts)),

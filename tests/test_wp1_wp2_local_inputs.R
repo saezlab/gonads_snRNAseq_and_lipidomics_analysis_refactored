@@ -15,7 +15,13 @@ stopifnot(nrow(manifest) == 6L,
 # requires the frozen object itself. The other four files are compared byte for byte.
 rds <- grepl("[.]rds$", manifest$destination_relative_to_repository)
 stopifnot(sum(rds) == 2L)
-verified <- analysis_verify_inputs(manifest$destination_relative_to_repository[rds], manifest$destination_sha256[rds])
+# The whole-hepatocyte transport was rebuilt after the import and is checked against the object it records.
+hepatocytes <- manifest$destination_relative_to_repository == "data/RNA/wdsd/wdsd_hep_pseudobulks.rds"
+transport <- jsonlite::read_json("data/RNA/pseudobulk_csv/wdsd_hepatocytes/manifest.json")
+stopifnot(sum(hepatocytes) == 1L,
+          transport$source$path == manifest$destination_relative_to_repository[hepatocytes])
+expected <- replace(manifest$destination_sha256, hepatocytes, transport$source$sha256)
+verified <- analysis_verify_inputs(manifest$destination_relative_to_repository[rds], expected[rds])
 stopifnot(nrow(verified) == 2L, all(verified$verified))
 for (i in which(rds)) {
   local_copy <- analysis_resolve_recorded_path(manifest$destination_relative_to_repository[i])
@@ -23,9 +29,7 @@ for (i in which(rds)) {
       digest::digest(local_copy, file = TRUE, algo = "sha256") != manifest$destination_sha256[i])
     cat("Note: the local", manifest$destination_relative_to_repository[i], "is a later build, not the frozen import.\n")
 }
-# The two wide liver exports are not distributed either; they are compared where the source archive is at hand.
-absent <- grepl("^[.][.]/", manifest$destination_relative_to_repository) & !file.exists(manifest$destination_relative_to_repository)
-files <- manifest[!rds & !absent, ]
+files <- manifest[!rds, ]
 actual_paths <- analysis_resolve_recorded_path(files$destination_relative_to_repository, mustWork = TRUE)
 actual_sha <- vapply(actual_paths,
                      digest::digest, character(1L), file = TRUE, algo = "sha256")
@@ -33,7 +37,7 @@ stopifnot(identical(unname(actual_sha), files$destination_sha256),
           identical(as.numeric(file.info(actual_paths)$size),
                     as.numeric(files$bytes)))
 stopifnot(sum(manifest$bytes) == 30965755,
-          all(grepl("^((../misc/)?data/(RNA|metabolomics)/|docs/reference_figures/)",
+          all(grepl("^(data/(RNA|metabolomics)/|docs/reference_figures/)",
                     manifest$destination_relative_to_repository)))
 cat("WP1/WP2 repository inputs verified:", nrow(files), "files by SHA256 and byte count, two RDS objects by",
     paste(unique(verified$verification), collapse = " and "), "\n")

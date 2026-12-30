@@ -130,22 +130,19 @@ rebuilding them. Committed there are:
 - `<experiment>/`: the sample sheet and the injection list of each ion mode, and the FCG
   liver matrix, `fcg_liver_csb126/fcg_liver_csb126_matrix.csv`;
 - `lipid_crosswalk.csv`, `lipid_feature_dedup_summary.csv` and `manifest.csv`;
-- under `<experiment>/raw/`, the curated MS-DIAL exports that a panel or result reads directly:
-  the raw, TIC and BMIS exports of the sorted-hepatocyte lipids and metabolites and of the XX
-  and XO livers, and the TIC exports of the CSB334, CSB335, CSB336 and Pnpla3 experiments;
-- the feature ledger of the sorted hepatocytes, and the earlier merged FCG, gonadectomy and
-  April 2025 knockdown tables that Workflows 12, 30 and 31 read.
+- under `<experiment>/raw/`, the curated MS-DIAL exports of the facility (peak areas and the
+  TIC, mTIC or BMIS normalisation, per ion mode), from which every table above is built;
+- the feature ledger of each experiment, and the earlier merged tables that Workflows 12, 30,
+  31 and 41 read.
 
-The remaining facility exports are not committed. They are needed only by
-`scripts/maintenance/build_lipidomics_inputs.py`, which wrote the tables of each ion mode, and by
-Workflow 41, the internal-standard control. `manifest.csv` gives the path and SHA-256 of every
-export the tables were built from.
-
-To rebuild the merged tables and the crosswalk from the committed tables of each ion mode, run the
-two workflows below before any other lipid step, with `--promote`: Workflow 50 reads the feature
-ledgers that Workflow 49 then writes into `data/metabolomics/<experiment>/`.
+`manifest.csv` gives the path and SHA-256 of every export the tables were built from. The three
+commands below rebuild the tables of each ion mode from the exports, the merged tables and the
+crosswalk.
 
 ```sh
+# Facility exports to one table per experiment and ion mode.
+python3 -I scripts/maintenance/build_lipidomics_inputs.py
+
 # One row per lipid in each of the 14 experiments (Python standard library only).
 python3 -I scripts/workflows/49_lipid_feature_dedup.py --output=results/runs/lipid_dedup
 
@@ -257,16 +254,15 @@ checks in memory and write panel and table files to fresh destinations.
 ### Nucleus and follow-up cohort handoffs
 
 ```sh
-handoff=../misc/data/for_aurelien_20261204
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg \
-  --input="$handoff/1_fcg_zonation" --output=results/runs/fcg_nuclei
+  --input=data/cohorts/fcg --output=results/runs/fcg_nuclei
 ```
 
 Use `--cohort=cf453`, `gdx`, `p14` or `human` for the independent
 follow-ups. The [Workflow 19 plan](docs/workflow_plans/19_manuscript_cohort_panels.md)
 lists the five supplied inputs, manuscript outputs and verified comparisons.
 Use `--panels=4A,S13B` for the compact FCG replay. The full FCG replay also
-uses the scored object's expression and count layers. Human fitting starts
+uses the marker counts and ranks of each nucleus. Human fitting starts
 at the donor-zone pseudobulks and checks the supplied fitted roster.
 
 The [all-nucleus QC and cell-type panels](docs/workflow_plans/19_manuscript_cohort_panels.md#fcg-all-nucleus-qc-and-cell-types)
@@ -305,8 +301,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
   --output=results/runs/workflow19_sirna_responses
 ```
 
-S4C and S4D also need the Seurat objects `data/RNA/fcg_pseudobulks.rds` and
-`data/RNA/gdx_pseudobulks.rds`, which are not in the published tree.
+S4C and S4D read the FCG and gonadectomy cell-type counts in `data/RNA/cell_type_counts/`.
 
 The [binding-site replay](docs/workflow_plans/19_manuscript_cohort_panels.md#liver-ar-and-erα-binding)
 combines public liver ChIP peaks with the FCG hepatocyte contrasts for S4B
@@ -386,9 +381,9 @@ contrast summaries from the executed B1 comparison.
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo \
   --output=results/runs/workflow19_xo_lipidomics_FRESH   # reads data/metabolomics/xx_vs_xo_20260619
-handoff=PATH  # folder with the two Table S23 files; not distributed with the repository
+Rscript scripts/reports/zonation_assignment_contrasts.R --output=results/runs/zonation_assignment_contrasts
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assignment \
-  --input="$handoff/exports" --output=results/runs/workflow19_zonation_assignment_20261208_verified
+  --output=results/runs/workflow19_zonation_assignment_20261208_verified
 ```
 
 ### Whole-section RNA FISH zonation
@@ -462,8 +457,7 @@ the 6E filename. The example uses the matching local full Workflow 16 ledger.
 Replace the run names with your own fresh directories throughout. For an atlas
 and FISH handoff without the original runs, stage the reviewed panels with
 the released CSVs and input ledgers. This step only copies existing results.
-S3F includes the cell-type centres. Individual nucleus coordinates require
-the original 00b export. You can also supply full atlas and FISH runs directly.
+S3F reads the individual nucleus coordinates in `data/cohorts/fcg/fcg_all_nuclei.csv.gz`. You can also supply full atlas and FISH runs directly.
 
 ```sh
 python3 scripts/reports/stage_archived_panels.py --output results/runs/archived_panels_dec13
@@ -472,7 +466,7 @@ Rscript scripts/reports/cf453_revised_figure6.R \
   --output=results/runs/figure6bcd_20261213
 Rscript scripts/reports/cf453_manuscript_panels.R --output=results/runs/figure6e_20261213
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=human \
-  --input=../misc/data/for_aurelien_20261204/5_human_snrnaseq --output=results/runs/dec13_human
+  --input=data/external/GSE210077 --output=results/runs/dec13_human
 Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output=results/runs/workflow07_enzyme_kd_20261211
 Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --output=results/runs/workflow07_lipid_treatment
 Rscript scripts/workflows/24_maldi_msi.R --output=results/runs/workflow24_maldi_20261213_review

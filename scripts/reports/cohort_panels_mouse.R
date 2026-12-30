@@ -68,7 +68,8 @@ mouse_cohort_panels <- function(input, panels, overrides = character()) {
   stopifnot(!any(dir.exists(paths)))
   sources <- c("soares-pdf" = paste0("https://infoscience.epfl.ch/server/api/core/bitstreams/",
     "b21fd14a-ffd2-4272-8e5d-af683e4ec44d/content"),
-    "surma-data" = "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8481471/supplementaryFiles")
+    "surma-data" = paste0("https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-021-98702-5/",
+      "MediaObjects/41598_2021_98702_MOESM1_ESM.xlsx"))
   provenance <- data.frame(path = unname(paths), resolved_path = unname(paths),
     sha256 = unname(vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),
     sha256_scope = "file_bytes", verification = "direct_file_bytes", source_url = unname(sources[names(paths)]))

@@ -121,8 +121,9 @@ p14_interval_panel <- function(summary) {
 }
 
 p14_cohort_panels <- function(input, panels, overrides = character()) {
-  paths <- c(p14 = file.path(input, "p14_pseudobulks.rds"),
-    fcg = "data/RNA/fcg_pseudobulks.rds", gdx = "data/RNA/gdx_pseudobulks.rds")
+  paths <- c(p14 = "data/RNA/cell_type_counts/p14_cell_types/counts.csv",
+    fcg = "data/RNA/cell_type_counts/fcg_cell_types/counts.csv",
+    gdx = "data/RNA/cell_type_counts/gdx_cell_types/counts.csv")
   paths[names(overrides)] <- overrides
   paths <- cohort_paths(".", character(), paths)
   provenance <- analysis_provenance(paths)

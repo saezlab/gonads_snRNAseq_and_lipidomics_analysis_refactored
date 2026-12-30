@@ -108,7 +108,7 @@ dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 A3 <- "results/current/03_gonadal_sex_biased_regulatory_circuitry"
 A5 <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions"
 # Workflow 49 tables, read through the Workflow 50 crosswalk (22 Dec 2026, task 28/30); the
-# retired ../misc/data/metabolomics/lipidomics_2025031{9,25}transfections.csv were the facility merges.
+# retired data/metabolomics/lipidomics_2025031{9,25}transfections.csv were the facility merges.
 P_LIP <- c("2025-03-19" = "data/metabolomics/transfections_hepatocytes_20250319_merged.csv",
            "2025-03-25" = "data/metabolomics/transfections_hepatocytes_20250325_merged.csv")
 source("scripts/core/lipid_crosswalk.R")

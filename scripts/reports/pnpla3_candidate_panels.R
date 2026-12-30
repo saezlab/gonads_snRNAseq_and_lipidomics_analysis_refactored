@@ -28,12 +28,10 @@
 #   TableS3_FCG_sciRNAseq_as_run.csv              gonadal and chromosomal sex, per cell type
 #   TableS10a_hormone_replacement_hepatocyte_genes.csv  gonadectomy and hormone add-back
 #   TableS10_zonation_differential_results.csv    zone, sex, and zone-within-sex contrasts
-# S5G also reads cohort pseudobulks for the per-mouse points. The two objects are too
-# large to track and stay in misc/data, as for the figure scripts; the vehicle counts are
-# the tracked transport:
-#   fcg_sci/fcg_pseudobulks.rds                   43 FCG mice
-#   gdx_sci/hormone_arms/gdx_pseudobulks_8group.rds  38 csb177 mice (hormone pairs)
-#   data/RNA/cell_type_counts/gdx_cell_types/     22 csb177 vehicle mice (the two
+# S5G also reads the cell-type counts in data/RNA/cell_type_counts/ for the per-mouse points:
+#   fcg_cell_types/                               43 FCG mice
+#   gdx_hormone_cell_types/                       38 csb177 mice (hormone pairs)
+#   gdx_cell_types/                               22 csb177 vehicle mice (the two
 #                                                 sham-versus-GDX pairs, rule B)
 #
 # Run:
@@ -85,9 +83,9 @@ one <- function(path, key, value) {
 ## chromosomal sex and P14 comparisons were dropped.
 ## The panel was a forest of seven limma t statistics from four fits; it is
 ## now five two-group comparisons drawn from the mice, from two cohorts only:
-##   Gonadal sex   FCG hepatocyte pseudobulks, 43 mice (fcg_sci/fcg_pseudobulks.rds)
+##   Gonadal sex   FCG hepatocyte pseudobulks, 43 mice (fcg_cell_types)
 ##   the other four  the 38-mouse hormone replacement cohort csb177
-##                   (gdx_sci/hormone_arms/gdx_pseudobulks_8group.rds): sham against
+##                   (gdx_hormone_cell_types): sham against
 ##                   gonadectomised in each sex, and testosterone or estradiol
 ##                   add-back against vehicle in gonadectomised males.
 ## Points are mice (log2-free: CPM of the hepatocyte pseudobulk, scaled to the
@@ -101,29 +99,16 @@ one <- function(path, key, value) {
 ## gonadectomy facets are therefore a block of one colour each: what changes inside
 ## them is the gonad, not the sex.
 
-suppressPackageStartupMessages({
-  library(SeuratObject)
-})
+source(repo("scripts/core/cell_type_counts.R"))
 
-## Cohort pseudobulk objects are too large to track; they stay in misc/data, like
-## the objects the figure scripts read (scripts/figures/README.md). Everything this
-## panel asserts is written back into the repository as source data below.
-local_rds <- function(...) {
-  path <- fcgl_path(file.path("fcgl_paper", ...))
-  if (!file.exists(path)) {
-    stop(sprintf("missing cohort object: %s\n  set FCGL_ROOT if it lives elsewhere", path), call. = FALSE)
-  }
-  path
-}
-
-## One or more genes, so that an object this large is read once per cohort.
-hepatocyte_cpm <- function(path, genes) {
-  object <- readRDS(path)
-  meta <- object@meta.data[object@meta.data$cell_type == "Hepatocytes", , drop = FALSE]
-  counts <- as.matrix(SeuratObject::LayerData(object, assay = "RNA", layer = "counts"))[, rownames(meta), drop = FALSE]
+## One or more genes, read once per cohort.
+hepatocyte_cpm <- function(role, genes) {
+  object <- ctc_counts_and_metadata(repo("data/RNA/cell_type_counts", role, "counts.csv"))
+  meta <- object$metadata[object$metadata$cell_type == "Hepatocytes", , drop = FALSE]
+  counts <- object$counts[, rownames(meta), drop = FALSE]
   rm(object)
   missing <- setdiff(genes, rownames(counts))
-  if (length(missing)) stop(sprintf("%s is not in %s", paste(missing, collapse = ", "), basename(path)))
+  if (length(missing)) stop(sprintf("%s is not in %s", paste(missing, collapse = ", "), role))
   stopifnot(all(colSums(counts) > 0))
   do.call(rbind, lapply(genes, function(gene)
     data.frame(gene = gene, sample = meta$sample_name,
@@ -134,10 +119,10 @@ hepatocyte_cpm <- function(path, genes) {
 }
 `%||%` <- function(x, y) if (is.null(x)) y else x
 
-## ENZYMES are for cers6_elovl1_sex_bias below; they ride on the same read of the FCG object.
+## ENZYMES are for cers6_elovl1_sex_bias below; they ride on the same read of the FCG counts.
 ENZYMES <- c("Cers6", "Elovl1")
-fcg_all <- hepatocyte_cpm(local_rds("fcg_sci", "fcg_pseudobulks.rds"), c(GENE, ENZYMES))
-hrt_cpm <- hepatocyte_cpm(local_rds("gdx_sci", "hormone_arms", "gdx_pseudobulks_8group.rds"), GENE)
+fcg_all <- hepatocyte_cpm("fcg_cell_types", c(GENE, ENZYMES))
+hrt_cpm <- hepatocyte_cpm("gdx_hormone_cell_types", GENE)
 fcg_cpm <- fcg_all[fcg_all$gene == GENE, , drop = FALSE]
 stopifnot(nrow(fcg_all) == 43L * 3L, nrow(fcg_cpm) == 43L, nrow(hrt_cpm) == 38L,
           setequal(fcg_cpm$gonad, c("Ovaries", "Testes")))
@@ -151,8 +136,7 @@ stopifnot(identical(as.integer(table(factor(hrt_cpm$group,
 ## per sex) and not from the 38-mouse hormone object, which is missing those three. The
 ## counts are the tracked gdx_cell_types transport, i.e. the fit every other vehicle-only
 ## GDX number in the paper rests on; the testosterone and estradiol pairs, which are
-## hormone comparisons, keep the 38-mouse object.
-source(repo("scripts/core/cell_type_counts.R"))
+## hormone comparisons, keep the 38-mouse counts.
 veh_src <- local({
   owd <- setwd(FCGL_REPO); on.exit(setwd(owd), add = TRUE)
   ctc_read("gdx_cell_types")
