@@ -160,9 +160,8 @@ fig3d_numbers <- function() {
 
 ## ---- the drawing ------------------------------------------------------------
 
-fig3d_sirna_layers <- function(at) {
+fig3d_sirna_layers <- function(at, unit = FIG3D_SIRNA_UNIT) {
   shape <- FIG3D_SIRNA_SHAPE
-  unit <- FIG3D_SIRNA_UNIT
   lapply(split(shape, shape$weight), function(d)
     msp_line_pt(at$x + d$x * unit, at$y + d$y * unit, at$x + d$xend * unit, at$y + d$yend * unit,
       d$weight[1L] * unit, lineend = if (d$weight[1L] > 12) "round" else "butt"))
@@ -261,6 +260,41 @@ fig3d_panel <- function(numbers) {
     list(msp_text_pt(text$x, text$baseline, text$label, FIG3D_TEXT_PT, hjust = 0)))
   # Transparent, so that nothing beside the panel is covered by its page.
   msp_artboard_panel(unname(layers), list(numbers = as.data.frame(numbers)), FIG3D_PAGE, bg = "transparent")
+}
+
+## ---- the compact column that Figures 3D and 4H share --------------------------
+
+# One treatment of the hepatocytes as a short column: isolation, one arrow, the treatment line over the
+# cells with its icons on either side of them, and one arrow that branches to the two instruments, with
+# the length of the treatment beside its stem. James set it for the lipid treatment (4H) on 30 December
+# 2026 and asked for the siRNA design (3D) in the same format the same day. The page is 4 pt wider than
+# the drawing to the left of x = 0 so that "lipidomics" is not cut off at the page edge. `icons` are the
+# layers drawn beside the cells.
+FIG3D_FLOW_PAGE <- c(-4, 0, 68, 110)
+FIG3D_FLOW_TEXT_PT <- 6
+FIG3D_FLOW_X <- 30
+fig3d_flow_panel <- function(treatment, hours, icons, numbers) {
+  picture <- FIG3D_PICTURES
+  picture$x <- c(12.4, 31.2, 17.9, 25.0, 30.4, 8.0, 40.4)
+  picture$y <- c(16.5, 18.0, 50.6, 55.8, 50.2, 95.5, 95.0)
+  picture$width <- c(15.7, 12.9, 11.4, 11.4, 11.4, 14.8, 11.6)
+  picture$height <- c(12.07, 10.26, 11.17, 11.17, 11.17, 10.92, 11.89)
+  text <- data.frame(label = c("1\u02da hepatocyte", "isolation", treatment, "lipidomics", "RNA-seq"),
+    centre = c(rep(FIG3D_FLOW_X, 3L), 13.5, 48), baseline = c(6, 13.3, 46.5, 92.5, 92.5))
+  width <- vapply(text$label, msp_width_pt, numeric(1L), size = FIG3D_FLOW_TEXT_PT)
+  stopifnot("The text of the Figure 3D and 4H design runs past its page" =
+    all(text$centre - width / 2 >= 0 & text$centre + width / 2 <= FIG3D_FLOW_PAGE[3L] + FIG3D_FLOW_PAGE[1L]))
+  stopifnot("A pictogram of the Figure 3D and 4H design is stretched" =
+    max(abs(picture$width / picture$height / (FIG3D_PICTURES$width / FIG3D_PICTURES$height) - 1)) < .005)
+  x <- FIG3D_FLOW_X
+  layers <- c(lapply(seq_len(nrow(picture)), function(i) msp_picture_pt(file.path("support/artwork/instruments",
+      picture$file[i]), picture$x[i], picture$y[i], picture$width[i], picture$height[i])),
+    icons,
+    msp_arrow_pt(c(x, x, x), c(31.5, 77, 77), c(x, 17, 44), c(39, 85, 85), FIG3D_ARROW_PT, FIG3D_HEAD_PT),
+    list(msp_line_pt(x, 69, x, 77, FIG3D_ARROW_PT),
+      msp_text_pt(x + 3, 75.3, hours, FIG3D_FLOW_TEXT_PT, hjust = 0),
+      msp_text_pt(text$centre - width / 2, text$baseline, text$label, FIG3D_FLOW_TEXT_PT, hjust = 0)))
+  msp_artboard_panel(unname(layers), list(numbers = as.data.frame(numbers)), FIG3D_FLOW_PAGE, bg = "transparent")
 }
 
 ## ---- run --------------------------------------------------------------------

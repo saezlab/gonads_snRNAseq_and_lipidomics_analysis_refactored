@@ -178,7 +178,7 @@ stopifnot("The arrow-weight migration list has grown; it is empty and may only s
 
 # The two schematics swept on 27 December 2026, named so that a revert is caught by name and not
 # only by the sweep above: the spatial sorting schematic's own constant (it was Figure 6I until
-# 28 December 2026 and is now unplaced, bound for Figure 5E), and the hepatocyte perturbation design's pair, which 3D reads.
+# 28 December 2026 and is now unplaced, bound for Figure 5E), and the hepatocyte perturbation design's pair, which 3D and 4H read.
 source("scripts/reports/manuscript_panel_io.R")
 stopifnot("msp_page_arrow()'s default shaft is no longer the paper's one connector weight" =
     formals(msp_page_arrow)$line == ARROW_PT,
@@ -187,7 +187,7 @@ stopifnot("msp_page_arrow()'s default shaft is no longer the paper's one connect
   "The spatial sorting schematic no longer draws its arrows at the paper's one connector weight" =
     resolve("SSD_ARROW_PT") == ARROW_PT,
   "Figures 3D and 4H no longer draw their arrows at the paper's one connector weight" =
-    resolve("FIG3D_ARROW_PT") == ARROW_PT && resolve("EKDS_ARROW_PT") == ARROW_PT,
+    resolve("FIG3D_ARROW_PT") == ARROW_PT,
   # The four schematics swept on 28 December 2026, which emptied the migration list.
   "Figure 1I no longer draws its arrows at the paper's one connector weight" =
     resolve("FIG1I_ARROW_PT") == ARROW_PT,

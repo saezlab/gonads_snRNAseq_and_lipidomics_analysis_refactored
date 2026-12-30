@@ -2223,7 +2223,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/elovl_arm/tables/elovl_arm_depletion.csv",
         "support/artwork/instruments/"
       ],
-      "note": "The CSB334 knockdown design, flowing top to bottom on a transparent 77 x 178 pt page at the end of the first row, every pictogram and the 7 pt type at seven eighths of the hepatocyte design's (30 December 2026): one preparation of primary hepatocytes, siRNA against five lipid enzymes and a negative control, and the two read-outs those wells were taken for. No number is printed; the script recomputes and asserts six arms of four wells, 24 libraries and 758 kept lipids on every run. The pictograms, the siRNA duplex icon, the 8 pt type and the arrow weights are those of scripts/reports/hepatocyte_perturbation_design_schematic.R, which the script sources so that the two designs cannot drift apart. It was a 94 x 380 pt column in the second row of Figure 3 until 27 December 2026, when it moved into the top row; it was re-flowed across the page that day and drawn as a column again the same evening. Neither move rescaled anything: the 8 pt type, the pictograms and their aspect ratios are unchanged. The drawing is cut into four rigid stations - the isolation, the transfection and one for each read-out - whose internal geometry is the hepatocyte perturbation design's own; only the space between them is computed, the height left over going into the two flow gaps and the width into the fork between the read-outs. The base layout is Figure 4D's own, read out of that script at load time, so the geometry as well as the vocabulary is the sibling panel's; the arrows are redrawn, because a column's flow cannot borrow a row's coordinates, and the script asserts that no two labels touch, that nothing runs past the page, that the flow runs down the page and that the fork sends one read-out to each side."
+      "note": "The CSB334 knockdown design on a transparent 68 x 110 pt page at the end of the first row, in the format of Figure 4H since 30 December 2026: one preparation of primary hepatocytes, siRNA against five lipid enzymes and a negative control, and lipidomics and RNA-seq of the same wells after 48 h. No count is printed; the script recomputes and asserts six arms of four wells, 24 libraries and 758 kept lipids on every run. The page, 6 pt type, pictograms and arrows are fig3d_flow_panel() of scripts/reports/hepatocyte_perturbation_design_schematic.R, which also draws Figure 4H, so the two designs differ only in the treatment line and the icons beside the cells."
     },
     {
       "refs": [
@@ -4931,7 +4931,7 @@
       "05b": "e49c061b8cf9041219bda85e72dbdb1f70d266b7e2475b62667da115d953be9a",
       "05c": "1739cea32c99cd68c158f5e6ed0d9963ca49fdb10d3309c9a61a4ddb30471229",
       "06": "713b3d5922f33c2c2e1fe517f613a50fbab421c35cbe0e1a412b037a29bb84fe",
-      "07": "737dc6495ebd353e49553fc9906a3b6d3f69ddb4ce785131d1fc43b56cbf5314",
+      "07": "4423cf78b0bd942a022fb679c45f1259c6605f03b3551204a3842fe0db0aef65",
       "07b": "57fc7a0dcfe9bd01bc9a9841fc4a97830450c8287d4c56e5fbab36e87bac39bb",
       "07c": "e6a6c532b4ed894f1744d66a07f7c21e3d3e6f75ee8f67f54e385f2d638ed5e0",
       "08": "732dc89f0f119bc8d3a4a78f8e66a155aa8d3fc24238e2831c8b723e423ca8d4",
@@ -4944,7 +4944,7 @@
       "16": "9dd53026ab2bba538a5cb29e8f3d096121e3e248b05d475b92ccc133e11db09c",
       "17": "24593ceadaf80f2fa22eeefc96e23a1f8ba5477bad7c6fd969d4383210da4047",
       "18": "d994f2d43ab9f90ca147b1b886f393f270a14f2cf24546b23b1692e09fa156fc",
-      "19": "3fc8f714c84da424bdcf3a96698d02005fe72e4fee10d4304df8e76ff1d0b504",
+      "19": "9816cfadb53a15d930600736bf81968e55d3a11a778a18cfe791c59aad52e1ae",
       "23": "91e5f7a113bfb28cc09083e19d012340b1ff9cbca55e9670eb85a8c50ee291b8",
       "24": "204e4bf1fc36c10f4a48e77e5f7caa7e5679c259afba0c35a78ce6a6b2c69b6b",
       "25": "3232628295c3ee76d5d3d802e4ad6c7859c21879c3ae78c14e37d407e26ab708",
@@ -4991,7 +4991,7 @@
       "PKN": "8549c694bc70b5975f9bef1c0c72aaa3f5c7bf1e2279e1c9f90a7567dc8bd364",
       "enzyme_knockdown_arm_grid": "06787ac797d5b4df892fa32bf3311ceb8510bd18df4151b43bc1b03fdfe37ee6",
       "enzyme_knockdown_class_survey": "3cbd420d7fbaf0a1bfc6fa818e4d5275e047a12f3b53314139a84318d5b0b267",
-      "enzyme_knockdown_design_schematic": "afcb8c39b2519ea8d39a63b7339de4cc9d146ad647c41eecb71fc36b739ddcce",
+      "enzyme_knockdown_design_schematic": "b61b397ad9176538d38a00fb806f985ae3c06b40f1d60a5ba8ff4370d9a61c48",
       "enzyme_panel_zonation": "ddc6b8fdea7832003c890e51c6c8e3c46b54e1ba2ec9e33f92befc88984a3f89",
       "saved_manuscript_panels": "02a394aabf741fb8100217f2954e3ec93ab0e87cf3739d9e036cf99867854391",
       "spatial_sorting_design_schematic": "b3c813e8c48309de4ccdddc65b0d4e63eaa4d297a55d84cfe84a4c6fdf669205",
@@ -5015,12 +5015,12 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "203caa71831da58e956a03117c9bb3517aa14f0329f20e91574dd0f3fd84c881",
+      "scripts/reports": "d6bf43909b3d09c6ded27a11fc64bcd9be3e309f61b2a610d5ba3d272b4c7122",
       "scripts/runners": "15c31bbcc91e9d0a679d5f3b7c2c9604505b01d5b17e71e8fa8d2ab8809015cb",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "scripts/workflows": "3c3e04078f5ce7430964f7cd32112e2e090751cc2939e88a197c9067b2cb0399",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "0d120912e59cc4d5fa024400fc8a2c5ee7040caa4f8f0f5fc33711db09d28edd"
+      "tests": "c2bea239d707b359a9fbdf6754a10af0f888893229b1adad6edafec2a40911c6"
     }
   }
 }
