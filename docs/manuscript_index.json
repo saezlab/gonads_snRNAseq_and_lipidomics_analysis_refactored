@@ -36,7 +36,7 @@
   "sections": [
     {
       "id": "01",
-      "title": "Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex",
+      "title": "Gonadal hormones shape sex differences in hepatic lipid composition",
       "folder": "01_gonadal_sex_and_hepatic_lipid_homeostasis",
       "methods": [
         "Mouse models",
@@ -46,7 +46,7 @@
     },
     {
       "id": "02",
-      "title": "Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex",
+      "title": "Gonadal hormones shape sex differences in hepatocyte gene expression",
       "folder": "02_gonadal_sex_and_hepatocyte_gene_expression",
       "methods": [
         "Single-cell combinatorial indexing RNA sequencing",
@@ -57,7 +57,18 @@
     },
     {
       "id": "03",
-      "title": "Gonadal sex-biased gene-lipid associations in hepatocytes",
+      "title": "Gonadal sex bias falls on individual lipid enzymes that set acyl chain length",
+      "folder": "03_gonadal_sex_biased_regulatory_circuitry",
+      "methods": [
+        "Integrative analysis of sci-RNA-seq and lipidomics data",
+        "Primary hepatocyte isolation and perturbations",
+        "Bulk RNA-sequencing",
+        "Proteomics"
+      ]
+    },
+    {
+      "id": "03b",
+      "title": "Gonadal sex organizes a hepatocyte gene-lipid network",
       "folder": "03_gonadal_sex_biased_regulatory_circuitry",
       "methods": [
         "Integrative analysis of sci-RNA-seq and lipidomics data",
@@ -68,7 +79,7 @@
     },
     {
       "id": "04",
-      "title": "Distinct gonadal sex biases in pericentral and periportal hepatocytes",
+      "title": "Pericentral and periportal hepatocytes carry distinct gonadal sex biases",
       "folder": "04_pericentral_and_periportal_hepatocyte_bias",
       "methods": [
         "Single-cell combinatorial indexing RNA sequencing",
@@ -80,7 +91,7 @@
     },
     {
       "id": "05",
-      "title": "Gene-lipid associations with gonadal sex-polarised zonation bias",
+      "title": "Gonadal sex polarizes gene-lipid associations along the portocentral axis",
       "folder": "05_sex_polarised_zonation_gene_lipid_interactions",
       "methods": [
         "Single-cell combinatorial indexing RNA sequencing",
@@ -90,7 +101,7 @@
     },
     {
       "id": "06",
-      "title": "Sex-specific impact of chronic Western diet on gene-lipid associations",
+      "title": "Chronic Western diet remodels gene-lipid programs in a sex-specific manner",
       "folder": "06_western_diet_and_gene_lipid_circuitry",
       "methods": [
         "Mouse models",
@@ -319,7 +330,7 @@
         "Fig1K"
       ],
       "sections": [
-        "03",
+        "03b",
         "01"
       ],
       "title": "Mouse liver and human plasma sphingolipid sex effects by N-acyl chain length",
@@ -553,7 +564,7 @@
         "Fig4A"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "MOFA variance explained and gonadal enrichment",
       "state": "output",
@@ -572,7 +583,7 @@
         "Fig4B"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Species-level hepatocyte gene–lipid–TF network",
       "state": "output",
@@ -594,7 +605,7 @@
         "Fig4C"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Cytochrome P450 network excerpt",
       "state": "output",
@@ -615,7 +626,7 @@
         "Fig4D"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "The Cyp2c38 knockdown took the transcript down",
       "state": "output",
@@ -635,7 +646,7 @@
         "Fig4E"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "CYP2C38 abundance by KO proteomics",
       "state": "output",
@@ -655,7 +666,7 @@
         "Fig4F"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Cyp2c38 in vitro lipid concordance",
       "state": "output",
@@ -676,7 +687,7 @@
         "Fig4G_male"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Female and male Cyp2c38 in vivo lipid concordance",
       "state": "output",
@@ -696,7 +707,7 @@
         "Fig4H"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Lipid treatment of primary hepatocytes: design",
       "state": "output",
@@ -715,7 +726,7 @@
         "Fig4I"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Every applied ceramide and the applied sphingomyelin reached the hepatocytes",
       "state": "output",
@@ -737,7 +748,7 @@
         "Fig4J"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "The sex-biased N-acyl chain is the bioactive one",
       "state": "output",
@@ -761,7 +772,7 @@
         "Fig4K"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Sex-biased genes changed by C22:0 ceramide, in FCG mice and in hepatocytes",
       "state": "output",
@@ -1437,7 +1448,7 @@
         "FigS5E"
       ],
       "sections": [
-        "03",
+        "03b",
         "02"
       ],
       "title": "Hormone replacement and the gonadal sex-biased regulatory programme",
@@ -1479,7 +1490,7 @@
         "FigS5G"
       ],
       "sections": [
-        "03",
+        "03b",
         "02"
       ],
       "title": "Pnpla3, the obvious candidate: gonadal, post-pubertal, hormone-responsive",
@@ -1503,7 +1514,7 @@
         "FigS5H"
       ],
       "sections": [
-        "03",
+        "03b",
         "01"
       ],
       "title": "Pnpla3 heterozygous knockout liver lipidome, against the sex difference in the same run",
@@ -1526,7 +1537,7 @@
         "FigS5I"
       ],
       "sections": [
-        "03",
+        "03b",
         "01"
       ],
       "title": "Pnpla3 is periportal and its sex difference is concentrated there",
@@ -1777,7 +1788,7 @@
         "FigS9A"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Full hepatocyte gene–lipid–TF network",
       "state": "output",
@@ -1797,7 +1808,7 @@
         "FigS9B"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Hepatocyte identity marker expression after siRNA",
       "state": "output",
@@ -1816,7 +1827,7 @@
         "FigS9C"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Cyp2d9 in vitro lipid concordance",
       "state": "output",
@@ -1836,7 +1847,7 @@
         "FigS10A"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Shared and target-specific transcript response after knockdown",
       "state": "output",
@@ -1861,7 +1872,7 @@
         "FigS10B"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Knockdown efficiency and lipid outcomes across siRNA rounds",
       "state": "output",
@@ -1888,7 +1899,7 @@
         "FigS10C"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Transcript checks for the stated enzyme knockdown designs",
       "state": "output",
@@ -1909,7 +1920,7 @@
         "FigS10D"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Lipid response to five TF and enzyme knockdowns, by lipid class (CSB336)",
       "state": "output",
@@ -1931,7 +1942,7 @@
         "FigS11A"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Body and liver weight of the Cyp2c38 hetKO omics mice",
       "state": "output",
@@ -1952,7 +1963,7 @@
         "FigS11B"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Bulk RNA response to lipid treatment of primary hepatocytes",
       "state": "output",
@@ -1974,7 +1985,7 @@
         "FigS11C"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "The Cyp2c family in the lipid-treated hepatocytes",
       "state": "output",
@@ -1997,7 +2008,7 @@
         "FigS11D"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Hallmark enrichment of the C22:0 ceramide response",
       "state": "output",
@@ -2024,7 +2035,7 @@
         "FigS11E"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "LPS 18:0* in lipid-treated hepatocytes, vehicle and LPS(18:0) per replicate set",
       "state": "output",
@@ -2044,7 +2055,7 @@
         "FigS12A"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Directed COSMOS+ network from Factor 1",
       "state": "output",
@@ -2068,7 +2079,7 @@
         "FigS12B"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Rxra knockdown phosphatidic acid and Pld1 transcript specificity",
       "state": "output",
@@ -2090,7 +2101,7 @@
         "FigS12C"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "COSMOS+ cutoff and depth stability",
       "state": "output",
@@ -2696,7 +2707,7 @@
         "FigS17E"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Cell death and stress programmes in every in vitro experiment",
       "state": "output",
@@ -4032,7 +4043,7 @@
         "TableS16"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Hepatocyte gene–lipid–TF network",
       "state": "output",
@@ -4049,7 +4060,7 @@
         "TableS17"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "COSMOS+ threshold and depth stability",
       "state": "output",
@@ -4072,7 +4083,7 @@
         "TableS18"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Global hepatocyte network validation scores",
       "state": "output",
@@ -4093,7 +4104,7 @@
         "TableS19"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Knockdown efficiency and lipid outcomes across siRNA rounds",
       "state": "output",
@@ -4112,7 +4123,7 @@
         "TableS20"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Shared and specific siRNA gene expression responses",
       "state": "output",
@@ -4124,19 +4135,19 @@
         "TableS20a": {
           "title": "CSB334 per-contrast RNA-seq fits",
           "sections": [
-            "03"
+            "03b"
           ]
         },
         "TableS20b": {
           "title": "CSB336 per-contrast RNA-seq fits",
           "sections": [
-            "03"
+            "03b"
           ]
         },
         "TableS20c": {
           "title": "April 2025 per-contrast RNA-seq fits",
           "sections": [
-            "03"
+            "03b"
           ]
         }
       },
@@ -4157,7 +4168,7 @@
         "TableS21"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Gene expression response to treatment with lipids",
       "state": "output",
@@ -4332,7 +4343,7 @@
         "06",
         "01",
         "02",
-        "03",
+        "03b",
         "04",
         "05"
       ],
@@ -4355,7 +4366,7 @@
         "TableS31"
       ],
       "sections": [
-        "03"
+        "03b"
       ],
       "title": "Lipidomic response of primary hepatocytes to lipid treatment",
       "state": "output",

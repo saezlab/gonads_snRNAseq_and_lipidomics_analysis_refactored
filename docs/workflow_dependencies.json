@@ -2952,6 +2952,7 @@
       "data/Suppl_Table_1_OverviewData.xlsx",
       "../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
      ],
+     "availability_note": "The overview workbook is tracked. The FCG lipid intensity matrix is a local DKFZ path; the repository's own FCG lipidomics inputs are data/metabolomics/fcg_liver_csb126_merged.csv, _neg.csv and _pos.csv.",
      "producer": "49",
      "mode": "fit or validate-only",
      "role": "Four genotype groups and log2-transformed lipid intensities on Workflow 03's RNA-matched roster."
@@ -3083,6 +3084,7 @@
      ],
      "producer": "49",
      "mode": "gdx S5D",
+     "availability_note": "The merged hormone-arm lipid table is tracked; lipid_crosswalk.csv is a local DKFZ helper used only for this cross-check.",
      "role": "Cross-checks overlapping feature IDs, ontology and intensities in the hormone-arm lipid input."
     },
     {
@@ -3261,12 +3263,14 @@
      "name": "Sorted-hepatocyte small molecules and lipids",
      "paths": [
       "../misc/data/metabolomics/sorted_hepatocytes_metab_exp1_20261103/raw",
-      "../misc/data/metabolomics/sorted_hepatocytes_exp1_20261106/raw"
+      "data/metabolomics/sorted_hepatocytes_exp1_20261106_merged.csv",
+      "data/metabolomics/sorted_hepatocytes_exp1_20261106_neg.csv",
+      "data/metabolomics/sorted_hepatocytes_exp1_20261106_pos.csv"
      ],
      "producer": "curated",
      "mode": "assays S1H and sorted S15A/S15E/S15F/6I",
      "role": "Curated MS-DIAL areas for paired PC and PP fractions. S1H uses negative-mode lipid raw areas. S15A uses the negative-mode small molecules. S15E plots negative-mode TIC areas of PI 36:2 and PI 40:6 and fits both lipid ion modes' raw areas. Figure 6I fits the raw areas of the chain-resolved sphingolipids of both ion modes inside each zone.",
-     "availability_note": "Tracked curated exports from the November core-facility archives, with LF line endings (archive checksums in the folder README)."
+     "availability_note": "The sorted-hepatocyte lipid exports are tracked under data/metabolomics/; the small-molecule raw folder is a local DKFZ path. Both are curated exports from the November core-facility archives, with LF line endings (archive checksums in the folder README)."
     },
     {
      "name": "FCG N-acyl chain axis",
@@ -3329,6 +3333,7 @@
      ],
      "producer": "49",
      "mode": "plasma and mouse",
+     "availability_note": "The FCG lipid intensity matrix is a local DKFZ path; the repository's own FCG lipidomics inputs are data/metabolomics/fcg_liver_csb126_merged.csv, _neg.csv and _pos.csv. The other files are tracked.",
      "role": "The 1,069 deduplicated lipids and the 43 mice used to sum abundances and fit the mouse gonadal effect."
     },
     {
@@ -5615,6 +5620,7 @@
      ],
      "producer": "49",
      "mode": "plot-only",
+     "availability_note": "The FCG lipid intensity matrix is a local DKFZ path; the repository's own FCG lipidomics inputs are data/metabolomics/fcg_liver_csb126_merged.csv, _neg.csv and _pos.csv. The other files are tracked.",
      "role": "Matched-cohort PCA and mouse group labels"
     },
     {
