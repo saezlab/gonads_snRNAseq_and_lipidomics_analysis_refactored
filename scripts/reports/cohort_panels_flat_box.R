@@ -1,6 +1,5 @@
 # Figures 4D and 4E lie on their side (James, 30 December 2026: "rotate them 90 degrees to the
-# right"), so the two checks stack inside the height of the scatters beside them; Figure 4I
-# (cohort_panels_lipid_loading.R) is drawn in the same format. assay_flat_box() redraws a panel that
+# right"), so the two checks stack inside the height of the scatters beside them. assay_flat_box() redraws a panel that
 # assay_scaled_box() has built, from the same points, tests and undetected animals; nothing is
 # recomputed here, and the statistics drawn as stars are the ones the panel was built with.
 assay_flat_box <- function(panel, colours, axis_title, width, height, symbols = FALSE,

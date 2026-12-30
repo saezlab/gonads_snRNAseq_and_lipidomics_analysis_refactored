@@ -40,7 +40,7 @@ figure,kind,reference,file,left_pt,top_pt,width_pt,height_pt,scale,artwork_scale
 4,panel,Fig4G,Figure4/Figure4G.pdf,287.4820,233.7800,156.0,218.0,1.0,1.0,G,290.4935,248.2000,Arial Bold,12.0,"Layout approved by James, 30 December 2026. Row 2; the female half of 4G, which carries the letter."
 4,panel_continuation,Fig4G_male,Figure4/Figure4G_male.pdf,439.4270,233.7800,156.0,218.0,1.0,1.0,,,,,,"Layout approved by James, 30 December 2026. Row 2; the male half of 4G, 7 pt of white from the female half, whose y axis and letter it shares, so this row is a panel_continuation."
 4,panel,Fig4H,Figure4/Figure4H.pdf,9.4300,504.3990,68.0,110.0,1.0,1.0,H,11.2000,475.1000,Arial Bold,12.0,"Layout approved by James, 30 December 2026. Row 3, centred on the height of 4J's plots."
-4,panel,Fig4I,Figure4/Figure4I.pdf,94.5060,484.1880,162.0,150.0,1.0,1.0,I,97.5184,475.1000,Arial Bold,12.0,"Layout approved by James, 30 December 2026. Row 3, centred on 4J's ink."
+4,panel,Fig4I,Figure4/Figure4I.pdf,97.6740,485.5600,150.0,174.0,1.0,1.0,I,97.5184,475.1000,Arial Bold,12.0,"Row 3; both ends of its y axis level with 4J's plots, so its x axis is level with 4J and 4K."
 4,panel,Fig4J,Figure4/Figure4J.pdf,257.3290,477.2940,165.0,166.0,1.0,1.0,J,265.3987,475.1000,Arial Bold,12.0,"Layout approved by James, 30 December 2026. Row 3; its ink starts 8 pt below the row's letters."
 4,panel,Fig4K,Figure4/Figure4K.pdf,429.4890,461.6940,170.0,190.0,1.0,1.0,K,434.0671,475.1000,Arial Bold,12.0,"Layout approved by James, 30 December 2026. Row 3; x axis level with 4J."
 5,connectors,Fig5_connectors,Figure5/Figure5_connectors.pdf,0.0,0.0,612.0,792.0,1.0,1.0,,,,,,"FCGL_Fig4.ai, artboard origin (figure_connectors.R)"

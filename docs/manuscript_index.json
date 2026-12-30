@@ -730,7 +730,7 @@
         "../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/chain_axis_replication_fcg_vs_cf453.csv"
       ],
-      "note": "One row per applied lipid of the CSB335 treatment - the ceramides C16:0, C18:0, C22:0 and C24:1 and the sphingomyelin SM(18:0;O2/16:0) - with the four treated wells of its own arm as log2 fold change over the mean of the four vehicle wells; the dashed line at 0 is the vehicle. The stars are the FDR of the saved blocked limma, all below 0.001, and each row's fold change is checked against that fit on every run. Row colour is the sex bias of the lipid's N-acyl chain in the FCG liver lipidome, read from the saved chain axis: only C22:0 is male-biased. The applied LPS is left out because its uptake is not confirmed (Figure S11D). Nothing is refitted."
+      "note": "One box per applied lipid of the CSB335 treatment - the ceramides C16:0, C18:0, C22:0 and C24:1 and the sphingomyelin SM(18:0;O2/16:0) - with the four treated wells of its own arm as log2 fold change over the mean of the four vehicle wells; the dashed line at 0 is the vehicle. The stars are the FDR of the saved blocked limma, all below 0.001, and each lipid's fold change is checked against that fit on every run. Box colour is the sex bias of the lipid's N-acyl chain in the FCG liver lipidome, read from the saved chain axis: only C22:0 is male-biased. The applied LPS is left out because its uptake is not confirmed (Figure S11D). Nothing is refitted."
     },
     {
       "refs": [

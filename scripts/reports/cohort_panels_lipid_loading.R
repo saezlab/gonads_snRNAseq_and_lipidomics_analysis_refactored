@@ -2,9 +2,9 @@
 #
 # The experiment applied four ceramides - C16:0, C18:0, C22:0 and C24:1 - and one sphingomyelin,
 # and Figure 4J counts the genes each arm changed: 1,749 for C22:0 and none for the rest. That
-# count only means anything if every arm was delivered, which is what this panel shows. One row
-# per applied lipid, each well drawn, the dashed line at 0 standing for the vehicle wells the row
-# is measured against.
+# count only means anything if every arm was delivered, which is what this panel shows. One box
+# per applied lipid along the x axis, each well drawn, the dashed line at 0 standing for the
+# vehicle wells the lipid is measured against.
 #
 # HISTORY. Until 29 December 2026 the panel plotted abundance as a percentage of the total ion
 # current, one trace per ceramide from vehicle to treated, with a 95% confidence band behind each
@@ -18,13 +18,14 @@
 #   * "dont show controls, simply put a dashed line where they would be" - every control row sat
 #     at 0 by construction, so drawing it spent half the panel's height saying nothing.
 # The applied sphingomyelin was added the same evening ("add the SM that was included in the
-# experiment"), and the rows are named by their full lipid names rather than by chain, so the
-# panel names the same species as Figure 4J's axis and the legend.
+# experiment"), and the lipids are written with their full names rather than by chain, so the
+# panel names the same species as Figure 4J's axis and the legend. The boxes were turned upright
+# later that day ("flip axes so Lipid abundance is Y and lipid conditions X").
 #
 # Every value is read from tracked files: the deduplicated Workflow 49 intake of the CSB335
 # lipidomics delivery, the sample sheet (treatment and replicate block per well), the saved
 # Workflow 07 uptake table, which supplies the blocked limma fold change and FDR drawn as stars,
-# and the saved chain axis, which supplies each chain's sex bias and so each row's colour.
+# and the saved chain axis, which supplies each chain's sex bias and so each box's colour.
 # Nothing is refitted here, and every well is read and written to the panel's source data.
 
 # The species each arm applies, by the canonical name applied_species_uptake.csv records, so a
@@ -35,7 +36,7 @@ LOADING_ARMS <- c("C16-Cer" = "Cer(18:1;O2/16:0)", "C18-Cer" = "Cer(18:1;O2/18:0
   "C22-Cer" = "Cer(18:1;O2/22:0)", "C24-Cer" = "Cer(18:1;O2/24:1)",
   "SM" = "SM(18:0;O2/16:0)")
 
-# The FCG sex bias of each N-acyl chain, as Workflow 50's chain axis saved it. A row is coloured
+# The FCG sex bias of each N-acyl chain, as Workflow 50's chain axis saved it. A box is coloured
 # by the SIGN of its own chain's median moderated t, never by the lipid's name, so a change in the
 # lipidome recolours the panel through this file or fails the assertion below. The applied
 # sphingomyelin carries a C16:0 N-acyl chain and is therefore red, like the C16:0 ceramide.
@@ -49,9 +50,9 @@ LOADING_UPTAKE <- file.path("results/current/03_gonadal_sex_biased_regulatory_ci
 
 # The page, in points, of the slot Figure 4I occupies in the third row of the assembled figure
 # (results/figure_panels/main_figure_layout.csv). It is drawn at that size and placed at 100%, so
-# its 7 and 8 pt type prints at 7 and 8 pt. James set the width on 30 December 2026 ("make I a bit
-# wider", twice) and the height when the control rows went ("make I shorter").
-if (!exists("LOADING_PAGE_PT")) LOADING_PAGE_PT <- c(162, 150)
+# its 7 and 8 pt type prints at 7 and 8 pt. The y axis is as tall as the two plots of Figure 4J
+# beside it, 124 pt, so both ends of the two panels are level; the names hang below, as in 4K.
+if (!exists("LOADING_PAGE_PT")) LOADING_PAGE_PT <- c(150, 174)
 LOADING_PAGE_MM <- LOADING_PAGE_PT / 72 * 25.4
 
 # N-acyl carbons of a sphingolipid written as class(backbone/N-acyl), by the rule the published
@@ -67,7 +68,7 @@ loading_n_acyl <- function(species) {
   carbons
 }
 
-# Figure 4I. One row per applied lipid: the four treated wells of that arm, as log2 of their own
+# Figure 4I. One box per applied lipid: the four treated wells of that arm, as log2 of their own
 # arm's fold change over the four vehicle wells, with a box across them and the saved FDR as stars.
 assay_applied_loading <- function(arms = LOADING_ARMS) {
   stopifnot(length(arms) == 5L, !is.null(names(arms)), !anyDuplicated(arms))
@@ -88,7 +89,7 @@ assay_applied_loading <- function(arms = LOADING_ARMS) {
   male <- chain_axis$median_t_fcg[at] > 0
   # The encoding is the panel's content, so it is asserted rather than assumed: one applied chain,
   # C22:0, is male-biased in the FCG liver and the rest are female-biased. If the lipidome ever
-  # changes that, the panel stops drawing one blue row against four red and must be reconsidered.
+  # changes that, the panel stops drawing one blue box against four red and must be reconsidered.
   stopifnot("Exactly one applied lipid carries a male-biased chain" = sum(male) == 1L)
   gonadal <- get_color_palette("gonadal")
   colours <- stats::setNames(unname(ifelse(male, gonadal[["Testes"]], gonadal[["Ovaries"]])),
@@ -128,7 +129,7 @@ assay_applied_loading <- function(arms = LOADING_ARMS) {
     "An applied-lipid FDR is no longer below 0.001" = all(statistics$adj.P.Val < .001))
 
   # Fixed geometry, asserted against the data: the wells run from 1.9 to 5.7 in log2 today, and
-  # the dashed line at 0 is the vehicle every row is measured against, so it must stay on the page.
+  # the dashed line at 0 is the vehicle every lipid is measured against, so it must stay on the page.
   limits <- c(-.3, 6.2)
   breaks <- c(0, 2, 4, 6)
   stopifnot("A well of Figure 4I lies outside its axis" =
@@ -138,42 +139,37 @@ assay_applied_loading <- function(arms = LOADING_ARMS) {
     "Figure 4I's axis no longer contains its breaks" =
       all(breaks >= limits[1L] & breaks <= limits[2L]))
 
-  # Stars past the highest well of each row, in the manner of Figures 4D and 4E, and turned with
-  # the row so they read across it. * p < 0.05, ** p < 0.01, *** p < 0.001; the exact FDRs are in
-  # the legend and in the panel's source data.
+  # Stars above the highest well of each lipid. * p < 0.05, ** p < 0.01, *** p < 0.001; the exact
+  # FDRs are in the legend and in the panel's source data.
   tests <- data.frame(species = factor(unname(arms), unname(arms)),
     p_value = statistics$adj.P.Val,
     text = ifelse(statistics$adj.P.Val < .001, "***",
       ifelse(statistics$adj.P.Val < .01, "**", "*")))
   tests$at <- as.numeric(tapply(points$log2_fold_change, points$species, max)[
-    as.character(tests$species)]) + .37
+    as.character(tests$species)]) + .3
   stopifnot("A Figure 4I star lies outside its axis" = all(tests$at < limits[2L]))
 
-  row_of <- function(x) factor(as.character(x), rev(unname(arms)))
-  points$row <- row_of(points$species)
-  tests$row <- row_of(tests$species)
-  # Each lipid name is written over two lines, breaking after the backbone, so the rows can carry
-  # full names rather than chain abbreviations without eating the plot's width.
-  row_label <- function(v) sprintf("<span style='color:%s'>%s/<br>%s</span>",
+  # Each lipid name is turned and written over two lines, breaking after the backbone, so the axis
+  # carries full names without the panel growing far below the x axes of Figures 4J and 4K.
+  lipid_label <- function(v) sprintf("<span style='color:%s'>%s/<br>%s</span>",
     colours[v], sub("/.*", "", v), sub(".*/", "", v))
 
-  plot <- ggplot2::ggplot(points, ggplot2::aes(log2_fold_change, row)) +
-    ggplot2::geom_vline(xintercept = 0, linetype = "dashed", linewidth = msp_pt_to_linewidth(.5)) +
-    ggplot2::geom_boxplot(ggplot2::aes(fill = row), orientation = "y", width = .5,
-      outlier.shape = NA, linewidth = .2, median.linewidth = .2) +
-    ggplot2::geom_point(position = ggplot2::position_jitter(width = 0, height = .12, seed = 1L),
+  plot <- ggplot2::ggplot(points, ggplot2::aes(species, log2_fold_change)) +
+    ggplot2::geom_hline(yintercept = 0, linetype = "dashed", linewidth = msp_pt_to_linewidth(.5)) +
+    ggplot2::geom_boxplot(ggplot2::aes(fill = species), width = .5, outlier.shape = NA,
+      linewidth = .2, median.linewidth = .2) +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = .12, height = 0, seed = 1L),
       shape = 16, size = 1) +
-    ggplot2::geom_text(data = tests, ggplot2::aes(at, row, label = text), inherit.aes = FALSE,
-      hjust = .5, vjust = .35, angle = -90, size = 9, size.unit = "pt",
-      family = manuscript_panel_font) +
+    ggplot2::geom_text(data = tests, ggplot2::aes(species, at, label = text), inherit.aes = FALSE,
+      hjust = .5, vjust = .6, size = 9, size.unit = "pt", family = manuscript_panel_font) +
     ggplot2::scale_fill_manual(values = colours, guide = "none") +
-    ggplot2::scale_y_discrete(labels = row_label) +
-    ggplot2::scale_x_continuous(breaks = breaks) +
-    ggplot2::coord_cartesian(xlim = limits, clip = "off") +
-    ggplot2::labs(x = "Lipid abundance<br>(log2FC vs Ctrl)", y = NULL) +
-    msp_theme() + msp_markdown_titles("x") +
-    ggplot2::theme(axis.text.y = ggtext::element_markdown(),
-      plot.margin = ggplot2::margin(2, 4.1, 2, 2, "mm"))
+    ggplot2::scale_x_discrete(labels = lipid_label, expand = ggplot2::expansion(add = .5)) +
+    ggplot2::scale_y_continuous(breaks = breaks, expand = ggplot2::expansion(0)) +
+    ggplot2::coord_cartesian(ylim = limits, clip = "off") +
+    ggplot2::labs(x = NULL, y = "Lipid abundance<br>(log2FC vs Ctrl)") +
+    msp_theme() + msp_markdown_titles("y") +
+    ggplot2::theme(axis.text.x = ggtext::element_markdown(angle = 90, hjust = 1, vjust = .5, halign = 1),
+      plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"))
 
   msp_panel(plot, list(
     wells = points[c("sample_id", "species", "treatment", "replicate_block", "pct",
