@@ -298,7 +298,8 @@ sclp_panels <- function(output, supp_output, figure1_output) {
   A_X_TITLE <- "N-acyl chain length (carbons)"
   ## Figure 1K: both species, at Figure 1's type (9 pt axis titles, 7 pt ticks, 7.5 pt headings, as
   ## 1J beside it) and at 1J's page height, so the two x axes stand level.
-  K_W <- 166; K_H <- 208
+  ## 161 pt wide since 30 December 2026 (166 before), for the white space between 1J and 1K.
+  K_W <- 161; K_H <- 208
   pK <- A$plot +
     ggplot2::scale_y_continuous(n.breaks = 3, labels = msp_minus) +
     ggplot2::labs(x = A_X_TITLE) +

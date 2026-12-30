@@ -53,18 +53,26 @@ msp_lipid_pca <- function(io, paths, chromosome) {
   # panel instead of a legend box, and all 43 mice drawn (the first-submission panel's y range hid
   # three of them). The 43 are the lipid-profiled mice that also have snRNA-seq.
   stopifnot(nrow(d) == 43L, sum(d$group == "Ovaries") == 21L, sum(d$group == "Testes") == 22L)
-  key <- sprintf("<span style='color:%s'>%s</span>&emsp;&emsp;<span style='color:%s'>%s</span>",
-    GONADAL_COLORS[["Ovaries"]], GONADAL_LABELS[["Ovaries"]],
-    GONADAL_COLORS[["Testes"]], GONADAL_LABELS[["Testes"]])
+  # The two names are centred on the page together, 7 pt apart, on the baseline of the title line that
+  # keeps their room. Their symbols are drawn in strokes: the glyphs of Arial are too thin.
+  names_pt <- vapply(GONADAL_LABELS[c("Ovaries", "Testes")], function(label)
+    attr(msp_sex_text(label, grid::unit(0, "npc"), grid::unit(0, "npc"), 8.5), "width_pt"), 0)
+  names_left <- FIG1B_PAGE_MM[1L] * 72 / 25.4 / 2 - (sum(names_pt) + 7) / 2 + c(0, names_pt[[1L]] + 7)
+  key <- lapply(1:2, function(i) {
+    group <- c("Ovaries", "Testes")[i]
+    ggplot2::annotation_custom(msp_sex_text(GONADAL_LABELS[[group]],
+      grid::unit(1, "npc") + grid::unit(5.48 - FIG1B_PAGE_MM[1L] * 72 / 25.4 + names_left[i], "bigpts"),
+      grid::unit(1, "npc") + grid::unit(9.8, "bigpts"), 8.5, GONADAL_COLORS[[group]], hjust = 0))
+  })
   p <- ggplot2::ggplot(d, ggplot2::aes(PC1, PC2, colour = group)) +
     ggplot2::geom_point(size = 1.9, shape = 16) +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(-20, 20, 20), labels = msp_minus) +
     ggplot2::scale_y_continuous(breaks = seq(-20, 30, 10), labels = msp_minus) +
-    ggplot2::labs(x = axes[1L], y = axes[2L], title = key) +
+    ggplot2::labs(x = axes[1L], y = axes[2L], title = " ") + key + ggplot2::coord_cartesian(clip = "off") +
     ggplot2::theme_classic(base_size = 11, base_family = manuscript_panel_font) +
     ggplot2::theme(
-      plot.title = ggtext::element_markdown(size = 8.5, hjust = .5, family = manuscript_panel_font,
+      plot.title = ggplot2::element_text(size = 8.5, hjust = .5, family = manuscript_panel_font,
         margin = ggplot2::margin(b = 8)),
       plot.title.position = "plot",
       axis.title = ggplot2::element_text(size = 9),
@@ -152,7 +160,7 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
   stopifnot("A lipid of Figure 1C lies outside its y axis" = all(d$gdx_t > -7.4 & d$gdx_t < 11),
     "A lipid of Figure 1C lies under the r value" = !any(d$plot_t > 5 & d$gdx_t < -4.3))
   marked <- d[d$labelled, ]
-  y_title_lines <- c("GDX gonadal sex bias", "(t-statistic, sham \u2212 GDX)")
+  y_title_lines <- c("GDX", "gonadal sex bias (t-statistic)")
   fit_at <- function(x) stats::approx(line$fcgl, line$fit, x)$y
   stopifnot("A line of Figure 1C's y title is longer than its axis is tall" =
       max(vapply(y_title_lines, msp_width_pt, numeric(1), 8.93)) < 143.4,
@@ -174,7 +182,7 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
     ggplot2::scale_y_continuous(breaks = seq(-6, 9, 3), labels = msp_sparse_labels(c(-6, 0, 6))) +
     ggplot2::coord_cartesian(xlim = c(-20, 20), ylim = c(-7.4, 11), clip = "off") +
     ggplot2::labs(x = msp_axis_title("Four Core Genotypes", "gonadal sex bias (t-statistic)", second_line = TRUE),
-      y = "**GDX** gonadal sex bias<br>(t-statistic, sham \u2212 GDX)") +
+      y = msp_axis_title("GDX", "gonadal sex bias (t-statistic)", second_line = TRUE)) +
     msp_theme() + msp_markdown_titles(lineheight = 1.2) +
     ggplot2::theme(plot.margin = ggplot2::margin(), axis.ticks.length = grid::unit(1.794, "bigpts"),
       axis.text = ggplot2::element_text(size = 7.93), axis.title = ggplot2::element_text(size = 8.93),
@@ -309,7 +317,7 @@ msp_lipid_structure <- function(io, paths, class) {
   p <- ggplot2::ggplot(d, ggplot2::aes(chain_length, db_position, fill = display_logfc)) +
     ggplot2::geom_tile(width = 1, height = .65) +
     ggplot2::scale_fill_gradient2(low = GONADAL_COLORS[["Ovaries"]], high = GONADAL_COLORS[["Testes"]],
-      mid = "white", limits = c(-1, 1), name = "log2FC", guide = if (class == "SM")
+      mid = "white", limits = c(-1, 1), labels = function(x) msp_minus(sprintf("%.1f", x)), name = "log2FC", guide = if (class == "SM")
         # A guide's own theme is not reached by msp_type_rules(), which clamps theme text into
         # MSP_TEXT_PT: plot_theme() cannot see it, so these two sizes have to honour the floor
         # themselves. They were 6.5 and 6 pt, the only type in Figure 1 below the 7 pt rule

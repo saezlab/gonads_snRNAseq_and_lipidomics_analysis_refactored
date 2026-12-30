@@ -82,7 +82,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE, p
     species <- species[grepl("^[A-Za-z0-9-]+ [0-9]+:1;O2$", species$lipid), ]   # one total double bond
     stopifnot(nrow(species) == 38L)
   } else {
-    contrasts <- contrasts[c("mouse", "sex")]
+    contrasts <- c(mouse = "Mouse liver\n\u2642 / \u2640", sex = "Human plasma\n\u2642 / \u2640")
   }
   # 20 December 2026: one point per matched species. A bar averaged 1-3 species and 4 of
   # the 11 bins held a single species, which the bar form hid. The bin means and the grey bands over
@@ -105,7 +105,10 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE, p
     ggplot2::geom_hline(yintercept = 0, linewidth = if (supplementary) .25 else msp_pt_to_linewidth(MSP_AXIS_PT)) +
     ggplot2::geom_point(ggplot2::aes(colour = ifelse(log2FC > 0, "positive", "negative")), size = point_size, stroke = 0,
       alpha = .9, position = ggplot2::position_jitter(width = .14, height = 0, seed = 1)) +
-    ggplot2::facet_wrap(~contrast, ncol = 1, scales = "free_y", labeller = ggplot2::as_labeller(contrasts)) +
+    # In Figure 1K the strips only keep the room of the two-line headings, which are drawn below with the
+    # paper's sex symbols.
+    ggplot2::facet_wrap(~contrast, ncol = 1, scales = "free_y", labeller = ggplot2::as_labeller(
+      if (supplementary) contrasts else stats::setNames(rep(" \n ", length(contrasts)), names(contrasts)))) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(14, 28, 2)) +  # every second bin, now that each point is a species
     ggplot2::scale_y_continuous(n.breaks = 3) +
@@ -123,7 +126,12 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE, p
     ggplot2::theme(strip.background = ggplot2::element_blank(),
       strip.text = ggplot2::element_text(size = if (supplementary) 7 else 7.5, colour = "black", lineheight = .95),
       plot.title = ggplot2::element_text(size = 8, hjust = .5), panel.spacing = grid::unit(2, "mm"))
-  if (!supplementary) species$human_meno_log2 <- NULL
+  if (!supplementary) {
+    species$human_meno_log2 <- NULL
+    plot <- plot + ggplot2::coord_cartesian(clip = "off") + lapply(names(contrasts), function(k)
+      msp_sex_heading(contrasts[[k]], data.frame(contrast = factor(k, levels = names(contrasts))),
+        grid::unit(.5, "npc"), grid::unit(1, "npc") + grid::unit(5.2, "bigpts"), 7.5))
+  }
   # 1K was narrowed so that it and 1J could both be made bigger (68 -> 43 mm), then widened again
   # once the row had room: 146 pt, see 1J for how the row is shared.
   msp_panel(plot, list(sphingolipid_species = species, sphingolipid_chain_summary = chain),
@@ -187,7 +195,7 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # 88 pt out of a 208 pt page on its own, so it is broken into three short lines instead: every
   # title now has a longest line of about 13 characters and the strip costs about 55 pt, which the
   # row pitch below is re-measured against.
-  contrasts <- c(fcg_log2FC = "Mouse liver\nmale / female", human_sex_log2 = "Human plasma\nmale / female",
+  contrasts <- c(fcg_log2FC = "Mouse liver\n\u2642 / \u2640", human_sex_log2 = "Human plasma\n\u2642 / \u2640",
     human_meno_log2 = "Human females\nafter / before\nmenopause")
   # Rows run from the most female-biased class in mouse liver (top) to the most male-biased (bottom). A
   # discrete y axis fills from the bottom, hence decreasing = TRUE.
@@ -387,20 +395,21 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # placement scale is used to reach a width.
   #
   # Figure 1's bottom row holds 1I, 1J and the two-species chain-length panel 1K, and runs from the
-  # letter column of 1A to 1C to the right edge of the frames of 1E to 1H. At 300 pt this page leaves
-  # equal white space on either side of 1J. The three facets share the width in their existing ratio;
+  # letter column of 1A to 1C to the right edge of the frames of 1E to 1H. 281 pt since 30 December 2026
+  # (James: "increase white space between three panels on bottom row by making J and K slightly narrower",
+  # from 300), which leaves equal white space on either side of 1J. The three facets share the width in their existing ratio;
   # the y axis labels, the row tints and the margins are set in absolute millimetres.
-  slot <- c(width = 300, height = 208)        # main_figure_layout.csv, row Fig1J
+  slot <- c(width = 281, height = 208)        # main_figure_layout.csv, row Fig1J
   page <- round(slot)
   stopifnot("Figure 1J's page is more than half a point from its slot in Figure 1" =
     all(abs(page - slot) < .5), page == floor(page))
 
   # Column geometry. The three facets share what is left of the page after the plot margins, the row
-  # labels and the two 1.4 mm gaps, in the ratio panel.widths gives them below; on the 300 pt page
-  # they print 72.5, 72.5 and 100.3 pt wide, measured on the rendered panel. The tick spacing is
+  # labels and the two 1.4 mm gaps, in the ratio panel.widths gives them below; on the 281 pt page
+  # they print 67.1, 67.1 and 92.7 pt wide, measured on the rendered panel. The tick spacing is
   # chosen against those widths, so the ratio is asserted here rather than assumed.
   column_ratio <- c(23.5, 23.5, 32.5)
-  column_pt <- c(72.5, 72.5, 100.3)
+  column_pt <- c(67.1, 67.1, 92.7)
   stopifnot("Figure 1J's measured column widths no longer follow the ratio its facets are given" =
     max(abs(column_pt / sum(column_pt) - column_ratio / sum(column_ratio))) < .002,
     "Figure 1J's columns no longer fit its page" = sum(column_pt) < page[["width"]])
@@ -483,7 +492,14 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     # Every species is drawn at the same opacity; the shading alone marks the classes that track.
     ggplot2::geom_point(ggplot2::aes(colour = direction), alpha = .85, size = 1.1, stroke = 0,
       position = ggplot2::position_jitter(height = jitter_rows, width = 0, seed = 1)) +
-    ggplot2::facet_grid(~contrast, scales = "free_x", labeller = ggplot2::as_labeller(contrasts)) +
+    # The strips of the two sex columns stay empty: their headings are drawn with the paper's sex symbols,
+    # turned with the words, on the lines the third heading is set on.
+    ggplot2::facet_grid(~contrast, scales = "free_x", labeller = ggplot2::as_labeller(
+      replace(contrasts, names(contrasts)[1:2], " "))) +
+    lapply(names(contrasts)[1:2], function(k)
+      msp_sex_heading(contrasts[[k]], data.frame(contrast = factor(k, levels = names(contrasts))),
+        grid::unit(.5, "npc") + grid::unit((7.5 * 1.2 * 1.05 + .716 * 7.5) / 2, "bigpts"),
+        grid::unit(1, "npc") + grid::unit(3.6, "bigpts"), 7.5, hjust = 0, rot = 90)) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = column_breaks, labels = column_labels) +
     ggplot2::scale_y_discrete(labels = row_label) + ggplot2::coord_cartesian(clip = "off") +

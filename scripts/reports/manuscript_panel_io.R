@@ -316,6 +316,49 @@ msp_sex_symbol <- function(sex, x, y, colour, size = 1.1) {
     grid::segmentsGrob(x + mm(strokes$x0), y + mm(strokes$y0), x + mm(strokes$x1), y + mm(strokes$y1), gp = gp)))
 }
 
+# A label that carries sex symbols: every \u2642 and \u2640 in it is drawn with msp_sex_symbol(), at the size that stands
+# with the type, and the words between them are set as text. x, y is the baseline of the last line, at the left
+# edge, middle or right edge of the label (hjust); lines are split on \n and the label turns as one piece with rot.
+# symbols gives the two colours; colour is the words'. Returns a grob, and its width in points as attribute width_pt.
+msp_sex_text <- function(label, x, y, size = 7, colour = "black", hjust = .5, rot = 0, lineheight = 1.05,
+    symbols = c(male = GONADAL_COLORS[["Testes"]], female = GONADAL_COLORS[["Ovaries"]])) {
+  scale <- .72 * size / 7
+  ring <- scale * 72 / 25.4                       # radius of the ring, in points
+  gap <- .4 * size
+  lines <- strsplit(label, "\n", fixed = TRUE)[[1L]]
+  drawn <- lapply(seq_along(lines), function(i) {
+    base <- (length(lines) - i) * size * 1.2 * lineheight
+    pieces <- trimws(regmatches(lines[i], gregexpr("[\u2642\u2640]|[^\u2642\u2640]+", lines[i]))[[1L]])
+    pieces <- pieces[nzchar(pieces)]
+    sex <- unname(c("\u2642" = "male", "\u2640" = "female")[pieces])
+    width <- vapply(seq_along(pieces), function(j) if (is.na(sex[j])) msp_width_pt(pieces[j], size) else
+      c(male = 3, female = 2)[[sex[j]]] * ring + .6, 0)
+    total <- sum(width) + gap * (length(pieces) - 1L)
+    left <- -hjust * total + cumsum(c(0, width + gap))[seq_along(pieces)]
+    # The middle of a symbol's own extent stands on the middle of the capitals.
+    grobs <- lapply(seq_along(pieces), function(j) if (is.na(sex[j]))
+      grid::textGrob(pieces[j], grid::unit(left[j], "bigpts"), grid::unit(base, "bigpts"), hjust = 0, vjust = 0,
+        gp = grid::gpar(col = colour, fontsize = size, fontfamily = manuscript_panel_font)) else
+      msp_sex_symbol(sex[j], grid::unit(left[j] + .3 + ring, "bigpts"),
+        grid::unit(base + .358 * size + c(male = -.5, female = .95)[[sex[j]]] * ring, "bigpts"),
+        symbols[[sex[j]]], scale)$geom_params$grob)
+    list(grobs = grobs, total = total)
+  })
+  out <- grid::grobTree(children = do.call(grid::gList, unlist(lapply(drawn, `[[`, "grobs"), recursive = FALSE)),
+    vp = grid::viewport(x = x, y = y, width = grid::unit(1, "bigpts"), height = grid::unit(1, "bigpts"),
+      just = c("left", "bottom"), angle = rot))
+  out <- grid::grobTree(out)   # annotation_custom() replaces the viewport of the grob it is given
+  attr(out, "width_pt") <- max(vapply(drawn, `[[`, 0, "total"))
+  out
+}
+
+# The same label as a layer of one facet, for a heading that stands where the facet's strip would.
+msp_sex_heading <- function(label, facet, x, y, ...) {
+  layer <- ggplot2::annotation_custom(msp_sex_text(label, x, y, ...))
+  layer$data <- facet
+  layer
+}
+
 # Rectangles with rounded corners (first-submission network boxes), as polygon vertices in data units.
 msp_round_box <- function(nodes, width, height, radius) {
   theta <- c(seq(0, pi / 2, length.out = 9L), seq(pi / 2, pi, length.out = 9L),
