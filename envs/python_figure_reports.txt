@@ -25,3 +25,7 @@
 # page: compare the rendered pages, not the file hashes.
 pypdf>=5.4.0
 reportlab==5.1.3
+# pdfplumber reads the vector figure behind Figure S2A (scripts/reports/digitize_soares_figure5.py);
+# pypdfium2 renders the Workflow 16 panel review.
+pdfplumber==0.11.11
+pypdfium2==5.16.1
