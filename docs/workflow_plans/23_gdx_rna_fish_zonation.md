@@ -2,7 +2,7 @@
 
 **Script:** `scripts/workflows/23_gdx_rna_fish_zonation.sh`  
 **Code:** `scripts/core/gdx_rna_fish/` (Python; environment in `environment.yml`)  
-**Purpose:** Segment each Cyp2e1/Cyp2f2 RNA FISH section of the csb177 gonadectomy cohort into pericentral (PC) and periportal (PP) tissue with a rule that does not depend on staining intensity, compare the share of each between female sham, male sham and male GDX livers, and render Figure 5B.
+**Purpose:** Segment each Cyp2e1/Cyp2f2 RNA FISH section of the csb177 gonadectomy cohort into pericentral (PC) and periportal (PP) tissue with a rule that does not depend on staining intensity, compare the share of each between female sham, male sham and male GDX livers, and render Figure S13H.
 
 **Runtime status:** Executable. A full run needs the raw slides or their level-13
 export, about 15 GB and 7 minutes per slide, and preferably LSF. `--from-segmentation`
@@ -13,8 +13,8 @@ environment, without the images.
 
 | Reference | Role |
 | --- | --- |
-| [Figure 5B](../../results/current_panels.md#fig5b) | Producer. Segmented 3 mm field of every section above the % PC and % PP per mouse; Welch test of male GDX against male sham. |
-| [Figure S14E](../../results/current_panels.md#figs14e) | Producer (`--cohort=cyp2c38ko`). Male Cyp2c38 hetKO versus wild type, drawn as Figure 5B. |
+| [Figure S13H](../../results/current_panels.md#figs13h) | Producer. Segmented 3 mm field of every section above the % PC and % PP per mouse; Welch test of male GDX against male sham. |
+| [Figure S14E](../../results/current_panels.md#figs14e) | Producer (`--cohort=cyp2c38ko`). Male Cyp2c38 hetKO versus wild type, drawn as Figure S13H. |
 | Results, section 04 | Female versus male sham: no difference. Male GDX versus male sham: % PP 52.8 versus 49.7, p = 0.051. |
 | Methods, whole-section zonation | Describes this segmentation. |
 
@@ -24,7 +24,7 @@ environment, without the images.
   25 November and 4 December 2026, on the DKFZ analysis share (see
   [the data README](../../data/RNA_FISH/gdx_csb177/README.md)). Not distributed.
 - **Channels:** FITC = Cyp2e1 (pericentral), Cy3 = Cyp2f2 (periportal). No nuclear stain.
-- **Figure 5B heading row:** `data/RNA_FISH/gdx_csb177/artwork/rna_fish_slide.png` and
+- **Figure S13H heading row:** `data/RNA_FISH/gdx_csb177/artwork/rna_fish_slide.png` and
   `slide_scanner.png`, the two pictures of the cartoon above the panel. Drawings, not data; see
   [the data README](../../data/RNA_FISH/gdx_csb177/README.md) for where they came from.
 - **Mice:** one section each from 17 csb177 mice. Groups are from the csb177
@@ -63,7 +63,7 @@ offset, Cyp2f2 log-contrast halved, and noise added to Cyp2f2.
 
 Statistics (`fish_zone_segment_summary.py`): one section per mouse, two-sided Welch
 t-test, for all mice and for mice with a pump. `figure_4b_gdx.py` recomputes the
-Figure 5B p value with SciPy and stops if it disagrees with `segment_tests.csv`; it
+Figure S13H p value with SciPy and stops if it disagrees with `segment_tests.csv`; it
 and `fish_overview_figure.py` also check every map against `segment_per_slide.csv`.
 
 ## Cyp2c38 hetKO arm (`--cohort=cyp2c38ko`)
@@ -118,7 +118,7 @@ must be new and outside `results/current`, `results/figure_panels`, `data` and
 
 | Path in the run | Content |
 | --- | --- |
-| `panels/Figure4B.pdf` | Figure 5B, as promoted to `results/figure_panels/Figure5/`. Since 23 December 2026 with the RNA-FISH heading row, on a transparent page of 152 × 223 pt at the size used in Figure 4. The heading row is complete: later the same day the slide, its two probe squares and the slide scanner, which had been added by hand in Illustrator, became part of the panel, so nothing in Figure 5B is assembled outside the repository |
+| `panels/Figure4B.pdf` | Figure S13H, as promoted to `results/figure_panels/FigureS13/`. Since 23 December 2026 with the RNA-FISH heading row, on a transparent page of 152 × 223 pt at the size used in Figure 4. The heading row is complete: later the same day the slide, its two probe squares and the slide scanner, which had been added by hand in Illustrator, became part of the panel, so nothing in Figure S13H is assembled outside the repository |
 | `source_data/Figure4B_{points,summary,fields}.csv` | Plotted values, group means, and each displayed field's % PP next to its section's |
 | `tables/segment_per_slide.csv` | Per section: analysed area, % PC and % PP under each rule and distortion, tile medians |
 | `tables/segment_tests.csv` | Welch tests for every metric, all mice and pump-only |
@@ -126,7 +126,7 @@ must be new and outside `results/current`, `results/figure_panels`, `data` and
 | `tables/segment_summary_stdout.txt` | Group means and the printed test tables |
 | `figures/fish_zone_segment.pdf` | % PP under the three rules, and tile distributions per mouse |
 | `figures/gdx_fish_segmentation_overview.jpg` | All 17 segmented sections at one scale |
-| `figures/Figure4B_dotplot_only.pdf` | The Figure 5B dot plot without the image fields |
+| `figures/Figure4B_dotplot_only.pdf` | The Figure S13H dot plot without the image fields |
 | `segment_maps/*.map.npz` | Label maps (5.2 µm per pixel): input for `--from-segmentation` |
 | `qc_segment/*.png` | Per slide: raw composite, segmentation and % PP per tile (full runs only) |
 | `input_sha256.csv`, `run_manifest.json` | Input hashes, repository commit, scheduler and package versions |
@@ -147,7 +147,7 @@ published commit `eec297b`.
 
 | Rule | Female sham | Male sham | Male GDX | GDX − male sham | Pump only (4 v 4) |
 | --- | --- | --- | --- | --- | --- |
-| Two-probe (Figure 5B) | 51.2 ± 1.1 | 52.8 ± 2.9 | 49.7 ± 1.3 | −3.1, p = 0.051 | −4.2, p = 0.08 |
+| Two-probe (Figure S13H) | 51.2 ± 1.1 | 52.8 ± 2.9 | 49.7 ± 1.3 | −3.1, p = 0.051 | −4.2, p = 0.08 |
 | Cyp2e1-only | 64.5 ± 2.0 | 63.4 ± 2.4 | 65.7 ± 0.9 | +2.3, p = 0.06 | +1.7, p = 0.34 |
 | Cyp2f2-only | 42.8 ± 1.2 | 42.5 ± 1.1 | 40.0 ± 1.2 | −2.5, p = 0.006 | −2.9, p = 0.02 |
 | Median of 1 mm tiles | | | | −2.8, p = 0.08 | |
@@ -190,5 +190,5 @@ Female sham versus male sham: no difference under any rule (p ≥ 0.25).
   default bftools path, which the workflow always overrides. The
   [import ledger](../provenance/gdx_rna_fish_import_20261209.csv) lists every
   imported and regenerated file with its SHA-256.
-- **Supersedes** the six-core female/male RNA FISH Figure 5B formerly rendered by
+- **Supersedes** the six-core female/male RNA FISH panel formerly rendered by
   [Workflow 19](19_manuscript_cohort_panels.md#cyp2c38-organ-weights).

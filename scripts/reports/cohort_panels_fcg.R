@@ -128,66 +128,59 @@ fcg_composition_panel <- function(d) {
       (confounds$p_wilcox[confounds$fraction == "pericentral_of_assigned"] < .01 &&
       confounds$shift_male_minus_female_pp[confounds$fraction == "pericentral_of_assigned"] < 0))
   edge <- max(points$proportion)
-  brackets <- data.frame(zone = fcg_zone_labels, y = c(2, 1), yend = c(3, 4), x = edge + c(.022, .078))
+  brackets <- data.frame(zone = fcg_zone_labels, y = c(2, 1), yend = c(3, 4), x = edge + c(.022, .088))
   brackets$p <- tests$p_wilcox[match(brackets$zone, tests$zone)]
   brackets$label <- msp_p_markdown(brackets$p)
   tick <- .006
+  line <- msp_linewidth(.2)   # every rule of the panel, as in the scatters beside it
   plot <- ggplot2::ggplot(points, ggplot2::aes(proportion, row)) +
-    ggplot2::geom_boxplot(ggplot2::aes(fill = gonad_zone), outlier.shape = NA, linewidth = .27, width = .62,
+    ggplot2::geom_boxplot(ggplot2::aes(fill = gonad_zone), outlier.shape = NA, median.linewidth = line, linewidth = line, width = .62,
       orientation = "y") +
     ggplot2::geom_point(size = .77, colour = "black",
       position = ggplot2::position_jitter(width = 0, height = .13, seed = 1)) +
     ggplot2::geom_segment(data = brackets, ggplot2::aes(x = x, xend = x, y = y, yend = yend),
-      inherit.aes = FALSE, linewidth = .27) +
+      inherit.aes = FALSE, linewidth = line) +
     ggplot2::geom_segment(data = rbind(transform(brackets, yy = y), transform(brackets, yy = yend)),
-      ggplot2::aes(x = x - tick, xend = x, y = yy, yend = yy), inherit.aes = FALSE, linewidth = .27) +
+      ggplot2::aes(x = x - tick, xend = x, y = yy, yend = yy), inherit.aes = FALSE, linewidth = line) +
     ggtext::geom_richtext(data = brackets, ggplot2::aes(x = x + .006, y = (y + yend) / 2, label = label),
       inherit.aes = FALSE, angle = -90, vjust = 0, hjust = .5, fill = NA, label.colour = NA,
       label.padding = grid::unit(rep(0, 4L), "pt"), label.margin = grid::unit(rep(0, 4L), "pt"),
       family = manuscript_panel_font, size = 6.2 / ggplot2::.pt) +
     ggplot2::scale_fill_manual(values = colours, guide = "none") +
-    ggplot2::scale_y_discrete(labels = NULL) +
-    ggplot2::scale_x_continuous(position = "top", breaks = seq(.3, .5, .05), labels = msp_sparse_labels(c(.3, .4, .5)),
+    ggplot2::scale_y_discrete(labels = NULL, expand = ggplot2::expansion(add = c(.804, .5))) +
+    ggplot2::scale_x_continuous(breaks = seq(.3, .5, .05), labels = msp_sparse_labels(c(.3, .4, .5)),
       expand = ggplot2::expansion(mult = c(.04, .02))) +
-    ggplot2::coord_cartesian(xlim = c(min(points$proportion), edge + .105), clip = "off") +
-    # The axis title is set as a plot title centred on the whole plot: centred on the plot area, as an axis
-    # title is, its first line would run past the right edge.
-    ggplot2::labs(x = NULL, y = NULL, title = "Proportion of all hepatocyte\nnuclei per mouse") + msp_theme(8.8) +
+    ggplot2::coord_cartesian(xlim = c(min(points$proportion), edge + .117), clip = "off") +
+    ggplot2::labs(y = NULL, x = "Proportion of all hepatocyte\nnuclei per mouse") + msp_theme(8.8) +
     ggplot2::theme(axis.text.y = ggplot2::element_blank(),
       axis.text.x = ggplot2::element_text(size = 7.7),
       axis.ticks.y = ggplot2::element_blank(),
       axis.ticks.length = grid::unit(.88, "mm"),
       plot.margin = ggplot2::margin(2.2, 2.2, 2.2, 2.2, "mm"),
-      plot.title = ggplot2::element_text(size = 7.7, hjust = .5, lineheight = .95, margin = ggplot2::margin(b = 1.65, unit = "mm")),
-      plot.title.position = "plot",
-      # Axes at 0.2 pt: ggplot line widths are in units of 72.27 / 25.4 * 0.75 pt.
-      axis.line = ggplot2::element_line(linewidth = .2 / (ggplot2::.pt * .75)),
-      axis.ticks.x = ggplot2::element_line(linewidth = .2 / (ggplot2::.pt * .75)))
-  # The plot fills 123.9 x 193 pt, the size at which the 40 x 62.4 mm panel had been placed in Figure 4 (109.6%). To its
-  # left, the female slice of the lobule above the male one, meeting at the central vein, with a tick from each zone to
-  # its row; row holds the heights of the four rows of boxes on the page.
-  row <- c(59.32, 94.71, 130.11, 165.5)
+      axis.title.x = ggplot2::element_text(size = 7.7, lineheight = .95, margin = ggplot2::margin(t = 1, unit = "mm")),
+      axis.line = ggplot2::element_line(linewidth = line),
+      axis.ticks.x = ggplot2::element_line(linewidth = line))
+  # To the left of the plot, the female slice of the lobule above the male one, meeting at the central vein, with a tick
+  # from each zone to its row. row holds the heights of the four rows of boxes on the page; the gap between the slices is
+  # at 112.27 pt, and main_figure_layout.csv sets it level with zero on the y axes of Figures 5B and 5C.
+  row <- c(69.95, 98.25, 126.55, 154.85)
   zone_names <- data.frame(label = c("Periportal", "Pericentral", "Pericentral", "Periportal"),
-    colour = unname(rev(colours)), y = c(59.8, 97.48, 134.87, 170.11))
-  # The dashed central-vein arc was 7.61 x 11.2 pt in the artwork, which holds the "C" over "V" only at 5 pt,
-  # under the 7 pt floor of MSP_TEXT_PT and unreadable at print size. Both arc and letters are scaled by 7/5, so
-  # the marker is the same drawing 1.4 times over and the letters keep exactly the clearance they had inside it.
-  # The two pericentral sex symbols stand 4 pt further from the vein than in the artwork, because the larger arc
-  # ran into them; the slice, the rows, the brackets and the 188 x 193 pt page are untouched.
+    colour = unname(rev(colours)), y = row + 2.8)
+  # The arc of the central vein, wide enough for its two letters at 7 pt.
   vein <- 1.4 * c(7.61, 11.2)
   furniture <- list(
-    msp_lobule_wedge(63.64, 110, 73.8, 20, msp_wedge_colours("Ovaries"), labels = NA_character_,
+    msp_lobule_wedge(63.64, 110, 59, 20, msp_wedge_colours("Ovaries"), labels = NA_character_,
       vein = vein, vein_label = c("C", "V")),
-    msp_lobule_wedge(63.64, 114.53, 73.8, 20, msp_wedge_colours("Testes"), towards = "down", boundary = c(.53, .349),
+    msp_lobule_wedge(63.64, 114.53, 59, 20, msp_wedge_colours("Testes"), towards = "down", boundary = c(.53, .349),
       labels = NA_character_, vein = vein, vein_label = c("C", "V")),
-    msp_page_sex("female", 53.64, 54.66, "white"), msp_page_sex("female", 53.64, 89.35, "white"),
-    msp_page_sex("male", 53.12, 137.13, "white"), msp_page_sex("male", 53.12, 169.37, "white"))
+    msp_page_sex("female", 53.64, 68.1, "white"), msp_page_sex("female", 53.64, 89.35, "white"),
+    msp_page_sex("male", 53.12, 137.13, "white"), msp_page_sex("male", 53.12, 156.6, "white"))
   furniture <- c(furniture, lapply(seq_along(row), function(i) grid::grobTree(
     msp_page_text(zone_names$label[i], 40.55, zone_names$y[i], colour = zone_names$colour[i], hjust = 1),
-    msp_page_line(c(63.5, 70.3), rep(row[i], 2L), 1, zone_names$colour[i]))))
-  msp_panel(msp_page(188, 193, furniture, plot, c(64, 0, 123.88, 192.95)),
+    msp_page_line(c(63.5, 70.3), rep(row[i], 2L), .2, zone_names$colour[i]))))
+  msp_panel(msp_page(168, 231, furniture, plot, c(64, 49.5, 103, 164.5)),
     list(points = points, per_mouse = counts, wilcoxon = tests, confound_tests = confounds),
-    msp_page_mm(188), msp_page_mm(193), "transparent")
+    msp_page_mm(168), msp_page_mm(231), "transparent")
 }
 
 fcg_score_panel <- function(d) {

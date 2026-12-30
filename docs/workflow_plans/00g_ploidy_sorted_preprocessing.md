@@ -21,7 +21,7 @@ to it.
 The revision has already stood down from the compartment-size reading of Figure 5A: the
 proportions depend in part on zonal markers that are themselves sex-biased, rescoring
 with sex-neutral markers keeps the direction but not the significance, and the RNA FISH
-of Figure 5B finds no significant sex difference. This workflow therefore is **not** an
+of Figure S13H finds no significant sex difference. This workflow therefore is **not** an
 attempt to rescue that claim. It characterises a second, independent property of the
 same measure — whether the zonation call is ploidy-dependent, and whether the female
 bias survives within nuclei of a single known ploidy.

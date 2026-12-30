@@ -102,7 +102,7 @@ for (label in c("4F", "S9C", "4G", "4G_male", "6F")) {
   stopifnot(identical(floor(c(panel$width, panel$height) / 25.4 * 72),
     switch(label, `6F` = c(200, 199), `S9C` = c(167, 189), c(156, 218))))
 }
-zone <- msp_zonation("5C", io, paths)$data$counts
+zone <- msp_zonation("5B", io, paths)$data$counts
 stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP == zone$dual_bias,
   sum(msp_zonation("6B", io, paths)$data$points$n_genes) == 173L,
   nrow(msp_zonation("6C", io, paths)$data$species) == 1048L,

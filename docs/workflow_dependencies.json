@@ -3749,7 +3749,7 @@
     "scripts/workflows/23_gdx_rna_fish_zonation.sh"
    ],
    "plan": "docs/workflow_plans/23_gdx_rna_fish_zonation.md",
-   "purpose": "Segment each csb177 Cyp2e1/Cyp2f2 RNA FISH section into pericentral and periportal tissue with a gain- and offset-invariant local rule, compare % of each between female sham, male sham and male GDX, and render Figure 5B. With --cohort=cyp2c38ko, compare male csb327 hetKO with wild type and render Figure S14E.",
+   "purpose": "Segment each csb177 Cyp2e1/Cyp2f2 RNA FISH section into pericentral and periportal tissue with a gain- and offset-invariant local rule, compare % of each between female sham, male sham and male GDX, and render Figure S13H. With --cohort=cyp2c38ko, compare male csb327 hetKO with wild type and render Figure S14E.",
    "status": "Executable; csb177 verified rerun 9 December 2026, csb327 run 17 December 2026",
    "inputs": [
     {
@@ -3801,9 +3801,9 @@
    ],
    "outputs": [
     {
-     "name": "Figure 5B and its source data",
+     "name": "Figure S13H and its source data",
      "paths": [
-      "<output>/panels/Figure5B.pdf",
+      "<output>/panels/FigureS13H.pdf",
       "<output>/source_data/Figure4B_{points,summary,fields}.csv"
      ],
      "mode": "all"
@@ -3842,7 +3842,7 @@
     }
    ],
    "calls": [],
-   "validation": "--validate-only checks the metadata, the 17-section slide list, the Python environment and either the raw slides with bftools, the level-13 TIFFs or a saved segmentation, and writes nothing. figure_4b_gdx.py recomputes the Figure 5B Welch p with SciPy and stops on disagreement; both figure scripts check every map against segment_per_slide.csv.",
+   "validation": "--validate-only checks the metadata, the 17-section slide list, the Python environment and either the raw slides with bftools, the level-13 TIFFs or a saved segmentation, and writes nothing. figure_4b_gdx.py recomputes the Figure S13H Welch p with SciPy and stops on disagreement; both figure scripts check every map against segment_per_slide.csv.",
    "overwrite": "Refuses an existing output directory and any path under results/current, results/figure_panels, data or scripts. Writes only inside --output; LSF jobs run the code copy in <output>/code.",
    "commands": [
     {
@@ -3855,7 +3855,7 @@
     },
     {
      "command": "bash scripts/workflows/23_gdx_rna_fish_zonation.sh --from-segmentation=results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish --output=results/runs/workflow23_figures_DATE",
-     "effect": "Re-runs the statistics, overview and Figure 5B from the published segmentation."
+     "effect": "Re-runs the statistics, overview and Figure S13H from the published segmentation."
     },
     {
      "command": "bash scripts/workflows/23_gdx_rna_fish_zonation.sh --cohort=cyp2c38ko --vsi=/path/to/20261217_cyp2c38ko_fish --scheduler=lsf --output=results/runs/workflow23_hetko_rna_fish_DATE",
@@ -3866,7 +3866,7 @@
     "The segmentation is invariant to per-slide gain and offset, so lower Cyp2f2 expression in male GDX does not by itself shrink the periportal call.",
     "No positive control (synthetic periportal shrinkage) has been run; the local centring pulls the two-probe rule towards 50%.",
     "All female shams were scanned on a different day from the males; male GDX and male sham share scan days.",
-    "Supersedes the six-core female and male RNA FISH Figure 5B formerly rendered by Workflow 19, and the intensity-dependent area and lobular-profile readouts archived in miscellaneous/older_code/gdx_rna_fish_superseded_20261209/.",
+    "Supersedes the six-core female and male RNA FISH panel formerly rendered by Workflow 19, and the intensity-dependent area and lobular-profile readouts archived in miscellaneous/older_code/gdx_rna_fish_superseded_20261209/.",
     "csb327 Cy3 exposure differs between genotypes; the result is unchanged after exposure normalisation (hetko_exposure_check.py). Never compare absolute intensity between sections."
    ],
    "evidence": [
@@ -5839,7 +5839,7 @@
      ],
      "producer": "05",
      "mode": "plot-only",
-     "role": "Figure 5C and 6A–D, S14C, S14F and S17B"
+     "role": "Figure 5B and 6A–D, S14C, S14F and S17B"
     },
     {
      "name": "FCG zonation panel count summary",
@@ -5848,7 +5848,7 @@
      ],
      "producer": "17",
      "mode": "plot-only",
-     "role": "Independent annotation replay check for Figure 5C"
+     "role": "Independent annotation replay check for Figure 5B"
     },
     {
      "name": "Within-sex WD versus SD lipid contrasts",
@@ -6305,7 +6305,7 @@
     }
    ],
    "notes": [
-    "The lobule slice is msp_lobule_wedge(), the cartoon Figures 5A, 5C, 6A, 6D and 7G carry, laid on its side.",
+    "The lobule slice is msp_lobule_wedge(), the cartoon Figures 5A, 6A, 6D and 7G carry, laid on its side.",
     "The page is drawn at the size it occupies on the artboard and is placed at 100%."
    ],
    "evidence": [

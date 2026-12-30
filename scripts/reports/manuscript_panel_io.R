@@ -773,7 +773,7 @@ msp_lobule_wedge_zones <- function(x, y, length, width, towards = "up", long_sid
 }
 
 # A slice of the liver lobule from the central vein to the portal side: the pericentral and the periportal zone in
-# the two shades of one sex (Figures 5A, 5C, 6A and 6D), on the page.
+# the two shades of one sex (Figures 5A, 6A and 6D), on the page.
 #   x, y       the corner at the central vein, on the long side of the slice
 #   length     along the long side; width: across the slice
 #   colours    fills named PC and PP, e.g. msp_wedge_colours("Ovaries")

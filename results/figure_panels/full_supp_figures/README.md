@@ -31,7 +31,7 @@ drawn: the manuscript legend carries it.
 | [Figure S10](FigureS10.pdf) | ABCD | S10 | 216 × 295 | 100% |
 | [Figure S11](FigureS11.pdf) | ABCDEF | S11 | 216 × 321 | 100% |
 | [Figure S12](FigureS12.pdf) | ABC | S12 | 216 × 283 | 100% |
-| [Figure S13](FigureS13.pdf) | ABCDEFGH | S13 | 216 × 306 | 100% |
+| [Figure S13](FigureS13.pdf) | ABCDEFGH | S13 | 216 × 307 | 100% |
 | [Figure S14](FigureS14.pdf) | ABCDEF | S14 | 216 × 314 | 100% |
 | [Figure S15](FigureS15.pdf) | ABCDEFG | S15 | 216 × 318 | 86% |
 | [Figure S16](FigureS16.pdf) | ABCD | S16 | 216 × 289 | 100% |

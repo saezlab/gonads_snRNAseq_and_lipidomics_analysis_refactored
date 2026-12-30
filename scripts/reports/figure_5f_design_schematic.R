@@ -146,7 +146,7 @@ FIG5F_READOUT_Y <- c(7, 15)
 
 # The two machines, each under the word that names it. The aspect ratio of each is the file's own and
 # is asserted; only the size on this page is chosen. The MALDI source is tracked for this panel; the
-# imager is the slide scanner Figure 5B's heading row already uses, the same drawing to the byte, so
+# imager is the slide scanner Figure S13H's heading row already uses, the same drawing to the byte, so
 # it is used from there rather than copied into a second place.
 FIG5F_PICTURES <- data.frame(
   step = c("MALDI", "RNA"),

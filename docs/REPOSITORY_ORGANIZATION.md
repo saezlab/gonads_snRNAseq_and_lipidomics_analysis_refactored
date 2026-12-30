@@ -67,7 +67,7 @@ Its code and section metadata are byte-identical copies of the original analysis
 folder. Its published results under
 `results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/` come
 from a verified rerun in this repository. That run's panel replaced the six-core
-Figure 5B formerly rendered by Workflow 19. The superseded intensity-dependent
+Figure S13H formerly rendered by Workflow 19. The superseded intensity-dependent
 readouts are archived in
 [`miscellaneous/older_code/gdx_rna_fish_superseded_20261209/`](../miscellaneous/older_code/gdx_rna_fish_superseded_20261209/README.md).
 The [import ledger](provenance/gdx_rna_fish_import_20261209.csv) records each

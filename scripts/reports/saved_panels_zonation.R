@@ -12,7 +12,7 @@ msp_selected_threshold <- function(metrics, threshold = 4.4) {
 }
 
 msp_zone_scatter <- function(panel, io, paths) {
-  if (panel == "5C") {
+  if (panel == "5B") {
     contrasts <- msp_zonation_contrasts(io, paths)
     x <- subset(contrasts, contrast == "portal_vs_Central")
     y <- subset(contrasts, contrast == "testes_vs_ova")
@@ -30,8 +30,8 @@ msp_zone_scatter <- function(panel, io, paths) {
     genes <- c("Tox", "Tafa2", "Cyp2c38", "Stambpl1", "Nipal1", "Setbp1", "Unc13b", "Snhg11", "Ces3a", "Ppp1r9a", "Trhde", "C9")
     stopifnot(all(d$category[match(genes, d$gene)] != "Other"))
     annotations <- list(
-      ggplot2::geom_vline(xintercept = c(-1, 1) * counts$zonation_boundary_t, linetype = "dashed", linewidth = .23, colour = "grey36"),
-      ggplot2::geom_hline(yintercept = c(-1, 1) * counts$sex_boundary_t, linetype = "dashed", linewidth = .23, colour = "grey36"))
+      ggplot2::geom_vline(xintercept = c(-1, 1) * counts$zonation_boundary_t, linetype = "dashed", linewidth = .24, colour = "grey32"),
+      ggplot2::geom_hline(yintercept = c(-1, 1) * counts$sex_boundary_t, linetype = "dashed", linewidth = .24, colour = "grey32"))
     axis_names <- list(msp_axis_title("Zonation", "bias (t-statistic)"), msp_axis_title("Gonadal sex", "bias (t-statistic)"))
     output_tables <- list(counts = counts)
   } else {
@@ -85,11 +85,12 @@ msp_zone_scatter <- function(panel, io, paths) {
   plot <- ggplot2::ggplot(d, ggplot2::aes(plot_x, plot_y)) +
     ggplot2::geom_point(data = bg, colour = "#CECECE", size = if (panel == "6A") .7 else .51, stroke = 0) + annotations +
     ggplot2::geom_point(data = foreground, ggplot2::aes(colour = category), size = if (panel == "6A") 1.05 else .65, stroke = 0) +
-    msp_placed_labels(d, placement, "gene", "plot_x", "plot_y", c(msp_zonal_colours, Other = "grey60"), gap = .25, size = 7, face = "italic") +
+    msp_placed_labels(d, placement, "gene", "plot_x", "plot_y", c(msp_zonal_colours, Other = "grey60"), gap = .25, size = 7, face = "italic",
+      line = if (panel == "5B") msp_linewidth(.2) else .2) +
     ggplot2::scale_colour_manual(values = c(msp_zonal_colours, Other = "#666666"), guide = "none") +
     ggplot2::scale_x_continuous(breaks = c(-1, -.5, 0, .5, 1) * low, labels = msp_sparse_labels(c(-low, 0, low))) +
     ggplot2::scale_y_continuous(breaks = c(-1, -.5, 0, .5, 1) * low, labels = msp_sparse_labels(c(-low, 0, low))) +
-    ggplot2::coord_fixed(xlim = bounds, ylim = if (panel == "5C") c(-21.8, 22.9) else bounds, expand = FALSE) +
+    ggplot2::coord_fixed(xlim = bounds, ylim = if (panel == "5B") c(-21.8, 22.9) else bounds, expand = FALSE) +
     ggplot2::labs(x = axis_names[[1L]], y = axis_names[[2L]]) + msp_theme() +
     # 5A only, where the y-axis title sat too far out and has to match the x axis: the y-axis
     # title sat ~0.25 mm further from its tick labels than the x-axis title does, because the
@@ -97,33 +98,11 @@ msp_zone_scatter <- function(panel, io, paths) {
     (if (panel == "6A") msp_markdown_titles() + ggplot2::theme(axis.title.y = ggtext::element_markdown(
       angle = 90, margin = ggplot2::margin(r = 1.3))) else NULL)
   tables <- c(list(points = d), output_tables)
-  if (panel == "5C") {
-    # Along the y axis the female slice above the male one, each with its sex; under the x axis the two zones in grey,
-    # pericentral to the left and periportal to the right of zero.
-    #
-    # The top row of Figure 5 carries no assay heading (James, 28 and 29 December 2026).
-    grey <- c(PC = "#666666", PP = "#BBBBBB")
-    # Everything on the page stands 4.98 pt right of where the artwork had it (25 December 2026), so that the ink of
-    # 4C ends where that of 4F below it does, at 590.24 pt of the artboard (measured at 600 dpi; it ended at 585.26).
-    # The drawing moves and the page does not, so main_figure_layout.csv and the panel letter stay as they are.
-    dx <- 4.98
-    # The slice along the y axis stands as far from the y axis title as the x axis title does from the 0 above it,
-    # 3.4 pt of white (James, 30 December 2026); its brackets and sex symbols move with it.
-    wx <- dx + 4.92
-    furniture <- list(
-      msp_lobule_wedge(wx + 29.02, 103.16, 57.5, 14.88, msp_wedge_colours("Ovaries"), labels = NA_character_),
-      msp_lobule_wedge(wx + 29.02, 104.98, 57.4, 14.88, msp_wedge_colours("Testes"), towards = "down",
-        boundary = c(.53, .35), labels = NA_character_),
-      msp_page_bracket(wx + 9.89, c(60.99, 96.55)), msp_page_bracket(wx + 9.89, c(113.19, 148.75)),
-      msp_page_sex("female", wx + 4.61, 77.04), msp_page_sex("male", wx + 4.1, 132.63),
-      msp_lobule_wedge(dx + 133.79, 211.66, 30.6, 14.86, grey, "left", "top", boundary = c(1, .768), zones = "PC",
-        labels = NA_character_),
-      msp_lobule_wedge(dx + 116.67, 211.66, 55.24, 14.86, grey, "right", "top", boundary = c(.554, .403), short = .848,
-        zones = "PP", labels = NA_character_),
-      msp_page_bracket(dx + 96.94, c(211.6, 226.42)), msp_page_bracket(dx + 178.32, c(211.6, 226.42), arm = -2.435),
-      msp_page_text("PC", dx + 82.95, 221.27), msp_page_text("PP", dx + 180.12, 221.27))
-    return(msp_panel(msp_page(224, 229, furniture, plot, c(dx + 26, 18, 198, 192)), tables,
-      msp_page_mm(224), msp_page_mm(229), "transparent"))
+  if (panel == "5B") {
+    # No lobule of its own: the one of Figure 5A stands beside it, its gap level with zero on this y axis. The page is
+    # that of Figure 5C, so the two plots have one size and one level.
+    return(msp_panel(msp_page(194, 206, list(msp_page_text("", 0, 0)), plot, c(0, 0, 194, 206)), tables,
+      msp_page_mm(194), msp_page_mm(206), "transparent"))
   }
   # 5A: the slice of the male lobule along the y axis and of the female one under the x axis, each pointing from
   # pericentral to periportal as its axis does. The plot itself keeps the 175 x 192 pt it had as a page of its own.
@@ -434,7 +413,7 @@ msp_zone_threshold <- function(io, paths) {
 
 msp_zonation <- function(panel, io, paths) {
   switch(panel,
-    `5C` = msp_zone_scatter(panel, io, paths), `6A` = msp_zone_scatter(panel, io, paths),
+    `5B` = msp_zone_scatter(panel, io, paths), `6A` = msp_zone_scatter(panel, io, paths),
     `6B` = msp_zone_counts(io, paths), `6C` = msp_zone_classes(io, paths), `6D` = msp_zonal_boxes(io, paths),
     S14C = msp_zonal_heatmap(panel, io, paths), S14F = msp_zonal_heatmap(panel, io, paths), S17B = msp_zone_threshold(io, paths))
 }

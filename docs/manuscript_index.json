@@ -2282,15 +2282,17 @@
       "sections": [
         "04"
       ],
-      "title": "Every gene whose hepatocyte zonation inverts between the gonadal sexes, against all 20,123 genes tested",
+      "title": "Pericentral and periportal tissue by whole-section RNA FISH in sham and gonadectomised livers",
       "state": "output",
-      "producer": "05",
+      "producer": "23",
       "workflows": [],
       "assets": [
-        "scripts/reports/figure_s13h_zonation_inversions.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv"
+        "scripts/core/sex_symbol.py",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_tests.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/source_data/FigureS13H_points.csv"
       ],
-      "note": "New on 29 December 2026 (James: \"please clarify that there is now a supp figure showing all four inversions - this is a super cool new discovery\"). Each point is one gene: its zonation t in gonadal females against the same statistic in gonadal males, both periportal minus pericentral, so negative is pericentral. The two shaded corners are where an inversion must lie - |t| > 4 in both sexes with opposite signs - and their inner edges are the criterion itself, so the panel draws no threshold lines. Of 20,123 genes exactly four qualify: Aox3 (-11.52 / +14.72, interaction 18.52) and Spred1 (-5.30 / +6.53, 8.36) are pericentral in gonadal females and periportal in gonadal males; Gstt3 (+5.23 / -5.88, -7.85) and Eda (+4.63 / -4.13, -6.20) are the reverse. 2,017 genes pass the same threshold in both sexes with the SAME sign, which is what makes four a small number. These are NOT the 173 sex-polarised zonation genes and not a subset of them: 71 of those have opposite signs but none reaches |t| > 4 in both sexes, so they are zonated in one sex rather than inverted. The axes are clipped to +/- 18 t and the 165 genes (0.8%) outside are squished onto the border rather than dropped, so the cloud drawn is all 20,123; every inverted gene is well inside the window, which the script asserts, as it asserts the count of four, the four names, their t statistics, two inversions each way and the 2,017 concordant genes. The sexes are the two axes, so they are named in the axis titles in the paper's female red and male blue rather than by a colour key, and the four points are black with their names set in italic beside them. The page is 174 x 180 pt, which keeps row 3 of Figure S13 inside the text block at 572.22 pt; see the ROWS entry for S13 in assemble_manuscript_figures.py."
+      "note": "One whole section from each of 17 csb177 mice (6 female sham, 6 male sham, 5 male GDX), segmented with a gain- and offset-invariant local rule. The panel draws both Welch tests as brackets spanning the rows they compare: female sham versus male sham pericentral share 48.83% versus 47.22%, p = 0.248 (on the PC rows), and male GDX versus male sham periportal share 49.68% versus 52.78%, p = 0.051 (on the PP rows). The two-probe rule makes the two shares complementary, so each p is the same test on either block. Replaces the six-core female and male panel formerly rendered by Workflow 19. The differences and their 95% Welch intervals are in FigureS13H_effects.csv. The sexes are named by symbols in strokes."
     },
     {
       "refs": [
@@ -2399,7 +2401,7 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/tables/segment_tests.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/cyp2c38ko_rna_fish/source_data/FigureS14E_points.csv"
       ],
-      "note": "One section from each of 12 male csb327 mice (6 per genotype), segmented as in Figure 5B (--cohort=cyp2c38ko). hetKO versus wild-type periportal share 53.1% versus 53.8%, Welch p = 0.61. The female versus male and gonadectomy comparisons are in Figure 5B.",
+      "note": "One section from each of 12 male csb327 mice (6 per genotype), segmented as in Figure S13H (--cohort=cyp2c38ko). hetKO versus wild-type periportal share 53.1% versus 53.8%, Welch p = 0.61. The female versus male and gonadectomy comparisons are in Figure S13H.",
       "producer": "23"
     },
     {
@@ -2691,7 +2693,7 @@
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/fig5_zonation_genes_vehicle.csv",
         "results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv"
       ],
-      "note": "The whole bottom row of Figure 5, in one panel since 25 December 2026: the former 5I was deleted and the former 5G and 5H, which repeated the same x axis, were rotated and brought together into one panel G with a single FCG axis and two bottom axes, GDX and GDX+T. The zonation equivalent of Figures 1C and 2D, which are both titled \"FCG versus male gonadectomy\", drawn for both arms of the wild-type gonadectomy cohort: left, zonation in gonadectomised versus sham males, ρ = −0.54; right, the same genes under testosterone replacement, ρ = 0.59. Removing the testes reverses the FCG axis and testosterone restores it. The FCG sex × zone interaction is the shared vertical axis, drawn once on the left, where every other axis of the paper sits (moved there from the right on 25 December 2026); each plot keeps its own horizontal zonation axis, named by the strip beneath it. The two plots share the FCG scale, which is one per-gene value from the FCG cohort, but NOT a gene set: the left plot is the rule-B vehicle fit (22 mice, 153 of the 173 Figure 5 genes testable) and the right the rule-A hormone fit (38 mice, 160), so each carries its own points, its own fit and its own ρ, and no gene is joined across the gutter. The per cent of genes keeping the direction of the FCG interaction (24% and 86%) is reported in the text, not on the panel, which would otherwise be too crowded (25 December 2026). t values are drawn at +/- 15 as in 5A and 5F; the printed statistics are unclamped. There are no dashed zero lines, which makes this the one scatter of its kind in the paper without them (dropped on 25 December 2026); they are not to be restored for consistency with 5A, 5C and 5E. The colour key sits in the bottom left corner on the x-axis title's own line, and the axis titles are 8 pt, the top of the first-submission band, on one line each, so the axis titles do not run too big; the PC/PP colour key was first set in the bottom right corner at the height of the zonation x-axis title and then moved to the bottom left. Page 328 x 179 pt, placed at 100%, which is narrower than a supplementary row, so the assembler does not scale it; the two plots come to about 141 x 138 pt. It is drawn in the first-submission main-figure style rather than the supplementary theme, because the panels it is read against are."
+      "note": "The whole bottom row of Figure 5, in one panel since 25 December 2026: the former 5I was deleted and the former 5G and 5H, which repeated the same x axis, were rotated and brought together into one panel G with a single FCG axis and two bottom axes, GDX and GDX+T. The zonation equivalent of Figures 1C and 2D, which are both titled \"FCG versus male gonadectomy\", drawn for both arms of the wild-type gonadectomy cohort: left, zonation in gonadectomised versus sham males, ρ = −0.54; right, the same genes under testosterone replacement, ρ = 0.59. Removing the testes reverses the FCG axis and testosterone restores it. The FCG sex × zone interaction is the shared vertical axis, drawn once on the left, where every other axis of the paper sits (moved there from the right on 25 December 2026); each plot keeps its own horizontal zonation axis, named by the strip beneath it. The two plots share the FCG scale, which is one per-gene value from the FCG cohort, but NOT a gene set: the left plot is the rule-B vehicle fit (22 mice, 153 of the 173 Figure 5 genes testable) and the right the rule-A hormone fit (38 mice, 160), so each carries its own points, its own fit and its own ρ, and no gene is joined across the gutter. The per cent of genes keeping the direction of the FCG interaction (24% and 86%) is reported in the text, not on the panel, which would otherwise be too crowded (25 December 2026). t values are drawn at +/- 15 as in 5A and 5F; the printed statistics are unclamped. There are no dashed zero lines, which makes this the one scatter of its kind in the paper without them (dropped on 25 December 2026); they are not to be restored for consistency with 5A and 5E. The colour key sits in the bottom left corner on the x-axis title's own line, and the axis titles are 8 pt, the top of the first-submission band, on one line each, so the axis titles do not run too big; the PC/PP colour key was first set in the bottom right corner at the height of the zonation x-axis title and then moved to the bottom left. Page 328 x 179 pt, placed at 100%, which is narrower than a supplementary row, so the assembler does not scale it; the two plots come to about 141 x 138 pt. It is drawn in the first-submission main-figure style rather than the supplementary theme, because the panels it is read against are."
     },
     {
       "refs": [
@@ -3032,25 +3034,6 @@
       "sections": [
         "04"
       ],
-      "title": "Pericentral and periportal tissue by whole-section RNA FISH in sham and gonadectomised livers",
-      "state": "output",
-      "producer": "23",
-      "workflows": [],
-      "assets": [
-        "scripts/core/sex_symbol.py",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_tests.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/source_data/Figure5B_points.csv"
-      ],
-      "note": "One whole section from each of 17 csb177 mice (6 female sham, 6 male sham, 5 male GDX), segmented with a gain- and offset-invariant local rule. The panel draws both Welch tests as brackets spanning the rows they compare: female sham versus male sham pericentral share 48.83% versus 47.22%, p = 0.248 (on the PC rows), and male GDX versus male sham periportal share 49.68% versus 52.78%, p = 0.051 (on the PP rows). The two-probe rule makes the two shares complementary, so each p is the same test on either block. Replaces the six-core female and male panel formerly rendered by Workflow 19. The differences and their 95% Welch intervals are in Figure5B_effects.csv. The sexes are named by symbols in strokes."
-    },
-    {
-      "refs": [
-        "Fig5C"
-      ],
-      "sections": [
-        "04"
-      ],
       "title": "Hepatocyte zonation bias versus gonadal sex bias in FCG",
       "state": "output",
       "workflows": [
@@ -3063,6 +3046,23 @@
       ],
       "note": "The two contrast tables supply independent BH classifications for zonation and gonadal sex. The renderer verifies the four counts against the saved summary.",
       "producer": "saved_manuscript_panels"
+    },
+    {
+      "refs": [
+        "Fig5C"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Every gene whose hepatocyte zonation inverts between the gonadal sexes, against all 20,123 genes tested",
+      "state": "output",
+      "producer": "05",
+      "workflows": [],
+      "assets": [
+        "scripts/reports/figure_5c_zonation_inversions.R",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv"
+      ],
+      "note": "Each point is one gene: its zonation t in gonadal females against the same statistic in gonadal males, both periportal minus pericentral, so negative is pericentral. The dashed lines are the criterion, |t| > 4 in both sexes with opposite signs. Of 20,123 genes four qualify: Aox3 (-11.52 / +14.72, interaction 18.52) and Spred1 (-5.30 / +6.53, 8.36) are pericentral in gonadal females and periportal in gonadal males; Gstt3 (+5.23 / -5.88, -7.85) and Eda (+4.63 / -4.13, -6.20) are the reverse. 2,017 genes pass the same threshold in both sexes with the same sign. The four are not among the 173 sex-polarised zonation genes. The criterion is stricter than the 5% FDR of Figure 5B because a gene zonated in one sex only can cross a looser threshold in the other by chance. Each marked point shows the zone in females on its left half and in males on its right half. Values beyond +/- 20 t are drawn on the border."
     },
     {
       "refs": [
@@ -5061,18 +5061,18 @@
       "12": "b1dbb0d883bbef307c3baaab7a75a044e9765b4afcb2ca4679debcdf63925ac3",
       "14": "86ff9c5a80bbf58fb034831941356f50fbac1af8112be4da920928a178f36dd1",
       "15": "e9342a66fa5e6e10b871844540f7bfa911b61c07048fed312297fd805abe6eea",
-      "16": "cc97fdf587d0a8e0b04b574905805e5c6656660b2abd4f6aa3e322d037a10008",
+      "16": "18517ae1fe9b18cefc5f8146947fd198f390032e88c873990f3aa462a50982e8",
       "17": "37cee43432716f510434a3cb1aeba1a6beab693fad9a23cda3a84d18d2672727",
-      "18": "ad9fa1bf471a029bfc16e41a47a08fcbc807179984569fb435609e4884e1ad8e",
-      "19": "9fbcb82b681f3d74a60dbb2576ba11166be987fd447168b6e826d70278dd74f0",
-      "23": "cfaf89753b650be2b4bbd81e308ff74d6742bca8f8cbb8f03ffe46eafe484fad",
-      "24": "fe3cc6937799643ed8e8f53f5b77b5ce7fc1533fc25ef8db4fbc246782578f2e",
+      "18": "6bc9b0f2bd36c6a6b67cfb5f2a969fdd9241413aa38635e00b9badac4ebb2ae6",
+      "19": "edfc2ffe9adceba87ea74f8d2785e35e9f777f3ea1d8b98a7e71e066aea460aa",
+      "23": "0d084d79fbb6ec74cb4e5655d83b280a07822d4910c47b0ee0762a60a3488acf",
+      "24": "e64fef147b2b984ff2f57ec6f7575a7438fc8fc63c1a8d716f509849a65082a5",
       "25": "3232628295c3ee76d5d3d802e4ad6c7859c21879c3ae78c14e37d407e26ab708",
-      "26": "39494188acf757689264d5638d630c397a68b1901b11ff271dc083fa326678ce",
+      "26": "d41ecceee0287cce4d6e5dfffe900a87d639ec86fddc91d8bee472e1554031e4",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "0cb828c17862176b4824609c09af1a3a78aaf99a1f4105254419a3725586bf0b",
       "29": "a78bb21b8a3ba1da8b445516c991d8a12936d9fa7bd97be304d5aac4ea927e03",
-      "30": "c5eb2dc6250fe179cea60a4c00b35ed5c55e01ba2cfa3a69afa5ebf79bffa661",
+      "30": "07a40ffbd7d7c64f131aa24efd0186be7ed5e25afbc3959c24a5397319ddd761",
       "31": "14350126a3d59c006f5e9c2ee289839215dbef9b447943224b84c5017f4aab3a",
       "32": "7e64b8f80cde1d67393af78c04487c30b41fd7113aafad400c5b53f1b9c9f82b",
       "33": "10716104d5069ed4e15f7e02a667d4a4fb9e0f61ea87199c234e480b8f09f1ac",
@@ -5103,21 +5103,21 @@
       "56": "29dea6bae116caf251f4f14cdd891ab47bdd6307d24bbf8eff23e8b5102120d0",
       "6A_layouts": "0e47d5e2bcf1ec6decfe11d1423002f3d6f91581ab397dbac057cfb3aeb52fd3",
       "6BE_manuscript": "b3bfaf3ce80dbf3494b717602abd9d98ff4f7e897bb726280c0bc9acd38b04cf",
-      "6BE_revised": "6fd77f2157b44a924c0ed977fd8a55089ebcaa19f52d3971bb461aa105c52740",
+      "6BE_revised": "a5c88d405aabb18da9745a52b3c4b5b2418bf1f968478f94b954a45d47614e92",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "053d19c43dcf91c3d3f1d52ca30b48df753108e929c907aa1ba0285674474795",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "6da9d4c40110a50b50df1c040fa7b1e6bfd906279d7dd3d6f07cb0af080444c7",
+      "MOON_MANUSCRIPT": "90d7a0acabe0956bf7ce05b27190967ab5b56fe664161e90bb399e1bde0a0ad6",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "8549c694bc70b5975f9bef1c0c72aaa3f5c7bf1e2279e1c9f90a7567dc8bd364",
-      "enzyme_knockdown_arm_grid": "a2056cfe26afafdf232d1865111e6f4987d83a1cea75a0a68178382bb11093ac",
+      "enzyme_knockdown_arm_grid": "898b786ebf68f9d0d2ca552515648b9285c979c8ed303d289768fe0629d8ad40",
       "enzyme_knockdown_class_survey": "30557116fd88614ea951e882729b7d6548305412715773a812899fd32166d97a",
       "enzyme_knockdown_design_schematic": "750ef3a93038e818e91eb1c5a2f0f351fc74380a498aa5707a5557ab32e728a9",
-      "enzyme_panel_zonation": "8fc59ea836dd80ccfddddb808c123c8ba8887d7e1201b9d98f9da7280d78f2ae",
-      "saved_manuscript_panels": "b28780bfd2eb70c36529d007aa0732a83ed62cecdbb202276d231bab4d640164",
-      "spatial_sorting_design_schematic": "3e936c194ea2634863822b5bd6c9d3ef29ef4f3da5340c4b88af152117d24046",
-      "sphingolipid_chain_length_panels": "47696e5e5184eca3465c9aa6ffc364f617b9c11ac65b089d6f613e0d0e12f5f1"
+      "enzyme_panel_zonation": "a7060a5eec6887c479b7db5c276127c95ec76f8808fa13db4329d48de719d539",
+      "saved_manuscript_panels": "c712b2b9df07b41c103465f0bbb10896ca1487f2de363d97bf4ea682f4aed416",
+      "spatial_sorting_design_schematic": "871acdeb65fd5b871d40c1962b61a6ee6372a03e66ab7301bceead184b32673f",
+      "sphingolipid_chain_length_panels": "4b873f1a78ea0af87deda882d158be3d89d261f85431298ef16ff977de738f63"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -5128,7 +5128,7 @@
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
       "scripts/config": "c2bdd03e4204308cebbfe202e1ddf6ec34e4a69ad7aa5915872291ca32753508",
       "scripts/core": "3e554abbc71c7eaeeffdd844818fa0a3537efead4526cdda3fc3c4f8cb6d35d7",
-      "scripts/core/maldi_msi": "27a126c54817b2ca8537734681385e85e0f5e3e6f058de676d3784f04d6d188b",
+      "scripts/core/maldi_msi": "2a5f92800a200169405377f30b12aaf44da2d2dd42767a12cba3feaa039d5228",
       "scripts/core/maldi_msi/notebooks": "d19f66ee7819b1294a856e98741706c19d5c8a59217f1e009181f21c491d58da",
       "scripts/core/sorted_hepatocytes": "f4f71b32a98f4d2d470f951f493b8b38c1ae573723488380f8ed9d7dd3f4a35a",
       "scripts/core/xenium": "93f9d9235901d7853d88a754a488007944bbd4b1caf9a9af3b6e708564caa72b",
@@ -5138,7 +5138,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "b3c533e6d70c062ba0b07148734877325d035e92055a1e5c87f9a28a922abbbf",
+      "scripts/reports": "b544fe8ef5ae751a38d277c8c545412aa619dcbc6f3fc2a69fae4961f1a082aa",
       "scripts/runners": "dbc242ac2370edc17198f919dec763467c0fbeb1d54ee11e1a43780af0a8d9c5",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",

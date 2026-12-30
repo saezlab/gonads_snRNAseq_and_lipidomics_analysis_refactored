@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 5B (GDX version): pericentral / periportal share of each csb177 section.
+"""Figure S13H (GDX version): pericentral / periportal share of each csb177 section.
 
 usage: python -I figure_4b_gdx.py <parts_dir> <samples.csv> <segment_per_slide.csv> <segment_tests.csv> <out_prefix>
                                   [artwork_dir]
@@ -96,7 +96,7 @@ p, p_sex = p_gdx["p"], p_sex_t["p"]
 
 def p_label(test):
     """The bracket's text: an italic p and three decimals. Neither p here is small enough for a power of ten."""
-    assert test["p"] >= 0.001, "a Figure 5B p value now needs 10^x notation"
+    assert test["p"] >= 0.001, "a Figure S13H p value now needs 10^x notation"
     return f"$\\it{{p}}$ = {test['p']:.3f}"
 
 
@@ -305,8 +305,8 @@ add_symbols(fig, axp.get_yticklabels(), [g for g, _ in rows])
 # renderer, at the real type, and the page is 152 pt wide.
 fig.canvas.draw()
 right_pt = max(t.get_window_extent().x1 for t in P_TEXT) / fig.dpi * 72
-assert right_pt < PAGE_W - 0.5, f"a Figure 5B p value reaches {right_pt:.2f} pt of a {PAGE_W} pt page"
-print(f"Figure 5B p values reach {right_pt:.2f} pt of the {PAGE_W} pt page")
+assert right_pt < PAGE_W - 0.5, f"a Figure S13H p value reaches {right_pt:.2f} pt of a {PAGE_W} pt page"
+print(f"Figure S13H p values reach {right_pt:.2f} pt of the {PAGE_W} pt page")
 fig.savefig(f"{out}.pdf", dpi=600, transparent=True)
 plt.close(fig)
 

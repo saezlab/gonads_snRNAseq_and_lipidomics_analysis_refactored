@@ -1,5 +1,5 @@
 # Cyp2c38 organ weights of the 32 omics mice (Figure S11A).
-# The six-core RNA FISH area panel formerly rendered here as Figure 5B was retired on
+# The six-core RNA FISH area panel formerly rendered here as Figure S13H was retired on
 # 9 December 2026: Figure 4B is now the whole-section segmentation of Workflow 23.
 # The 53 organ-collection records hold two batches. Rows 1-32 (batch 1) are the 32
 # mice of the CSB327 omics sample key, which supplied tissue for the lipidomics and

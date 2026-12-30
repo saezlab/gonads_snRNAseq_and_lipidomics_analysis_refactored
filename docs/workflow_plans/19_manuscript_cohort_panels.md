@@ -557,7 +557,7 @@ The replay exports the input hash, plotted records and tests.
 
 Until 9 December 2026 this cohort also rendered a Figure 4B from six
 Cyp2e1/Cyp2f2 RNA FISH tissue cores, three per sex (`section2_zonation_long.csv`,
-`--fish-areas`). The revised Figure 5B is the whole-section segmentation of
+`--fish-areas`). The revised Figure S13H is the whole-section segmentation of
 17 sham-operated and gonadectomised livers in [Workflow 23](23_gdx_rna_fish_zonation.md),
 so the core panel was removed. Its renderer remains in Git history at commit
 `38db275` (`scripts/reports/cohort_panels_phenotype.R`).

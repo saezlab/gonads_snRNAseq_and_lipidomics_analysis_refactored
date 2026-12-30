@@ -160,7 +160,7 @@ for panel, lipids in PANELS.items():
         draw_sex_symbol(fig, sex.lower(), LEFT_PT + j * (TILE_W_PT + COLUMN_GAP_PT) + TILE_W_PT / 2,
                         PAGE_H - SYMBOL_MIDDLE_PT, SEX_COLOURS[sex])
     # The m/z values are in the legend and in source_data/Figure5I_display.csv.
-    # The row of the RNA FISH names its two genes in the greys of the pericentral and periportal wedges of Figure 5C.
+    # The row of the RNA FISH names its two genes in the greys of the pericentral and periportal zones.
     labels = []
     for i, row in enumerate(rows):
         middle = TILES_TOP_PT + i * (TILE_H_PT + GAP_PT) + TILE_H_PT / 2

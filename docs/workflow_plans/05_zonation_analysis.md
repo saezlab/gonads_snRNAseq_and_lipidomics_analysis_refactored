@@ -2,7 +2,7 @@
 
 ## Authoritative execution contract (25 November 2026)
 
-The December Figure 5C, 6A–D, S14C, S14F and S17B layouts read the saved
+The December Figure 5B, 6A–D, S14C, S14F and S17B layouts read the saved
 expanded-marker contrasts, selected programmes, memberships and threshold
 tables. See the [saved-panel replay](saved_manuscript_panels.md).
 

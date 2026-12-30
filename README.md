@@ -105,7 +105,7 @@ lipidomics and KO proteomics data to the canon panels and supplementary
 tables. [Local assay replay](PIPELINE.md#local-assay-panel-replay)
 
 The December phenotype, siRNA and sorting replays produce Figures S11A,
-S10B and S15A and the current Table S19. Figure 5B, the whole-section RNA FISH
+S10B and S15A and the current Table S19. Figure S13H, the whole-section RNA FISH
 zonation of sham-operated and gonadectomised livers, is produced by
 [Workflow 23](docs/workflow_plans/23_gdx_rna_fish_zonation.md). The MALDI-MSI
 panels (Figure 5H–I, S15B–D and S16) and Table S26 are produced by

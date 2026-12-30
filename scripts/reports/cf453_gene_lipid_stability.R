@@ -595,7 +595,7 @@ gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = G
   diet <- rbind(data.frame(x = heads$sd, y = heads$first + 3.9, label = "SD"),
     data.frame(x = heads$wd, y = heads$first + 3.9, label = "WD"))
   # A slice of the lobule over each column names it, in place of the four written group names. It is the cartoon of
-  # Figures 5A, 5C, 6A and 6D - the same msp_lobule_wedge_zones() geometry, lying on its side with the central vein
+  # Figures 5A, 6A and 6D - the same msp_lobule_wedge_zones() geometry, lying on its side with the central vein
   # at the left - so the colours name the sex, the filled zone is the one its column is about, and the other zone is
   # the grey 5C gives a zone it is not naming. The slice is centred on its block rather than set at its left edge,
   # and follows the block if the widths change, because both come from lefts.

@@ -12,7 +12,7 @@
 #                            lines, and the frames of 1E to 1H
 #   Figure2_connectors.pdf   the sci-RNA-seq arm of 2A to the five cell types of 2B
 #   Figure4_connectors.pdf   "Top 3 correlated genes per lipid" of 4A to the network of 4B
-#   Figure5_connectors.pdf   the headings XENIUM over 5D and 5E and SPATIAL LIPIDOMICS over 5F; the box
+#   Figure5_connectors.pdf   the box and heading SCI-RNA-SEQ of 5A to 5C; the headings XENIUM over 5D and 5E and SPATIAL LIPIDOMICS over 5F; the box
 #                            round the Xenium panels 5D and 5E and the L round 5F to 5K; the
 #                            lines from the two lipid rows of 5I to the axis titles of their plots in 5J
 #
@@ -344,8 +344,8 @@ fig5_point_in_ring <- function(px, py, x, y) {
 connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv") {
   # The two assay headings, 12 pt Arial Bold on one baseline, each centred on what stands under it (James, 29 December
   # 2026): SPATIAL LIPIDOMICS on the left arm of the L, which 5F is centred in, and XENIUM on 5D's plot. XENIUM was in the scatter's own page until 29 December 2026, when the Cyp2c38 images became panel D and
-  # took the left of the box: a heading that names both panels stands at the start of their row. The top row of the
-  # figure has no heading (James). Drawn as grobs because the 7 to 9 pt rule for panel text applies to text layers.
+  # took the left of the box: a heading that names both panels stands at the start of their row. SCI-RNA-SEQ is
+  # centred on the box of the top row, whose three panels it names. Drawn as grobs because the 7 to 9 pt rule for panel text applies to text layers.
   letters <- utils::read.csv(layout)
   letters <- letters[letters$figure == "5" & nzchar(trimws(letters$letter)), ]
   pages <- utils::read.csv(layout)
@@ -365,8 +365,12 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
   # them is square and mitred - answer 14, matching the box round D and every other rule in the paper.
   notch_x <- connector_snap_pt(boxes$left[xenium] - FIG5_NOTCH_CLEARANCE_PT)
   notch_y <- connector_snap_pt(boxes$bottom[xenium] + FIG5_NOTCH_CLEARANCE_PT)
-  heading <- data.frame(centre = c((boxes$left[outer] + notch_x) / 2, centre_of("Fig5D")), baseline = 267.61,
-    label = c("SPATIAL LIPIDOMICS", "XENIUM"))
+  # The box of the top row spans the two below it and stands off them by the clearance of the notch.
+  top_row <- c(left = boxes$left[outer], top = connector_snap_pt(4.4), right = boxes$right[outer],
+    bottom = connector_snap_pt(boxes$top[outer] - FIG5_NOTCH_CLEARANCE_PT))
+  heading <- data.frame(
+    centre = c((boxes$left[outer] + notch_x) / 2, centre_of("Fig5D"), (top_row[["left"]] + top_row[["right"]]) / 2),
+    baseline = c(267.61, 267.61, 22.9), label = c("SPATIAL LIPIDOMICS", "XENIUM", "SCI-RNA-SEQ"))
   heading_widths <- vapply(heading$label, msp_width_pt, numeric(1L), size = 12, face = "bold")
   heading$x <- heading$centre - heading_widths / 2
   heading_width <- heading_widths[[1L]]
@@ -402,6 +406,8 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
       identical(sort(letters$letter[held]), c("F", "G", "H", "I", "J", "K")),
     "Figure 5E's images hang below the L's underside" =
       nrow(images) == 1L && images$top_pt + images$height_pt < notch_y,
+    "The top row of Figure 5 does not hold exactly A to C" = identical(sort(letters$letter[
+      letters$letter_baseline_pt < top_row[["bottom"]] & letters$letter_baseline_pt - cap > top_row[["top"]]]), c("A", "B", "C")),
     "The XENIUM heading of Figure 5 runs into the plot under it" =
       heading$baseline[2L] + 2 < plot_top)
   # THE SAME CHECK FIGURE 1 HAS, extended to Figure 5 on 28 December 2026, because Figure 5 had the
@@ -418,6 +424,8 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
   box_x <- boxes[xenium, c("left", "right", "right", "left", "left")]
   box_y <- boxes[xenium, c("top", "top", "bottom", "bottom", "top")]
   at <- function(reference) unlist(pages[pages$reference == reference, c("left_pt", "top_pt")])
+  top_x <- unname(top_row[c("left", "right", "right", "left", "left")])
+  top_y <- unname(top_row[c("top", "top", "bottom", "bottom", "top")])
   link <- FIG5_I_TO_J
   start_x <- at("Fig5I")[[1L]] + link$image_right
   end_x <- connector_snap_pt(at("Fig5J")[[1L]] + link$end)
@@ -433,13 +441,15 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
     lapply(seq_len(length(closed_x) - 1L), function(i)
       edge(closed_x[i], closed_y[i], closed_x[i + 1L], closed_y[i + 1L])),
     lapply(1:4, function(i)
-      edge(box_x[[i]], box_y[[i]], box_x[[i + 1L]], box_y[[i + 1L]]))))
+      edge(box_x[[i]], box_y[[i]], box_x[[i + 1L]], box_y[[i + 1L]])),
+    lapply(1:4, function(i) edge(top_x[i], top_y[i], top_x[i + 1L], top_y[i + 1L]))))
   connector_assert_not_painted_over(ink, figure = 5L, exempt = c("5D", "5H", "5I", "5J"))
   rect <- ggplot2::annotate("rect", xmin = boxes$left[xenium], xmax = boxes$right[xenium],
     ymin = boxes$top[xenium], ymax = boxes$bottom[xenium], fill = NA, colour = "black",
     linewidth = msp_linewidth(.2), linejoin = "mitre")
   msp_artboard_panel(list(ggplot2::annotation_custom(text), rect,
-      connector_path(c(ring_x, ring_x[1L]), c(ring_y, ring_y[1L]), .2), links),
+      connector_path(c(ring_x, ring_x[1L]), c(ring_y, ring_y[1L]), .2),
+      connector_path(top_x, top_y, .2), links),
     list(heading = heading, boxes = boxes,
       ring = data.frame(x = ring_x, y = ring_y)),
     CONNECTOR_PAGE, bg = "transparent")

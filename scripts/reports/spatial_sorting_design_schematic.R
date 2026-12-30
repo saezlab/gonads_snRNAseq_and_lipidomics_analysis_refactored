@@ -96,7 +96,7 @@
 # 3C and 5F - but a delivery that is no longer ten mice in two fractions, balanced between the sexes,
 # fails in sorting_design_cohort() below.
 #
-# DRAWN AND PLACED. The lobule slice is msp_lobule_wedge(), the cartoon Figures 5A, 5C, 6A, 6D and 7F
+# DRAWN AND PLACED. The lobule slice is msp_lobule_wedge(), the cartoon Figures 5A, 6A, 6D and 7F
 # all carry, laid on its side with the central vein at the left. The isolation stage is three copies of
 # the tracked illustration support/artwork/instruments/fig3d_hepatocyte.png, at the size and in the cluster
 # the hepatocyte perturbation design places them, so the two schematics draw the same isolation step. Everything else - cells,

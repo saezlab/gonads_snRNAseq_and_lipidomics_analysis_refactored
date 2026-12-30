@@ -79,7 +79,7 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
   none. Lipid tiles are 61.1 x 19.9 pt, twice their earlier area, because 54 tiles of twice the width and height leave no
   room for the TFs and genes on a sheet shared with S12A (James, 24 December 2026).
   The node CSV keeps both the saved and displayed coordinates.
-- Figure 5C validates dual-bias counts from the two saved BH families. Figure
+- Figure 5B validates dual-bias counts from the two saved BH families. Figure
   5A and S17B use the published cutoff of 4.4 and check that it scores within 1% of
   the maximum in the saved threshold table. Figure 6C assigns lipid sex-bias
   groups by the sign of the lipid effect. Its PC/PP summaries use pooled

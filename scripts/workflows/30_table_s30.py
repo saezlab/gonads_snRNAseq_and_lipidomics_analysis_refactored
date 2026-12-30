@@ -204,7 +204,7 @@ for k, role, pl in (("GDX_HR_ZON", "gdx_hormone_zonation", "sci-RNA-seq, paired 
                 n=fmt(mc, ["f_s_v", "f_g_v", "f_g_e", "f_g_t", "m_s_v", "m_g_v", "m_g_e", "m_g_t"]) + " (s=sham, g=GDX; v=vehicle, e=estradiol, t=testosterone)")
 
 # ---------------------------------------------------------------- FISH
-seg = rd("results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv", "Fig 5B FISH per-section table")
+seg = rd("results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv", "Fig S13H FISH per-section table")
 if seg:
     fc = Counter(GL[r["group"]] for r in seg)
     np_ = [r["sample"] + f" ({r['group']})" for r in seg if r["pump_status"] != "yes"]
@@ -554,8 +554,8 @@ PANELS = [
  ("4", "J", "Sphingolipid sex effect by N-acyl chain length, and genes changed by each applied chain", ["FCG_LIP", "LIPTREAT"], "FCG n = 43, 138 N-acyl-resolved sphingolipids; n = 4 wells per arm", "Fig4J"),
  ("4", "K", "Twelve sex-biased genes: FCG testes over ovaries, and C22:0 ceramide over vehicle", ["FCG_RNA", "LIPTREAT"], "FCG n = 43; n = 4 replicate blocks", "Fig4K"),
  ("5", "A", "PC/PP hepatocyte nucleus proportions per mouse", ["FCG_ZON"], "21 female, 22 male", "Fig5A"),
- ("5", "B", "Whole-section FISH PC/PP tissue area: F sham, M sham, M GDX", ["FISH"], "6 female sham, 6 male sham, 5 male GDX", "Fig5B"),
- ("5", "C", "Hepatocyte sex bias vs zonation bias (sci-RNA-seq)", ["FCG_ZON"], "-", "Fig5C"),
+ ("5", "B", "Hepatocyte sex bias vs zonation bias (sci-RNA-seq)", ["FCG_ZON"], "-", "Fig5B"),
+ ("5", "C", "All four sex-inverted zonation genes against the 20,123 genes tested", ["FCG_ZON"], "20,123 genes; 4 inverted, 2,017 concordant past |t| > 4", "Fig5C"),
  ("5", "D", "Sex bias vs zonation bias, 81 genes (Xenium)", ["XEN"], "-", "Fig5D"),
  ("5", "E", "Gls2 and Aox3 transcript density in Xenium images, one core per sex", ["XEN"], "one core per sex shown; Aox3 checked in all ten cores", "Fig5E"),
  ("5", "F", "Schematic: MALDI-MSI + RNA FISH on one section, and spatial sorting", ["MALDI4"], "one TMA core from each of three mice per sex (F, H, I)", "Fig5F"),
@@ -664,7 +664,7 @@ PANELS = [
  ("S13", "E", "Representative Xenium images, C9", ["XEN"], "representative", "FigS13E"),
  ("S13", "F", "Representative Xenium images of Cyp2c38, one field per sex", ["XEN"], "representative", "FigS13F"),
  ("S13", "G", "Aox3 sex inversion of zonation across eight cohorts, with Aox1 as the negative control", ["FCG_ZON", "XEN", "SORT", "GDX_RNA", "PNPLA3KO", "BENMOSHE"], "one estimate per cohort; see each cohort's own row", "FigS13G"),
- ("S13", "H", "All four sex-inverted zonation genes against the 20,123 genes tested", ["FCG_ZON"], "20,123 genes; 4 inverted, 2,017 concordant past |t| > 4", "FigS13H"),
+ ("S13", "H", "Whole-section FISH PC/PP tissue area: F sham, M sham, M GDX", ["FISH"], "6 female sham, 6 male sham, 5 male GDX", "FigS13H"),
  ("S14", "A", "Zone proportions under alternative classification rules", ["FCG_ZON"], "-", "FigS14A"),
  ("S14", "B", "Score-based vs two-marker assignment per gene", ["FCG_ZON"], "-", "FigS14B"),
  ("S14", "C", "Sex bias of published zonation markers, whole and by zone", ["FCG_ZON"], "-", "FigS14C"),
@@ -779,7 +779,7 @@ if veh_nopump:
     disc("Fig 1C, 2D, 3A, S1C, S4D, Tables S2/S11 (GDX vehicle arms)", "leaving 38 mice (Table S10)",
          "Vehicle-only analyses use 22 mice",
          "Matches the stated rule: hormone-supplementation comparisons exclude every mouse without a pump (38 mice); sham versus gonadectomy among vehicle-treated mice uses all 22, since no hormone was intended for them. Methods state both.", "info")
-disc("Fig 5B", "6 female sham, 6 male sham and 5 male GDX mice", C["FISH"]["n"],
+disc("Fig S13H", "6 female sham, 6 male sham and 5 male GDX mice", C["FISH"]["n"],
      "n matches. Legend does not mention the no-pump mice or the pump-only sensitivity test.", "low")
 disc("Fig 2F, 2G, 5D-E, S13C, S13D, S13E, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
      "Legends give no sample n. Unit = TMA cores, one core per mouse, 10 mice; tests treat cells as replicates.", "medium")

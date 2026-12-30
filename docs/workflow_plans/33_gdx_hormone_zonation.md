@@ -76,7 +76,7 @@ Under the earlier single-fit version the two vehicle rows read −0.841 (1.8%) a
 
 Zonation amplitude is unchanged across all eight groups (SD 1.008–1.202), so
 gonadectomy removes the sex-specific component without flattening zonation. This
-agrees with the Figure 5B RNA-FISH result, where compartment proportions did not
+agrees with the Figure S13H RNA-FISH result, where compartment proportions did not
 differ between sham females and males.
 
 The 173 Figure 5 genes, 160 of them expressed here, against the FCG interaction t:

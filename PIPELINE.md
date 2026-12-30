@@ -58,7 +58,7 @@ flowchart TD
   W04 --> MOON[Optional MOON and PKN extension]
   MOON --> MS[Figure S12A, S12C and Table S17 replay]
   W03 -->|S12A lipid colour| MS
-  FISH[Independent csb177 RNA FISH sections] --> W23[23 whole-section FISH zonation and Figure 5B]
+  FISH[Independent csb177 RNA FISH sections] --> W23[23 whole-section FISH zonation and Figure S13H]
 ```
 
 Support regulons, gene sets, validation measurements and auxiliary annotations are itemized in the complete reference. Workflow 08 is a separate raw-lipid/metadata variance analysis. Archived Workflow 09 replays the earlier human bulk liver comparison with external inputs. Workflow 10 has separate Xenium assay inputs and known execution blockers. Workflow 02's panel-restricted volcano uses FCG sci-RNA-seq.
@@ -395,7 +395,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assignment \
 
 [Workflow 23](docs/workflow_plans/23_gdx_rna_fish_zonation.md) segments one
 Cyp2e1/Cyp2f2 RNA FISH section from each of 17 csb177 mice into pericentral and
-periportal tissue and renders Figure 5B. The segmentation does not depend on
+periportal tissue and renders Figure S13H. The segmentation does not depend on
 staining intensity. A full run reads the raw slides from the analysis share and
 uses one LSF job per slide. Without the images, `--from-segmentation` re-runs the
 statistics and figures from the published label maps. Use that mode to produce the
@@ -457,7 +457,7 @@ Runs of Workflows 07, 24 and 26 record their inputs in `input_provenance.csv`
 (path and SHA-256) and write tables to `tables/`. The indexer accepts that
 layout when a run has no `input_sha256.csv`, and still requires a SHA-256 for
 every input. Workflow 19 supplies only Figure S11A from the phenotype cohort, so
-Workflow 23 alone supplies Figure 5B. Use fresh 6B–D and 6E exports because the previous network replay claimed
+Workflow 23 alone supplies Figure S13H. Use fresh 6B–D and 6E exports because the previous network replay claimed
 the 6E filename. The example uses the matching local full Workflow 16 ledger.
 Replace the run names with your own fresh directories throughout. For an atlas
 and FISH handoff without the original runs, stage the reviewed panels with
