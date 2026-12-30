@@ -42,6 +42,11 @@ MSP_PCA_VOLCANO <- c(left = 20.36, top = 186.49, right = 150.07, bottom = 308.62
 
 # The two group names over the ridges and under the volcano, the row names and their ticks, the frame and the
 # bracket. The legend of both plots is off, so these are the only keys the panel carries.
+# Two weights since 30 December 2026 (James: "B-C has inconsistent line thickness"): MSP_PCA_CONNECTOR for what leads
+# somewhere - the bracket, its line to the frame and the gene leaders, as the arrows from 2A - and MSP_PCA_RULE for
+# axes, ticks, ridge baselines, the gate and the frame. The bracket was .5 pt, the baselines and the frame .3.
+MSP_PCA_CONNECTOR <- .4
+MSP_PCA_RULE <- .2
 msp_pca_furniture <- function(chromosome, colour) {
   left <- MSP_PCA_RIDGE[[if (chromosome) "left_2B" else "left_2C"]]
   legend_x <- if (chromosome) c(67.02, 116.39) else c(38.61, 97.47)
@@ -52,7 +57,7 @@ msp_pca_furniture <- function(chromosome, colour) {
     grid::grobTree(
       msp_page_text(name, left - 4.67, MSP_PCA_ROWS[i] - MSP_PCA_LIFT + .358 * 8, 8,
         colour = unname(CELLTYPE_COLORS[names(msp_cell_types)[i]]), hjust = 1),
-      msp_page_line(c(left - 2.49, left), rep(MSP_PCA_ROWS[i] - MSP_PCA_LIFT, 2L), .2))
+      msp_page_line(c(left - 2.49, left), rep(MSP_PCA_ROWS[i] - MSP_PCA_LIFT, 2L), MSP_PCA_RULE))
   })
   c(rows, list(
     msp_page_text(names(colour)[1L], legend_x[1L], 7.57, 9, colour = unname(colour[1L])),
@@ -60,10 +65,10 @@ msp_pca_furniture <- function(chromosome, colour) {
     msp_page_text(names(colour)[1L], MSP_PCA_VOLCANO[["left"]], 325.25, 7.5, colour = unname(colour[1L])),
     msp_page_text(names(colour)[2L], MSP_PCA_VOLCANO[["right"]], 325.25, 7.5, colour = unname(colour[2L]), hjust = 1),
     msp_page_line(MSP_PCA_FRAME[c("left", "right", "right", "left", "left")],
-      MSP_PCA_FRAME[c("top", "top", "bottom", "bottom", "top")], .3),
-    msp_page_bracket(bracket[["x"]], bracket[c("top", "bottom")], arm = -2.81, line = .5),
+      MSP_PCA_FRAME[c("top", "top", "bottom", "bottom", "top")], MSP_PCA_RULE),
+    msp_page_bracket(bracket[["x"]], bracket[c("top", "bottom")], arm = -2.81, line = MSP_PCA_CONNECTOR),
     msp_page_line(c(bracket[["x"]], rep(bracket[["out"]], 2L)),
-      c(rep(bracket[["stem"]], 2L), MSP_PCA_FRAME[["top"]]), .5)),
+      c(rep(bracket[["stem"]], 2L), MSP_PCA_FRAME[["top"]]), MSP_PCA_CONNECTOR)),
     if (chromosome) NULL else list(msp_page_text("Density per cell type", 139.15, 75.21, 9, hjust = .5, rot = -90)))
 }
 
@@ -137,7 +142,7 @@ msp_expression_pca <- function(panel, io, paths) {
       axis.ticks.length = grid::unit(2.92, "bigpts"), panel.background = ggplot2::element_blank(),
       axis.text.x = ggplot2::element_text(margin = ggplot2::margin(t = 2.05)),
       axis.title.x = ggplot2::element_text(margin = ggplot2::margin(t = 2.62)),
-      panel.grid.major.y = ggplot2::element_line(linewidth = msp_pt_to_linewidth(.3)))
+      panel.grid.major.y = ggplot2::element_line(linewidth = msp_pt_to_linewidth(MSP_PCA_RULE)))
   genes <- if (chromosome) c("Xist", "Tsix", "Kdm6a", "Kdm5d", "Uty", "Ddx3y") else
     c("Cyp2b13", "Cyp2b9", "Stambpl1", "Mup20", "Slco1a1", "Cyp2d9")
   # "Difference (SD)", not "log2FC": the saved column is a difference of mean
@@ -170,8 +175,7 @@ MSP_AGREEMENT_PAGE <- c(width = 197, height = 178)
 # The y title of 2D runs along the panel's height, and the page is 178 pt tall. Measured on
 # 28 December 2026 from the rendered panel: the title is centred 73.3 pt below the page top and the
 # x tick labels start 145.2 pt below it, so no line of it may be longer than 2 * min(73.3 - 1.5,
-# 145.2 - 73.3) = 143.4 pt. The whole wording on one line is 144.07 pt and loses its closing
-# bracket off the top of the page, which is why the title is broken after "bias".
+# 145.2 - 73.3) = 143.4 pt.
 MSP_2D_Y_TITLE_PT <- 143.4
 
 msp_expression_agreement <- function(panel, io, paths) {
@@ -186,7 +190,7 @@ msp_expression_agreement <- function(panel, io, paths) {
       data.frame(ID = g$ID, reference = g$testes_gonadosectomy), by = "ID")
     # 28 December 2026: the panel has to read as a positive relationship. The saved contrast is
     # signed GDX - sham, which is the only reason the correlation came out negative; negating it
-    # gives sham - GDX, the direction the y title now names in full. Nothing but the sign moves:
+    # gives sham - GDX, the direction the figure legend names. Nothing but the sign moves:
     # r is the same number with the opposite sign (-0.54 -> 0.54) and its p value is untouched,
     # so the test has not changed. Every hand-placed y below is mirrored with the data, so each
     # gene name stays on its own point and the panel is the vertical mirror of the one it replaces.
@@ -223,7 +227,7 @@ msp_expression_agreement <- function(panel, io, paths) {
       hjust = c(0, 0, 0, 1, 1, 1),
       lead_x = c(NA, NA, -25.293, NA, NA, 24.120), lead_y = c(NA, NA, -1.939, NA, NA, 9.215))
     trend <- stats::coef(stats::lm(plot_y ~ plot_x, data = d))
-    y_title_lines <- c("GDX gonadal sex bias", "(t-statistic, sham \u2212 GDX)")
+    y_title_lines <- c("GDX", "gonadal sex bias (t-statistic)")
     stopifnot(setequal(placement$ID, d$ID[d$labelled]),
       "Figure 2D no longer reads as a positive relationship" = summary$r > 0,
       "A line of Figure 2D's y title is longer than the page is tall" =
@@ -247,15 +251,9 @@ msp_expression_agreement <- function(panel, io, paths) {
       # the names cannot stretch the axes. Every name is drawn inwards, so none of them is cut.
       ggplot2::coord_cartesian(xlim = c(-25, 25), ylim = c(-10, 10)) +
       ggplot2::labs(x = msp_axis_title("Four Core Genotypes", "gonadal sex bias (t-statistic)", second_line = TRUE),
-        # GDX, not "Gonadectomy" (28 December 2026): the title now has to name the direction of the
-        # contrast as well, and the abbreviation buys back the width that costs. It is defined on
-        # first use in the figure legend. 3B says the same thing the same way.
-        # The break comes after "bias" and not after the bold word, as it does on x: the whole
-        # wording on the x form is 144.07 pt and the title has only about 143.4 pt of panel height
-        # to run along, so it loses the closing bracket off the top of the page. Broken here the
-        # two lines are 79.61 and 81.81 pt, and the wording is unchanged. MSP_2D_Y_TITLE_PT holds
-        # the measurement so that a longer wording fails the build instead of being cut in print.
-        y = "**GDX** gonadal sex bias<br>(t-statistic, sham \u2212 GDX)") +
+        # The form of the x title, as in Figure 1C (30 December 2026). GDX is defined in the figure legend, which
+        # also says which way the contrast runs (sham minus GDX); the axis no longer does.
+        y = msp_axis_title("GDX", "gonadal sex bias (t-statistic)", second_line = TRUE)) +
       msp_markdown_titles(lineheight = 1.2) +
       ggplot2::theme(plot.margin = ggplot2::margin(), axis.ticks.length = grid::unit(1.794, "bigpts"),
         axis.text = ggplot2::element_text(size = 7.93), axis.title = ggplot2::element_text(size = 8.93),
