@@ -35,6 +35,7 @@ slices a revision-control workflow writes itself.
 | `ST000915/` | Metabolomics Workbench ST000915 (PR000633, LIPID MAPS) | public archive | 542 named lipid species x 88 samples harmonised to the mouse lipid classes, and the sample table | human MASLD comparison (reviewer letter) |
 | `GSE210077/` | Rahman et al., GEO GSE210077 | public archive | derived per-nucleus, per-donor and per-zone tables of the human liver snRNA-seq, computed by Workflow 00e | Figures 2I–K, S8, S9; Table S14 |
 | `sarker_2026/` | Sarker et al. 2026, Nature Cell Biology; GEO GSE328206 | CC BY 4.0 | hepatocyte eRegulon triplets from Supplementary Table 5, and the SHA-256 of the eight young-animal multiome h5 files | transcription-factor layer external validation |
+| `fang_2026/` | Fang et al. 2026, Cell; GTEx (eGTEx) liver proteome | open access | the liver protein matrix as published (8,675 proteins, 130 donors) and a donor table with sex, age decade, Hardy scale and ischaemic time | Figure 3H |
 | `jaspar/` | JASPAR 2024 CORE vertebrates, non-redundant (Rauluseviciute et al. 2024) | CC BY-NC-SA 4.0 | 879 position frequency matrices, gzipped | motif-containing peak sets for the TF activity validation |
 
 The GENCODE vM23 GTF itself (28 MB) is not copied; its URL and SHA-256 are in

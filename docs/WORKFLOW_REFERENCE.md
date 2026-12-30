@@ -91,6 +91,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [44](#workflow-44) | Executable; verified run 25 December 2026 (21 s, 2.3 GB) | [44_xenium_cell_vs_nucleus.py](../scripts/workflows/44_xenium_cell_vs_nucleus.py) | [44_xenium_cell_vs_nucleus.md](workflow_plans/44_xenium_cell_vs_nucleus.md) |
 | [52](#workflow-52) | Executable; run 29 December 2026 from committed inputs only, no refitting. Verdict REAL, not detection: on the 6,306-gene shared universe the RNA odds ratio is 1.221 (Fisher p = 0.49) and 1.064 once protein abundance is held fixed, while protein is 3.248 (p = 7.5e-06) and 2.518 after the same adjustment; the ratio of the two odds ratios is 2.661 (95 % CI 1.288-5.497, p = 0.0082). The control reproduces the committed RNA odds ratio of 1.012 (p = 1.00) from its own background, so the manuscript's 1.05 and 1.67 are both superseded. Two asymmetries are reported rather than removed and belong in any legend: the protein arm is intact male versus intact female, so gonadal and chromosomal sex are confounded there, and it is whole liver against a hepatocyte transcriptome. Sample size and global call rate both favour the RNA arm, so neither explains the contrast. | [52_enzyme_protein_vs_rna_universe.R](../scripts/workflows/52_enzyme_protein_vs_rna_universe.R) | [52_enzyme_protein_vs_rna_universe.md](workflow_plans/52_enzyme_protein_vs_rna_universe.md) |
 | [53](#workflow-53) | Executable; run 29 December 2026 from committed inputs only. REPLICATED and AGREED. On the 6,008-gene three-layer universe the Astral wild-type arm gives a conditional odds ratio of 2.147 (Fisher p = 0.0036) and 1.831 once protein abundance is held fixed (p = 0.029), beside the TMT arm's 3.330 and 2.582 and the RNA arm's 1.263 (p = 0.41) and 1.096. The two proteomes' moderated t statistics correlate at Pearson r = +0.823 (p = 7.4e-16) over the 60 panel enzymes both quantify, 49 of 60 agreeing in sign and 37 of the 39 either calls at BH < 0.05. The formal in_panel x arm interaction against RNA is 2.638 (p = 0.0093) for the TMT arm and 1.700 (p = 0.154) for the smaller Astral arm, which is reported as it stands. The P4562 wild-type fit itself carries 8,263 proteins, 2,480 called at BH < 0.05. NEITHER protein arm separates gonadal from chromosomal sex and both are whole liver, so they report SEX bias; the gonadal attribution rests on the RNA arm. | [53_enzyme_protein_second_proteome.R](../scripts/workflows/53_enzyme_protein_second_proteome.R) | [53_enzyme_protein_second_proteome.md](workflow_plans/53_enzyme_protein_second_proteome.md) |
+| [54](#workflow-54) | Executable; run 29 December 2026 from committed inputs only. At p < 0.05, 50 of 219 panel enzymes (22.8%) differ between men and women against 863 of 8,084 other proteins (10.7%), odds ratio 2.47 (95% CI 1.75-3.44), label-shuffle p = 0.034. | [54_human_liver_proteome.R](../scripts/workflows/54_human_liver_proteome.R) | [54_human_liver_proteome.md](workflow_plans/54_human_liver_proteome.md) |
 
 ## Workflow 00
 
@@ -412,7 +413,7 @@ Fit main cell-type RNA contrasts, pathway/TF activities and optional validation 
 
 **Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Distinct gonadal sex biases in pericentral and periportal hepatocytes](../results/current_panels.md#section-04) · [Sex-specific impact of chronic Western diet on gene-lipid associations](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 2A](../results/current_panels.md#fig2a), [Figure 2B](../results/current_panels.md#fig2b), [Figure 2C](../results/current_panels.md#fig2c), [Figure 2D](../results/current_panels.md#fig2d), [Figure 2H](../results/current_panels.md#fig2h), [Figure 2I](../results/current_panels.md#fig2i), [Figure 2J](../results/current_panels.md#fig2j), [Figure 4K](../results/current_panels.md#fig4k), [Figure 7F](../results/current_panels.md#fig7f), [Figure S2E](../results/current_panels.md#figs2e), [Figure S3I](../results/current_panels.md#figs3i), [Figure S4A](../results/current_panels.md#figs4a), [Figure S4B](../results/current_panels.md#figs4b), [Figure S4C](../results/current_panels.md#figs4c), [Figure S4D](../results/current_panels.md#figs4d), [Figure S4E](../results/current_panels.md#figs4e), [Figure S5A](../results/current_panels.md#figs5a), [Figure S5B](../results/current_panels.md#figs5b), [Figure S5C](../results/current_panels.md#figs5c), [Figure S5E](../results/current_panels.md#figs5e), [Figure 3A](../results/current_panels.md#fig3a), [Figure S7A](../results/current_panels.md#figs7a), [Figure S6A](../results/current_panels.md#figs6a), [Figure S6B](../results/current_panels.md#figs6b), [Figure S6C](../results/current_panels.md#figs6c), [Figure S6D](../results/current_panels.md#figs6d), [Figure S6E](../results/current_panels.md#figs6e), [Figure S6F](../results/current_panels.md#figs6f), [Figure S6G](../results/current_panels.md#figs6g), [Figure S6H](../results/current_panels.md#figs6h), [Figure S7B](../results/current_panels.md#figs7b), [Figure S14C](../results/current_panels.md#figs14c), [Figure S14F](../results/current_panels.md#figs14f), [Table S4](../results/current_panels.md#tables4), [Table S6](../results/current_panels.md#tables6), [Table S7](../results/current_panels.md#tables7), [Table S8](../results/current_panels.md#tables8), [Table S9](../results/current_panels.md#tables9), [Table S10](../results/current_panels.md#tables10), [Table S11](../results/current_panels.md#tables11), [Table S12](../results/current_panels.md#tables12), [Table S14](../results/current_panels.md#tables14), [Table S15](../results/current_panels.md#tables15), [Table S32](../results/current_panels.md#tables32), [Figure 3B](../results/current_panels.md#fig3b), [Figure 3C](../results/current_panels.md#fig3c).
+**Manuscript references** — [Figure 2A](../results/current_panels.md#fig2a), [Figure 2B](../results/current_panels.md#fig2b), [Figure 2C](../results/current_panels.md#fig2c), [Figure 2D](../results/current_panels.md#fig2d), [Figure 2H](../results/current_panels.md#fig2h), [Figure 2I](../results/current_panels.md#fig2i), [Figure 2J](../results/current_panels.md#fig2j), [Figure 4K](../results/current_panels.md#fig4k), [Figure 7F](../results/current_panels.md#fig7f), [Figure S2E](../results/current_panels.md#figs2e), [Figure S3I](../results/current_panels.md#figs3i), [Figure S4A](../results/current_panels.md#figs4a), [Figure S4B](../results/current_panels.md#figs4b), [Figure S4C](../results/current_panels.md#figs4c), [Figure S4D](../results/current_panels.md#figs4d), [Figure S4E](../results/current_panels.md#figs4e), [Figure S5A](../results/current_panels.md#figs5a), [Figure S5B](../results/current_panels.md#figs5b), [Figure S5C](../results/current_panels.md#figs5c), [Figure S5E](../results/current_panels.md#figs5e), [Figure 3A](../results/current_panels.md#fig3a), [Figure S7A](../results/current_panels.md#figs7a), [Figure S6A](../results/current_panels.md#figs6a), [Figure S6B](../results/current_panels.md#figs6b), [Figure S6C](../results/current_panels.md#figs6c), [Figure S6D](../results/current_panels.md#figs6d), [Figure S6E](../results/current_panels.md#figs6e), [Figure S6F](../results/current_panels.md#figs6f), [Figure S6G](../results/current_panels.md#figs6g), [Figure S6H](../results/current_panels.md#figs6h), [Figure S7B](../results/current_panels.md#figs7b), [Figure S14C](../results/current_panels.md#figs14c), [Figure S14F](../results/current_panels.md#figs14f), [Table S4](../results/current_panels.md#tables4), [Table S6](../results/current_panels.md#tables6), [Table S7](../results/current_panels.md#tables7), [Table S8](../results/current_panels.md#tables8), [Table S9](../results/current_panels.md#tables9), [Table S10](../results/current_panels.md#tables10), [Table S11](../results/current_panels.md#tables11), [Table S12](../results/current_panels.md#tables12), [Table S14](../results/current_panels.md#tables14), [Table S15](../results/current_panels.md#tables15), [Table S32](../results/current_panels.md#tables32), [Figure 3B](../results/current_panels.md#fig3b), [Figure 3C](../results/current_panels.md#fig3c), [Figure 3H](../results/current_panels.md#fig3h).
 
 **Validation:** No CLI/source guard/validate-only; source or Rscript executes all sections. vsn is loaded even if proteomics input is absent.
 
@@ -1749,7 +1750,7 @@ Score the 97-enzyme acyl-chain panel for hepatocyte gonadal sex bias, male-gonad
 
 **Manuscript sections** — [Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex](../results/current_panels.md#section-01) · [Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex](../results/current_panels.md#section-02) · [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03) · [Gene-lipid associations with gonadal sex-polarised zonation bias](../results/current_panels.md#section-05)
 
-**Manuscript references** — [Figure S7B](../results/current_panels.md#figs7b), [Table S15](../results/current_panels.md#tables15), [Figure 3B](../results/current_panels.md#fig3b), [Figure 3C](../results/current_panels.md#fig3c), [Figure 6G](../results/current_panels.md#fig6g).
+**Manuscript references** — [Figure S7B](../results/current_panels.md#figs7b), [Table S15](../results/current_panels.md#tables15), [Figure 3B](../results/current_panels.md#fig3b), [Figure 3C](../results/current_panels.md#fig3c), [Figure 3H](../results/current_panels.md#fig3h), [Figure 6G](../results/current_panels.md#fig6g).
 
 **Validation:** --validate-only fits FCG and GDX hepatocytes with voom and stops unless every cited panel value reproduces (97/89/26, 29.2% and 29.0%, OR 1.01, per-step counts, elongation OR 2.45, r = -0.86 with p = 1.9e-8, 53 of 89 highest in hepatocytes, Cers6 in immune cells, GH p = 0.109), membership and calls match the as-run panel and voom t stays within 0.11 of it; writes nothing.
 
@@ -2493,7 +2494,7 @@ Draw Figure 1K and the data panels of Figure 3's top row at their slot sizes fro
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Figure 1K and one Figure 3 panel page | `results/figure_panels/Figure1/Figure1K.pdf`<br>`results/figure_panels/Figure3/Figure1K.pdf` | plot-only |
+| Figure 1K and one Figure 3 panel page | `results/figure_panels/Figure1/Figure1K.pdf`<br>`results/figure_panels/Figure3/Figure3A.pdf` | plot-only |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -2525,7 +2526,7 @@ Draw the vertical design schematic of the CSB334 knockdown round, with every num
 
 **Validation:** Every number on the page is recounted at draw time and the script stops if the sample sheet, the count matrix and Table S15 disagree about arms, wells, replicate sets or lipids. Also checks that no pictogram is distorted.
 
-**Writes / overwrite behavior:** Writes only Figure3E.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.
+**Writes / overwrite behavior:** Writes only Figure3D.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
@@ -2536,7 +2537,7 @@ Draw the vertical design schematic of the CSB334 knockdown round, with every num
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| One Figure 3 panel page | `results/figure_panels/Figure3/Figure3E.pdf` | plot-only |
+| One Figure 3 panel page | `results/figure_panels/Figure3/Figure3D.pdf` | plot-only |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -2567,7 +2568,7 @@ Draw the knockdown block of Figure 3 as three pages whose four rows are level: t
 
 **Validation:** Re-fits nothing but the two-sided Wilcoxon test of each gene’s own depletion. Asserts the N-acyl chain lengths drawn, the species count of each, four wells per condition, that every knockdown well has a control well of its own replicate block, and that every knockdown minus control difference in Figure 3F is the mean logFC of the same species in Table S15. Checks that fewer than one species in a hundred is drawn on the display limit of Figure 3G, that each row of Figure 3G draws the two groups of its own stated test, and that no label is wider than its place. Point jitter is drawn under a fixed seed.
 
-**Writes / overwrite behavior:** Writes Figure3F.pdf, Figure3G.pdf, Figure3B.pdf and Figure3F_points.csv. The default output is the committed panel shelf and the knockdown source data; pass --output=DIRECTORY to write all four into a scratch directory instead.
+**Writes / overwrite behavior:** Writes Figure3E.pdf, Figure3F.pdf, Figure3G.pdf and Figure3F_points.csv. The default output is the committed panel shelf and the knockdown source data; pass --output=DIRECTORY to write all four into a scratch directory instead.
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
@@ -2578,7 +2579,7 @@ Draw the knockdown block of Figure 3 as three pages whose four rows are level: t
 
 | Output | Location | Mode |
 | --- | --- | --- |
-| Three Figure 3 panel pages and the well-level values Figure 3F draws | `results/figure_panels/Figure3/Figure3F.pdf`<br>`results/figure_panels/Figure3/Figure3G.pdf`<br>`results/figure_panels/Figure3/Figure3B.pdf`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3F_points.csv` | plot-only |
+| Three Figure 3 panel pages and the well-level values Figure 3F draws | `results/figure_panels/Figure3/Figure3E.pdf`<br>`results/figure_panels/Figure3/Figure3F.pdf`<br>`results/figure_panels/Figure3/Figure3G.pdf`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3F_points.csv` | plot-only |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -4317,3 +4318,30 @@ Workflow 52 established the protein-versus-RNA contrast on the lipid-metabolic e
 | The second-proteome comparison | `<output>/all_statistics.csv`<br>`<output>/p4562_wt_differential.csv`<br>`<output>/panel_enzymes_two_proteomes.csv`<br>`<output>/confounds.csv`<br>`<output>/decision_rule.csv` | --output |
 | Panel sources for Figure 3B and Figure 3C | `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3B_enzyme_enrichment_three_layers_source.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3C_panel_enzyme_two_proteomes_source.csv` | --source-data |
 | Provenance | `<output>/sessionInfo.txt` | --output |
+
+## Workflow 54
+
+**The lipid-enzyme sex bias in the human liver proteome (GTEx, Fang et al. 2026) — Executable; run 29 December 2026 from committed inputs only. At p < 0.05, 50 of 219 panel enzymes (22.8%) differ between men and women against 863 of 8,084 other proteins (10.7%), odds ratio 2.47 (95% CI 1.75-3.44), label-shuffle p = 0.034.**
+
+Asks whether the 324-enzyme panel is sex-biased in human liver protein, and whether it differs between women aged 50 and over and women under 50 (GTEx records no menopausal status). Writes the sources of Figure 3H, which scripts/reports/human_proteome_panel.R draws.
+
+**Entry:** `scripts/workflows/54_human_liver_proteome.R`
+
+**Manuscript sections** — [Gonadal sex-biased gene-lipid associations in hepatocytes](../results/current_panels.md#section-03)
+
+**Manuscript references** — [Figure 3H](../results/current_panels.md#fig3h).
+
+**Validation:** Stops unless the donor table matches the matrix columns, the cohort is 89 men and 41 women and the panel is 324 genes. Enrichment and group p values come from 5,000 shuffles of the donor labels within covariate strata. Liver ischaemic time and a 60-and-over cut are run as sensitivity analyses.
+
+**Writes / overwrite behavior:** Writes into --output and --source-data, which default to the committed locations. Inputs are read-only.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| GTEx liver proteome (Fang et al. 2026)<br>Protein values rank-normalised per protein for 130 donors, with sex, age decade, Hardy scale and liver ischaemic time from the open GTEx v10 annotations. | `data/external/fang_2026/pQTL_Input.Liver_20250215.protein_normalized.tsv.gz`<br>`data/external/fang_2026/liver_proteome_donors.csv` | external<br>all | Shipped in Git<br>Tracked. |
+| The lipid-enzyme panel<br>The 324 expressed enzymes and their groups. | `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel_expanded/source_data/enzyme_sex_bias_by_group.csv` | 26<br>all | Shipped in Git<br>Tracked. |
+| Bulk liver TMT sex-bias fit<br>The mouse column of Figure 3H. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/proteomics_differential_results.csv` | 02<br>all | Shipped in Git<br>Tracked. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Enrichment and per-protein tests | `<output>/enrichment.csv`<br>`<output>/all_proteins.csv` | --output |
+| Sources of Figure 3H | `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3H_human_proteome_points.csv`<br>`results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3H_human_proteome_group_tests.csv` | --source-data |

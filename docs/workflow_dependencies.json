@@ -5840,7 +5840,7 @@
      "name": "Figure 1K and one Figure 3 panel page",
      "paths": [
       "results/figure_panels/Figure1/Figure1K.pdf",
-      "results/figure_panels/Figure3/Figure1K.pdf"
+      "results/figure_panels/Figure3/Figure3A.pdf"
      ],
      "mode": "plot-only"
     }
@@ -5928,14 +5928,14 @@
     {
      "name": "One Figure 3 panel page",
      "paths": [
-      "results/figure_panels/Figure3/Figure3E.pdf"
+      "results/figure_panels/Figure3/Figure3D.pdf"
      ],
      "mode": "plot-only"
     }
    ],
    "calls": [],
    "validation": "Every number on the page is recounted at draw time and the script stops if the sample sheet, the count matrix and Table S15 disagree about arms, wells, replicate sets or lipids. Also checks that no pictogram is distorted.",
-   "overwrite": "Writes only Figure3E.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
+   "overwrite": "Writes only Figure3D.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
    "commands": [
     {
      "command": "Rscript scripts/reports/enzyme_knockdown_design_schematic.R --output=results/runs/figure3_panels",
@@ -6009,9 +6009,9 @@
     {
      "name": "Three Figure 3 panel pages and the well-level values Figure 3F draws",
      "paths": [
+      "results/figure_panels/Figure3/Figure3E.pdf",
       "results/figure_panels/Figure3/Figure3F.pdf",
       "results/figure_panels/Figure3/Figure3G.pdf",
-      "results/figure_panels/Figure3/Figure3B.pdf",
       "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3F_points.csv"
      ],
      "mode": "plot-only"
@@ -6019,7 +6019,7 @@
    ],
    "calls": [],
    "validation": "Re-fits nothing but the two-sided Wilcoxon test of each gene’s own depletion. Asserts the N-acyl chain lengths drawn, the species count of each, four wells per condition, that every knockdown well has a control well of its own replicate block, and that every knockdown minus control difference in Figure 3F is the mean logFC of the same species in Table S15. Checks that fewer than one species in a hundred is drawn on the display limit of Figure 3G, that each row of Figure 3G draws the two groups of its own stated test, and that no label is wider than its place. Point jitter is drawn under a fixed seed.",
-   "overwrite": "Writes Figure3F.pdf, Figure3G.pdf, Figure3B.pdf and Figure3F_points.csv. The default output is the committed panel shelf and the knockdown source data; pass --output=DIRECTORY to write all four into a scratch directory instead.",
+   "overwrite": "Writes Figure3E.pdf, Figure3F.pdf, Figure3G.pdf and Figure3F_points.csv. The default output is the committed panel shelf and the knockdown source data; pass --output=DIRECTORY to write all four into a scratch directory instead.",
    "commands": [
     {
      "command": "Rscript scripts/reports/enzyme_knockdown_arm_grid.R --output=results/runs/figure3_panels",
@@ -9895,6 +9895,70 @@
       "<output>/sessionInfo.txt"
      ],
      "mode": "--output"
+    }
+   ]
+  },
+  {
+   "id": "54",
+   "name": "The lipid-enzyme sex bias in the human liver proteome (GTEx, Fang et al. 2026)",
+   "entrypoints": [
+    "scripts/workflows/54_human_liver_proteome.R"
+   ],
+   "plan": "docs/workflow_plans/54_human_liver_proteome.md",
+   "purpose": "Asks whether the 324-enzyme panel is sex-biased in human liver protein, and whether it differs between women aged 50 and over and women under 50 (GTEx records no menopausal status). Writes the sources of Figure 3H, which scripts/reports/human_proteome_panel.R draws.",
+   "status": "Executable; run 29 December 2026 from committed inputs only. At p < 0.05, 50 of 219 panel enzymes (22.8%) differ between men and women against 863 of 8,084 other proteins (10.7%), odds ratio 2.47 (95% CI 1.75-3.44), label-shuffle p = 0.034.",
+   "validation": "Stops unless the donor table matches the matrix columns, the cohort is 89 men and 41 women and the panel is 324 genes. Enrichment and group p values come from 5,000 shuffles of the donor labels within covariate strata. Liver ischaemic time and a 60-and-over cut are run as sensitivity analyses.",
+   "overwrite": "Writes into --output and --source-data, which default to the committed locations. Inputs are read-only.",
+   "calls": [],
+   "inputs": [
+    {
+     "name": "GTEx liver proteome (Fang et al. 2026)",
+     "paths": [
+      "data/external/fang_2026/pQTL_Input.Liver_20250215.protein_normalized.tsv.gz",
+      "data/external/fang_2026/liver_proteome_donors.csv"
+     ],
+     "producer": "external",
+     "mode": "all",
+     "role": "Protein values rank-normalised per protein for 130 donors, with sex, age decade, Hardy scale and liver ischaemic time from the open GTEx v10 annotations.",
+     "availability_note": "Tracked."
+    },
+    {
+     "name": "The lipid-enzyme panel",
+     "paths": [
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel_expanded/source_data/enzyme_sex_bias_by_group.csv"
+     ],
+     "producer": "26",
+     "mode": "all",
+     "role": "The 324 expressed enzymes and their groups.",
+     "availability_note": "Tracked."
+    },
+    {
+     "name": "Bulk liver TMT sex-bias fit",
+     "paths": [
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/proteomics_differential_results.csv"
+     ],
+     "producer": "02",
+     "mode": "all",
+     "role": "The mouse column of Figure 3H.",
+     "availability_note": "Tracked."
+    }
+   ],
+   "outputs": [
+    {
+     "name": "Enrichment and per-protein tests",
+     "paths": [
+      "<output>/enrichment.csv",
+      "<output>/all_proteins.csv"
+     ],
+     "mode": "--output"
+    },
+    {
+     "name": "Sources of Figure 3H",
+     "paths": [
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3H_human_proteome_points.csv",
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3H_human_proteome_group_tests.csv"
+     ],
+     "mode": "--source-data"
     }
    ]
   }

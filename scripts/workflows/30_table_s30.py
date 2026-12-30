@@ -471,6 +471,9 @@ C["GHPUB"] = dict(ds="Published GH/STAT5 mouse liver studies: " + ", ".join(dict
 C["PLASMA"] = dict(ds="Published human plasma lipidome: AusDiab (Beyene et al. 2020)", pl="LC-MS plasma lipidomics (published summary statistics)",
                    unit="lipid species (matched); participants (published)", n="305 matched species; men vs women: AusDiab 5,110 men and 5,229 women; menopause contrast n = 1,920 women aged 40-60 (HRT excluded)",
                    total="10,339 participants (AusDiab), the number the Figure 1I schematic states; the match uses the 747 AusDiab species and Busselton is not used", ex="HRT users and uncertain menopausal status excluded by the source study.", conf=D, ev="data/external/beyene_2020/journal.pbio.3000870.s035.csv (S16 Table); data/external/beyene_2020/PROVENANCE.md")
+C["HUMPROT"] = dict(ds="Published human liver proteome: GTEx (Fang et al. 2026)", pl="TMT LC-MS/MS (published, rank-normalised per protein)",
+                    unit="donors (published)", n="men 89, women 41; women aged 50 and over 28, under 50 13", total="130 donors",
+                    ex="None beyond the published matrix; a protein is tested where each group has at least 10 donors", conf=V, ev="data/external/fang_2026/liver_proteome_donors.csv")
 C["PUBMOUSE"] = dict(ds="Published mouse liver lipidomes: Soares et al. 2017 (digitised Fig 5) and Surma et al. 2021 (Suppl. Data 1)", pl="Published lipidomics",
                      unit="mice (published)", n="Soares male 10, female 10 (cohort; no separate n is given for the LC-MS); Surma liver rows female 12, male 11 (both strains/protein diets)", total="Soares 20; Surma 23",
                      ex="Soares no animal exclusion stated; species below 1% of the class signal in both sexes not considered by the authors; Surma none (all 23 liver samples used)", conf=D, ev="data/external/soares_2017/PROVENANCE.md; docs/workflow_plans/19_manuscript_cohort_panels.md")
@@ -486,7 +489,7 @@ STRAIN = {"FCG": "FCG on C57BL/6J background (JAX 010905)", "FCG_LIP_WT": "FCG o
           "GDX": "C57BL/6J wild type (Charles River)", "FISH": "C57BL/6J wild type (Charles River)", "P14": B6J,
           "B6SD": B6J, "XO": "XY* line B6J.Cg-Y(IsXPAR;Y)Ei/EiJArnoMmucd (MMRRC 043694-UCD), backcrossed to C57BL/6J (N14+)", "SORT": B6J, "XEN": B6J, "MALDI": B6J, "MSMS": B6J, "PROT": B6J,
           "KO": "Cyp2c38em1(IMPC)Bay, mixed C57BL/6N and C57BL/6J background", "FISH_KO": "Cyp2c38em1(IMPC)Bay, mixed C57BL/6N and C57BL/6J background", "KD": "C57BL/6J wild type, female (Janvier Labs)", "LIPTREAT": "C57BL/6J wild type, female (Janvier Labs)",
-          "WD": "F1 Mus musculus castaneus (mother) x C57BL/6J (father)", "HUMAN": "Human", "PLASMA": "Human", "PUBMOUSE": "As published", "CHIP": "As published",
+          "WD": "F1 Mus musculus castaneus (mother) x C57BL/6J (father)", "HUMAN": "Human", "PLASMA": "Human", "HUMPROT": "Human", "PUBMOUSE": "As published", "CHIP": "As published",
           "BENMOSHE": "As published", "GHPUB": "As published",
           # Zygosity and allele from the colony records; the April 2025 delivery records neither.
           "PNPLA3KO": "B6N.129S6-Pnpla3tm1Eek/J (JAX 020621), heterozygous knockout with controls of the same colony"}
@@ -538,6 +541,7 @@ PANELS = [
  ("3", "E", "Knockdown efficiency: target RNA level, control vs knockdown, one row per arm", ["KD_CSB334"], "4 control and 4 target wells per arm; 24 wells, four replicate sets", "Fig3E"),
  ("3", "F", "Knockdown effect by N-acyl chain length, one row per arm", ["KD_CSB334", "FCG_LIP"], "as 3E; FCG n = 43", "Fig3F"),
  ("3", "G", "Knockdown effect on each stated lipid set, one row per arm", ["KD_CSB334", "FCG_LIP"], "as 3E; FCG n = 43", "Fig3G"),
+ ("3", "H", "Lipid-enzyme sex bias by enzyme group: mouse and human liver proteomes, and women by age", ["PROT", "HUMPROT"], "190 enzymes in both species, 177 in the age column; 12 TMT channels; 89 men and 41 women", "Fig3H"),
  ("4", "A", "MOFA variance explained + gonadal factor enrichment", ["FCG_RNA", "FCG_LIP"], "-", "Fig4A"),
  ("4", "B", "Hepatocyte gene-lipid-TF network (MOFA factor)", ["FCG_RNA", "FCG_LIP"], "-", "Fig4B"),
  ("4", "C", "Cyp subnetwork", ["FCG_RNA", "FCG_LIP"], "-", "Fig4C"),
@@ -930,6 +934,8 @@ COHORT = {
             f"Donors aged 50 or younger: female {le['female']}, male {le['male']}; older than 50: female {gt['female']}, male {gt['male']}", str(len(al))),
  "beyene": (PUB, "Human plasma lipidome, AusDiab (Beyene et al. 2020)", C["PLASMA"]["st"],
             "Men against women (AusDiab: 5,110 men, 5,229 women); menopause contrast in 1,920 women aged 40-60", "10,339"),
+ "fang": (PUB, "Human liver proteome, GTEx (Fang et al. 2026)", C["HUMPROT"]["st"],
+          "Men 89, women 41; women aged 50 and over 28, under 50 13", "130"),
  "soares": (PUB, "Mouse liver lipidome (Soares et al. 2017)", C["PUBMOUSE"]["st"], "male 10, female 10", "20"),
  "surma": (PUB, "Mouse liver lipidome (Surma et al. 2021)", C["PUBMOUSE"]["st"], "Liver samples: female 12, male 11; two strains and protein diets", "23"),
  "li": (PUB, "AR and ERalpha liver ChIP-seq (Li et al. 2012)", C["CHIP"]["st"], "AR in untreated male liver, ERalpha in untreated female liver", ""),
@@ -986,6 +992,7 @@ DATASET = {
  "k336_lip": ("csb336", CELLS, f"{len(LS['k336_lip'])} wells"),
  "pub_human": ("rahman", "snRNA-seq, hepatocyte pseudobulk per donor and zone", f"{len(al)} donors"),
  "pub_plasma": ("beyene", "Plasma lipidomics, published summary statistics", "305 lipid species matched to mouse liver"),
+ "pub_humprot": ("fang", "Tandem mass tag proteomics of whole liver", "130 donors"),
  "pub_soares": ("soares", "Liver lipidomics, digitised from the published Figure 5", "20 mice"),
  "pub_surma": ("surma", "Liver lipidomics, published Supplementary Data 1", "23 livers"),
  "pub_chip": ("li", "ChIP-seq peak sets", "2 libraries, one per receptor"),
@@ -1010,7 +1017,7 @@ KEY_DS = {
  "KD_ALL": KD_RNA + KD_LIP, "KD_CSB336": ["k336_rna"], "KD_CSB336_LIP": ["k336_lip"], "KD_CSB334": ["k334_rna", "k334_lip"],
  "LIPTREAT": ["t335_rna", "t335_lip"], "WD": ["cf453_lip", "cf453_rna", "cf453_pheno"], "WD_PLOIDY": ["cf453_ploidy"],
  "B6SD": ["csb343_lip"],
- "HUMAN": ["pub_human"], "PLASMA": ["pub_plasma"], "PUBMOUSE": ["pub_soares", "pub_surma"], "CHIP": ["pub_chip"],
+ "HUMAN": ["pub_human"], "PLASMA": ["pub_plasma"], "HUMPROT": ["pub_humprot"], "PUBMOUSE": ["pub_soares", "pub_surma"], "CHIP": ["pub_chip"],
  "GHPUB": ["pub_hao", "pub_connerney", "pub_lau"], "BENMOSHE": ["pub_benmoshe"],
 }
 # Which panels use which dataset of a key that covers several. Figure S10B shows knockdown efficiency for

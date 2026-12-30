@@ -27,8 +27,8 @@ PALETTE <- c(negative = unname(GONADAL_COLORS[["Ovaries"]]), positive = unname(G
 
 d <- utils::read.csv(file.path(SRC, "Figure3H_human_proteome_points.csv"))
 tests <- utils::read.csv(file.path(SRC, "Figure3H_human_proteome_group_tests.csv"))
-columns <- c(mouse = "Mouse\nmale / female", human_sex = "Human\nmale / female",
-             human_women_age = "Human females\n\u226550 / <50")
+# The sex symbols of the headings are drawn below, in the gaps left for them here, in the colour of their points.
+columns <- c(mouse = "Mouse\n/", human_sex = "Human\n/", human_women_age = "Human\n      \u226550 / <50")
 stopifnot("Figure 3H lists an enzyme twice" = !anyDuplicated(d$human),
           "Figure 3H has lost a column of tests" = setequal(tests$contrast, names(columns)))
 n <- table(d$group)
@@ -66,5 +66,16 @@ panel <- ggplot(long, aes(t, group)) + geom_blank(data = frame) +
   labs(x = "Enzyme t-statistic", y = NULL) + msp_theme(9) +
   theme(axis.text = element_text(size = 7), strip.background = element_blank(), strip.clip = "off",
         strip.text = element_text(size = 7.5, lineheight = .95), panel.spacing.x = grid::unit(2.6, "mm"))
+# Figure 1F's symbols and line weight at .72 of its size, so that they stand on the second line of a heading.
+symbol <- function(contrast, sex, x_pt) {
+  drawn <- msp_sex_symbol(sex, grid::unit(.5, "npc") + grid::unit(x_pt, "bigpts"),
+    grid::unit(1, "npc") + grid::unit(if (sex == "female") 9.2 else 6.2, "bigpts"),
+    PALETTE[[if (sex == "female") "negative" else "positive"]], size = .72)
+  drawn$data <- data.frame(contrast = factor(contrast, names(columns)))
+  drawn
+}
+panel <- panel + coord_cartesian(clip = "off") +
+  lapply(names(columns)[1:2], function(k) list(symbol(k, "male", -10), symbol(k, "female", 8.5))) +
+  list(symbol("human_women_age", "female", -20))
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 manuscript_panel_graphics(panel, file.path(OUT, "Figure3H"), 330 * 25.4 / 72, 190 * 25.4 / 72)

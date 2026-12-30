@@ -3,7 +3,7 @@
   "figures": {
     "1": "ABCDEFGHIJK",
     "2": "ABCDEFGHIJ",
-    "3": "ABCDEFG",
+    "3": "ABCDEFGH",
     "4": "ABCDEFGHIJK",
     "5": "ABCDEFGHIJ",
     "6": "ABCDEFGHI",
@@ -2220,7 +2220,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/elovl_arm/tables/elovl_arm_depletion.csv",
         "support/artwork/instruments/"
       ],
-      "note": "The CSB334 knockdown design, flowing top to bottom on a transparent 116 x 190 pt page: one preparation of primary hepatocytes, siRNA against five lipid enzymes and a negative control, and the two read-outs those wells were taken for. No number is printed; the script recomputes and asserts six arms of four wells, 24 libraries and 758 kept lipids on every run. The pictograms, the siRNA duplex icon, the 8 pt type and the arrow weights are those of scripts/reports/hepatocyte_perturbation_design_schematic.R, which the script sources so that the two designs cannot drift apart. It was a 94 x 380 pt column in the second row of Figure 3 until 27 December 2026, when it moved into the top row; it was re-flowed across the page that day and drawn as a column again the same evening. Neither move rescaled anything: the 8 pt type, the pictograms and their aspect ratios are unchanged. The drawing is cut into four rigid stations - the isolation, the transfection and one for each read-out - whose internal geometry is the hepatocyte perturbation design's own; only the space between them is computed, the height left over going into the two flow gaps and the width into the fork between the read-outs. The base layout is Figure 4D's own, read out of that script at load time, so the geometry as well as the vocabulary is the sibling panel's; the arrows are redrawn, because a column's flow cannot borrow a row's coordinates, and the script asserts that no two labels touch, that nothing runs past the page, that the flow runs down the page and that the fork sends one read-out to each side."
+      "note": "The CSB334 knockdown design, flowing top to bottom on a transparent 77 x 178 pt page at the end of the first row, every pictogram and the 7 pt type at seven eighths of the hepatocyte design's (30 December 2026): one preparation of primary hepatocytes, siRNA against five lipid enzymes and a negative control, and the two read-outs those wells were taken for. No number is printed; the script recomputes and asserts six arms of four wells, 24 libraries and 758 kept lipids on every run. The pictograms, the siRNA duplex icon, the 8 pt type and the arrow weights are those of scripts/reports/hepatocyte_perturbation_design_schematic.R, which the script sources so that the two designs cannot drift apart. It was a 94 x 380 pt column in the second row of Figure 3 until 27 December 2026, when it moved into the top row; it was re-flowed across the page that day and drawn as a column again the same evening. Neither move rescaled anything: the 8 pt type, the pictograms and their aspect ratios are unchanged. The drawing is cut into four rigid stations - the isolation, the transfection and one for each read-out - whose internal geometry is the hepatocyte perturbation design's own; only the space between them is computed, the height left over going into the two flow gaps and the width into the fork between the read-outs. The base layout is Figure 4D's own, read out of that script at load time, so the geometry as well as the vocabulary is the sibling panel's; the arrows are redrawn, because a column's flow cannot borrow a row's coordinates, and the script asserts that no two labels touch, that nothing runs past the page, that the flow runs down the page and that the fork sends one read-out to each side."
     },
     {
       "refs": [
@@ -4082,7 +4082,7 @@
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS30_cohorts.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS30_discrepancies.csv"
       ],
-      "note": "scripts/workflows/30_table_s30.py (standard-library Python, seconds) writes the table in parts. Part (a), TableS30_cohort_dataset_panels.csv, has one row per dataset, grouped by the cohort it came from: 27 cohorts (12 mouse cohorts of this study, 6 primary hepatocyte preparations, 9 published studies) and 45 datasets, each with its main-figure and supplementary-figure panels. A cohort may carry several datasets; every dataset has exactly one cohort, and the run stops if a comparison key, a lipidomics experiment, an animal on a sample sheet or a panel of this index is left without a place. Part (b), TableS30.csv, maps all 178 panels and 33 tables to dataset, strain, platform, unit, n per group, total n and exclusions, counting each n from the tracked roster or result the panel uses (167 panels verified from data). Part (c), TableS30_inputs.csv, records the SHA-256 of every input. Two files stay beside them and are not parts of the submitted table: TableS30_cohorts.csv, the counting evidence per comparison key with the cohort and dataset of part (a) for each key, and TableS30_discrepancies.csv, legend or Methods statements to check. It checks its panel and table lists against this index. No XYZ placeholder remains in TableS30.csv; the Pnpla3 strain and zygosity are taken from the study records on 24 December 2026, because the lipidomics delivery records neither."
+      "note": "scripts/workflows/30_table_s30.py (standard-library Python, seconds) writes the table in parts. Part (a), TableS30_cohort_dataset_panels.csv, has one row per dataset, grouped by the cohort it came from: 29 cohorts (13 mouse cohorts of this study, 6 primary hepatocyte preparations, 10 published studies) and 48 datasets, each with its main-figure and supplementary-figure panels. A cohort may carry several datasets; every dataset has exactly one cohort, and the run stops if a comparison key, a lipidomics experiment, an animal on a sample sheet or a panel of this index is left without a place. Part (b), TableS30.csv, maps all 178 panels and 33 tables to dataset, strain, platform, unit, n per group, total n and exclusions, counting each n from the tracked roster or result the panel uses (164 panels verified from data). Part (c), TableS30_inputs.csv, records the SHA-256 of every input. Two files stay beside them and are not parts of the submitted table: TableS30_cohorts.csv, the counting evidence per comparison key with the cohort and dataset of part (a) for each key, and TableS30_discrepancies.csv, legend or Methods statements to check. It checks its panel and table lists against this index. No XYZ placeholder remains in TableS30.csv; the Pnpla3 strain and zygosity are taken from the study records on 24 December 2026, because the lipidomics delivery records neither."
     },
     {
       "refs": [
@@ -4267,6 +4267,32 @@
         "results/revision_controls/enzyme_protein_second_proteome/all_statistics.csv"
       ],
       "note": "Added 29 December 2026 (James: \"we have two proteomics datasets that we can use to solify this point - the second is the Astral Cyp2c38KO experiment (consider only the control males and females!). please add 1-2 panels to figure 3 on this\"). Figure 3B is the lipid-metabolic enzyme panel's enrichment among sex-biased features, as a conditional odds ratio with its 95% interval, for three layers - FCG hepatocyte RNA, the fractionated TMT liver proteome P3225, and the WILD-TYPE CONTROL ARM of the Astral DIA-NN proteome P4562 (8 female WT, 7 male WT of the CSB327 Cyp2c38 hetKO cohort) - on three universes: each arm's own, the 6,008 genes detected in all three, and that universe stratified into ten deciles of P3225 protein abundance. On the shared universe the protein arms give 3.33 (TMT) and 2.15 (Astral) against the RNA arm's 1.26, and abundance-matched 2.58 and 1.83 against 1.10, so the second proteome REPLICATES the first. The axis is logarithmic because an odds ratio is a ratio; the dashed reference stands at 1; the two proteomes are told apart by marker shape rather than by colour, because red and blue mean a sex everywhere else in this figure and nothing in 3G is one sex or the other. Figure 3C is the same panel enzymes gene by gene: the TMT moderated t against the Astral moderated t, both male minus female, over the 60 panel enzymes both proteomes quantify (Pearson r = +0.82, p = 7.4e-16; 49 of 60 agree in sign, and 37 of the 39 either proteome calls at BH < 0.05). Points are coloured by the sex the enzyme is biased towards where the two proteomes agree and grey where they do not. Of the four enzymes the knockdown read-outs follow, only Elovl1 and Scd1 can be named: Cers6 and Sgms1 are not quantified in the TMT proteome at all. NEITHER protein arm separates gonadal from chromosomal sex - both are intact male against intact female, and both are whole liver rather than hepatocytes - so the protein panels report SEX bias and the gonadal attribution rests on the RNA arm. 190 x 210 pt each."
+    },
+    {
+      "refs": [
+        "Fig3H"
+      ],
+      "sections": [
+        "03"
+      ],
+      "title": "The lipid-enzyme panel's sex bias in the mouse and the human liver proteome",
+      "state": "output",
+      "producer": "54",
+      "workflows": [
+        "02",
+        "26"
+      ],
+      "assets": [
+        "scripts/workflows/54_human_liver_proteome.R",
+        "scripts/reports/human_proteome_panel.R",
+        "data/external/fang_2026/pQTL_Input.Liver_20250215.protein_normalized.tsv.gz",
+        "data/external/fang_2026/liver_proteome_donors.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3H_human_proteome_points.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3H_human_proteome_group_tests.csv",
+        "results/revision_controls/human_liver_proteome/enrichment.csv",
+        "results/revision_controls/human_liver_proteome/all_proteins.csv"
+      ],
+      "note": "GTEx liver proteome of Fang et al. 2026: 130 donors, 89 men and 41 women. One point per enzyme measured in both species (190), one row per enzyme group, three columns: mouse male against female (TMT proteome), human men against women, and women aged 50 and over against under 50. At p < 0.05, 50 of 219 panel enzymes (22.8%) differ between men and women against 863 of 8,084 other proteins (10.7%), odds ratio 2.47, label-shuffle p = 0.034; 43 of the 50 are higher in men. A row is tinted where its group score passes q <= 0.10 within the column."
     },
     {
       "refs": [
@@ -4923,7 +4949,7 @@
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "4252085c5818b0675482b7bcfc11f0451a1d17bb4ffd7f85ab182b100992b2a3",
       "29": "a78bb21b8a3ba1da8b445516c991d8a12936d9fa7bd97be304d5aac4ea927e03",
-      "30": "af20bca23b2b7f89b2b42bd81dfc4d9763fb9aaf412feb0bb5335b229b5a8025",
+      "30": "69763e23d855297073ab88bb6024c375f9a28981f22a745d039d5f91939ecf87",
       "31": "2532db14a015bddd9bf3591e338465887b0d467014bb9047957415522a0d4cb0",
       "32": "7e64b8f80cde1d67393af78c04487c30b41fd7113aafad400c5b53f1b9c9f82b",
       "33": "1d6fe36b2acd6816448ae01a343a6aea998f6ee3ae58c546b0288a9f0a2dd668",
@@ -4949,6 +4975,7 @@
       "51": "34137b3a82ab71bcaba63f3fd9e4af2e4911ce9e3c87ccc40412acab48576c88",
       "52": "1e1647a0b16fbe58b87142b10eb3dbe554827b96ce540a04aa29e3e3b3d622be",
       "53": "7575f80acd3a7d54f009f05b43b4cb686f090a1498aba6468d6c91867f0b731b",
+      "54": "819b49a2ac6dbfc95041e6dca6d2733f468e0e136e3b87ac31a10c56f0975b9c",
       "6A_layouts": "0e47d5e2bcf1ec6decfe11d1423002f3d6f91581ab397dbac057cfb3aeb52fd3",
       "6BE_manuscript": "a0fc6b5ca823edfbcf655a00cd041d506d52cdc9c116a5ab9d9de5e993e3de8f",
       "6BE_revised": "580f290f7ea29e8077a7402a750bc95a8431ae9ac5adcf6efed12fff09d2961e",
@@ -4959,13 +4986,13 @@
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "8549c694bc70b5975f9bef1c0c72aaa3f5c7bf1e2279e1c9f90a7567dc8bd364",
-      "enzyme_knockdown_arm_grid": "6e3e8e59204c3a6595078d0f048cb8c03d8f3fe5066f1327353cc783e77caadd",
+      "enzyme_knockdown_arm_grid": "6a6156711bf1db4437d1b41d17f09a2cb9a7abdd41bc0f05af363010bf0e2f03",
       "enzyme_knockdown_class_survey": "3cbd420d7fbaf0a1bfc6fa818e4d5275e047a12f3b53314139a84318d5b0b267",
-      "enzyme_knockdown_design_schematic": "a2905ee605106ae99621aa4cb84fbdc5c3e1f1d6bb98ce97abb1271ad4ddf43b",
+      "enzyme_knockdown_design_schematic": "8ae333ffb79afafb71da43b1818b927364769c6b6f968ec0b84968810944f1b2",
       "enzyme_panel_zonation": "b73c3664845e7451d12b825965261b86529e5ec2a3999d569c20047ccf3e9755",
       "saved_manuscript_panels": "270899c5acdf48fdce01931dee015a2b5abbbea7c9fa881a2b1ab9260c25f023",
       "spatial_sorting_design_schematic": "46df8e13dd998937ec02c8198cc7d941b595c2784fbeb8476f210ec650010376",
-      "sphingolipid_chain_length_panels": "295a8bf4a2284c3274d1f25118e830497890e722ad7e13c0134c053abf02676f"
+      "sphingolipid_chain_length_panels": "efc517bf200a21a118783a7ec01f9a18070062c81df09c1b6a134de1c5a0b37b"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -4985,10 +5012,10 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "9cf86185a9305d69e137cb2344c79ad0c37648bf771ac0d267b71c52be1bc015",
+      "scripts/reports": "dd0c313bad8a7387a1df09345bbb5b77ccaee8f30c502a9a91788fce9388d03c",
       "scripts/runners": "15c31bbcc91e9d0a679d5f3b7c2c9604505b01d5b17e71e8fa8d2ab8809015cb",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
-      "scripts/workflows": "18f80c723280ecc6d42da54bc401cc7543fb59d3be40c883648a7d3e9b5015fa",
+      "scripts/workflows": "3c3e04078f5ce7430964f7cd32112e2e090751cc2939e88a197c9067b2cb0399",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
       "tests": "0d120912e59cc4d5fa024400fc8a2c5ee7040caa4f8f0f5fc33711db09d28edd"
     }

@@ -18,7 +18,7 @@ python3 scripts/reports/assemble_main_figures.py
 | --- | --- | --- | --- |
 | [Figure 1](Figure1.pdf) | ABCDEFGHIJK | yes | 612 × 792 |
 | [Figure 2](Figure2.pdf) | ABCDEFGHIJ | yes | 612 × 792 |
-| [Figure 3](Figure3.pdf) | ABCDEFG | — | 612 × 792 |
+| [Figure 3](Figure3.pdf) | ABCDEFGH | — | 612 × 792 |
 | [Figure 4](Figure4.pdf) | ABCDEFGHIJK | yes | 612 × 792 |
 | [Figure 5](Figure5.pdf) | ABCDEFGHIJ | yes | 612 × 792 |
 | [Figure 6](Figure6.pdf) | ACBDEFGHI | — | 612 × 792 |
@@ -51,5 +51,8 @@ print clear of it. Compare the list with the artwork before treating one as a co
 
 | Figure | Panels | Overlap (pt) |
 | --- | --- | --- |
+| 3 | 3E and 3H | 14.3 × 17.8 |
+| 3 | 3F and 3H | 192.0 × 17.8 |
+| 3 | 3G and 3H | 68.2 × 17.8 |
 | 4 | 4G and 4G_male | 4.1 × 218.0 |
 | 6 | 6C and 6B | 43.4 × 154.0 |

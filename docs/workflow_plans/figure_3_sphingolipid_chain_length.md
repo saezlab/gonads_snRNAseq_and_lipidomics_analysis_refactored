@@ -9,6 +9,7 @@ estimate is read from a released table, or recomputed by the workflow that owns 
 | `enzyme_protein_layers_panels` | `scripts/reports/enzyme_protein_layers_panels.R` | 3B, 3C |
 | `enzyme_knockdown_design_schematic` | `scripts/reports/enzyme_knockdown_design_schematic.R` | 3D |
 | `enzyme_knockdown_arm_grid` | `scripts/reports/enzyme_knockdown_arm_grid.R` | 3E, 3F, 3G |
+| 54 | `scripts/reports/human_proteome_panel.R` | 3H |
 
 Each page is drawn at the size it occupies on the main-figure artboard and is placed at 100% by
 `scripts/reports/assemble_main_figures.py`, from the geometry in
@@ -44,9 +45,8 @@ lipids of each row's own test in 3G.
   `../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv`, the CSB334 gene count matrix and
   the released knockdown tables, and the script stops if the three disagree.
 - **3E-G** share four rows, one per depleted gene, in the order Cers6, Sgms1, Elovl1, Scd1 - the two
-  female-biased genes first, then the two male-biased - named at the far left of 3E in the colour of the
-  sign of its hepatocyte gonadal effect (`pseudobulk/ttop_full_long.csv`, Workflow 02), each with a
-  "KD" in the same colour under it. The elongase arm is Elovl1, as in Table S15.
+  female-biased genes first, then the two male-biased - named si<Gene> at the far left of 3E in the colour of the
+  sign of its hepatocyte gonadal effect (`pseudobulk/ttop_full_long.csv`, Workflow 02). The elongase arm is Elovl1, as in Table S15.
 - **3E** Expression of the target in the four control and four knockdown wells, from the paired
   RNA-seq, max-normalised to a 0-1 axis with ticks at the quarters.
 - **3F** The change of the sphingolipids from the control by N-acyl chain length: knockdown minus

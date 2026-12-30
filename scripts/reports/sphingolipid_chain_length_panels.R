@@ -536,7 +536,9 @@ sclp_panels <- function(output, supp_output, figure1_output) {
   ## them rather than stretching them.
   ## 240 -> 174 pt wide on 29 December 2026 (James: "make new A narrower"), and as tall as the two
   ## protein panels beside it in the first row.
-  C_W <- 174; C_H <- 257
+  ## 174 x 257 -> 152 x 212 pt on 30 December 2026 (James: "A-D are all too big"), when the design
+  ## schematic joined this row.
+  C_W <- 152; C_H <- 212
   C_LEADER <- 3
   C_DOT_R  <- dot_r(C_POINT)
   geo_C <- panel_geometry(pC_base, C_W, C_H)

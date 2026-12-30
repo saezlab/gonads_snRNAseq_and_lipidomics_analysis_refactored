@@ -65,7 +65,11 @@ source("scripts/reports/saved_panels_networks.R")     # msp_artboard_panel, msp_
 source("scripts/reports/hepatocyte_perturbation_design_schematic.R")  # the pictograms and the siRNA duplex icon
 source("scripts/reports/figures_1a_2a_fcg_design_schematic.R")  # FCG_ARM, the branching fork
 
-EKDS_TEXT_PT <- FIG3D_TEXT_PT
+# Every pictogram and every offset is drawn at seven eighths of the hepatocyte perturbation design's, and the
+# type with them at 7 pt, since 30 December 2026 (James: "make D smaller").
+EKDS_SIZE <- 7 / 8
+EKDS_TEXT_PT <- FIG3D_TEXT_PT * EKDS_SIZE
+FIG3D_SIRNA_UNIT <- FIG3D_SIRNA_UNIT * EKDS_SIZE
 EKDS_ARROW_PT <- FIG3D_ARROW_PT
 EKDS_HEAD_PT <- FIG3D_HEAD_PT
 
@@ -86,7 +90,8 @@ EKDS_DESCENDER <- .212
 # same day when James halved it again (20 -> 10). The page follows the gap so that the drawing keeps
 # its 4 pt margins; the row around it is re-spaced to the new ink.
 # 190 -> 232 pt tall on 29 December 2026, with the 42 pt the four knockdown rows beside it were opened by.
-EKDS_PAGE <- c(0, 0, 86, 232)
+# 86 x 232 -> 77 x 178 pt on 30 December 2026, when the panel moved to the end of the first row.
+EKDS_PAGE <- c(0, 0, 77, 178)
 
 # The hepatocyte perturbation design's own page, which the base geometry below is measured from.
 EKDS_BASE_PAGE <- FIG3D_PAGE
@@ -150,6 +155,10 @@ ekds_base <- function() {
   sirna$x <- sirna$x - origin[1L]
   sirna$y <- sirna$y - origin[2L]
   sirna$station <- 1
+
+  text[c("x", "baseline")] <- text[c("x", "baseline")] * EKDS_SIZE
+  picture[c("x", "y", "width", "height")] <- picture[c("x", "y", "width", "height")] * EKDS_SIZE
+  sirna[c("x", "y")] <- sirna[c("x", "y")] * EKDS_SIZE
 
   list(text = text, picture = picture, sirna = sirna)
 }

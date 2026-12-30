@@ -80,7 +80,7 @@ epl_panels <- function(output) {
   ## The protein arms are set in the gonadal palette's weight-free greys rather than in red and
   ## blue: red and blue mean a SEX everywhere else in this figure, and nothing in 3B is one sex
   ## or the other. The two proteomes are told apart by marker shape, which is scale-free.
-  B_X_TITLE <- "**Enzyme panel** enrichment among<br>sex-biased features (odds ratio)"
+  B_X_TITLE <- "**Enzyme panel** sex-bias<br>enrichment (odds ratio)"
   pB <- ggplot2::ggplot(g, ggplot2::aes(or_conditional, layer)) +
     ggplot2::geom_vline(xintercept = 1, linetype = "22", linewidth = msp_pt_to_linewidth(0.3),
                         colour = "grey45") +
@@ -99,7 +99,7 @@ epl_panels <- function(output) {
       strip.text = ggplot2::element_text(size = 7, colour = "black", hjust = 0),
       axis.ticks.y = ggplot2::element_blank(),
       panel.spacing = grid::unit(2.2, "mm"))
-  B_W <- 190; B_H <- 257
+  B_W <- 166; B_H <- 212
   ## Three facets, so the single-panel geometry helper does not apply: the width of the
   ## plotting area is taken by plotting_width_pt(), which answers for a faceted plot.
   g_plot_w <- plotting_width_pt(pB, B_W, B_H)
@@ -149,8 +149,11 @@ epl_panels <- function(output) {
   h_line <- data.frame(tmt_t = seq(-C_LIM, C_LIM, length.out = 400))
   h_line$astral_t <- unname(stats::predict(fit, h_line))
   h_line <- h_line[abs(h_line$astral_t) <= C_LIM, ]
-  C_X_TITLE <- "**TMT proteome** sex bias<br>(t-statistic, male \u2212 female)"
-  C_Y_TITLE <- "**Astral proteome** sex bias<br>(t-statistic, male \u2212 female)"
+  C_X_TITLE <- "**TMT proteome** sex bias<br>(t-statistic, \u2642 \u2212 \u2640)"
+  C_Y_TITLE <- "**Astral proteome** sex bias<br>(t-statistic, \u2642 \u2212 \u2640)"
+  ## The symbols are set as in Figure 4K's axis titles: 9.5 pt, in the colour of the sex.
+  symbols <- function(title) sub("\u2640", sprintf("<b style='color:%s;font-size:9.5pt'>\u2640</b>", FEMALE),
+    sub("\u2642", sprintf("<b style='color:%s;font-size:9.5pt'>\u2642</b>", MALE), title))
   pC_base <- ggplot2::ggplot(h, ggplot2::aes(x, y)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .24, colour = "grey68") +
     ggplot2::geom_vline(xintercept = 0, linewidth = .24, colour = "grey68") +
@@ -164,11 +167,11 @@ epl_panels <- function(output) {
                                 expand = ggplot2::expansion(mult = .04), labels = msp_minus) +
     ggplot2::scale_y_continuous(breaks = seq(-C_LIM, C_LIM, 5), limits = c(-C_LIM, C_LIM),
                                 expand = ggplot2::expansion(mult = .04), labels = msp_minus) +
-    ggplot2::labs(x = C_X_TITLE, y = C_Y_TITLE, subtitle = subtitle_C) +
+    ggplot2::labs(x = symbols(C_X_TITLE), y = symbols(C_Y_TITLE), subtitle = subtitle_C) +
     msp_theme(8) + msp_markdown_titles(c("x", "y")) +
     ggplot2::theme(plot.subtitle = ggtext::element_markdown(size = 7, hjust = .5))
 
-  C_W <- 202; C_H <- 257
+  C_W <- 166; C_H <- 212
   C_LEADER <- 3
   C_DOT_R <- dot_r(C_POINT)
   geo_C <- panel_geometry(pC_base, C_W, C_H)

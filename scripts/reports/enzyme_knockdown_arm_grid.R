@@ -21,7 +21,7 @@
 # and the layout sets the letters E, F and G on that line. The p values of E stand in the clear
 # band above each row.
 #
-# E IS BALANCED ON ITS INK. The turned gene names, each with "KD" under it in the same color, stand at the
+# E IS BALANCED ON ITS INK. The turned knockdown names, siCers6 to siScd1, stand at the
 # far left on the figure's own margin. The plot stands to their right with the same white space either
 # side of it as the ink of Figure 3F leaves on its own side - FKA_PLOT_CLEAR_PT, measured ink to ink -
 # so the panel is not read as a plot shoved against its labels. The names never move; only the plot does.
@@ -74,21 +74,21 @@ FKA_SEED <- 11L
 
 ## ---- the pages, in points ----------------------------------------------------
 
-FKA_ROW_HEIGHT <- 33
+# 33 -> 42 pt on 30 December 2026 (James: "E-G too small"), when the design schematic left this row.
+FKA_ROW_HEIGHT <- 42
 # 14 -> 28 pt on 29 December 2026 (James: "increase the distance between each of the four rows in D-F so
 # its easier to appreciate that each one is a different RNAi condition").
 FKA_ROW_GAP <- 28
 FKA_ROW_TOP <- 10 + (seq_along(FKA_ARMS) - 1L) * (FKA_ROW_HEIGHT + FKA_ROW_GAP)
 FKA_BLOCK <- c(FKA_ROW_TOP[1L], max(FKA_ROW_TOP) + FKA_ROW_HEIGHT)
-FKA_HEIGHT_PT <- 274
+FKA_HEIGHT_PT <- 310
 # F came down from 173 to 145 pt on 28 December 2026, when the four bars per chain length were
 # dropped (James: "i dont like the bar plots as they use alot of space to show four points side by
 # side"). A cell no longer has to be wide enough to read a bar across, only wide enough for the four
 # wells and their mean tick, so the nine lengths pack into a 113.5 pt axis instead of a 141.5 pt one.
-FKA_WIDTH_PT <- c(E = 101, F = 145, G = 155)
+FKA_WIDTH_PT <- c(E = 130, F = 192, G = 195)
 FKA_RIGHT_X <- FKA_WIDTH_PT - c(3, 3, 3)          # the right end of each x axis
 FKA_NAME_X <- 11.5                                # baseline of the turned gene names, on E
-FKA_NAME_LEAD <- 8.6                              # from the gene name's baseline to the "KD" under it
 
 # The white space Figure 3's second row leaves between the ink of one panel and the ink of the next
 # (main_figure_layout.csv: 25.31 pt). Until 28 December 2026 panel E set its plot that same distance
@@ -128,7 +128,7 @@ FKA_ABOVE <- 2.8                                  # a label in the clear band st
 # guessed; the p values are not known until the tests are read, and fka_sets() asserts that none of
 # them is wider than the lines measured here.
 FKA_G_AXIS_WAS <- 263 - 3 - 28.5                  # the axis the 27 December pass cut to a third
-FKA_G_INK_PT <- 147.92                            # the room the second row leaves this panel
+FKA_G_INK_PT <- 186                               # the room the second row leaves this panel
 FKA_G_TEXT_GAP <- 9                               # from the end of the axis to the text block
 FKA_G_LEADING <- 9                                # between the three lines of that block
 FKA_G_TEXT_WIDEST <- max(vapply(c(unname(FKA_SET_LABEL), paste("vs", unname(FKA_REFERENCE_LABEL))),
@@ -147,7 +147,7 @@ FKA_REFERENCE <- "grey45"                         # the comparison group of F
 # E's plot, placed rather than chosen. The turned gene names end at FKA_NAME_RIGHT; the plot's own
 # leftmost ink is the cap of its turned y axis title, and it is set FKA_NAME_CLEAR_PT to the right of
 # the names. The distance from that title to the axis line is the one the panel has always used.
-FKA_NAME_RIGHT <- FKA_NAME_X + FKA_NAME_LEAD + FKA_DESCENDER * FKA_TITLE_PT
+FKA_NAME_RIGHT <- FKA_NAME_X + FKA_DESCENDER * FKA_TITLE_PT
 FKA_TITLE_TO_AXIS <- 13
 FKA_TITLE_X[["E"]] <- FKA_NAME_RIGHT + FKA_NAME_CLEAR_PT + FKA_CAP * FKA_TITLE_PT
 FKA_AXIS_X[["E"]] <- FKA_TITLE_X[["E"]] + FKA_TITLE_TO_AXIS
@@ -265,13 +265,12 @@ fka_depletion <- function(colour_of) {
               all(p_text$width <= FKA_RIGHT_X[["E"]] - left),
             "a p value of Figure 3E does not clear the row above it" =
               all(p_text$baseline - FKA_CAP * FKA_TEXT_PT >= FKA_ROW_TOP - FKA_ROW_GAP))
-  foot <- FKA_BLOCK[2L]
-  ## The gene name and "KD" under it, both turned and in the gene's color, centred together on the row.
-  kd <- "KD"
-  names_wide <- vapply(FKA_ARMS, msp_width_pt, 0, size = FKA_TITLE_PT, face = "bold.italic")
+  feet <- FKA_ROW_TOP + FKA_ROW_HEIGHT + FKA_TICK + 1.6 + FKA_CAP * FKA_TEXT_PT
+  ## The knockdown is named si<Gene>, upright, turned and in the gene's color, centred on its row; the two
+  ## groups of each row are siCtrl and that name (James, 30 December 2026).
+  kd <- stats::setNames(paste0("si", FKA_ARMS), FKA_ARMS)
+  names_wide <- vapply(kd, msp_width_pt, 0, size = FKA_TITLE_PT, face = "bold")
   stopifnot("a gene name is longer than its row is tall" = all(names_wide < FKA_ROW_HEIGHT),
-            "the KD label of Figure 3E is longer than its row is tall" =
-              msp_width_pt(kd, FKA_TITLE_PT) < FKA_ROW_HEIGHT,
             "Figure 3E's plot no longer stands FKA_NAME_CLEAR_PT from its gene names" =
               abs((FKA_TITLE_X[["E"]] - FKA_CAP * FKA_TITLE_PT - FKA_NAME_RIGHT) -
                   FKA_NAME_CLEAR_PT) < 1e-9,
@@ -281,17 +280,17 @@ fka_depletion <- function(colour_of) {
               max(vapply(c("0", "1"), msp_width_pt, 0, size = FKA_TEXT_PT)) <
               FKA_AXIS_X[["E"]] - FKA_TICK - 1.4 - (FKA_TITLE_X[["E"]] + FKA_DESCENDER * FKA_TITLE_PT),
             "a group label of Figure 3E is wider than its column" =
-              max(vapply(c("Ctrl", kd), msp_width_pt, 0, size = FKA_TEXT_PT)) < pitch)
+              max(vapply(c("siCtrl", kd), msp_width_pt, 0, size = FKA_TEXT_PT)) < pitch,
+            "a group label of Figure 3E runs into the p value of the row under it" =
+              FKA_TICK + 1.6 + (FKA_CAP + FKA_DESCENDER) * FKA_TEXT_PT <
+              FKA_ROW_GAP - FKA_ABOVE - FKA_CAP * FKA_TEXT_PT)
   cat(sprintf("3E: depletion p %s\n", paste(sprintf("%s %.3f", FKA_ARMS, p), collapse = ", ")))
   cat(sprintf("3E: names end at %.2f pt, plot ink starts at %.2f pt, plot ends at %.2f pt\n",
               FKA_NAME_RIGHT, FKA_TITLE_X[["E"]] - FKA_CAP * FKA_TITLE_PT, FKA_RIGHT_X[["E"]]))
   fka_page("E", c(
     lapply(seq_along(FKA_ARMS), function(i)
-      msp_text_pt(FKA_NAME_X, FKA_ROW_TOP[i] + FKA_ROW_HEIGHT / 2, FKA_ARMS[i], FKA_TITLE_PT,
-                  angle = 90, colour = colour_of[[FKA_ARMS[i]]], fontface = "bold.italic")),
-    lapply(seq_along(FKA_ARMS), function(i)
-      msp_text_pt(FKA_NAME_X + FKA_NAME_LEAD, FKA_ROW_TOP[i] + FKA_ROW_HEIGHT / 2, kd,
-                  FKA_TITLE_PT, angle = 90, colour = colour_of[[FKA_ARMS[i]]])),
+      msp_text_pt(FKA_NAME_X, FKA_ROW_TOP[i] + FKA_ROW_HEIGHT / 2, kd[[i]], FKA_TITLE_PT,
+                  angle = 90, colour = colour_of[[FKA_ARMS[i]]], fontface = "bold")),
     fka_title("E", "Target expression (max-normalised)"),
     fka_axes("E", centre, c(0, 1), limits, y_minor = c(.25, .5, .75)),
     ## The box: whisker, hinges and median, then the four wells on top of it.
@@ -302,8 +301,8 @@ fka_depletion <- function(colour_of) {
            linewidth = msp_pt_to_linewidth(FKA_AXIS_PT)),
          fka_bars(med, .9), fka_dots(eff, 1.2),
          msp_richtext_pt(p_text$x, p_text$baseline, p_text$label, FKA_TEXT_PT, hjust = .5),
-         msp_text_pt(centre, foot + FKA_TICK + 1.6 + FKA_CAP * FKA_TEXT_PT, c("Ctrl", kd),
-                     FKA_TEXT_PT))), list(points = eff, boxes = box, tests = p_text))
+         msp_text_pt(centre[1L], feet, "siCtrl", FKA_TEXT_PT),
+         msp_text_pt(centre[2L], feet, unname(kd), FKA_TEXT_PT))), list(points = eff, boxes = box, tests = p_text))
 }
 
 ## ---- F: the change from control along the chain axis ---------------------------
@@ -367,10 +366,10 @@ fka_change <- function(colour_of) {
   cat("3F: knockdown minus control, mean log2 abundance\n")
   print(round(shift, 2))
   panel <- fka_page("F", c(
-    fka_title("F", "Sphingolipid change (log2, KD \u2212 Ctrl)"),
+    fka_title("F", "Sphingolipid change (log2, siGene \u2212 siCtrl)"),
     fka_axes("F", centre, c(-1, 0, 1), FKA_CHANGE, y_minor = c(-1.5, -.5, .5, 1.5)),
     list(msp_line_pt(left, zero, FKA_RIGHT_X[["F"]], zero, .3, colour = "grey35"),
-         fka_dots(d, 1), fka_bars(mean_of, .9),
+         fka_dots(d, 1.2), fka_bars(mean_of, .9),
          msp_text_pt(centre, label_y, lengths, FKA_TEXT_PT),
          msp_text_pt((left + FKA_RIGHT_X[["F"]]) / 2, label_y + 10.2, title, FKA_TITLE_PT))),
     list(points = d, means = mean_of))
@@ -481,7 +480,7 @@ fka_sets <- function(colour_of) {
               left, FKA_RIGHT_X[["G"]], FKA_G_AXIS_PT, FKA_G_TEXT_X, max(text$x + text$width),
               FKA_WIDTH_PT[["G"]]))
   fka_page("G", c(
-    fka_title("G", "Knockdown effect (t-statistic, KD \u2212 Ctrl)"),
+    fka_title("G", "Knockdown effect (t-statistic, siGene \u2212 siCtrl)"),
     list(msp_line_pt(left, zero, FKA_RIGHT_X[["G"]], zero, .3, colour = FKA_ZERO)),
     fka_axes("G", centre, c(-20, 0, 20), limits),
     list(fka_dots(d[order(d$role == "set"), ], 1.05), fka_bars(bars, 1),
