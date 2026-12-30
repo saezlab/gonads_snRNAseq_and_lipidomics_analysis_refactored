@@ -202,41 +202,6 @@ c22k_permutation <- function(effects, shuffles = 5000L, seed = 1L) {
 
 ## ---- the panel --------------------------------------------------------------
 
-# The two sex symbols of the upper y title. Arial Bold carries the same hairline symbols as Arial,
-# 0.25 pt thick at this size, so beside bold words they never look bold. They are drawn instead,
-# from the outlines of Arial's own symbols (2,048 units to the em, 9.5 pt type), with the outer
-# extents of each symbol kept and its line thickened inwards to the stem of the bold F of "FCG",
-# 296 units at 8 pt = 1.16 pt. along is the position of the symbol's origin along the title, in
-# points from the middle of the plot; the title's baseline is 23.89 pt left of the y axis. Both are
-# where ggtext sets the glyphs, which stay in the title in a transparent colour to hold their room.
-C22K_SYMBOL_STEM_PT <- 296 / 2048 * 8
-C22K_TITLE_BASELINE_PT <- -23.89
-C22K_SYMBOL_ALONG_PT <- c(male = -2.68, female = 16.89)
-c22k_symbol <- function(sex, colour) {
-  em <- 9.5 / 2048
-  half <- C22K_SYMBOL_STEM_PT / em / 2
-  radius <- 523.5 - half
-  if (sex == "male") {
-    ring <- c(634.5, 261.5)
-    tip <- c(1157, 1441)             # of the centre line; the mitred corner ends on the glyph's own tip
-    reach <- (tip - ring) / sqrt(sum((tip - ring)^2)) * radius + ring
-    strokes <- data.frame(x = c(reach[1L], tip[1L], 652, tip[1L], 1292), id = c(1, 1, 2, 2, 2),
-      y = c(reach[2L], tip[2L], 1215, tip[2L], 954))
-  } else {
-    ring <- c(767.5, 983.5)
-    strokes <- data.frame(x = c(767, 767, 277, 1255), y = c(ring[2L] - radius, -439, 29.5, 29.5),
-      id = c(1, 1, 2, 2))
-  }
-  # The title reads upwards: along the line is up the page, and up from the baseline is to the left.
-  X <- function(y) grid::unit(C22K_TITLE_BASELINE_PT - y * em, "bigpts")
-  Y <- function(x) grid::unit(.5, "npc") + grid::unit(C22K_SYMBOL_ALONG_PT[[sex]] + x * em, "bigpts")
-  gp <- grid::gpar(col = colour, fill = NA, lwd = C22K_SYMBOL_STEM_PT * 96 / 72, lineend = "butt",
-    linejoin = "mitre")
-  ggplot2::annotation_custom(grid::grobTree(
-    grid::circleGrob(X(ring[2L]), Y(ring[1L]), grid::unit(radius * em, "bigpts"), gp = gp),
-    grid::polylineGrob(X(strokes$y), Y(strokes$x), id = strokes$id, gp = gp)))
-}
-
 c22k_panel <- function(effects = c22k_effects()) {
   genes <- c22k_examples(effects)
   gonadal <- get_color_palette("gonadal")
@@ -296,9 +261,9 @@ c22k_panel <- function(effects = c22k_effects()) {
         plot.margin = margin(1.6, 1.5, .8, 1, "mm"))
   }
 
-  plot <- (block_plot("a", paste0("<b>FCG</b> <b style='color:#FFFFFF00;font-size:9.5pt'>\u2642</b>",
-      " vs <b style='color:#FFFFFF00;font-size:9.5pt'>\u2640</b><br>(log2 ratio)"),
-      c(-6, -3, 0, 3), FALSE) + c22k_symbol("male", MALE) + c22k_symbol("female", FEMALE)) /
+  plot <- (block_plot("a", sprintf(paste0("<b>FCG</b> <b style='color:%s;font-size:9.5pt'>\u2642</b>",
+      " vs <b style='color:%s;font-size:9.5pt'>\u2640</b><br>(log2 ratio)"), MALE, FEMALE),
+      c(-6, -3, 0, 3), FALSE)) /
     block_plot("b", "**C22** vs **Ctrl**<br>(log2 ratio)", c(-1, 0, 1), TRUE)
 
   msp_panel(plot, list(genes = genes, points = drawn, means = means),

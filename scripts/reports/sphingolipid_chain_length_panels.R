@@ -229,7 +229,7 @@ dot_r <- function(size, stroke = 0) size * ggplot2::.pt / 2 + stroke / 2
 ## set rather than the whole string measured in one face.
 msp_title_line_pt <- function(title, size = 8) {
   vapply(strsplit(title, "<br>", fixed = TRUE)[[1L]], function(line) {
-    pieces <- strsplit(line, "**", fixed = TRUE)[[1L]]
+    pieces <- strsplit(gsub("<[^>]+>", "", line), "**", fixed = TRUE)[[1L]]   # without the span of a sex symbol
     sum(vapply(seq_along(pieces), function(i) if (!nzchar(pieces[i])) 0 else
       msp_width_pt(pieces[i], size, if (i %% 2L == 0L) "bold" else "plain"), 0))
   }, 0, USE.NAMES = FALSE)
@@ -512,7 +512,7 @@ sclp_panels <- function(output, supp_output, figure1_output) {
   ## "Four Core Genotypes" is 81.79 pt where "Hepatocyte" was 44.47.
   C_POINT <- 1.0
   C_X_TITLE <- "**Four Core Genotypes**<br>gonadal sex bias (t-statistic)"
-  C_Y_TITLE <- "**Male GDX** gonadal sex bias<br>(t-statistic, sham \u2212 GDX)"
+  C_Y_TITLE <- "<span style='color:#4173d8;font-size:9.5pt'>\u2642</span> **GDX** gonadal sex bias<br>(t-statistic, sham \u2212 GDX)"
   pC_base <- ggplot2::ggplot(sb, ggplot2::aes(sex_t, gdx_t)) +
     ## The markers came down from 1.35 to C_POINT on 28 December 2026, when the panel went from 26
     ## points to 319: at 1.35 the cloud read as a band rather than as enzymes. The fit is drawn

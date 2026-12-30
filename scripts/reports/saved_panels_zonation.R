@@ -57,7 +57,7 @@ msp_zone_scatter <- function(panel, io, paths) {
       ggplot2::annotate("rect", xmin = -1, xmax = 1, ymin = -16, ymax = 16, fill = ZONATION_GONAD_COLORS[["TPP"]], alpha = .16),
       ggplot2::geom_hline(yintercept = c(-1, 1), linetype = "dotted", linewidth = .2, colour = ZONATION_GONAD_COLORS[["OPC"]]),
       ggplot2::geom_vline(xintercept = c(-1, 1), linetype = "dotted", linewidth = .2, colour = ZONATION_GONAD_COLORS[["TPC"]]))
-    axis_names <- list(msp_axis_title("Female", "zonation bias (t-statistic)"), msp_axis_title("Male", "zonation bias (t-statistic)"))
+    axis_names <- list(msp_sex_title("female", "zonation bias (t-statistic)"), msp_sex_title("male", "zonation bias (t-statistic)"))
     output_tables <- list(selected = selected, threshold = data.frame(interaction_t = threshold, opposing_abs_t = 1))
   }
   msp_require(d, c("x", "y", "category"), "gene")
@@ -94,8 +94,8 @@ msp_zone_scatter <- function(panel, io, paths) {
     # 5A only, where the y-axis title sat too far out and has to match the x axis: the y-axis
     # title sat ~0.25 mm further from its tick labels than the x-axis title does, because the
     # rotated glyph box clears the widest label. Trim the right margin so the two gaps match.
-    (if (panel == "6A") ggplot2::theme(axis.title.y = ggplot2::element_text(
-      margin = ggplot2::margin(r = 1.3))) else NULL)
+    (if (panel == "6A") msp_markdown_titles() + ggplot2::theme(axis.title.y = ggtext::element_markdown(
+      angle = 90, margin = ggplot2::margin(r = 1.3))) else NULL)
   tables <- c(list(points = d), output_tables)
   if (panel == "5C") {
     # Along the y axis the female slice above the male one, each with its sex; under the x axis the two zones in grey,
@@ -115,7 +115,7 @@ msp_zone_scatter <- function(panel, io, paths) {
       msp_lobule_wedge(wx + 29.02, 104.98, 57.4, 14.88, msp_wedge_colours("Testes"), towards = "down",
         boundary = c(.53, .35), labels = NA_character_),
       msp_page_bracket(wx + 9.89, c(60.99, 96.55)), msp_page_bracket(wx + 9.89, c(113.19, 148.75)),
-      msp_page_sex("female", wx + 4.61, 77.04, line = .6), msp_page_sex("male", wx + 4.1, 132.63, line = .6),
+      msp_page_sex("female", wx + 4.61, 77.04), msp_page_sex("male", wx + 4.1, 132.63),
       msp_lobule_wedge(dx + 133.79, 211.66, 30.6, 14.86, grey, "left", "top", boundary = c(1, .768), zones = "PC",
         labels = NA_character_),
       msp_lobule_wedge(dx + 116.67, 211.66, 55.24, 14.86, grey, "right", "top", boundary = c(.554, .403), short = .848,

@@ -261,7 +261,7 @@ hz_panels <- function(fig5, fig5v, prog, outdir) {
   Sys.setenv(FCGL_FIGDIR = normalizePath(figdir))
   source(file.path(figdir, "fcgl_theme.R"))
 
-  save <- function(p, file, w, h) ggplot2::ggsave(file.path(outdir, file), plot = msp_reference_lines_on_top(p),
+  save <- function(p, file, w, h) ggplot2::ggsave(file.path(outdir, file), plot = structure(list(plot = msp_reference_lines_on_top(p), supplement = TRUE), class = "msp_house_labels"),
     width = w / 25.4, height = h / 25.4, units = "in", device = grDevices::cairo_pdf)
 
   # S17C follows the first-submission panels (msp_theme: titles with a bold keyword, sparse ticks,

@@ -203,6 +203,7 @@ FIG1I_ARROWS <- data.frame(from = c(33.2961, 74.4609, 106.9256), to = c(36.8711,
 # last line of box 2 rises 0.768 pt and box 3's two lines close up by 2.0 pt around their midpoint.
 FIG1I_GAP_HEAD <- 5.892                                      # bold heading to the line below it
 FIG1I_GAP_LINE <- 5.202                                      # any other line to the line below it
+FIG1I_GAP_SEX <- 7.4                                         # above and below the line with the two sex symbols
 FIG1I_LINES <- data.frame(
   box = c(1L, 1L, 1L, 1L, 2L, 2L, 2L, 2L, 3L, 3L, 4L, 4L, 4L),
   face = c("bold", rep("plain", 3L), "bold", rep("plain", 3L), rep("plain", 2L), "bold", rep("plain", 2L)),
@@ -218,6 +219,7 @@ FIG1I_BOXES$centre <- c(15.9465, 57.2953, 94.9375, 126.3938)
 # The baselines, in artwork points, from the one spacing rule above.
 fig1i_baselines <- function(lines = FIG1I_LINES, boxes = FIG1I_BOXES) {
   gap <- ifelse(lines$face == "bold", FIG1I_GAP_HEAD, FIG1I_GAP_LINE)
+  sexes <- which(lines$slot == "contrast_sex"); gap[c(sexes - 1L, sexes)] <- FIG1I_GAP_SEX
   unlist(lapply(split(seq_len(nrow(lines)), lines$box), function(i) {
     # The gap belongs to the line above, so the first line of a box starts the run at zero.
     offset <- cumsum(c(0, gap[i][-length(i)]))
@@ -239,7 +241,7 @@ fig1i_labels <- function(numbers) {
     match_second = sprintf("%s lipid species", count(numbers$matched_sum_compositions)),
     contrast_head = "Two comparisons",
     # Singular, as Figure 1J's column headings write the same two contrasts.
-    contrast_sex = "1) male vs female", contrast_menopause = "2) after vs before menopause")
+    contrast_sex = "1) \u2642 vs \u2640", contrast_menopause = "2) after vs before menopause")
 }
 
 fig1i_panel <- function(numbers) {
@@ -267,9 +269,9 @@ fig1i_panel <- function(numbers) {
     "Figure 1I's text stays inside its own box" =
       all(lines$baseline - 4.3 > FIG1I_BOXES$top[lines$box] &
         lines$baseline < (FIG1I_BOXES$top + FIG1I_BOXES$height)[lines$box]),
-    "Figure 1I's lines are spaced by the panel's two gaps and nothing else" =
+    "Figure 1I's lines are spaced by the panel's three gaps and nothing else" =
       all(round(diff(lines$baseline)[diff(lines$box) == 0L], 4L) %in%
-        round(c(FIG1I_GAP_HEAD, FIG1I_GAP_LINE), 4L)))
+        round(c(FIG1I_GAP_HEAD, FIG1I_GAP_LINE, FIG1I_GAP_SEX), 4L)))
 
   boxes <- do.call(rbind, lapply(seq_len(nrow(FIG1I_BOXES)), function(i) {
     box <- FIG1I_BOXES[i, ]

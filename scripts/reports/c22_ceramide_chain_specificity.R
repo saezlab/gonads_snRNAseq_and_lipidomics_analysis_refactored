@@ -396,10 +396,10 @@ p_top <- ggplot(chain, aes(C, median_t)) +
   annotation_custom(grid::textGrob("-biased", grid::unit(1, "npc") + grid::unit(3, "bigpts"),
     grid::unit(1, "npc") - grid::unit(c(2.5, 11.5), "bigpts"), hjust = 1,
     gp = grid::gpar(col = c(MALE, FEMALE), fontsize = 7, fontfamily = manuscript_panel_font))) +
-  msp_sex_symbol("male", grid::unit(1, "npc") - grid::unit(23.5, "bigpts"),
-    grid::unit(1, "npc") - grid::unit(2.5, "bigpts"), MALE, size = .8) +
-  msp_sex_symbol("female", grid::unit(1, "npc") - grid::unit(22.2, "bigpts"),
-    grid::unit(1, "npc") - grid::unit(12.5, "bigpts"), FEMALE, size = .8) +
+  msp_sex_symbol("male", grid::unit(1, "npc") - grid::unit(24.5, "bigpts"),
+    grid::unit(1, "npc") - grid::unit(2.5, "bigpts"), MALE) +
+  msp_sex_symbol("female", grid::unit(1, "npc") - grid::unit(23.6, "bigpts"),
+    grid::unit(1, "npc") - grid::unit(12.5, "bigpts"), FEMALE) +
   coord_cartesian(clip = "off") +
   scale_x_continuous(limits = x_lim, breaks = x_brk) +
   scale_y_continuous(limits = c(-18, 8), breaks = c(-15, -10, -5, 0, 5),

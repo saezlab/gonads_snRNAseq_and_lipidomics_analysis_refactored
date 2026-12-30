@@ -451,7 +451,7 @@ enzyme_expression_panel <- function(points, means, colours) {
     "A gene of Figure S7B has no highest cell type" = !anyNA(values$elsewhere))
 
   key <- data.frame(
-    label = c("Female-biased", "Male-biased", "BH q \u2265 0.05"),
+    label = c("\u2640-biased", "\u2642-biased", "BH q \u2265 0.05"),
     colour = unname(colours[c("female-biased", "male-biased", "not biased")]),
     stringsAsFactors = FALSE)
   subtitle <- paste0(ep_key_of_words(key$label, key$colour),

@@ -304,12 +304,12 @@ epz_panel <- function(d, square) {
     ggplot2::scale_y_continuous(breaks = c(-1, -.5, 0, .5, 1) * EPZ_BOUND,
       labels = msp_sparse_labels(c(-EPZ_BOUND, 0, EPZ_BOUND))) +
     ggplot2::coord_fixed(xlim = c(-1, 1) * EPZ_FRAME, ylim = c(-1, 1) * EPZ_FRAME, expand = FALSE) +
-    ggplot2::labs(x = msp_axis_title("Female", "zonation bias (t-statistic)"),
-      y = msp_axis_title("Male", "zonation bias (t-statistic)")) +
+    ggplot2::labs(x = msp_sex_title("female", "zonation bias (t-statistic)"),
+      y = msp_sex_title("male", "zonation bias (t-statistic)")) +
     msp_theme() +
     # Figure 6A trims the y-axis title's right margin so its gap to the tick labels matches the
     # x axis's; the same trim is needed here for the same reason.
-    ggplot2::theme(axis.title.y = ggplot2::element_text(margin = ggplot2::margin(r = 1.3)))
+    msp_markdown_titles() + ggplot2::theme(axis.title.y = ggtext::element_markdown(angle = 90, margin = ggplot2::margin(r = 1.3)))
 }
 
 epz_write <- function(output) {

@@ -41,8 +41,8 @@ assay_flat_box <- function(panel, colours, axis_title, width, height, symbols = 
   if (symbols) {
     plot <- plot + lapply(levels(points$facet), function(sex) {
       drawn <- msp_sex_symbol(tolower(sex),
-        # Right-aligned: the male arrow reaches 1.1 mm further right of its ring than the female ring does.
-        grid::unit(-25, "bigpts") + grid::unit(if (sex == "Female") 1.1 else 0, "mm"), grid::unit(.5, "npc"), colours[[sex]])
+        # Right-aligned: the male arrow reaches 0.72 mm further right of its ring than the female ring does.
+        grid::unit(-24, "bigpts") + grid::unit(if (sex == "Female") .72 else 0, "mm"), grid::unit(.5, "npc"), colours[[sex]])
       drawn$data <- data.frame(facet = factor(sex, levels(points$facet)))
       drawn
     })

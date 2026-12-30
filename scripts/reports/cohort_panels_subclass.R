@@ -104,9 +104,9 @@ subclass_ether_decomposition <- function(mouse, human_species, palette) {
   # Each strip line is kept under the width of one facet column: the panel shares a row of the
   # assembled supplementary page with Figure S2B (28 December 2026), so it is drawn at 108 mm
   # rather than 139 and the longest heading needs one more break. The wording is unchanged.
-  contrasts <- c(fcg_log2FC = "Mouse liver\nmale /\nfemale\n(all features)",
-    human_sex_log2 = "Human\nplasma\nmale /\nfemale\n(matched\nspecies)",
-    human_meno_log2 = "Human\nfemales\nafter /\nbefore\nmenopause")
+  contrasts <- c(fcg_log2FC = "Mouse liver\n\u2642 / \u2640\n(all features)",
+    human_sex_log2 = "Human\nplasma\n\u2642 / \u2640\n(matched\nspecies)",
+    human_meno_log2 = "Human \u2640\nafter /\nbefore\nmenopause")
   long <- rbind(
     data.frame(row = mouse$row, value = mouse$value, contrast = "fcg_log2FC"),
     data.frame(row = human_species$row, value = human_species$human_sex_log2, contrast = "human_sex_log2"),
@@ -221,7 +221,7 @@ subclass_ether_cohorts <- function(scores) {
     ggplot2::geom_errorbarh(ggplot2::aes(xmin = lower, xmax = upper, colour = I(ifelse(clears_zero, "black", "grey58"))),
       height = 0, linewidth = msp_pt_to_linewidth(.5)) +
     ggplot2::geom_point(ggplot2::aes(colour = I(ifelse(clears_zero, "black", "grey58"))), size = 1.1, stroke = 0) +
-    ggplot2::geom_text(ggplot2::aes(x = .62, label = sprintf("%d\u2642 %d\u2640", mice_male, mice_female)),
+    ggplot2::geom_text(ggplot2::aes(x = .62, label = sprintf("%d \u2642  %d \u2640", mice_male, mice_female)),
       hjust = 0, vjust = .5, size = 5.8 / ggplot2::.pt, colour = "grey40", family = manuscript_panel_font) +
     ggplot2::scale_x_continuous(breaks = seq(-1.5, 1.5, .5), labels = msp_sparse_labels(c(-1.5, 0, 1.5))) +
     ggplot2::coord_cartesian(xlim = limit, ylim = c(.45, 6.55), expand = FALSE, clip = "off") +
@@ -334,7 +334,7 @@ subclass_panel_s2b <- function(cohorts, human) {
       limits = c(.4, length(levels(slopes$row)) + .6), expand = ggplot2::expansion(0)) +
     ggplot2::scale_x_continuous(breaks = scales::breaks_extended(n = 3), labels = msp_minus,
       expand = ggplot2::expansion(mult = .14)) +
-    ggplot2::labs(x = paste0(msp_axis_title("Male \u2212 female", "slope of log2 abundance", TRUE),
+    ggplot2::labs(x = paste0("**Male \u2212 female** slope of log2 abundance",
       "<br>", subclass_word_key(key_names, SUBCLASS_COHORT_GREY)), y = NULL) +
     msp_theme(7) + msp_markdown_titles("x") +
     ggplot2::theme(axis.text.y = ggplot2::element_text(size = 6.2),
@@ -365,7 +365,7 @@ subclass_panel_s2c <- function(cohorts) {
   tests$cohort <- factor(tests$cohort, rev(names(cohorts)))
   mice$cohort <- factor(mice$cohort, rev(names(cohorts)))
   tests$clears_zero <- tests$upper < 0 | tests$lower > 0
-  tests$counts <- sprintf("%d\u2642 %d\u2640", tests$mice_male, tests$mice_female)
+  tests$counts <- sprintf("%d \u2642  %d \u2640", tests$mice_male, tests$mice_female)
   tg <- tests[tests$block == "TG", ]
   sm <- tests[tests$block == "SM", ]
   stopifnot(
@@ -401,7 +401,7 @@ subclass_panel_s2c <- function(cohorts) {
     ggplot2::labs(x = key, y = NULL) + msp_theme(7) + msp_markdown_titles("x") +
     ggplot2::theme(axis.text.y = ggplot2::element_text(size = 6.4),
       strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(size = 7, margin = ggplot2::margin(b = 4)),
-      panel.spacing.x = grid::unit(12, "mm"), plot.margin = ggplot2::margin(1.2, 11, 1, 1, "mm"))
+      panel.spacing.x = grid::unit(14, "mm"), plot.margin = ggplot2::margin(1.2, 14, 1, 1, "mm"))
   msp_panel(plot, list(tests = tests, mice = mice), SUBCLASS_WIDTH[["S2C"]], SUBCLASS_HEIGHT[["S2C"]])
 }
 

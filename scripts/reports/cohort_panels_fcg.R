@@ -180,8 +180,8 @@ fcg_composition_panel <- function(d) {
       vein = vein, vein_label = c("C", "V")),
     msp_lobule_wedge(63.64, 114.53, 73.8, 20, msp_wedge_colours("Testes"), towards = "down", boundary = c(.53, .349),
       labels = NA_character_, vein = vein, vein_label = c("C", "V")),
-    msp_page_sex("female", 53.64, 54.66, "white", .72), msp_page_sex("female", 53.64, 89.35, "white", .72),
-    msp_page_sex("male", 53.12, 137.13, "white", .72), msp_page_sex("male", 53.12, 169.37, "white", .72))
+    msp_page_sex("female", 53.64, 54.66, "white"), msp_page_sex("female", 53.64, 89.35, "white"),
+    msp_page_sex("male", 53.12, 137.13, "white"), msp_page_sex("male", 53.12, 169.37, "white"))
   furniture <- c(furniture, lapply(seq_along(row), function(i) grid::grobTree(
     msp_page_text(zone_names$label[i], 40.55, zone_names$y[i], colour = zone_names$colour[i], hjust = 1),
     msp_page_line(c(63.5, 70.3), rep(row[i], 2L), 1, zone_names$colour[i]))))

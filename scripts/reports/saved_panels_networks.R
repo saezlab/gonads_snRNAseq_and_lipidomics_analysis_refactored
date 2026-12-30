@@ -111,7 +111,7 @@ msp_gonad_symbol <- function(gonad, x, y) {
     data.frame(path = c(1, 1, 2, 2, 2), x = x + c(.84, 2.5, -.09, 2.5, 3.2),
       y = y + c(-2.06, -5.62, -4.37, -5.62, -2.84))
   }
-  width <- msp_pt_to_linewidth(.73)
+  width <- msp_linewidth(MSP_SEX_LINE_PT)
   list(ggplot2::geom_polygon(data = msp_ellipse(data.frame(x, y), radius, radius), ggplot2::aes(x, y), fill = NA,
       colour = GONADAL_COLORS[[gonad]], linewidth = width),
     ggplot2::geom_path(data = strokes, ggplot2::aes(x, y, group = path), colour = GONADAL_COLORS[[gonad]],
@@ -834,8 +834,8 @@ msp_lipid_validation <- function(panel, io, paths) {
 }
 
 # The setting of a Figure 4 scatter, written above its plot in bold in the colour of its points, after the
-# sex symbol of the in vivo pair: msp_sex_symbol()'s strokes at the size of Figure 4E, in a heavier line.
-fig4_heading <- function(label, colour, sex = NA, size = 1.1, line = 1.7) {
+# sex symbol of the in vivo pair: msp_sex_symbol() at the size of Figure 4E.
+fig4_heading <- function(label, colour, sex = NA, size = .72) {
   mm <- function(v) grid::unit(v * size, "mm")
   pt <- function(v) grid::unit(v, "bigpts")
   top <- grid::unit(1, "npc") + pt(3)
@@ -843,13 +843,9 @@ fig4_heading <- function(label, colour, sex = NA, size = 1.1, line = 1.7) {
     gp = grid::gpar(col = colour, fontsize = 8, fontface = "bold", fontfamily = manuscript_panel_font))
   middle <- grid::unit(.5, "npc")
   if (is.na(sex)) return(ggplot2::annotation_custom(grid::grobTree(text(middle, .5))))
-  x <- middle - pt(20)
-  y <- top + mm(c(female = 2.9, male = 1)[[sex]])
-  strokes <- if (sex == "female") list(x0 = c(0, -.8), y0 = c(-1, -1.9), x1 = c(0, .8), y1 = c(-2.9, -1.9)) else
-    list(x0 = c(.71, 2, 2), y0 = c(.71, 2, 2), x1 = c(2, .9, 2), y1 = c(2, 2, .9))
-  gp <- grid::gpar(col = colour, fill = NA, lwd = line)
-  ggplot2::annotation_custom(grid::grobTree(grid::circleGrob(x, y, mm(1), gp = gp),
-    grid::segmentsGrob(x + mm(strokes$x0), y + mm(strokes$y0), x + mm(strokes$x1), y + mm(strokes$y1), gp = gp),
+  x <- middle - pt(18)
+  y <- top + pt(6) + mm(c(female = .95, male = -.5)[[sex]])   # the middle of the symbol on the middle of the words
+  ggplot2::annotation_custom(grid::grobTree(msp_sex_symbol(sex, x, y, colour, size)$geom_params$grob,
     text(middle - pt(10), 0)))
 }
 

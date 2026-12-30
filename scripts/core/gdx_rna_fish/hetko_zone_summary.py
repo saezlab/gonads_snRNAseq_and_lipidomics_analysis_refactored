@@ -22,6 +22,10 @@ import matplotlib.pyplot as plt
 from scipy import stats
 from scipy.signal import fftconvolve
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # sex_symbol.py stands beside the frozen copy
+sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from sex_symbol import draw_sex_symbol, width_pt  # noqa: E402
+
 run, samples_csv = sys.argv[1:3]
 P = lambda *a: os.path.join(run, *a)
 GROUPS = ["m_wt", "m_hetko"]
@@ -152,11 +156,18 @@ pts.drop(columns="num").to_csv(S + "points.csv", index=False)
 pts.groupby(["group", "zone"]).pct_area.agg(n="size", mean_pct="mean", sd_pct="std").reset_index().to_csv(S + "summary.csv", index=False)
 pd.DataFrame(fields).to_csv(S + "fields.csv", index=False)
 
+def group_label(a, x, y, g):
+    """The group's name, ending at x, after the drawn male symbol."""
+    t = a.text(x, y, LAB[g].split()[1], transform=a.transAxes, ha="right", va="center")
+    f = a.figure; box = t.get_window_extent(f.canvas.get_renderer()); k = 72 / f.dpi
+    draw_sex_symbol(f, "male", box.x0 * k - 2 - width_pt("male") / 2, (box.y0 + box.y1) / 2 * k, "black")
+
+
 fw = 66 / 25.4; L, Rt = 0.32, 0.97; ih = (Rt - L) * fw * comp.shape[0] / comp.shape[1]; ph = 34 / 25.4; fh = ih + ph + .24
 fig = plt.figure(figsize=(fw, fh))
 a = fig.add_axes([L, 1 - (ih + .04) / fh, Rt - L, ih / fh]); a.imshow(comp, interpolation="none"); a.axis("off")
 for i, g in enumerate(GROUPS):
-    a.text(-.03, 1 - (gap + i * (D + gap) + D / 2) / comp.shape[0], LAB[g], transform=a.transAxes, ha="right", va="center")
+    group_label(a, -.03, 1 - (gap + i * (D + gap) + D / 2) / comp.shape[0], g)
 x1, yb = comp.shape[1] - gap, comp.shape[0] + 2.4 * gap   # 1 mm bar below the fields
 a.set_autoscale_on(False)
 a.plot([x1 - 1000 / um, x1], [yb, yb], color="k", lw=1.2, solid_capstyle="butt", clip_on=False)
@@ -168,7 +179,7 @@ for i, (g, z) in enumerate(order):
     a.plot([v.mean()] * 2, [i - .32, i + .32], color=col, lw=1.2)
 a.set_yticks(range(4), [z for _, z in order]); a.tick_params(axis="y", length=0, pad=2)
 for i, g in enumerate(GROUPS):
-    a.text(-.17, 1 - (2 * i + 1) / 4, LAB[g], transform=a.transAxes, ha="right", va="center")
+    group_label(a, -.17, 1 - (2 * i + 1) / 4, g)
 a.set_ylim(3.6, -.6); a.axvline(50, color=".75", lw=.5, ls=(0, (2, 2)), zorder=0)
 x = pts.pct_area.max() + .6
 a.plot([x, x + .4, x + .4, x], [1, 1, 3, 3], color="k", lw=.5)

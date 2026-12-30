@@ -98,8 +98,8 @@ p14_adult_panel <- function(comparison) {
     msp_labels(controls, ggplot2::aes(label = gene), italic = TRUE) +
     ggplot2::scale_colour_manual(values = get_color_palette("gonadal"), name = "Adult bias") +
     ggplot2::coord_fixed(xlim = c(-lim, lim), ylim = c(-lim, lim)) +
-    ggplot2::labs(x = expression("Adult gonadal log"[2] * " fold change (testes − ovaries)"),
-      y = expression("P14 log"[2] * " fold change (male − female)")) +
+    ggplot2::labs(x = "Adult gonadal log2 fold change (testes \u2212 ovaries)",
+      y = "P14 log2 fold change (\u2642 \u2212 \u2640)") +
     msp_theme() + ggplot2::theme(legend.position = "top")
   msp_panel(plot, list(gonad_dependent = big, sex_chromosome_controls = controls), 113, 96)
 }

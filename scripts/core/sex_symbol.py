@@ -1,16 +1,16 @@
 """Female and male symbols in strokes, for the Python panels.
 
-The geometry and the 0.6 pt stroke are those of msp_sex_symbol() in scripts/reports/manuscript_panel_io.R, so every
-main figure carries one symbol. Drawn, not set as type: the glyphs of Arial are thinner than the lines beside them.
+The geometry and the stroke (MSP_SEX_LINE_PT) are those of msp_sex_symbol() in scripts/reports/manuscript_panel_io.R, so every
+figure carries one symbol. Drawn, not set as type: the glyphs of Arial are thinner than the lines beside them.
 """
 from matplotlib.lines import Line2D
 from matplotlib.patches import Circle
 
-STROKE_PT = 0.6
+STROKE_PT = 296 / 2048 * 8                   # 1.16 pt, MSP_SEX_LINE_PT
 SIZE = 0.72                                  # of msp_sex_symbol()'s millimetres, the size that stands with 7 pt type
 UNIT_PT = SIZE * 72 / 25.4                   # the ring's radius
 # Segments in ring radii from the ring's centre, y up; the box is the whole symbol's.
-STROKES = {"female": ((0, -1, 0, -2.9), (-.8, -1.9, .8, -1.9)), "male": ((.71, .71, 2, 2), (2, 2, .9, 2), (2, 2, 2, .9))}
+STROKES = {"female": ((0, -1, 0, -2.9), (-1, -1.9, 1, -1.9)), "male": ((.71, .71, 2, 2), (2, 2, .9, 2), (2, 2, 2, .9))}
 BOX = {"female": (-1, -2.9, 1, 1), "male": (-1, -1, 2, 2)}
 
 

@@ -266,7 +266,7 @@ gls_panel_s19f <- function(result) {
   d <- result$agreement[result$agreement$block != "Mean of the four", ]
   d$y <- rev(seq_len(nrow(d))); d$colour <- unname(gls_colours()[match(d$block, gls_blocks$label)])
   d$text <- sprintf("italic(q) == '%s'", gls_number(d$q))
-  names <- sprintf("<span style='color:%s'>%s</span>", d$colour, c("Female PC", "Female PP", "Male PC", "Male PP")[match(d$block, gls_blocks$label)])
+  names <- sprintf("<span style='color:%s'>%s</span>", d$colour, c("\u2640 PC", "\u2640 PP", "\u2642 PC", "\u2642 PP")[match(d$block, gls_blocks$label)])
   # The permutation range is a thin pale band under the point, named on the panel. As a thick bar it read as a bar plot
   # without its replicates, and with end caps as the confidence interval of the point. There is no
   # value per mouse to draw: each point is one correlation over all gene-lipid pairs.
@@ -309,7 +309,7 @@ gls_triangle <- function(x, y, up, id, ink, half, tall) data.frame(id = rep(id, 
 # Cells of the grid that the row-label strip takes, left of the first column. The labels are set right-aligned
 # 0.2 cells clear of the grid, so they have gls_classes_strip - 0.2 cells; narrower columns need more of them to hold
 # the same 17.2 pt label, which is why the strip is counted in cells here and asserted in points below.
-gls_classes_strip <- .9
+gls_classes_strip <- 1.0
 # The page Figure 7L occupies: the full width of the figure. The grid takes whatever is left of the page after the
 # measured furniture and the key column, and the assertions below say a cell still holds its number and its triangle.
 # The page is 73.4 pt deep rather than the 92 it was drawn at first, so that the page shrinks with the cells instead

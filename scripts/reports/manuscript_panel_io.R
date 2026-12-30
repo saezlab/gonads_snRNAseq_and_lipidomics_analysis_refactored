@@ -166,7 +166,7 @@ msp_type_rules <- function(plot) {
 manuscript_panel_graphics <- function(plot, stem, width, height, bg = "white") {
   if (is.null(bg)) bg <- "white"
   plot <- msp_reference_lines_on_top(plot)
-  if (grepl("^FigureS", basename(stem))) plot <- structure(list(plot = plot), class = "msp_house_labels")
+  plot <- structure(list(plot = plot, supplement = grepl("^FigureS", basename(stem))), class = "msp_house_labels")
   devices <- list(pdf = manuscript_panel_pdf)
   if (basename(stem) %in% manuscript_svg_panels) devices$svg <- svglite::svglite
   files <- paste0(stem, ".", names(devices))
@@ -180,13 +180,15 @@ manuscript_panel_graphics <- function(plot, stem, width, height, bg = "white") {
 
 # House labels of the supplementary panels, set when the panel is drawn (30 December 2026): a hyphen before a digit becomes
 # U+2212; a label that is only a sex, with or without "Gonadal", a zone or a number of animals, takes the drawn sex
-# symbol; and a comparison of the sexes ("male - female", "male / female") takes the text symbols. Words that are
-# adjectives stay ("Male-biased", "Male gonadectomy"). A ggtext title is laid out word by word, so it is changed as a
+# symbol; and a comparison of the sexes ("male - female", "male / female") takes the symbols. So does every
+# other "male" and "female", as in Figure 4C ("Male-biased", "Male gonadectomy"). A ggtext title is laid out word by word, so it is changed as a
 # string before the plot is built (msp_house_plot) and left alone afterwards.
 msp_house_text <- function(label) {
   label <- gsub("(^|[ (=,\u00b1\n])-(?=[.]?[0-9])", "\\1\u2212", label, perl = TRUE)
   label <- gsub("\\b[Mm]ale (\u2212|/|\u00b7|vs|versus|minus) female\\b", "\u2642 \\1 \u2640", label, perl = TRUE)
-  gsub("\\b[Ff]emale (\u2212|/|\u00b7|vs|versus|minus) male\\b", "\u2640 \\1 \u2642", label, perl = TRUE)
+  label <- gsub("\\b[Ff]emale (\u2212|/|\u00b7|vs|versus|minus) male\\b", "\u2640 \\1 \u2642", label, perl = TRUE)
+  label <- gsub("\\bF / M\\b", "\u2640 / \u2642", label, perl = TRUE)
+  gsub("\\b[Mm]ales?\\b", "\u2642", gsub("\\b[Ff]emales?\\b", "\u2640", label, perl = TRUE), perl = TRUE)
 }
 MSP_SEX_COLORS <- c(male = "#4173d8", female = "#e54141")   # GONADAL_COLORS, for scripts that do not load the themes
 MSP_SEX_LABEL <- "^([Gg]onadal )?([Ff]emales?|[Mm]ales?)((,? (PC|PP))|( ?\\([^)]*\\))|( \u2013 .*)|(\n[^\n]*))?$"
@@ -219,17 +221,77 @@ msp_house_grob <- function(grob) {
     text <- sub("[Ff]emales?", "\u2640", label[i]); text <- sub("[Mm]ales?", "\u2642", text)
     msp_sex_text(text, place(grob$x, i) + grid::unit(-sin(angle) * drop, "bigpts"),
       place(grob$y, i) + grid::unit(cos(angle) * drop, "bigpts"), size, colour,
-      hjust = pick(just(grob$hjust, "h"), i, .5), rot = rot, symbols = MSP_SEX_COLORS)
+      hjust = pick(just(grob$hjust, "h"), i, .5), rot = rot, upright = rot != 0, symbols = MSP_SEX_COLORS)
   })
   grob$label[at] <- ""
   grid::grobTree(grob, do.call(grid::grobTree, symbols), vp = grob$vp)
 }
 
+# Every \u2642 and \u2640 that a panel sets as type is drawn instead, when the panel is drawn. The symbols of Arial, and of Arial
+# Bold, are hairlines (0.25 pt at 9.5 pt), so they never look bold. The drawing follows Arial's own outlines (2,048 units
+# to the em) with the line thickened inwards to MSP_SEX_LINE_PT. A symbol smaller than 9.5 pt is drawn at 9.5 pt about its
+# own middle, because at 7 pt that line closes the ring. The words keep their places.
+MSP_INLINE_SEX_PT <- 9.5
+msp_inline_symbol <- function(sex, x, y, colour, size) {   # x, y: the glyph's origin on the baseline, in points
+  middle <- list(male = c(768, 590), female = c(767.5, 534))[[sex]] / 2048
+  drawn <- max(size, MSP_INLINE_SEX_PT); em <- drawn / 2048
+  x <- x + middle[1L] * (size - drawn); y <- y + middle[2L] * (size - drawn)
+  radius <- 523.5 - MSP_SEX_LINE_PT / em / 2
+  if (sex == "male") {
+    ring <- c(634.5, 261.5); tip <- c(1157, 1441)   # tip of the centre line; the mitred corner ends on the glyph's own tip
+    reach <- (tip - ring) / sqrt(sum((tip - ring)^2)) * radius + ring
+    strokes <- list(x = c(reach[1L], tip[1L], 652, tip[1L], 1292), y = c(reach[2L], tip[2L], 1215, tip[2L], 954), id = c(1, 1, 2, 2, 2))
+  } else {
+    ring <- c(767.5, 983.5)
+    strokes <- list(x = c(767, 767, 277, 1255), y = c(ring[2L] - radius, -439, 29.5, 29.5), id = c(1, 1, 2, 2))
+  }
+  gp <- grid::gpar(col = colour, fill = NA, lwd = msp_lwd(MSP_SEX_LINE_PT), lineend = "butt", linejoin = "mitre")
+  grid::grobTree(
+    grid::circleGrob(grid::unit(x + ring[1L] * em, "bigpts"), grid::unit(y + ring[2L] * em, "bigpts"), grid::unit(radius * em, "bigpts"), gp = gp),
+    grid::polylineGrob(grid::unit(x + strokes$x * em, "bigpts"), grid::unit(y + strokes$y * em, "bigpts"), id = strokes$id, gp = gp))
+}
+
+msp_symbol_grob <- function(grob) {
+  if (inherits(grob, "gtable")) grob$grobs <- lapply(grob$grobs, msp_symbol_grob)
+  if (length(grob$children)) grob$children[] <- lapply(grob$children, msp_symbol_grob)
+  if (!inherits(grob, "text") || !is.character(grob$label)) return(grob)
+  at <- grep("[\u2642\u2640]", grob$label)
+  if (!length(at)) return(grob)
+  one <- function(value, i) value[[(i - 1L) %% length(value) + 1L]]
+  place <- function(value, i) value[(i - 1L) %% length(value) + 1L]
+  hjust <- grid::resolveHJust(grob$just, grob$hjust); vjust <- grid::resolveVJust(grob$just, grob$vjust)
+  drawn <- lapply(at, function(i) {
+    gp <- do.call(grid::gpar, lapply(unclass(grob$gp)[lengths(grob$gp) > 0L], one, i))
+    stopifnot("A label with a sex symbol names no type size" = !is.null(gp$fontsize))
+    size <- gp$fontsize * if (is.null(gp$cex)) 1 else gp$cex
+    leading <- 1.2 * size * if (is.null(gp$lineheight)) 1.2 else gp$lineheight
+    width <- function(text) if (nzchar(text)) grid::convertWidth(grid::grobWidth(grid::textGrob(text, gp = gp)), "bigpts", TRUE) else 0
+    lines <- strsplit(grob$label[i], "\n", fixed = TRUE)[[1L]]
+    foot <- -one(vjust, i) * ((length(lines) - 1L) * leading + .716 * size)
+    pieces <- unlist(lapply(seq_along(lines), function(k) {
+      parts <- regmatches(lines[k], gregexpr("[\u2642\u2640]|[^\u2642\u2640]+", lines[k]))[[1L]]
+      if (!length(parts)) return(NULL)
+      from <- vapply(seq_along(parts), function(j) width(paste(parts[seq_len(j - 1L)], collapse = "")), 0) - one(hjust, i) * width(lines[k])
+      base <- foot + (length(lines) - k) * leading
+      lapply(seq_along(parts), function(j) {
+        sex <- c("\u2642" = "male", "\u2640" = "female")[parts[j]]
+        if (!is.na(sex)) msp_inline_symbol(sex[[1L]], from[j], base, if (is.null(gp$col)) "black" else gp$col, size) else
+          grid::textGrob(parts[j], grid::unit(from[j], "bigpts"), grid::unit(base, "bigpts"), hjust = 0, vjust = 0, gp = gp)
+      })
+    }), recursive = FALSE)
+    grid::grobTree(children = do.call(grid::gList, pieces), vp = grid::viewport(place(grob$x, i), place(grob$y, i),
+      grid::unit(1, "bigpts"), grid::unit(1, "bigpts"), just = c("left", "bottom"), angle = one(grob$rot, i)))
+  })
+  name <- grob$name; vp <- grob$vp
+  grob$label[at] <- ""; grob$vp <- NULL; grob$name <- paste0(name, ".words")
+  grid::gTree(children = do.call(grid::gList, c(list(grob), drawn)), name = name, vp = vp)
+}
+
 registerS3method("grid.draw", "msp_house_labels", function(x, recording = TRUE) {
-  x$plot <- msp_house_plot(x$plot)
+  if (x$supplement) x$plot <- msp_house_plot(x$plot)
   grob <- if (inherits(x$plot, "patchwork")) patchwork::patchworkGrob(x$plot) else
     if (inherits(x$plot, "ggplot")) ggplot2::ggplotGrob(x$plot) else x$plot
-  grid::grid.draw(msp_house_grob(grob), recording = recording)
+  grid::grid.draw(msp_symbol_grob(if (x$supplement) msp_house_grob(grob) else grob), recording = recording)
 }, envir = asNamespace("grid"))
 
 msp_theme <- function(size = 8) {
@@ -248,6 +310,10 @@ msp_theme <- function(size = 8) {
 msp_axis_title <- function(bold, rest, second_line = FALSE) {
   if (second_line) paste0("**", bold, "**<br>", rest) else bquote(bold(.(bold)) ~ .(rest))
 }
+
+# The axis title of one sex: its symbol, in its colour, then the words. For msp_markdown_titles().
+msp_sex_title <- function(sex, rest) sprintf("<span style='color:%s;font-size:9.5pt'>%s</span> %s",
+  MSP_SEX_COLORS[[sex]], c(male = "\u2642", female = "\u2640")[[sex]], rest)
 
 msp_markdown_titles <- function(axes = c("x", "y"), lineheight = 1.05) {
   elements <- list(x = ggtext::element_markdown(lineheight = lineheight),
@@ -362,24 +428,37 @@ msp_assert_labels_clear <- function(plot, points, placement, key, x, y, page_wid
 
 # Female or male symbol drawn as a circle and strokes, centred at x, y (grid units of the panel). Cairo PDFs
 # rotate a lone symbol character on some panels, so it is not set as text.
-msp_sex_symbol <- function(sex, x, y, colour, size = 1.1) {
+# ONE LINE FOR EVERY SEX SYMBOL OF THE PAPER, main and supplementary (James, 30 December 2026: "same thickness sex symbols
+# throughout the paper"): the stem of Arial Bold at 8 pt, 296 of 2,048 units, so that a symbol looks as bold as the bold
+# words beside it. scripts/core/sex_symbol.py has the same number for the Python panels.
+MSP_SEX_LINE_PT <- 296 / 2048 * 8
+
+msp_sex_symbol <- function(sex, x, y, colour, size = .72) {
   mm <- function(v) grid::unit(v * size, "mm")
-  strokes <- if (sex == "female") list(x0 = c(0, -.8), y0 = c(-1, -1.9), x1 = c(0, .8), y1 = c(-2.9, -1.9)) else
-    list(x0 = c(.71, 2, 2), y0 = c(.71, 2, 2), x1 = c(2, .9, 2), y1 = c(2, 2, .9))
-  gp <- grid::gpar(col = colour, fill = NA, lwd = .8)
+  strokes <- if (sex == "female") list(x = c(0, 0, -1, 1), y = c(-1, -2.9, -1.9, -1.9), id = c(1, 1, 2, 2)) else
+    list(x = c(.71, 2, .7, 2, 2), y = c(.71, 2, 2, 2, .7), id = c(1, 1, 2, 2, 2))
+  gp <- grid::gpar(col = colour, fill = NA, lwd = msp_lwd(MSP_SEX_LINE_PT), lineend = "butt", linejoin = "mitre")
   ggplot2::annotation_custom(grid::grobTree(grid::circleGrob(x, y, mm(1), gp = gp),
-    grid::segmentsGrob(x + mm(strokes$x0), y + mm(strokes$y0), x + mm(strokes$x1), y + mm(strokes$y1), gp = gp)))
+    grid::polylineGrob(x + mm(strokes$x), y + mm(strokes$y), id = strokes$id, gp = gp)))
 }
 
 # A label that carries sex symbols: every \u2642 and \u2640 in it is drawn with msp_sex_symbol(), at the size that stands
 # with the type, and the words between them are set as text. x, y is the baseline of the last line, at the left
 # edge, middle or right edge of the label (hjust); lines are split on \n and the label turns as one piece with rot.
 # symbols gives the two colours; colour is the words'. Returns a grob, and its width in points as attribute width_pt.
-msp_sex_text <- function(label, x, y, size = 7, colour = "black", hjust = .5, rot = 0, lineheight = 1.05,
+msp_sex_text <- function(label, x, y, size = 7, colour = "black", hjust = .5, rot = 0, lineheight = 1.05, upright = FALSE,
     symbols = c(male = GONADAL_COLORS[["Testes"]], female = GONADAL_COLORS[["Ovaries"]])) {
   scale <- .72 * size / 7
   ring <- scale * 72 / 25.4                       # radius of the ring, in points
   gap <- .4 * size
+  # upright: in a turned label the words turn and the symbol stands, about its own middle (Figure S3H, whose symbols touch otherwise).
+  symbol <- function(sex, x, y) {
+    draw <- function(x, y) msp_sex_symbol(sex, grid::unit(x, "bigpts"), grid::unit(y, "bigpts"), symbols[[sex]], scale)$geom_params$grob
+    if (!upright) return(draw(x, y))
+    middle <- list(male = c(.5, .5), female = c(0, -.95))[[sex]] * ring
+    grid::grobTree(draw(-middle[1L], -middle[2L]), vp = grid::viewport(grid::unit(x + middle[1L], "bigpts"),
+      grid::unit(y + middle[2L], "bigpts"), grid::unit(1, "bigpts"), grid::unit(1, "bigpts"), just = c("left", "bottom"), angle = -rot))
+  }
   lines <- strsplit(label, "\n", fixed = TRUE)[[1L]]
   drawn <- lapply(seq_along(lines), function(i) {
     base <- (length(lines) - i) * size * 1.2 * lineheight
@@ -387,16 +466,14 @@ msp_sex_text <- function(label, x, y, size = 7, colour = "black", hjust = .5, ro
     pieces <- pieces[nzchar(pieces)]
     sex <- unname(c("\u2642" = "male", "\u2640" = "female")[pieces])
     width <- vapply(seq_along(pieces), function(j) if (is.na(sex[j])) msp_width_pt(pieces[j], size) else
-      c(male = 3, female = 2)[[sex[j]]] * ring + .6, 0)
+      c(male = 3, female = 2)[[sex[j]]] * ring + MSP_SEX_LINE_PT, 0)
     total <- sum(width) + gap * (length(pieces) - 1L)
     left <- -hjust * total + cumsum(c(0, width + gap))[seq_along(pieces)]
     # The middle of a symbol's own extent stands on the middle of the capitals.
     grobs <- lapply(seq_along(pieces), function(j) if (is.na(sex[j]))
       grid::textGrob(pieces[j], grid::unit(left[j], "bigpts"), grid::unit(base, "bigpts"), hjust = 0, vjust = 0,
         gp = grid::gpar(col = colour, fontsize = size, fontfamily = manuscript_panel_font)) else
-      msp_sex_symbol(sex[j], grid::unit(left[j] + .3 + ring, "bigpts"),
-        grid::unit(base + .358 * size + c(male = -.5, female = .95)[[sex[j]]] * ring, "bigpts"),
-        symbols[[sex[j]]], scale)$geom_params$grob)
+      symbol(sex[j], left[j] + MSP_SEX_LINE_PT / 2 + ring, base + .358 * size + c(male = -.5, female = .95)[[sex[j]]] * ring))
     list(grobs = grobs, total = total)
   })
   out <- grid::grobTree(children = do.call(grid::gList, unlist(lapply(drawn, `[[`, "grobs"), recursive = FALSE)),
@@ -608,9 +685,9 @@ msp_page_arrow <- function(x, y, line = .4, head = 2.76, half = 1.6) {
 
 # Female or male symbol in strokes, 7.5 pt tall; x, y is the centre of its ring. See msp_sex_symbol() for why it is
 # not set as text; that one is placed inside a plot, this one on the page.
-msp_page_sex <- function(sex, x, y, colour = "black", line = .5) {
+msp_page_sex <- function(sex, x, y, colour = "black") {
   female <- sex == "female"
-  gp <- grid::gpar(col = colour, fill = NA, lwd = msp_lwd(line), lineend = "square", linejoin = "mitre")
+  gp <- grid::gpar(col = colour, fill = NA, lwd = msp_lwd(MSP_SEX_LINE_PT), lineend = "butt", linejoin = "mitre")
   strokes <- if (female) list(x = c(0, 0, -1.9, 1.9), y = c(1.92, 5.5, 3.69, 3.69), id = c(1, 1, 2, 2)) else
     list(x = c(.79, 2.35, -.08, 2.35, 3.01), y = c(-1.83, -5.3, -4.11, -5.3, -2.67), id = c(1, 1, 2, 2, 2))
   grid::grobTree(grid::circleGrob(msp_x(x), msp_y(y), grid::unit(if (female) 1.92 else 1.985, "bigpts"), gp = gp),

@@ -155,7 +155,7 @@ cf453_cohort_panels <- function(input, panels, overrides = character()) {
   rendered <- list(S18A = function() cf453_quality_panel(per_mouse),
     `7B` = function() cf453_phenotype_panel(per_mouse, "body_weight"),
     `7C` = function() cf453_phenotype_panel(per_mouse, "pathology_score"),
-    S18B = function() cf453_phenotype_panel(per_mouse, "liver_weight", CF453_LIVER_WEIGHT_PAGE, sex_symbols = FALSE))
+    S18B = function() cf453_phenotype_panel(per_mouse, "liver_weight", CF453_LIVER_WEIGHT_PAGE))
   list(panels = lapply(rendered[panels], function(render) render()), tables = list(), provenance = provenance,
     title = "CF453 per-animal quality control", section = "06_western_diet_and_gene_lipid_circuitry",
     description = c("S18A pairs nucleus QC and recorded phenotypes with the frozen Workflow 14 lipid intake metrics.",

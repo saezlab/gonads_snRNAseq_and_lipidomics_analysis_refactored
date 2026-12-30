@@ -154,7 +154,7 @@ s10_liver <- function(x, y, width, colour) {
 
 # Female or male symbol, centred on its ring, in the geometry msp_gonad_symbol() takes from FCGL_Fig3.ai
 # but with the colour given rather than looked up by gonad, because these mice have ordinary sexes.
-s10_sex_symbol <- function(sex, x, y, colour, line = .73) {
+s10_sex_symbol <- function(sex, x, y, colour) {
   female <- sex == "female"
   radius <- if (female) 2.04 else 2.11
   strokes <- if (female) {
@@ -164,9 +164,9 @@ s10_sex_symbol <- function(sex, x, y, colour, line = .73) {
       y = y + c(-2.06, -5.62, -4.37, -5.62, -2.84))
   }
   list(ggplot2::geom_polygon(data = msp_ellipse(data.frame(x, y), radius, radius), ggplot2::aes(x, y),
-      fill = NA, colour = colour, linewidth = msp_pt_to_linewidth(line)),
+      fill = NA, colour = colour, linewidth = msp_linewidth(MSP_SEX_LINE_PT)),
     ggplot2::geom_path(data = strokes, ggplot2::aes(x, y, group = path), colour = colour,
-      linewidth = msp_pt_to_linewidth(line), linejoin = "mitre"))
+      linewidth = msp_linewidth(MSP_SEX_LINE_PT), linejoin = "mitre"))
 }
 
 s10_circles <- function(x, y, radius, fill = "white", colour = "black", line = S10_BOX_PT) {
