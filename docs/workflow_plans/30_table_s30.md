@@ -130,9 +130,9 @@ Left empty or unstated in part (a), not filled in:
 
 | Dataset | Counted from |
 | --- | --- |
-| FCG lipidomics and sci-RNA-seq (43 mice) | `data/Suppl_Table_1_OverviewData.xlsx` ∩ `../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv` ∩ `data/RNA/meta_data_df.csv` |
+| FCG lipidomics and sci-RNA-seq (43 mice) | `data/Suppl_Table_1_OverviewData.xlsx` ∩ `data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv` ∩ `data/RNA/meta_data_df.csv` |
 | FCG zonal pseudobulks | `data/RNA/zonation/current/fcg/meta_data_df_zonation.csv` |
-| Gonadectomy vehicle arms; hormone replacement (38 of 44) | `../misc/data/metabolomics/lipidomics_gdxhr.csv`, `data/RNA/meta_data_df_gdxhr.csv`, `data/cohorts/gdx_hormone_replacement/gdx_hormone_roster_44mice_pump_status.csv` |
+| Gonadectomy vehicle arms; hormone replacement (38 of 44) | `data/metabolomics/lipidomics_gdxhr.csv`, `data/RNA/meta_data_df_gdxhr.csv`, `data/cohorts/gdx_hormone_replacement/gdx_hormone_roster_44mice_pump_status.csv` |
 | Gonadectomy RNA FISH (17 sections); *Cyp2c38* hetKO RNA FISH (12 sections) | Workflow 23 `segment_per_slide.csv` of each cohort |
 | Hormone replacement profiles of Figures 6G and S5E (38 mice) | `data/RNA/cell_type_counts/gdx_hormone_{zonation,cell_types}/profiles.csv` |
 | P14 (6 mice) | `data/cohorts/p14/sex_assignment.csv` |
@@ -143,14 +143,14 @@ Left empty or unstated in part (a), not filled in:
 | MALDI experiment 2 (S16C, S15B–C; 1 mouse per sex, 373 ions) | `data/maldi_msi/expt2/sections.csv` and the 373-ion export |
 | WT proteomics (12) | `data/proteomics/wt_liver_proteomics.csv` |
 | *Cyp2c38* hetKO omics (32) and phenotyping (the same 32, of 53 organ records) | the protein–lipid pairing manifest; `data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv`; `data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv` |
-| siRNA rounds; CSB334 enzyme knockdown; CSB335 lipid treatment | Table S19; `../misc/data/metabolomics/lipidomics_20250423transfections.csv`; `../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv`; `../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv` |
+| siRNA rounds; CSB334 enzyme knockdown; CSB335 lipid treatment | Table S19; `data/metabolomics/lipidomics_20250423transfections.csv`; `data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv`; `data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv` |
 | Western diet CF453 (28) | Workflow 14 `cf453_models/tables/metadata.csv` |
 | Sorted 2n and 4n nuclei (8 of the CF453 standard-diet mice, Figure S14D) | `data/cohorts/ploidy_sorted/sex_assignment.csv`; Workflow 29 `zonation_nuclear_ploidy/tables/nuclear_ploidy_per_mouse.csv` |
 | Human snRNA-seq (35 donors) | `data/external/GSE210077/human_rahman_fitted_donors.csv`, `support/human_gse210077_donors.csv` |
-| *Pnpla3* hetKO lipidomics (21) | `../misc/data/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv`; ages from the laboratory notebook (below) |
+| *Pnpla3* hetKO lipidomics (21) | `data/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv`; ages from the laboratory notebook (below) |
 | Published data (plasma, mouse lipidomes, ChIP-seq, Ben-Moshe, GH/STAT5) | legend, Methods or workflow plan; n not re-derived |
 | Enzyme counts in the descriptions of Figures 3A and S7A | rows of Workflow 26 `enzyme_panel/source_data/enzyme_sex_bias_by_group.csv` and `enzyme_gonadectomy_reversal.csv` |
-| Part (a): samples of each lipidomics dataset | `../misc/data/metabolomics/manifest.csv` and each experiment's `<experiment>_samples.csv` (Workflow 49) |
+| Part (a): samples of each lipidomics dataset | `data/metabolomics/manifest.csv` and each experiment's `<experiment>_samples.csv` (Workflow 49) |
 | Part (a): sci-RNA-seq libraries of the FCG and csb177 cohorts | `data/cohorts/fcg/sci_metadata.csv`, `data/cohorts/gdx/sci_metadata.csv` |
 | Part (a): sorted-hepatocyte fractions (20 per assay) | the lipidomics sample sheet, the header of the negative-mode metabolomics export and the header of `data/RNA/sorted_hepatocytes/tfn29/salmon.merged.gene_counts_length_scaled.tsv` |
 | Part (a): CF453 phenotyping (28 mice, one liver weight missing) | `data/cohorts/cf453/Mouse_phenotypes.csv` |
@@ -201,7 +201,7 @@ from the index. For part (a) it also stops if
 - a dataset names an unknown cohort, or a cohort has no dataset;
 - a panel sits under no dataset, or a dataset has no panel;
 - `PICK` places a panel that does not use the key, or misses one that does;
-- a lipidomics experiment of `../misc/data/metabolomics/manifest.csv` is neither a dataset
+- a lipidomics experiment of `data/metabolomics/manifest.csv` is neither a dataset
   nor named as unused (`b6_38wk_liver_csb343`, in no panel or table);
 - an animal on a dataset's sample sheet is not on its cohort's roster, or an
   identifier is on two rosters;

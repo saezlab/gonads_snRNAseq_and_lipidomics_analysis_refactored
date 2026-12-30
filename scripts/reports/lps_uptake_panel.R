@@ -21,7 +21,7 @@ lipids <- lipid_intake_wf49("lipid_treatment_csb335_exp3_20261113")
 row <- lipids[lipids[["Metabolite name"]] == "LPS 18:0*", , drop = FALSE]
 stopifnot(nrow(row) == 1L, row$ion_mode == "neg", row$n_features_merged == 1L)
 
-samples <- read.csv("../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv", stringsAsFactors = FALSE)
+samples <- read.csv("data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv", stringsAsFactors = FALSE)
 d <- samples[samples$treatment %in% c("VO", "LPS"), c("sample_id", "treatment", "replicate_block")]
 stopifnot(all(d$sample_id %in% attr(lipids, "samples")))
 d$value <- as.numeric(row[1L, d$sample_id]) * 1e6   # parts per million of TIC

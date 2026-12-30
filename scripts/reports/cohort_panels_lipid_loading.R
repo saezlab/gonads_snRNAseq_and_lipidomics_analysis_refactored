@@ -43,8 +43,7 @@ LOADING_ARMS <- c("C16-Cer" = "Cer(18:1;O2/16:0)", "C18-Cer" = "Cer(18:1;O2/18:0
 LOADING_CHAIN_AXIS <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry",
   "in_vitro_validation/chain_specificity/tables/chain_axis_replication_fcg_vs_cf453.csv")
 
-LOADING_SAMPLES <- file.path("../misc/data/metabolomics",
-  "lipid_treatment_csb335_exp3_20261113/raw/samples.csv")
+LOADING_SAMPLES <- "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv"
 LOADING_UPTAKE <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry",
   "in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv")
 

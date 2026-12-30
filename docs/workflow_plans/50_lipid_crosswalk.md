@@ -2,7 +2,7 @@
 
 The FCG livers are the reference. [Workflow 50](../../scripts/workflows/50_lipid_crosswalk.py)
 decides which lipid of each other experiment is the same compound as which FCG
-lipid, and writes `../misc/data/metabolomics/lipid_crosswalk.csv`:
+lipid, and writes `data/metabolomics/lipid_crosswalk.csv`:
 
 ```sh
 python3 -I scripts/workflows/50_lipid_crosswalk.py --output=results/runs/lipid_crosswalk [--promote]

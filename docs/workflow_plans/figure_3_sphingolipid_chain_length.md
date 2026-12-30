@@ -42,7 +42,7 @@ lipids of each row's own test in 3G.
   tables of Workflow 53. 3C's axes stop at +/-10 t and the enzymes beyond are drawn on the limit.
 - **3D** The design of the CSB334 round. Arms, wells, replicate sets, sequenced libraries and lipids
   tested are counted at draw time from
-  `../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv`, the CSB334 gene count matrix and
+  `data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv`, the CSB334 gene count matrix and
   the released knockdown tables, and the script stops if the three disagree.
 - **3E-G** share four rows, one per depleted gene, in the order Cers6, Sgms1, Elovl1, Scd1 - the two
   female-biased genes first, then the two male-biased - named si<Gene> at the far left of 3E in the colour of the

@@ -22,7 +22,7 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     # it is what says which well had which treatment, and the panel is wrong if it changes. The
     # saved uptake table and the saved FCG chain axis the panel also reads are named in its
     # manuscript-index entry.
-    "lipid-treatment-samples" = "../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv")
+    "lipid-treatment-samples" = "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv")
   paths[names(overrides)] <- unname(overrides)
   required <- list("4D" = "april", "4I" = "lipid-treatment-samples",
     "cyp2d9_knockdown_efficiency" = "april", "4E" = "ko-proteome", "6E" = "april",

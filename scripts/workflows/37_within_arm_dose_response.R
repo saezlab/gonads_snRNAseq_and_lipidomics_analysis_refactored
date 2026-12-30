@@ -15,7 +15,7 @@
 #
 # 1. One experiment only: CSB334, the five-enzyme panel, because it is the only
 #    knockdown round whose RNA-seq wells and lipidomics wells are THE SAME wells.
-#    ../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv carries csb334_well 1-24 and
+#    data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv carries csb334_well 1-24 and
 #    the counts matrix carries CSB334_01-24 in the same siRNA order, so well w
 #    has both a target expression and a lipid profile. Round 2 and CSB336 have no
 #    matched per-well lipidomics and are not analysed here.
@@ -101,7 +101,7 @@ OUT <- opt("output", "results/revision_controls/task03_within_arm_dose_response"
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 
 P_COUNTS <- "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv"
-P_SAMPLES <- "../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv"
+P_SAMPLES <- "data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv"
 
 # arm -> the gene the siRNA actually depletes
 ARM_TARGET <- c(Cers6 = "Cers6", Elovl1 = "Elovl1", Elovl6 = "Elovl6",

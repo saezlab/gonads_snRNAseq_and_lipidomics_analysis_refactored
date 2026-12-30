@@ -47,7 +47,7 @@
 #   results/current/02_.../pseudobulk/ttop_full_long.csv                 FCG hepatocyte sex effect
 #   ../misc/data/fcg_sci/fcg_pseudobulks.rds                             43 FCG mice, per mouse
 #   data/RNA/primary_hepatocytes/salmon/salmon.merged...csb335.tsv        CSB335 counts, 28 wells
-#   ../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv
+#   data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv
 #
 # Run:
 #   Rscript scripts/reports/c22_sex_biased_gene_response.R [--output=DIRECTORY] [--shuffles=N]
@@ -70,7 +70,7 @@ C22K_RNA <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitr
 C22K_FCG <- file.path("results/current/02_gonadal_sex_and_hepatocyte_gene_expression",
   "pseudobulk/ttop_full_long.csv")
 C22K_COUNTS <- "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv"
-C22K_SAMPLES <- "../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv"
+C22K_SAMPLES <- "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv"
 C22K_PSEUDOBULK <- "../misc/data/fcg_sci/fcg_pseudobulks.rds"
 
 ## ---- the two saved fits, joined gene by gene --------------------------------

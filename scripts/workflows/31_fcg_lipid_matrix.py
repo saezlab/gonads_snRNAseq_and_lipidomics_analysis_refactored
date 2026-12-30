@@ -6,12 +6,12 @@ Run from the repository root:
     python3 -I scripts/workflows/31_fcg_lipid_matrix.py --from-dedup --output=FRESH_DIRECTORY
 
 Since 22 December 2026 the FCG analyses read the deduplicated matrix of 1,069
-lipids, ../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv. The second
+lipids, data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv. The second
 command builds it from the Workflow 49 table, with the ontology filter and the
 naming described below; --promote writes it to that path. The rest of this text
 describes the first command and the earlier matrix of 1,254 lipids.
 
-Input: ../misc/data/metabolomics/Normalized-mTIC_curated_pos-and-neg-mode.csv, the
+Input: data/metabolomics/Normalized-mTIC_curated_pos-and-neg-mode.csv, the
 lipidomics facility's curated MS-DIAL export (CSB126). In that export the
 facility had already
   - normalised each sample to its total ion count (mTIC),
@@ -23,7 +23,7 @@ not delivered.
 
 This workflow performs the remaining steps that turn the export into the
 1,254-species matrix every FCG lipid analysis read until 22 December 2026
-(../misc/data/metabolomics/Lipid_data_file_JPC_cleaned.csv):
+(data/metabolomics/Lipid_data_file_JPC_cleaned.csv):
   1. drop 18 MS-DIAL ontologies that are not part of the analysed lipidome
      (acylcarnitines, bile acids, sulfonolipids, sphingoid bases, acylated
      and artefact classes; listed in EXCLUDED_ONTOLOGIES),
@@ -59,7 +59,7 @@ P.add_argument("--from-dedup", action="store_true",
                     "fcg_liver_csb126_merged.csv (one row per compound) instead of the facility's "
                     "merged export (one row per name); added 21 Dec 2026")
 P.add_argument("--promote", action="store_true",
-               help="with --from-dedup: also write ../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
+               help="with --from-dedup: also write data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
 A = P.parse_args()
 out = os.path.abspath(A.output)
 for bad in ("results/current", "results/figure_panels", "data", "scripts", "docs"):
@@ -69,8 +69,8 @@ if os.path.exists(out) and os.listdir(out):
     sys.exit("--output must be a fresh (empty or absent) directory")
 os.makedirs(out, exist_ok=True)
 
-EXPORT = "../misc/data/metabolomics/Normalized-mTIC_curated_pos-and-neg-mode.csv"
-TRACKED = "../misc/data/metabolomics/Lipid_data_file_JPC_cleaned.csv"
+EXPORT = "data/metabolomics/Normalized-mTIC_curated_pos-and-neg-mode.csv"
+TRACKED = "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"
 EXCLUDED_ONTOLOGIES = {
     "CAR": "acylcarnitine",
     "ASM": "acyl sphingomyelin",
@@ -152,7 +152,7 @@ if A.from_dedup:
         print(f"{k}: {v}")
     assert not new, ("names not in the tracked matrix", new[:5])
     if A.promote:
-        dest = os.path.join(R, "../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
+        dest = os.path.join(R, "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
         with open(os.path.join(out, "fcg_lipid_matrix_dedup.csv"), "rb") as a, open(dest, "wb") as b:
             b.write(a.read())
         print("promoted", os.path.relpath(dest, R))

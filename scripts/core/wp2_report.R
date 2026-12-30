@@ -114,8 +114,8 @@ wp2_write_package_report <- function(output_root = analysis_path("historical_wf1
     input_link("CF453 SD/WD deduplicated lipids (Workflow 49)",
       "data/metabolomics/cf453_liver_diet_20260617_merged.csv"), "; ",
     input_link("raw FCG lipid annotation export, for the annotation audit only",
-      "../misc/data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv"), "; and ",
-    input_link("cleaned FCG lipid matrix", "../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"),
+      "data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv"), "; and ",
+    input_link("cleaned FCG lipid matrix", "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"),
     ". The raw FCG annotation table supplements the fixed cleaned matrix rather than replacing it.")
   report <- c(
     "# WP2: pooled and zonation network conservation, followed by diet-associated changes", "",

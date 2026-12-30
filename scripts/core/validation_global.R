@@ -102,7 +102,7 @@ validation_global_run <- function(output,validate_only=FALSE) {
   zmu_require()
   required <- c(analysis_path("engine_validation07",mustWork=TRUE),
     "data/metabolomics/transfections_hepatocytes_20250423_merged.csv",
-    "../misc/data/metabolomics/lipid_crosswalk.csv",
+    "data/metabolomics/lipid_crosswalk.csv",
     validation_global_network_path,
     "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv")
   if(!all(file.exists(required)))stop("Missing independent validation input: ",paste(required[!file.exists(required)],collapse=", "))

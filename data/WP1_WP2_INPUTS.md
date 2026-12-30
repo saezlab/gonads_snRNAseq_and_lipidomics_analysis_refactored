@@ -8,18 +8,16 @@ performed during import.
 
 | Repository file | Role |
 |---|---|
-| `metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv` | WP1 integrated Cyp2c38 KO lipidomics export, including biological and analytical-QC columns |
-| `metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv` | WP2 paired CF453 SD/WD lipidomics and annotation export |
+| `../../misc/data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv` | WP1 integrated Cyp2c38 KO lipidomics export, including biological and analytical-QC columns; not committed |
+| `../../misc/data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv` | WP2 paired CF453 SD/WD lipidomics and annotation export; not committed |
 | `RNA/wdsd/wdsd_hep_pseudobulks.rds` | WP2 updated whole-hepatocyte pseudobulk Seurat object; 28 mice |
 | `RNA/wdsd/wdsd_zonation_pseudobulks.rds` | WP2 updated zonation pseudobulk Seurat object; 56 paired zone profiles |
 | `metabolomics/fcg_liver_csb126/lipidomics_fcg.csv` | Original FCG raw lipid annotation export used to audit strict and broader molecular matching |
 | `../docs/reference_figures/FCGL_Fig3.ai` | Frozen revised Figure 3 selection/provenance; optional for numerical network replay |
 
-Beside these exports, `RawData/*_curated.txt` under `metabolomics/<experiment>/raw/<mode>/` holds the
-lipidomics facility's curated MS-DIAL peak areas per ion mode, before normalisation, with blanks and pooled QC (added
-25 December 2026). No script reads them; they are the measurements the normalised tables were computed from.
-`metabolomics/transfections_hepatocytes_20250319/` covers the March 2025 rounds and
-`metabolomics/transfections_hepatocytes_20250423/` the April 2025 round of hepatocyte knockdowns. Origins and SHA-256 are in `../docs/provenance/source_data_import_20261225.csv`.
+The curated MS-DIAL exports that a panel or result reads directly are under `metabolomics/<experiment>/raw/<mode>/`.
+The other exports of the lipidomics facility are not committed; `metabolomics/manifest.csv` and
+`../docs/provenance/source_data_import_20261225.csv` give their origins and SHA-256.
 
 `wp1_wp2_input_migration_manifest.csv` records source and destination paths,
 byte counts and independently verified SHA256 hashes. All six copies total

@@ -19,7 +19,7 @@ flowchart TD
   RNA --> W02[02 RNA differential analysis]
   RNA --> W03[03 lipid models on matched mice]
   RNA --> W18[18 gonad × chromosome models]
-  EXP[Curated MS-DIAL exports of the 13 experiments] --> W49[49 one row per lipid]
+  EXP[Curated MS-DIAL exports of the 14 experiments] --> W49[49 one row per lipid]
   W49 --> W50[50 match each experiment to the FCG reference]
   W49 --> LIP[FCG lipid table and overview metadata]
   W50 --> XWALK[Crosswalk read by every other-cohort analysis]
@@ -122,13 +122,31 @@ and the sort order of the locale decides which permutations Workflow 48 draws.
 
 ### Lipid tables first
 
-Every lipid analysis reads the tables under `data/metabolomics/`. They are committed,
-so the rest of the pipeline runs without rebuilding them. To rebuild them from the
-facility's curated MS-DIAL exports, which are committed too, run the two workflows
-below before any other lipid step.
+Every lipid analysis reads the tables under `data/metabolomics/`, so it runs without
+rebuilding them. Committed there are:
+
+- `<experiment>_neg.csv`, `<experiment>_pos.csv` and `<experiment>_merged.csv` for each of the
+  14 experiments: the curated export of each ion mode and the deduplicated table;
+- `<experiment>/`: the sample sheet and the injection list of each ion mode, and the FCG
+  liver matrix, `fcg_liver_csb126/fcg_liver_csb126_matrix.csv`;
+- `lipid_crosswalk.csv`, `lipid_feature_dedup_summary.csv` and `manifest.csv`;
+- under `<experiment>/raw/`, the curated MS-DIAL exports that a panel or result reads directly:
+  the raw, TIC and BMIS exports of the sorted-hepatocyte lipids and metabolites and of the XX
+  and XO livers, and the TIC exports of the CSB334, CSB335, CSB336 and Pnpla3 experiments;
+- the feature ledger of the sorted hepatocytes, and the earlier merged FCG, gonadectomy and
+  April 2025 knockdown tables that Workflows 12, 30 and 31 read.
+
+The remaining facility exports are not committed. They are needed only by
+`scripts/maintenance/build_lipidomics_inputs.py`, which wrote the tables of each ion mode, and by
+Workflow 41, the internal-standard control. `manifest.csv` gives the path and SHA-256 of every
+export the tables were built from.
+
+To rebuild the merged tables and the crosswalk from the committed tables of each ion mode, run the
+two workflows below before any other lipid step, with `--promote`: Workflow 50 reads the feature
+ledgers that Workflow 49 then writes into `data/metabolomics/<experiment>/`.
 
 ```sh
-# One row per lipid in each of the 13 experiments (Python standard library only).
+# One row per lipid in each of the 14 experiments (Python standard library only).
 python3 -I scripts/workflows/49_lipid_feature_dedup.py --output=results/runs/lipid_dedup
 
 # Match each experiment to the FCG liver reference by formula and retention time.
@@ -139,7 +157,7 @@ python3 -I scripts/workflows/50_lipid_crosswalk.py --output=results/runs/lipid_c
 Both refuse to write into a directory that exists. Add `--promote` to copy the
 tables over `data/metabolomics/`, which is what every downstream workflow reads;
 without it the run only writes to its own output directory. Workflow 49
-reproduces the 13 committed tables byte for byte, and Workflow 50 the committed
+reproduces the 14 committed tables byte for byte, and Workflow 50 the committed
 crosswalk, in the environment pinned in `envs/python_lipidomics.txt`.
 
 The rules, and what changed when they were introduced, are in the plans of

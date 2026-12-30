@@ -60,7 +60,7 @@ expected_local_inputs <- c(
 stopifnot(identical(unname(input$input_paths[names(expected_local_inputs)]),
                     unname(vapply(expected_local_inputs, normalizePath, character(1L), mustWork = TRUE))))
 # Workflow 49 table (deduplicated, internal standards already removed) with Workflow 50 names
-crosswalk <- utils::read.csv("../misc/data/metabolomics/lipid_crosswalk.csv", stringsAsFactors = FALSE)
+crosswalk <- utils::read.csv("data/metabolomics/lipid_crosswalk.csv", stringsAsFactors = FALSE)
 crosswalk <- crosswalk[crosswalk$experiment == "cf453_liver_diet_20260617", ]
 stopifnot(identical(input$metadata$mouse_id, mouse_ids),
           identical(dim(input$lipid), c(1009L, 28L)),

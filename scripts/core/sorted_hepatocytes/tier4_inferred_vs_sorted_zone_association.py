@@ -228,9 +228,9 @@ say()
 # two exports annotate at different structural levels (e.g. CL chain order,
 # Cer hydroxylation). Here unmatched lipids are matched on SUM composition
 # (first pipe segment of the MS-DIAL name, e.g. "PC 38:6"), taken for the FCG
-# lipids from ../misc/data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv, and only where the sum
+# lipids from data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv, and only where the sum
 # composition is unique on BOTH sides.
-fcg = pd.read_csv(os.path.join(REPO, '../misc/data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv'), usecols=['Metabolite name'],
+fcg = pd.read_csv(os.path.join(REPO, 'data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv'), usecols=['Metabolite name'],
                   encoding='utf-8-sig')
 fcg['canonical'] = fcg['Metabolite name'].map(canonical)
 fcg['sum'] = fcg['Metabolite name'].str.split('|').str[0].str.strip()

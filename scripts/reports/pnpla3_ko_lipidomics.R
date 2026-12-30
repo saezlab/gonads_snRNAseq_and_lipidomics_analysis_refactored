@@ -49,7 +49,7 @@ source("scripts/core/validation_enzyme_kd.R")   # ekd_read_mode, ekd_merge
 
 msp_fs <- 7 / ggplot2::.pt                       # 7 pt in-panel labels
 
-DELIVERY <- "../misc/data/metabolomics/pnpla3ko_liver_20250424/raw"
+DELIVERY <- "data/metabolomics/pnpla3ko_liver_20250424/raw"
 # With no argument the script writes the promoted copies where they live. --output=DIR sends the
 # same files to a fresh directory instead, so the run can be repeated and compared against the
 # published tables without writing into results/current.

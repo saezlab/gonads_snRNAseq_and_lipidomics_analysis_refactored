@@ -14,7 +14,7 @@ from the repository root.
 
 - `data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv`: the current
   expanded-marker FCG zonation pseudobulks, 43 mice × 2 zones.
-- `../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`:
+- `data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv`:
   the cleaned FCG liver lipid matrix, 1,069 species × 48 samples, read exactly
   as `load_lipidomic_data()` reads it for Workflow 05 (transposed, log2,
   sample names `sx42-05` → `sx42_5`).

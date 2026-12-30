@@ -25,8 +25,8 @@
 # on all 1,069 lipids. Explained variance must be PC1 39.16%, PC2 15.69%.
 #
 # 2026-12-23: the input was repointed from the superseded
-# ../misc/data/metabolomics/Lipid_data_file_JPC_cleaned.csv (1,254 features) to the
-# canonical ../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
+# data/metabolomics/Lipid_data_file_JPC_cleaned.csv (1,254 features) to the
+# canonical data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
 # (1,069 features), which the 22 December deduplication (Workflow 49) made the
 # matrix every saved result is now fitted on. The two files have the same
 # layout, so only the path changed; every count below was re-measured on the
@@ -65,7 +65,7 @@ repo_1b <- FCGL_REPO
 crop_to_assembled <- FALSE
 
 ## ---- data (load_lipidomic_data() + load_metadata() of workflow 03) ----
-lip1b <- as.data.frame(read_csv(file.path(repo_1b, "../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
+lip1b <- as.data.frame(read_csv(file.path(repo_1b, "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(lip1b) <- lip1b[["Unnamed: 0"]]
 lip1b <- log2(as.data.frame(t(lip1b[, -1])))
 names(lip1b) <- gsub("-", "_", gsub("-0", "-", names(lip1b)))

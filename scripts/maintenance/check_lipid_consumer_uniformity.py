@@ -8,7 +8,7 @@ CF453 lipids were found to have slipped through the Workflow 49 re-run.
 
 Two checks:
 
-  datasets   Every lipidomics experiment folder in ../misc/data/metabolomics/ appears in manifest.csv, in
+  datasets   Every lipidomics experiment folder in data/metabolomics/ appears in manifest.csv, in
              lipid_feature_dedup_summary.csv and in lipid_crosswalk.csv; exactly one
              experiment is the crosswalk's reference, and it is the FCG panel; every other
              experiment's crosswalk rows carry a status from the known set.
@@ -32,7 +32,7 @@ import re
 import sys
 
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-SRC = os.path.join(R, "..", "misc", "data", "metabolomics")
+SRC = os.path.join(R, "data", "metabolomics")
 TABLES = os.path.join(R, "data", "metabolomics")
 ALLOWLIST = os.path.join(R, "docs", "provenance", "lipid_raw_read_allowlist.csv")
 REFERENCE = "fcg_liver_csb126"
@@ -41,7 +41,7 @@ csv.field_size_limit(10 ** 9)
 
 # A literal naming a facility export, a legacy per-class table or a pre-deduplication merge.
 # The deduplicated intake tables are data/metabolomics/<experiment>_merged.csv. The rest is
-# under ../misc/data/metabolomics/:
+# under data/metabolomics/:
 # a delivery is under <experiment>/raw/, and the legacy tables are the loose merges and the
 # per-class for_bubbles folders at the root. A literal naming <experiment>_*.csv
 # is the Workflow 49 intake and is never a hit.
@@ -74,8 +74,8 @@ def read(path):
 
 # --- datasets ---------------------------------------------------------------------------
 manifest = {r["experiment"] for r in read(os.path.join(SRC, "manifest.csv"))}
-# ../misc/data/metabolomics/ also holds the legacy per-class tables (for_bubbles*/) and the sorted
-# small-molecule delivery, which are not lipidomics experiments. A folder counts as one if the
+# data/metabolomics/ also holds the sorted small-molecule delivery, which is not a lipidomics
+# experiment. A folder counts as one if the
 # manifest names it or it carries its own Workflow 49 table, so a folder that has lost its
 # manifest row, and a manifest row that has lost its folder, both still fail below.
 folders = sorted(d for d in os.listdir(SRC)

@@ -7,10 +7,10 @@ For each experiment and mode the facility's MS-DIAL curated export (tab-separate
 four banner rows above the header) is written unchanged in content as
   data/metabolomics/<experiment>_<mode>.csv
        the header row and every feature row, comma-separated, values verbatim;
-  ../misc/data/metabolomics/<experiment>/<experiment>_<mode>_injections.csv
+  data/metabolomics/<experiment>/<experiment>_<mode>_injections.csv
        one row per intensity column: column, class, file_type, injection_order, batch
        (the banner rows, which say which columns are QC, blank or sample).
-../misc/data/metabolomics/manifest.csv records every source path and SHA-256, the output
+data/metabolomics/manifest.csv records every source path and SHA-256, the output
 SHA-256, the normalisation, and the feature and column counts.
 
 Run from the repository root:  python3 -I scripts/maintenance/build_lipidomics_inputs.py
@@ -22,46 +22,46 @@ import csv, hashlib, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT = os.path.join(ROOT, "data", "metabolomics")
-SUP = os.path.join(ROOT, "..", "misc", "data", "metabolomics")
+SUP = os.path.join(ROOT, "data", "metabolomics")
 
 M = "metabolomics"
 EXPERIMENTS = [
     # experiment id, description, normalisation, {mode: source path}
     ("fcg_liver_csb126", "Four Core Genotypes liver, 43 FCG + 5 wild-type males", "mTIC",
-     {m: f"{ROOT}/support/{M}/fcg_liver_csb126/raw/{m}/Normalized_mTIC/Normalized-mTIC_curated.txt" for m in ("neg", "pos")}),
+     {m: f"{ROOT}/../misc/data/{M}/fcg_liver_csb126/raw/{m}/Normalized_mTIC/Normalized-mTIC_curated.txt" for m in ("neg", "pos")}),
     ("gdx_hormone_csb177", "Gonadectomy and hormone replacement liver", "TIC",
-     {m: f"{ROOT}/support/{M}/gdx_hormone_csb177/raw/{m}/Normalized_TIC/Normalized-TIC_curated_csb177_{m}.txt" for m in ("neg", "pos")}),
+     {m: f"{ROOT}/../misc/data/{M}/gdx_hormone_csb177/raw/{m}/Normalized_TIC/Normalized-TIC_curated_csb177_{m}.txt" for m in ("neg", "pos")}),
     ("cyp2c38ko_liver_20260609", "Cyp2c38 knockout liver", "TIC",
-     {m: f"{ROOT}/support/{M}/cyp2c38ko_liver_20260609/raw/{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
+     {m: f"{ROOT}/../misc/data/{M}/cyp2c38ko_liver_20260609/raw/{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
     ("cf453_liver_diet_20260617", "CF453 standard vs Western diet liver", "TIC",
-     {m: f"{ROOT}/support/{M}/cf453_liver_diet_20260617/raw/{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
+     {m: f"{ROOT}/../misc/data/{M}/cf453_liver_diet_20260617/raw/{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
     ("b6_38wk_liver_csb343", "38-week-old C57BL/6J liver, standard diet, CSB343 (Exp5)", "TIC",
-     {m: f"{ROOT}/support/{M}/b6_38wk_liver_csb343/raw/{m}/Normalized_TIC/Normalized-TIC_curated_TIC.txt" for m in ("neg", "pos")}),
+     {m: f"{ROOT}/../misc/data/{M}/b6_38wk_liver_csb343/raw/{m}/Normalized_TIC/Normalized-TIC_curated_TIC.txt" for m in ("neg", "pos")}),
     ("pnpla3ko_liver_20250424", "Pnpla3 heterozygous knockout liver", "TIC",
-     {m: f"{ROOT}/support/{M}/pnpla3ko_liver_20250424/raw/{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
+     {m: f"{ROOT}/../misc/data/{M}/pnpla3ko_liver_20250424/raw/{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
     ("transfections_hepatocytes_20250423", "Primary hepatocyte siRNA transfections, 23 April 2025", "TIC",
-     {m: f"{ROOT}/support/{M}/transfections_hepatocytes_20250423/raw/{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
+     {m: f"{ROOT}/../misc/data/{M}/transfections_hepatocytes_20250423/raw/{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
     ("enzyme_kd_csb334_exp2_20261111", "Primary hepatocyte enzyme knockdown, CSB334 (Exp2)", "TIC",
-     {m: f"{ROOT}/support/{M}/enzyme_kd_csb334_exp2_20261111/raw/{m}/Normalized_TIC/Normalized-TIC_curated_TIC.txt" for m in ("neg", "pos")}),
+     {m: f"{ROOT}/../misc/data/{M}/enzyme_kd_csb334_exp2_20261111/raw/{m}/Normalized_TIC/Normalized-TIC_curated_TIC.txt" for m in ("neg", "pos")}),
     ("lipid_treatment_csb335_exp3_20261113", "Primary hepatocyte lipid treatment, CSB335 (Exp3)", "TIC",
-     {m: f"{ROOT}/support/{M}/lipid_treatment_csb335_exp3_20261113/raw/{m}/Normalized_TIC/Normalized-TIC_curated_TIC.txt" for m in ("neg", "pos")}),
+     {m: f"{ROOT}/../misc/data/{M}/lipid_treatment_csb335_exp3_20261113/raw/{m}/Normalized_TIC/Normalized-TIC_curated_TIC.txt" for m in ("neg", "pos")}),
     ("enzyme_kd_csb336_exp4_20261119", "Primary hepatocyte knockdown, CSB336 (Exp4)", "TIC",
-     {m: f"{ROOT}/support/{M}/enzyme_kd_csb336_exp4_20261119/raw/{m}/Normalized_TIC/Normalized-TIC_curated_TIC.txt" for m in ("neg", "pos")}),
+     {m: f"{ROOT}/../misc/data/{M}/enzyme_kd_csb336_exp4_20261119/raw/{m}/Normalized_TIC/Normalized-TIC_curated_TIC.txt" for m in ("neg", "pos")}),
     ("sorted_hepatocytes_exp1_20261106", "Spatially sorted hepatocytes, Exp1", "TIC",
-     {m: f"{ROOT}/support/{M}/sorted_hepatocytes_exp1_20261106/raw/{m}/Normalized_TIC/Normalized-TIC_curated_TIC.txt" for m in ("neg", "pos")}),
+     {m: f"{ROOT}/../misc/data/{M}/sorted_hepatocytes_exp1_20261106/raw/{m}/Normalized_TIC/Normalized-TIC_curated_TIC.txt" for m in ("neg", "pos")}),
     # The two March 2025 rounds were delivered as ONE raw MS-DIAL alignment per mode
     # (19 March wells injected 21 March, 25 March wells injected 27 March). TIC is
     # computed here exactly as the facility's tables were: each sample column divided
     # by its sum over every feature of that mode's export (checked 21 Dec 2026: the
     # tracked lipidomics_20250319transfections.csv equals raw/TIC, ratio CV 0.1%).
     ("transfections_hepatocytes_20250319", "Primary hepatocyte siRNA transfections, 19 March 2025", "TIC (computed from raw)",
-     {m: (f"{ROOT}/support/{M}/transfections_hepatocytes_20250319/raw/{m}/RawData/01Data_curated.txt", "20250321_")
+     {m: (f"{ROOT}/../misc/data/{M}/transfections_hepatocytes_20250319/raw/{m}/RawData/01Data_curated.txt", "20250321_")
       for m in ("neg", "pos")}),
     ("transfections_hepatocytes_20250325", "Primary hepatocyte siRNA transfections, 25 March 2025", "TIC (computed from raw)",
-     {m: (f"{ROOT}/support/{M}/transfections_hepatocytes_20250319/raw/{m}/RawData/01Data_curated.txt", "20250327_")
+     {m: (f"{ROOT}/../misc/data/{M}/transfections_hepatocytes_20250319/raw/{m}/RawData/01Data_curated.txt", "20250327_")
       for m in ("neg", "pos")}),
     ("xx_vs_xo_20260619", "XX vs XO liver", "TIC",
-     {m: f"{ROOT}/support/{M}/xx_vs_xo_20260619/raw/{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
+     {m: f"{ROOT}/../misc/data/{M}/xx_vs_xo_20260619/raw/{m}/Normalized_TIC/Normalized-TIC_curated.txt" for m in ("neg", "pos")}),
 ]
 
 

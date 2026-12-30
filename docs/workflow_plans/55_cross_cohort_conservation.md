@@ -54,7 +54,7 @@ enzyme has a larger |t| than another gene, tested by permuting samples.
 
 ## Inputs outside the repository
 
-`../misc/data/metabolomics/lipid_crosswalk.csv` (Workflow 50), as every other lipid comparison.
+`data/metabolomics/lipid_crosswalk.csv` (Workflow 50), as every other lipid comparison.
 
 ## Outputs
 

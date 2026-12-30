@@ -34,7 +34,7 @@ if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"
 suppressPackageStartupMessages(library(readr))
 
 GL_RNA <- "data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv"
-GL_LIPIDS <- "../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
+GL_LIPIDS <- "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
 GL_GENES <- file.path("results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05",
   "sex_specific_zonation_genes_summary.csv")
 GL_OUTPUT <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05"

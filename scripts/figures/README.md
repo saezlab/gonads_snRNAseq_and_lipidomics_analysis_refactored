@@ -12,8 +12,8 @@ from the local copies as they stood on 2026-12-04, with four later changes:
   invert their sign assertions, following the contrast fix in `3c7a135`.
 - 2026-12-23: `figure_1.R`, `figure_s1.R`, `figure_s2.R` and `figure_s3.R` read the
   FCG liver lipid matrix from
-  `../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv` (1,069 features)
-  instead of the superseded `../misc/data/metabolomics/Lipid_data_file_JPC_cleaned.csv`
+  `data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv` (1,069 features)
+  instead of the superseded `data/metabolomics/Lipid_data_file_JPC_cleaned.csv`
   (1,254). The 22 December deduplication (Workflow 49) refitted every saved lipid
   result on the smaller matrix, so these four scripts were loading a superseded
   matrix and a current result table side by side and could not run. The two files

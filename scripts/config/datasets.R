@@ -35,7 +35,7 @@ DATASETS <- list(
       n_splits = 3
     ),
     lipid = list(
-      file = "../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+      file = "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -59,7 +59,7 @@ DATASETS <- list(
       n_splits = 3
     ),
     lipid = list(
-      file = "../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+      file = "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -107,7 +107,7 @@ DATASETS <- list(
       source_rds_local = analysis_path("current_fcg_zonation_rds")
     ),
     lipid = list(
-      file = "../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
+      file = "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),

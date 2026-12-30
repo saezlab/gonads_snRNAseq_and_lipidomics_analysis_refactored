@@ -255,7 +255,7 @@ wp2_load_lipid_overlap_audit <- function(root = ".", data = NULL) {
     stop("data must be a current WDSD intake with a lipid annotation ledger.")
   }
   paths <- c(
-    original_annotation = file.path(root, "../misc/data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv"),
+    original_annotation = file.path(root, "data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv"),
     # The ledger comes from Workflow 49 since 22 Dec 2026 (wdsd_intake.R calls lipid_intake_wf49),
     # so this guard reads the table the ledger is now built from. It was the facility merge
     # ../misc/data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv, 1,239 rows, which a 1,058-row ledger can never
@@ -263,7 +263,7 @@ wp2_load_lipid_overlap_audit <- function(root = ".", data = NULL) {
     new_annotation = file.path(root, "data/metabolomics/cf453_liver_diet_20260617_merged.csv"),
     new_annotation_neg = file.path(root, "data/metabolomics/cf453_liver_diet_20260617_neg.csv"),
     new_annotation_pos = file.path(root, "data/metabolomics/cf453_liver_diet_20260617_pos.csv"),
-    original_network_features = file.path(root, "../misc/data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
+    original_network_features = file.path(root, "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv")
   )
   if (any(!file.exists(paths))) stop("Missing lipid overlap input(s): ",
     paste(paths[!file.exists(paths)], collapse = ", "))

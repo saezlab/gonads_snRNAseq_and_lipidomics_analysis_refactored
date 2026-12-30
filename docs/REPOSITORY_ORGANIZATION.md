@@ -82,7 +82,7 @@ derived from the MALDI upload in `DO-0012/maldi_msi` (sources and hashes in the
 
 On 11 December 2026 the CSB334 enzyme-knockdown lipidomics was added to
 [Workflow 07](workflow_plans/07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s8c)
-as `--enzyme-kd-only`. Its inputs in `../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/` are the curated
+as `--enzyme-kd-only`. Its inputs in `data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/` are the curated
 MS-DIAL exports of `20261111_Lipidomics_Hepatocytes_Exp2.tar` (CRLF converted to LF); the
 delivered and stored hashes of each file, and of the published results under
 `results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/`

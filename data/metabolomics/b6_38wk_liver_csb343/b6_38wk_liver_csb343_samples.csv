@@ -1,0 +1,13 @@
+column,sample_id,class
+CSB343_02_female,CSB343_02_female,F_SD
+CSB343_04_female,CSB343_04_female,F_SD
+CSB343_06_female,CSB343_06_female,F_SD
+CSB343_08_female,CSB343_08_female,F_SD
+CSB343_10_female,CSB343_10_female,F_SD
+CSB343_12_female,CSB343_12_female,F_SD
+CSB343_01_male,CSB343_01_male,M_SD
+CSB343_03_male,CSB343_03_male,M_SD
+CSB343_05_male,CSB343_05_male,M_SD
+CSB343_07_male,CSB343_07_male,M_SD
+CSB343_09_male,CSB343_09_male,M_SD
+CSB343_11_male,CSB343_11_male,M_SD

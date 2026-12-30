@@ -1,9 +1,9 @@
-# Canonical lipid names across lipidomics runs (Workflow 50, ../misc/data/metabolomics/lipid_crosswalk.csv).
+# Canonical lipid names across lipidomics runs (Workflow 50, data/metabolomics/lipid_crosswalk.csv).
 # A lipid of any run that is the same chromatographic peak as an FCG liver lipid (same neutral
 # formula, retention times within 0.10 min after the run-to-run RT map) carries that FCG lipid's
 # name; every other lipid keeps its own name, made distinct ("name@experiment") when that name is
 # an FCG name on a different peak. Join runs on these names, never on raw MS-DIAL names.
-lipid_crosswalk_table <- function(path = "../misc/data/metabolomics/lipid_crosswalk.csv") {
+lipid_crosswalk_table <- function(path = "data/metabolomics/lipid_crosswalk.csv") {
   cw <- utils::read.csv(path, stringsAsFactors = FALSE, check.names = FALSE)
   stopifnot(all(c("experiment", "lipid", "canonical_lipid", "canonical_matrix_name", "status") %in% names(cw)))
   cw
@@ -45,7 +45,7 @@ LIPID_LEGACY_COLUMNS <- list(
 
 lipid_crosswalk_wide <- function(experiment, root = "data/metabolomics", cw = lipid_crosswalk_table(),
                                  columns = LIPID_LEGACY_COLUMNS[[experiment]]) {
-  d <- file.path(dirname(dirname(root)), "../misc/data/metabolomics", experiment)
+  d <- file.path(dirname(dirname(root)), "data/metabolomics", experiment)
   lip <- utils::read.csv(file.path(root, paste0(experiment, "_merged.csv")), check.names = FALSE,
     stringsAsFactors = FALSE)
   smp <- utils::read.csv(file.path(d, paste0(experiment, "_samples.csv")), check.names = FALSE,

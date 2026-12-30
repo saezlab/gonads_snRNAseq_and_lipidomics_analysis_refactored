@@ -487,7 +487,7 @@ section above.
 | Published `E-MTAB-17079.sdrf.txt` cross-check for the April blocks | `--april-sdrf` (optional) |
 | `<input>/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb334.tsv`, `…_csb335.tsv` and `…_csb336.tsv` | `--csb334`, `--csb335` and `--csb336` |
 | `data/proteomics/cyp2c38ko_liver_proteomics.csv` | `--ko-proteome` |
-| `../misc/data/metabolomics/sorted_hepatocytes_exp1_20261106/raw` (tracked) | `--sorted-lipids` also accepts the original tar or its negative-ion `RawData_curated_raw.txt` |
+| `data/metabolomics/sorted_hepatocytes_exp1_20261106/raw` (tracked) | `--sorted-lipids` also accepts the original tar or its negative-ion `RawData_curated_raw.txt` |
 | Released Workflow 03 `lipidomic/ttop_full_list.RData` | `--fcg-lipids` |
 | `data/RNA/fcg_pseudobulks.rds` and `data/RNA/gdx_pseudobulks.rds` | `--fcg` and `--gdx` |
 | `data/RNA/zonation/current/Zonation_Genes.csv` | `--markers` |
@@ -1052,7 +1052,7 @@ exports Table S3a from its own source files.
 the FCG lipid matrix and roster, and the lipid exports of four replication
 cohorts (`b6_38wk_liver_csb343`, `cf453_liver_diet_20260617`,
 `cyp2c38ko_liver_20260609`, `gdx_hormone_csb177`) through
-`../misc/data/metabolomics/lipid_crosswalk.csv`.
+`data/metabolomics/lipid_crosswalk.csv`.
 
 ```bash
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=subclass \

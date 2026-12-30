@@ -31,7 +31,7 @@ rows <- match(changed$lipid, lipids$canonical_lipid)
 stopifnot("A changed lipid is not one row of the deduplicated intake" =
   !anyNA(rows) && !any(duplicated(lipids$canonical_lipid[lipids$canonical_lipid %in% changed$lipid])),
   identical(lipids$ion_mode[rows], changed$ion_mode))
-samples <- read.csv("../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv", stringsAsFactors = FALSE)
+samples <- read.csv("data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv", stringsAsFactors = FALSE)
 samples <- samples[samples$treatment %in% c("VO", "SM"), c("sample_id", "treatment", "replicate_block")]
 stopifnot(all(samples$sample_id %in% attr(lipids, "samples")), all(table(samples$treatment, samples$replicate_block) == 1L),
   nrow(samples) == 8L)

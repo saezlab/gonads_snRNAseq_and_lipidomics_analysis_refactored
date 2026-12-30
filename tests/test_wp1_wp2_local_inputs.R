@@ -23,7 +23,9 @@ for (i in which(rds)) {
       digest::digest(local_copy, file = TRUE, algo = "sha256") != manifest$destination_sha256[i])
     cat("Note: the local", manifest$destination_relative_to_repository[i], "is a later build, not the frozen import.\n")
 }
-files <- manifest[!rds, ]
+# The two wide liver exports are not distributed either; they are compared where the source archive is at hand.
+absent <- grepl("^[.][.]/", manifest$destination_relative_to_repository) & !file.exists(manifest$destination_relative_to_repository)
+files <- manifest[!rds & !absent, ]
 actual_paths <- analysis_resolve_recorded_path(files$destination_relative_to_repository, mustWork = TRUE)
 actual_sha <- vapply(actual_paths,
                      digest::digest, character(1L), file = TRUE, algo = "sha256")
@@ -31,7 +33,7 @@ stopifnot(identical(unname(actual_sha), files$destination_sha256),
           identical(as.numeric(file.info(actual_paths)$size),
                     as.numeric(files$bytes)))
 stopifnot(sum(manifest$bytes) == 30965755,
-          all(grepl("^(data/(RNA|metabolomics)/|docs/reference_figures/)",
+          all(grepl("^((../misc/)?data/(RNA|metabolomics)/|docs/reference_figures/)",
                     manifest$destination_relative_to_repository)))
-cat("Six WP1/WP2 repository inputs verified: four files by SHA256 and byte count, two RDS objects by",
+cat("WP1/WP2 repository inputs verified:", nrow(files), "files by SHA256 and byte count, two RDS objects by",
     paste(unique(verified$verification), collapse = " and "), "\n")

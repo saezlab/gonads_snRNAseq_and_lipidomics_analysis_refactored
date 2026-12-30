@@ -41,7 +41,7 @@ WP1, and unrelated working-tree changes. Write new results only to
   `miscellaneous/older_results/zonation_two_marker/networks/cormat_{testes_portal,testes_central,Ovaries_portal,ova_central}_{SIF,full_SIF}.csv`.
 - Original source matrices:
   `historical_fcg_zonation_csv`, `historical_fcg_zonation_metadata`,
-  `../misc/data/metabolomics/Lipid_data_file_JPC_cleaned.csv` and FCG group metadata.
+  `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` and FCG group metadata.
 
 Require 28 distinct CF453 mice, seven in each female/male x SD/WD group,
 56 zone profiles with exactly two different zones per mouse, and exact

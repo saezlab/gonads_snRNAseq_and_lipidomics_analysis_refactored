@@ -119,10 +119,10 @@ assay_ko_proteomics_panel <- function(path) {
   result
 }
 
-# The curated exports are tracked under ../misc/data/metabolomics/<experiment>/raw/<mode>/;
+# The curated exports are tracked under data/metabolomics/<experiment>/raw/<mode>/;
 # the original core-facility tar (one zip per ion mode) is still accepted.
-SORTED_DELIVERIES <- c(metabolites = "../misc/data/metabolomics/sorted_hepatocytes_metab_exp1_20261103/raw",
-  lipids = "../misc/data/metabolomics/sorted_hepatocytes_exp1_20261106/raw")
+SORTED_DELIVERIES <- c(metabolites = "data/metabolomics/sorted_hepatocytes_metab_exp1_20261103/raw",
+  lipids = "data/metabolomics/sorted_hepatocytes_exp1_20261106/raw")
 
 sorted_input_files <- function(paths) {
   unlist(lapply(paths, function(path) {
@@ -176,7 +176,7 @@ assay_sorted_lipid_panel <- function(path, reference) {
   # lipidome in the paper. The archive is still the source of the raw areas: Workflow 49 covers the
   # TIC normalisation alone, and this panel needs the raw areas.
   msp_require(input, "Alignment ID")
-  ledger <- utils::read.csv(file.path("../misc/data/metabolomics", SORTED_EXPERIMENT, paste0(SORTED_EXPERIMENT, "_feature_ledger.csv")),
+  ledger <- utils::read.csv(file.path("data/metabolomics", SORTED_EXPERIMENT, paste0(SORTED_EXPERIMENT, "_feature_ledger.csv")),
     stringsAsFactors = FALSE, colClasses = c(alignment_id = "character"))
   ledger <- ledger[ledger$ion_mode == "neg", ]
   at <- match(as.character(input[["Alignment ID"]]), ledger$alignment_id)
