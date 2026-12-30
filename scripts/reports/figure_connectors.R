@@ -302,8 +302,7 @@ connectors_3 <- function() {
 # box on its left and its underside. The Xenium box itself moved on the same day - James, answer 17: "move
 # Figure 5D right into the white space ... and loosen the Xenium box, which is too tight around its content
 # today" - so its left edge follows 5D's letter from 213.579 to 233.579 and its pad goes from 2 pt to 6 pt.
-# Its right edge and top are now the only places where it comes near the outer rule, and the notch keeps
-# them apart: the L has no ink at all out there, because its top arm stops at the notch.
+# Its top and right edges, padding included, are level with those of the L.
 #
 # The padding is 6 pt on the inner box and 7 pt on the outer. The outer box reaches 597.57 pt, past the
 # 590.64 pt that Figure 5's panel ink shares with the other main figures; Figure 1's frames already run to
@@ -311,8 +310,8 @@ connectors_3 <- function() {
 # 598.92 pt.
 FIG5_BOXES <- data.frame(
   box = c("xenium", "outer"),
-  left = c(233.579, 12.157), top = c(256.110, 256.110),
-  right = c(590.640, 590.572), bottom = c(443.738, 738.662),
+  left = c(233.579, 12.157), top = c(255.110, 256.110),
+  right = c(591.572, 590.572), bottom = c(443.738, 738.662),
   pad = c(6, 7), stringsAsFactors = FALSE)
 
 # What a heading is centred on, in points from the left of the panel's own page: the middle of the plot of 5D, and
@@ -391,7 +390,7 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
       isTRUE(all.equal(boxes$left[xenium] - notch_x, FIG5_NOTCH_CLEARANCE_PT, tolerance = .2)) &&
       isTRUE(all.equal(notch_y - boxes$bottom[xenium], FIG5_NOTCH_CLEARANCE_PT, tolerance = .2)),
     "The Xenium box of Figure 5 leaves the notch the L cuts for it" =
-      boxes$top[xenium] > boxes$top[outer] & boxes$right[xenium] < boxes$right[outer],
+      boxes$top[xenium] == boxes$top[outer] & boxes$right[xenium] == boxes$right[outer],
     "A box of Figure 5 clips the SPATIAL LIPIDOMICS heading" =
       all(fig5_point_in_ring(heading$x[1L] + c(0, heading_width), rep(heading$baseline[1L], 2L), ring_x, ring_y)) &&
       all(fig5_point_in_ring(heading$x[1L] + c(0, heading_width), rep(heading$baseline[1L] - .716 * 12, 2L),
