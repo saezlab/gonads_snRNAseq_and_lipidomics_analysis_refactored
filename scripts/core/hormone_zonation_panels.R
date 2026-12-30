@@ -310,7 +310,7 @@ hz_panels <- function(fig5, fig5v, prog, outdir) {
     theme(axis.text = element_text(size = FCG$annot_small, colour = "black"),
       axis.title = element_text(size = FCG$axis_text),
       axis.ticks.y = element_blank(), axis.line.y = element_blank(),
-      strip.text.y.left = element_text(size = FCG$annot_small, angle = 90),
+      strip.text.y.left = element_text(size = FCG$annot_small, angle = 0),
       strip.placement = "outside", strip.background = element_blank(),
       legend.position = "bottom", legend.key.size = unit(2.6, "mm"),
       legend.text = element_text(size = FCG$annot_small),

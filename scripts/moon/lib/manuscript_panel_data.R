@@ -327,14 +327,17 @@ moon_ms_display_edges <- function(replays, assert_display_set = TRUE, knockdown 
   # Enpp2 was not an arm, so its edges carry no readout.
   shown <- moon_ms_attach_knockdown(shown, knockdown)
 
-  # The source audit disputes the citation behind two prior edges. Since the fit now decides the
+  # The source audit disputes the citation behind four prior edges. Since the fit now decides the
   # panel, a disputed edge that the fit scores is drawn and marked, not removed: the panel would
   # otherwise claim a fitted network while quietly withholding part of it. The audit record and
-  # the reason travel with the panel in source_audit, and Cebpa below is drawn as disputed.
-  exclusions <- data.frame(source = gene(c("Cebpa", "Gata6")), target = gene(c("Pld1", "Mapk1")),
+  # the reason travel with the panel in source_audit, and Cebpa and Enpp2 are drawn as disputed.
+  exclusions <- data.frame(source = gene(c("Cebpa", "Gata6", "Enpp2", "Enpp2")),
+    target = c(gene(c("Pld1", "Mapk1")),
+      paste0("Metab__MeasuredLipid:", c("PA(16:1_18:2)", "PA(18:1_18:2)"), "_unknown")),
     action = "source_disputed", source_record = "docs/cosmos_factor1_ko_validation_targets.md",
     reason = c("The audited promoter study supports CEBPB in adipocytes.",
-      "The audited source shows ERK phosphorylation of GATA6."))
+      "The audited source shows ERK phosphorylation of GATA6.",
+      rep("Autotaxin makes lysophosphatidic acid from lysophosphatidylcholine, not PA from diacyl-PC.", 2)))
   exclusions$key <- keys(exclusions)
   exclusions$drawn_by_this_fit <- exclusions$key %in% shown$key
   shown$source_disputed <- shown$key %in% exclusions$key

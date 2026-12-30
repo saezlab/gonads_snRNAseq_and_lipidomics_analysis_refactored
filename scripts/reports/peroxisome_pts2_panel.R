@@ -169,7 +169,7 @@ pts2_panel <- function(rows) {
   rows$p_label <- msp_p_plotmath(rows$P.Value)
   colours <- c(both = "black", female = PTS2_FEMALE, male = PTS2_MALE)
   key <- paste(sprintf("<span style='color:%s'>%s</span>", c(PTS2_FEMALE, PTS2_MALE),
-    c("female", "male")), collapse = " \u00b7 ")
+    c("\u2640", "\u2642")), collapse = " \u00b7 ")
 
   ggplot2::ggplot(rows, ggplot2::aes(contrast, logFC, colour = sex)) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed", colour = "grey32",

@@ -166,6 +166,7 @@ msp_type_rules <- function(plot) {
 manuscript_panel_graphics <- function(plot, stem, width, height, bg = "white") {
   if (is.null(bg)) bg <- "white"
   plot <- msp_reference_lines_on_top(plot)
+  if (grepl("^FigureS", basename(stem))) plot <- structure(list(plot = plot), class = "msp_house_labels")
   devices <- list(pdf = manuscript_panel_pdf)
   if (basename(stem) %in% manuscript_svg_panels) devices$svg <- svglite::svglite
   files <- paste0(stem, ".", names(devices))
@@ -176,6 +177,60 @@ manuscript_panel_graphics <- function(plot, stem, width, height, bg = "white") {
   if ("svg" %in% names(devices)) manuscript_panel_merge_svg_labels(paste0(stem, ".svg"))
   invisible(files)
 }
+
+# House labels of the supplementary panels, set when the panel is drawn (30 December 2026): a hyphen before a digit becomes
+# U+2212; a label that is only a sex, with or without "Gonadal", a zone or a number of animals, takes the drawn sex
+# symbol; and a comparison of the sexes ("male - female", "male / female") takes the text symbols. Words that are
+# adjectives stay ("Male-biased", "Male gonadectomy"). A ggtext title is laid out word by word, so it is changed as a
+# string before the plot is built (msp_house_plot) and left alone afterwards.
+msp_house_text <- function(label) {
+  label <- gsub("(^|[ (=,\u00b1\n])-(?=[.]?[0-9])", "\\1\u2212", label, perl = TRUE)
+  label <- gsub("\\b[Mm]ale (\u2212|/|\u00b7|vs|versus|minus) female\\b", "\u2642 \\1 \u2640", label, perl = TRUE)
+  gsub("\\b[Ff]emale (\u2212|/|\u00b7|vs|versus|minus) male\\b", "\u2640 \\1 \u2642", label, perl = TRUE)
+}
+MSP_SEX_COLORS <- c(male = "#4173d8", female = "#e54141")   # GONADAL_COLORS, for scripts that do not load the themes
+MSP_SEX_LABEL <- "^([Gg]onadal )?([Ff]emales?|[Mm]ales?)((,? (PC|PP))|( ?\\([^)]*\\))|( \u2013 .*)|(\n[^\n]*))?$"
+
+msp_house_plot <- function(plot) {
+  if (inherits(plot, "patchwork")) plot$patches$plots <- lapply(plot$patches$plots, msp_house_plot)
+  if (inherits(plot, "ggplot")) for (name in names(plot$labels))
+    if (is.character(plot$labels[[name]])) plot$labels[[name]] <- msp_house_text(plot$labels[[name]])
+  plot
+}
+
+msp_house_grob <- function(grob) {
+  if (inherits(grob, c("richtext_grob", "textbox_grob"))) return(grob)
+  if (inherits(grob, "gtable")) grob$grobs <- lapply(grob$grobs, msp_house_grob)
+  if (length(grob$children)) grob$children[] <- lapply(grob$children, msp_house_grob)
+  if (!inherits(grob, "text") || !is.character(grob$label)) return(grob)
+  label <- grob$label; at <- grep(MSP_SEX_LABEL, label)
+  grob$label <- msp_house_text(label)
+  if (!length(at)) return(grob)
+  pick <- function(value, i, other) if (is.null(value)) other else value[[(i - 1L) %% length(value) + 1L]]
+  place <- function(value, i) if (length(value) == 1L) value else value[i]
+  just <- function(value, side) if (is.null(value)) grid::resolveHJust(grob$just, NULL) * (side == "h") +
+    grid::resolveVJust(grob$just, NULL) * (side == "v") else value
+  symbols <- lapply(at, function(i) {
+    size <- pick(grob$gp$fontsize, i, 8) * pick(grob$gp$cex, i, 1)
+    colour <- pick(grob$gp$col, i, "black"); rot <- pick(grob$rot, i, 0)
+    if (grepl("^([Ff]emales?|[Mm]ales?)$", label[i]) && pick(just(grob$hjust, "h"), i, .5) == .5) rot <- 0  # alone, it stands upright
+    lines <- lengths(regmatches(label[i], gregexpr("\n", label[i], fixed = TRUE)))
+    drop <- -pick(just(grob$vjust, "v"), i, .5) * (.716 + 1.26 * lines) * size; angle <- rot * pi / 180
+    text <- sub("[Ff]emales?", "\u2640", label[i]); text <- sub("[Mm]ales?", "\u2642", text)
+    msp_sex_text(text, place(grob$x, i) + grid::unit(-sin(angle) * drop, "bigpts"),
+      place(grob$y, i) + grid::unit(cos(angle) * drop, "bigpts"), size, colour,
+      hjust = pick(just(grob$hjust, "h"), i, .5), rot = rot, symbols = MSP_SEX_COLORS)
+  })
+  grob$label[at] <- ""
+  grid::grobTree(grob, do.call(grid::grobTree, symbols), vp = grob$vp)
+}
+
+registerS3method("grid.draw", "msp_house_labels", function(x, recording = TRUE) {
+  x$plot <- msp_house_plot(x$plot)
+  grob <- if (inherits(x$plot, "patchwork")) patchwork::patchworkGrob(x$plot) else
+    if (inherits(x$plot, "ggplot")) ggplot2::ggplotGrob(x$plot) else x$plot
+  grid::grid.draw(msp_house_grob(grob), recording = recording)
+}, envir = asNamespace("grid"))
 
 msp_theme <- function(size = 8) {
   ggplot2::theme_classic(base_size = size, base_family = manuscript_panel_font) +

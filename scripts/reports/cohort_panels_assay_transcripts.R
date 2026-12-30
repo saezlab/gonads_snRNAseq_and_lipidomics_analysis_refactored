@@ -67,14 +67,14 @@ assay_april_markers <- function(input, zone_markers = NULL) {
     candidates <- c("Alb", "Apoa1", "Ttr", "Cps1", "Ass1", "Asl", "Arg1", "Hnf4a", "Pck1",
       "G6pc", "Glul", "Cyp2e1", "Cyp2f2", "Cyp7a1", "Cyp1a2", "Cyp27a1", "Hal", "Sds", "Gls2",
       "Pigr", "Lect2", "Igf1")
-    conditions <- c(neg2 = "Ctrl", cyp2d9 = "Cyp2d9 KD", cyp2c38 = "Cyp2c38 KD")
+    conditions <- c(neg2 = "siCtrl", cyp2d9 = "siCyp2d9", cyp2c38 = "siCyp2c38")
     legend <- expression(log[10] * "(mean count + 1)")
   } else {
     msp_require(zone_markers, c("Gene name", "Zonation status"))
     zone <- zone_markers[["Zonation status"]]
     marker <- zone_markers[["Gene name"]]
     candidates <- unique(c(marker[zone == "Pericentral"], marker[zone == "Periportal"]))
-    conditions <- c(neg2 = "Ctrl", mtmr11 = "Mtmr11 KD")
+    conditions <- c(neg2 = "siCtrl", mtmr11 = "siMtmr11")
     legend <- expression(log[10] * "(mean CPM + 1)")
   }
   genes <- intersect(candidates, rownames(input$counts))
