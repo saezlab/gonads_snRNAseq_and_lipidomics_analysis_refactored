@@ -9,6 +9,26 @@
 suppressPackageStartupMessages(source("scripts/core/beyene_plasma_lipidomics.R", local = TRUE))
 source("scripts/core/lipid_classes.R", local = TRUE)  # lipid_class_min_species
 
+# A two-line column heading of Figure 1J, centred over its facet: "**Bold** rest" above, msp_sex_text() below.
+plasma_column_heading <- function(label, facet, size) {
+  lines <- strsplit(label, "\n", fixed = TRUE)[[1L]]
+  bold <- sub("^\\*\\*(.+)\\*\\*.*$", "\\1", lines[1L]); rest <- sub("^\\*\\*.+\\*\\*", "", lines[1L])
+  rest <- trimws(rest)
+  y <- grid::unit(1, "npc") + grid::unit(4 + 1.25 * size, "bigpts")
+  word <- function(text, x, face) grid::textGrob(text, x, y, hjust = 0, vjust = 0,
+    gp = grid::gpar(fontsize = size, fontfamily = manuscript_panel_font, fontface = face))
+  # Widths are taken from the drawn words, bold as bold; .278 em is Arial's space.
+  origin <- grid::unit(0, "npc")
+  bold_width <- grid::grobWidth(word(bold, origin, "bold"))
+  rest_width <- grid::grobWidth(word(rest, origin, "plain"))
+  space <- grid::unit(if (nzchar(rest)) .278 * size else 0, "bigpts")
+  left <- grid::unit(.5, "npc") - .5 * (bold_width + space + rest_width)
+  layer <- ggplot2::annotation_custom(grid::grobTree(word(bold, left, "bold"), word(rest, left + bold_width + space, "plain"),
+    msp_sex_text(lines[2L], grid::unit(.5, "npc"), grid::unit(1, "npc") + grid::unit(4, "bigpts"), size)))
+  layer$data <- facet
+  layer
+}
+
 plasma_scatter_data <- function(matched, contrast, supplementary = FALSE) {
   points <- data.frame(lipid = matched$lipid, fcg_log2FC = matched$fcg_log2FC,
     human_log2FC = matched[[paste0("human_", contrast, "_log2")]],
@@ -188,15 +208,11 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # after / before, because the value plotted is log2(post / pre) and the two columns beside it
   # are ratios; writing "before / after" would invert what the points mean.
   #
-  # ROTATED, 28 December 2026 (James, for the matching request on Figure 7L: "rotate column labels
-  # 90 degrees to the left"). Turned a quarter turn to the left the titles read bottom to top, and
-  # the strip's depth is then the length of the LONGEST LINE rather than the number of lines. The
-  # menopause title's second line, "after / before menopause", is 88 pt long and would have taken
-  # 88 pt out of a 208 pt page on its own, so it is broken into three short lines instead: every
-  # title now has a longest line of about 13 characters and the strip costs about 55 pt, which the
-  # row pitch below is re-measured against.
-  contrasts <- c(fcg_log2FC = "Mouse liver\n\u2642 / \u2640", human_sex_log2 = "Human plasma\n\u2642 / \u2640",
-    human_meno_log2 = "Human females\nafter / before\nmenopause")
+  # HORIZONTAL AGAIN, 30 December 2026 (James: "1J: go back to horizontal, two line titles, with Mouse (first
+  # column), Human (second one), Menopause (third one) bolded"). The third column is the women of the human
+  # study, which the legend says. ** marks the bold word, as in msp_axis_title().
+  contrasts <- c(fcg_log2FC = "**Mouse** liver\n\u2642 / \u2640", human_sex_log2 = "**Human** plasma\n\u2642 / \u2640",
+    human_meno_log2 = "**Menopause**\nafter / before")
   # Rows run from the most female-biased class in mouse liver (top) to the most male-biased (bottom). A
   # discrete y axis fills from the bottom, hence decreasing = TRUE.
   #
@@ -466,22 +482,13 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     ticks[[column]]$labels
   }
 
-  # Spread. The fourteen class rows print 8.05 pt apart on the 208 pt page and a size 1.1 point is
+  # Spread. The fourteen class rows print 10.53 pt apart on the 208 pt page and a size 1.1 point is
   # drawn 3.36 pt across, both measured on the rendered panel. A tint band is exactly one row deep,
   # so the jitter has to keep every point inside its own row.
   #
-  # RE-MEASURED 28 December 2026, when the column titles were turned a quarter turn to the left.
-  # Rotated, the strip is as deep as the longest LINE of a title rather than as deep as two lines of
-  # type: it went from 18.4 pt to 55.1 pt, and the fourteen rows lost that height between them -
-  # the pitch was 10.77 pt and is now 8.05 (measured as the depth of the three-row Cer/HexCer/SM
-  # tint band, 24.12 pt, and of the four-row LPE/PE/PI/TG band, 32.40 pt). A quarter of a row no
-  # longer fits: 2 x .25 x 8.05 + 3.36 + 1.5 = 8.89 pt against an 8.05 pt row. The jitter therefore
-  # drops to .18 of a row, which puts the points of a class in 6.26 pt of the 8.05 and keeps the
-  # point of clear paper above and below that the band needs. The dense classes - PC with 59
-  # species, PE with 47 - overlap more than they did; that is the cost of the rotation, not a
-  # separate choice, and it is the reason to look at the panel before keeping it.
-  jitter_rows <- .18
-  row_pitch_pt <- 8.05
+  # Re-measured 30 December 2026 with the titles horizontal: the rows are 10.53 pt apart.
+  jitter_rows <- .25
+  row_pitch_pt <- 10.53
   point_pt <- 3.36
   stopifnot("Figure 1J's jittered points reach outside their own class row" =
     2 * jitter_rows * row_pitch_pt + point_pt + 1.5 < row_pitch_pt)
@@ -492,14 +499,12 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     # Every species is drawn at the same opacity; the shading alone marks the classes that track.
     ggplot2::geom_point(ggplot2::aes(colour = direction), alpha = .85, size = 1.1, stroke = 0,
       position = ggplot2::position_jitter(height = jitter_rows, width = 0, seed = 1)) +
-    # The strips of the two sex columns stay empty: their headings are drawn with the paper's sex symbols,
-    # turned with the words, on the lines the third heading is set on.
+    # The strips stay empty and hold the height of two lines: the headings are drawn over them, centred on
+    # their columns, with the bold word in line 1 and the paper's sex symbols in line 2.
     ggplot2::facet_grid(~contrast, scales = "free_x", labeller = ggplot2::as_labeller(
-      replace(contrasts, names(contrasts)[1:2], " "))) +
-    lapply(names(contrasts)[1:2], function(k)
-      msp_sex_heading(contrasts[[k]], data.frame(contrast = factor(k, levels = names(contrasts))),
-        grid::unit(.5, "npc") + grid::unit((7.5 * 1.2 * 1.05 + .716 * 7.5) / 2, "bigpts"),
-        grid::unit(1, "npc") + grid::unit(3.6, "bigpts"), 7.5, hjust = 0, rot = 90)) +
+      stats::setNames(rep(" \n ", 3L), names(contrasts)))) +
+    lapply(names(contrasts), function(k) plasma_column_heading(contrasts[[k]],
+      data.frame(contrast = factor(k, levels = names(contrasts))), 7.5)) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = column_breaks, labels = column_labels) +
     ggplot2::scale_y_discrete(labels = row_label) + ggplot2::coord_cartesian(clip = "off") +
@@ -510,14 +515,9 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     ggplot2::labs(x = msp_axis_title("Species", "log2 ratio"), y = NULL) + msp_theme(9) +
     # The menopause column is the widest so that its title stands clear of the middle one while
     # staying centred over its own axis.
-    #
-    # The column titles are turned a quarter turn to the LEFT, so each reads bottom to top, and
-    # hjust = 0 sets them from the foot of the strip upward: the start of each title sits against
-    # the top of its own column rather than floating in the middle of a strip sized by the longest
-    # of the three. vjust = .5 keeps each centred over its own axis.
     ggplot2::theme(axis.text = ggplot2::element_text(size = 7), axis.text.y = ggtext::element_markdown(size = 7),
       strip.background = ggplot2::element_blank(), strip.clip = "off",
-      strip.text = ggplot2::element_text(size = 7.5, lineheight = .95, angle = 90, hjust = 0, vjust = .5),
+      strip.text = ggplot2::element_text(size = 7.5, lineheight = 1.1),
       panel.widths = grid::unit(column_ratio, "null"), panel.spacing.x = grid::unit(1.4, "mm"),
       plot.margin = ggplot2::margin(2, 2, 2, 1, "mm"))
   msp_panel(plot, list(species = species, class_means = means, class_tests = class_tests),
