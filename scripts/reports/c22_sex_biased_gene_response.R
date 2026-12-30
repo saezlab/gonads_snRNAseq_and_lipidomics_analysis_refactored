@@ -46,7 +46,7 @@
 #   results/current/03_.../supplementary_tables/TableS21_csb335_...csv   CSB335 limma vs vehicle
 #   results/current/02_.../pseudobulk/ttop_full_long.csv                 FCG hepatocyte sex effect
 #   ../misc/data/fcg_sci/fcg_pseudobulks.rds                             43 FCG mice, per mouse
-#   ../misc/data/figure_source_data/salmon.merged...csb335.tsv           CSB335 counts, 28 wells
+#   data/RNA/primary_hepatocytes/salmon/salmon.merged...csb335.tsv        CSB335 counts, 28 wells
 #   ../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv
 #
 # Run:
@@ -69,7 +69,7 @@ C22K_RNA <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitr
   "supplementary_tables/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv")
 C22K_FCG <- file.path("results/current/02_gonadal_sex_and_hepatocyte_gene_expression",
   "pseudobulk/ttop_full_long.csv")
-C22K_COUNTS <- "../misc/data/figure_source_data/salmon.merged.gene_counts_length_scaled_csb335.tsv"
+C22K_COUNTS <- "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv"
 C22K_SAMPLES <- "../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv"
 C22K_PSEUDOBULK <- "../misc/data/fcg_sci/fcg_pseudobulks.rds"
 
