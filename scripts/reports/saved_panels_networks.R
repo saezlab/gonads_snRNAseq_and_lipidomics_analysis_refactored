@@ -740,7 +740,7 @@ msp_lipid_validation <- function(panel, io, paths) {
     limits <- c(-.75, .75, -19, 17)
     ticks <- list(x = c(-.7, 0, .7), y = c(-15, 0, 15))
     labels <- c("BMP(22:6_22:6)", "PC(18:0_18:1)", "PI(18:0_18:1)", "PI(36:1)", "PS(18:0_18:1)")
-    y_axis <- c("in vitro", "knockdown effect (t-statistic)")
+    y_axis <- c("in vitro knockdown effect", "(t-statistic, siMtmr11 \u2212 siCtrl)")
     # The three PI/PS points sit together at the lower cap, so their labels are spread down the left and
     # right margins instead of stacking on top of one another as they did in the revised draft.
     placement <- data.frame(lipid = labels, label_x = c(-.70, .74, -.18, .74, -.18), label_y = c(15.5, -13.3, -18.4, -16.2, -16.6),

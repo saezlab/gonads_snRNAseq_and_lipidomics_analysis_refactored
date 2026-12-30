@@ -236,7 +236,8 @@ ovary-bearing mice (`portalova_vs_centralova`) against the same inside testis-be
 (`portaltestes_vs_centraltestes`), both read from `fcg05/t_table_zonation.csv`. An enzyme is coloured,
 in the four sex-and-zone classes of Figure 6A-B, when |t| > 4.4 in exactly one gonadal sex and the
 sex x zone interaction |t| > 4.4. Figure 6A also asks for |t| < 1 in the other sex, which is not
-applied here. Every point is one size and the grey ones are drawn first. Nothing is refitted.
+applied here. Every point is one size and the grey ones are drawn first. The five coloured enzymes with
+the largest interaction |t| are named, with one enzyme of each class and *Cers6*. Nothing is refitted.
 
 The tables are read at run time, and the page size is read from the `Fig6G` row of
 `results/figure_panels/main_figure_layout.csv`.

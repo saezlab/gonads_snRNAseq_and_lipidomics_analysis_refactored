@@ -82,6 +82,9 @@ EPZ_LEAD_COLOUR <- MSP_LEAD_ENZYME_GREY
 # One marker size for every enzyme, in ggplot's point units: the ground, the four classes and the lead
 # enzyme. Order of drawing, not size, keeps the coloured points on top.
 EPZ_POINT_PT <- 1.35
+# How many coloured enzymes are named for the size of their sex-by-zone interaction |t| (James, 29 December
+# 2026: "label a couple more points in G"): the five largest, which hold two of the class exemplars.
+EPZ_NAMED_INTERACTIONS <- 5L
 
 epz_check_palette <- function() {
   src <- paste(readLines(EPZ_SOURCE_CLASSES, warn = FALSE), collapse = "\n")
@@ -175,13 +178,15 @@ epz_data <- function() {
 # One name per colour group, chosen by the panel's own question rather than by hand: the enzyme of
 # that group whose zonation differs most between the two gonadal sexes, |x - y|, which is the
 # distance from the identity line up to a constant factor. A class that holds no enzyme has no exemplar.
-# The lead enzyme is named on top of them.
+# The enzymes with the largest interaction |t|, EPZ_NAMED_INTERACTIONS of them, and the lead enzyme are named on top.
 epz_named_genes <- function(d) {
   exemplar <- vapply(intersect(names(EPZ_CLASS_COLS), d$class), function(class) {
     group <- d[which(d$class == class), ]
     group$gene[which.max(abs(group$x - group$y))]
   }, "")
-  c(unname(exemplar), EPZ_LEAD)
+  coloured <- d[!is.na(d$class), ]
+  strongest <- utils::head(coloured$gene[order(-abs(coloured$interaction_t))], EPZ_NAMED_INTERACTIONS)
+  unique(c(unname(exemplar), strongest, EPZ_LEAD))
 }
 
 epz_panel <- function(d, square) {
@@ -220,19 +225,19 @@ epz_panel <- function(d, square) {
     "Figure 6G's lead enzyme no longer stands out against the panel's grey ground" =
       sum(grDevices::col2rgb(EPZ_LEAD_COLOUR)) < sum(grDevices::col2rgb("#CECECE")) - 300)
   # The names, placed in the empty ground away from their points and joined by a long leader, as
-  # the first submission places names: one enzyme for each colour group that holds any, by the rule in
-  # epz_named_genes(), and the enzyme Figure 3 follows. Which genes those are is derived from the
+  # the first submission places names: one enzyme for each colour group that holds any and the five
+  # largest interactions, by the rules in epz_named_genes(), and the enzyme Figure 3 follows. Which genes those are is derived from the
   # tables; only where their names sit on the page is written here, so a change in the data fails
   # the assertion below instead of printing a name beside the wrong point. Each anchor is chosen so
   # that the leader runs out of the cloud into open ground, which is what tells the reader which
   # point of a cluster the name belongs to.
-  named <- data.frame(gene = c("Abca3", "Elovl3", "Serinc5", "Cers6"),
-    label_x = c(9, 4, -5.5, 1), label_y = c(-2.5, -11, 7.8, 13),
-    hjust = c(1, 0, 1, 1), stringsAsFactors = FALSE)
+  named <- data.frame(gene = c("Abca3", "Elovl3", "Serinc5", "Cers6", "Acer2", "Apoa2", "Apoc1"),
+    label_x = c(9, 4, -5.5, 1, 6.5, .5, -1), label_y = c(-2.5, -11, 7.8, 13, -6.5, -12.6, -14.5),
+    hjust = c(1, 0, 1, 1, 0, 0, 0), stringsAsFactors = FALSE)
   named$selected <- named$gene %in% d$gene[d$selected]
   place <- merge(named, d[c("gene", "plot_x", "plot_y", "category")], by = "gene")
   stopifnot("A name this page places is not an enzyme of the panel" = nrow(place) == nrow(named),
-    "The enzymes this page names are no longer the group exemplars and the lead enzyme" =
+    "The enzymes this page names are no longer the group exemplars, the largest interactions and the lead enzyme" =
       setequal(named$gene, epz_named_genes(d)),
     "Figure 6 selects an enzyme this page leaves unnamed; place its name" =
       all(d$gene[d$selected] %in% named$gene[named$selected]))
@@ -258,9 +263,15 @@ epz_panel <- function(d, square) {
     min(sqrt((others$plot_x - lead_x[i] - along * dx)^2 +
       (others$plot_y - place$label_y[i] - along * dy)^2))
   }, numeric(1L))
+  # Apoa2, Apoc1 and Acer3 lie within half a unit of one another. There the leader has to come no closer to a
+  # neighbour than its own point does, so that it still ends at the enzyme it names.
+  neighbour <- vapply(seq_len(nrow(place)), function(i) {
+    others <- d[d$gene != place$gene[i], ]
+    min(sqrt((others$plot_x - place$plot_x[i])^2 + (others$plot_y - place$plot_y[i])^2))
+  }, numeric(1L))
   length_units <- sqrt((place$plot_x - lead_x)^2 + (place$plot_y - place$label_y)^2)
   stopifnot("A gene name of Figure 6G sits on an enzyme" = all(clear),
-    "A leader of Figure 6G passes over an enzyme that is not its own" = all(leader > .5),
+    "A leader of Figure 6G passes over an enzyme that is not its own" = all(leader >= pmin(.5, neighbour) - 1e-9),
     "A leader of Figure 6G is too short to say which enzyme its name belongs to" =
       all(length_units > 3),
     "A gene name of Figure 6G runs off the frame" =

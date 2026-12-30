@@ -811,7 +811,8 @@ for out of the plot and the row keeps one bottom edge. Two stretches of the axis
 are tinted rather than one: Cers6 (female, red) over C16 and Elovl1 (male, blue)
 over C24-C26, each in the gonadal colour of that enzyme's own measured sex bias,
 with the gene named on its band in the same colour. Since 29 December 2026 the page is
-193 x 199 pt and the two curves are keyed on the page by their zone names. A star stands
+193 x 199 pt and the two curves are keyed on the page by their zone names; since 30 December
+the heading is 8 pt. A star stands
 over each chain length that is significant in both zones. C14 is not drawn: a chain length
 needs three species, and C14 has one, Cer(18:1;O2/14:0), measured in all 20 fractions.
 

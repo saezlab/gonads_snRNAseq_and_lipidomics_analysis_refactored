@@ -87,8 +87,12 @@ EZS_SOURCE_6G <- "scripts/reports/enzyme_panel_zonation.R"
 # results/figure_panels/main_figure_layout.csv. It is REDRAWN at 170 pt, never scaled: the type, the
 # ticks and the points keep their own sizes and the four columns are simply laid across more paper.
 EZS_PAGE_PT <- c(width = 157, height = 199)
-# From the axis down to the top of the sex names, in points.
-EZS_NAME_DROP_PT <- 13
+# From the axis down to the middle of the sex symbols, in points, and their size, as in Figure 5J.
+EZS_SYMBOL_DROP_PT <- 16
+EZS_SYMBOL_SIZE <- .72
+# The x axis is drawn as two geom segments, one per sex. Theme axes are printed at 0.2 pt whatever their linewidth, a
+# geom at its own, so this is 0.2 pt in ggplot's units and the two axes are one weight.
+EZS_AXIS_LINEWIDTH <- .2 / (ggplot2::.pt * 72 / 96)
 EZS_COLUMNS <- data.frame(
   key = c("F PC", "F PP", "M PC", "M PP"), sex = c("female", "female", "male", "male"),
   zone = c("pericentral", "periportal", "pericentral", "periportal"),
@@ -96,7 +100,7 @@ EZS_COLUMNS <- data.frame(
   # Column centres one unit apart and .6 from the ends of their block, as in a facet of Figure 7I; the blocks are
   # .2 apart, which at this page width is the 1.5 mm between the facets there.
   x = c(1, 2, 3.4, 4.4), stringsAsFactors = FALSE)
-EZS_BLOCKS <- data.frame(sex = c("female", "male"), name = c("Female", "Male"), from = c(.4, 2.8), to = c(2.6, 5))
+EZS_BLOCKS <- data.frame(sex = c("female", "male"), from = c(.4, 2.8), to = c(2.6, 5))
 
 ezs_panel <- function(result, gene = "Cers6") {
   d <- result$enzyme_zone_by_sex_expression
@@ -137,10 +141,15 @@ ezs_panel <- function(result, gene = "Cers6") {
   fills <- stats::setNames(columns$colour, columns$key)
   limits <- c(bottom - .05 * span, top + .40 * span)
   sexes <- unname(get_color_palette("gonadal")[c("Ovaries", "Testes")])
-  names_below <- lapply(seq_len(nrow(EZS_BLOCKS)), function(i) ggplot2::annotation_custom(
-    grid::textGrob(EZS_BLOCKS$name[i], y = grid::unit(-EZS_NAME_DROP_PT, "pt"), vjust = 1,
-      gp = grid::gpar(col = sexes[i], fontfamily = manuscript_panel_font, fontface = "bold", fontsize = 8)),
-    xmin = EZS_BLOCKS$from[i], xmax = EZS_BLOCKS$to[i], ymin = -Inf, ymax = Inf))
+  # The sex of each block, as the paper's drawn symbol. The offsets centre the whole symbol, not its ring.
+  names_below <- lapply(seq_len(nrow(EZS_BLOCKS)), function(i) {
+    female <- EZS_BLOCKS$sex[i] == "female"
+    middle <- (mean(c(EZS_BLOCKS$from[i], EZS_BLOCKS$to[i])) - EZS_BLOCKS$from[1L]) / (EZS_BLOCKS$to[2L] - EZS_BLOCKS$from[1L])
+    msp_sex_symbol(EZS_BLOCKS$sex[i],
+      grid::unit(middle, "npc") - grid::unit(if (female) 0 else .5 * EZS_SYMBOL_SIZE, "mm"),
+      grid::unit(-EZS_SYMBOL_DROP_PT, "bigpts") + grid::unit((if (female) .95 else -.5) * EZS_SYMBOL_SIZE, "mm"),
+      sexes[i], size = EZS_SYMBOL_SIZE)
+  })
   ggplot2::ggplot(points, ggplot2::aes(x, value)) +
     ggplot2::geom_boxplot(ggplot2::aes(fill = key, group = key), width = .55, outlier.shape = NA,
       linewidth = .2, median.linewidth = .2) +
@@ -150,7 +159,7 @@ ezs_panel <- function(result, gene = "Cers6") {
       ggplot2::aes(x, y, label = label), inherit.aes = FALSE, family = manuscript_panel_font,
       size = 7, size.unit = "pt", vjust = -.35) +
     ggplot2::geom_segment(data = EZS_BLOCKS, ggplot2::aes(x = from, xend = to), y = limits[1], yend = limits[1],
-      inherit.aes = FALSE, linewidth = .25, lineend = "butt") +
+      inherit.aes = FALSE, linewidth = EZS_AXIS_LINEWIDTH, lineend = "butt") +
     names_below +
     ggplot2::scale_fill_manual(values = fills, guide = "none") +
     ggplot2::scale_x_continuous(breaks = columns$x, labels = c(pericentral = "PC", periportal = "PP")[columns$zone],
@@ -160,7 +169,7 @@ ezs_panel <- function(result, gene = "Cers6") {
     ggplot2::labs(x = NULL, y = sprintf("***%s*** expression<br>(scaled, SD)", gene)) +
     msp_theme() + msp_markdown_titles("y") +
     ggplot2::theme(axis.line.x = ggplot2::element_blank(),
-      # Room under the zone labels for the two sex names.
+      # Room under the zone labels for the two sex symbols.
       plot.margin = ggplot2::margin(t = 2, r = 2, b = 5.5, l = 2, unit = "mm"))
 }
 

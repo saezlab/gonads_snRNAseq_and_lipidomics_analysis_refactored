@@ -73,8 +73,7 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     # and is drawn by itself as cyp2d9_knockdown_efficiency.
     if ("4D" %in% panels) result$panels[["4D"]] <- assay_knockdown_flat(assay_april_efficiency(counts, "Cyp2c38"))
     if ("cyp2d9_knockdown_efficiency" %in% panels) result$panels[["cyp2d9_knockdown_efficiency"]] <- assay_april_efficiency(counts, "Cyp2d9")
-    if ("6E" %in% panels) result$panels[["6E"]] <- assay_april_efficiency(counts, "Mtmr11",
-      width_mm = msp_page_mm(ASSAY_FIG6E_WIDTH_PT), height_mm = msp_page_mm(ASSAY_FIG6E_HEIGHT_PT))
+    if ("6E" %in% panels) result$panels[["6E"]] <- assay_mtmr11_efficiency(counts)
     if ("S9B" %in% panels) result$panels[["S9B"]] <- assay_april_markers(counts)
     if ("S17C" %in% panels) result$panels[["S17C"]] <- assay_april_markers(counts, cohort_csv(paths[["markers"]]))
     if ("S10A" %in% panels) april_response <- counts

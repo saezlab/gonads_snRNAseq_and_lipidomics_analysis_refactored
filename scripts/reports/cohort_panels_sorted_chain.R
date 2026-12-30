@@ -206,11 +206,12 @@ SORTED_CHAIN_ENZYMES$tint <- vapply(SORTED_CHAIN_ENZYMES$colour, sorted_chain_ti
 # title", and msp_theme()'s axis titles are 8 pt. It was 12 pt, the size Figure 5's XENIUM and SPATIAL
 # LIPIDOMICS headings are set at, and the rule that assay headings are ONE size across the paper was
 # dropped to answer him rather than carried to Figure 5: ANSWERED 28 December 2026, "6I alone at 10 pt",
-# so Figure 5's two headings stay at 12. At 10 pt the string is narrower than the 162.72 pt it measured
+# so Figure 5's two headings stay at 12. 8 pt since 30 December 2026 (James: "make I bold heading at top
+# smaller"), the size of the axis titles and of Figure 4's headings; the plot below keeps its place. At 10 pt the string is narrower than the 162.72 pt it measured
 # at 12, so it still fits this page on one line; the width is measured on the device below rather than
 # trusted, so a longer heading fails the build instead of running off the page.
 SORTED_CHAIN_HEADING <- "Spatially sorted hepatocytes"
-SORTED_CHAIN_HEADING_PT <- 10
+SORTED_CHAIN_HEADING_PT <- 8
 SORTED_CHAIN_HEADING_BASELINE_PT <- 10.51
 SORTED_CHAIN_HEADING_STRIP_PT <- 15
 # The height both enzyme names stand at, on their tints and clear of every star, in units of the y axis.
@@ -351,10 +352,12 @@ sorted_chain_base_plot <- function(d, bands, context, range) {
     ggplot2::scale_x_continuous(limits = c(15, 27), breaks = seq(16, 26, 2), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(limits = range, breaks = c(-2, 0, 2), labels = scales::label_number(style_negative = "minus"),
       expand = c(0, 0)) +
-    ggplot2::labs(x = "N-acyl chain length (carbons)", y = "Male \u2212 female (log2 relative abundance)") +
+    ggplot2::labs(x = "N-acyl chain length (carbons)", y = sprintf(paste0("<b style='color:%s;font-size:9.5pt'>\u2642</b> \u2212 ",
+      "<b style='color:%s;font-size:9.5pt'>\u2640</b> (log2 relative abundance)"),
+      GONADAL_COLORS[["Testes"]], GONADAL_COLORS[["Ovaries"]])) +
     # The row's own type size: 6G and 6H set msp_theme() too, which is 8 pt titles and 6.4 pt ticks.
     # At 7 pt this panel's ticks fell to 5.6 pt, under the first submission's 6-6.4 pt band.
-    msp_theme()
+    msp_theme() + msp_markdown_titles("y")
 }
 
 sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
@@ -497,7 +500,7 @@ sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
   stopifnot(
     "Figure 6I's heading is not centred over its x axis" =
       abs(mean(edges) - (region[1L] + rect$left + rect$width / 2)) < .05,
-    "Figure 6I's heading runs off its page; set it over two lines rather than below its 10 pt" =
+    "Figure 6I's heading runs off its page; set it over two lines rather than below its 8 pt" =
       edges[1L] > 0 && edges[2L] < page[["width"]],
     # The page must not change height: 6G, 6H and this panel share one top and one bottom edge in the
     # row, so the heading is paid for out of the PLOT and never out of the page.

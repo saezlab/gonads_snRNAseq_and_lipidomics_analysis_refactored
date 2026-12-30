@@ -25,8 +25,10 @@ ASSAY_FIG6E_WIDTH_PT <- 109
 # 416.21 pt and E's page ran to 375.99, so E can grow 40.2 pt before it reaches that edge; at 155 pt it ends at
 # 411.99, which leaves the row's bottom edge and the G/H/I row below it exactly where they were. The panel grows
 # DOWNWARD, so its letter stays on the row's common baseline.
-# 202 pt since 29 December 2026: Figure 6's three rows are one height, and D, E and F share one top and foot.
-ASSAY_FIG6E_HEIGHT_PT <- 202
+# 202 pt from 29 December 2026, when Figure 6's three rows were set to one height. 183 pt since 30 December 2026
+# (James: "make 6E shorter and with x axis aligned with that of F"): the panel keeps the row's top and its x axis,
+# 18.01 pt above its foot, stands level with the x axis of 6F.
+ASSAY_FIG6E_HEIGHT_PT <- 183
 
 assay_april_efficiency <- function(input, genes, width_mm = NULL, height_mm = NULL) {
   stopifnot(all(genes %in% rownames(input$counts)))
@@ -47,6 +49,14 @@ assay_april_efficiency <- function(input, genes, width_mm = NULL, height_mm = NU
   assay_scaled_box(points, tests, colours[genes], if (single) "expression\n(max-normalised)" else "Gene expression\n(max-normalised)",
     if (!is.null(width_mm)) width_mm else if (single) 30 else 44,
     if (!is.null(height_mm)) height_mm else 42, italic = TRUE, fold_gene = single)
+}
+
+# Figure 6E: the Mtmr11 transcript, its two groups named by their siRNA.
+assay_mtmr11_efficiency <- function(input) {
+  panel <- assay_april_efficiency(input, "Mtmr11", width_mm = msp_page_mm(ASSAY_FIG6E_WIDTH_PT),
+    height_mm = msp_page_mm(ASSAY_FIG6E_HEIGHT_PT))
+  panel$plot <- panel$plot + ggplot2::scale_x_discrete(labels = c(Ctrl = "siCtrl", KD = "siMtmr11"))
+  panel
 }
 
 assay_april_markers <- function(input, zone_markers = NULL) {
