@@ -301,22 +301,23 @@ Rscript scripts/reports/render_saved_manuscript_panels.R --panels=S9A \
 
 Workflow 19 renders [S11A](docs/workflow_plans/19_manuscript_cohort_panels.md#cyp2c38-organ-weights)
 from the organ-weight table. The [S10B replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
-refits the five RNA-seq rounds and verifies Table S19 against the handoff.
+refits the five RNA-seq rounds and verifies the tracked Table S19.
 The [S15A replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sorted-hepatocyte-source-analyses)
 uses the executed TFN29 RNA fit and refits the paired metabolite source data.
 
 ```sh
-handoff=../James_code_base/3_requested_by_aurelien_20261208  # NOT on this share as of 21 Dec 2026; locate before running
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype \
-  --input="$handoff/exports" --output=results/runs/workflow19_phenotypes_20261209_verified
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna --input="$handoff" \
-  --april-sdrf=results/runs/public_bulk_rnaseq_20261208/E-MTAB-17079.sdrf.txt \
-  --output=results/runs/dec13_sirna
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --input=. \
+  --organ-weights=data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv \
+  --omics-key=data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv \
+  --output=results/runs/workflow19_phenotypes
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna \
+  --output=results/runs/workflow19_sirna_efficiency
+sorted=results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S15A \
-  --sorted-rna="$handoff/exports/FigS15A_sorted_hepatocyte_rnaseq_zone.csv" \
-  --facs-cpm="$handoff/large_transfer/benmoshe_reference/BenMoshe2019_SuppTable2_cpm.csv" \
-  --metabolite-reference="$handoff/exports/FigS15A_sorted_hepatocyte_metabolomics_sex.csv" \
-  --output=results/runs/workflow19_sorting_qc_20261209_verified
+  --sorted-rna="$sorted/FigS15A_sorted_hepatocyte_rnaseq_zone.csv" \
+  --facs-cpm=data/external/ben_moshe_2019/BenMoshe2019_SuppTable2_cpm.csv \
+  --metabolite-reference="$sorted/FigS15A_sorted_hepatocyte_metabolomics_sex.csv" \
+  --output=results/runs/workflow19_sorting_qc
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S15E \
   --output=results/runs/dec13_s22e
 ```
@@ -362,7 +363,7 @@ contrast summaries from the executed B1 comparison.
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=xo \
   --output=results/runs/workflow19_xo_lipidomics_FRESH   # reads data/metabolomics/xx_vs_xo_20260619
-handoff=../James_code_base/3_requested_by_aurelien_20261208  # NOT on this share as of 21 Dec 2026; locate before running
+handoff=PATH  # folder with the two Table S23 files; not distributed with the repository
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assignment \
   --input="$handoff/exports" --output=results/runs/workflow19_zonation_assignment_20261208_verified
 ```
@@ -663,7 +664,7 @@ Validation is workflow-specific. The complete reference describes its exact scop
 To adopt a future release, preserve and validate it before changing the registry, input/result manifests and documentation. For documentation edits, update the JSON contract and matching plan, regenerate the reference, then run:
 
 ```sh
-python3 scripts/maintenance/build_workflow_documentation.py --check
+python3 scripts/maintenance/build_workflow_documentation.py --check  # Python 3.13 or later
 python3 scripts/maintenance/verify_repository_organization.py
 python3 scripts/maintenance/audit_github_readiness.py --strict
 ```

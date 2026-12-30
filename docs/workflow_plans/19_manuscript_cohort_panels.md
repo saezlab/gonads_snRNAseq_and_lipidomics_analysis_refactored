@@ -616,10 +616,8 @@ columns of those rows for the same reason it skips the CSB334 lipid outcomes.
 | Optional public `E-MTAB-17079.sdrf.txt` | `--april-sdrf` |
 
 ```sh
-handoff=../James_code_base/3_requested_by_aurelien_20261208
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna --input="$handoff" \
-  --april-sdrf=results/runs/public_bulk_rnaseq_20261208/E-MTAB-17079.sdrf.txt \
-  --output=results/runs/workflow19_sirna_efficiency_20261209_verified
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna \
+  --output=results/runs/workflow19_sirna_efficiency
 ```
 
 Since 12 December 2026 every input is tracked: point the handoff layout at
@@ -672,12 +670,12 @@ BiocGenerics as well as the shared graphics packages.
 ## Sorted hepatocyte source analyses
 
 ```sh
-handoff=../James_code_base/3_requested_by_aurelien_20261208
+sorted=results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S15A \
-  --sorted-rna="$handoff/exports/FigS15A_sorted_hepatocyte_rnaseq_zone.csv" \
-  --facs-cpm="$handoff/large_transfer/benmoshe_reference/BenMoshe2019_SuppTable2_cpm.csv" \
-  --metabolite-reference="$handoff/exports/FigS15A_sorted_hepatocyte_metabolomics_sex.csv" \
-  --output=results/runs/workflow19_sorting_qc_20261209_verified
+  --sorted-rna="$sorted/FigS15A_sorted_hepatocyte_rnaseq_zone.csv" \
+  --facs-cpm=data/external/ben_moshe_2019/BenMoshe2019_SuppTable2_cpm.csv \
+  --metabolite-reference="$sorted/FigS15A_sorted_hepatocyte_metabolomics_sex.csv" \
+  --output=results/runs/workflow19_sorting_qc
 ```
 
 The sorted inputs are the tracked curated exports in
@@ -1193,7 +1191,7 @@ Use `--per-gene` and `--summary` to override them. The older Workflow 17
 comparison used a different gene universe.
 
 ```sh
-handoff=../James_code_base/3_requested_by_aurelien_20261208
+handoff=PATH  # folder with the two Table S23 files; not distributed with the repository
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assignment \
   --input="$handoff/exports" --output=results/runs/workflow19_zonation_assignment_20261208_verified
 ```

@@ -143,7 +143,7 @@ The [historical human bulk-liver workflow](docs/workflow_plans/09_human_analysis
 ## GitHub preparation
 
 ```sh
-python3 scripts/maintenance/build_workflow_documentation.py --check
+python3 scripts/maintenance/build_workflow_documentation.py --check  # Python 3.13 or later
 python3 scripts/maintenance/verify_repository_organization.py
 python3 scripts/maintenance/audit_github_readiness.py --strict
 ```
