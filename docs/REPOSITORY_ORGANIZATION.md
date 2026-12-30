@@ -150,6 +150,12 @@ replaces moved, unchanged, to
 [`miscellaneous/older_code/xenium_collaborator_superseded_20261209/`](../miscellaneous/older_code/xenium_collaborator_superseded_20261209/README.md);
 the [script relocation ledger](provenance/script_relocations_20261203.csv) records them.
 
+On 31 December 2026 the entry scripts of Workflow 12 and its phases 05b and 05c, with two of
+their tests, moved unchanged to
+[`miscellaneous/older_code/retired_20261231/`](../miscellaneous/older_code/retired_20261231/README.md).
+Their [relocation ledger](provenance/script_relocations_20261231.csv) records the bytes. The
+saved comparison under `miscellaneous/comparisons/wdsd_network_comparison/` is unchanged.
+
 ## Archive map
 
 | Original location | New location | Dependency/status |

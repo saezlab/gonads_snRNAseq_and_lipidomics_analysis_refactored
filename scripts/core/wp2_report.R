@@ -96,7 +96,7 @@ wp2_write_package_report <- function(output_root = analysis_path("historical_wf1
     identical(as.integer(settings_zone$paired_B), as.integer(settings_pool$paired_stability_draws))
   if (!settings_equal) stop("A single package reproduction command requires shared seed/bootstrap settings.")
   reproduction_command <- paste0(
-    "Rscript scripts/workflows/12_wdsd_network_comparison.R --permutations=", settings_pool$random_permutations,
+    "Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --permutations=", settings_pool$random_permutations,
     " --bootstraps=", settings_pool$null_bootstrap_draws,
     " --paired-bootstraps=", settings_pool$paired_stability_draws,
     " --seed=", settings_pool$seed, " --output=results/wdsd_network_comparison_reproduction")
@@ -153,10 +153,10 @@ wp2_write_package_report <- function(output_root = analysis_path("historical_wf1
            "; paired stability draws: ", settings_pool$paired_stability_draws,
            "; exhaustive zonation pairings per sex: 5040. Identity and shared mouse indices remain in each phase's audit files."), "",
     "Run from the repository root. A full rerun requires a fresh output directory:", "", "```sh",
-    "Rscript scripts/workflows/12_wdsd_network_comparison.R --validate-only",
+    "Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --validate-only",
     reproduction_command, "```", "",
     "Refresh the combined report from completed outputs without recomputing analyses:", "", "```sh",
-    "Rscript scripts/workflows/12_wdsd_network_comparison.R --report-only",
+    "Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --report-only",
     "python3 scripts/reports/build_wp2_report_pdf.py", "```", "",
     "Each analysis phase retains its input/code SHA256, settings, session versions, shared resampling indices and null draws. The original FCG results and supplied data are fixed inputs. The preceding zonation-only README is archived once as README_zonation_original_2026-10-07.md; the pooled component report remains in followup/README.md.")
   audit_files <- c("run_manifest.json", "input_and_code_SHA256.csv", "sessionInfo.txt")

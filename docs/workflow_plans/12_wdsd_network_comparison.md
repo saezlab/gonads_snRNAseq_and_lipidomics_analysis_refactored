@@ -1,5 +1,8 @@
 # Workflow 12 — WDSD pooled and zonation network comparison (WP2)
 
+Archived on 31 December 2026. The [retirement archive](../../miscellaneous/older_code/retired_20261231/README.md) holds the entry
+scripts; the saved results stay in `miscellaneous/comparisons/wdsd_network_comparison/`.
+
 ## Current execution contract (18 November 2026)
 
 This is the frozen original-compartment comparison, not the current standalone
@@ -13,10 +16,10 @@ CSV manifests plus every payload enter new provenance. Original source-RDS
 identities are retained separately for frozen-cache checks; public defaults do
 not deserialize or require those RDS objects.
 
-**Entry point:** `scripts/workflows/12_wdsd_network_comparison.R`.
+**Archived entry:** [12_wdsd_network_comparison.R](../../miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R).
 **Orchestration:** `scripts/core/wp2_workflow.R`.
 **Report:** `scripts/core/wp2_report.R`.
-**Consolidated:** 9 October 2026. Active complete WP2 workflow; former 05c
+**Consolidated:** 9 October 2026. Complete WP2 workflow; former 05c
 (pooled/annotation) and 05b (zonation/diet) entries remain thin compatibility
 wrappers. Their plans retain detailed scientific specifications and original
 production results/QA. Read both, this plan and the meta overview before changes.
@@ -99,9 +102,9 @@ lipid pairs as independent mice. See phase 05b for complete assumptions.
 ## CLI, defaults and guards
 
 ```bash
-Rscript scripts/workflows/12_wdsd_network_comparison.R --validate-only
-Rscript scripts/workflows/12_wdsd_network_comparison.R --output=results/wdsd_network_comparison_reproduction
-Rscript scripts/workflows/12_wdsd_network_comparison.R --report-only
+Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --validate-only
+Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --output=results/wdsd_network_comparison_reproduction
+Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --report-only
 python3 scripts/reports/build_wp2_report_pdf.py --input miscellaneous/comparisons/wdsd_network_comparison/README.md
 ```
 

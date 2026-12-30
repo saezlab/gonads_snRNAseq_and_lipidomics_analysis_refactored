@@ -2205,11 +2205,11 @@
    "id": "12",
    "name": "Frozen pooled and zonation network comparison (WP2)",
    "entrypoints": [
-    "scripts/workflows/12_wdsd_network_comparison.R"
+    "miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R"
    ],
    "plan": "docs/workflow_plans/12_wdsd_network_comparison.md",
    "purpose": "Original Figure4/5 conservation versus CF453 SD and descriptive WD-SD changes",
-   "status": "active historical-definition comparison",
+   "status": "Archived historical-definition comparison; saved results retained.",
    "inputs": [
     {
      "name": "CF453 whole-hepatocyte pseudobulk transport",
@@ -2382,15 +2382,15 @@
    "overwrite": "Complete full run rejects any nonempty root; explicit report-only rewrites saved combined Markdown.",
    "commands": [
     {
-     "command": "Rscript scripts/workflows/12_wdsd_network_comparison.R --validate-only",
+     "command": "Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --validate-only",
      "effect": "Validate frozen pooled and zonation prerequisites"
     },
     {
-     "command": "Rscript scripts/workflows/12_wdsd_network_comparison.R --output=results/runs/wp2",
+     "command": "Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --output=results/runs/wp2",
      "effect": "Pooled then zonal phases into fresh root"
     },
     {
-     "command": "Rscript scripts/workflows/12_wdsd_network_comparison.R --report-only",
+     "command": "Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --report-only",
      "effect": "Saved report refresh at historical default root"
     }
    ],
@@ -4952,11 +4952,11 @@
    "id": "05b",
    "name": "WP2 zonation/diet phase",
    "entrypoints": [
-    "scripts/workflows/05b_wdsd_network_comparison.R"
+    "miscellaneous/older_code/retired_20261231/workflows/05b_wdsd_network_comparison.R"
    ],
    "plan": "docs/workflow_plans/05b_wdsd_network_comparison.md",
    "purpose": "Compatibility phase of complete workflow",
-   "status": "compatibility wrapper; historical scientific definition",
+   "status": "Archived phase wrapper of Workflow 12; historical scientific definition.",
    "inputs": [
     {
      "name": "CF453 whole-hepatocyte pseudobulk transport",
@@ -5077,7 +5077,7 @@
    "overwrite": "Standalone phase rejects any existing root contents.",
    "commands": [
     {
-     "command": "Rscript scripts/workflows/05b_wdsd_network_comparison.R --validate-only",
+     "command": "Rscript miscellaneous/older_code/retired_20261231/workflows/05b_wdsd_network_comparison.R --validate-only",
      "effect": "Phase-specific validation as documented"
     }
    ],
@@ -5092,11 +5092,11 @@
    "id": "05c",
    "name": "WP2 pooled/annotation phase",
    "entrypoints": [
-    "scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R"
+    "miscellaneous/older_code/retired_20261231/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R"
    ],
    "plan": "docs/workflow_plans/05c_wdsd_lipid_overlap_and_pooled_network.md",
    "purpose": "Compatibility phase of complete workflow",
-   "status": "compatibility wrapper; historical scientific definition",
+   "status": "Archived phase wrapper of Workflow 12; historical scientific definition.",
    "inputs": [
     {
      "name": "CF453 whole-hepatocyte pseudobulk transport",
@@ -5216,7 +5216,7 @@
    "overwrite": "Rejects existing pooled_analysis.rds or README; partial folder is not generally fresh-guarded.",
    "commands": [
     {
-     "command": "Rscript scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R --validate-only",
+     "command": "Rscript miscellaneous/older_code/retired_20261231/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R --validate-only",
      "effect": "Phase-specific validation as documented"
     }
    ],
@@ -5236,7 +5236,7 @@
    ],
    "plan": "docs/workflow_plans/07b_cyp2c38_in_vivo_validation.md",
    "purpose": "Compatibility phase of complete workflow",
-   "status": "compatibility wrapper; historical scientific definition",
+   "status": "Archived phase wrapper of Workflow 12; historical scientific definition.",
    "inputs": [
     {
      "name": "Cyp2c38 in-vivo KO lipid input",
@@ -5342,7 +5342,7 @@
    ],
    "plan": "docs/workflow_plans/07c_cyp2c38_ulm_resampling.md",
    "purpose": "Compatibility phase of complete workflow",
-   "status": "compatibility wrapper; historical scientific definition",
+   "status": "Archived phase wrapper of Workflow 12; historical scientific definition.",
    "inputs": [
     {
      "name": "Cyp2c38 in-vivo KO lipid input",

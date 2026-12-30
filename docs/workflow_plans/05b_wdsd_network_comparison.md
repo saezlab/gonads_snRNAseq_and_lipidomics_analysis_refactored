@@ -1,5 +1,8 @@
 # Workflow 05b - WDSD baseline conservation and Western diet perturbation (WP2)
 
+Archived on 31 December 2026. The [retirement archive](../../miscellaneous/older_code/retired_20261231/README.md) holds the entry
+scripts; the saved results stay in `miscellaneous/comparisons/wdsd_network_comparison/`.
+
 ## Current compatibility entry (18 November 2026)
 
 This thin wrapper calls only the zonation/diet `wp2_run()` phase in
@@ -17,7 +20,7 @@ Validation performs observed-data/reference checks without resampling or writes.
 The historical scientific specification and execution results below remain
 conditional on the original compartment definition.
 
-**Entry point:** `scripts/workflows/05b_wdsd_network_comparison.R`.
+**Archived entry:** [05b_wdsd_network_comparison.R](../../miscellaneous/older_code/retired_20261231/workflows/05b_wdsd_network_comparison.R).
 **Authorized scope:** Work package 2 of the 5 October 2026 meeting plan: four
 original Figure 5 versus WDSD standard-diet network comparisons, followed by
 four within-WDSD Western versus standard-diet comparisons. Optional

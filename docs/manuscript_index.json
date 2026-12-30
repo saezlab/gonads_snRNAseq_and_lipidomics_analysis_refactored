@@ -4715,7 +4715,7 @@
       "sections": [
         "05"
       ],
-      "role": "Historical two-marker diet comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models."
+      "role": "Archived two-marker diet comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models."
     },
     {
       "workflows": [
@@ -5053,8 +5053,8 @@
       "03": "e530abef2d1e90c8748cc86339c2f8790ac949015dde3d4f5ab02a54a53f26b3",
       "04": "4a71874b5a4fc74f8a330fc8f60565ec26ed2e050592206bbbfd217f51962567",
       "05": "5bb655a165f1b09267e06af7de34ceaf62a2fcfc91e2e6eb09a66a001267bbfa",
-      "05b": "e49c061b8cf9041219bda85e72dbdb1f70d266b7e2475b62667da115d953be9a",
-      "05c": "1739cea32c99cd68c158f5e6ed0d9963ca49fdb10d3309c9a61a4ddb30471229",
+      "05b": "3dcb9134d13369b22598ada8db3833194adf5af2098923239cc7f30fd6de09ba",
+      "05c": "833ac8fda403b276f7e79e474aaa1ce174edcfad0be446c3e0bc4b8510de12a7",
       "06": "688028fd9d479d95b2c49adf11f4fbac05550ae226c974676e970f5e566e51b0",
       "07": "0bcec9620c4042b849ed996a5356e58f05ef0e0c414614788bb15b922548d7a9",
       "07b": "70ea0b04d2a4a78626528e8e12765dfc4288da51391e5690c85c40af2478f896",
@@ -5063,7 +5063,7 @@
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
       "10": "00346aa9c3a52574512a2261578aed43a4847e99efd57d7e7a2553ddc7cfcbe8",
       "11": "bf8df842dbcf0b30d3599e54a6f340c6d6437d44a79c54f8c0341a42cfed1b98",
-      "12": "5caeac15e494d90fdb4dfe6e6c4fcac3a0bd96ff5f6e95b6a8b555fab4f205b9",
+      "12": "03600e1c5102ac1109978493564ade83dcfff7340e4ee7b43265bc7009fd7d89",
       "14": "520cdf347ba88985f8b05b5f7f42f9e15990bde468bb6642c42bb7448933ab18",
       "15": "e9342a66fa5e6e10b871844540f7bfa911b61c07048fed312297fd805abe6eea",
       "16": "18517ae1fe9b18cefc5f8146947fd198f390032e88c873990f3aa462a50982e8",
@@ -5131,15 +5131,15 @@
       "data/RNA/primary_hepatocytes/20250423transfections": "60c46966d66b33def06d1f3890d093f56e1e9506f3149c82022365a9112047e2",
       "data/RNA/zonation/current/james_scripts_20261104": "1ce803358a30ad5b40280481a4051c64d23462f39667fd5ab5eb8179eba341e0",
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
-      "scripts/config": "d492f72cbe8cecf94bcf60c6146c335a7dfb623c98386a327a0fcfc4cf22b21c",
-      "scripts/core": "1ea86604d4e9c6fa30a808fc81a4ff58931400f56c0110a4ec0e04d6a9a6a2c7",
+      "scripts/config": "da66825fbf653a31be9078ec6aa8c568130fd2aca1cfa014a61feeb5d064c310",
+      "scripts/core": "3baa0a0c531224de7ebeead1c13579e1af388a689c02b4b1b7df584d03d8335c",
       "scripts/core/maldi_msi": "2a5f92800a200169405377f30b12aaf44da2d2dd42767a12cba3feaa039d5228",
       "scripts/core/maldi_msi/notebooks": "d19f66ee7819b1294a856e98741706c19d5c8a59217f1e009181f21c491d58da",
       "scripts/core/sorted_hepatocytes": "f4f71b32a98f4d2d470f951f493b8b38c1ae573723488380f8ed9d7dd3f4a35a",
       "scripts/core/xenium": "93f9d9235901d7853d88a754a488007944bbd4b1caf9a9af3b6e708564caa72b",
       "scripts/figures": "2c31d8fac8087688b77cea2131a701f6d13ff1e1fc35df5b2228c5e8fee62862",
       "scripts/figures/assemble": "9b80c26838cce7554ee11d5e6e49f557a185115af473d16b5816884be97cf237",
-      "scripts/maintenance": "84922a0a7fa59fad7e1163350e97e7e1689faa9ebcecc36f6053a7c9ebe2b037",
+      "scripts/maintenance": "300a8dc92cc648bb73ecdbe79276859976f69903cf8c28bddb4a4e816dcadcc0",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
@@ -5147,7 +5147,7 @@
       "scripts/runners": "dbc242ac2370edc17198f919dec763467c0fbeb1d54ee11e1a43780af0a8d9c5",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "987a89a15dbd21d76809d4d108171b94c0ee996dd7cd31362e817756f1d62031"
+      "tests": "35dc8a9ac1337bef96df11b81f7d6d09fe6d0b5867783e723ab1d1fb28c895e9"
     }
   }
 }

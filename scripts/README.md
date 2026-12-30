@@ -20,8 +20,8 @@ The [pipeline guide](../PIPELINE.md) gives execution order and rerun commands.
 | [moon/](moon/README.md) | COSMOS/MOON network scoring, extraction and sensitivities for the Factor 1 analysis |
 | [maintenance/](maintenance/README.md) | Documentation, release input transport, replay and provenance checks |
 
-Workflows 12 and 13 and the phase-specific entries retain the historical
-comparisons and explicit replay commands documented in the workflow reference.
+The entry scripts of Workflow 12 and its phases 05b and 05c are in the
+[31 December retirement archive](../miscellaneous/older_code/retired_20261231/README.md).
 The [retirement archive](../miscellaneous/older_code/retired_20261203/README.md)
 holds the superseded human bulk analysis, original collaborator materials,
 September MOON archive and one-off tools. The [relocation ledger](../docs/provenance/script_relocations_20261203.csv)

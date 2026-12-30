@@ -686,8 +686,8 @@ wp2_make_report <- function(out) {
                  "; paired stability draws: ", settings$paired_B, "; exact pairings per sex: ",
                  settings$exact_permutations, ". Shared mouse indices and per-omission IDs are retained."),
     "", "Run from the repository root, choosing a fresh output directory:", "", "```sh",
-    "Rscript scripts/workflows/05b_wdsd_network_comparison.R --validate-only",
-    paste0("Rscript scripts/workflows/05b_wdsd_network_comparison.R --bootstraps=", settings$B,
+    "Rscript miscellaneous/older_code/retired_20261231/workflows/05b_wdsd_network_comparison.R --validate-only",
+    paste0("Rscript miscellaneous/older_code/retired_20261231/workflows/05b_wdsd_network_comparison.R --bootstraps=", settings$B,
            " --paired-bootstraps=", settings$paired_B, " --seed=", settings$seed,
            " --output=results/wdsd_network_comparison_reproduction"), "```", "",
     "The entry point records settings, seeds, shared mouse indices, input/code checksums and package/session versions. Original FCG results and supplied objects remain the fixed inputs.")

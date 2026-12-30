@@ -31,7 +31,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [09](#workflow-09) | Archived analysis of the earlier bulk-liver cohort; external inputs for replay. | [09_human_analysis.py](../miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py) | [09_human_analysis.md](workflow_plans/09_human_analysis.md) |
 | [10](#workflow-10) | Executable; verified rerun 9 December 2026 | [10_xenium_analysis.py](../scripts/workflows/10_xenium_analysis.py) | [10_xenium_analysis.md](workflow_plans/10_xenium_analysis.md) |
 | [11](#workflow-11) | active independent extension | [11_cyp2c38_in_vivo_validation.R](../scripts/workflows/11_cyp2c38_in_vivo_validation.R) | [11_cyp2c38_in_vivo_validation.md](workflow_plans/11_cyp2c38_in_vivo_validation.md) |
-| [12](#workflow-12) | active historical-definition comparison | [12_wdsd_network_comparison.R](../scripts/workflows/12_wdsd_network_comparison.R) | [12_wdsd_network_comparison.md](workflow_plans/12_wdsd_network_comparison.md) |
+| [12](#workflow-12) | Archived historical-definition comparison; saved results retained. | [12_wdsd_network_comparison.R](../miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R) | [12_wdsd_network_comparison.md](workflow_plans/12_wdsd_network_comparison.md) |
 | [14](#workflow-14) | current upstream model stage; full presentation alternative | [14_cf453_standalone_figure6.R](../scripts/workflows/14_cf453_standalone_figure6.R) | [14_cf453_standalone_figure6.md](workflow_plans/14_cf453_standalone_figure6.md) |
 | [15](#workflow-15) | current upstream direct-evidence stage; four-panel alternative | [15_cf453_diet_impact_figure6.R](../scripts/workflows/15_cf453_diet_impact_figure6.R) | [15_cf453_diet_impact_figure6.md](workflow_plans/15_cf453_diet_impact_figure6.md) |
 | [16](#workflow-16) | current Figure6 presentation | [16_cf453_diet_rewiring_figure6.R](../scripts/workflows/16_cf453_diet_rewiring_figure6.R) | [16_cf453_diet_rewiring_figure6.md](workflow_plans/16_cf453_diet_rewiring_figure6.md) |
@@ -48,10 +48,10 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [30](#workflow-30) | Executable; verified run 26 December 2026 | [30_table_s30.py](../scripts/workflows/30_table_s30.py) | [30_table_s30.md](workflow_plans/30_table_s30.md) |
 | [31](#workflow-31) | Executable; verified run 13 December 2026 | [31_fcg_lipid_matrix.py](../scripts/workflows/31_fcg_lipid_matrix.py) | [31_fcg_lipid_matrix.md](workflow_plans/31_fcg_lipid_matrix.md) |
 | [32](#workflow-32) | Executable; verified run 13 December 2026 | [32_derived_statistics.R](../scripts/workflows/32_derived_statistics.R) | [32_derived_statistics.md](workflow_plans/32_derived_statistics.md) |
-| [05b](#workflow-05b) | compatibility wrapper; historical scientific definition | [05b_wdsd_network_comparison.R](../scripts/workflows/05b_wdsd_network_comparison.R) | [05b_wdsd_network_comparison.md](workflow_plans/05b_wdsd_network_comparison.md) |
-| [05c](#workflow-05c) | compatibility wrapper; historical scientific definition | [05c_wdsd_lipid_overlap_and_pooled_network.R](../scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R) | [05c_wdsd_lipid_overlap_and_pooled_network.md](workflow_plans/05c_wdsd_lipid_overlap_and_pooled_network.md) |
-| [07b](#workflow-07b) | compatibility wrapper; historical scientific definition | [07b_cyp2c38_in_vivo_validation.R](../scripts/workflows/07b_cyp2c38_in_vivo_validation.R) | [07b_cyp2c38_in_vivo_validation.md](workflow_plans/07b_cyp2c38_in_vivo_validation.md) |
-| [07c](#workflow-07c) | compatibility wrapper; historical scientific definition | [07c_cyp2c38_ulm_resampling.R](../scripts/workflows/07c_cyp2c38_ulm_resampling.R) | [07c_cyp2c38_ulm_resampling.md](workflow_plans/07c_cyp2c38_ulm_resampling.md) |
+| [05b](#workflow-05b) | Archived phase wrapper of Workflow 12; historical scientific definition. | [05b_wdsd_network_comparison.R](../miscellaneous/older_code/retired_20261231/workflows/05b_wdsd_network_comparison.R) | [05b_wdsd_network_comparison.md](workflow_plans/05b_wdsd_network_comparison.md) |
+| [05c](#workflow-05c) | Archived phase wrapper of Workflow 12; historical scientific definition. | [05c_wdsd_lipid_overlap_and_pooled_network.R](../miscellaneous/older_code/retired_20261231/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R) | [05c_wdsd_lipid_overlap_and_pooled_network.md](workflow_plans/05c_wdsd_lipid_overlap_and_pooled_network.md) |
+| [07b](#workflow-07b) | Archived phase wrapper of Workflow 12; historical scientific definition. | [07b_cyp2c38_in_vivo_validation.R](../scripts/workflows/07b_cyp2c38_in_vivo_validation.R) | [07b_cyp2c38_in_vivo_validation.md](workflow_plans/07b_cyp2c38_in_vivo_validation.md) |
+| [07c](#workflow-07c) | Archived phase wrapper of Workflow 12; historical scientific definition. | [07c_cyp2c38_ulm_resampling.R](../scripts/workflows/07c_cyp2c38_ulm_resampling.R) | [07c_cyp2c38_ulm_resampling.md](workflow_plans/07c_cyp2c38_ulm_resampling.md) |
 | [6A_layouts](#workflow-6a_layouts) | current optional display entry | [cf453_figure6a_layouts.R](../scripts/reports/cf453_figure6a_layouts.R) | [16_cf453_diet_rewiring_figure6.md](workflow_plans/16_cf453_diet_rewiring_figure6.md) |
 | [6BE_manuscript](#workflow-6be_manuscript) | Plot-only alternative views; workflow 16 and 6BE_revised draw the manuscript panels | [cf453_manuscript_panels.R](../scripts/reports/cf453_manuscript_panels.R) | [16_cf453_diet_rewiring_figure6.md](workflow_plans/16_cf453_diet_rewiring_figure6.md) |
 | [6BE_revised](#workflow-6be_revised) | Plot-only entry for the revised Results section on chronic Western diet | [cf453_revised_figure6.R](../scripts/reports/cf453_revised_figure6.R) | [16_cf453_diet_rewiring_figure6.md](workflow_plans/16_cf453_diet_rewiring_figure6.md) |
@@ -1078,15 +1078,15 @@ Rscript scripts/workflows/11_cyp2c38_in_vivo_validation.R --pairing-only --outpu
 
 ## Workflow 12
 
-**Frozen pooled and zonation network comparison (WP2) — active historical-definition comparison**
+**Frozen pooled and zonation network comparison (WP2) — Archived historical-definition comparison; saved results retained.**
 
 Original Figure4/5 conservation versus CF453 SD and descriptive WD-SD changes
 
-**Entry:** `scripts/workflows/12_wdsd_network_comparison.R`
+**Entry:** `miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R`
 
 **Manuscript sections** — [Gonadal sex polarizes gene-lipid associations along the portocentral axis](../results/current_panels.md#section-05)
 
-**Supporting role** — Historical two-marker diet comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models. See [section 05](../results/current_panels.md#section-05).
+**Supporting role** — Archived two-marker diet comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models. See [section 05](../results/current_panels.md#section-05).
 
 **Validation:** --validate-only runs both actual intake/reference phases without saved WP2 result caches, resampling or writes; historical FCG reference payloads are still required.
 
@@ -1117,19 +1117,19 @@ Original Figure4/5 conservation versus CF453 SD and descriptive WD-SD changes
 Validate frozen pooled and zonation prerequisites
 
 ```sh
-Rscript scripts/workflows/12_wdsd_network_comparison.R --validate-only
+Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --validate-only
 ```
 
 Pooled then zonal phases into fresh root
 
 ```sh
-Rscript scripts/workflows/12_wdsd_network_comparison.R --output=results/runs/wp2
+Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --output=results/runs/wp2
 ```
 
 Saved report refresh at historical default root
 
 ```sh
-Rscript scripts/workflows/12_wdsd_network_comparison.R --report-only
+Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --report-only
 ```
 
 **Important distinctions:**
@@ -2136,15 +2136,15 @@ Rscript scripts/workflows/32_derived_statistics.R --output=results/runs/workflow
 
 ## Workflow 05b
 
-**WP2 zonation/diet phase — compatibility wrapper; historical scientific definition**
+**WP2 zonation/diet phase — Archived phase wrapper of Workflow 12; historical scientific definition.**
 
 Compatibility phase of complete workflow
 
-**Entry:** `scripts/workflows/05b_wdsd_network_comparison.R`
+**Entry:** `miscellaneous/older_code/retired_20261231/workflows/05b_wdsd_network_comparison.R`
 
 **Manuscript sections** — [Gonadal sex polarizes gene-lipid associations along the portocentral axis](../results/current_panels.md#section-05)
 
-**Supporting role** — Historical two-marker diet comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models. See [section 05](../results/current_panels.md#section-05).
+**Supporting role** — Archived two-marker diet comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models. See [section 05](../results/current_panels.md#section-05).
 
 **Validation:** Observed intake/reference checks only; no savedWP2analysis or resampling.
 
@@ -2169,7 +2169,7 @@ Compatibility phase of complete workflow
 Phase-specific validation as documented
 
 ```sh
-Rscript scripts/workflows/05b_wdsd_network_comparison.R --validate-only
+Rscript miscellaneous/older_code/retired_20261231/workflows/05b_wdsd_network_comparison.R --validate-only
 ```
 
 **Important distinctions:**
@@ -2181,15 +2181,15 @@ Rscript scripts/workflows/05b_wdsd_network_comparison.R --validate-only
 
 ## Workflow 05c
 
-**WP2 pooled/annotation phase — compatibility wrapper; historical scientific definition**
+**WP2 pooled/annotation phase — Archived phase wrapper of Workflow 12; historical scientific definition.**
 
 Compatibility phase of complete workflow
 
-**Entry:** `scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R`
+**Entry:** `miscellaneous/older_code/retired_20261231/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R`
 
 **Manuscript sections** — [Gonadal sex polarizes gene-lipid associations along the portocentral axis](../results/current_panels.md#section-05)
 
-**Supporting role** — Historical two-marker diet comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models. See [section 05](../results/current_panels.md#section-05).
+**Supporting role** — Archived two-marker diet comparisons with their original inputs. Revised Figure 6 uses the standalone CF453 models. See [section 05](../results/current_panels.md#section-05).
 
 **Validation:** Observed intake/pooledreference/mapping checks only; no savedWP2analysis or resampling.
 
@@ -2215,7 +2215,7 @@ Compatibility phase of complete workflow
 Phase-specific validation as documented
 
 ```sh
-Rscript scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R --validate-only
+Rscript miscellaneous/older_code/retired_20261231/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R --validate-only
 ```
 
 **Important distinctions:**
@@ -2228,7 +2228,7 @@ Rscript scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R --validate
 
 ## Workflow 07b
 
-**WP1 base KO phase — compatibility wrapper; historical scientific definition**
+**WP1 base KO phase — Archived phase wrapper of Workflow 12; historical scientific definition.**
 
 Compatibility phase of complete workflow
 
@@ -2272,7 +2272,7 @@ Rscript scripts/workflows/07b_cyp2c38_in_vivo_validation.R --validate-only
 
 ## Workflow 07c
 
-**WP1 ULM/resampling phase — compatibility wrapper; historical scientific definition**
+**WP1 ULM/resampling phase — Archived phase wrapper of Workflow 12; historical scientific definition.**
 
 Compatibility phase of complete workflow
 

@@ -15,6 +15,7 @@ All CSV paths in the cleanup manifests are repository-relative. Original product
 | `current_release_artifacts.csv` | Original approved release files protected by cleanup verification; subsequently added navigation is not an analysis modification. Finder .DS_Store is explicitly classified local_metadata, retaining its original hash but excluded from scientific verification |
 | `current_panel_manifest.csv` | November panel/source inventory derived from production `panel_trace.csv`. Revised manuscript labels are in the [manuscript index](../../results/current_panels.md). |
 | `script_relocations_20261203.csv` | Byte-preserved moves from the active script tree to the December archive |
+| `script_relocations_20261231.csv` | Byte-preserved moves of the Workflow 12, 05b and 05c entry scripts and two of their tests |
 | `causal_cleanup_20261116_qa.json`, `_saved_replay.json` | Causal path/byte/extraction replay checks and retained environment gate |
 | `active_frozen_dependencies.json` | Minimal frozen reference files retained for active causal workflows, when required by their configs |
 | `fcg_nucleus_exports_20261209.csv` | Inputs and outputs of the 9 December 2026 FCG all-nucleus export (`00b_fcg_nucleus_exports.R`) that Workflow 19 `--cohort=atlas` reads; the exports stay local |

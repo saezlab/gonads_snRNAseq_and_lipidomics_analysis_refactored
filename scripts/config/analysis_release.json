@@ -386,6 +386,26 @@
       "to": "miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py"
     },
     {
+      "from": "scripts/workflows/12_wdsd_network_comparison.R",
+      "to": "miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R"
+    },
+    {
+      "from": "scripts/workflows/05b_wdsd_network_comparison.R",
+      "to": "miscellaneous/older_code/retired_20261231/workflows/05b_wdsd_network_comparison.R"
+    },
+    {
+      "from": "scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R",
+      "to": "miscellaneous/older_code/retired_20261231/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R"
+    },
+    {
+      "from": "tests/test_wdsd_comparison_setup.R",
+      "to": "miscellaneous/older_code/retired_20261231/tests/test_wdsd_comparison_setup.R"
+    },
+    {
+      "from": "tests/test_wdsd_reference.R",
+      "to": "miscellaneous/older_code/retired_20261231/tests/test_wdsd_reference.R"
+    },
+    {
       "from": "scripts/quick_lookup.R",
       "to": "miscellaneous/older_code/retired_20261203/quick_lookup.R"
     },
