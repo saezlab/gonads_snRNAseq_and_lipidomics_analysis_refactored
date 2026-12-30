@@ -41,6 +41,18 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels
   --sorted-lipids=PATH/20261106_Lipidomics_Hepatocytes_Exp1.tar --output=results/runs/NEW_DIR
 ```
 
+## Sex checks of the sorting
+
+`Rscript scripts/reports/sorted_hepatocyte_sex_checks.R` writes `sex_checks/` from the TFN29 counts and
+the source data of Figures 5J, S15A and S15E.
+
+- `cdh1_sex_effect.csv`: E-cadherin (`Cdh1`), the antigen of the sort, male against female: p = 0.588 in the
+  pericentral and 0.844 in the periportal fraction.
+- `zonal_position_tests.csv`, `_per_mouse.csv`, `zonal_position_genes.csv`: position of each fraction from 101
+  zonated genes without sex bias: p = 0.199 pericentral, 0.619 periportal, 0.094 for their separation.
+- `lipid_sex_by_zone_adjusted.csv`: the sex × zone differences of PI 36:2, SM 40:1;O2 and PI 40:6 before and after
+  adjustment for the separation of each mouse: PI 36:2 p = 0.0022 and 0.016, SM 40:1;O2 p = 0.016 and 0.10.
+
 ## Figure S15F: sorted fractions vs MALDI-MSI (added 19 December 2026)
 
 Workflow 19 `--cohort=sorted --panels=S15F`, run 19 December 2026 on the tracked
