@@ -622,11 +622,12 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
     scatters <- patchwork::wrap_plots(plasma_scatter_plot(sex, palette, TRUE),
       plasma_scatter_plot(meno, palette, TRUE), nrow = 1)
     plot <- patchwork::wrap_plots(scatters, classes$plot, ncol = 1, heights = c(37, 93))
+    # 105 mm tall: with 19.5 pt between its rows Figure S2 would pass the 930 pt page target.
     audit <- cbind(fcg$audit, data.frame(beyene_measures = nrow(human), harmonized_measures = sum(!is.na(human$lipid)),
       matched_beyene_measures = sum(matched$n_beyene), matched_fcg_features = sum(matched$n_fcg_features)))
     result$panels[["S2D"]] <- msp_panel(plot, c(list(points = rbind(sex$points, meno$points),
       statistics = rbind(sex$statistics, meno$statistics)), classes$data,
-      list(fcg_roster = fcg$roster, match_audit = audit)), 101, 109)
+      list(fcg_roster = fcg$roster, match_audit = audit)), 101, 105)
   }
   result
 }

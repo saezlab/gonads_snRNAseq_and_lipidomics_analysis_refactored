@@ -82,7 +82,7 @@ assay_shared_response <- function(april, csb336, sdrf_path = NULL) {
     log2FC = as.vector(difference), bar_log2FC = rep(family$logFC, 4L))
   message("S10A, largest distance of a mean of points from its bar: ", signif(max(abs(rowMeans(difference) - family$logFC)), 3))
 
-  labels <- function(x) sub("Pld1 + Pld2", "Pld1/2", x, fixed = TRUE)
+  labels <- function(x) paste0("si", sub("Pld1 + Pld2", "Pld1/2", x, fixed = TRUE))
   theme <- msp_theme(7.5) + ggplot2::theme(
     axis.text.x = ggplot2::element_text(angle = 45, hjust = 1, vjust = 1),
     strip.background = ggplot2::element_blank(), legend.position = "bottom",
@@ -104,7 +104,7 @@ assay_shared_response <- function(april, csb336, sdrf_path = NULL) {
     ggplot2::scale_x_discrete(labels = labels, expand = c(0, 0)) +
     ggplot2::scale_y_discrete(expand = c(0, 0)) +
     ggplot2::labs(title = "Xenobiotic and interferon response", x = NULL, y = NULL,
-      caption = "Dots indicate BH FDR < 0.05. Pld1/2 is the dual knockdown.") + theme +
+      caption = "Dots indicate BH FDR < 0.05. siPld1/2 is the dual knockdown.") + theme +
     ggplot2::theme(axis.text.y = ggplot2::element_text(face = "italic"), axis.line = ggplot2::element_blank(),
       axis.ticks = ggplot2::element_blank(), plot.caption = ggplot2::element_text(size = 6.5, hjust = 0))
   family_plot <- ggplot2::ggplot(family, ggplot2::aes(logFC, gene_name)) +
@@ -117,7 +117,7 @@ assay_shared_response <- function(april, csb336, sdrf_path = NULL) {
       size = 7 / ggplot2::.pt, family = manuscript_panel_font) +
     ggplot2::scale_x_continuous(breaks = c(-4, -2, 0, 2), expand = ggplot2::expansion(mult = c(.04, .62))) +
     ggplot2::scale_fill_manual(values = c(Target = "#D54D48", Paralog = "grey65"), name = NULL) +
-    ggplot2::labs(title = "Cyp2c38 siRNA", subtitle = "Right, BH FDR", x = "log2FC versus Neg2", y = NULL) +
+    ggplot2::labs(title = "siCyp2c38", subtitle = "Right, BH FDR", x = "log2FC versus siCtrl", y = NULL) +
     theme + ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 0, hjust = .5),
       axis.text.y = ggplot2::element_text(face = "italic"), plot.subtitle = ggplot2::element_text(size = 6.5))
   plot <- patchwork::wrap_plots(count_plot, heatmap_plot, family_plot, widths = c(1, 1.13, .85), nrow = 1)

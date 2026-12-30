@@ -307,9 +307,11 @@ assay_csb_knockdown_panel <- function(fit, efficiency) {
       ggplot2::geom_text(data = stats, ggplot2::aes(y = max(points$fraction) + .12, label = label),
         family = manuscript_panel_font, size = 6.2 / ggplot2::.pt, vjust = 0) +
       ggplot2::facet_grid(cols = ggplot2::vars(gene), scales = "free_x", space = "free_x") +
-      ggplot2::labs(x = "siRNA", subtitle = "Labels show log2FC and BH FDR\nversus Neg2")
+      # The groups are named by their siRNA, as in Figure 4D; the facet titles are the transcripts measured.
+      ggplot2::scale_x_discrete(labels = function(x) paste0("si", ifelse(x == "Neg2", "Ctrl", x))) +
+      ggplot2::labs(x = "siRNA", subtitle = "Labels show log2FC and BH FDR\nversus siCtrl")
   }
-  plot <- plot + ggplot2::labs(y = "Fraction of Neg2 mean (CPM)") +
+  plot <- plot + ggplot2::labs(y = sprintf("Fraction of %s mean (CPM)", if (efficiency) "Neg2" else "siCtrl")) +
     ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0, .22))) +
     ggplot2::scale_fill_manual(values = colours, guide = "none") + msp_theme() +
     ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(face = "italic"),

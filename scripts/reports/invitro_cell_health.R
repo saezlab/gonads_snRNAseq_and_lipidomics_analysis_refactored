@@ -322,19 +322,19 @@ experiment_labels <- c(
   "2025-03-19" = "Mar I", "2025-03-25" = "Mar II", "2025-04-23" = "Apr",
   "CSB334" = "CSB334", "CSB335" = "CSB335", "CSB336" = "CSB336")
 
-## Row labels. The siRNA arms are named for the gene they deplete
-## and are set in italic; the CSB335 arms are the applied lipid and are not.
+## Row labels. The siRNA arms are named by their siRNA, as in Figure 4D; the CSB335 arms
+## are the applied lipid.
 arm_labels <- c(
-  luc = "*Luc*", cyp2b9 = "*Cyp2b9*", cyp2b13 = "*Cyp2b13*", cyp2c38 = "*Cyp2c38*",
-  cyp2d9 = "*Cyp2d9*", sult3a1 = "*Sult3a1*", abcb1a = "*Abcb1a*", cyp2a4 = "*Cyp2a4*",
-  mtmr11 = "*Mtmr11*", mindy3 = "*Mindy3*", esco2 = "*Esco2*", kitl = "*Kitl*",
-  Cers6 = "*Cers6*", Elovl1 = "*Elovl1*", Elovl6 = "*Elovl6*", Scd1 = "*Scd1*",
-  Sgms1 = "*Sgms1*", Pld1 = "*Pld1*", "Pld1 + Pld2" = "*Pld1* + *Pld2*",
-  Rxra = "*Rxra*", Cebpb = "*Cebpb*", Pla2g4a = "*Pla2g4a*",
+  luc = "siLuc", cyp2b9 = "siCyp2b9", cyp2b13 = "siCyp2b13", cyp2c38 = "siCyp2c38",
+  cyp2d9 = "siCyp2d9", sult3a1 = "siSult3a1", abcb1a = "siAbcb1a", cyp2a4 = "siCyp2a4",
+  mtmr11 = "siMtmr11", mindy3 = "siMindy3", esco2 = "siEsco2", kitl = "siKitl",
+  Cers6 = "siCers6", Elovl1 = "siElovl1", Elovl6 = "siElovl6", Scd1 = "siScd1",
+  Sgms1 = "siSgms1", Pld1 = "siPld1", "Pld1 + Pld2" = "siPld1 + siPld2",
+  Rxra = "siRxra", Cebpb = "siCebpb", Pla2g4a = "siPla2g4a",
   "C16-Cer" = "C16:0 Cer", "C18-Cer" = "C18:0 Cer", "C22-Cer" = "C22:0 Cer",
   "C24-Cer" = "C24:1 Cer", SM = "SM", LPS = "LPS(18:0)",
-  "CSB334 Neg2" = "CSB334 Neg2", "CSB335 VO" = "CSB335 vehicle",
-  "CSB336 Neg2" = "CSB336 Neg2")
+  "CSB334 Neg2" = "CSB334 siCtrl", "CSB335 VO" = "CSB335 vehicle",
+  "CSB336 Neg2" = "CSB336 siCtrl")
 
 arm_order <- list(
   "2025-03-19" = c("luc", "cyp2b9", "cyp2b13", "cyp2c38", "cyp2d9"),
@@ -432,7 +432,7 @@ stopifnot(nrow(within_display) == 33L * length(PROGRAMMES), !anyNA(within_displa
 absolute_display <- display[display$comparison == "Control wells vs fresh hepatocytes", ]
 absolute_display$row <- factor(absolute_display$row, levels = rev(paste(
   c("CSB334", "CSB335", "CSB336"),
-  c("CSB334 Neg2", "CSB335 vehicle", "CSB336 Neg2"), sep = "\u001f")))
+  c("CSB334 siCtrl", "CSB335 vehicle", "CSB336 siCtrl"), sep = "\u001f")))
 stopifnot(nrow(absolute_display) == 3L * length(PROGRAMMES), !anyNA(absolute_display$row))
 
 top <- cell_matrix(within_display, strips = TRUE) +

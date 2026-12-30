@@ -251,12 +251,12 @@ ekd_panel_c <- function(effects, fcg, scores) {
     ggplot2::geom_point(ggplot2::aes(colour = fcg_direction), size = .7, stroke = 0) +
     ggplot2::geom_text(data = s, ggplot2::aes(x = -Inf, y = Inf, label = label), hjust = -.08, vjust = 1.15,
       size = 6.5, size.unit = "pt", family = manuscript_panel_font, lineheight = .95) +
-    ggplot2::facet_wrap(~ sirna, nrow = 1L, labeller = ggplot2::as_labeller(function(x) paste(x, "siRNA"))) +
+    ggplot2::facet_wrap(~ sirna, nrow = 1L, labeller = ggplot2::as_labeller(function(x) paste0("si", x))) +
     ggplot2::scale_colour_manual(values = c(GONADAL_COLORS, Other = "grey75"), breaks = c("Ovaries", "Testes"),
       labels = c("Female-biased in FCG", "Male-biased in FCG"), name = NULL) +
-    ggplot2::labs(x = "FCG whole-liver gonadal sex effect (t, testes − ovaries)", y = "Knockdown effect (t, siRNA − Neg2)") +
+    ggplot2::labs(x = "FCG whole-liver gonadal sex effect (t, testes − ovaries)", y = "Knockdown effect (t, siRNA − siCtrl)") +
     msp_theme(7.5) + ggplot2::theme(legend.position = "bottom", strip.background = ggplot2::element_blank(),
-      strip.text = ggplot2::element_text(face = "italic"))
+      strip.text = ggplot2::element_text(face = "plain"))
   msp_panel(plot, list(points = points, stats = s[setdiff(names(s), "label")]), 170, 62)
 }
 

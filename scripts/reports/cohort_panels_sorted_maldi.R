@@ -167,19 +167,21 @@ sorted_maldi_concordance <- function(path, tables = SORTED_MALDI_TABLES) {
 
 # S15F names, placed by hand for the male-minus-female layout: ten names of up to half the panel's width sit
 # around the seven ions in the upper right and the three in the lower left,
-# and at 7 pt ggrepel leaves two pairs overprinted at any padding. x, y: left end and middle of the name;
+# and at 7 pt ggrepel leaves two pairs overprinted at any padding. All stand left of the vertical zero line, the seven in the
+# order that keeps their leaders from crossing. x, y: end (hjust 1) or start (0) and middle of the name;
 # from_x, from_y: where its leader starts. The points themselves are never moved; the panel stops if the set changes.
-SORTED_MALDI_LABELS <- utils::read.csv(text = "label,x,y,from_x,from_y
-SM(18:1;O2/22:0),-.66,.33,-.09,.325
-PE(18:0_22:6),-.56,.27,-.09,.265
-PE(20:1_22:6),-.56,.21,-.09,.205
-PE(20:0_22:6),-.56,.15,-.09,.145
-PE(16:1_22:6),-.56,.09,-.09,.085
-PE(17:0_22:6),-.56,.03,-.09,.025
-CL(18:1_18:2_18:2_20:3),-.90,-.03,-.09,-.035
-PI(16:0_18:2),-.92,-.30,-.47,-.32
-SM(18:1;O2/16:0),-1.00,-.50,-.45,-.47
-PI(18:0_18:2),-.92,-.69,-.47,-.68")
+SORTED_MALDI_LABELS <- utils::read.csv(text = "label,x,y,from_x,from_y,hjust
+PE(20:0_22:6),-.10,.90,-.085,.90,1
+SM(18:1;O2/22:0),-.10,.787,-.085,.787,1
+PE(20:1_22:6),-.10,.674,-.085,.674,1
+CL(18:1_18:2_18:2_20:3),-.10,.561,-.085,.561,1
+PE(18:0_22:6),-.10,.448,-.085,.448,1
+PE(16:1_22:6),-.10,.335,-.085,.335,1
+PE(17:0_22:6),-.10,.222,-.085,.222,1
+PI(16:0_18:2),-.92,-.29,-.405,-.32,0
+SM(18:1;O2/16:0),-1.00,-.50,-.33,-.465,0
+PI(18:0_18:2),-.92,-.69,-.405,-.66,0")
+SORTED_MALDI_Y <- c(-.78, .97)   # headroom for the seven names, 8 pt apart, between the top edge and the zero line
 
 sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
   result <- sorted_maldi_concordance(path, tables)
@@ -202,7 +204,9 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
   if (!setequal(labelled$label, SORTED_MALDI_LABELS$label))
     stop("The named ions of S15F changed; place their labels again in SORTED_MALDI_LABELS", call. = FALSE)
   labelled <- merge(labelled, SORTED_MALDI_LABELS, by = "label")
-  note <- sprintf("\u03c1 = %.2f, p = %s\n%d of %d sorted\np < %.1f replicate", all$spearman_rho,
+  stopifnot("An ion of S15F lies outside its y axis" =
+    all(ions$maldi_interaction > SORTED_MALDI_Y[1L] & ions$maldi_interaction < SORTED_MALDI_Y[2L]))
+  note <- sprintf("\u03c1 = %.2f\np = %s\n%d of %d sorted\np < %.1f replicate", all$spearman_rho,
     formatC(all$spearman_p, digits = 1, format = "g"), all$n_both_same_sign, all$n_sorted_significant, SORTED_MALDI_ALPHA)
   plot <- ggplot2::ggplot(ions, ggplot2::aes(sorted_interaction, maldi_interaction)) +
     ggplot2::geom_hline(yintercept = 0, colour = "grey62", linewidth = .25, linetype = "dashed") +
@@ -210,14 +214,14 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
     ggplot2::geom_point(ggplot2::aes(colour = group, size = group, shape = group), stroke = .35) +
     ggplot2::geom_segment(data = labelled[!is.na(labelled$from_x), ], ggplot2::aes(x = from_x, y = from_y,
       xend = sorted_interaction, yend = maldi_interaction), linewidth = .2) +
-    ggplot2::geom_text(data = labelled, ggplot2::aes(x = x, y = y, label = label), hjust = 0, size = 7 / ggplot2::.pt,
+    ggplot2::geom_text(data = labelled, ggplot2::aes(x = x, y = y, label = label, hjust = hjust), size = 7 / ggplot2::.pt,
       family = manuscript_panel_font) +
     ggplot2::annotate("text", x = Inf, y = -Inf, label = note, hjust = 1.02, vjust = -.3, size = 6 / ggplot2::.pt,
       family = manuscript_panel_font, lineheight = .95) +
     ggplot2::scale_colour_manual(values = c(other = "grey72", discordant = "grey45", concordant = "black"), guide = "none") +
     ggplot2::scale_size_manual(values = c(other = .9, discordant = 1.1, concordant = 1.3), guide = "none") +
     ggplot2::scale_shape_manual(values = c(other = 16, discordant = 1, concordant = 16), guide = "none") +
-    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.22, .05))) +
+    ggplot2::scale_y_continuous(limits = SORTED_MALDI_Y, breaks = c(-.6, -.3, 0, .3, .6, .9), expand = ggplot2::expansion(0)) +
     ggplot2::labs(x = msp_axis_title("Sorted hepatocytes", "male \u2212 female, log2 PC / PP", second_line = TRUE),
       y = msp_axis_title("MALDI-MSI", "male \u2212 female, log2 PC / PP", second_line = TRUE)) +
     msp_theme(7) + msp_markdown_titles()

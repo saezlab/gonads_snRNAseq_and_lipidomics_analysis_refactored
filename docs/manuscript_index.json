@@ -18,7 +18,7 @@
     "S8": "ABC",
     "S9": "ABC",
     "S10": "ABCD",
-    "S11": "ABCDE",
+    "S11": "ABCDEF",
     "S12": "ABC",
     "S13": "ABCDEFGH",
     "S14": "ABCDEF",
@@ -2040,6 +2040,28 @@
         "results/figure_panels/FigureS11/FigureS11E.pdf"
       ],
       "note": "Drawn from the CSB335 lipid-treatment intensities. The LPS 18:0* annotation is tentative (the facility's asterisk). Higher in the LPS arm in 3 of 4 replicate sets, 1.26-fold, FDR 0.66."
+    },
+    {
+      "refs": [
+        "FigS11F"
+      ],
+      "sections": [
+        "03b"
+      ],
+      "title": "Lipids changed by the applied sphingomyelin SM(18:0;O2/16:0) in primary hepatocytes",
+      "state": "output",
+      "producer": "07",
+      "workflows": [
+        "19"
+      ],
+      "assets": [
+        "scripts/reports/sm_lipid_response_panel.R",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/TableS31_lipid_treatment_lipid_effects.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/lipid_treatment/tables/FigureS11F_sm_lipid_response_wells.csv",
+        "data/metabolomics/lipid_treatment_csb335_exp3_20261113_merged.csv",
+        "results/figure_panels/FigureS11/FigureS11F.pdf"
+      ],
+      "note": "The 8 of 700 lipids at BH FDR < 0.05 in the SM arm of Table S31 (five up, three down), one point per treated well (n = 4) as log2 fold change over the mean log2 abundance of the four vehicle wells. Fold changes and FDRs are read from Table S31, nothing is refitted, and the script stops if the mean of the wells differs from the fit."
     },
     {
       "refs": [
@@ -5025,7 +5047,7 @@
       "05b": "e49c061b8cf9041219bda85e72dbdb1f70d266b7e2475b62667da115d953be9a",
       "05c": "1739cea32c99cd68c158f5e6ed0d9963ca49fdb10d3309c9a61a4ddb30471229",
       "06": "713b3d5922f33c2c2e1fe517f613a50fbab421c35cbe0e1a412b037a29bb84fe",
-      "07": "6c7bef839c4a216c83f2d7090921f9d80cdd9b131d3a9739f3f60a8fc8070b21",
+      "07": "7595b4fe53754992e79c51b775f745533924f724b90c2d530c95c60504139780",
       "07b": "57fc7a0dcfe9bd01bc9a9841fc4a97830450c8287d4c56e5fbab36e87bac39bb",
       "07c": "e6a6c532b4ed894f1744d66a07f7c21e3d3e6f75ee8f67f54e385f2d638ed5e0",
       "08": "602bb8d479a843e9054a99d08f331397ffdb65245472894ab5c39200d97300e6",
@@ -5037,16 +5059,16 @@
       "15": "e9342a66fa5e6e10b871844540f7bfa911b61c07048fed312297fd805abe6eea",
       "16": "69986445980d6f2624d319d03b19d28705bef96ad052a5ca151b3dbac5cfa724",
       "17": "37cee43432716f510434a3cb1aeba1a6beab693fad9a23cda3a84d18d2672727",
-      "18": "836124c993ce5c845b6b32cf6762366b09c3baf4f5a848d51f23601feae12239",
-      "19": "983c575992d983ebbe5a9469f1cbceb72df70aebe9f134fb7b6609eb2f9b779c",
+      "18": "993b0af25edf07c962e8964fc273951b81beadc5aae856569ec1cb5b1d85393d",
+      "19": "acd64cb0eae9e7a21a324f35e56d121b3174bf64f03ec2b4952c4058d8326338",
       "23": "2288b110a15d2c3a44d3237d9133f3e2964994ebf0460f8334a01c78e0219808",
       "24": "8624c0fd2c73a3ef6862b4571c5ae89f8c5348cd08388299145ec0e644f3a7c1",
       "25": "3232628295c3ee76d5d3d802e4ad6c7859c21879c3ae78c14e37d407e26ab708",
-      "26": "3e65e7075af4c2092a2fe962cfc9487bb5b3e70372ea91ef5016c8a9ada8a3f0",
+      "26": "b947fa32aef329d01ea1c582ca3134d1308672f51164f1fb05e73813800bd10a",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "0cb828c17862176b4824609c09af1a3a78aaf99a1f4105254419a3725586bf0b",
       "29": "a78bb21b8a3ba1da8b445516c991d8a12936d9fa7bd97be304d5aac4ea927e03",
-      "30": "c924bc34a7da6d71ee86e85d5cb955bb7d688c7dbd260fe66e7ac7dc06a4e7ab",
+      "30": "2cea4535b53a86bfbc3716aab8bbbe2b3fd4469ca9093817a917ed2fcbc16c1a",
       "31": "2532db14a015bddd9bf3591e338465887b0d467014bb9047957415522a0d4cb0",
       "32": "7e64b8f80cde1d67393af78c04487c30b41fd7113aafad400c5b53f1b9c9f82b",
       "33": "10716104d5069ed4e15f7e02a667d4a4fb9e0f61ea87199c234e480b8f09f1ac",
@@ -5077,21 +5099,21 @@
       "56": "1afda31448abb8575a169118271c4578d288eb3797f2dd8d4559d88453c35ff9",
       "6A_layouts": "0e47d5e2bcf1ec6decfe11d1423002f3d6f91581ab397dbac057cfb3aeb52fd3",
       "6BE_manuscript": "a0fc6b5ca823edfbcf655a00cd041d506d52cdc9c116a5ab9d9de5e993e3de8f",
-      "6BE_revised": "d10ffc57c556ae52f19baf03308b25216dd54939154a3098b65f8c106cbde981",
+      "6BE_revised": "a590a86d21fda3866c42fbe8c682356bb12e8f648bde05a74fcda0e8465b7337",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "053d19c43dcf91c3d3f1d52ca30b48df753108e929c907aa1ba0285674474795",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "e5958d66777e10beb2ebced8f05802b6e6740d067640b602785ae327fe8e9837",
+      "MOON_MANUSCRIPT": "596733b0d3d1fd923d095b28219f58cef28d948a1c3f9c3956080e08aa84b3a1",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "8549c694bc70b5975f9bef1c0c72aaa3f5c7bf1e2279e1c9f90a7567dc8bd364",
-      "enzyme_knockdown_arm_grid": "c5ef648c8e2b43717e3fe66d21e6ad9a9653c0b2b6d166120a2b79a94af22b00",
-      "enzyme_knockdown_class_survey": "3cbd420d7fbaf0a1bfc6fa818e4d5275e047a12f3b53314139a84318d5b0b267",
+      "enzyme_knockdown_arm_grid": "dea782d196e8af4f4fc7c8fa30e4cf8c1646beaa9d8885cb84868bd4a391b3ae",
+      "enzyme_knockdown_class_survey": "550aeb4e75862f7c899a7e5b566488df0cb7fec35a5cabfa81cfc6c5a115433e",
       "enzyme_knockdown_design_schematic": "bd96ca0158ee41f4b57fa4348012869a376b8b7f33a0ede9bd77a99fffda454e",
-      "enzyme_panel_zonation": "e6ef6a5a38dcb0186a407adebecee7d2b1ea270e4605101fa6a012615f4a14b8",
-      "saved_manuscript_panels": "b12b8eabf6f08ba94e382c2a12abf66b3e71827ea8a73946f5b0e4479e363820",
-      "spatial_sorting_design_schematic": "da6a7878982ecfae70650085d78870f363addfe5f18ecf5b270ed2cfed8ce201",
-      "sphingolipid_chain_length_panels": "ab5b355341acbe67469d380ec77f642f36025aec7689b618b9412c6147862cab"
+      "enzyme_panel_zonation": "f0cac48225151e66d12be9498de0e71f92593e0e09b850d667034c58f00958d8",
+      "saved_manuscript_panels": "40e73774bbabda0092dd6bf59762b27df4f6bcb50cdb0c14ceacdb50e4d31abf",
+      "spatial_sorting_design_schematic": "8998e7d8cd9f64136bdb5807c66466a864a4b816b1a426c6b919e6a2ac54fffa",
+      "sphingolipid_chain_length_panels": "a5fdba7bd500ce264907bbc1a4d6cb18c1a93e9793ffad7560aece21e77afb67"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -5112,7 +5134,7 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "e91a182034a37ce77b5482bb7c452a46de22a921eb66a7d11ca0f159b0f4f390",
+      "scripts/reports": "a63087b0d0d8edc5055b3c34811d36f8edcfe3cba3b34fd4560e58bd63c23445",
       "scripts/runners": "15c31bbcc91e9d0a679d5f3b7c2c9604505b01d5b17e71e8fa8d2ab8809015cb",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",

@@ -326,7 +326,7 @@ sirna_efficiency_panel <- function(table, points, roster) {
     ggplot2::scale_x_continuous(breaks = c(0, .5, 1, 1.5, 2, 3)) +
     ggplot2::scale_fill_manual(values = colours, breaks = names(colours)[1:2],
       labels = c("Efficient", "Inefficient"), name = NULL) +
-    ggplot2::labs(x = "Fraction of mean Neg2 CPM", y = NULL) + base_theme +
+    ggplot2::labs(x = "Fraction of mean siCtrl CPM", y = NULL) + base_theme +
     ggplot2::theme(legend.position = "bottom", strip.text.y.left = ggplot2::element_text(angle = 0, hjust = 1))
   values <- table |>
     dplyr::transmute(round, row, CPM = formatC(control_cpm, format = "fg", digits = 2L),
@@ -344,7 +344,7 @@ sirna_efficiency_panel <- function(table, points, roster) {
       axis.line = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
       axis.text.y = ggplot2::element_blank(), strip.text = ggplot2::element_blank())
   plot <- patchwork::wrap_plots(bars, ledger, widths = c(1, 1.85)) +
-    patchwork::plot_annotation(caption = "Open circle: 0.1 ≤ Neg2 CPM < 1. Cross: Neg2 CPM < 0.1.",
+    patchwork::plot_annotation(caption = "Open circle: 0.1 ≤ siCtrl CPM < 1. Cross: siCtrl CPM < 0.1.",
       theme = ggplot2::theme(plot.caption = ggplot2::element_text(family = manuscript_panel_font, size = 7, hjust = 0)))
   msp_panel(plot, list(points = points, roster = roster), 174, 115)
 }

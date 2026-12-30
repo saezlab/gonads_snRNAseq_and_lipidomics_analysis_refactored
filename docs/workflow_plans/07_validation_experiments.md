@@ -251,6 +251,9 @@ manuscript quotes with Table S31. Only Cer(d18:1/22:0) broadly remodelled the li
 mostly downwards and mostly outside the ceramide class, mirroring its broad
 transcriptional response (Figure S11B).
 
+`scripts/reports/sm_lipid_response_panel.R` draws the SM arm (Figure S11F): the eight lipids at BH q < 0.05 in
+Table S31, one point per treated well. It reads the fit and the wells and stops if they disagree.
+
 ### Chain specificity of the C22:0 response (Figures 4J, S11D and S7D)
 
 `scripts/reports/c22_ceramide_chain_specificity.R` (17 December 2026) reads the saved

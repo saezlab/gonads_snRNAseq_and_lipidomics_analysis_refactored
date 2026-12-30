@@ -232,6 +232,8 @@ msp_house_grob <- function(grob) {
 # to the em) with the line thickened inwards to MSP_SEX_LINE_PT. A symbol smaller than 9.5 pt is drawn at 9.5 pt about its
 # own middle, because at 7 pt that line closes the ring. The words keep their places.
 MSP_INLINE_SEX_PT <- 9.5
+# A symbol raised to 9.5 pt reaches over the space before a comma, so the comma after it moves this far off (points).
+MSP_SEX_COMMA_PT <- .7
 msp_inline_symbol <- function(sex, x, y, colour, size) {   # x, y: the glyph's origin on the baseline, in points
   middle <- list(male = c(768, 590), female = c(767.5, 534))[[sex]] / 2048
   drawn <- max(size, MSP_INLINE_SEX_PT); em <- drawn / 2048
@@ -273,6 +275,8 @@ msp_symbol_grob <- function(grob) {
       if (!length(parts)) return(NULL)
       from <- vapply(seq_along(parts), function(j) width(paste(parts[seq_len(j - 1L)], collapse = "")), 0) - one(hjust, i) * width(lines[k])
       base <- foot + (length(lines) - k) * leading
+      before <- c("", parts)[seq_along(parts)]
+      from <- from + MSP_SEX_COMMA_PT * cumsum(before %in% c("\u2642", "\u2640") & startsWith(parts, ","))
       lapply(seq_along(parts), function(j) {
         sex <- c("\u2642" = "male", "\u2640" = "female")[parts[j]]
         if (!is.na(sex)) msp_inline_symbol(sex[[1L]], from[j], base, if (is.null(gp$col)) "black" else gp$col, size) else

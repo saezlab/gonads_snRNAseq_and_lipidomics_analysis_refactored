@@ -80,6 +80,10 @@ FONTS = {}  # filled by register_fonts(): the panel letter face and the placehol
 # Manuscript figure -> letter groups that each become their own supplementary figure.
 # Empty since 18 December 2026, when the manuscript itself split old S6, S10, S15 and S17 (19 -> 24 figures).
 SPLITS = {}
+# Figures whose rows stand INK_GAP apart from ink to ink, as in the main figures, where a panel's own margins do
+# not count and the letters do. In every other figure ROW_GAP separates the panel pages, which is close enough.
+INK_SPACED = {"S2", "S3", "S9", "S12", "S13", "S15", "S17", "S18"}
+INK_GAP = 19.5
 
 
 class Slot:
@@ -139,6 +143,35 @@ def pack_rows(curated, slots):
     return rows
 
 
+def ink_edges(path):
+    """The top and bottom of a panel's ink in its own page coordinates, from Ghostscript's bounding box."""
+    report = subprocess.run(["gs", "-q", "-dNOPAUSE", "-dBATCH", "-dSAFER", "-sDEVICE=bbox", str(path)],
+                            capture_output=True, text=True, check=True).stderr
+    box = [line.split()[1:] for line in report.splitlines() if line.startswith("%%HiResBoundingBox:")]
+    if len(box) != 1:
+        raise ValueError(f"Ghostscript reports no single bounding box for {path}")
+    return float(box[0][3]), float(box[0][1])
+
+
+def row_gaps(figure, sized):
+    """The distance from the bottom of each row's box to the top of the next one, in points."""
+    if figure not in INK_SPACED:
+        return [ROW_GAP] * (len(sized) - 1)
+    edges = []  # of each row: white above its ink (negative where a letter rises over the box) and below it
+    for row, scale, height in sized:
+        above, below = [-LETTER_RISE], []
+        for slot in row:
+            if slot.source is None:
+                above.append(0)
+                below.append(height - slot.height * scale)
+                continue
+            top, bottom = ink_edges(slot.source)
+            above.append((float(slot.page.cropbox.top) - top) * scale)
+            below.append(height - (float(slot.page.cropbox.top) - bottom) * scale)
+        edges.append((min(above), min(below)))
+    return [INK_GAP - edges[i][1] - edges[i + 1][0] for i in range(len(edges) - 1)]
+
+
 def fit_page(rows):
     """Scale each row to the text block, keeping every panel at 100% unless its row cannot fit.
 
@@ -155,13 +188,13 @@ def fit_page(rows):
     return sized
 
 
-def page_height(sized):
+def page_height(sized, gaps):
     """As tall as the rows need: the margins, the headroom for the first row's letter and the gaps."""
     return (2 * MARGIN + LETTER_RISE + sum(height for _, _, height in sized)
-            + (len(sized) - 1) * ROW_GAP)
+            + sum(gaps))
 
 
-def place(sized, height_of_page):
+def place(sized, height_of_page, gaps):
     """Every row centred on the page, with one gap between its panels.
 
     Rows were flush left against MARGIN until 28 December 2026, so a row of narrow panels left
@@ -184,7 +217,7 @@ def place(sized, height_of_page):
         for column, slot in enumerate(row, 1):
             yield row_number, column, slot, left, top, scale
             left += slot.width * scale + COLUMN_GAP
-        top -= height + ROW_GAP
+        top -= height + (gaps[row_number - 1] if row_number <= len(gaps) else 0)
 
 
 def draw_placeholder(drawing, figure, slot, x, y, scale):
@@ -211,7 +244,8 @@ def draw_placeholder(drawing, figure, slot, x, y, scale):
 
 def assemble(figure, curated, slots, directory):
     sized = fit_page(pack_rows(curated, slots))
-    page = (PAGE_WIDTH, page_height(sized))
+    gaps = row_gaps(figure, sized)
+    page = (PAGE_WIDTH, page_height(sized, gaps))
     labels_pdf = io.BytesIO()
     # The canvas declares its initial font in every page's resources whether or not a glyph is
     # set in it, so it starts on the panel letters' face and the page carries no unembedded one.
@@ -221,7 +255,7 @@ def assemble(figure, curated, slots, directory):
     writer.add_metadata({"/Title": f"Figure {figure}"})
     sheet = writer.add_blank_page(*page)
     placements = []
-    for row, column, slot, x, top, scale in place(sized, page[1]):
+    for row, column, slot, x, top, scale in place(sized, page[1], gaps):
         y = top - slot.height * scale
         if slot.page is None:
             draw_placeholder(drawing, figure, slot, x, y, scale)
