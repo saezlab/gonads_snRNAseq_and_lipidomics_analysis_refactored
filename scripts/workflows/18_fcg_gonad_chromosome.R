@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Revised Figures S1H and S4A and Table S4.
+# Revised Figures S1G and S4A and Table S4.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 source("scripts/config/analysis_release.R")
 source("scripts/config/plotting_themes.R")
@@ -167,11 +167,12 @@ run_fcg_gonad_chromosome <- function(args = commandArgs(TRUE)) {
   staging <- tempfile(paste0(".", basename(output), "-"), tmpdir = dirname(output))
   dir.create(staging)
   on.exit(unlink(staging, recursive = TRUE), add = TRUE)
-  panels <- c(S1H = "01_gonadal_sex_and_hepatic_lipid_homeostasis",
+  panels <- c(S1G = "01_gonadal_sex_and_hepatic_lipid_homeostasis",
     S4A = "02_gonadal_sex_and_hepatocyte_gene_expression")
   for (panel in names(panels)) dir.create(file.path(staging, panels[[panel]], "panels"), recursive = TRUE)
   stems <- file.path(staging, panels, "panels", paste0("Figure", names(panels)))
-  manuscript_panel_graphics(factorial_panel(lipid), stems[[1L]], 148, 74)
+  # 113 mm: Figure S1G shares its row with S1F.
+  manuscript_panel_graphics(factorial_panel(lipid), stems[[1L]], 113, 74)
   manuscript_panel_graphics(factorial_panel(rna, rna = TRUE), stems[[2L]], 148, 76)
   dir.create(file.path(staging, "supplementary_tables"))
   tables <- list("supplementary_tables/TableS4" = rbind(lipid$table, rna$table),
@@ -193,7 +194,7 @@ run_fcg_gonad_chromosome <- function(args = commandArgs(TRUE)) {
     file.path(staging, "README.md"), useBytes = TRUE)
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staging, "sessionInfo.txt"))
   if (file.exists(output) || !file.rename(staging, output)) stop("Could not publish to fresh directory: ", output)
-  message("Wrote Figures S1H and S4A and Table S4 to ", output)
+  message("Wrote Figures S1G and S4A and Table S4 to ", output)
 }
 
 if (sys.nframe() == 0L) run_fcg_gonad_chromosome()

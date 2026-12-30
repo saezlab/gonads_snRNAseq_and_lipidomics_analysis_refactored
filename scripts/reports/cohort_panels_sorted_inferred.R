@@ -1,4 +1,4 @@
-# Figure S16E (right) and the letter's sorted-fraction test of the Figure 6
+# Figure S15E (right) and the letter's sorted-fraction test of the Figure 6
 # zone associations: does the zone a lipid is ASSOCIATED with through its
 # sex-polarised partner gene (Figure 6B-C, Table S28) match the zone in which
 # the lipid is MEASURED in the magnetically sorted PC and PP fractions?
@@ -155,7 +155,7 @@ sorted_inferred_zone_agreement <- function(path) {
   }))
   summary <- rbind(summary, lipid_summary)
   primary <- summary[summary$comparison == "unsigned, all matched partners (primary)" & startsWith(summary$level, "gene"), ]
-  message(sprintf("S16E inferred vs sorted zone: %d of %d genes agree (%.1f%%; null %.1f%%, p = %.3g); %d of %d Figure 6 lipids matched",
+  message(sprintf("S15E inferred vs sorted zone: %d of %d genes agree (%.1f%%; null %.1f%%, p = %.3g); %d of %d Figure 6 lipids matched",
     primary$n_agree[1], primary$n[1], primary$pct_agree[1], primary$null_mean_pct[1], primary$perm_p[1], length(unique(matched$node2)), length(unique(edges$node2))))
   list(summary = summary, per_gene = as.data.frame(per_gene),
     per_edge = matched[c("node1", "node2", "category", "sex", "zone", "correlation", "sorted_log2_PC_PP", "sorted_p",
@@ -168,7 +168,7 @@ sorted_inferred_zone_plot <- function(result) {
     startsWith(result$summary$level, "gene"), ]
   primary$group <- factor(ifelse(primary$level == "gene", "All", sub("^gene_", "", primary$level)),
     levels = c("All", "OPC", "OPP", "TPC", "TPP"))
-  # Two lines, not one: the five counts sit over five categories, and on the narrower S16E of
+  # Two lines, not one: the five counts sit over five categories, and on the narrower S15E of
   # 28 December 2026 a one-line "37/107" is wider than the category it names, so neighbouring
   # labels ran into each other ("37/1072/10"). Stacked, each label is at most three glyphs wide.
   primary$label <- sprintf("%d/\n%d", primary$n_agree, primary$n)
@@ -186,23 +186,23 @@ sorted_inferred_zone_plot <- function(result) {
 }
 
 # ---------------------------------------------------------------------------------
-# Figure S16G: the sorted-fraction lipid species whose zonation runs the OPPOSITE WAY in the two sexes.
+# Figure S15G: the sorted-fraction lipid species whose zonation runs the OPPOSITE WAY in the two sexes.
 #
 # NEW ON 29 DECEMBER 2026, in the slot the three-assay correlation matrix held. James: "keep only what
 # supports the narrative" - the separability result is out of the manuscript and its Results citation is
-# gone, so cohort_panels_three_assay.R no longer draws a panel of Figure S16. Its script, its saved
+# gone, so cohort_panels_three_assay.R no longer draws a panel of Figure S15. Its script, its saved
 # source tables and its correlations stay in the repository; only its place in this figure goes.
 #
-# The data are EXACTLY the table that feeds S16E: sorted_clean_lipidome()$zonation, which
-# sorted_inferred_zone_agreement() hands back untouched as $sorted_zonation and S16E commits as
-# FigureS16E_sorted_lipidome_zonation.csv. It is recomputed here rather than read back, so the two
+# The data are EXACTLY the table that feeds S15E: sorted_clean_lipidome()$zonation, which
+# sorted_inferred_zone_agreement() hands back untouched as $sorted_zonation and S15E commits as
+# FigureS15E_sorted_lipidome_zonation.csv. It is recomputed here rather than read back, so the two
 # panels cannot drift apart. Only the cheap half of that call is made: the 10,000 within-sex
-# permutations behind S16E's gene-agreement test say nothing about this panel.
+# permutations behind S15E's gene-agreement test say nothing about this panel.
 #
 # One point per species, female log2 PC / PP against male log2 PC / PP, all 774. A species is coloured
 # when the two sexes put it on OPPOSITE sides of zero AND at least one sex reaches a nominal p < 0.05,
 # in the colour of the sex that reads pericentral (ZONATION_GONAD_COLORS, the scheme Figure 5 and the
-# rest of Figure S16 are drawn in); every other species is grey. The two quadrant counts are printed
+# rest of Figure S15 are drawn in); every other species is grey. The two quadrant counts are printed
 # small inside their own quadrants in their own colour, so they are the panel's key as well as its
 # result - the first submission's habit of writing a key as coloured words rather than a legend box.
 #
@@ -210,7 +210,7 @@ sorted_inferred_zone_plot <- function(result) {
 # correction across the lipidome. No adjusted p is printed or implied anywhere in the panel or its axis
 # titles, and the claim the panel supports is the one the Results makes - PUTATIVELY inverted.
 #
-# The two Figure S16E species are named, PI 36:2 among the 41 and PI 40:6 outside them, so the reader
+# The two Figure S15E species are named, PI 36:2 among the 41 and PI 40:6 outside them, so the reader
 # can find the panel above in this one. Their labels are placed by hand in the panel's own data units,
 # in the empty right-hand half, with a leader to the point; the points are never moved. The envelope
 # they were placed for is asserted below.
@@ -232,26 +232,26 @@ sorted_inverted_species <- function(path) {
 sorted_inverted_species_panel <- function(path) {
   z <- sorted_inverted_species(path)
   counts <- table(z$group)
-  # Verified against FigureS16E_sorted_lipidome_zonation.csv on 29 December 2026. A data change that
+  # Verified against FigureS15E_sorted_lipidome_zonation.csv on 29 December 2026. A data change that
   # moves any of them fails here rather than silently restating the Results sentence.
-  stopifnot("Figure S16G no longer has 774 sorted-fraction lipid species" = nrow(z) == 774L,
-    "A Figure S16G species is no longer one row" = !anyDuplicated(z$lipid),
-    "Figure S16G no longer has 205 species with opposite-sign zonation in the two sexes" =
+  stopifnot("Figure S15G no longer has 774 sorted-fraction lipid species" = nrow(z) == 774L,
+    "A Figure S15G species is no longer one row" = !anyDuplicated(z$lipid),
+    "Figure S15G no longer has 205 species with opposite-sign zonation in the two sexes" =
       sum(z$opposite_sign) == 205L,
-    "Figure S16G no longer has 41 opposite-sign species with nominal p < 0.05 in at least one sex" =
+    "Figure S15G no longer has 41 opposite-sign species with nominal p < 0.05 in at least one sex" =
       sum(z$group != "other") == 41L,
-    "Figure S16G no longer has 14 female-pericentral / male-periportal species" =
+    "Figure S15G no longer has 14 female-pericentral / male-periportal species" =
       counts[["female_pericentral"]] == 14L,
-    "Figure S16G no longer has 27 male-pericentral / female-periportal species" =
+    "Figure S15G no longer has 27 male-pericentral / female-periportal species" =
       counts[["male_pericentral"]] == 27L,
-    "PI 36:2 is no longer one of Figure S16G's inverted species" =
+    "PI 36:2 is no longer one of Figure S15G's inverted species" =
       z$group[match("PI(18:0_18:2)", z$lipid)] == "female_pericentral",
-    "A Figure S16G label has no species to point at" = all(SORTED_INVERTED_LABELS$lipid %in% z$lipid))
+    "A Figure S15G label has no species to point at" = all(SORTED_INVERTED_LABELS$lipid %in% z$lipid))
   labels <- merge(SORTED_INVERTED_LABELS, z[c("lipid", "species", "log2_PC_PP_female", "log2_PC_PP_male")],
     by = "lipid")
-  stopifnot("Figure S16G no longer names PI 36:2 and PI 40:6" = setequal(labels$species, c("PI 36:2", "PI 40:6")),
+  stopifnot("Figure S15G no longer names PI 36:2 and PI 40:6" = setequal(labels$species, c("PI 36:2", "PI 40:6")),
     # The labels sit in the empty right-hand half; a species that leaves this envelope needs them placed again.
-    "A Figure S16G species has left the envelope its labels were placed for" =
+    "A Figure S15G species has left the envelope its labels were placed for" =
       max(z$log2_PC_PP_female) < 3.5 && min(z$log2_PC_PP_female) > -1.9 &&
       max(z$log2_PC_PP_male) < 2 && min(z$log2_PC_PP_male) > -2.6)
   colours <- c(other = "grey78", female_pericentral = unname(ZONATION_GONAD_COLORS[["OPC"]]),
@@ -285,8 +285,8 @@ sorted_inverted_species_panel <- function(path) {
     # Illustrator as loose pieces (scripts/config/plotting_themes.R).
     ggplot2::labs(x = "**\u2640** sorted log2 PC / PP", y = "**\u2642** sorted log2 PC / PP") +
     msp_theme(7) + msp_markdown_titles()
-  message(sprintf("S16G: %d sorted species, %d opposite-sign between the sexes, %d of those with nominal p < 0.05 in one sex (%d %s PC, %d %s PC); none survives BH correction",
+  message(sprintf("S15G: %d sorted species, %d opposite-sign between the sexes, %d of those with nominal p < 0.05 in one sex (%d %s PC, %d %s PC); none survives BH correction",
     nrow(z), sum(z$opposite_sign), sum(z$group != "other"), counts[["female_pericentral"]], "\u2640",
     counts[["male_pericentral"]], "\u2642"))
-  msp_panel(plot, list(sorted_inverted_species = z), 62, 56)  # 95 + 68 + 62 mm: the E-F-G row of Figure S16
+  msp_panel(plot, list(sorted_inverted_species = z), 62, 56)  # 95 + 68 + 62 mm: the E-F-G row of Figure S15
 }

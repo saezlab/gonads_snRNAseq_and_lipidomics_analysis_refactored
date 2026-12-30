@@ -196,7 +196,7 @@ S13D_OFFSET = {"20260315/fpc_dapi": (103.0, 45.0), "20260315/fpp_dapi": (103.0, 
 
 
 # ---- Figure 5D: Aox3 in a female and a male core ---------------------------------------------------
-# The middle 1131 x 1131 um of the two fields Figure S17C showed until 29 December 2026 (1131 x 1580 um), one crop
+# The middle 1131 x 1131 um of the two fields Figure S17D showed until 29 December 2026 (1131 x 1580 um), one crop
 # size and one colour scale for both sexes. Square since 30 December 2026: a smaller crop, not a stretched image. The plot under this page (Figure5D_plot.pdf) carries the numbers for all ten cores.
 AOX3_FIELDS = {"female": (8312.0, 1460.5, 1131.0, 1131.0), "male": (2344.0, 1460.5, 1131.0, 1131.0)}
 AOX3_SCALE = (1, 22)                         # transcripts per 10 x 10 um bin at the ends of the colour scale

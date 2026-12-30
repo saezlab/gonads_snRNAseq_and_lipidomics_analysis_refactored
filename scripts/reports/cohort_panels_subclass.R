@@ -1,4 +1,4 @@
-# Figures S2B, S2C and S2F: the gonadal sex difference below the lipid class.
+# Figures S2E, S2B and S2C: the gonadal sex difference below the lipid class.
 #
 # Figure 1D and Figure 1J read the lipidome one class at a time. Beyene et al. (PLoS Biol 2020)
 # read human plasma below the class, by ether linkage and by chain structure, and these two panels
@@ -6,7 +6,7 @@
 # scripts/core/lipid_subclass_structure.R, whose header carries the methods and the limits; this
 # file is the drawing, the geometry and the assertions that the drawing still fits the data.
 #
-#   S2B  Ether against diacyl. Left, the decomposition of four of Figure 1J's rows: each headgroup
+#   S2E  Ether against diacyl. Left, the decomposition of four of Figure 1J's rows: each headgroup
 #        measured in both forms becomes a diacyl row and an ether row, in Figure 1J's three columns
 #        and colours. The MOUSE column draws every measured FCG feature of those headgroups
 #        (244 diacyl, 97 ether), not the matched subset, because the mouse claim rests on the whole
@@ -22,17 +22,17 @@
 #        score, male minus female, with its 95% interval. The sign replicates in every cohort but
 #        the CSB177 sham mice, which is drawn rather than left out.
 #
-#   S2C  Chain length and double bonds, class by class. For each class, the male-minus-female
+#   S2B  Chain length and double bonds, class by class. For each class, the male-minus-female
 #        per-mouse slope of log2 abundance on total chain length and on total double bonds, fitted
 #        jointly, in four mouse cohorts, with the AusDiab slope beside it on its own axis because
 #        the human estimates are adjusted effects on a different scale and an order of magnitude
 #        smaller. Ceramides take two rows, N-acyl and sphingoid base: the sex effect is in the
 #        N-acyl chain, and the summed model of the other classes would hide it.
 #
-#   S2F  The exceptions of Figures 1E and 1H - SM with 39-41 carbons and TG with 48-54 - as one number
-#        per mouse in six cohorts. A slope (S2C) cannot show a bounded pocket of species.
+#   S2C  The exceptions of Figures 1E and 1H - SM with 39-41 carbons and TG with 48-54 - as one number
+#        per mouse in six cohorts. A slope (S2B) cannot show a bounded pocket of species.
 #
-# Figure S2B replaces the panel that workflow 19 built as `plasma_ether_lipids` and that no figure
+# Figure S2E replaces the panel that workflow 19 built as `plasma_ether_lipids` and that no figure
 # ever carried a letter for; plasma_ether_panel() moved here from cohort_panels_plasma.R on
 # 27 December 2026 and gained the mouse feature set and the cohort column at the same time.
 
@@ -43,13 +43,13 @@ source("scripts/core/beyene_plasma_lipidomics.R", local = TRUE)
 # The lumping may stay only because this panel shows the split; the mapping is the same one.
 SUBCLASS_ETHER_PAIRS <- c("PC O-" = "PC", "PE O-" = "PE", "LPC O-" = "LPC", "LPE O-" = "LPE")
 
-# The classes of Figure S2C, in the order they are drawn, top to bottom. LPE, PE and the ceramides
+# The classes of Figure S2B, in the order they are drawn, top to bottom. LPE, PE and the ceramides
 # are the rows the sub-class screen turned up; SM, BMP, PG and TG are here so that nothing the
 # four species-level regressions of the old S2B-S2E supported is lost.
 SUBCLASS_SLOPE_CLASSES <- c("LPE", "PE", "Cer", "SM", "BMP", "PG", "TG")
 SUBCLASS_SLOPE_ROWS <- c("LPE", "PE", "Cer, N-acyl", "Cer, sphingoid base", "SM", "BMP", "PG", "TG")
-# The four cohorts of Figure S2C. CF453 WD and the CSB177 sham mice are in Figure S2B's cohort
-# column, where the exception matters; S2C asks whether the chain signature replicates on standard
+# The four cohorts of Figure S2B. CF453 WD and the CSB177 sham mice are in Figure S2E's cohort
+# column, where the exception matters; S2B asks whether the chain signature replicates on standard
 # husbandry, so it keeps the four standard-diet or control arms.
 SUBCLASS_SLOPE_COHORTS <- c("FCG", "B6 38 wk", "CF453 SD", "Cyp2c38 controls")
 # A grey ramp rather than four hues, so the sex colours stay the manuscript's own and are not spent
@@ -58,13 +58,11 @@ SUBCLASS_COHORT_GREY <- c(FCG = "black", `B6 38 wk` = "grey25", `CF453 SD` = "gr
   `Cyp2c38 controls` = "grey58", AusDiab = "black")
 
 # Panel geometry, in millimetres, chosen against the page the assembler builds. Figure S2's text
-# block is 612 - 2 x 6 mm = 577.98 pt wide. The two panels stood a row each at 139 mm until
-# 28 December 2026; they now share one row, which leaves 197.9 mm of panel once the 17.01 pt
-# column gap is taken off, so the two widths sum to 196 mm and Figure S2 fits one page of the
-# manuscript Doc. S2B keeps the larger share: its three columns carry the wider strip headings.
-# S2F has a row to itself, 36 mm tall: Figure S2D gave up 23 mm so the page stays under its budget.
-SUBCLASS_WIDTH <- c(S2B = 108, S2C = 88, S2F = 150)
-SUBCLASS_HEIGHT <- c(S2B = 58, S2C = 54, S2F = 36)
+# block is 612 - 2 x 6 mm = 577.98 pt wide, and two panels of one row share 197.9 mm of it once the
+# 17.01 pt column gap is taken off. S2B and S2C share one row; S2E stands beside S2D (101 mm), so its
+# three columns of species are set above the six cohorts rather than beside them.
+SUBCLASS_WIDTH <- c(S2E = 96, S2B = 88, S2C = 109)
+SUBCLASS_HEIGHT <- c(S2E = 102, S2B = 54, S2C = 54)
 
 # Axis room, asserted against the data so a rerun that moves a point off its axis fails loudly
 # rather than drawing over the frame.
@@ -79,9 +77,9 @@ subclass_word_key <- function(labels, colours) {
   paste(sprintf("<span style='color:%s'>%s</span>", unname(colours[labels]), labels), collapse = " \u00b7 ")
 }
 
-### Figure S2B ###############################################################################
+### Figure S2E ###############################################################################
 
-# The mouse side of S2B: every measured FCG feature of the four headgroups, with its own
+# The mouse side of S2E: every measured FCG feature of the four headgroups, with its own
 # Testes-minus-Ovaries effect, not the species matched to AusDiab.
 subclass_mouse_features <- function(fcg) {
   effects <- fcg_lipid_effect_fit(fcg$raw, fcg$roster)
@@ -104,7 +102,7 @@ subclass_ether_decomposition <- function(mouse, human_species, palette) {
   stopifnot(!anyNA(mouse$row), !anyNA(human_species$row))
 
   # Each strip line is kept under the width of one facet column: the panel shares a row of the
-  # assembled supplementary page with Figure S2C (28 December 2026), so it is drawn at 108 mm
+  # assembled supplementary page with Figure S2B (28 December 2026), so it is drawn at 108 mm
   # rather than 139 and the longest heading needs one more break. The wording is unchanged.
   contrasts <- c(fcg_log2FC = "Mouse liver\nmale /\nfemale\n(all features)",
     human_sex_log2 = "Human\nplasma\nmale /\nfemale\n(matched\nspecies)",
@@ -125,7 +123,7 @@ subclass_ether_decomposition <- function(mouse, human_species, palette) {
   # Eight rows in 44 mm leave no paper for both counts in the label, so the label stays the
   # headgroup and the two n are reported in the legend; they are in the source tables as well.
   row_counts <- data.frame(row = levels_row, mouse_features = mouse_n, human_species = human_n)
-  message("Figure S2B rows (mouse features | matched human species): ",
+  message("Figure S2E rows (mouse features | matched human species): ",
     paste(sprintf("%s %d|%d", levels_row, mouse_n, human_n), collapse = ", "), ".")
   # The share of points above zero is the panel's point in every column, so it is printed rather
   # than estimated off the jitter. Until 27 December 2026 only the menopause column carried it, and
@@ -142,13 +140,13 @@ subclass_ether_decomposition <- function(mouse, human_species, palette) {
       fraction = as.vector(tapply(drawn$value > 0, drawn$row, mean)[levels_row]))
   }))
   share$label <- sprintf("%.0f%%", 100 * share$fraction)
-  stopifnot("A row of Figure S2B prints a share over no points" = !anyNA(share$fraction),
-    "Figure S2B's shares are no longer computed over the three columns it draws" =
+  stopifnot("A row of Figure S2E prints a share over no points" = !anyNA(share$fraction),
+    "Figure S2E's shares are no longer computed over the three columns it draws" =
       nrow(share) == 3L * length(levels_row) &&
       identical(as.integer(tapply(share$n, share$contrast, sum)[names(contrasts)]),
         c(341L, 148L, 148L)))
   share$form <- ifelse(grepl(" O-$", as.character(share$row)), "ether", "diacyl")
-  message("Figure S2B shares above zero, per row (mouse / human sex / menopause): ",
+  message("Figure S2E shares above zero, per row (mouse / human sex / menopause): ",
     paste(vapply(levels_row, function(r) sprintf("%s %s", r,
       paste(share$label[share$row == r], collapse = "/")), ""), collapse = ", "), ".")
   # Pooled over the four headgroups, per column and per form. These are the numbers the Results and
@@ -160,16 +158,16 @@ subclass_ether_decomposition <- function(mouse, human_species, palette) {
       data.frame(contrast = key, form = f, higher = as.integer(round(sum(part$fraction * part$n))),
         n = sum(part$n))
     }))))
-  message("Figure S2B shares above zero, pooled over the four headgroups: ",
+  message("Figure S2E shares above zero, pooled over the four headgroups: ",
     paste(sprintf("%s %s %d/%d = %.0f%%", pooled_share$contrast, pooled_share$form,
       pooled_share$higher, pooled_share$n, 100 * pooled_share$higher / pooled_share$n),
       collapse = "; "), ".")
   stopifnot(
-    "Figure S2B's printed shares have moved from the counts the manuscript quotes" =
+    "Figure S2E's printed shares have moved from the counts the manuscript quotes" =
       identical(pooled_share$higher, c(169L, 37L, 35L, 39L, 69L, 6L)) &&
       identical(pooled_share$n, c(244L, 97L, 96L, 52L, 96L, 52L)),
     # The point of printing all three columns: the human between-sex column runs the other way.
-    "Figure S2B's ether/diacyl split no longer flips between the human sex and the two ovarian-function columns" =
+    "Figure S2E's ether/diacyl split no longer flips between the human sex and the two ovarian-function columns" =
       with(pooled_share, {
         rate <- higher / n
         rate[form == "ether" & contrast == "fcg_log2FC"] < rate[form == "diacyl" & contrast == "fcg_log2FC"] &&
@@ -211,9 +209,9 @@ subclass_ether_cohorts <- function(scores) {
   data$cohort <- factor(data$cohort, levels = data$cohort)
   data$clears_zero <- data$upper < 0 | data$lower > 0
   stopifnot(
-    "A cohort of Figure S2B is outside its axis" =
+    "A cohort of Figure S2E is outside its axis" =
       max(abs(c(data$lower, data$upper))) < SUBCLASS_SCORE_LIMIT,
-    "Figure S2B no longer has six cohorts" = nrow(data) == 6L,
+    "Figure S2E no longer has six cohorts" = nrow(data) == 6L,
     "The CSB177 sham mice are no longer the one cohort without the ether split" =
       sum(!data$clears_zero) == 1L && data$cohort[!data$clears_zero] == "CSB177 sham")
   limit <- c(-SUBCLASS_SCORE_LIMIT, SUBCLASS_SCORE_LIMIT)
@@ -223,23 +221,23 @@ subclass_ether_cohorts <- function(scores) {
     ggplot2::geom_errorbarh(ggplot2::aes(xmin = lower, xmax = upper, colour = I(ifelse(clears_zero, "black", "grey58"))),
       height = 0, linewidth = msp_pt_to_linewidth(.5)) +
     ggplot2::geom_point(ggplot2::aes(colour = I(ifelse(clears_zero, "black", "grey58"))), size = 1.1, stroke = 0) +
-    ggplot2::geom_text(ggplot2::aes(x = .42, label = sprintf("%d\u2642 %d\u2640", mice_male, mice_female)),
+    ggplot2::geom_text(ggplot2::aes(x = .62, label = sprintf("%d\u2642 %d\u2640", mice_male, mice_female)),
       hjust = 0, vjust = .5, size = 5.8 / ggplot2::.pt, colour = "grey40", family = manuscript_panel_font) +
     ggplot2::scale_x_continuous(breaks = seq(-1.5, 1.5, .5), labels = msp_sparse_labels(c(-1.5, 0, 1.5))) +
-    ggplot2::coord_cartesian(xlim = limit, expand = FALSE, clip = "off") +
+    ggplot2::coord_cartesian(xlim = limit, ylim = c(.45, 6.55), expand = FALSE, clip = "off") +
     ggplot2::labs(x = msp_axis_title("Ether \u2212 diacyl", "male \u2212 female (log2)", TRUE), y = NULL) +
     msp_theme(7) + msp_markdown_titles("x") +
     ggplot2::theme(axis.text.y = ggplot2::element_text(size = 6.2),
       plot.margin = ggplot2::margin(1.6, 2, 1.4, .6, "mm"))
 }
 
-subclass_panel_s2b <- function(fcg, matched, palette) {
+subclass_panel_s2e <- function(fcg, matched, palette) {
   mouse <- subclass_mouse_features(fcg)
   human <- lss_human_ether_tests(matched, SUBCLASS_ETHER_PAIRS)
   scores <- lss_ether_by_cohort(subclass_cohort_cache$cohorts)
   pooled <- human$pooled
   counts <- table(mouse$form)
-  message("Figure S2B: mouse ", counts[["diacyl"]], " diacyl and ", counts[["ether"]],
+  message("Figure S2E: mouse ", counts[["diacyl"]], " diacyl and ", counts[["ether"]],
     " ether features; human ", sum(human$species$form == "diacyl"), " diacyl and ",
     sum(human$species$form == "ether"), " matched species, ",
     sum(human$species$form == "ether" & human$species$human_meno_log2 > 0), " of them higher after ",
@@ -247,29 +245,29 @@ subclass_panel_s2b <- function(fcg, matched, palette) {
     " diacyl (pooled Fisher p = ", format(pooled$p.value, digits = 3), ", OR ",
     format(unname(pooled$estimate), digits = 3), ").")
   stopifnot(
-    "Figure S2B no longer draws the four both-form headgroups" =
+    "Figure S2E no longer draws the four both-form headgroups" =
       setequal(unique(mouse$headgroup), LSS_ETHER_HEADGROUPS) &&
       setequal(unique(human$species$headgroup), LSS_ETHER_HEADGROUPS),
-    "Figure S2B no longer draws all 244 diacyl and 97 ether measured FCG features" =
+    "Figure S2E no longer draws all 244 diacyl and 97 ether measured FCG features" =
       counts[["diacyl"]] == 244L && counts[["ether"]] == 97L,
-    "Figure S2B's matched human species are not the 96 diacyl and 52 ether of the AusDiab match" =
+    "Figure S2E's matched human species are not the 96 diacyl and 52 ether of the AusDiab match" =
       sum(human$species$form == "diacyl") == 96L && sum(human$species$form == "ether") == 52L,
-    "Figure S2B's pooled ether result is no longer significant in the direction drawn" =
+    "Figure S2E's pooled ether result is no longer significant in the direction drawn" =
       pooled$p.value < 1e-6 && unname(pooled$estimate) < 1,
-    "A species of Figure S2B is outside its axes" =
+    "A species of Figure S2E is outside its axes" =
       max(abs(c(mouse$value, human$species$human_sex_log2, human$species$human_meno_log2))) < 12)
   decomposition <- subclass_ether_decomposition(mouse, human$species, palette)
   plot <- patchwork::wrap_plots(decomposition$plot,
-    subclass_ether_cohorts(scores), nrow = 1, widths = c(2.45, 1))
+    subclass_ether_cohorts(scores), ncol = 1, heights = c(1.7, 1))
   msp_panel(plot, list(row_counts = decomposition$counts, shares = decomposition$shares,
     mouse_features = mouse, human_species = human$species,
     human_tests = human$tests, cohort_scores = scores,
     mouse_levels = do.call(rbind, lapply(names(subclass_cohort_cache$cohorts), function(k)
       cbind(cohort = k, lss_ether_levels(subclass_cohort_cache$cohorts[[k]]))))),
-    SUBCLASS_WIDTH[["S2B"]], SUBCLASS_HEIGHT[["S2B"]])
+    SUBCLASS_WIDTH[["S2E"]], SUBCLASS_HEIGHT[["S2E"]])
 }
 
-### Figure S2C ###############################################################################
+### Figure S2B ###############################################################################
 
 subclass_slope_table <- function(cohorts, human) {
   mouse <- lss_slopes_by_cohort(cohorts[SUBCLASS_SLOPE_COHORTS], SUBCLASS_SLOPE_CLASSES)
@@ -286,30 +284,30 @@ subclass_slope_table <- function(cohorts, human) {
   slopes[order(slopes$column, slopes$row, slopes$cohort), ]
 }
 
-subclass_panel_s2c <- function(cohorts, human) {
+subclass_panel_s2b <- function(cohorts, human) {
   slopes <- subclass_slope_table(cohorts, human)
   mouse <- slopes[slopes$source != "AusDiab", ]
   ausdiab <- slopes[slopes$source == "AusDiab", ]
   acyl <- mouse[mouse$row == "Cer, N-acyl" & mouse$term == "per double bond", ]
   base <- mouse[mouse$row == "Cer, sphingoid base" & mouse$term == "per double bond", ]
   stopifnot(
-    "Figure S2C no longer draws every class it was built for" =
+    "Figure S2B no longer draws every class it was built for" =
       setequal(as.character(unique(mouse$row)), SUBCLASS_SLOPE_ROWS),
-    "Figure S2C no longer draws all four mouse cohorts in every row" =
+    "Figure S2B no longer draws all four mouse cohorts in every row" =
       all(table(droplevels(mouse$row), droplevels(mouse$cohort), mouse$term) == 1L),
     "The ceramide sex effect is no longer in the N-acyl chain in every mouse cohort" =
       nrow(acyl) == length(SUBCLASS_SLOPE_COHORTS) && all(acyl$estimate < 0) && all(acyl$p_welch < .01),
     "The ceramide sphingoid base no longer runs the other way" =
       nrow(base) == length(SUBCLASS_SLOPE_COHORTS) && all(base$estimate > 0),
-    "A mouse slope of Figure S2C is outside its axis" =
+    "A mouse slope of Figure S2B is outside its axis" =
       max(abs(c(mouse$lower, mouse$upper))) < SUBCLASS_MOUSE_SLOPE_LIMIT,
-    "An AusDiab slope of Figure S2C is outside its axis" =
+    "An AusDiab slope of Figure S2B is outside its axis" =
       nrow(ausdiab) > 0L && max(abs(c(ausdiab$lower, ausdiab$upper))) < SUBCLASS_HUMAN_SLOPE_LIMIT)
-  message("Figure S2C: ", nrow(mouse), " mouse and ", nrow(ausdiab), " AusDiab slopes over ",
+  message("Figure S2B: ", nrow(mouse), " mouse and ", nrow(ausdiab), " AusDiab slopes over ",
     nlevels(droplevels(slopes$row)), " rows; AusDiab has no row for ",
     paste(setdiff(SUBCLASS_SLOPE_ROWS, as.character(ausdiab$row)), collapse = ", "), ".")
 
-  # Broken over more lines than the two the 139 mm panel used; see the note in Figure S2B.
+  # Broken over more lines than the two the 139 mm panel used; see the note in Figure S2E.
   labels <- c(`per 2 carbons|Mouse liver cohorts` = "Chain\nlength\nmouse, per\n2 carbons",
     `per double bond|Mouse liver cohorts` = "Double\nbonds\nmouse,\nper bond",
     `per 2 carbons|AusDiab` = "Chain\nlength\nAusDiab,\nper 2\ncarbons",
@@ -344,10 +342,10 @@ subclass_panel_s2c <- function(cohorts, human) {
       strip.text = ggplot2::element_text(size = 6.4, lineheight = .95),
       panel.spacing.x = grid::unit(1.6, "mm"),
       plot.margin = ggplot2::margin(1.9, 2, 1.9, 2, "mm"))
-  msp_panel(plot, list(slopes = slopes), SUBCLASS_WIDTH[["S2C"]], SUBCLASS_HEIGHT[["S2C"]])
+  msp_panel(plot, list(slopes = slopes), SUBCLASS_WIDTH[["S2B"]], SUBCLASS_HEIGHT[["S2B"]])
 }
 
-### Figure S2F ###############################################################################
+### Figure S2C ###############################################################################
 
 # The Figure 1E and 1H exceptions in every cohort: the TG and SM pockets of LSS_POCKETS, defined in
 # FCG and tested unchanged elsewhere. Every mouse is a point, set relative to the female mean of its
@@ -356,7 +354,7 @@ subclass_panel_s2c <- function(cohorts, human) {
 # the one F1 hybrid, and leaving it out would hide the exception.
 SUBCLASS_POCKET_LIMIT <- c(-3.2, 2.6)
 
-subclass_panel_s2f <- function(cohorts) {
+subclass_panel_s2c <- function(cohorts) {
   shift <- lss_pocket_shift(cohorts)
   tests <- shift$summary
   mice <- shift$mice
@@ -371,16 +369,16 @@ subclass_panel_s2f <- function(cohorts) {
   tg <- tests[tests$block == "TG", ]
   sm <- tests[tests$block == "SM", ]
   stopifnot(
-    "Figure S2F no longer draws six cohorts in each block" = nrow(tg) == 6L && nrow(sm) == 6L,
+    "Figure S2C no longer draws six cohorts in each block" = nrow(tg) == 6L && nrow(sm) == 6L,
     "The TG pocket no longer shifts toward females in the four C57BL/6 cohorts alone" =
       setequal(as.character(tg$cohort[tg$clears_zero & tg$estimate < 0]),
         c("FCG", "B6 38 wk", "Cyp2c38 controls", "CSB177 sham")) && sum(tg$clears_zero) == 4L,
     "The SM pocket is no longer male-biased in all six cohorts" = all(sm$lower > 0),
-    "A mouse of Figure S2F is outside its axis" =
+    "A mouse of Figure S2C is outside its axis" =
       all(mice$relative > SUBCLASS_POCKET_LIMIT[1L] & mice$relative < SUBCLASS_POCKET_LIMIT[2L]),
-    "An interval of Figure S2F is outside its axis" =
+    "An interval of Figure S2C is outside its axis" =
       all(tests$lower > SUBCLASS_POCKET_LIMIT[1L] & tests$upper < SUBCLASS_POCKET_LIMIT[2L]))
-  message("Figure S2F: ", paste(sprintf("%s %s %+.2f (permutation p %.4f)", tests$block, tests$cohort,
+  message("Figure S2C: ", paste(sprintf("%s %s %+.2f (permutation p %.4f)", tests$block, tests$cohort,
     tests$estimate, tests$p_permutation), collapse = "; "))
   colours <- get_color_palette("gonadal")
   key <- sprintf("<span style='color:%s'>\u2642</span> and <span style='color:%s'>\u2640</span> mice, relative to the \u2640 mean (log2)",
@@ -404,7 +402,7 @@ subclass_panel_s2f <- function(cohorts) {
     ggplot2::theme(axis.text.y = ggplot2::element_text(size = 6.4),
       strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_text(size = 7, margin = ggplot2::margin(b = 4)),
       panel.spacing.x = grid::unit(12, "mm"), plot.margin = ggplot2::margin(1.2, 11, 1, 1, "mm"))
-  msp_panel(plot, list(tests = tests, mice = mice), SUBCLASS_WIDTH[["S2F"]], SUBCLASS_HEIGHT[["S2F"]])
+  msp_panel(plot, list(tests = tests, mice = mice), SUBCLASS_WIDTH[["S2C"]], SUBCLASS_HEIGHT[["S2C"]])
 }
 
 ### Workflow 19 entry point ###################################################################
@@ -444,8 +442,8 @@ subclass_cohort_panels <- function(input, panels, overrides = character()) {
     description = sprintf(paste("Ether against diacyl, and chain length and double bonds class by class,",
       "in the FCG lipidome and four replication cohorts, beside the AusDiab plasma effects of",
       "[Beyene S5 Table](%s) and [Beyene S1 Data](%s)."), dois[["sex-effects"]], dois[["figure-data"]]))
-  if ("S2B" %in% panels) result$panels[["S2B"]] <- subclass_panel_s2b(fcg, matched, palette)
-  if ("S2C" %in% panels) result$panels[["S2C"]] <- subclass_panel_s2c(subclass_cohort_cache$cohorts, human)
-  if ("S2F" %in% panels) result$panels[["S2F"]] <- subclass_panel_s2f(subclass_cohort_cache$cohorts)
+  if ("S2E" %in% panels) result$panels[["S2E"]] <- subclass_panel_s2e(fcg, matched, palette)
+  if ("S2B" %in% panels) result$panels[["S2B"]] <- subclass_panel_s2b(subclass_cohort_cache$cohorts, human)
+  if ("S2C" %in% panels) result$panels[["S2C"]] <- subclass_panel_s2c(subclass_cohort_cache$cohorts)
   result
 }

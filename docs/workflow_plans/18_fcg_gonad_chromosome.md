@@ -1,6 +1,6 @@
 # Workflow 18 · FCG gonad × chromosome
 
-The December manuscript uses [Figure S1H](../../results/current_panels.md#figs1h) in
+The December manuscript uses [Figure S1G](../../results/current_panels.md#figs1g) in
 **Sexual dimorphism in hepatic lipid homeostasis is driven by gonadal sex** and
 [Figure S4A](../../results/current_panels.md#figs4a) in
 **Sexual dimorphism in hepatocyte gene expression is driven by gonadal sex**.
@@ -9,7 +9,7 @@ response uses the formal interaction and within-chromosome concordance.
 
 ## Inputs and fit
 
-Port of James's `figure_s2.R` (S1H) and `figure_s7.R` (S4A) from the 3 December
+Port of James's `figure_s2.R` (S1G) and `figure_s7.R` (S4A) from the 3 December
 revision handoff. Run [Workflow 18](../../scripts/workflows/18_fcg_gonad_chromosome.R)
 from the repository root. It reuses the whole-cell data loaders and matching
 rules from [Workflow 02](02_fcg_pseudobulk_analysis.md) and
@@ -53,7 +53,7 @@ cross-checks both parameterizations in memory. The public split CSVs, lipid
 matrix and shared metadata supply the models. Packages are limma, readr, readxl, dplyr, ggplot2,
 ggrepel, patchwork, scales, digest, jsonlite, and svglite.
 
-- `01_gonadal_sex_and_hepatic_lipid_homeostasis/panels/FigureS1H.pdf`
+- `01_gonadal_sex_and_hepatic_lipid_homeostasis/panels/FigureS1G.pdf`
 - `02_gonadal_sex_and_hepatocyte_gene_expression/panels/FigureS4A.pdf`
 - `supplementary_tables/TableS4.csv` with one row per assay and feature,
   residual SD before moderation and all five contrasts. The two panels use the main-effect and interaction

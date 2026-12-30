@@ -34,7 +34,7 @@ conclusion for the in vitro and XO cohorts changed completely.
 | **CF453 / WDSD (Figure 6, sex x diet)** | `../misc/data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv` | 1,240 | **14** | yes |
 | **Cyp2c38 KO in vivo (Figure 4)** | `../misc/data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv` | 1,319 | **16** | yes |
 | **XX vs XO (Figure S1, karyotype)** | `../misc/data/metabolomics/xx_vs_xo_20260619/raw/{pos,neg}/Normalized_TIC/` | 656 / 502 | **8 / 10** | yes |
-| **Sorted hepatocytes Exp1 (zonation, S16D–F)** | `../misc/data/metabolomics/sorted_hepatocytes_exp1_20261106/raw/{pos,neg}/` | 662 / 525 | **10 / 10** | yes |
+| **Sorted hepatocytes Exp1 (zonation, S15A, E–F)** | `../misc/data/metabolomics/sorted_hepatocytes_exp1_20261106/raw/{pos,neg}/` | 662 / 525 | **10 / 10** | yes |
 | **Enzyme knockdown Exp2 (in vitro)** | `../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/{pos,neg}/` | 626 / 544 | **8 / 6** | yes, and `RawData` is also supplied |
 | **Lipid treatment Exp3 (in vitro)** | `../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/{pos,neg}/` | 704 / 408 | **9 / 9** | yes, and `RawData` is also supplied |
 | GDX + hormone replacement, merged export | `../misc/data/metabolomics/lipidomics_gdxhr.csv` | 1,210 | **3** | yes, underpowered |

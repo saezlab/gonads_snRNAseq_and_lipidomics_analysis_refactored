@@ -15,9 +15,9 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
     # The gene-agreement cloud left Figure 2 on 28 December 2026: it was 2J and is S6F now, the
     # mouse-human scatter that was 2K is 2J, and S6's old F and G moved down to G and H.
     human = c("2I", "2J", "human_direction_agreement", "S6E", "S6F", "S6G", "S6H"),
-    assays = c("4D", "cyp2d9_knockdown_efficiency", "4E", "4I", "6E", "S1G", "S4C", "S4D", "S9B", "prespecified_knockdown_efficiency", "S10C", "S10A", "S11A", "S11E", "S17C"),
-    plasma = c("1J", "S2D"), subclass = c("S2B", "S2C", "S2F"), mouse = "S2A", xo = "S1C", binding = "S4B",
-    sorted = c("S16D", "S16E", "S16F", "S16G", "6I", "5G", "5J"), assignment = "S14B", phenotype = "S11C", sirna = "S10B")
+    assays = c("4D", "cyp2d9_knockdown_efficiency", "4E", "4I", "6E", "S1H", "S4C", "S4D", "S9B", "prespecified_knockdown_efficiency", "S10C", "S10A", "S11B", "S11C", "S17D"),
+    plasma = c("1J", "S2D"), subclass = c("S2E", "S2B", "S2C"), mouse = "S2A", xo = "S1F", binding = "S4B",
+    sorted = c("S15A", "S15E", "S15F", "S15G", "6I", "5G", "5J"), assignment = "S14B", phenotype = "S11A", sirna = "S10B")
   files <- list(fcg = c("scores", "markers", "object"), atlas = c("nuclei", "genes", "markers", "expression"),
     cf453 = c("cells", "scores", "phenotype"),
     gdx = c("metadata", "rna", "lipids"), p14 = c("p14", "fcg", "gdx"),
@@ -29,7 +29,7 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
     xo = c("xo-neg", "xo-pos"),
     binding = c("ar", "era", "gtf", "chain"),
     sorted = c("sorted-metabolites", "sorted-lipids", "sorted-rna", "facs-cpm", "metabolite-reference", "maldi-expt4", "maldi-expt2",
-      "s16f-ions", "sorted-sex-bias"),
+      "s15f-ions", "sorted-sex-bias"),
     assignment = c("per-gene", "summary"), phenotype = c("organ-weights", "omics-key"),
     sirna = c("march19", "march19-metadata", "march25", "march25-metadata", "april", "april-metadata",
       "april-sdrf", "csb334", "csb334-metadata", "csb336", "csb336-metadata", "ulm", "knockdown",
@@ -39,7 +39,7 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
   usage <- paste(
     "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg|atlas|cf453|gdx|p14|human|assays|plasma|subclass|mouse|xo|binding|sorted|assignment|phenotype|sirna",
     "--input=INPUT_DIRECTORY [--panels=CSV] --output=FRESH_DIRECTORY | --validate-only",
-    "Optional file overrides use --KEY=PATH. Supply --sorted-rna=PATH to render S16D in sorted mode.")
+    "Optional file overrides use --KEY=PATH. Supply --sorted-rna=PATH to render S15A in sorted mode.")
   if (identical(args, "--help")) {
     cat(usage, "\n")
     for (cohort in names(panel_sets)) cat(cohort, paste(panel_sets[[cohort]], collapse = ", "), "\n")

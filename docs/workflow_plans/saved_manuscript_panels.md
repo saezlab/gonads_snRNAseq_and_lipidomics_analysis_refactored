@@ -27,19 +27,19 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
 | Manuscript panels | Parent workflows and handoffs | Source blocks the layouts came from |
 | --- | --- | --- |
 | 1B, S1A | 01 and 03. Centred PCA on the 43 lipid-profiled FCG mice shared with the RNA cohort, using all eligible lipid features. | `figure_1.R` (1B, reproduced exactly), `figure_s1.R` |
-| 1C–D, S1B, S1D–F | 03. Saved lipid and gonadectomy effects, class order, correlation summary and the retained wild-type comparison. | `figure_1.R` (1C–D, reproduced exactly), `figure_s1.R` |
+| 1C–D, S1B, S1C–E | 03. Saved lipid and gonadectomy effects, class order, correlation summary and the retained wild-type comparison. | `figure_1.R` (1C–D, reproduced exactly), `figure_s1.R` |
 | 1E–H | 03 and 06. Structural positions, saved effect sizes and saved fitted class statistics. | `figure_1.R` |
-| S8A–B, S19A | 03, 06, 15. Chain parsing and summaries of saved FCG effects, and exact species matches to the saved within-sex diet effects. | `figure_s11.R`, `figure_s24.R` |
+| S8A–B, S19C | 03, 06, 15. Chain parsing and summaries of saved FCG effects, and exact species matches to the saved within-sex diet effects. | `figure_s11.R`, `figure_s24.R` |
 | 2B–D, S3I, S4E, `cell_type_pseudobulk_pca`, `xx_testes_vs_ovaries_hepatocyte_genes` | 01 and 02. Centred PCA from the released scaled pseudobulks, followed by saved effect, enrichment and concordance tables. | `figure_2.R`, `figure_s5.R`, `figure_s6.R`, `figure_s7.R` |
 | 2F, 4D | 10. Use the retained `All_Hepatocytes_Sex` and `Portal_vs_Central` workbook sheets and the `gdg` genes from the Xenium panel. `--input-root` pointed at a Workflow 10 run draws them from the rebuilt workbooks. | `figure_2.R`, `figure_4.R` |
 | 4A–C | 03 and 04. The selected HDF5 model, enrichment fit, sparse graph and lipid contrast determine the quantitative Figure 4 components. 4B also reads its node positions from `support/Fig3B_network_layout.csv`. | `figure_3.R` and the artwork in `FCGL_Fig3.ai` |
 | S9A | 03 and 04. The full 98-node, 231-edge sparse network, released edge table, lipid contrast and full Cytoscape view. | Released Workflow 04 network and `cor_networks_MOFA.cys` |
 | 4F, 4G (two pages), S9C, 6F | 04, 05, 07 and 11. Use the matched-lipid siRNA results, sex-matched full KO references and the stated male-periportal result. | `figure_3.R`, `figure_5.R` |
-| 4C, 5A–D, S14C, S14F, S17A | 02, 03, 05 and 17. Use the expanded-marker contrasts, selection, lipid-class membership, four selected subnetworks and threshold sweep. | `figure_4.R`, `figure_5.R`, `figure_s19.R`, `figure_s20.R`, `figure_s23.R` |
+| 4C, 5A–D, S14C, S14F, S17B | 02, 03, 05 and 17. Use the expanded-marker contrasts, selection, lipid-class membership, four selected subnetworks and threshold sweep. | `figure_4.R`, `figure_5.R`, `figure_s19.R`, `figure_s20.R`, `figure_s23.R` |
 
 ## Display and inference
 
-- Figure S1E and `xx_testes_vs_ovaries_hepatocyte_genes` plot the saved XX contrast, XX-testes minus
+- Figure S1D and `xx_testes_vs_ovaries_hepatocyte_genes` plot the saved XX contrast, XX-testes minus
   XX-ovaries, as stored (no display flip since the 9 December 2026 contrast
   fix). The source tables preserve the stored effects and p values. S1B and the RNA volcanoes use nominal p values. The other lipid
   volcanoes use the saved BH values. The curved display gate is separate from
@@ -80,17 +80,17 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
   room for the TFs and genes on a sheet shared with S12A (James, 24 December 2026).
   The node CSV keeps both the saved and displayed coordinates.
 - Figure 5C validates dual-bias counts from the two saved BH families. Figure
-  5A and S17A use the published cutoff of 4.4 and check that it scores within 1% of
+  5A and S17B use the published cutoff of 4.4 and check that it scores within 1% of
   the maximum in the saved threshold table. Figure 6C assigns lipid sex-bias
   groups by the sign of the lipid effect. Its PC/PP summaries use pooled
   association membership. Figure 6D line style encodes the sign of Pearson r.
 - Figure S8A derives rank-sum and signed-rank summaries from the saved
   lipid t statistics, with BH correction within each chain-position set. S8B
   uses the N-acyl species and their saved lipid BH values. The current C16
-  column contains 15 saturated 16:0 species and one 16:1 species. S19A uses agreement
+  column contains 15 saturated 16:0 species and one 16:1 species. S19C uses agreement
   between the two within-sex diet effects to select the top 50 from
   exactly matched species and draws them in one scatter plot (78 x 70 mm since 16 December
-  2026, so that S19 fits one page; the names are in `FigureS19A_matched.csv`). These summaries are conditional and descriptive.
+  2026, so that S19 fits one page; the names are in `FigureS19C_matched.csv`). These summaries are conditional and descriptive.
 
 - Typography aligned with the first submission on 16 December 2026, with no change to
   any plotted value: Figure 5D regains the four PC/PP corner labels (pericentral left,
@@ -133,6 +133,6 @@ are in the [workflow reference](../WORKFLOW_REFERENCE.md#workflow-saved_manuscri
 
 The renderer produces Figures 4A–C and 5B whole. Microscopy and design
 drawings are assembly assets. [Workflow 19's plasma mode](19_manuscript_cohort_panels.md#published-human-plasma-lipid-comparison)
-rebuilds Figures 1J–L, S2D and Table S3b from the published workbooks; `--cohort=subclass` rebuilds Figures S2B and S2C.
+rebuilds Figures 1J–L, S2D and Table S3b from the published workbooks; `--cohort=subclass` rebuilds Figures S2E and S2B.
 [Workflow 19's assignment comparison](19_manuscript_cohort_panels.md#score-based-and-two-marker-zonation)
 replays Figure S14B and Table S23 from the 8 December B1 exports.

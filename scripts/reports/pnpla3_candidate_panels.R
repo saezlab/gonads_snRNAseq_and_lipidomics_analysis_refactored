@@ -1,18 +1,18 @@
 ### Pnpla3 the obvious candidate, the two chain-length enzymes, and Pnpla3 by zone ###
-### (Figure S5F, cers6_elovl1_sex_bias, Figure S5H)                              ###
+### (Figure S5G, cers6_elovl1_sex_bias, Figure S5I)                              ###
 #
 # Added 20 December 2026. Why this script exists: PNPLA3 is the top human
 # steatosis risk gene and the human disease is sex-dimorphic, so a liver sex-
 # dimorphism paper that never mentions it leaves the reader's first question
 # unanswered.
 #
-#   S5F  Pnpla3's hepatocyte sex bias is GONADAL: higher in gonadal females, raised
+#   S5G  Pnpla3's hepatocyte sex bias is GONADAL: higher in gonadal females, raised
 #         by gonadectomy in both sexes, unmoved by testosterone add-back and raised
 #         further by estradiol. Mice are drawn as points.
 #   cers6_elovl1_sex_bias (in no figure; Figure S7A labels both genes)  The two chain-length enzymes carry their own gonadal sex bias in vivo:
 #         Cers6 female-biased, Elovl1 male-biased, each in the direction of the end
 #         of the N-acyl axis it makes.
-#   S5H  Pnpla3 is periportal, and its sex bias is concentrated in that zone:
+#   S5I  Pnpla3 is periportal, and its sex bias is concentrated in that zone:
 #         the portal-central gradient is steep in gonadal females and shallow in
 #         gonadal males, so the sexes separate periportally and barely pericentrally.
 #
@@ -28,7 +28,7 @@
 #   TableS3_FCG_sciRNAseq_as_run.csv              gonadal and chromosomal sex, per cell type
 #   TableS10a_hormone_replacement_hepatocyte_genes.csv  gonadectomy and hormone add-back
 #   TableS10_zonation_differential_results.csv    zone, sex, and zone-within-sex contrasts
-# S5F also reads cohort pseudobulks for the per-mouse points. The two objects are too
+# S5G also reads cohort pseudobulks for the per-mouse points. The two objects are too
 # large to track and stay in misc/data, as for the figure scripts; the vehicle counts are
 # the tracked transport:
 #   fcg_sci/fcg_pseudobulks.rds                   43 FCG mice
@@ -39,7 +39,7 @@
 # Run:
 #   Rscript scripts/reports/pnpla3_candidate_panels.R
 #
-# Writes results/figure_panels/FigureS5/FigureS5F.pdf and FigureS5H.pdf,
+# Writes results/figure_panels/FigureS5/FigureS5G.pdf and FigureS5I.pdf,
 # results/figure_panels/_candidates/cers6_elovl1_sex_bias.pdf, and source tables to
 # results/current/03_gonadal_sex_biased_regulatory_circuitry/pnpla3/tables/.
 
@@ -79,7 +79,7 @@ one <- function(path, key, value) {
   r[[value]]
 }
 
-## ---- S5F: Pnpla3 expression in the mice themselves ------------------------
+## ---- S5G: Pnpla3 expression in the mice themselves ------------------------
 ##
 ## Rewritten to show biological replicates as points and fewer datasets: the
 ## chromosomal sex and P14 comparisons were dropped.
@@ -326,9 +326,9 @@ p_a <- ggplot(panel, aes(group_label, scaled)) +
 ## Figure 6E's geometry, but narrower and taller than 3E's 44 x 42 mm: the x axis holds
 ## two pairs of boxes in as little width as they need, and the height carries the upright
 ## p values.
-manuscript_panel_graphics(p_a, file.path(panel_main, "FigureS5F"), 50, 58)
+manuscript_panel_graphics(p_a, file.path(panel_main, "FigureS5G"), 50, 58)
 
-cat(sprintf("Figure S5F: %d FCG mice, %d csb177 vehicle mice (rule B) and %d csb177 hormone mice; p = %s\n",
+cat(sprintf("Figure S5G: %d FCG mice, %d csb177 vehicle mice (rule B) and %d csb177 hormone mice; p = %s\n",
             nrow(fcg_cpm), nrow(veh_cpm), nrow(hrt_cpm),
             paste(sprintf("%s %.3g", FACETS, tests$p_value), collapse = ", ")))
 
@@ -338,7 +338,7 @@ cat(sprintf("Figure S5F: %d FCG mice, %d csb177 vehicle mice (rule B) and %d csb
 ## The middle row is the enzyme block - the siRNA design, how deep the knockdowns went
 ## and what each one does to the chain axis - and its premise was only ever in the text:
 ## the enzyme at each end of the N-acyl axis carries the sex bias of the end it makes.
-## This panel puts that premise in the figure, in the same mice as S5F and in the geometry
+## This panel puts that premise in the figure, in the same mice as S5G and in the geometry
 ## of Figure 6E, the knockdown-efficiency panel of the main Cyp figure it is built to echo.
 ##
 ## Red and blue are the sex of the animal, which is what they mean everywhere in this
@@ -346,7 +346,7 @@ cat(sprintf("Figure S5F: %d FCG mice, %d csb177 vehicle mice (rule B) and %d csb
 ## is in Figure 3G.
 ##
 ## Nothing is refitted: the p values are the saved FCG hepatocyte fit (ttop_full_long.csv,
-## the fit behind Table S3), the same source as S5F's gonadal p value.
+## the fit behind Table S3), the same source as S5G's gonadal p value.
 ## One home for these two tables: the in_vitro_validation folder that
 ## docs/manuscript_index.json cites (23 December 2026; the second, identical copy
 ## directly under the section folder was removed).
@@ -359,7 +359,7 @@ enz$facet <- factor(enz$gene, levels = ENZYMES)
 enz$sex <- ifelse(enz$gonad == "Ovaries", "Female", "Male")
 enz$group_label <- factor(ifelse(enz$sex == "Female", "\u2640", "\u2642"),
                           levels = c("\u2640", "\u2642"))
-## Each gene is scaled to its own largest mouse, as S5F and Figure 6E scale each facet.
+## Each gene is scaled to its own largest mouse, as S5G and Figure 6E scale each facet.
 enz$scaled <- stats::ave(enz$cpm, enz$facet, FUN = function(x) x / max(x))
 stopifnot(nrow(enz) == 86L, all(table(enz$facet, enz$group_label) == c(21L, 21L, 22L, 22L)))
 
@@ -403,7 +403,7 @@ p_e <- ggplot(enz, aes(group_label, scaled, fill = sex)) +
              shape = 16, size = 1) +
   geom_path(data = enz_bracket, aes(x, y, group = facet_label), inherit.aes = FALSE,
             linewidth = 0.2) +
-  ## Vertical, as in S5F: upright these p values are wider than the facets they belong to.
+  ## Vertical, as in S5G: upright these p values are wider than the facets they belong to.
   geom_text(data = enz_labels, aes(x, y, label = label), inherit.aes = FALSE, parse = TRUE,
             angle = 90, hjust = 0, family = manuscript_panel_font, size = 7,
             size.unit = "pt") +
@@ -424,7 +424,7 @@ cat(sprintf("cers6_elovl1_sex_bias: Cers6 logFC %.2f (p = %.2g), Elovl1 logFC %.
             enz_tests$logFC[1], enz_tests$p_value[1], enz_tests$logFC[2], enz_tests$p_value[2],
             sum(enz$facet == ENZYMES[1])))
 
-## ---- S5H: periportal, and the sex difference lives there ------------------
+## ---- S5I: periportal, and the sex difference lives there ------------------
 ##
 ## Table S10 gives contrasts, not group means, so the four zone x sex cells are
 ## reconstructed from three of them with central-ovaries as the reference. The
@@ -477,9 +477,9 @@ p_b <- ggplot(cells, aes(zone, logFC, colour = sex, group = sex)) +
   msp_theme() +
   theme(plot.margin = margin(2, 2, 2, 2, "mm"))
 
-manuscript_panel_graphics(p_b, file.path(panel_zone, "FigureS5H"), 58, 48)
+manuscript_panel_graphics(p_b, file.path(panel_zone, "FigureS5I"), 58, 48)
 
-cat(sprintf("Figure S5H: portal-central ovaries %.2f (FDR %.2g), testes %.2f (FDR %.2g); ",
+cat(sprintf("Figure S5I: portal-central ovaries %.2f (FDR %.2g), testes %.2f (FDR %.2g); ",
             pp_ova$logFC, pp_ova$adj.P.Val, pp_test$logFC, pp_test$adj.P.Val))
 cat(sprintf("sex gap PC %.2f (FDR %.2g), PP %.2f (FDR %.2g)\n",
             pc_sex$logFC, pc_sex$adj.P.Val, pp_sex$logFC, pp_sex$adj.P.Val))

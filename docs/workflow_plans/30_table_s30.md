@@ -81,7 +81,7 @@ Judgements, none of which breaks the rule:
 - **The five wild-type males in the FCG batch.** They were collected, measured
   and sequenced with the 43 FCG mice, under the same identifiers (csb126, sx42),
   so they are part of the FCG cohort and not a cohort of their own. They are used
-  in Figure S1F only; their nuclei are not analysed.
+  in Figure S1E only; their nuclei are not analysed.
 - **Two notebook animal lists behind the *Pnpla3* lipidomics.** The 21 mice come
   from entries CSB245 (9 mice) and CSB256 (12 mice), with five birth dates between
   5 November and 24 December 2024, measured in one batch. They are entered as one
@@ -91,8 +91,8 @@ Judgements, none of which breaks the rule:
   the sorted hepatocytes.** They are five separate cohorts here (10, 2, 6, 12 and
   10 mice). No file gives animal identifiers that would link them, and no record
   says an animal was used twice.
-- **`MALDI24` and `KD_ALL` are comparisons, not datasets.** Figure S15C matches
-  ions between the two MALDI experiments, and Figures S10B and S17D put all siRNA
+- **`MALDI24` and `KD_ALL` are comparisons, not datasets.** Figure S16C matches
+  ions between the two MALDI experiments, and Figures S10B and S17E put all siRNA
   rounds side by side. Each sits under every dataset it uses.
 - **Each in vitro experiment has its own preparation.** The six experiments
   (2025-03-19, 2025-03-25, 2025-04-23, CSB334, CSB335, CSB336) are six cohort
@@ -137,10 +137,10 @@ Left empty or unstated in part (a), not filled in:
 | Hormone replacement profiles of Figures 6G and S5E (38 mice) | `data/RNA/cell_type_counts/gdx_hormone_{zonation,cell_types}/profiles.csv` |
 | P14 (6 mice) | `data/cohorts/p14/sex_assignment.csv` |
 | XO and XX (24 mice) | class row of `data/metabolomics/xx_vs_xo_20260619/*/Normalized_TIC/Normalized-TIC_curated.txt` (both ion modes must agree) |
-| Sorted hepatocytes (10 mice) | Workflow 19 `FigureS16E_sorted_lipid_zonation_stats.csv` |
+| Sorted hepatocytes (10 mice) | Workflow 19 `FigureS15E_sorted_lipid_zonation_stats.csv` |
 | Xenium (10 cores) | Workflow 10 `xenium/checks/sex_by_core_xist.csv` |
-| MALDI experiment 4 (Fig 5F–I, S15A–D, S16C, S16F; 3 mice per sex, 497 ions) | `data/maldi_msi/expt4/samples.csv`, Workflow 24 `Figure4H_points.csv` |
-| MALDI experiment 2 (S15C, S16A–B; 1 mouse per sex, 373 ions) | `data/maldi_msi/expt2/sections.csv` and the 373-ion export |
+| MALDI experiment 4 (Fig 5F–I, S16A–D, S15D, S15F; 3 mice per sex, 497 ions) | `data/maldi_msi/expt4/samples.csv`, Workflow 24 `Figure4H_points.csv` |
+| MALDI experiment 2 (S16C, S15B–C; 1 mouse per sex, 373 ions) | `data/maldi_msi/expt2/sections.csv` and the 373-ion export |
 | WT proteomics (12) | `data/proteomics/wt_liver_proteomics.csv` |
 | *Cyp2c38* hetKO omics (32) and phenotyping (the same 32, of 53 organ records) | the protein–lipid pairing manifest; `data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv`; `data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv` |
 | siRNA rounds; CSB334 enzyme knockdown; CSB335 lipid treatment | Table S19; `../misc/data/metabolomics/lipidomics_20250423transfections.csv`; `../misc/data/metabolomics/enzyme_kd_csb334_exp2_20261111/raw/samples.csv`; `../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv` |
@@ -216,6 +216,6 @@ manuscript is not part of the repository, so nothing from it is written.
 ## Caveats
 
 - Xenium: the unit is the TMA core, one core per mouse (laboratory notebook entry CSB199). Tests are cell-level.
-- Fig 5I shows one Experiment 4 core per sex; the Experiment 2 sections are shown whole in S16A–B.
+- Fig 5I shows one Experiment 4 core per sex; the Experiment 2 sections are shown whole in S15B–C.
 - Knockdown and lipid-treatment n are wells from one hepatocyte preparation pooled from two mice, so they are technical replicates. Part (a) gives each experiment its own preparation.
 - The gonadectomy vehicle arms keep the vehicle mice without a pump, which the hormone-replacement analysis excludes (see the discrepancies file).

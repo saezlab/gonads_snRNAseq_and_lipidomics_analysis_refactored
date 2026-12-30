@@ -7,7 +7,7 @@
 # sizes now in the artwork are the intended ones, so those versions are the canonical ones and this route reproduces them: same page, same layout, same
 # numbers. The page sizes below are figure_1.R's inch sizes written in mm (2.15 x 2.05, 2.45 x 2.65
 # and 2.35 x 6.85 in); keep them, or the links move on the artboard and have to be repositioned.
-# The supplementary panels that share these readers (S1A, S1D) keep their own layouts.
+# The supplementary panels that share these readers (S1A, S1C) keep their own layouts.
 FIG1B_PAGE_MM <- c(54.61, 52.07)   # 2.15 x 2.05 in
 # Figure 1C is set as Figure 2D is, on 2D's page width; the page is 10 pt taller, so that its foot is
 # level with the foot of Figure 1D.
@@ -103,7 +103,7 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
     stopifnot(ref$n_lipids == nrow(group), abs(unname(test$estimate) - ref$r) < 1e-12,
       abs(test$p.value / ref$p_value - 1) < 1e-6)
     # Figure 1C clamps the cloud to +/-20 and draws the band across the same range,
-    # +/-20, so the fit spans the drawn cloud; Figure S1D shows the whole range.
+    # +/-20, so the fit spans the drawn cloud; Figure S1C shows the whole range.
     bounds <- if (supplementary) range(d$fcgl) else c(-20, 20)
     x <- data.frame(fcgl = seq(bounds[1L], bounds[2L], length.out = 200L))
     fit <- stats::lm(gdx_t ~ fcgl, data = group)
@@ -115,7 +115,7 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
   s$contrast <- factor(s$contrast, levels = names(titles))
   # 28 December 2026: BOTH panels now draw the y axis as **sham - GDX**, so the relationship reads
   # positive (James: "make y axis sham-GDX so that there is a positive relationship"). Figure 1C was
-  # flipped first and Figure S1D was left behind, which put r = +0.72 in 1C and r = -0.718 in S1D for
+  # flipped first and Figure S1C was left behind, which put r = +0.72 in 1C and r = -0.718 in S1C for
   # the same comparison, in the same Results sentence. The saved statistics keep the GDX - sham sign
   # the analysis computed, so the negation happens here, after the cor.test assertions above have
   # checked each panel against them, and nothing upstream changes.
@@ -126,7 +126,7 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
     # to the bottom-right: with the sign flipped that corner is exactly as empty as the one it left.
     # U+2212 for the minus, in the r value and on both axes, as every other panel does.
     s$label <- sprintf("r = %s\np = %s", msp_minus(sprintf("%.3f", -s$r)), msp_format_p(s$p_value))
-    stopifnot("Figure S1D's r is no longer the saved statistic with its sign flipped" =
+    stopifnot("Figure S1C's r is no longer the saved statistic with its sign flipped" =
       max(abs(vapply(split(d, d$contrast), function(g) stats::cor(g$fcgl, g$gdx_t), 0) +
         s$r[match(levels(d$contrast), s$contrast)])) < 1e-12)
     p <- ggplot2::ggplot(d, ggplot2::aes(plot_t, gdx_t)) +
@@ -142,7 +142,7 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
       ggplot2::labs(x = "FCG gonadal sex bias (t)", y = "Intact vs gonadectomy (t, sham \u2212 GDX)") + msp_theme() +
       ggplot2::facet_wrap(~contrast, labeller = ggplot2::as_labeller(titles)) +
       ggplot2::theme(strip.background = ggplot2::element_blank())
-    return(msp_panel(p, list(points = d, correlation = s, display_trend = line), 98, 66))
+    return(msp_panel(p, list(points = d, correlation = s, display_trend = line), 84, 66))  # 84 mm: S1A, S1B and S1C share one row
   }
   # Figure 1C, as figure_1.R draws it. Its y axis is the shared **sham - GDX** of the negation above.
   # The whole panel is therefore the mirror image of what it was: ylim, the r corner and the label
@@ -531,11 +531,11 @@ msp_lipids <- function(panel, io, paths) {
   classes <- stats::setNames(c("SM", "BMP", "PG", "TG"), c("1E", "1F", "1G", "1H"))
   if (panel %in% names(classes)) return(msp_lipid_structure(io, paths, classes[[panel]]))
   if (panel %in% c("1B", "S1A")) return(msp_lipid_pca(io, paths, panel == "S1A"))
-  if (panel %in% c("1C", "S1D")) return(msp_lipid_gdx(io, paths, panel == "S1D"))
+  if (panel %in% c("1C", "S1C")) return(msp_lipid_gdx(io, paths, panel == "S1C"))
   if (panel == "1D") return(msp_lipid_class_strip(io, paths))
   if (panel == "lipid_classes_below_enrichment_threshold") return(msp_sparse_lipid_classes(io, paths))
   if (panel %in% c("S8A", "S8B")) return(msp_lipid_chains(io, paths, panel == "S8B"))
-  if (panel == "S19A") return(msp_diet_reference(io, paths))
+  if (panel == "S19C") return(msp_diet_reference(io, paths))
   result <- switch(panel,
     S1B = msp_volcano(msp_lipid_effects(io, paths, "XY vs XX"), "Lipid log2FC (XY versus XX)",
       ALLOSOME_COLORS, probability = "P.Value", curved = FALSE),
@@ -549,10 +549,10 @@ msp_lipids <- function(panel, io, paths) {
     # Measured over the rendered page: .18 to .26 still collide, .30 and .34 are clean, and from .34
     # with more point clearance upwards a name is pushed off the page, so .30 sits in the middle of
     # the window rather than at its edge. Only this panel passes label_padding, so S1B (which labels
-    # nothing) and S1F (clean as drawn) are untouched.
-    S1E = msp_volcano(msp_lipid_effects(io, paths, "XXT vs XXO"), "Lipid log2FC (XXT versus XXO)",
+    # nothing) and S1E (clean as drawn) are untouched.
+    S1D = msp_volcano(msp_lipid_effects(io, paths, "XXT vs XXO"), "Lipid log2FC (XXT versus XXO)",
       GONADAL_COLORS, labels = 8L, label_padding = .30),
-    S1F = msp_volcano(io$csv(file.path(paths$lipid, "wild_type_validation/FigS1E_XYT_vs_XYT_WT_results.csv")),
+    S1E = msp_volcano(io$csv(file.path(paths$lipid, "wild_type_validation/FigS1E_XYT_vs_XYT_WT_results.csv")),
       "Lipid log2FC (FCG XYT versus WT XYT)", stats::setNames(unname(GONADAL_COLORS), c("WT XYT", "FCG XYT")), labels = 8L))
   msp_panel(result$plot, result$data, if (panel == "S1B") 53 else 76, if (panel == "S1B") 48 else 64)
 }

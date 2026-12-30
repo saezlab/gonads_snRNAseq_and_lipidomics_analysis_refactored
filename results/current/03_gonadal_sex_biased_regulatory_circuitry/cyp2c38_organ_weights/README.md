@@ -1,4 +1,4 @@
-# Cyp2c38 hetKO organ weights of the omics mice (Figure S11C)
+# Cyp2c38 hetKO organ weights of the omics mice (Figure S11A)
 
 Workflow 19 (`--cohort=phenotype`, [cohort_panels_phenotype.R](../../../../scripts/reports/cohort_panels_phenotype.R))
 plots body weight, liver weight and liver weight as a percentage of body weight
@@ -32,7 +32,7 @@ in the key. Two discrepancies between the tables are resolved in code, with asse
   the CSB327 sample sheet gives the same genotypes and the proteomics agrees with it: every female hetKO in the key has less CYP2C38 than
   every female wild type, and Cyp-11 (label 27) sits at the male hetKO level
   (`data/proteomics/cyp2c38ko/README.md`). The organ table's genotypes would give 8
-  and 8 males instead of the 7 and 9 of the omics design. `FigureS11C_collection_records.csv`
+  and 8 males instead of the 7 and 9 of the omics design. `FigureS11A_collection_records.csv`
   lists both genotypes per mouse (`collection_genotype`, `key_genotype`).
 
 ## Results
@@ -46,5 +46,5 @@ in the key. Two discrepancies between the tables are resolved in code, with asse
 | Liver/body (%) | Female | 8 | 8 | 5.19 | 5.28 | 0.51 |
 | Liver/body (%) | Male | 7 | 9 | 5.04 | 5.26 | 0.61 |
 
-Files: `FigureS11C_points.csv`, `FigureS11C_wilcoxon.csv`,
-`FigureS11C_collection_records.csv`, `input_sha256.csv`.
+Files: `FigureS11A_points.csv`, `FigureS11A_wilcoxon.csv`,
+`FigureS11A_collection_records.csv`, `input_sha256.csv`.

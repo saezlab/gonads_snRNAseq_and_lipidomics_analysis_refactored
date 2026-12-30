@@ -1,9 +1,9 @@
-# Figure S16F: lipid by lipid, does the sex x zone interaction measured in
+# Figure S15F: lipid by lipid, does the sex x zone interaction measured in
 # magnetically sorted hepatocytes agree with the one measured by MALDI-MSI?
 #
 # Sorted fractions: every species of both ion modes, TIC-normalised areas, one
 # feature per name (higher pooled-QC mean), per-mouse log2 PC / PP and the
-# female minus male difference, tested as in S16E (pooled t-test, 5 v 5, and the
+# female minus male difference, tested as in S15E (pooled t-test, 5 v 5, and the
 # exact test over the 252 relabellings of sex).
 # MALDI-MSI: the Workflow 24 ion tables (Table S26), FISH zones. Experiment 4
 # (three female and three male cores) carries the interaction test; Experiment 2
@@ -165,7 +165,7 @@ sorted_maldi_concordance <- function(path, tables = SORTED_MALDI_TABLES) {
   list(species = species, ions = ions, expt2_ions = m2, summary = summary, zonation = zonation)
 }
 
-# S16F names, placed by hand for the male-minus-female layout: ten names of up to half the panel's width sit
+# S15F names, placed by hand for the male-minus-female layout: ten names of up to half the panel's width sit
 # around the seven ions in the upper right and the three in the lower left,
 # and at 7 pt ggrepel leaves two pairs overprinted at any padding. x, y: left end and middle of the name;
 # from_x, from_y: where its leader starts. The points themselves are never moved; the panel stops if the set changes.
@@ -200,7 +200,7 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
   labelled <- ions[ions$concordant, ]
   labelled$label <- sub(";O2$", "", labelled$species)
   if (!setequal(labelled$label, SORTED_MALDI_LABELS$label))
-    stop("The named ions of S16F changed; place their labels again in SORTED_MALDI_LABELS", call. = FALSE)
+    stop("The named ions of S15F changed; place their labels again in SORTED_MALDI_LABELS", call. = FALSE)
   labelled <- merge(labelled, SORTED_MALDI_LABELS, by = "label")
   note <- sprintf("\u03c1 = %.2f, p = %s\n%d of %d sorted\np < %.1f replicate", all$spearman_rho,
     formatC(all$spearman_p, digits = 1, format = "g"), all$n_both_same_sign, all$n_sorted_significant, SORTED_MALDI_ALPHA)
@@ -221,12 +221,12 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
     ggplot2::labs(x = msp_axis_title("Sorted hepatocytes", "male \u2212 female, log2 PC / PP", second_line = TRUE),
       y = msp_axis_title("MALDI-MSI", "male \u2212 female, log2 PC / PP", second_line = TRUE)) +
     msp_theme(7) + msp_markdown_titles()
-  message(sprintf("S16F: %d matched ions (%d primary); rho %.2f (p %.2g); %d of %d sorted p < %.1f replicate in Experiment 4",
+  message(sprintf("S15F: %d matched ions (%d primary); rho %.2f (p %.2g); %d of %d sorted p < %.1f replicate in Experiment 4",
     all$n_ions, sum(ions$tier == "primary"), all$spearman_rho, all$spearman_p, all$n_both_same_sign,
     all$n_sorted_significant, SORTED_MALDI_ALPHA))
   msp_panel(plot, list(sorted_maldi_ions = result$ions, sorted_maldi_summary = result$summary,
     sorted_maldi_zonation = result$zonation, sorted_maldi_species = result$species,
-    sorted_maldi_expt2_ions = result$expt2_ions), 68, 56)  # 95 + 68 mm, with S16G: the three share a row of Figure S16 (28 Dec 2026)
+    sorted_maldi_expt2_ions = result$expt2_ions), 68, 56)  # 95 + 68 mm, with S15G: the three share a row of Figure S15 (28 Dec 2026)
 }
 
 # ---------------------------------------------------------------------------------
@@ -242,7 +242,7 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
 # point here to label. The legend says
 # so. The other three - SM 40:1;O2, PI 36:2 and PI 40:6 - are named, and the set is asserted below.
 #
-# S16F above asks the hard question - whether the sex x zone INTERACTION replicates
+# S15F above asks the hard question - whether the sex x zone INTERACTION replicates
 # between magnetically sorted hepatocytes and MALDI-MS imaging. This panel asks the
 # prior one: ion by ion, over the same 126 matches, does a lipid that the sorted
 # fractions place pericentrally also read pericentral in the image? It is the
@@ -254,13 +254,13 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
 # sex. The two sexes' correlations are printed as well, because a mean can agree while
 # neither sex does. All three are asserted below.
 #
-# The matches, the m/z matching rules and the flagging are S16F's: this reads the
-# committed source table that S16F writes (FigureS16F_sorted_maldi_ions.csv), so the
+# The matches, the m/z matching rules and the flagging are S15F's: this reads the
+# committed source table that S15F writes (FigureS15F_sorted_maldi_ions.csv), so the
 # two panels cannot drift apart. Nothing here is recomputed from the deliveries.
 #
 # Axes are log2 PC / PP, pericentral over periportal, in both assays and in the saved
 # table - NOT negated as Figure 5H negates its zonation axis and not male minus female
-# as S16F draws its interaction, because both axes here are the same quantity in two
+# as S15F draws its interaction, because both axes here are the same quantity in two
 # assays and the panel is read as a 45 degree agreement plot.
 SORTED_MALDI_ZONATION_RHO <- c(mean = .299, female = .251, male = .324)
 # MALDI_ZONE_THRESHOLD of scripts/core/maldi_msi/maldi_msi_analysis.R, the |zonation| cutoff of Figure 5H.
@@ -313,7 +313,7 @@ sorted_maldi_zonation_panel <- function(path) {
   # The three correlations and the match count are the panel's whole claim, so a change in the
   # matching, the flagging or the source table fails here instead of printing a new number quietly.
   stopifnot(
-    "Figure 5G no longer has the 126 sorted-to-MALDI matches of Figure S16F" =
+    "Figure 5G no longer has the 126 sorted-to-MALDI matches of Figure S15F" =
       nrow(ions) == SORTED_MALDI_ZONATION_N,
     "A Figure 5G Spearman correlation moved by more than 0.005" =
       all(abs(drawn - SORTED_MALDI_ZONATION_RHO) < .005),

@@ -14,7 +14,7 @@ This workflow asks whether the lipids that differ by sex on CF453 standard diet 
 in the same direction there, and draws the two supplementary panels that report it.
 
 Supporting role: the F1-artefact objection to the Figure 7 standard-diet sex bias.
-Produces Figures **S19F** and **S19G**.
+Produces Figures **S19A** and **S19B**.
 
 ## Why it is a numbered workflow
 
@@ -22,7 +22,7 @@ The analysis and the drawing were written first as two scripts under `scripts/re
 and that is where the code still lives. The repository requires every canonical panel to
 name a numbered workflow that produces its data
 (`scripts/maintenance/build_analysis_index.py`, assertion *"Canonical panel requires an
-indexed workflow producer"*), so Figures S19F and S19G could not be registered with the
+indexed workflow producer"*), so Figures S19A and S19B could not be registered with the
 assembler while the comparison had no workflow number: they were drawn on 27 December
 2026 and taken straight back off the panel shelf. Workflow 51 is the entry point those
 panels name. It runs the two scripts in order and copies neither the method nor the
@@ -73,8 +73,8 @@ Everything is tracked; the workflow runs from the repository alone.
 | `tables/classes.csv` | Mean male-minus-female effect of each of the 18 classes with ≥ 5 shared species, in all three arms; 13 of 18 agree |
 | `tables/effects.csv` | All 812 shared lipids: both cohorts' effects, q values, annotation status and harmonised class |
 | `tables/gap.csv`, `tables/gap_sex.csv`, `tables/gap_per_mouse.csv` | The Figure 7F half-gap per cohort, per arm and per mouse. Computed, recorded and **not drawn** |
-| `panels/FigureS19F.pdf`, `source_data/FigureS19F_lipids.csv` | 84 × 60 mm. The 310 lipids, CF453 against B6, coloured by the sex CF453 favours, the two agreeing quadrants shaded |
-| `panels/FigureS19G.pdf`, `source_data/FigureS19G_classes.csv` | 112 × 64 mm. The same by lipid class |
+| `panels/FigureS19A.pdf`, `source_data/FigureS19A_lipids.csv` | 84 × 60 mm. The 310 lipids, CF453 against B6, coloured by the sex CF453 favours, the two agreeing quadrants shaded |
+| `panels/FigureS19B.pdf`, `source_data/FigureS19B_classes.csv` | 112 × 64 mm. The same by lipid class |
 | `input_sha256.csv`, `sessionInfo.txt` | Provenance of the run |
 
 ## Validation

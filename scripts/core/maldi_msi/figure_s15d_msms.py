@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Figure S16C: on-tissue iPRM-PASEF MS/MS of the four lipids named in Figure 5H (MALDI experiment 4).
+"""Figure S15D: on-tissue iPRM-PASEF MS/MS of the four lipids named in Figure 5H (MALDI experiment 4).
 
-usage: python3 -I figure_s16c_msms.py <repo>/data/maldi_msi/expt4 <out.pdf>
+usage: python3 -I figure_s15d_msms.py <repo>/data/maldi_msi/expt4 <out.pdf>
 
 No raw export of this acquisition exists, so the plots are the validation report's own images
 (msms_report/, see its README). They are embedded as pixels, never digitised or redrawn. What the
@@ -267,7 +267,7 @@ def main(folder, out):
     pg.run(5.0, y + h / 2, [("1/K0", "normal")], "center", 90)
 
     pg.check()
-    pg.fig.savefig(out, format="pdf", metadata={"CreationDate": None, "Title": "Figure S16C"})
+    pg.fig.savefig(out, format="pdf", metadata={"CreationDate": None, "Title": "Figure S15D"})
     seen = set()
     for name, a, b, mw, mh, dx, dy in pg.resolution:
         if (name, a, b) not in seen:

@@ -1,21 +1,21 @@
-# Figure 6I: the N-acyl chain axis of Figures 4J and S7C inside each gonadal sex and zone of the
+# Figure 6I: the N-acyl chain axis of Figures 4J and S7D inside each gonadal sex and zone of the
 # sorted hepatocytes.
 #
 # Profiles: sample-median-centred log2 raw areas of both ion modes, the profiles of the lipidome-wide fits
-# saved with S16E (sorted_lipid_sources), reduced to the chain-resolved sphingolipids
+# saved with S15E (sorted_lipid_sources), reduced to the chain-resolved sphingolipids
 # (scripts/core/n_acyl_chain.R).
 # Per species: limma, male against female, on the ten samples of one zone, with the empirical Bayes
-# moderation over every species of that ion mode, as the within-zone metabolite fits of S16D are made.
+# moderation over every species of that ion mode, as the within-zone metabolite fits of S15A are made.
 # The chain axis is the median t of the species of each N-acyl chain length, for lengths carried by at
 # least three species. C14 is below that rule, not undetected: one N-acyl-resolved C14 species,
 # Cer(18:1;O2/14:0), is measured in all 20 fractions, so the axis starts at C16 and marks nothing at C14.
 # Per chain length, with the mouse as the unit: the mean of its species in each sample. Sex inside a zone
 # is a pooled-variance t-test of five male against five female mice. Zonation inside a sex is a paired
 # t-test on the per-mouse log2 PC / PP. The sex x zone interaction compares the male and the female log2
-# PC / PP by a pooled-variance t-test and by the exact test over all 252 relabellings of sex, as in S16E.
+# PC / PP by a pooled-variance t-test and by the exact test over all 252 relabellings of sex, as in S15E.
 # BH over the chain lengths, separately for each of these tests.
-# Sign: every sex effect here is male minus female, the direction of Figures 4J and S7C. The
-# lipidome-wide fits saved with S16E are female minus male.
+# Sign: every sex effect here is male minus female, the direction of Figures 4J and S7D. The
+# lipidome-wide fits saved with S15E are female minus male.
 source("scripts/core/n_acyl_chain.R", local = TRUE)
 
 SORTED_CHAIN_FCG_AXIS <- paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/",
@@ -274,7 +274,7 @@ SORTED_CHAIN_PAGE_PT <- c(width = 193, height = 199)
 #     shows itself instead of being inferred from the distance between two curves.
 # WHAT IT COSTS, and the legend has to carry it: each group's own level is no longer on the page, and
 # neither is the zonation comparison inside one sex. Both are in the panel's own saved tables
-# (chain_set_group_means and the zone_* columns of chain_set_tests) and S16E draws the zone contrast.
+# (chain_set_group_means and the zone_* columns of chain_set_tests) and S15E draws the zone contrast.
 #
 # THE COLOURS ARE THE TWO ZONES, NOT THE TWO SEXES, and that is forced rather than chosen: a difference
 # axis has differenced the sexes away, so there is no ovaries red or testes blue left to draw. They are

@@ -150,8 +150,8 @@ upstream preprocessing (`--nuclei=`; that list is not in the repository).
 | | `rebuilt` | `rerun` |
 | --- | ---: | ---: |
 | Hepatocytes | 272,037 | 255,852 |
-| Figure S19D: retained on the opposite diet | 33 of 40 | 33 of 40 |
-| Figure S19D: genes with a direct interaction (q at most 0.05) | the same 10 | the same 10 |
+| Figure S19F: retained on the opposite diet | 33 of 40 | 33 of 40 |
+| Figure S19F: genes with a direct interaction (q at most 0.05) | the same 10 | the same 10 |
 | All eligible selections retained | 299 of 357 (84%) | 288 of 353 (82%) |
 
 **Limits.**

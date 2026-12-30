@@ -1,12 +1,12 @@
 # Cross-cohort conservation of the Four Core Genotypes (FCG) results: four panels, drawn from the
-# tables of Workflow 55. They have no letter yet, so they are written to results/figure_panels/_candidates.
+# tables of Workflow 55.
 #
-#   lipids    each lipid's sex effect in seven cohorts against its FCG gonadal effect
-#   genes     share of FCG-biased genes and transcription factors with the FCG direction, by cohort
-#   enzymes   sex bias of the lipid-metabolic enzyme panel in six transcriptomes and two proteomes
-#   zonation  the same share for zonation in each sex and for the sex x zone interaction
+#   S1I  lipids: each lipid's sex effect in seven cohorts against its FCG gonadal effect
+#   S5F  genes: share of FCG-biased genes and transcription factors with the FCG direction, by cohort
+#   S7C  enzymes: sex bias of the lipid-metabolic enzyme panel in six transcriptomes and two proteomes
+#   S17A zonation: the same share for zonation in each sex and for the sex x zone interaction
 #
-# In genes and zonation the grey bar is the central 95% of the shares that relabelled samples give.
+# In S5F and S17A the grey bar is the central 95% of the shares that relabelled samples give.
 #
 # Usage: Rscript scripts/reports/cross_cohort_conservation_panels.R [--output=DIR] [--results=results/current]
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
@@ -19,13 +19,14 @@ opt <- function(name, default) {
   hit <- grep(paste0("^--", name, "="), args, value = TRUE)
   if (length(hit)) sub("^--[a-z]+=", "", hit[[1L]]) else default
 }
-OUT <- opt("output", "results/figure_panels/_candidates")
+OUT <- opt("output", "results/figure_panels")
 RESULTS <- opt("results", "results/current")
 read <- function(section, name) utils::read.csv(Sys.glob(file.path(RESULTS, paste0(section, "_*"), "cross_cohort_conservation", name)))
 FEMALE <- unname(GONADAL_COLORS[["Ovaries"]]); MALE <- unname(GONADAL_COLORS[["Testes"]])
 save_panel <- function(plot, name, width = 280, height = 190) {
-  dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
-  manuscript_panel_graphics(plot, file.path(OUT, paste0("cross_cohort_", name)), width * 25.4 / 72, height * 25.4 / 72)
+  folder <- file.path(OUT, paste0("Figure", sub("[A-Z]$", "", name)))
+  dir.create(folder, recursive = TRUE, showWarnings = FALSE)
+  manuscript_panel_graphics(plot, file.path(folder, paste0("Figure", name)), width * 25.4 / 72, height * 25.4 / 72)
 }
 LABELS <- c("B6 38 wk" = "B6 38 weeks", "Cyp2c38 WT" = "*Cyp2c38* controls", "Pnpla3 WT" = "*Pnpla3* controls",
   "GDX sham" = "Gonadectomy shams", "Sorted hepatocytes" = "Sorted hepatocytes",
@@ -59,7 +60,7 @@ save_panel(ggplot(points, aes(clip(fcg_log2fc, X), clip(cohort_log2fc, Y), colou
     y = sexes("**Sex effect in cohort**<br>(log<sub>2</sub> fold change, \u2642 \u2212 \u2640)")) +
   msp_theme(8) + msp_markdown_titles(c("x", "y")) + small +
   theme(strip.text = ggtext::element_markdown(size = 6.4, lineheight = 1.1, margin = margin(0, 0, 2, 0)),
-    panel.spacing.x = grid::unit(2, "mm"), panel.spacing.y = grid::unit(1.6, "mm")), "lipids")
+    panel.spacing.x = grid::unit(2, "mm"), panel.spacing.y = grid::unit(1.6, "mm")), "S1I")
 
 ## ---- genes and zonation: share with the FCG direction ----
 share_plot <- function(d, facets, headings, x_title) {
@@ -83,13 +84,13 @@ share_plot <- function(d, facets, headings, x_title) {
 }
 genes <- read("02", "gene_and_tf_summary.csv")
 save_panel(share_plot(genes[genes$set == "FCG FDR < 0.05", ], c("gene", "TF activity"),
-  c("Sex-biased genes", "Transcription factor activity"), "**Same direction as in FCG** (%)"), "genes", height = 170)
+  c("Sex-biased genes", "Transcription factor activity"), "**Same direction as in FCG** (%)"), "S5F", height = 170)
 
 zones <- read("04", "gene_zonation_summary.csv"); lipid_zones <- read("04", "lipid_zonation_summary.csv")
 zones <- rbind(zones[zones$set == "FCG FDR < 0.05", intersect(names(zones), names(lipid_zones))],
   lipid_zones[lipid_zones$set == "imaging FDR < 0.05", intersect(names(zones), names(lipid_zones))])
 save_panel(share_plot(zones, c("zonation in females", "zonation in males", "sex x zone interaction"),
-  c("Zonation, \u2640", "Zonation, \u2642", "Sex \u00d7 zone"), "**Same direction as in reference** (%)"), "zonation", width = 270, height = 170)
+  c("Zonation, \u2640", "Zonation, \u2642", "Sex \u00d7 zone"), "**Same direction as in reference** (%)"), "S17A", width = 270, height = 170)
 
 ## ---- enzymes ----
 enzymes <- read("03", "enzyme_enrichment.csv")
@@ -120,4 +121,4 @@ save_panel(ggplot(long, aes(value, row)) + geom_blank(data = frame) +
   labs(x = NULL, y = NULL) + coord_cartesian(clip = "off") + msp_theme(8) + small +
   theme(strip.text.x = ggtext::element_markdown(size = 7, lineheight = 1.1), strip.text.y = element_text(size = 7),
     axis.text.y = ggtext::element_markdown(size = 7, colour = "black"), axis.ticks.y = element_blank(),
-    panel.spacing.x = grid::unit(4, "mm"), panel.spacing.y = grid::unit(2.5, "mm")), "enzymes")
+    panel.spacing.x = grid::unit(4, "mm"), panel.spacing.y = grid::unit(2.5, "mm")), "S7C")

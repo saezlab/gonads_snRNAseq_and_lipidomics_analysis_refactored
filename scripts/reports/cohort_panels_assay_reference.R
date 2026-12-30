@@ -244,7 +244,7 @@ assay_sorted_lipid_panel <- function(path, reference) {
   msp_panel(plot, list(points = points, summary = summary, sorted_lipid_effects = effects, roster = roster), 79, 69)
 }
 
-# Table S3c from the Figure S1G fit. The column names and the row order (ascending sorted-hepatocyte
+# Table S3c from the Figure S1H fit. The column names and the row order (ascending sorted-hepatocyte
 # p-value) are those the table has carried since it was first tracked, so that a copy already
 # exported by hand differs from this one in its rows and not in how it reads; `logFC` keeps the
 # explicit name it was given there, because the sign of this column is the whole point of the table.

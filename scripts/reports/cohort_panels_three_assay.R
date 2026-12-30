@@ -1,4 +1,4 @@
-# Figure S16G: is the hepatic lipid sex bias a zonation phenomenon? Three assays, matched lipid by lipid.
+# Figure S15G: is the hepatic lipid sex bias a zonation phenomenon? Three assays, matched lipid by lipid.
 #
 # THE QUESTION. Figure 1 measures a large sex bias in the bulk liver lipidome. Figures 5H and 5I
 # measure zonation, and a sex x zone interaction, in situ. Nothing in the paper had asked whether
@@ -9,31 +9,31 @@
 #
 # THE THREE ASSAYS, and why the middle one is the bridge.
 #   bulk FCG liver   43 mice, gonadal contrast testes - ovaries, LC-MS, retention-time resolved.
-#                    TableS3c's fcg_logFC / fcg_t columns, which are the Figure S1G join of
+#                    TableS3c's fcg_logFC / fcg_t columns, which are the Figure S1H join of
 #                    ttop_full_list.RData ("Testes vs Ovaries") onto the sorted-cohort names.
 #   sorted hepatocytes   cohort TFN29, wild-type C57BL/6J (Janvier), 5 female + 5 male, magnetically
 #                    sorted pericentral and periportal fractions. Sex bias from Table S3c; zonation
-#                    and the sex x zone interaction from the Figure S16F source table.
+#                    and the sex x zone interaction from the Figure S15F source table.
 #   MALDI-MSI        Experiment 4, wild-type, 3 + 3 mice, FISH zones (Table S26).
 # The sorted cohort shares NAMES with the bulk (both LC-MS, both named through the Workflow 50
-# crosswalk) and MASSES with MALDI (the Figure S16F m/z match). So a MALDI ion reaches the bulk
+# crosswalk) and MASSES with MALDI (the Figure S15F m/z match). So a MALDI ion reaches the bulk
 # lipidome through an identified species rather than through a mass coincidence. That is the whole
 # point of the panel: without the sorted cohort there is no lipid-by-lipid link at all.
 #
-# WHAT IS A MATCH, AND WHAT IT IS NOT. The sorted-to-MALDI link is Figure S16F's, unchanged: MALDI
+# WHAT IS A MATCH, AND WHAT IT IS NOT. The sorted-to-MALDI link is Figure S15F's, unchanged: MALDI
 # Experiment 4 is not mass-recalibrated, its bins are a fixed +-10 mDa (about 26 ppm at m/z 800) and
 # it has no retention time, so a match is a CANDIDATE and not an identification. This panel accepts
-# exactly the standard Figure S16F already accepts and adds nothing to it. Two cardiolipins match two
+# exactly the standard Figure S15F already accepts and adds nothing to it. Two cardiolipins match two
 # adjacent bins each, so the 97 comparisons are 97 ion matches over 95 species; both are asserted.
 #
 # COHORTS DIFFER, AND THE PANEL SAYS SO. The bulk contrast is GONADAL (Four Core Genotypes, so
 # chromosomal sex is controlled). The sorted and MALDI cohorts are wild-type, where gonadal and
 # chromosomal sex are confounded. Every bulk-to-anything correlation therefore compares a gonadal
-# effect with a total sex effect. Figure S1G already makes that comparison and the manuscript already
+# effect with a total sex effect. Figure S1H already makes that comparison and the manuscript already
 # relies on it; this panel inherits the limitation rather than introducing one.
 #
-# THE CONTROL LEG IS NOT A NEW RESULT. "Sex bias, bulk <-> sorted" is Figure S1G restricted to the
-# species that reach MALDI. S1G reports rho = +0.734 on 368 species (Spearman on the limma t
+# THE CONTROL LEG IS NOT A NEW RESULT. "Sex bias, bulk <-> sorted" is Figure S1H restricted to the
+# species that reach MALDI. S1H reports rho = +0.734 on 368 species (Spearman on the limma t
 # statistics); these 97 give +0.694 on t and +0.680 on log2 fold change. It is printed here to show
 # that the subset is representative, and must never be quoted as an independent finding.
 #
@@ -60,7 +60,7 @@
 if (!exists("msp_artboard_panel", mode = "function")) source("scripts/reports/saved_panels_networks.R")
 
 THREE_ASSAY_TABLES <- c(
-  sorted_maldi = "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS16F_sorted_maldi_ions.csv",
+  sorted_maldi = "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS15F_sorted_maldi_ions.csv",
   sorted_sex = "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS3c_sorted_hepatocyte_lipid_sex_bias.csv",
   maldi_expt4 = "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv")
 
@@ -78,7 +78,7 @@ three_assay_species <- function(tables = THREE_ASSAY_TABLES) {
     "maldi_log2_PC_PP_female", "maldi_log2_PC_PP_male", "maldi_interaction"), "maldi_id")
   msp_require(sex, c("lipid", "logFC_male_vs_female", "t", "fcg_logFC", "fcg_t", "fcg_adj.P.Val"), "lipid")
   msp_require(expt4, c("id", "sex_log2fc_combined"), "id")
-  stopifnot("A MALDI ion of Figure S16F is not in Table S26" = all(ions$maldi_id %in% expt4$id))
+  stopifnot("A MALDI ion of Figure S15F is not in Table S26" = all(ions$maldi_id %in% expt4$id))
   # Both tables carry a `class` column, so the sex table is cut to the columns taken from it before
   # the merge rather than left to acquire a .x / .y suffix.
   sex <- sex[, c("lipid", "logFC_male_vs_female", "t", "fcg_logFC", "fcg_t", "fcg_adj.P.Val")]
@@ -145,7 +145,7 @@ three_assay_correlations <- function(species, comparisons = THREE_ASSAY_COMPARIS
 ## ---- the panel ----------------------------------------------------------------
 
 # Everything below is in points on the 612 x 792 artboard, y down. The panel was laid out for the
-# bottom left of Figure 5 and moved to the supplement as Figure S16G on 28 December 2026, when James
+# bottom left of Figure 5 and moved to the supplement as Figure S15G on 28 December 2026, when James
 # asked for a main-figure panel carrying the positive cross-assay result instead (now Figure 5G).
 # A supplementary panel is placed from its own page, so the window these numbers describe no longer
 # has to correspond to anything in main_figure_layout.csv; the panel keeps the Figure 5 corner's
@@ -159,9 +159,9 @@ THREE_ASSAY_ROWS <- c(541.0,                                      # heading of t
   643.5, 656.0, 668.5, 681.0)                                     # its four correlations
 THREE_ASSAY_AXIS_Y <- c(line = 692.0, tick = 694.5, labels = 702.0, title = 712.5,
   note = 723.86, note2 = 731.86)   # the second line's descender ends at 732.86 pt, 5.14 pt above the page
-# TIGHTENED 28 December 2026, from 220 pt to 210 pt. Figure S16 ran to 1133.91 pt assembled, over
-# the 946.45 pt that fits one page of the manuscript Doc, so S16E, S16F and S16G now share a row
-# (ROWS["S16"] in assemble_manuscript_figures.py) and the row's height is this panel's. The only
+# TIGHTENED 28 December 2026, from 220 pt to 210 pt. Figure S15 ran to 1133.91 pt assembled, over
+# the 946.45 pt that fits one page of the manuscript Doc, so S15E, S15F and S15G now share a row
+# (ROWS["S15"] in assemble_manuscript_figures.py) and the row's height is this panel's. The only
 # thing that changed is leading: the row step is 12.5 pt instead of 13.5 (1.95x the 6.4 pt row
 # labels, so still open), the gap before the second block's heading 15 pt instead of 17, and the
 # gap from the last row to the axis 11 pt instead of 13.5. No type size moved.
@@ -199,25 +199,25 @@ three_assay_panel <- function(tables = THREE_ASSAY_TABLES) {
   # WHAT THE DATA HAVE TO BE. The counts and every drawn rho are fixed here, so that a change in any
   # of the three saved tables stops the build instead of redrawing the panel with other numbers.
   stopifnot(
-    "Figure S16G no longer has 97 sorted-to-MALDI matches in all three assays" = nrow(species) == 97L,
-    "Figure S16G no longer has 95 species behind its 97 matches" = length(unique(species$species)) == 95L,
-    "Figure S16G no longer has 85 primary [M-H]- matches" = sum(species$tier == "primary") == 85L,
-    "Figure S16G no longer has one sorted species per MALDI ion" = !anyDuplicated(species$maldi_id),
-    "The lipid classes behind Figure S16G changed" =
+    "Figure S15G no longer has 97 sorted-to-MALDI matches in all three assays" = nrow(species) == 97L,
+    "Figure S15G no longer has 95 species behind its 97 matches" = length(unique(species$species)) == 95L,
+    "Figure S15G no longer has 85 primary [M-H]- matches" = sum(species$tier == "primary") == 85L,
+    "Figure S15G no longer has one sorted species per MALDI ion" = !anyDuplicated(species$maldi_id),
+    "The lipid classes behind Figure S15G changed" =
       identical(as.integer(classes[c("PE", "FA", "CL", "PI", "PS", "PA", "SM")]), c(29L, 13L, 10L, 10L, 8L, 7L, 7L)),
-    "A Figure S16G correlation is not on 97 matches" = all(stats$n == 97L))
+    "A Figure S15G correlation is not on 97 matches" = all(stats$n == 97L))
   drawn <- stats$spearman_rho
   names(drawn) <- paste(stats$quantity, stats$assays)
-  stopifnot("A Figure S16G correlation moved by more than 0.005" = all(abs(drawn - c(
+  stopifnot("A Figure S15G correlation moved by more than 0.005" = all(abs(drawn - c(
     "Sex bias bulk <-> sorted" = .680, "Sex bias bulk <-> MALDI" = .187, "Sex bias sorted <-> MALDI" = .261,
     "Zonation F sorted <-> MALDI" = .294, "Zonation M sorted <-> MALDI" = .309,
     "Sex x zone sorted <-> MALDI" = .315, "Zonation sorted" = -.040, "Zonation MALDI" = .195,
     "Sex x zone sorted" = .108, "Sex x zone MALDI" = -.168)[names(drawn)]) < .005))
   # The borrowed geometry has to still hold the data: every interval inside the axis, and every label
   # inside the column it is given.
-  stopifnot("A Figure S16G interval runs off its axis" =
+  stopifnot("A Figure S15G interval runs off its axis" =
       min(stats$ci_low) > THREE_ASSAY_AXIS[["low"]] && max(stats$ci_high) < THREE_ASSAY_AXIS[["high"]],
-    "A Figure S16G row label runs into the axis" =
+    "A Figure S15G row label runs into the axis" =
       max(vapply(unique(stats$quantity), msp_width_pt, numeric(1L), size = 6.4)) <
         THREE_ASSAY_LABEL_X[["assays"]] - THREE_ASSAY_LABEL_X[["quantity"]] - 1 &&
       max(vapply(unique(stats$assays), function(s) msp_width_pt(three_assay_text(s), 6.4), numeric(1L))) <
@@ -236,23 +236,23 @@ three_assay_panel <- function(tables = THREE_ASSAY_TABLES) {
   note <- c(sprintf("%d sorted-to-MALDI matches, %d species, %d [M\u2212H]\u2212",
       nrow(species), length(unique(species$species)), sum(species$tier == "primary")),
     "bulk FCG 43 mice, sorted 5 + 5, MALDI 3 + 3")
-  stopifnot("A Figure S16G provenance line runs off the page" =
+  stopifnot("A Figure S15G provenance line runs off the page" =
     max(vapply(note, msp_width_pt, numeric(1L), size = 6)) <
       THREE_ASSAY_PAGE[["left"]] + THREE_ASSAY_PAGE[["width"]] - THREE_ASSAY_LABEL_X[["quantity"]] - 8)
-  # The page was shortened to 205 pt on 28 December 2026 so that S16E, S16F and S16G fit one row of
-  # Figure S16's assembled page. These three say the drawing still fits the shorter window: the first
+  # The page was shortened to 205 pt on 28 December 2026 so that S15E, S15F and S15G fit one row of
+  # Figure S15's assembled page. These three say the drawing still fits the shorter window: the first
   # heading's capital stands inside the top, the last provenance line's descender inside the bottom,
   # and the rows stay clear of the axis they sit above. A further trim fails here instead of printing
   # type that runs off the panel.
   stopifnot(
     # 2.83465 pt is the 1 mm the assembler drops the panel letter's baseline below the panel's top.
-    "Figure S16G's first heading runs into the panel letter" =
+    "Figure S15G's first heading runs into the panel letter" =
       THREE_ASSAY_ROWS[1L] - .716 * 7 > THREE_ASSAY_PAGE[["top"]] + 2.83465 + 2,
-    "Figure S16G's provenance lines run below its page" =
+    "Figure S15G's provenance lines run below its page" =
       THREE_ASSAY_AXIS_Y[["note2"]] + .22 * 6 < THREE_ASSAY_PAGE[["top"]] + THREE_ASSAY_PAGE[["height"]],
-    "A Figure S16G row runs into its axis" =
+    "A Figure S15G row runs into its axis" =
       max(THREE_ASSAY_ROWS) + 7 < THREE_ASSAY_AXIS_Y[["line"]],
-    "Figure S16G's rows are set tighter than their 6.4 pt type" =
+    "Figure S15G's rows are set tighter than their 6.4 pt type" =
       min(diff(THREE_ASSAY_ROWS)) >= 9)
 
   # The axis title is centred under the axis, not under the label columns, so it reads as the axis's
@@ -260,7 +260,7 @@ three_assay_panel <- function(tables = THREE_ASSAY_TABLES) {
   title_x <- mean(THREE_ASSAY_AXIS[c("left", "right")]) -
     (msp_width_pt("Spearman", 7, "bold") + msp_width_pt(" \u03c1 (95% CI)", 7)) / 2
   layers <- list(
-    # The zero line is drawn under the points, as in Figure S16F, because a vertical rule over ten
+    # The zero line is drawn under the points, as in Figure S15F, because a vertical rule over ten
     # markers cuts them in half.
     msp_line_pt(three_assay_x(0), y[2L] - 7, three_assay_x(0), y[length(y)] + 7, .25,
       colour = "grey62", linetype = "22"),
@@ -282,7 +282,7 @@ three_assay_panel <- function(tables = THREE_ASSAY_TABLES) {
     msp_text_pt(THREE_ASSAY_LABEL_X[["quantity"]],
       c(THREE_ASSAY_AXIS_Y[["note"]], THREE_ASSAY_AXIS_Y[["note2"]]), note, 6, hjust = 0, colour = "grey25"))
 
-  message(sprintf("S16G: %s %s rho %+.3f [%+.3f, %+.3f] p %.3g", stats$quantity, stats$assays,
+  message(sprintf("S15G: %s %s rho %+.3f [%+.3f, %+.3f] p %.3g", stats$quantity, stats$assays,
     stats$spearman_rho, stats$ci_low, stats$ci_high, stats$spearman_p))
   msp_artboard_panel(layers, list(three_assay_species = species,
       three_assay_correlations = stats[, setdiff(names(stats), c("row_y", "colour"))]),

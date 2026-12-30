@@ -145,7 +145,7 @@ assay_csb334_dosage <- function(input, genes = c(Cers6 = "Cers6", Elovl1 = "Elov
   ## expression along the bottom, so this panel reads sideways: Ctrl and KD are rows, expression runs along
   ## the bottom, and the two genes are stacked rather than side by side. Drawn here rather
   ## than through assay_scaled_box() because that helper draws every other dosage panel in the
-  ## paper (3D, prespecified_knockdown_efficiency, S10C, S10A, S11A, 5E) and none of those turns.
+  ## paper (3D, prespecified_knockdown_efficiency, S10C, S10A, S11B, 5E) and none of those turns.
   colours <- colours[names(genes)]
   p_label <- ifelse(tests$p_value < .001, msp_p_plotmath(tests$p_value),
     sprintf('italic(p) == "%s"', sub("^p = ", "", tests$label)))
@@ -381,7 +381,7 @@ assay_lipid_treatment_panel <- function(fit) {
   list(panel = panel, table = fit$table)
 }
 
-# The Cyp2c family in the lipid-treated hepatocytes (Figure S11E, 28 December 2026).
+# The Cyp2c family in the lipid-treated hepatocytes (Figure S11C, 28 December 2026).
 #
 # James, of the Cyp2c38 paragraph: "was Cyp2c38 one of the genes affected by C22 treatment? there
 # should be a Supp panel addressing this, especially because of the loaded opening sentence of this
@@ -411,10 +411,10 @@ ASSAY_CYP2C_ARMS <- c(VO = "Vehicle", "C16-Cer" = "C16:0", "C18-Cer" = "C18:0", 
 
 assay_cyp2c_family_panel <- function(fit, contrast = "C22-Cer") {
   present <- ASSAY_CYP2C_FAMILY %in% fit$gene
-  stopifnot("A Cyp2c paralogue of Figure S11E is not in the lipid-treatment fit" = all(present),
-    "Figure S11E expects one row per Cyp2c gene in the fit" =
+  stopifnot("A Cyp2c paralogue of Figure S11C is not in the lipid-treatment fit" = all(present),
+    "Figure S11C expects one row per Cyp2c gene in the fit" =
       all(table(fit$gene)[ASSAY_CYP2C_FAMILY] == 1L),
-    "Figure S11E expects the seven CSB335 arms" =
+    "Figure S11C expects the seven CSB335 arms" =
       setequal(fit$metadata$condition, names(ASSAY_CYP2C_ARMS)))
   index <- match(ASSAY_CYP2C_FAMILY, fit$gene)
   levels_gene <- ASSAY_CYP2C_FAMILY
@@ -433,7 +433,7 @@ assay_cyp2c_family_panel <- function(fit, contrast = "C22-Cer") {
   # gives the standard error as logFC / t, so the interval is the fit's own and nothing is refitted.
   effects <- fit$table[fit$table$contrast == contrast, ]
   effects <- effects[match(ASSAY_CYP2C_FAMILY, effects$gene_name), ]
-  stopifnot("Figure S11E found no row for a Cyp2c gene on its contrast" = !anyNA(effects$logFC))
+  stopifnot("Figure S11C found no row for a Cyp2c gene on its contrast" = !anyNA(effects$logFC))
   effects$gene <- factor(ASSAY_CYP2C_FAMILY, levels = levels_gene)
   effects$se <- abs(effects$logFC / effects$t)
   effects$low <- effects$logFC - 1.96 * effects$se
@@ -461,8 +461,8 @@ assay_cyp2c_family_panel <- function(fit, contrast = "C22-Cer") {
       all(abs(effects$logFC[effects$moved]) < 1.5),
     "Cyp2c38 is no longer the flattest Cyp2c gene on the applied-ceramide contrast" =
       which.min(abs(effects$logFC)) == match("Cyp2c38", effects$gene_name),
-    "A Figure S11E interval runs off its axis" = all(effects$low > -2.6 & effects$high < 2.3),
-    "A Figure S11E well lies off its axis" = all(wells$log2cpm > -9 & wells$log2cpm < 14))
+    "A Figure S11C interval runs off its axis" = all(effects$low > -2.6 & effects$high < 2.3),
+    "A Figure S11C well lies off its axis" = all(wells$log2cpm > -9 & wells$log2cpm < 14))
 
   italic_gene <- function(x) x   # the face is set on the axis text, not with markup
   top <- ggplot2::ggplot(wells, ggplot2::aes(gene, log2cpm)) +
@@ -495,12 +495,8 @@ assay_cyp2c_family_panel <- function(fit, contrast = "C22-Cer") {
   msp_panel(patchwork::wrap_plots(top, bottom, ncol = 1, heights = c(1, 1.15)),
     list(wells = wells, effects = effects[c("gene_name", "gene_id", "contrast", "control", "logFC",
       "se", "low", "high", "AveExpr", "t", "P.Value", "adj.P.Val", "moved")], roster = fit$metadata),
-    # GEOMETRY. Figure S11's text block is 612 - 2 x 6 mm = 577.98 pt and its first two rows are
-    # full: S11A alone at 467 pt, then S11B, S11C and S11D at 566.02 pt with the 17.01 pt column
-    # gaps. This panel therefore takes a row of its own, which costs the page its own height plus
-    # the 12.76 pt row gap. 120 x 85 mm (340 x 241 pt) leaves each of the two blocks about 95 pt of
-    # drawn height, which is what the two-line rotated y-axis titles need: at the 56 mm first drawn
-    # they were longer than their blocks and printed over each other. The page reaches 815.3 pt,
-    # inside the 930 pt the build budget allows and the 946.45 pt that fits one page of the Doc.
+    # GEOMETRY. This panel takes a row of its own in Figure S11. 120 x 85 mm (340 x 241 pt) leaves
+    # each of the two blocks about 95 pt of drawn height, which is what the two-line rotated y-axis
+    # titles need: in a shorter panel they are longer than their blocks and print over each other.
     120, 85)
 }

@@ -8,7 +8,7 @@
 # and measured in its own batch. This workflow asks whether the same lipids differ by sex in the
 # same direction there, and draws the two supplementary panels that report the answer.
 #
-# It is a numbered workflow and not a loose report because Figures S19F and S19G are canonical
+# It is a numbered workflow and not a loose report because Figures S19A and S19B are canonical
 # manuscript panels, and the repository requires every canonical panel to name a numbered
 # workflow that produces its data (scripts/maintenance/build_analysis_index.py, "Canonical panel
 # requires an indexed workflow producer"). The analysis and the drawing were written first as
@@ -20,7 +20,7 @@
 #      enumerating all choose(12, 6) = 924 relabellings of the B6 sex labels; a binomial test is
 #      never used, because the lipids are strongly correlated and its independence assumption
 #      fails. The header of that script states the method and the limits in full.
-#   2. b6_vs_f1_standard_diet_panels.R draws Figures S19F and S19G from those tables and nothing
+#   2. b6_vs_f1_standard_diet_panels.R draws Figures S19A and S19B from those tables and nothing
 #      else. It recomputes no statistic and asserts that what it draws is still the saved result.
 #
 # WHAT THIS WORKFLOW DOES NOT CLAIM. Direction is comparable between the two cohorts; effect size
@@ -65,8 +65,8 @@ run_b6_vs_f1_standard_diet <- function(args = commandArgs(TRUE)) {
 
   drawn <- list.files(file.path(result, "panels"), pattern = "[.]pdf$")
   stopifnot("Workflow 51 did not draw both supplementary panels" =
-    setequal(drawn, c("FigureS19F.pdf", "FigureS19G.pdf")))
-  message("Wrote the B6-versus-F1 standard-diet comparison and Figures S19F and S19G to ", result)
+    setequal(drawn, c("FigureS19A.pdf", "FigureS19B.pdf")))
+  message("Wrote the B6-versus-F1 standard-diet comparison and Figures S19A and S19B to ", result)
   invisible(result)
 }
 

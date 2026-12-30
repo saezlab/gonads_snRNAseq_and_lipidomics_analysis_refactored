@@ -410,7 +410,7 @@ msp_cyp_subnetwork <- function(io, paths) {
   # 3B and 3C alike. It marks a class, not a chain: three of the ten lipids here are sphingolipids,
   # which is a minority of the excerpt, and no C22 ceramide edges Cyp2c38 anywhere in the network --
   # its ceramides are 17:0, 18:0, 24:4, 24:5, 26:4 and 26:5. The C22 chain comes from the FCG mice
-  # (Figures 4J and S7C), never from the network.
+  # (Figures 4J and S7D), never from the network.
   sphingo <- grepl("Cer", harmonised_lipid_class(lipid_nodes$node), fixed = TRUE) |
     harmonised_lipid_class(lipid_nodes$node) %in% c("SM", "SPB", "SPBP")
   # The border has to be the panel's sphingolipids and all of them, so a changed network cannot leave

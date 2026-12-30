@@ -3,7 +3,7 @@
 # Uses the fixed sex-polarised zonation gene sets of Workflow 16 (35 genes in four sex-by-zone blocks), the 966 (1,129 before deduplication)
 # lipids and the diet cohort (7 mice per sex and diet). Correlations are Pearson r across the seven mice of one sex on
 # one diet. Draws Figure 7L (change per lipid class, saved Workflow 16 estimates), 7M (stable and diet-sensitive
-# links), S19D (agreement between diets) and S19E (agreement with the FCG cohort).
+# links), S19F (agreement between diets) and S19G (agreement with the FCG cohort).
 #
 # Agreement: correlation, over all gene-lipid pairs of a block, between r on SD and r on WD. Null: the lipid profiles of
 # the WD mice are reassigned among the seven WD mice as whole profiles, which keeps the gene-gene and lipid-lipid structure.
@@ -262,7 +262,7 @@ gls_fcg <- function(data, paths, draws = 4999L, seed = 1L) {
 gls_colours <- function() stats::setNames(unname(ZONATION_GONAD_COLORS[c("OPC", "OPP", "TPC", "TPP")]), gls_blocks$context)
 gls_number <- function(x) gsub("-", "−", formatC(x, format = "g", digits = 2, flag = "#"), fixed = TRUE)
 
-gls_panel_s19d <- function(result) {
+gls_panel_s19f <- function(result) {
   d <- result$agreement[result$agreement$block != "Mean of the four", ]
   d$y <- rev(seq_len(nrow(d))); d$colour <- unname(gls_colours()[match(d$block, gls_blocks$label)])
   d$text <- sprintf("italic(q) == '%s'", gls_number(d$q))
@@ -282,7 +282,7 @@ gls_panel_s19d <- function(result) {
     ggplot2::scale_x_continuous(limits = c(-.17, .34), breaks = c(-.1, 0, .1, .2), labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = d$y, labels = names, limits = c(.45, nrow(d) + .55), expand = c(0, 0)) +
     # The x limit runs past the last tick only to carry the q labels, so the axis line stops at the
-    # tick and the labels sit beside it, as Figure S19E does below.
+    # tick and the labels sit beside it, as Figure S19G does below.
     ggplot2::guides(x = ggplot2::guide_axis(cap = "upper")) +
     ggplot2::labs(x = "Agreement between diets<br>(*r* of correlations, SD and WD)", y = NULL) + msp_theme(8) + msp_markdown_titles("x") +
     ggplot2::theme(axis.text.y = ggtext::element_markdown(size = 7), axis.ticks.y = ggplot2::element_blank())
@@ -299,7 +299,7 @@ gls_triangle <- function(x, y, up, id, ink, half, tall) data.frame(id = rep(id, 
   y = rep(y, each = 3L) + rep(ifelse(up, 1, -1), each = 3L) * rep(c(-tall, -tall, tall) / 2, length(x)))
 # The class name is set horizontally from 28 December 2026 (James: "rotate column labels 90 degrees to the left, so
 # that e.g. HexCer is horizontal with H on the left and r on the right"). It carries no species count, as Figure 6C
-# sets the same list; Figure S19C, which draws the same 18 classes of the same cohort, still names a class with its
+# sets the same list; Figure S19E, which draws the same 18 classes of the same cohort, still names a class with its
 # species count. Eighteen classes across 581 pt leave about 30 pt of pitch and the longest name, HexCer, is about
 # 20.5 pt at 7 pt Arial, so they fit upright with room to spare, and the depth the turned names used goes back to the
 # grid: the cells grow from 10.9 to about 14 pt.
@@ -685,12 +685,12 @@ gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = G
     ggplot2::coord_fixed(xlim = c(0, width), ylim = c(0, height), expand = FALSE, clip = "off") + ggplot2::theme_void()
 }
 
-# SD filled and WD open, the convention of Figure 7 and of Figures S18A, S18B and S19C: taken from
+# SD filled and WD open, the convention of Figure 7 and of Figures S18A, S18B and S19E: taken from
 # msp_diet_fill() rather than written out again here, so the supplement cannot drift from Figure 7.
-# (This function and gls_panel_s19d() were named for Figures S25F and S25E until 27 December 2026;
-# those letters went stale in the 26-to-19 consolidation and the panels have been S19E and S19D
+# (This function and gls_panel_s19f() were named for Figures S25F and S25E until 27 December 2026;
+# those letters went stale in the 26-to-19 consolidation and the panels have been S19G and S19F
 # since. Nothing they draw changed with the rename.)
-gls_panel_s19e <- function(fcg) {
+gls_panel_s19g <- function(fcg) {
   d <- fcg; name <- unique(d$comparison)
   d$y <- 3 - match(d$comparison, name) + 1 + ifelse(d$diet == "SD", .18, -.18)
   d$text <- sprintf("italic(p) == '%s'", gls_number(d$p))
@@ -701,7 +701,7 @@ gls_panel_s19e <- function(fcg) {
     ggplot2::scale_fill_manual(values = c(SD = msp_diet_fill("SD"), WD = msp_diet_fill("WD")), name = NULL) +
     ggplot2::scale_x_continuous(limits = c(-1.02, 1.75), breaks = c(-1, -.5, 0, .5, 1), labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = 3:1, labels = sub(", ", ",\n", name), limits = c(.5, 3.5), expand = c(0, 0)) +
-    # As in S19D: the axis line stops at the last tick and the p labels sit beside it, not over it.
+    # As in S19F: the axis line stops at the last tick and the p labels sit beside it, not over it.
     ggplot2::guides(x = ggplot2::guide_axis(cap = "upper")) +
     ggplot2::labs(x = "Agreement with the FCG cohort<br>(*r* of correlations)", y = NULL) + msp_theme(7) + msp_markdown_titles("x") +
     ggplot2::theme(legend.position = "top", legend.margin = ggplot2::margin(0, 0, 0, 0), legend.box.spacing = grid::unit(.5, "mm"), axis.ticks.y = ggplot2::element_blank())
@@ -730,12 +730,12 @@ gls_run <- function(args = commandArgs(TRUE)) {
   draw(gls_panel_classes(utils::read.csv(paths[["classes"]]), utils::read.csv(paths[["class_order"]])),
     "Figure7L", msp_page_mm(GLS_CLASSES_PAGE[["width"]]), msp_page_mm(GLS_CLASSES_PAGE[["height"]]))
   draw(gls_panel_links(links$shown), "Figure7M", GLS_LINKS_PAGE[["width"]], GLS_LINKS_PAGE[["height"]])
-  draw(gls_panel_s19d(main), "FigureS19D", 60, 46)
-  draw(gls_panel_s19e(tables$agreement_with_fcg), "FigureS19E", 90, 60)
+  draw(gls_panel_s19f(main), "FigureS19F", 60, 46)
+  draw(gls_panel_s19g(tables$agreement_with_fcg), "FigureS19G", 90, 60)
   # analysis_current() and analysis_path() resolve to absolute paths; record them relative to the repository root
   utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256"))), file.path(output, "input_sha256.csv"), row.names = FALSE)
-  message("Wrote Figures 7L, 7M, S19D and S19E with their tables to ", output)
+  message("Wrote Figures 7L, 7M, S19F and S19G with their tables to ", output)
 }
 
 if (sys.nframe() == 0L) gls_run()

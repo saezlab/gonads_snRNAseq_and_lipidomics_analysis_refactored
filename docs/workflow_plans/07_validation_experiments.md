@@ -33,7 +33,7 @@ Workflow 11, including the former 07b and 07c compatibility phases.
 
 [Workflow 19's assay mode](19_manuscript_cohort_panels.md#local-assay-replay)
 renders the companion RNA-seq measurements in 3E, 5E, S9B, S10C, S10A and
-S17C. S10A uses the April and CSB336 blocked fits to classify shared and
+S17D. S10A uses the April and CSB336 blocked fits to classify shared and
 target-specific responses. Table S20a exports the CSB334 contrasts and
 Table S20b exports the CSB336 contrasts.
 
@@ -108,7 +108,7 @@ cells have been out of the liver. The Methods give the full sequence: about 3 h 
 medium, then an exchange into William's E and more than 14 h overnight, then the
 perturbation, then harvest 48 h later. That is roughly **65 h, about 2.7 days**, which is
 what James means when he says the hepatocytes have been in culture for 2.5 days -- a figure
-he is often asked about, and the reason Figure S17D exists. Recorded here because this plan
+he is often asked about, and the reason Figure S17E exists. Recorded here because this plan
 previously named only the 48 h, so anyone reading it alone would get the shorter number
 (James, 25 December 2026: "i do an overnight step before starting the 48h treatment, hence
 the 2.5 days. its actually slightly more. usually 14h overnight, and before that 3h in
@@ -208,7 +208,7 @@ and undeduplicated, and are not used.
 `--lipid-treatment-only` (added 12 December 2026) analyses the lipid arm of the CSB335
 experiment: primary hepatocytes treated with Cer(d18:1/16:0), Cer(d18:1/18:0),
 Cer(d18:1/22:0), Cer(d18:1/24:1(15Z)), SM(d18:0/16:0) or LPS(18:0), against vehicle, in 28
-wells as four consecutive sets of the seven conditions. The paired RNA-seq is Figure S11A
+wells as four consecutive sets of the seven conditions. The paired RNA-seq is Figure S11B
 and Table S21 (Workflow 19). Inputs, delivery hashes and the roster are described in
 [`../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md`](../../../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/README.md).
 
@@ -249,9 +249,9 @@ annotation (retention time and m/z only, no MS/MS of its own), and its row is ma
 Every applied ceramide and the SM rose 5.2- to 39.8-fold (all q < 0.001), while the tentative LPS 18:0* did not rise detectably, the values the
 manuscript quotes with Table S31. Only Cer(d18:1/22:0) broadly remodelled the lipidome,
 mostly downwards and mostly outside the ceramide class, mirroring its broad
-transcriptional response (Figure S11A).
+transcriptional response (Figure S11B).
 
-### Chain specificity of the C22:0 response (Figures 4J, S11B and S7C)
+### Chain specificity of the C22:0 response (Figures 4J, S11D and S7D)
 
 `scripts/reports/c22_ceramide_chain_specificity.R` (17 December 2026) reads the saved
 tables of this section together with the FCG lipid effect and the CF453 diet results, and
@@ -269,7 +269,7 @@ refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
   on 25 December (James: "3g drop the delivery 5-40x in every arm"); the control it carried
   is now made in the Results from Table S31 alone, and is what keeps those three zeros from
   being read as three failed treatments.
-- **S7C.** The same C22 peak appears in CF453 on both diets; Cer(18:1;O2/22:0) is
+- **S7D.** The same C22 peak appears in CF453 on both diets; Cer(18:1;O2/22:0) is
   male-biased at t = 8.54 (q = 7.4e-08) on standard and t = 5.83 (q = 2.4e-05) on Western
   diet.
 - **No panel.** The loading is specific: each of the four applied ceramides rises only in its own arm
@@ -285,7 +285,7 @@ refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
   delivery-against-response panel was dropped on 20 December 2026; the numbers are still
   computed and asserted on every run, and stay in `delivery_versus_response.csv` and
   Table S31.
-- **S11B.** Hallmark GSEA of the C22:0 arm: MYC targets, E2F targets, G2M, mTORC1 and the
+- **S11D.** Hallmark GSEA of the C22:0 arm: MYC targets, E2F targets, G2M, mTORC1 and the
   unfolded protein response up; xenobiotic, bile-acid, coagulation, peroxisome and
   fatty-acid metabolism down.
 - **`c22_lipidome_response_by_class`** (in no figure; the values are in Table S31). The lipid

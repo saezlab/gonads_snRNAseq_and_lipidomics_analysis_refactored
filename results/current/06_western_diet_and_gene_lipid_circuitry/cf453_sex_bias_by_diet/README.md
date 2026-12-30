@@ -1,4 +1,4 @@
-# Sex differences on each diet (Figures 7F, 7H to 7K, S19B and S19C)
+# Sex differences on each diet (Figures 7F, 7H to 7K, S19D and S19E)
 
 Written by `scripts/reports/cf453_sex_bias_by_diet.R`. Method, results and limits:
 [workflow 15 plan](../../../../docs/workflow_plans/15_cf453_diet_impact_figure6.md), and for Figures 7H to 7K
@@ -10,12 +10,12 @@ Written by `scripts/reports/cf453_sex_bias_by_diet.R`. Method, results and limit
 | `tables/levels_by_sex.csv` | The points of Figure 7F: the mean level of each sex on each diet, in the three sets the panel draws, with every feature measured from its own mean over all the standard-diet animals of both sexes. Same mice, same feature sets and same bootstrap as `main.csv`; the male level minus the female level is the difference `main.csv` reports, which the script checks on every run |
 | `tables/sensitivity.csv` | The same test with other gene and lipid sets |
 | `tables/sex_biased_lipids.csv` | Number of lipids that differ between the sexes on each diet, quoted in the text |
-| `tables/classes.csv` | Figure S19C: sex difference of each lipid class on each diet |
+| `tables/classes.csv` | Figure S19E: sex difference of each lipid class on each diet |
 | `tables/interaction_patterns.csv` | How the sex difference changes in the 249 lipids with a diet-by-sex interaction |
-| `tables/body_weight.csv`, `tables/body_weight_summary.csv` | Figure S19B: interaction effects with and without body weight in the model |
+| `tables/body_weight.csv`, `tables/body_weight_summary.csv` | Figure S19D: interaction effects with and without body weight in the model |
 | `tables/chain_axis.csv` | Figure 7H: median t of the chain-resolved sphingolipids of each N-acyl chain length, for the sex difference on each diet (`sex_SD`, `sex_WD`) and for its change (`sex_diet`) |
-| `tables/chain_axis_vs_fcg.csv` | Spearman correlation of the curve on each diet with the FCG curve of Figures 4H and S7C |
-| `tables/chain_lengths.csv` | Mean male-minus-female log2 difference of the species of each chain length on each diet, with intervals and the diet x sex test of Figure S19C; BH over the eight chain lengths. The C16 ceramides and the C16 sphingomyelins are tested on their own, outside that family |
+| `tables/chain_axis_vs_fcg.csv` | Spearman correlation of the curve on each diet with the FCG curve of Figures 4H and S7D |
+| `tables/chain_lengths.csv` | Mean male-minus-female log2 difference of the species of each chain length on each diet, with intervals and the diet x sex test of Figure S19E; BH over the eight chain lengths. The C16 ceramides and the C16 sphingomyelins are tested on their own, outside that family |
 | `tables/enzymes.csv` | Figures 7I (*Cers6*) and 7J (*Scd1*): sex difference on each diet, diet effect in each sex and diet x sex contrast of *Cers6*, *Sgms1*, *Scd1*, *Elovl6* and *Elovl1* in the Workflow 14 gene model, averaged over the two zones and inside each zone. Unit: natural log of normalised expression. The `family` column names the BH family of each `q` |
 | `tables/enzyme_expression.csv` | The points of Figures 7I and 7J: pericentral, periportal and zone-mean expression of those genes in each of the 28 mice |
 | `tables/enzyme_cpm.csv` | Mean counts per million (TMM) of the same genes in the whole-hepatocyte pseudobulk, by sex and diet |

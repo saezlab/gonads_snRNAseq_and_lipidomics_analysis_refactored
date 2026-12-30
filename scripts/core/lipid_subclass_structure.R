@@ -2,7 +2,7 @@
 #
 # Beyene et al. (PLoS Biol 2020) break the human plasma lipidome down below the class, and this
 # module asks the same questions of the mouse liver lipidomes in this repository. It supplies the
-# numbers behind Figures S2B, S2C and S2F and nothing else; the drawing is in
+# numbers behind Figures S2E, S2B and S2C and nothing else; the drawing is in
 # scripts/reports/cohort_panels_subclass.R.
 #
 # VOCABULARY (27 December 2026, following the manuscript). A LIPID FEATURE is one measured thing in
@@ -13,7 +13,7 @@
 #
 # WHAT IS COMPUTED, AND WHY IN THIS FORM
 #
-# 1. Ether minus diacyl (Figure S2B, cohort column). The score is ONE NUMBER PER MOUSE: the mean
+# 1. Ether minus diacyl (Figure S2E, cohort column). The score is ONE NUMBER PER MOUSE: the mean
 #    over PC, PE, LPC and LPE of (mean ether minus mean diacyl log2 abundance). Males are compared
 #    with females by permuting the sex labels within stratum, because the lipids are strongly
 #    correlated and a test across lipids would overstate the evidence by treating them as
@@ -24,13 +24,13 @@
 #    +0.30 log2 in gonadal males and ether species -0.05, so the result is that ether species do
 #    not share the male bias of diacyl species, not that ether lipids are higher in females.
 #
-# 2. Per-class chain length and double bonds (Figure S2C). Within a class, each mouse's log2
+# 2. Per-class chain length and double bonds (Figure S2B). Within a class, each mouse's log2
 #    abundances are regressed on total chain length (in units of two carbons, an acyl unit) and
 #    total double bonds, FITTED JOINTLY so that each term is adjusted for the other. The per-mouse
 #    slopes are then compared between the sexes by Welch's t test, which gives the male minus
 #    female slope with its 95% interval. The mouse is the unit of replication throughout.
 #
-# 3. Ceramides are fitted at the molecular-species level (Figure S2C, two rows). Cer 18:1;O2/24:0
+# 3. Ceramides are fitted at the molecular-species level (Figure S2B, two rows). Cer 18:1;O2/24:0
 #    names its sphingoid base and its N-acyl chain separately, so base and N-acyl carbons and
 #    double bonds enter the model as four terms instead of two sums. The effect is in the N-acyl
 #    chain; the summed model hides it by mixing the two.
@@ -346,16 +346,16 @@ lss_human_ether_tests <- function(matched, pairs) {
 }
 
 # ---------------------------------------------------------------------------------------------
-# The Figure 1E and 1H exceptions, tested in every cohort (Figure S2F, 28 December 2026).
+# The Figure 1E and 1H exceptions, tested in every cohort (Figure S2C, 28 December 2026).
 #
 # James rewrote the Results sentence himself: "...except for species with 48-54 carbons and up to
 # six double bonds, which were shifted toward females (Figure 1H), also in three other independent
 # C57BL6/J cohorts (Supp)." The sentence it replaced said the replication cohorts do NOT reproduce
-# the exception and cited Figure S2C. That was wrong, and wrong for a structural reason: S2C fits a
+# the exception and cited Figure S2B. That was wrong, and wrong for a structural reason: S2B fits a
 # linear slope of log2 abundance on chain length and on double bonds, and a POCKET of species - a
 # bounded region of the carbon/double-bond plane - is invisible to a slope. It needs its own test.
 #
-# The test is the one S2B's cohort column already uses, so the two read the same way: one number
+# The test is the one S2E's cohort column already uses, so the two read the same way: one number
 # per mouse, male minus female, with the 95% interval and the individual mice drawn. The number is
 # the mean log2 abundance of the pocket's species minus the mean log2 abundance of the other
 # species of the same class, so it is a RELATIVE statement and is not moved by a cohort's overall
@@ -402,8 +402,8 @@ lss_pocket_score <- function(matrix_cohort, shared, pocket) {
   inside_species <- lss_pocket_rows(shared)
   inside <- inside_species$carbons >= pocket$carbons[1L] & inside_species$carbons <= pocket$carbons[2L] &
     inside_species$bonds >= pocket$bonds[1L] & inside_species$bonds <= pocket$bonds[2L]
-  stopifnot("A lipid pocket of Figure S2F is empty in a cohort" = sum(inside) >= 2L,
-    "A lipid pocket of Figure S2F leaves no species outside it" = sum(!inside) >= 2L)
+  stopifnot("A lipid pocket of Figure S2C is empty in a cohort" = sum(inside) >= 2L,
+    "A lipid pocket of Figure S2C leaves no species outside it" = sum(!inside) >= 2L)
   values <- matrix_cohort[shared, , drop = FALSE]
   list(score = colMeans(values[inside, , drop = FALSE]) - colMeans(values[!inside, , drop = FALSE]),
        n_inside = sum(inside), n_outside = sum(!inside))
@@ -416,7 +416,7 @@ lss_pocket_shift <- function(cohorts, pockets = LSS_POCKETS, reference = "FCG") 
   mice <- list()
   for (pocket in pockets) {
     reference_matrix <- lss_species_matrix(cohorts[[reference]], pocket)
-    stopifnot("The reference cohort has no species for a Figure S2F pocket" = !is.null(reference_matrix))
+    stopifnot("The reference cohort has no species for a Figure S2C pocket" = !is.null(reference_matrix))
     for (label in names(cohorts)) {
       cohort <- cohorts[[label]]
       matrix_cohort <- lss_species_matrix(cohort, pocket)

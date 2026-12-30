@@ -24,16 +24,13 @@ from index_manuscript_replays import INDEX, ROOT, RUNS
 
 
 ROWS = {
-    "S17": ("A", "B", "CD"),
+    "S17": ("AB", "C", "DE"),
     # A and B, and C and D, are pairs of one width that stand one above the other.
-    "S5": ("AC", "BD", "EFG", "H"),
-    # Figure S16 packs into five rows on its own and reaches 1133.91 pt, over the 946.45 pt that
-    # fits one page of the manuscript Doc. E, F and G are the three narrow panels, so putting them
-    # in one row takes a whole row out; they are drawn smaller (95 and 68 mm, and G 210 pt tall)
-    # so that the row scales by 0.854 rather than the 0.742 the panels at their old sizes would
-    # need, which keeps their 7 pt type at 5.98 pt. The assembled page is 922.48 pt. A, B, C and D
-    # are untouched and sit at 100%. See tests/test_supplementary_figure_pages.py.
-    "S16": ("AB", "C", "D", "EFG"),
+    "S5": ("AC", "BD", "EF", "GHI"),
+    # Left to itself Figure S15 packs into five rows and runs over the 946.45 pt that fits one page of
+    # the manuscript Doc. E, F and G are the three narrow panels, drawn for one row at a scale of 0.854,
+    # which keeps their 7 pt type at 5.98 pt. A to D sit at 100%. See tests/test_supplementary_figure_pages.py.
+    "S15": ("A", "BC", "D", "EFG"),
     # Figure S6 took the gene-agreement cloud from Figure 2 on 28 December 2026, as its new F. On
     # its own row the figure would have reached 1074.80 pt against the 946.45 pt that fits one page
     # of the manuscript Doc, so it shares E's row: E was redrawn three millimetres narrower (439 ->

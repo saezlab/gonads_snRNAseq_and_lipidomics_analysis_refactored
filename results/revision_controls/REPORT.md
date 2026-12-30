@@ -1409,7 +1409,7 @@ producing code. Its n is the n of the cohort it depicts, counted here from the t
   6 mice — 3 female (cores 01, 03, 05) and 3 male (cores 02, 04, 06) — one tissue-microarray core
   per mouse.** 550,497 MALDI pixels in all, of which 477,404 are tissue pixels assigned to a zone by
   Cyp2f2/Cyp2e1 RNA FISH. Source: `data/maldi_msi/expt4/samples.csv`, `expt4/pixels.csv.gz`.
-- **Experiment 2 (the whole sections behind S16A–B): 2 mice — 1 female
+- **Experiment 2 (the whole sections behind S15B–C): 2 mice — 1 female
   (`slide2_sec3_female`) and 1 male (`slide5_sec2_male`)**, one whole section each. 380,950 MALDI
   pixels, 341,698 tissue pixels zoned by FISH. Source: `data/maldi_msi/expt2/sections.csv`,
   `expt2/pixels.csv.gz`.
@@ -1716,7 +1716,7 @@ per-cohort standard roster and its quality is `internal_standards.csv`.
 | CF453 / WDSD — Figure 5 | `data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv` | 14 | 1,129 | 28 |
 | Cyp2c38 KO in vivo — Figure 3 | `data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv` | 16 | 1,237 | 32 |
 | XX vs XO — Figure S1 | `data/metabolomics/xx_vs_xo_20260619/…_{pos,neg}/Normalized_TIC/` | 18 | 881 | 24 |
-| Sorted hepatocytes Exp1 — S16D–F | `…/spatial_sorting/20261106_…/{pos,neg}/` | 20 | 914 | 20 |
+| Sorted hepatocytes Exp1 — S15A, E–F | `…/spatial_sorting/20261106_…/{pos,neg}/` | 20 | 914 | 20 |
 | Enzyme knockdown Exp2 — in vitro | `…/enzyme_knockdown/20261111_…/{pos,neg}/` | 14 | 890 | 24 |
 | Lipid treatment Exp3 — in vitro | `…/lipid_treatment/20261113_…/{pos,neg}/` | 18 | 835 | 28 |
 | GDX vehicle arms | `data/metabolomics/lipidomics_gdxhr.csv` | 3 | 1,138 | 22 |

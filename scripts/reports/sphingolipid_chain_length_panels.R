@@ -475,7 +475,7 @@ sclp_panels <- function(output, supp_output, figure1_output) {
               !any(is.na(ep_points$gdx_t) & ep_points$sex_biased),
             "Figure 3A no longer draws every expressed enzyme with a gonadectomy fit" =
               nrow(sb) == 319L && sum(sb$sex_biased) == 97L)
-  ## 28 December 2026: the gonadectomy axis reads **sham - GDX**, as Figure 1C and Figure S1D
+  ## 28 December 2026: the gonadectomy axis reads **sham - GDX**, as Figure 1C and Figure S1C
   ## already do, so the relationship is drawn as the positive one it is. Only the sign of the axis
   ## changes: every gene keeps its distance from zero, the fit keeps its slope magnitude, and the
   ## names keep their neighbours. Negated here, before `named` is cut from `sb`, so the two can
@@ -490,7 +490,7 @@ sclp_panels <- function(output, supp_output, figure1_output) {
   r <- stats::cor.test(sb$sex_t, sb$gdx_t, method = "pearson")
   r_biased <- stats::cor.test(sb$sex_t[sb$sex_biased], sb$gdx_t[sb$sex_biased], method = "pearson")
   ## The flip is only a sign: a negative r here would mean the axis had been flipped twice, or not
-  ## at all, and the panel would again say the opposite of Figures 1C and S1D.
+  ## at all, and the panel would again say the opposite of Figures 1C and S1C.
   stopifnot("Figure 3A's gonadectomy axis no longer reads sham minus GDX" = r$estimate > 0)
   cat(sprintf("3A: Pearson r %+.4f (p = %.3g) over all %d drawn enzymes; %+.4f (p = %.3g) over the %d sex-biased alone\n",
               r$estimate, r$p.value, nrow(sb), r_biased$estimate, r_biased$p.value, sum(sb$sex_biased)))

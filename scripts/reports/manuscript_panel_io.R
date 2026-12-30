@@ -437,7 +437,7 @@ msp_p_markdown <- function(p, bare_mantissa = FALSE) vapply(p, function(x) {
 
 # Facet strips as plain centred text, without the theme_classic box. strip.clip is turned off with the
 # box: ggplot2 clips strip text to the strip's own viewport, which is only as wide as its panel, so a
-# title one character wider than its panel loses that character - S15C and S15B each lost the closing
+# title one character wider than its panel loses that character - S16C and S16B each lost the closing
 # bracket of "Zonation, female (log2 PC / PP)" into the box rule. A strip with no box
 # has nothing to clip to, and the overhang falls in the gap between panels.
 msp_plain_strips <- function(size = 7, face = "plain") {
@@ -497,7 +497,7 @@ msp_panel <- function(plot, data, width, height, bg = "white") {
 
 # The repulsion is seeded (706), so a panel's labels land in the same places on every run. padding is
 # ggrepel's box.padding, the clear space it keeps around each label: a caller raises it for a panel whose
-# labels ggrepel settles on top of each other at the default. See Figure S1E in saved_panels_lipids.R.
+# labels ggrepel settles on top of each other at the default. See Figure S1D in saved_panels_lipids.R.
 msp_labels <- function(data, mapping, size = 6.5, colour = NULL, italic = FALSE, padding = .18) {
   args <- list(data = data, mapping = mapping, family = manuscript_panel_font, size = size / ggplot2::.pt,
     fontface = if (italic) "italic" else "plain", seed = 706, max.overlaps = Inf, max.iter = 6000L,

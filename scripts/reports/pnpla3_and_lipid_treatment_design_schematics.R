@@ -87,7 +87,7 @@ s10a_design <- function(path = "../misc/data/metabolomics/pnpla3ko_liver_2025042
 
 # lipid_treatment_design. Seven arms of four wells, vehicle first, from one pooled hepatocyte preparation. The
 # compound of each arm is the delivery roster's own applied_compound, so a relabelled arm fails here
-# rather than being drawn wrong - which is how the C24 arm came to be printed as C24:0 on Figure S11A
+# rather than being drawn wrong - which is how the C24 arm came to be printed as C24:0 on Figure S11B
 # when it received Cer(d18:1/24:1(15Z)).
 s10h_design <- function(path = "../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv") {
   d <- utils::read.csv(path, stringsAsFactors = FALSE)

@@ -132,7 +132,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE, p
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(14, 28, 2)) +  # every second bin, now that each point is a species
     ggplot2::scale_y_continuous(n.breaks = 3) +
-    # The same axis is titled the same way in Figures 3F and S7C (20 December 2026). In the default
+    # The same axis is titled the same way in Figures 3F and S7D (20 December 2026). In the default
     # the same words are wrapped onto two lines: at the 9 pt title size they run 41 mm on one line,
     # wider than the plotting area, so a single line would reach the page edge.
     ggplot2::labs(x = if (supplementary) "N-acyl chain length (carbons)" else "N-acyl chain length\n(carbons)",
@@ -524,12 +524,12 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     msp_page_mm(page[["width"]]), msp_page_mm(page[["height"]]))
 }
 
-# The ether-against-diacyl decomposition of four of these rows moved to Figure S2B on 27 December
+# The ether-against-diacyl decomposition of four of these rows moved to Figure S2E on 27 December
 # 2026, drawn by scripts/reports/cohort_panels_subclass.R (--cohort=subclass). It was built here as
-# `plasma_ether_lipids` and carried no figure letter, so it reached no reader; Figure S2B is its
+# `plasma_ether_lipids` and carried no figure letter, so it reached no reader; Figure S2E is its
 # home, and it now draws every measured FCG feature of the four headgroups rather than the matched
 # subset. Figure 1J's lumping of the ether forms into PC, PE, LPC and LPE stays, for consistency
-# with Figure 1D, and is defensible only because Figure S2B shows the split.
+# with Figure 1D, and is defensible only because Figure S2E shows the split.
 
 # Figure S2D keeps the class means as bars with the per-class n and direction agreement beside them.
 plasma_class_panel <- function(matched, palette) {
@@ -621,12 +621,12 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
     # One supplementary figure has to fit one page of the manuscript Doc (28 December 2026).
     scatters <- patchwork::wrap_plots(plasma_scatter_plot(sex, palette, TRUE),
       plasma_scatter_plot(meno, palette, TRUE), nrow = 1)
-    plot <- patchwork::wrap_plots(scatters, classes$plot, ncol = 1, heights = c(44, 88))
+    plot <- patchwork::wrap_plots(scatters, classes$plot, ncol = 1, heights = c(37, 93))
     audit <- cbind(fcg$audit, data.frame(beyene_measures = nrow(human), harmonized_measures = sum(!is.na(human$lipid)),
       matched_beyene_measures = sum(matched$n_beyene), matched_fcg_features = sum(matched$n_fcg_features)))
     result$panels[["S2D"]] <- msp_panel(plot, c(list(points = rbind(sex$points, meno$points),
       statistics = rbind(sex$statistics, meno$statistics)), classes$data,
-      list(fcg_roster = fcg$roster, match_audit = audit)), 101, 111)
+      list(fcg_roster = fcg$roster, match_audit = audit)), 101, 109)
   }
   result
 }

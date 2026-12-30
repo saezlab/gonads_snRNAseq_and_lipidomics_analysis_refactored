@@ -204,7 +204,7 @@ two shipped sources. The earlier example shows explicit paths for a fresh run.
 
 The saved-result report renders the FCG lipid and RNA panels, retained Xenium
 assay panels, MOFA and validation panels, expanded-marker zonation panels and
-S19A. Its PCA panels reproduce the released coordinate calculations. It reads
+S19C. Its PCA panels reproduce the released coordinate calculations. It reads
 saved differential and association results for the other panels.
 
 ```sh
@@ -225,7 +225,7 @@ Rscript scripts/moon/ancillary/render_factor1_manuscript_panels.R --output=resul
 ```
 
 [Workflow 18](docs/workflow_plans/18_fcg_gonad_chromosome.md) fits the
-matched FCG lipid and hepatocyte factorial models for Figures S1H and S4A
+matched FCG lipid and hepatocyte factorial models for Figures S1G and S4A
 and Table S4. The [MOON replay](docs/workflow_plans/moon_factor1_manuscript_panels.md)
 re-extracts the four- and six-layer expanded Factor 1 states for Figures S12A
 and S12C and Table S17. Both accept `--validate-only` for the numerical
@@ -258,8 +258,8 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=atlas \
 
 ### Local assay panel replay
 
-Workflow 19 also renders 4D, 4E, 4I, 6E, S1G, S4C, S4D, S9B, S11A,
-S10C and S17C, together with Tables S8 and S21. The S10A run adds the blocked
+Workflow 19 also renders 4D, 4E, 4I, 6E, S1H, S4C, S4D, S9B, S11B,
+S10C and S17D, together with Tables S8 and S21. The S10A run adds the blocked
 siRNA response panels and both parts of Table S20. The
 [assay replay plan](docs/workflow_plans/19_manuscript_cohort_panels.md#local-assay-replay)
 lists the project-local inputs, overrides and related workflows.
@@ -269,7 +269,7 @@ S=data/RNA/primary_hepatocytes
 APRIL=$S/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv
 
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
-  --panels=4D,4E,4I,6E,S1G,S9B,S10C,S11A,S17C --april=$APRIL \
+  --panels=4D,4E,4I,6E,S1H,S9B,S10C,S11B,S17D --april=$APRIL \
   --csb334=$S/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv \
   --csb335=$S/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv \
   --csb336=$S/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv \
@@ -299,10 +299,10 @@ Rscript scripts/reports/render_saved_manuscript_panels.R --panels=S9A \
 
 ### December phenotype, siRNA and sorting replays
 
-Workflow 19 renders [S11C](docs/workflow_plans/19_manuscript_cohort_panels.md#cyp2c38-organ-weights)
+Workflow 19 renders [S11A](docs/workflow_plans/19_manuscript_cohort_panels.md#cyp2c38-organ-weights)
 from the organ-weight table. The [S10B replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sirna-efficiency-across-five-rounds)
 refits the five RNA-seq rounds and verifies Table S19 against the handoff.
-The [S16D replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sorted-hepatocyte-source-analyses)
+The [S15A replay](docs/workflow_plans/19_manuscript_cohort_panels.md#sorted-hepatocyte-source-analyses)
 uses the executed TFN29 RNA fit and refits the paired metabolite source data.
 
 ```sh
@@ -312,23 +312,23 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype \
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sirna --input="$handoff" \
   --april-sdrf=results/runs/public_bulk_rnaseq_20261208/E-MTAB-17079.sdrf.txt \
   --output=results/runs/dec13_sirna
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S16D \
-  --sorted-rna="$handoff/exports/FigS16D_sorted_hepatocyte_rnaseq_zone.csv" \
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S15A \
+  --sorted-rna="$handoff/exports/FigS15A_sorted_hepatocyte_rnaseq_zone.csv" \
   --facs-cpm="$handoff/large_transfer/benmoshe_reference/BenMoshe2019_SuppTable2_cpm.csv" \
-  --metabolite-reference="$handoff/exports/FigS16D_sorted_hepatocyte_metabolomics_sex.csv" \
+  --metabolite-reference="$handoff/exports/FigS15A_sorted_hepatocyte_metabolomics_sex.csv" \
   --output=results/runs/workflow19_sorting_qc_20261209_verified
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S16E \
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=S15E \
   --output=results/runs/dec13_s22e
 ```
 
 The approved [Table S19](results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv)
-is in the current Results tree. S16E plots the per-mouse PC / PP ratios of
+is in the current Results tree. S15E plots the per-mouse PC / PP ratios of
 PI 36:2 and PI 40:6 and the sex × zone interaction, and keeps the
 lipidome-wide relative fits as source tables.
 
 ### Published human plasma lipid replay
 
-Workflow 19 rebuilds Table S3b and renders Figure 1J–K and S2F from the
+Workflow 19 rebuilds Table S3b and renders Figure 1J–K and S2C from the
 published Beyene supplements and the 43 FCG mice shared with RNA. The
 [plasma replay plan](docs/workflow_plans/19_manuscript_cohort_panels.md#published-human-plasma-lipid-comparison)
 gives the download commands, contrast columns and matching rules.
@@ -353,7 +353,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=mouse \
 
 ### XO lipidomics and zonation assignment handoff
 
-Workflow 19 uses the 8 December handoff for [S1C and Table S5](docs/workflow_plans/19_manuscript_cohort_panels.md#xo-versus-xx-female-liver-lipidomics)
+Workflow 19 uses the 8 December handoff for [S1F and Table S5](docs/workflow_plans/19_manuscript_cohort_panels.md#xo-versus-xx-female-liver-lipidomics)
 and [S14B and Table S23](docs/workflow_plans/19_manuscript_cohort_panels.md#score-based-and-two-marker-zonation).
 The first refits both lipid ion modes with the roster from the TIC headers
 and matches the saved FCG chromosome contrast. The second checks the seven
@@ -404,9 +404,9 @@ Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/workfl
 
 [Workflow 24](docs/workflow_plans/24_maldi_msi.md) tests sex differences in lipid
 zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH. Experiment 4 (3 mice per
-sex, one tissue-microarray core each) gives Figure 5H, S15D and Table S26;
-Experiment 2 (one whole section per sex) gives the whole-section images S16A–B;
-S15C compares the two. It reads only the derived tables in `data/maldi_msi/`
+sex, one tissue-microarray core each) gives Figure 5H, S16D and Table S26;
+Experiment 2 (one whole section per sex) gives the whole-section images S15B–C;
+S16C compares the two. It reads only the derived tables in `data/maldi_msi/`
 and checks every statistic against the collaborator's notebook tables.
 
 ```sh
@@ -432,7 +432,7 @@ so `--run 07` does not ask for them.
 Runs of Workflows 07, 24 and 26 record their inputs in `input_provenance.csv`
 (path and SHA-256) and write tables to `tables/`. The indexer accepts that
 layout when a run has no `input_sha256.csv`, and still requires a SHA-256 for
-every input. Workflow 19 supplies only Figure S11C from the phenotype cohort, so
+every input. Workflow 19 supplies only Figure S11A from the phenotype cohort, so
 Workflow 23 alone supplies Figure 5B. Use fresh 6B–D and 6E exports because the previous network replay claimed
 the 6E filename. The example uses the matching local full Workflow 16 ledger.
 Replace the run names with your own fresh directories throughout. For an atlas
@@ -453,7 +453,7 @@ Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output=
 Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --output=results/runs/workflow07_lipid_treatment
 Rscript scripts/workflows/24_maldi_msi.R --output=results/runs/workflow24_maldi_20261213_review
 Rscript scripts/workflows/26_enzyme_panel.R --output=results/runs/workflow26_enzyme_panel_20261213
-Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --input=. --panels=S11C \
+Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=phenotype --input=. --panels=S11A \
   --organ-weights=data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv \
   --omics-key=data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv \
   --output=results/runs/workflow19_s16b_omics_20261213

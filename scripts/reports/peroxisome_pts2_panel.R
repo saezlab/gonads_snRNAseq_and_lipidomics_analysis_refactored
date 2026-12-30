@@ -1,6 +1,6 @@
-### Figure S2E: peroxisomal PTS2 import, the mechanism the ether/diacyl split points at ###
+### Figure S2F: peroxisomal PTS2 import, the mechanism the ether/diacyl split points at ###
 #
-# Added 27 December 2026. Figure S2B shows that ether-linked species do not follow the
+# Added 27 December 2026. Figure S2E shows that ether-linked species do not follow the
 # diacyl species: 6 of 52 ether species rise after menopause against 69 of 96 diacyl
 # species. An ether bond is made in the peroxisome, by AGPS, and AGPS reaches the
 # peroxisome only through the PTS2 import receptor PEX7. If ovarian function sets the
@@ -8,7 +8,7 @@
 # that the "potentially because ..." clause of the menopause sentence is licensed by a
 # drawn result rather than by an assertion.
 #
-#   S2E  Hepatocyte expression of Pex7, Agps and Gnpat - the PTS2 branch of ether-lipid
+#   S2F  Hepatocyte expression of Pex7, Agps and Gnpat - the PTS2 branch of ether-lipid
 #        synthesis - and of Pex5, the PTS1 receptor, across the CSB177 gonadectomy and
 #        hormone add-back cohort. One row per gene, one point per contrast.
 #
@@ -38,9 +38,9 @@
 # Run from the repository root:
 #   Rscript scripts/reports/peroxisome_pts2_panel.R
 #
-# Writes results/figure_panels/FigureS2/FigureS2E.pdf and the plotted values as
+# Writes results/figure_panels/FigureS2/FigureS2F.pdf and the plotted values as
 # results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/figure_script_source_data/
-# FigureS2E_pts2_contrasts.csv.
+# FigureS2F_pts2_contrasts.csv.
 
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 stopifnot("Run this script from the repository root" =
@@ -112,34 +112,34 @@ pts2_contrast_table <- function(path = PTS2_TABLE) {
   # Pex7 as female-biased turns on male minus female.
   orientation <- all_rows[all_rows$contrast == "sham_sex" & all_rows$gene %in% c("Cyp2b9", "Cyp2d9"), ]
   stopifnot(
-    "Figure S2E no longer finds all four genes in all seven contrasts of Table S10a" =
+    "Figure S2F no longer finds all four genes in all seven contrasts of Table S10a" =
       nrow(rows) == length(PTS2_GENES) * length(PTS2_CONTRASTS) && !anyDuplicated(rows$key),
-    "Figure S2E's sham_sex contrast is no longer male minus female" =
+    "Figure S2F's sham_sex contrast is no longer male minus female" =
       nrow(orientation) == 2L &&
       orientation$logFC[orientation$gene == "Cyp2b9"] < -8 &&
       orientation$logFC[orientation$gene == "Cyp2d9"] > 4,
-    "Figure S2E no longer reads each contrast from the fit rule A or rule B puts it in" =
+    "Figure S2F no longer reads each contrast from the fit rule A or rule B puts it in" =
       all(rows$fit[rows$contrast %in% PTS2_VEHICLE_CONTRASTS] == "vehicle_22") &&
       all(rows$fit[!rows$contrast %in% PTS2_VEHICLE_CONTRASTS] == "hormone_38"),
-    "Figure S2E is no longer drawn on 22 vehicle and 38 hormone mice" =
+    "Figure S2F is no longer drawn on 22 vehicle and 38 hormone mice" =
       all(rows$n_mice[rows$fit == "vehicle_22"] == 22L) &&
       all(rows$n_mice[rows$fit == "hormone_38"] == 38L),
-    "A value Figure S2E was built to draw has moved" =
+    "A value Figure S2F was built to draw has moved" =
       max(abs(rows$logFC[match(names(PTS2_EXPECTED_LOGFC), rows$key)] - PTS2_EXPECTED_LOGFC)) < .005,
-    "A p value Figure S2E prints has moved" =
+    "A p value Figure S2F prints has moved" =
       max(abs(rows$P.Value[match(names(PTS2_EXPECTED_P), rows$key)] - PTS2_EXPECTED_P)) < .0015,
     # The panel's argument: the PTS1 receptor runs the other way from the PTS2 receptor, so
     # the baseline bias is not peroxisome abundance.
-    "Figure S2E's PTS1 control no longer runs opposite to the PTS2 receptor at baseline" =
+    "Figure S2F's PTS1 control no longer runs opposite to the PTS2 receptor at baseline" =
       sign(rows$logFC[rows$key == "Pex5|sham_sex"]) ==
         -sign(rows$logFC[rows$key == "Pex7|sham_sex"]),
-    "Figure S2E's PTS2 branch is no longer female-biased at baseline" =
+    "Figure S2F's PTS2 branch is no longer female-biased at baseline" =
       all(rows$logFC[rows$contrast == "sham_sex" & rows$gene %in% c("Pex7", "Agps", "Gnpat")] < 0),
     # Nothing here survives correction, and the legend says so. If that ever changed the
     # legend would be wrong, so the build stops rather than let it go unnoticed.
-    "A hormone arm of Figure S2E has become significant and the legend no longer describes it" =
+    "A hormone arm of Figure S2F has become significant and the legend no longer describes it" =
       all(rows$adj.P.Val[!rows$contrast %in% PTS2_VEHICLE_CONTRASTS] > .5),
-    "A point of Figure S2E is outside its axis" =
+    "A point of Figure S2F is outside its axis" =
       max(abs(rows$logFC)) < abs(PTS2_Y_LIMITS[1L]))
 
   # The sign test quoted in the legend: four oestrogen-related arms of Pex7, each scored
@@ -149,11 +149,11 @@ pts2_contrast_table <- function(path = PTS2_TABLE) {
     PTS2_OESTROGEN_EXPECTED[PTS2_OESTROGEN_ARMS]
   sign_p <- stats::binom.test(sum(agree), length(agree), .5, alternative = "greater")$p.value
   stopifnot(
-    "Figure S2E's oestrogen arms of Pex7 no longer all move in the predicted direction" = all(agree),
-    "Figure S2E's sign test over the four oestrogen arms is no longer p = 0.0625" =
+    "Figure S2F's oestrogen arms of Pex7 no longer all move in the predicted direction" = all(agree),
+    "Figure S2F's sign test over the four oestrogen arms is no longer p = 0.0625" =
       abs(sign_p - .0625) < 1e-9)
 
-  message("Figure S2E: ", nrow(rows), " contrasts over ", length(PTS2_GENES), " genes; ",
+  message("Figure S2F: ", nrow(rows), " contrasts over ", length(PTS2_GENES), " genes; ",
     "Pex7 sham sex ", sprintf("%.3f (p = %.3f)", pex7$logFC[pex7$contrast == "sham_sex"],
       pex7$P.Value[pex7$contrast == "sham_sex"]), ", Pex5 sham sex ",
     sprintf("%.3f (p = %.3f)", rows$logFC[rows$key == "Pex5|sham_sex"],
@@ -182,7 +182,7 @@ pts2_panel <- function(rows) {
     ggplot2::geom_point(size = 1.3, stroke = 0) +
     ggplot2::geom_text(ggplot2::aes(y = PTS2_P_ROW, label = p_label), parse = TRUE,
       size = 6.2 / ggplot2::.pt, colour = "grey15", family = manuscript_panel_font, vjust = .5) +
-    ggplot2::facet_wrap(~row, ncol = 1) +
+    ggplot2::facet_wrap(~row, ncol = 2) +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::scale_x_discrete(labels = PTS2_CONTRASTS) +
     ggplot2::scale_y_continuous(limits = PTS2_Y_LIMITS, breaks = c(-.4, -.2, 0, .2, .4),
@@ -196,7 +196,7 @@ pts2_panel <- function(rows) {
       strip.background = ggplot2::element_blank(), strip.clip = "off",
       strip.text = ggtext::element_markdown(size = 7, hjust = 0,
         margin = ggplot2::margin(0, 0, .6, 0, "mm")),
-      panel.spacing.y = grid::unit(1.6, "mm"),
+      panel.spacing.y = grid::unit(1.6, "mm"), panel.spacing.x = grid::unit(6, "mm"),
       plot.margin = ggplot2::margin(1.6, 2, 1.6, 2, "mm"))
 }
 
@@ -206,9 +206,8 @@ if (sys.nframe() == 0L) {
   dir.create(PTS2_SOURCE_DIR, recursive = TRUE, showWarnings = FALSE)
   utils::write.csv(rows[, c("gene", "contrast", "sex", "fit", "n_mice", "logFC", "t",
     "P.Value", "adj.P.Val", "sign_test_p")],
-    file.path(PTS2_SOURCE_DIR, "FigureS2E_pts2_contrasts.csv"), row.names = FALSE)
-  # 96 mm wide so the panel shares the bottom row of the assembled Figure S2 with S2D (101 mm)
-  # inside the assembler's 197.9 mm of panel, at 100% scale: every type size here is as drawn.
-  manuscript_panel_graphics(pts2_panel(rows), file.path(PTS2_PANEL_DIR, "FigureS2E"), 96, 104)
-  message("Wrote ", file.path(PTS2_PANEL_DIR, "FigureS2E.pdf"), ".")
+    file.path(PTS2_SOURCE_DIR, "FigureS2F_pts2_contrasts.csv"), row.names = FALSE)
+  # The panel has the bottom row of the assembled Figure S2 to itself, so its four genes stand two by two.
+  manuscript_panel_graphics(pts2_panel(rows), file.path(PTS2_PANEL_DIR, "FigureS2F"), 180, 52)
+  message("Wrote ", file.path(PTS2_PANEL_DIR, "FigureS2F.pdf"), ".")
 }

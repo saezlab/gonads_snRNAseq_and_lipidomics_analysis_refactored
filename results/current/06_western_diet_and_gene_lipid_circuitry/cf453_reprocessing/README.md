@@ -1,6 +1,6 @@
 # CF453 hepatocytes: tables from the reprocessing
 
-Since 16 December 2026 the manuscript Figures 7F, 7G and 7I to 7M, S18A and S19D use hepatocytes selected from the counts by
+Since 16 December 2026 the manuscript Figures 7F, 7G and 7I to 7M, S18A and S19F use hepatocytes selected from the counts by
 `scripts/reports/cf453_reprocessing.R` (the `rebuilt` set). Method, thresholds and limits: [workflow 00d
 plan](../../../../docs/workflow_plans/00d_wdsd_zonation_preprocessing.md), "Independent reprocessing".
 

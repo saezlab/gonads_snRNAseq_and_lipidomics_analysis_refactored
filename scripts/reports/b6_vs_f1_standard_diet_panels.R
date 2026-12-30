@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Figures S19F and S19G: the standard-diet sex difference in a second genetic background.
+# Figures S19A and S19B: the standard-diet sex difference in a second genetic background.
 #
 # Figure 7 and Figure S19 rest on CF453, a 38-week-old F1 hybrid cohort. A reviewer can answer
 # that its standard-diet sex differences are an artefact of the F1 background rather than of sex.
@@ -13,11 +13,11 @@
 # hold the method, the test and the limits in full. This script only draws it, and asserts that
 # what it draws is still the saved result.
 #
-#   S19F  The 310 lipids sex-biased on CF453 standard diet (BH q <= 0.05), one point each:
+#   S19A  The 310 lipids sex-biased on CF453 standard diet (BH q <= 0.05), one point each:
 #         the CF453 male-minus-female effect against the pure C57BL/6J effect. The two quadrants
 #         in which the cohorts agree are shaded. 222 of 310 (71.6%) fall in them,
 #         permutation p = 0.131 over all 924 relabellings of the twelve B6 mice.
-#   S19G  The same question by lipid class: the 18 classes with at least five species in the
+#   S19B  The same question by lipid class: the 18 classes with at least five species in the
 #         shared set, mean male-minus-female effect in each cohort. 13 of 18 agree in direction.
 #
 # Three things this script deliberately does NOT do, because the README forbids them:
@@ -51,8 +51,8 @@ BVP_FEMALE <- unname(GONADAL_COLORS[["Ovaries"]])  # #e54141
 #   G, 112 mm (317 pt), is wider than the 306 pt left beside F, so it takes a fourth row of its
 #     own; 64 mm gives the eighteen class labels room without crowding.
 # The page grows from 563.3 pt to 757.0 pt, still inside the 792 pt of one US Letter page.
-BVP_WIDTH <- c(S19F = 84, S19G = 112)
-BVP_HEIGHT <- c(S19F = 60, S19G = 64)
+BVP_WIDTH <- c(S19A = 84, S19B = 112)
+BVP_HEIGHT <- c(S19A = 60, S19B = 64)
 # Axis half-ranges. Asserted against the data below, so a future rerun fails loudly instead of
 # drawing a point outside its axis.
 BVP_LIPID_LIMIT <- 6
@@ -111,19 +111,19 @@ bvp_panel_f <- function(effects, agreement) {
   females <- agreement[agreement$set == "... of those, higher in females", ]
   # The drawn panel is the saved result, or it is not drawn.
   stopifnot(
-    "Figure S19F no longer has the saved 310 CF453 standard-diet sex-biased lipids" =
+    "Figure S19A no longer has the saved 310 CF453 standard-diet sex-biased lipids" =
       nrow(data) == overall$lipids && nrow(data) == 310L,
-    "Figure S19F's agreement count is not the saved one" =
+    "Figure S19A's agreement count is not the saved one" =
       sum(data$same_direction) == overall$agree && overall$agree == 222L,
-    "Figure S19F's male-biased split is not the saved one" =
+    "Figure S19A's male-biased split is not the saved one" =
       sum(data$cf453_direction == "Higher in males") == males$lipids &&
       sum(data$cf453_direction == "Higher in males" & data$same_direction) == males$agree,
-    "Figure S19F's female-biased split is not the saved one" =
+    "Figure S19A's female-biased split is not the saved one" =
       sum(data$cf453_direction == "Higher in females") == females$lipids &&
       sum(data$cf453_direction == "Higher in females" & data$same_direction) == females$agree,
     "No lipid sits exactly on an axis, so every point is in a quadrant" =
       all(data$f1_sd_effect != 0) && all(data$b6_effect != 0),
-    "A lipid of Figure S19F is outside its axes" =
+    "A lipid of Figure S19A is outside its axes" =
       max(abs(c(data$f1_sd_effect, data$b6_effect))) < BVP_LIPID_LIMIT)
   breaks <- seq(-BVP_LIPID_LIMIT, BVP_LIPID_LIMIT, 2)
   limit <- c(-BVP_LIPID_LIMIT, BVP_LIPID_LIMIT)
@@ -153,11 +153,11 @@ bvp_panel_g <- function(classes) {
   data <- classes[order(-classes$lipids), ]
   data$same_direction <- sign(data$b6) == sign(data$f1_sd)
   stopifnot(
-    "Figure S19G no longer has the saved 18 lipid classes" = nrow(data) == 18L,
-    "Every class of Figure S19G has at least five species in the shared set" = all(data$lipids >= 5L),
-    "Figure S19G's direction agreement is not the saved one" =
+    "Figure S19B no longer has the saved 18 lipid classes" = nrow(data) == 18L,
+    "Every class of Figure S19B has at least five species in the shared set" = all(data$lipids >= 5L),
+    "Figure S19B's direction agreement is not the saved one" =
       all(data$same_direction == data$b6_vs_f1_sd_same_direction) && sum(data$same_direction) == 13L,
-    "A class of Figure S19G is outside its axes" =
+    "A class of Figure S19B is outside its axes" =
       min(data$f1_sd) > BVP_CLASS_X[1] && max(data$f1_sd) < BVP_CLASS_X[2] &&
       min(data$b6) > BVP_CLASS_Y[1] && max(data$b6) < BVP_CLASS_Y[2])
   plot <- ggplot2::ggplot(data, ggplot2::aes(f1_sd, b6)) +
@@ -188,7 +188,7 @@ bvp_run <- function(args = commandArgs(TRUE)) {
   if (length(missing)) stop("Missing saved comparison tables:\n  ", paste(missing, collapse = "\n  "), call. = FALSE)
   saved <- lapply(paths, utils::read.csv, check.names = FALSE)
 
-  panels <- list(S19F = bvp_panel_f(saved$effects, saved$agreement), S19G = bvp_panel_g(saved$classes))
+  panels <- list(S19A = bvp_panel_f(saved$effects, saved$agreement), S19B = bvp_panel_g(saved$classes))
   output <- analysis_assert_not_approved_output(sub("^--output=", "", args[startsWith(args, "--output=")]))
   if (file.exists(output)) stop("Choose a fresh output directory: ", output, call. = FALSE)
   staging <- paste0(output, ".staging")

@@ -32,8 +32,8 @@ groups <- function(data, group, id) {
 }
 roster <- roster[roster$sample %in% colnames(lipids), ]
 lipid_direction <- groups(lipids, roster$group, roster$sample)
-s1d <- msp_lipids("S1E", io, paths)$data$points
-stopifnot(all(abs(s1d$plot_effect - lipid_direction[s1d$ID]) < 1e-10), all(s1d$plot_effect == s1d$logFC))
+s1c <- msp_lipids("S1D", io, paths)$data$points
+stopifnot(all(abs(s1c$plot_effect - lipid_direction[s1c$ID]) < 1e-10), all(s1c$plot_effect == s1c$logFC))
 
 rna <- load_rna_data(verbose = FALSE)
 metadata <- load_metadata(paths$overview, paths$rna_meta, verbose = FALSE)
@@ -107,7 +107,7 @@ stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP =
   sum(msp_zonation("6B", io, paths)$data$points$n_genes) == 173L,
   nrow(msp_zonation("6C", io, paths)$data$species) == 1048L,
   nrow(msp_zonation("6D", io, paths)$data$pairs) == 24L,
-  msp_zonation("S17A", io, paths)$data$selected$threshold == 4.4)
+  msp_zonation("S17B", io, paths)$data$selected$threshold == 4.4)
 
 # Panels are PDF only; Figure 5E lost its SVG on 21 December 2026.
 local({

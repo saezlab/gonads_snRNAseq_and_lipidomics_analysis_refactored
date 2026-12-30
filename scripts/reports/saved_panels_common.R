@@ -95,7 +95,7 @@ msp_format_p <- function(x, digits = 2) formatC(x, digits = digits, format = "g"
 # group names are set beside the x title on the page). It changes nothing for any other panel. placement is the
 # table msp_placed_labels() takes, for a panel whose gene names are set at fixed positions rather than by
 # repulsion; without it the names are repelled as before. label_padding is ggrepel's box.padding, raised
-# only by a panel whose repelled names would otherwise collide (Figure S1E); the default changes nothing.
+# only by a panel whose repelled names would otherwise collide (Figure S1D); the default changes nothing.
 msp_volcano <- function(data, x_title, colours, probability = "adj.P.Val", direction = 1,
                         curved = TRUE, labels = 0L, label_ids = NULL, cap = Inf, rotated = FALSE, italic = FALSE,
                         first_submission = FALSE, placement = NULL, label_padding = .18) {

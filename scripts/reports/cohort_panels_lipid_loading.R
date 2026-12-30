@@ -31,7 +31,7 @@
 # The species each arm applies, by the canonical name applied_species_uptake.csv records, so a
 # mislabelled arm fails here instead of being confirmed. The applied LPS arm of the same
 # experiment is deliberately absent: it was detected only tentatively (1.26-fold, FDR 0.66), so
-# it is a delivery this panel cannot vouch for, and it is reported in Figure S11D instead.
+# it is a delivery this panel cannot vouch for, and it is reported in Figure S11E instead.
 LOADING_ARMS <- c("C16-Cer" = "Cer(18:1;O2/16:0)", "C18-Cer" = "Cer(18:1;O2/18:0)",
   "C22-Cer" = "Cer(18:1;O2/22:0)", "C24-Cer" = "Cer(18:1;O2/24:1)",
   "SM" = "SM(18:0;O2/16:0)")

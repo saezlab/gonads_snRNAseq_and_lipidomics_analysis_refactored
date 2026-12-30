@@ -21,7 +21,7 @@ MALDI_FIG4 <- data.frame(
   expt4_id = c("3653", "3735", "3827", "3936"),
   expt2_id = c("9680", "9937", "10046", "10287"),
   expt2_pixel_column = c("rms_700.56", "rms_771.63", "rms_861.54", "rms_909.54"),
-  panel = c("S16A", "S16A", "S16B", "S16B"), stringsAsFactors = FALSE)
+  panel = c("S15B", "S15B", "S15C", "S15C"), stringsAsFactors = FALSE)
 MALDI_ZONE_SEX_COLOURS <- c(
   "Female pericentral" = "#bf2e2e", "Female periportal" = "#ff6969",
   "Male pericentral" = "#205cbc", "Male periportal" = "#7ba7ff",
@@ -408,7 +408,7 @@ maldi_image_panel <- function(pixels, sections, panel) {
       value <- pmin(pmax((part$fish_cyp2f2 - lim[1]) / diff(lim), 0), 1)
     } else {
       # Contrast is set per section (0 to the section's 99.5th percentile) so that the zonal pattern is visible
-      # in both sexes; the sex difference in abundance is quantified in Figure 5H and S15D, not read from colour.
+      # in both sexes; the sex difference in abundance is quantified in Figure 5H and S16D, not read from colour.
       column <- ions$expt2_pixel_column[ions$lipid == channel]
       lim <- stats::quantile(part[[column]], .995)
       value <- pmin(part[[column]] / lim, 1)
@@ -461,7 +461,7 @@ maldi_zone_panel <- function(pixels, sections) {
       strip.text = ggplot2::element_text(size = 7, margin = ggplot2::margin(1, 1, 1, 1, "mm")))
 }
 
-# ---- Cyp2f2-free zoning check (Experiment 4; Figure S15A-B) ----
+# ---- Cyp2f2-free zoning check (Experiment 4; Figure S16A-B) ----
 #
 # The reported Experiment 4 zones come from Cyp2e1/Cyp2f2 RNA FISH. Because Cyp2f2 expression is male-biased, the
 # check re-zones every core from the lipid images alone: the Leiden pass-2 clusters of the analysis notebook (computed
@@ -469,7 +469,7 @@ maldi_zone_panel <- function(pixels, sections) {
 # brightest taurocholate pixels (m/z 514.28) of each core. No FISH signal enters the zones or their orientation.
 MALDI_TAUROCHOLATE_COLUMN <- "rms_514.28"
 MALDI_TAUROCHOLATE_TOP_PERCENT <- c(0.5, 1, 2)
-# Display only: the upper limit of the S15A taurocholate grey ramp, as a quantile of each core's pixels. It is
+# Display only: the upper limit of the S16A taurocholate grey ramp, as a quantile of each core's pixels. It is
 # not used anywhere in the zoning, whose seed pixels are quantiles of the raw values (MALDI_TAUROCHOLATE_TOP_PERCENT).
 MALDI_TAUROCHOLATE_DISPLAY_QUANTILE <- 0.98
 
@@ -565,7 +565,7 @@ maldi_core_label <- function(core, samples) paste(samples$sex[match(core, sample
 
 maldi_core_order <- function(samples) c(samples$core[samples$sex == "Female"], samples$core[samples$sex == "Male"])
 
-# S15A: per core, taurocholate image (bile ducts), FISH zones and lipid-only Leiden zones.
+# S16A: per core, taurocholate image (bile ducts), FISH zones and lipid-only Leiden zones.
 maldi_expt4_zone_maps <- function(pixels, samples) {
   order <- maldi_core_order(samples)
   pixels <- pixels[pixels$core %in% order, , drop = FALSE]
@@ -585,7 +585,7 @@ maldi_expt4_zone_maps <- function(pixels, samples) {
   # (MALDI_TAUROCHOLATE_DISPLAY_QUANTILE), which saturates the duct cores and makes the portal network
   # legible in all six tiles instead of three. Adding gamma or a square-root ramp was tried again and
   # rejected for the reason recorded before: it darkens the parenchyma and the ducts stop standing out
-  # against it. This limit is display only and is recorded as taurocholate_display_max in the S15A
+  # against it. This limit is display only and is recorded as taurocholate_display_max in the S16A
   # source data; the zoning and its seed pixels are unchanged, because the seeds are quantiles of the
   # raw values. The ions that could replace taurocholate were measured on 25 December 2026 and none
   # does better as an anatomical landmark: m/z 514.28 has the highest Moran's I of all 564 Experiment 4
@@ -669,7 +669,7 @@ maldi_expt4_orientation_panel <- function(orientation, agreement, samples) {
   patchwork::wrap_plots(a, b, c, nrow = 1, widths = c(1.1, 1.25, .6))
 }
 
-# S15B: ion effects with FISH zones (x) and lipid-only Leiden zones (y); the four Figure 4 lipids marked.
+# S16B: ion effects with FISH zones (x) and lipid-only Leiden zones (y); the four Figure 4 lipids marked.
 maldi_expt4_zoning_comparison_panel <- function(comparison) {
   summary <- comparison$summary
   summary$measure <- factor(summary$measure, levels = levels(comparison$points$measure))

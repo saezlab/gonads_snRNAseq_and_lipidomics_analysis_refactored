@@ -25,7 +25,7 @@ per-cohort standard roster and its quality is `internal_standards.csv`.
 | CF453 / WDSD — Figure 6 | `data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv` | 14 | 1,129 | 28 |
 | Cyp2c38 KO in vivo — Figure 3 | `data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv` | 16 | 1,237 | 32 |
 | XX vs XO — Figure S1 | `data/metabolomics/xx_vs_xo_20260619/…_{pos,neg}/Normalized_TIC/` | 18 | 881 | 24 |
-| Sorted hepatocytes Exp1 — S16D–F | `…/spatial_sorting/20261106_…/{pos,neg}/` | 20 | 914 | 20 |
+| Sorted hepatocytes Exp1 — S15A, E–F | `…/spatial_sorting/20261106_…/{pos,neg}/` | 20 | 914 | 20 |
 | Enzyme knockdown Exp2 — in vitro | `…/enzyme_knockdown/20261111_…/{pos,neg}/` | 14 | 890 | 24 |
 | Lipid treatment Exp3 — in vitro | `…/lipid_treatment/20261113_…/{pos,neg}/` | 18 | 835 | 28 |
 | GDX vehicle arms | `data/metabolomics/lipidomics_gdxhr.csv` | 3 | 1,138 | 22 |

@@ -1,14 +1,14 @@
 #!/usr/bin/env Rscript
-### Pnpla3 heterozygous knockout (hetKO) liver lipidome: the negative result behind Figure S5G ###
+### Pnpla3 heterozygous knockout (hetKO) liver lipidome: the negative result behind Figure S5H ###
 #
-# Why this script exists: Figure S5F shows Pnpla3, the candidate the field would
+# Why this script exists: Figure S5G shows Pnpla3, the candidate the field would
 # reach for first, and this panel is the one that takes it off the table. The
 # heterozygous knockout's liver lipidome is
 # indistinguishable from its controls, while gonadal sex, measured in the same
 # run on the same control animals, moves hundreds of lipids. The panel is a
 # negative result with its own positive control.
 #
-#   S5G  two contrasts from one fit of the same 21 livers: Pnpla3 hetKO
+#   S5H  two contrasts from one fit of the same 21 livers: Pnpla3 hetKO
 #         against control (females), and male against female (controls).
 #
 # Design, and its limits. 9 female hetKO, 7 female controls, 5 male controls,
@@ -30,7 +30,7 @@
 # Run from the repository root:
 #   Rscript scripts/reports/pnpla3_ko_lipidomics.R [--output=FRESH_DIR]
 #
-# Writes results/figure_panels/FigureS5/FigureS5G.pdf and, to
+# Writes results/figure_panels/FigureS5/FigureS5H.pdf and, to
 # results/current/03_gonadal_sex_biased_regulatory_circuitry/pnpla3/tables/,
 # pnpla3ko_lipid_effects.csv (every lipid, both contrasts), pnpla3ko_feature_ledger.csv
 # and pnpla3ko_input_provenance.csv. With --output=FRESH_DIR the same files go to
@@ -117,7 +117,7 @@ utils::write.csv(data.frame(path = c(unname(paths), file.path(DELIVERY, "samples
                   character(1L), file = TRUE, algo = "sha256")),
   file.path(OUT_TAB, "pnpla3ko_input_provenance.csv"), row.names = FALSE)
 
-## ---- S5G: nothing on the genotype axis, everything on the sex axis ---------
+## ---- S5H: nothing on the genotype axis, everything on the sex axis ---------
 ##
 ## Two volcanoes on shared axes. No colour encodes sex here - the sexes are a
 ## contrast, not a grouping - so the significant lipids are black and the rest grey.
@@ -154,7 +154,7 @@ p_3c <- ggplot(plot_data[order(plot_data$called), ], aes(logFC, y)) +
   msp_theme() +
   theme(panel.spacing.y = unit(2.4, "mm"), strip.text = element_text(size = 7, lineheight = 1.05))
 
-manuscript_panel_graphics(p_3c, file.path(PANEL, "FigureS5G"), 52, 78)
+manuscript_panel_graphics(p_3c, file.path(PANEL, "FigureS5H"), 52, 78)
 
 cat(sprintf("Pnpla3 hetKO lipidomics: %d lipids from %d samples (%s).\n", n_lipid, ncol(y),
             paste(sprintf("%s %d", GROUPS, as.integer(table(samples$group))), collapse = ", ")))

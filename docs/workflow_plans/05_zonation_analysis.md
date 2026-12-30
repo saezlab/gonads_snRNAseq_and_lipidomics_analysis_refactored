@@ -2,7 +2,7 @@
 
 ## Authoritative execution contract (25 November 2026)
 
-The December Figure 5C, 6A–D, S14C, S14F and S17A layouts read the saved
+The December Figure 5C, 6A–D, S14C, S14F and S17B layouts read the saved
 expanded-marker contrasts, selected programmes, memberships and threshold
 tables. See the [saved-panel replay](saved_manuscript_panels.md).
 
@@ -181,7 +181,7 @@ retaining CoQ8, CoQ9 and Uridine-5-diphosphoacetylglucosamine in the full
 
 Panel paths and source tables are listed in `fcg_panel_manifest.csv`; numerical
 keys are in `fcg_metric_ledger.csv`. The adapter supplies Figure 5B, Figure
-5A/B-counts/C/D and the S17A threshold panel, with Figure 6F from the validation
+5A/B-counts/C/D and the S17B threshold panel, with Figure 6F from the validation
 branch. It does not regenerate nucleus composition or marker-QC panels.
 The historical Figure 6C butterfly groups by lipid differential-abundance sex
 direction and pooled PP/PC gene association. That calculation is retained and
