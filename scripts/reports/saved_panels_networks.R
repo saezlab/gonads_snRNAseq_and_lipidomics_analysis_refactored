@@ -816,8 +816,9 @@ msp_lipid_validation <- function(panel, io, paths) {
   # assembled by script and never placed in Illustrator, so it keeps the 59 x 67 mm page it was
   # drawn at on 18 December rather than the 1.162 x frame the Figure 3 scatters need.
   if (panel == "S9C") return(msp_panel(p, tables, 59, 67))
-  # 199 pt tall since 29 December 2026, when Figure 6's three rows were set to one height.
-  if (!fig3) return(msp_panel(p, tables, msp_page_mm(178), msp_page_mm(199)))
+  # 199 pt tall since 29 December 2026, when Figure 6's three rows were set to one height; 200 pt wide since
+  # 30 December 2026, with the 22 pt that 6E gave up.
+  if (!fig3) return(msp_panel(p, tables, msp_page_mm(200), msp_page_mm(199)))
   # Figure 4's three scatters stand side by side in row 2 on one 156 x 218 pt page.
   # MSP_FIG4_SCATTER_YPAD is a right-hand margin on the rotated y-axis title, which moves the title
   # against the plot without moving the panel's ink edge. msp_assert_labels_clear() below reads each

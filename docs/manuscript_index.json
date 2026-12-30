@@ -1119,7 +1119,7 @@
         "data/RNA/primary_hepatocytes/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20c_april_round_knockdowns_limma_vs_Neg2.csv"
       ],
-      "note": "Four control and four Mtmr11 wells from the April RNA-seq batch supply the max-scaled expression and two-sided Wilcoxon test. Workflow 07 supplies the lipid arm. The groups are named siCtrl and siMtmr11. The page is 109 x 183 pt from 30 December 2026, so that its x axis stands level with that of 6F; width and height are carried as ASSAY_FIG6E_WIDTH_PT and ASSAY_FIG6E_HEIGHT_PT, so Figure 4D and the Cyp2d9 efficiency panel keep their own pages."
+      "note": "Four control and four Mtmr11 wells from the April RNA-seq batch supply the max-scaled expression and two-sided Wilcoxon test. Workflow 07 supplies the lipid arm. The groups are named siCtrl and siMtmr11. The page is 87 x 146 pt from 30 December 2026, so that its x axis stands level with that of 6F; width and height are carried as ASSAY_FIG6E_WIDTH_PT and ASSAY_FIG6E_HEIGHT_PT, so Figure 4D and the Cyp2d9 efficiency panel keep their own pages."
     },
     {
       "refs": [

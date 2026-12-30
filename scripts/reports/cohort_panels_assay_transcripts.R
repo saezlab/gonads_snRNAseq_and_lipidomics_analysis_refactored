@@ -19,7 +19,8 @@ assay_april_counts <- function(path) {
 # from Figure 6D and the 24 pt it freed in that row went to this panel, which James asked to be bigger. The
 # width is carried here rather than changed in assay_scaled_box()'s default because Figure 4D and the Cyp2d9
 # efficiency panel are drawn by the same function and keep the 30 mm the three of them shared.
-ASSAY_FIG6E_WIDTH_PT <- 109
+# 87 pt since 30 December 2026 (James: "make E 20% smaller overall"); the 22 pt it frees went to 6F.
+ASSAY_FIG6E_WIDTH_PT <- 87
 # Figure 6E's page height, in points, carried here for the same reason the width is. It was 119 pt (42 mm) until
 # 28 December 2026, when James asked for the panel to be "a bit taller". Figure 6's middle row ends on F's ink at
 # 416.21 pt and E's page ran to 375.99, so E can grow 40.2 pt before it reaches that edge; at 155 pt it ends at
@@ -27,8 +28,9 @@ ASSAY_FIG6E_WIDTH_PT <- 109
 # DOWNWARD, so its letter stays on the row's common baseline.
 # 202 pt from 29 December 2026, when Figure 6's three rows were set to one height. 183 pt since 30 December 2026
 # (James: "make 6E shorter and with x axis aligned with that of F"): the panel keeps the row's top and its x axis,
-# 18.01 pt above its foot, stands level with the x axis of 6F.
-ASSAY_FIG6E_HEIGHT_PT <- 183
+# 18.01 pt above its foot, stands level with the x axis of 6F. 146 pt since later that day, 20% smaller each way:
+# the type keeps its size, the plot area shrinks, and the x axis stays level with that of 6F.
+ASSAY_FIG6E_HEIGHT_PT <- 146
 
 assay_april_efficiency <- function(input, genes, width_mm = NULL, height_mm = NULL) {
   stopifnot(all(genes %in% rownames(input$counts)))
@@ -55,7 +57,8 @@ assay_april_efficiency <- function(input, genes, width_mm = NULL, height_mm = NU
 assay_mtmr11_efficiency <- function(input) {
   panel <- assay_april_efficiency(input, "Mtmr11", width_mm = msp_page_mm(ASSAY_FIG6E_WIDTH_PT),
     height_mm = msp_page_mm(ASSAY_FIG6E_HEIGHT_PT))
-  panel$plot <- panel$plot + ggplot2::scale_x_discrete(labels = c(Ctrl = "siCtrl", KD = "siMtmr11"))
+  panel$plot <- panel$plot + ggplot2::scale_x_discrete(labels = c(Ctrl = "siCtrl", KD = "siMtmr11"),
+    expand = ggplot2::expansion(add = .45))  # keeps the two group names apart on the narrow page
   panel
 }
 

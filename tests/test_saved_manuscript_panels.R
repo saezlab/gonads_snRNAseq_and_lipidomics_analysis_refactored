@@ -97,10 +97,10 @@ for (label in c("4F", "S9C", "4G", "4G_male", "6F")) {
   stopifnot(nrow(validation$points) == n, !anyDuplicated(validation$points$lipid))
   if (label == "6F") stopifnot(validation$ULM$n_KD_background == 554L, all(validation$points$n_animals == 22L))
   # The three Figure 4 scatters are drawn at 156 x 218 pt and placed at
-  # 100%, so their 7 and 8 pt are printed points. 6F is drawn at 178 x 199 pt, the height of the rows of Figure 6. S9C keeps the
+  # 100%, so their 7 and 8 pt are printed points. 6F is drawn at 200 x 199 pt, the height of the rows of Figure 6. S9C keeps the
   # 167 x 189 pt page it had on 18 December: supplementary figures never go through Illustrator.
   stopifnot(identical(floor(c(panel$width, panel$height) / 25.4 * 72),
-    switch(label, `6F` = c(178, 199), `S9C` = c(167, 189), c(156, 218))))
+    switch(label, `6F` = c(200, 199), `S9C` = c(167, 189), c(156, 218))))
 }
 zone <- msp_zonation("5C", io, paths)$data$counts
 stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP == zone$dual_bias,
