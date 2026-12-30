@@ -15,6 +15,8 @@ Inputs of [Workflow 24](../../docs/workflow_plans/24_maldi_msi.md). All files ar
 | `msms_identifications.csv` | On-tissue iPRM-PASEF MS/MS: precursor, ion form, mobility window, diagnostic fragments and errors | Transcribed from Table Sx of `validation_msms/On-tissue iPRM-PASEF MS-MS validation.docx`; the windows were checked against that report's own isolation-window plots on 24 December 2026 and agree to 0.0002 V·s/cm² ([Workflow 24](../../docs/workflow_plans/24_maldi_msi.md#on-tissue-msms-figure-s15d)) |
 | `msms_report/` | The 13 plot images of the MS/MS validation report that Figure S15D is built from | [Its README](expt4/msms_report/README.md): the images embedded in the same report, unchanged |
 
+The zones were defined in two notebooks, kept unchanged with their outputs in [`scripts/core/maldi_msi/notebooks/`](../../scripts/core/maldi_msi/notebooks/): `Cleland_expt4_fish_zones.ipynb` (FISH zones) and `Cleland_expt4_leiden_zones.ipynb` (Leiden zones). They read the SCiLS export and the FISH image, which are not distributed here, so they are a record of the zone definition and are not run by Workflow 24.
+
 ## Experiment 2 (`expt2/`): one whole section per sex
 
 | File | Content | Origin |
@@ -34,6 +36,8 @@ Inputs of [Workflow 24](../../docs/workflow_plans/24_maldi_msi.md). All files ar
 | `Expt2_new/FISH_images/slide5_section2.tif` | 244322922 | e8ddc7b3836fb32eee99a6ffbbd4912c1d9268c9d9257c5d3a6625c84f9dbf84 |
 | `Expt2_new/FISH_images/affinder/slide2_sec3_female_affine_transform.txt` | 231 | 181dfa43b67fe9391b5c993d6f19ab56d62605c35af4e8a42d1eb46b1e4cf21e |
 | `Expt2_new/FISH_images/affinder/slide5_sec2_male_affine_transform.txt` | 231 | 5e5179056abcc4e3f82a98748cad0867cfa10d680f2b189f8d850440ee9375f3 |
+| `Expt4_new/Cleland_expt4_fish_zones.ipynb` | 3939725 | e96e87d2921fd91158dafeb46af2a6eb6f7e4ecec486d84c8bceac08e3536995 |
+| `Expt4_new/Cleland_expt4_leiden_zones.ipynb` | 5378570 | c9eb354c63bf052e22bae309f0e1a376a9e2a6b7c40dfe927b8a1f3e695f6ccc |
 | `Expt4_new/results/fish/expt4_var_results_fish_20260803.csv` | 318271 | 2aa568e5f3920f95dbbab3b8daac477033cdb90b377dd2bf6360169cce038bec |
 | `Expt4_new/results/leiden/expt4_var_results_leiden_20260803.csv` | 318403 | 9e1a106d415c64abd00df5493b843199b03b929aae0f35dd20162b5dcb47939d |
 | `Expt4_new/results/scils_annotations_readable.csv` | 27691 | d17fe160edd2a50d2d25136dea159340c2f963fb65bfb503c4e85cc10fa289c2 |

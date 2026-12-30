@@ -16,7 +16,7 @@
 | Mass accuracy | Not recalibrated, ±10 mDa | Recalibrated, ±10 ppm |
 | Zones | Cyp2f2/Cyp2e1 FISH registered to MALDI pixels (primary); Leiden zones as a check | Cyp2f2 FISH registered to MALDI pixels (primary); Leiden zones as a check |
 | Unit of replication | Mouse | None: one section per sex, so effects are descriptive |
-| Analysis notebook | `Cleland_expt4_fish_zones.ipynb`, `Cleland_expt4_leiden_zones.ipynb` | `Cleland_analysis_expt2_recal.ipynb` |
+| Analysis notebook | [`Cleland_expt4_fish_zones.ipynb`](../../scripts/core/maldi_msi/notebooks/Cleland_expt4_fish_zones.ipynb), [`Cleland_expt4_leiden_zones.ipynb`](../../scripts/core/maldi_msi/notebooks/Cleland_expt4_leiden_zones.ipynb) | `Cleland_analysis_expt2_recal.ipynb` |
 
 The on-tissue MS/MS identifications (Figure S15D) were acquired on two tissue-microarray cores of Experiment 4; core identity not recorded. See [On-tissue MS/MS (Figure S15D)](#on-tissue-msms-figure-s15d). Both experiments were analysed by the MALDI imaging collaborator; this workflow reproduces those analyses from their outputs and adds the tests below.
 
