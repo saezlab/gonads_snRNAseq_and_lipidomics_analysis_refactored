@@ -289,7 +289,7 @@ absolute paths, so the promoted manifest carried the checkout's location; it now
 Written by `scripts/reports/cf453_sex_bias_by_diet.R` together with the panels above; tables in
 `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/`.
 
-**7H.** The N-acyl chain axis of Figures 4H and S7C on each diet. Chain-resolved sphingolipids are
+**7H.** The N-acyl chain axis of Figures 4J and S7C on each diet. Chain-resolved sphingolipids are
 those of `scripts/core/n_acyl_chain.R`, the rule of Figure S7C; the eight chain lengths carried by at
 least three species hold 91 species. The curve is the median limma t of the species of a chain length
 in the Workflow 15 contrasts `sex_SD` and `sex_WD` (male minus female). The standard-diet curve has to

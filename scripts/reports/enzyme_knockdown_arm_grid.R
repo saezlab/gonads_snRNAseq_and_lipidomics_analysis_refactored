@@ -231,8 +231,8 @@ fka_depletion <- function(colour_of) {
   eff$px <- centre[as.integer(eff$group)] +
     rep((seq_len(FKB_WELLS) - (FKB_WELLS + 1) / 2) * .15, length.out = nrow(eff)) * pitch
   eff$py <- fka_y(eff$scaled, eff$gene, limits)
-  ## A BOX, AS FIGURE 4J DRAWS ONE, with every well on top of it. James, 28 December 2026: "make
-  ## the plots format-wise like 4J". 4J is assay_scaled_box(): a box of the quartiles with the
+  ## A BOX, AS assay_scaled_box() DRAWS ONE, with every well on top of it. James, 28 December 2026: "make
+  ## the plots format-wise like 4J" (the protein panel, Figure 4E now): a box of the quartiles with the
   ## median ruled across it, every point overlaid, a max-normalised axis and one p value per
   ## comparison printed above. That helper is a ggplot panel and this page is drawn in absolute
   ## page points on a grid of four rows shared with F and G, so its geometry cannot be called here;
@@ -252,7 +252,7 @@ fka_depletion <- function(colour_of) {
   med <- data.frame(px = box$px, half = box$half, py = box$y_mid, ink = box$ink,
                     stringsAsFactors = FALSE)
   ## One p value a row, over the pair of boxes it tests, in the clear band above the row - which is
-  ## where 4J prints its own. The band is FKA_ROW_GAP tall, so the label stands clear of the row
+  ## where that panel printed its own. The band is FKA_ROW_GAP tall, so the label stands clear of the row
   ## above as well as of its own.
   p_rows <- match(FKA_ARMS, FKA_ARMS)
   p_text <- data.frame(x = mean(centre),

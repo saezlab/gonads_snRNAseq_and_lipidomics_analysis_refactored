@@ -251,13 +251,13 @@ manuscript quotes with Table S31. Only Cer(d18:1/22:0) broadly remodelled the li
 mostly downwards and mostly outside the ceramide class, mirroring its broad
 transcriptional response (Figure S11A).
 
-### Chain specificity of the C22:0 response (Figures 4H, S11B and S7C)
+### Chain specificity of the C22:0 response (Figures 4J, S11B and S7C)
 
 `scripts/reports/c22_ceramide_chain_specificity.R` (17 December 2026) reads the saved
 tables of this section together with the FCG lipid effect and the CF453 diet results, and
 refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
 
-- **4H.** Over the 138 N-acyl-resolved
+- **4J.** Over the 138 N-acyl-resolved
   sphingolipids of the FCG lipidome
   (chain rule as `saved_panels_lipids.R::msp_lipid_chains`, the rule behind Figure S8A–B),
   C22 is the only N-acyl length with a clear male bias (median gonadal t +4.93, n = 23);
@@ -276,7 +276,7 @@ refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
   (+2.37, +5.31, +4.57 and +2.64 log2; q <= 1.1e-4), and no off-diagonal ceramide effect
   exceeds 0.26 log2 or reaches significance (q >= 0.19). The applied SM is the one
   exception in the matrix: it rises in its own arm (+4.56 log2, q = 3.9e-21) and also
-  falls in the C22:0 arm (-0.37 log2, q = 0.0011). Figure 4F now draws the delivery of all
+  falls in the C22:0 arm (-0.37 log2, q = 0.0011). Figure 4I now draws the delivery of all
   four applied ceramides in a main figure and supersedes the panel, and the specificity
   sentence moves to its legend. The matrix is still computed over every applied species and
   every arm, written to `applied_species_loading_matrix.csv` and asserted on every run.
@@ -326,7 +326,7 @@ treatment. PC1 and PC2 (25% and 20% of variance; `sample_pca.csv`) are dominated
 arm, which separates from all others, and C22-Cer sits with vehicle on PC1 despite its 285
 changed lipids.
 
-## Figure 4F–G from saved inputs
+## Figures 4F and S9C from saved inputs
 
 The December layout reads the exported matched-lipid points and scores. The 5F
 renderer also reads the saved stated male-periportal Mtmr11 result. See
@@ -344,7 +344,7 @@ all use this per-lipid match set. The fit and ULM use original moderated
 t-statistics. The point coordinates are capped at ±10 for display.
 
 Both independent modes export `cyp2d9_validation_scatter.pdf`,
-`cyp2c38_validation_scatter.pdf`, `Fig4G-G_matched.pdf`,
+`cyp2c38_validation_scatter.pdf`, `Fig4F-G_matched.pdf`,
 `Fig3FG_matched_lipids.csv` and `Fig3FG_matched_ULM.csv`. The CSVs record both
 original and displayed t-statistics, the number of capped points, and the
 native ULM scores and nominal p-values. The ULM score describes the across-lipid fit.
@@ -389,7 +389,7 @@ Global-only outputs directly under its explicit fresh directory include:
 
 - `knockdown_PCA.pdf`, `knockdown_ttop_list.RData`, `knockdown_t_table.csv`,
   `knockdown_heatmap.pdf`, `global_network_validation_scores.csv`.
-- The matched Figure 4F–G exports above and the Cyp2b9 scatter.
+- The matched exports of Figures 4F and S9C above and the Cyp2b9 scatter.
 - `validation_summary.csv`, global `structural_consistency/` plots/regressions,
   `warnings.csv`, `runtime/07_global_validation_versioned.R` and its section ledger.
 
@@ -407,7 +407,7 @@ Global candidates are Cyp2d9/Cyp2b9/Cyp2c38; zonal adaptive candidates are
 Sult3a1/Mtmr11 when available. Adaptive best-context scores remain distinct from
 stated Mtmr11 male-PP validation. Structural consistency is correlation times
 KD t-statistic times minus1, with SM/BMP/PG/TG focus classes. The original global
-score background and the Figure 4F–G matched-only score have distinct feature
+score background and the matched-only score of Figures 4F and S9C have distinct feature
 counts. Zones are paired RNA
 profiles and lipids are measured at whole-liver level. Preserve lowercase gene
 matching and the exact network filenames. The original parenthesis-based target

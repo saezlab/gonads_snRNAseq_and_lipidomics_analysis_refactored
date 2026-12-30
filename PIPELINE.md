@@ -258,7 +258,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=atlas \
 
 ### Local assay panel replay
 
-Workflow 19 also renders 4E, 4F, 4J, 6E, S1G, S4C, S4D, S9B, S11A,
+Workflow 19 also renders 4D, 4E, 4I, 6E, S1G, S4C, S4D, S9B, S11A,
 S10C and S17C, together with Tables S8 and S21. The S10A run adds the blocked
 siRNA response panels and both parts of Table S20. The
 [assay replay plan](docs/workflow_plans/19_manuscript_cohort_panels.md#local-assay-replay)
@@ -269,7 +269,7 @@ S=data/RNA/primary_hepatocytes
 APRIL=$S/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv
 
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
-  --panels=4E,4F,4J,6E,S1G,S9B,S10C,S11A,S17C --april=$APRIL \
+  --panels=4D,4E,4I,6E,S1G,S9B,S10C,S11A,S17C --april=$APRIL \
   --csb334=$S/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv \
   --csb335=$S/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv \
   --csb336=$S/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv \
@@ -605,7 +605,7 @@ on 25 December 2026 -- the `%AI3_Cropmarks` artboard, the Illustrator link
 matrices and the text matrices of the letters. Each page is the artboard, 612 x
 792 pt, and carries the connector page of Figures 1 to 4 underneath, then the
 panels, then the letters in James's own Arial Bold 12 pt positions, which are
-not the supplementary convention. Panels 2G, 3D, 4E, 4F and 6D are still drawn
+not the supplementary convention. Panels 2G, 3D and 6D were still drawn
 by hand in the artwork; their scripts draw them on the artboard region they
 occupy, so the assembled page already carries the repository's version.
 

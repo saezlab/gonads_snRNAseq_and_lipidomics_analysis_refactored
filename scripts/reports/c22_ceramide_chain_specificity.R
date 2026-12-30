@@ -1,4 +1,4 @@
-### C22:0 ceramide chain specificity (Figures 4H, S7C and S11B) ###
+### C22:0 ceramide chain specificity (Figures 4J, S7C and S11B) ###
 #
 # Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
 # experiment (Figure S11A, Tables S21 and S31) shows that of six applied lipids
@@ -22,10 +22,10 @@
 #        downwards, and 225 of the 238 outside the ceramide class that was applied.
 #
 # Delivery specificity -- each applied ceramide rises in its own arm and nowhere else -- is
-# Figure 4F. The loading matrix behind that statement is computed here, written to
+# Figure 4I. The loading matrix behind that statement is computed here, written to
 # chain_specificity/tables/applied_species_loading_matrix.csv and asserted on every run.
 #
-# Figure 4H stacks the FCG sex effect by N-acyl chain length over the chain axis and, under it on
+# Figure 4J stacks the FCG sex effect by N-acyl chain length over the chain axis and, under it on
 # the same axis, the number of genes each applied chain changed. Every value is recomputed from
 # the saved tables.
 #
@@ -53,7 +53,7 @@
 # Run:
 #   Rscript scripts/reports/c22_ceramide_chain_specificity.R
 #
-# Writes panels to results/figure_panels/Figure4/ (4H), results/figure_panels/FigureS11/ (S11B),
+# Writes panels to results/figure_panels/Figure4/ (4J), results/figure_panels/FigureS11/ (S11B),
 # results/figure_panels/FigureS7/ (S7C), the unplaced lipidome panel to
 # results/figure_panels/_candidates/, and tables to
 # results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/.
@@ -165,9 +165,9 @@ de$C <- c("C16-Cer" = 16, "C18-Cer" = 18, "C22-Cer" = 22, "C24-Cer" = 24)[de$con
 ## source table this script writes, flagged `in_figure`, so the arms are saved, not dropped.
 ## This was done knowing what it cost: those two arms were the delivery controls that
 ## carried the "delivery does not explain the response" claim. See the reply of 20 December
-## 2026 and the Task 47 block of TASKS.md. The C18:0 arm is back in Figure 4H from
+## 2026 and the Task 47 block of TASKS.md. The C18:0 arm is back in Figure 4J from
 ## 24 December, with the 18 December design.
-## 24 December 2026: the chain-length panel is a main figure again (Figure 4H), drawn to
+## 24 December 2026: the chain-length panel is a main figure again (Figure 4J), drawn to
 ## the 18 December design, and that design plots the whole ceramide chain series. All four
 ## ceramide arms are back in the figure, which is what makes the delivery control visible
 ## inside the panel rather than only in the table: the C18:0 arm reached 39.8-fold over
@@ -187,7 +187,8 @@ applied <- applied[applied$in_figure, ]
 x_lim <- c(15, 27)
 x_brk <- seq(16, 26, 2)
 msp_fs <- 7 / ggplot2::.pt                       # 7 pt in-panel labels
-sparse <- function(keep) function(v) ifelse(v %in% keep, sub("-", "\u2212", v), "")
+## `as` renames the kept labels, for an axis written in other units than the data.
+sparse <- function(keep, as = NULL) function(v) ifelse(v %in% keep, if (is.null(as)) sub("-", "\u2212", v) else as[match(v, keep)], "")
 
 ## ---- S7C: the chain axis in vivo, and the same axis in an independent cohort
 ##
@@ -272,7 +273,7 @@ kd_x <- range(kd_chain$C)
 ## Table S15 are "X vs Neg2"), so the control is the zero line rather than a sixth
 ## curve. It is no longer named in the key; the legend in the manuscript still says
 ## what zero is.
-p_3h <- ggplot(kd_chain, aes(C, median_t)) +
+p_fig4j <- ggplot(kd_chain, aes(C, median_t)) +
   geom_hline(yintercept = 0, linewidth = 0.3, colour = "grey35") +
   geom_line(data = kd_other, aes(group = sirna), linewidth = 0.3, colour = "grey82") +
   geom_line(data = kd_named, aes(colour = arm, linetype = arm), linewidth = 0.45) +
@@ -308,9 +309,9 @@ p_3h <- ggplot(kd_chain, aes(C, median_t)) +
 ## Each applied species against every treatment arm. The diagonal is the lipid that was
 ## applied; everything off it is what that treatment did to the other applied species.
 ##
-## This was Figure S11B until the panel was dropped, because Figure 4F now draws the delivery of all four applied ceramides in a main
+## This was Figure S11B until the panel was dropped, because Figure 4I now draws the delivery of all four applied ceramides in a main
 ## figure and supersedes it. The drawing is gone; the evidence is not. The specificity
-## claim the panel carried moves into Figure 4F's legend, and this table is what backs
+## claim the panel carried moves into Figure 4I's legend, and this table is what backs
 ## it, so it is written over every applied species and every arm rather than over the
 ## three arms the panel was restricted to. That restriction dropped the Cyp2c38-associated
 ## lipids and LPS from the panel, and it was about what the panel showed; with no panel there is nothing for it to restrict, and the claim
@@ -350,10 +351,10 @@ stopifnot(
   "The applied sphingomyelin no longer falls in the C22:0 ceramide arm" =
     nrow(sm_in_c22) == 1L && sm_in_c22$logFC < 0 && sm_in_c22$adj.P.Val < 0.05)
 
-## ---- Figure 4H: the sex-biased chain is the bioactive chain ----------------
+## ---- Figure 4J: the sex-biased chain is the bioactive chain ----------------
 ##
 ## Recovered from commit d4553ec (18 December 2026, "Reorganise Figure 3 around the C22
-## ceramide result"), whose Figure 4G this is: the FCG sex effect by N-acyl chain length
+## ceramide result"), whose Figure 3G this was: the FCG sex effect by N-acyl chain length
 ## over a 15-27 carbon axis, and under it, on the same axis, the number of genes each
 ## applied chain changed in primary hepatocytes. The panel was brought back from an earlier
 ## version of the figure, so the geometry below is that earlier layout, not a
@@ -375,15 +376,15 @@ stopifnot(
 ## delivery_versus_response.csv, in Table S31 and in the run summary below.
 
 applied <- applied[order(applied$C), ]
-stopifnot("Figure 4H expects the four ceramide arms" = nrow(applied) == 4L,
-          "A Figure 4H gene count is off the axis" = max(applied$total) < 2200,
-          "A Figure 4H chain curve point is off the axis" =
+stopifnot("Figure 4J expects the four ceramide arms" = nrow(applied) == 4L,
+          "A Figure 4J gene count is off the axis" = max(applied$total) < 2200,
+          "A Figure 4J chain curve point is off the axis" =
             all(chain$median_t[chain$C >= x_lim[1] & chain$C <= x_lim[2]] > -18 &
                 chain$median_t[chain$C >= x_lim[1] & chain$C <= x_lim[2]] < 8),
           ## Each gene count is centred on its own chain length. Two carbons of the lower
           ## block's axis print 20.3 pt wide and the widest count, "1,749", 17.5 pt, so arms
           ## one carbon apart would overprint each other's labels.
-          "Two Figure 4H arms are too close for their gene counts" =
+          "Two Figure 4J arms are too close for their gene counts" =
             min(diff(applied$C)) >= 2)
 
 p_top <- ggplot(chain, aes(C, median_t)) +
@@ -391,11 +392,15 @@ p_top <- ggplot(chain, aes(C, median_t)) +
   geom_line(linewidth = 0.35, colour = "grey45") +
   geom_point(aes(colour = bias), shape = 16, size = 1.4) +
   scale_colour_manual(values = c(Male = MALE, Female = FEMALE), guide = "none") +
-  annotate("text", x = 22, y = chain$median_t[chain$C == 22], label = "C22", colour = MALE,
-           vjust = -0.9, size = msp_fs, family = manuscript_panel_font, fontface = "bold") +
-  annotate("text", x = 27, y = c(-14.2, -17.4), hjust = 1, size = msp_fs,
-           family = manuscript_panel_font,
-           label = c("male-biased", "female-biased"), colour = c(MALE, FEMALE)) +
+  ## The key stands in the top right corner, placed in points from the corner of the plot.
+  annotation_custom(grid::textGrob("-biased", grid::unit(1, "npc") + grid::unit(3, "bigpts"),
+    grid::unit(1, "npc") - grid::unit(c(2.5, 11.5), "bigpts"), hjust = 1,
+    gp = grid::gpar(col = c(MALE, FEMALE), fontsize = 7, fontfamily = manuscript_panel_font))) +
+  msp_sex_symbol("male", grid::unit(1, "npc") - grid::unit(23.5, "bigpts"),
+    grid::unit(1, "npc") - grid::unit(2.5, "bigpts"), MALE, size = .8) +
+  msp_sex_symbol("female", grid::unit(1, "npc") - grid::unit(22.2, "bigpts"),
+    grid::unit(1, "npc") - grid::unit(12.5, "bigpts"), FEMALE, size = .8) +
+  coord_cartesian(clip = "off") +
   scale_x_continuous(limits = x_lim, breaks = x_brk) +
   scale_y_continuous(limits = c(-18, 8), breaks = c(-15, -10, -5, 0, 5),
                      labels = sparse(c(-15, 0, 5))) +
@@ -405,7 +410,7 @@ p_top <- ggplot(chain, aes(C, median_t)) +
   ## distinguish them". This panel's two blocks set a median t against a gene count - different
   ## quantities in different units, which no reader can confuse - so neither needs the bold.
   ## The markdown renderer stays because both titles still break with <br>.
-  labs(x = NULL, y = "Sex effect in vivo<br>(median t)") +
+  labs(x = NULL, y = "Gonadal sex bias<br>(t-statistic)") +
   msp_theme() + msp_markdown_titles("y") +
   theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(),
         axis.line.x = element_blank(), plot.margin = margin(2, 2, 0.5, 2, "mm"))
@@ -419,7 +424,7 @@ p_top <- ggplot(chain, aes(C, median_t)) +
 ## the numbers stay reproducible; only the drawn text is gone.
 delivery_range <- range(uptake$fold_change[uptake$treatment %in% FIG3_ARMS])
 stopifnot("The delivery control would misreport an arm" = all(is.finite(delivery_range)),
-          "An arm of Figure 4H has no delivery measurement" =
+          "An arm of Figure 4J has no delivery measurement" =
             sum(uptake$treatment %in% FIG3_ARMS) == length(FIG3_ARMS))
 
 ## format() pads a numeric vector to a common width, so the three small counts carried four
@@ -435,38 +440,29 @@ p_bot <- ggplot(applied, aes(C, total)) +
   geom_text(aes(label = format(total, big.mark = ",", trim = TRUE)), vjust = -0.8,
             size = msp_fs, family = manuscript_panel_font) +
   scale_colour_manual(values = c("TRUE" = MALE, "FALSE" = "grey55"), guide = "none") +
-  scale_x_continuous(limits = x_lim, breaks = x_brk, labels = sparse(c(16, 22, 26))) +
-  scale_y_continuous(limits = c(0, 2200), breaks = c(0, 1000, 2000), labels = sparse(c(0, 2000)),
+  scale_x_continuous(limits = x_lim, breaks = x_brk, labels = function(v) ifelse(v %in% c(16, 18, 22, 24),
+    sprintf("<span style='color:%s'>%s</span>", ifelse(chain$median_t[match(v, chain$C)] > 0, MALE, FEMALE), v), "")) +
+  scale_y_continuous(limits = c(0, 2200), breaks = c(0, 1000, 2000), labels = c("0", "", "2"),
                      expand = expansion(mult = c(0, 0))) +
   coord_cartesian(clip = "off") +
-  labs(x = "N-acyl chain length (carbons)", y = "Genes changed<br>in vitro") +
+  labs(x = "N-acyl chain length (carbons)", y = "DEGs in vitro<br>(\u00d710<sup>3</sup>)") +
   msp_theme() + msp_markdown_titles("y") +
-  theme(plot.margin = margin(0.5, 2, 2, 2, "mm"))
+  theme(axis.text.x = ggtext::element_markdown(), plot.margin = margin(0.5, 2, 2, 2, "mm"))
 
-p_3h <- p_top / p_bot + plot_layout(heights = c(1.3, 1))
+p_fig4j <- p_top / p_bot + plot_layout(heights = c(1.3, 1))
 
-## 18 December drew this 59 x 67 mm and FCGL_Fig3.ai placed it at 116.2%, so its clamped
-## 7 and 8 pt type reached the page at 8.1 and 9.3 pt, over the MSP_TEXT_PT ceiling and
-## larger than 3E beside it. Figures 4F, 4J and 4K were redrawn 1.162 x larger on
-## 24 December for exactly this reason (saved_panels_networks.R), and this panel takes the
-## same frame, so a 100% link prints what the clamp promises and the printed area is
-## unchanged.
-## HEIGHT, 28 December 2026. James: "4h: make the same height as g", and 4G came down to the
-## 207 pt page 4K and 4L already use (saved_panels_networks.R), so the three scatters and this
-## panel are one format. 67 * 1.162 mm was 220.63 pt; the page is now 207 pt, redrawn at that
-## size and never scaled. The panel keeps its own internal margin, which is 11.05 pt from the
-## foot against G/K/L's 5.67, so its ink is about 2 pt shorter than G's on the same page; the
-## assembly takes the ink bottoms level by placing the page, not by changing the margin.
-## SIZE, 29 December 2026. James: "the top of H should be aligned with the top of G (H height should be
-## scaled to G height if needed); H should be the same width as L so the letter can neatly sit below the
-## former". On the 194 x 207 pt page this panel carried 11.07 pt side margins and 11.08 pt top and bottom
-## against G/K/L's 5.56 and 5.60, so the same page gave it 11.0 pt less ink in each direction: its ink
-## top sat 10.9 pt below G's whenever the two ink feet were levelled, and its ink was 11.0 pt narrower
-## than L's, which is why the two letters could not both hug their panels. The page is therefore 205 x 218
-## pt, redrawn at that size and never scaled, which is the page that gives this panel the SAME INK as
-## G/K/L: 182.9 x 195.8 pt. Its tops, its feet and its two side edges then all line up with theirs
-## without anything being stretched, and the margin itself is left exactly as it was.
-manuscript_panel_graphics(p_3h, file.path(panel_fig4, "Figure4H"), 205 / 72 * 25.4, 218 / 72 * 25.4)
+## The page is the slot of row 3, 165 x 166 pt (James, 30 December 2026: "make J shorter"), redrawn at
+## that size and never scaled. FIG4_C22_YPAD_PT is a right-hand margin on the two rotated y-axis titles,
+## which narrows the plot from the inside without moving the panel's ink edge.
+if (!exists("FIG4_C22_PAGE_PT")) FIG4_C22_PAGE_PT <- c(165, 166)
+if (!exists("FIG4_C22_YPAD_PT")) FIG4_C22_YPAD_PT <- 2.443
+if (FIG4_C22_YPAD_PT > 0) {
+  pad_y <- theme(axis.title.y = ggtext::element_markdown(
+    margin = margin(r = FIG4_C22_YPAD_PT, unit = "bigpts")))
+  p_fig4j <- (p_top + pad_y) / (p_bot + pad_y) + plot_layout(heights = c(1.3, 1))
+}
+manuscript_panel_graphics(p_fig4j, file.path(panel_fig4, "Figure4J"),
+  FIG4_C22_PAGE_PT[[1L]] / 72 * 25.4, FIG4_C22_PAGE_PT[[2L]] / 72 * 25.4)
 
 ## ---- the delivery control, kept as a table only -----------------------------
 

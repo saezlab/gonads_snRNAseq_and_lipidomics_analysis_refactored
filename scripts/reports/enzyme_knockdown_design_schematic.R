@@ -23,22 +23,22 @@
 #                                   of distinct lipids per arm in Table S15
 #
 # GEOMETRY, AND WHY IT IS THE SIBLING PANEL'S. Every element is placed in absolute page points,
-# measured from the panel's own top left corner. The pieces are Figure 4D's - the same pictograms,
+# measured from the panel's own top left corner. The pieces are the hepatocyte perturbation design's - the same pictograms,
 # the same siRNA duplex icon, the same 8 pt type, the same arrow shafts and arrowheads - read out of
-# scripts/reports/figure_4d_design_schematic.R at load time rather than copied, so the two panels
+# scripts/reports/hepatocyte_perturbation_design_schematic.R at load time rather than copied, so the two panels
 # cannot drift apart. The shaft and head were 0.3 pt and a 2.99 pt side until 27 December 2026, when
 # both panels were swept to the paper's one connector-arrow weight of 0.4 pt (see FIG3D_ARROW_PT).
 #
-# RE-FLOWED, NEVER SCALED. Figure 4D runs left to right; this panel is a column, and the flow had to
+# RE-FLOWED, NEVER SCALED. The hepatocyte perturbation design runs left to right; this panel is a column, and the flow had to
 # turn with it. Nothing is scaled to get there. The drawing is cut into four STATIONS - isolation,
 # transfection, and one for each read-out - and a station is rigid: every relation inside it, a label
-# over its pictogram, a duplex beside its cells, is Figure 4D's own offset, untouched. Only the
+# over its pictogram, a duplex beside its cells, is the hepatocyte perturbation design's own offset, untouched. Only the
 # stations themselves are re-placed, down the page instead of across it, and only the space between
 # them is computed: the height left over goes into the two flow gaps (EKDS_STATION_SHARE) and the
 # width into the fork between the two read-outs (EKDS_READOUT_GAP_PT). The two read-outs are set on
 # one baseline, which is what aligning their boxes by the foot does.
 #
-# THE ARROWS ARE REDRAWN, NOT BORROWED. Figure 4D's three arrows run rightwards and fan up and down;
+# THE ARROWS ARE REDRAWN, NOT BORROWED. the hepatocyte perturbation design's three arrows run rightwards and fan up and down;
 # in a column they run downwards and fan left and right, so their coordinates cannot be carried over.
 # Their weight and head are, and each is drawn from the station it leaves to the station it enters,
 # clear of both by EKDS_ARROW_CLEAR_PT. That the flow runs down the page and that the fork sends one
@@ -62,7 +62,7 @@ source("scripts/config/analysis_release.R")
 source("scripts/config/plotting_themes.R")
 source("scripts/reports/manuscript_panel_io.R")       # msp_width_pt, manuscript_panel_graphics
 source("scripts/reports/saved_panels_networks.R")     # msp_artboard_panel, msp_text_pt, msp_arrow_pt
-source("scripts/reports/figure_4d_design_schematic.R")  # the pictograms and the siRNA duplex icon
+source("scripts/reports/hepatocyte_perturbation_design_schematic.R")  # the pictograms and the siRNA duplex icon
 source("scripts/reports/figures_1a_2a_fcg_design_schematic.R")  # FCG_ARM, the branching fork
 
 EKDS_TEXT_PT <- FIG3D_TEXT_PT
@@ -79,7 +79,7 @@ EKDS_CAP <- .716
 EKDS_DESCENDER <- .212
 
 # The page: left, top, width, height, in its own points. The origin is the panel's top left corner.
-# The height is set so that the two flow gaps come out at about the length of the arrows Figure 4D
+# The height is set so that the two flow gaps come out at about the length of the arrows the hepatocyte perturbation design
 # draws across its own; the width is what the column needs with the read-outs forked apart, and the
 # two result panels of the row are laid out around it.
 # 116 -> 96 pt on 28 December 2026 when the fork gap was first halved (40 -> 20), and 96 -> 86 the
@@ -88,7 +88,7 @@ EKDS_DESCENDER <- .212
 # 190 -> 232 pt tall on 29 December 2026, with the 42 pt the four knockdown rows beside it were opened by.
 EKDS_PAGE <- c(0, 0, 86, 232)
 
-# Figure 4D's own page, which the base geometry below is measured from.
+# The hepatocyte perturbation design's own page, which the base geometry below is measured from.
 EKDS_BASE_PAGE <- FIG3D_PAGE
 
 # The four stations the flow is cut into. Station 0 is the isolation (the perfusion unit and the
@@ -108,19 +108,19 @@ EKDS_STATION_SHARE <- c(.48, .52)   # into gap row 0 -> row 1, then into gap row
 EKDS_READOUT_GAP_PT <- 10
 
 # The clear points an arrow keeps from the ink of the station it leaves and the station it enters.
-# Figure 4D leaves 2.87 pt behind its plate and 3.33 pt in front of its cells.
+# the hepatocyte perturbation design leaves 2.87 pt behind its plate and 3.33 pt in front of its cells.
 EKDS_ARROW_CLEAR_PT <- 3
 
 # The drawing's own margin inside the page, in points. The top margin is what puts the first label
 # of the column on the ink line of the two plots beside it, clear of the row's panel letters.
 EKDS_PAD <- c(x = 4, y = 4)
 
-# The lipid-treatment branch of Figure 4D, which this round did not have.
+# The lipid-treatment branch of the hepatocyte perturbation design, which this round did not have.
 EKDS_DROPPED_TEXT <- c("lipid", "treatment")
 
 ## ---- the base layout, read out of the sibling panel --------------------------
 
-# Figure 4D's elements in that panel's own page coordinates, with the lipid branch dropped and each
+# The hepatocyte perturbation design's elements in that panel's own page coordinates, with the lipid branch dropped and each
 # element assigned to a station. The order of FIG3D_PICTURES is fixed by that script's own
 # assertions: perfusion, plate, three hepatocytes, mass spectrometer, sequencer.
 EKDS_PICTURE_STATION <- c(0, 0, 1, 1, 1, 2, 3)
@@ -131,7 +131,7 @@ EKDS_READOUT_PICTURE <- c(lipidomics = "fig3h_lipidomics.png", "RNA-seq" = "fig3
 ekds_base <- function() {
   origin <- c(EKDS_BASE_PAGE[1L], EKDS_BASE_PAGE[2L])
   text <- FIG3D_TEXT[!FIG3D_TEXT$label %in% EKDS_DROPPED_TEXT, ]
-  stopifnot("Figure 4D no longer carries the six labels this panel re-flows" =
+  stopifnot("The hepatocyte perturbation design no longer carries the six labels this panel re-flows" =
               setequal(text$label, names(EKDS_TEXT_STATION)))
   text$x <- text$x - origin[1L]
   text$baseline <- text$baseline - origin[2L]
@@ -139,7 +139,7 @@ ekds_base <- function() {
   text$width <- vapply(text$label, msp_width_pt, numeric(1L), size = EKDS_TEXT_PT)
 
   picture <- FIG3D_PICTURES
-  stopifnot("Figure 4D no longer draws this panel's seven pictograms in the order it did" =
+  stopifnot("The hepatocyte perturbation design no longer draws this panel's seven pictograms in the order it did" =
               identical(picture$file, c("fig3d_perfusion.png", "fig3d_plate.png",
                 rep("fig3d_hepatocyte.png", 3L), "fig3h_lipidomics.png", "fig3d_sequencer.png")))
   picture$x <- picture$x - origin[1L]
@@ -154,7 +154,7 @@ ekds_base <- function() {
   list(text = text, picture = picture, sirna = sirna)
 }
 
-# The bounding box of every station in Figure 4D's own coordinates: text by its cap height and
+# The bounding box of every station in the hepatocyte perturbation design's own coordinates: text by its cap height and
 # descender, pictures and duplexes by the shapes they cover.
 ekds_boxes <- function(base) {
   unit <- FIG3D_SIRNA_UNIT
@@ -178,7 +178,7 @@ ekds_boxes <- function(base) {
   boxes
 }
 
-# Where each station goes on this page: the shift, in points, that takes its Figure 4D box to the
+# Where each station goes on this page: the shift, in points, that takes its the hepatocyte perturbation design box to the
 # place it stands here. The three rows run down the page, the leftover height going into the two
 # flow gaps; the first two rows are centred on the page's axis, and the two read-outs of the last
 # row stand EKDS_READOUT_GAP_PT apart about it, on one baseline.

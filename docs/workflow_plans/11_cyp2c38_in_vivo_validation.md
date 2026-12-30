@@ -2,7 +2,7 @@
 
 ## Release routing - 16 November 2026
 
-The December Figure 4J–K layout reads the saved full-universe, sex-matched
+The December Figure 4G layout reads the saved full-universe, sex-matched
 ULM exports and retains the animal-level bootstrap results in its source table.
 See the [saved-panel replay](saved_manuscript_panels.md).
 
@@ -24,7 +24,7 @@ changes. Consolidation changes paths and execution organization; statistical
 helper implementations and primary numerical results are preserved. Workflow
 07's primary-hepatocyte siRNA experiments remain separate.
 
-The companion [Figure 4I assay replay](19_manuscript_cohort_panels.md#local-assay-replay)
+The companion [Figure 4E assay replay](19_manuscript_cohort_panels.md#local-assay-replay)
 uses P4562 protein intensities and the saved within-sex weighted limma
 contrasts. The observed protein values are scaled to their common maximum.
 
@@ -99,8 +99,8 @@ absence of Cyp2c38 regulation or negate independent experimental evidence.
 
 ## Phase 4: P4562 protein-lipid pairing
 
-**Question.** Figure 4I shows lower CYP2C38 protein in hetKO livers, and
-Figures 4J–K test whether the KO lipid response aligns with the FCG Cyp2c38
+**Question.** Figure 4E shows lower CYP2C38 protein in hetKO livers, and
+Figure 4G tests whether the KO lipid response aligns with the FCG Cyp2c38
 network. Phase 4 asks the same question per mouse. Does a mouse's own CYP2C38
 protein level predict its lipid profile, and is that dose-response aligned with
 the network? It also tests the premise the Results paragraph rests on: that a
@@ -115,7 +115,7 @@ supporting analysis with no panel.
 **Protein.** The facility filter (at least 2 razor peptides; quantified in at least
 75% of one condition's replicates) keeps 8,349 of 8,999 proteins.
 `limma::normalizeQuantiles` on log2 intensities, zeros as missing, reproduces
-the facility's normalised values exactly. So the covariate is the Figure 4I
+the facility's normalised values exactly. So the covariate is the Figure 4E
 value. CYP2C38 is undetected in Cyp-16, -28 and -32, all male hetKO.
 
 **Protein level across groups** (`wp1_pairing_levels()`). Four group summaries
@@ -181,7 +181,7 @@ Results paragraph holds, and nothing compensates.
   level" from the independent DIA matrix: 1/2.50 = 40.0%.
 - Losing one allele costs females 0.86 log2 against the −1 expected if the
   remaining allele is not up-regulated, so there is no compensation at the
-  locus. This equals the Figure 4I female effect (log2FC −0.86).
+  locus. This equals the Figure 4E female effect (log2FC −0.86).
 - **Female hetKO still sit above wild-type male:** +0.46 log2 (1.38×), Welch
   p = 0.0073, Wilcoxon p = 0.0093. All 8 are at or above the wild-type male
   mean and 5 of 8 above the highest wild-type male value.

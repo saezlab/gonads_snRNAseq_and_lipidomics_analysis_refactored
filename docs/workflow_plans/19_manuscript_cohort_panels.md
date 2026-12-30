@@ -303,7 +303,7 @@ python3 -I scripts/reports/cf453_histology_tiles.py --output=results/runs/cf453_
 ```
 
 Figures 7B, 7C and S18B plot body weight, the composite pathology score and liver
-weight per mouse in the Figure 4E/4I format: boxes filled with the gonadal colour,
+weight per mouse in the upright box format of Figure 6E: boxes filled with the gonadal colour,
 one black point per mouse, filled on SD and open on WD, female and male facets and SD/WD on the x axis. The
 bracket gives the two-sided Wilcoxon WD-versus-SD p within each sex. The diet × sex
 interaction p of `lm(value ~ diet * sex)` is in the stats tables: 9.6 × 10⁻⁴,
@@ -440,15 +440,16 @@ manuscript updates. The archived PDFs are identified by hash in the snapshot.
 
 ## Local assay replay
 
-`--cohort=assays` replays fourteen panels from James's figure scripts using
+`--cohort=assays` replays the assay panels from James's figure scripts using
 the project-local source files. It exports the panel PDFs
 with each panel's plotted values, source-file ledger and input hashes.
 The manuscript index determines the output section for each panel and table.
 
 | Panels | Related workflows | Input and calculation |
 | --- | --- | --- |
-| 4E, 6E | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. Scale by the maximum raw count for the target gene across the displayed wells. The two-sided Wilcoxon tests compare four controls and four target wells per gene. |
-| 4J | [11](11_cyp2c38_in_vivo_validation.md) | P4562 normalised intensities and the facility's saved weighted limma contrasts within each sex. Scale measured intensities to the common maximum. The plot uses the 29 measured values and the nominal p values for the stated protein. The sample ledger identifies the three missing male hetKO measurements. |
+| 4D, 6E | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. Scale by the maximum raw count for the target gene across the displayed wells. The two-sided Wilcoxon tests compare four controls and four target wells per gene. |
+| 4E | [11](11_cyp2c38_in_vivo_validation.md) | P4562 normalised intensities and the facility's saved weighted limma contrasts within each sex. Scale measured intensities to the common maximum. The plot uses the 29 measured values and the nominal p values for the stated protein. The sample ledger identifies the three missing male hetKO measurements. |
+| 4I | [07](07_validation_experiments.md) | Deduplicated CSB335 lipidomics intake and its sample sheet. Each treated well is drawn as log2 fold change over the mean of the four vehicle wells; the stars are the saved blocked-limma FDR. |
 | S1G | [03](03_fcg_lipidomic_analysis.md) | Negative-ion raw areas from the sorted-hepatocyte archive and the saved FCG Testes vs Ovaries lipid fit. Keep the negative-mode features [Workflow 49](49_lipid_feature_dedup.md) kept and name them through the [Workflow 50](50_lipid_crosswalk.md) crosswalk, log-transform and centre by sample median, then average the paired PC and PP fractions per mouse. Fit male minus female on these pooled profiles. The matched plot and the 460-feature fit supply the sorted component of Table S3. |
 | S4C and Table S8 | [02](02_fcg_pseudobulk_analysis.md) | Original whole-cell-type FCG counts. Compute CPM using all genes in each mouse-by-cell-type library. The table gives mean, standard deviation and median across mice by gonadal sex and pooled. The plot adds 0.1 CPM for log scaling. |
 | S4D | [02](02_fcg_pseudobulk_analysis.md) | The count-based tests shared with S5A–B. Compare testes minus ovaries and male GDX minus male sham. Reversal uses matched FCG BH-significant genes and the top quartile of absolute FCG moderated t. |
@@ -496,7 +497,7 @@ S=data/RNA/primary_hepatocytes
 APRIL=$S/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv
 
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=assays \
-  --panels=4E,4F,cyp2d9_knockdown_efficiency,4J,6E,S1G,S9B,prespecified_knockdown_efficiency,S10C,S11A,S17C --april=$APRIL \
+  --panels=4D,4E,4I,cyp2d9_knockdown_efficiency,6E,S1G,S9B,prespecified_knockdown_efficiency,S10C,S11A,S17C --april=$APRIL \
   --csb334=$S/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv \
   --csb335=$S/salmon/salmon.merged.gene_counts_length_scaled_csb335.tsv \
   --csb336=$S/salmon/salmon.merged.gene_counts_length_scaled_csb336.tsv \
@@ -527,7 +528,7 @@ omics sample key.
 **Gonadal sex-biased gene-lipid associations in hepatocytes** and relates
 to [Workflow 11](11_cyp2c38_in_vivo_validation.md). Since 13 December 2026 the
 figure shows only the 32 mice whose liver went to the lipidomics and
-proteomics of Figure 4H-K: 8 wild-type and 8 heterozygote females, 7 wild-type
+proteomics of Figures 4E and 4G: 8 wild-type and 8 heterozygote females, 7 wild-type
 and 9 heterozygote males. These are the 32 batch-1 organ records. Rows 4 and 8
 both carry label 19 (label 20 is absent); both are male heterozygotes, and row 4
 is label 20 by the CSB327 sample sheet. Labels 23, 24 and 27 have opposite genotypes in the organ
@@ -592,7 +593,7 @@ was below `2.5e-14`. The verified summary is the
 Since 19 December 2026 the `lipid_outcome` of the three on-target April targets
 is the **matched-lipid** ULM, the statistic
 [Figure 4F](../../results/current_panels.md#fig4f) and
-[Figure 4G](../../results/current_panels.md#fig4g) plot: the univariate fit
+[Figure S9C](../../results/current_panels.md#figs9c) plot: the univariate fit
 is restricted to the 210 lipids the in vivo network assigns to the gene, rather
 than run across all 554 measured lipids with a weight of zero outside the set.
 Cyp2b9 −3.46 (p = 0.00066), Cyp2c38 −3.39 (p = 0.00083), Cyp2d9 0.72 (p = 0.47)
@@ -784,7 +785,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels
 ```
 
 Figure 6I (`scripts/reports/cohort_panels_sorted_chain.R`) draws the N-acyl chain
-axis of Figures 4H and S7C inside each gonadal sex and zone. Profiles are the
+axis of Figures 4J and S7C inside each gonadal sex and zone. Profiles are the
 sample-median-centred log2 raw areas of the S16E lipid fits, both ion modes,
 reduced to the chain-resolved sphingolipids of `scripts/core/n_acyl_chain.R`
 (83 species, 76 of them in the eight chain lengths carried by at least three

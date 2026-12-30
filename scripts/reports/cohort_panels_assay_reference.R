@@ -1,20 +1,23 @@
+# The upright page of assay_ko_proteomics_panel(), from which Figure 4E is redrawn on its side.
+if (!exists("FIG4_PROTEIN_PAGE_PT")) FIG4_PROTEIN_PAGE_PT <- c(117, 122)
 # FCG and GDX RNA, sorted-hepatocyte lipidomics and KO proteomics panels.
 # fold_gene = TRUE (single-gene panels such as 6E): the coloured gene name moves
 # from the label under the boxes into the y-axis title ("Cyp2c38 expression (max-normalised)").
 # `top` is where the normalised data tops out: 1 when the scaling is to the maximum, which every
-# panel but Figure 4F uses and which leaves this function's geometry exactly as it was. Figure 4F
-# scales to the MINIMUM instead (min-normalised rather than max-normalised), because its perturbation raises the measurement rather than lowering it -
+# panel uses today and which leaves this function's geometry exactly as it was. A panel may
+# scale to the MINIMUM instead (min-normalised rather than max-normalised), because its perturbation raises the measurement rather than lowering it -
 # dividing by the maximum would put the applied ceramide at 1 and squash the four vehicle wells
 # onto the floor. Its data therefore runs to ~24, so the bracket, the limits and the breaks are
 # expressed as fractions of `top` rather than of 1.
-# `below` (Figure 4J: the three points at 0, signposted in the legend) is the animals in which the protein was not
+# `below` (Figure 4E: the three points at 0, signposted in the legend) is the animals in which the protein was not
 # quantified at all. They are drawn as open markers on the zero line and are NOT in `points`, so
 # they enter neither the boxes nor the test: the limma contrast was fitted without them, and a box
 # that included them would describe a different set of animals from the p value printed above it.
 # The marker is a shape, never a colour, because red and blue in these panels mean sex.
 assay_scaled_box <- function(points, tests, colours, axis_title, width, height, italic = FALSE,
-                             fold_gene = FALSE, top = 1, breaks = c(0, .5, 1) * top, below = NULL) {
-  # A label already written as a bound keeps that form. The alternative for Figure 4F would be its
+                             fold_gene = FALSE, top = 1, breaks = c(0, .5, 1) * top, below = NULL,
+                             below_step = .09) {
+  # A label already written as a bound keeps that form. The alternative for the first loading panel was its
   # exact blocked-limma FDR, 1.3e-18, which can only be set in a panel as a plotmath exponent, and
   # Illustrator opens plotmath as loose pieces - these panels are linked artwork, not images. The
   # exact FDR is given in the legend, where there is room to say what it is a test of.
@@ -36,7 +39,7 @@ assay_scaled_box <- function(points, tests, colours, axis_title, width, height, 
     # as the measured points, so the open centre is the only difference - "not detected", not "low".
     cell <- interaction(below$facet, below$group, drop = TRUE)
     nudge <- unsplit(lapply(split(seq_len(nrow(below)), cell),
-      function(index) (seq_along(index) - (length(index) + 1) / 2) * .09), cell)
+      function(index) (seq_along(index) - (length(index) + 1) / 2) * below_step), cell)
     plot <- plot + ggplot2::geom_point(data = below, ggplot2::aes(group, scaled), inherit.aes = FALSE,
       position = ggplot2::position_nudge(x = nudge),
       shape = 21, fill = "white", colour = "black", size = 1, stroke = .2)
@@ -98,17 +101,20 @@ assay_ko_proteomics_panel <- function(path) {
     "A measured CYP2C38 animal sits on the zero line" = min(points$scaled[points$measured]) > .05)
   result <- assay_scaled_box(points[points$measured, ], tests,
     stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), names(comparisons)),
-    # SIZE, 29 December 2026. James: "4J: to avoid having too much white space either side can make a
-    # plot a bit wider". The page was 44 x 42 mm (124 x 119 pt) in a row whose other panels span
-    # 178.6 pt, so the panel sat in the middle of its column with 27 pt of blank page on either side of
-    # it. It is redrawn, not scaled, at 190 x 139 pt: 190 pt is what puts its ink on the 17.14 - 195.78
-    # pt column that 4D-4F hold in the row above, and 139 pt is what 4I's own reshape frees underneath
-    # it, which keeps the four boxes in proportion at the new width - each box goes from 14.6 to 24 pt
-    # wide against a plot that goes from 106 to 126 pt tall. Nothing inside the panel is respecified:
-    # the box width, the jitter, the marker sizes and the type are the ones every other panel from this
-    # function uses, and they are in points, so they do not follow the page.
-    "CYP2C38 protein\n(max-normalised)", msp_page_mm(190), msp_page_mm(139),
-    below = below[, c("sample", "facet", "group", "scaled")])
+    # This upright form is what Figure 4E is redrawn from, lying on its side, by assay_protein_flat()
+    # in cohort_panels_flat_box.R.
+    "**CYP2C38** protein<br>(max-normalised)", msp_page_mm(FIG4_PROTEIN_PAGE_PT[[1L]]),
+    msp_page_mm(FIG4_PROTEIN_PAGE_PT[[2L]]),
+    below = below[, c("sample", "facet", "group", "scaled")], below_step = .2)
+  # The sexes are named by symbol (James, 29 December 2026), drawn in strokes where the words stood.
+  symbols <- lapply(c("Female", "Male"), function(sex) {
+    drawn <- msp_sex_symbol(tolower(sex), grid::unit(.5, "npc"), grid::unit(-19, "bigpts"),
+      get_color_palette("gonadal")[[c(Female = "Ovaries", Male = "Testes")[[sex]]]])
+    drawn$data <- data.frame(facet = factor(sex, levels = c("Female", "Male")))
+    drawn
+  })
+  result$plot <- result$plot + msp_markdown_titles("y") + symbols + ggplot2::facet_wrap(ggplot2::vars(facet), nrow = 1,
+    strip.position = "bottom", labeller = ggplot2::as_labeller(c(Female = "&nbsp;", Male = "&nbsp;")))
   result$data$sample_qc <- points[, c("sample", "facet", "group", "measured")]
   result
 }

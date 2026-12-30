@@ -349,7 +349,7 @@ fkb_design_panel <- function() {
   ekds_panel(ekds_numbers())$plot
 }
 
-# The knockdown efficiency read-out, in the box idiom Figures 3E and 4E share. Rebuilt here from the
+# The knockdown efficiency read-out, in the box idiom Figures 3E and 6E share. Rebuilt here from the
 # same counts and the same shared helper rather than taken from the live panel, so that a candidate
 # preview can show the whole block without reaching into another producer's script.
 fkb_efficiency_panel <- function(arms = fkb_arms(), efficiency = fkb_efficiency()) {

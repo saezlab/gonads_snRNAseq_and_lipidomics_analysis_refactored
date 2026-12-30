@@ -326,7 +326,7 @@ C["PNPLA3KO"] = dict(ds="Pnpla3 heterozygous knockout (hetKO, +/-) and control (
 C["KO"] = dict(ds="Cyp2c38 heterozygous KO (+/-) and WT littermates, whole-liver lipidomics + DIA proteomics (P4562; csb327)",
                pl="LC-MS/MS lipidomics; DIA proteomics (Orbitrap Astral)", unit="mice",
                n=fmt(kc, KO).replace("_", " ").replace("KO", "hetKO"), total=str(len(pm)),
-               ex=f"No mouse excluded. CYP2C38 not detected in {len(miss)} male hetKO livers ({', '.join(miss)}): imputed, down-weighted (0.01), kept in test, not plotted in Fig 4J.",
+               ex=f"No mouse excluded. CYP2C38 not detected in {len(miss)} male hetKO livers ({', '.join(miss)}): imputed, down-weighted (0.01), kept in test, drawn as open circles at zero in Fig 4E and left out of its boxes.",
                conf=V, ev="results/current/03_*/cyp2c38_in_vivo/protein_lipid_pairing/sample_pairing_manifest.csv")
 org = rd("data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv", "hetKO organ-weight records")
 oc = Counter((r["Sex"], r["Genotype"]) for r in org)
@@ -541,15 +541,14 @@ PANELS = [
  ("4", "A", "MOFA variance explained + gonadal factor enrichment", ["FCG_RNA", "FCG_LIP"], "-", "Fig4A"),
  ("4", "B", "Hepatocyte gene-lipid-TF network (MOFA factor)", ["FCG_RNA", "FCG_LIP"], "-", "Fig4B"),
  ("4", "C", "Cyp subnetwork", ["FCG_RNA", "FCG_LIP"], "-", "Fig4C"),
- ("4", "D", "Design: primary hepatocyte siRNA transfection and lipid treatment", ["KD_APR_RNA", "KD_APR_LIP", "LIPTREAT"], "5 siRNA + control and 6 lipids + vehicle, 4 wells per arm", "Fig4D"),
- ("4", "E", "Cyp2c38 knockdown RNA level", ["KD_APR_RNA"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig4E"),
- ("4", "F", "Abundance of each applied ceramide in treated hepatocytes", ["LIPTREAT"], "n = 4 wells per arm; single preparation pooled from 2 animals", "Fig4F"),
- ("4", "G", "Cyp2c38: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig4G"),
- ("4", "H", "Sphingolipid sex effect by N-acyl chain length, and genes changed by each applied chain", ["FCG_LIP", "LIPTREAT"], "FCG n = 43, 138 N-acyl-resolved sphingolipids; n = 4 wells per arm", "Fig4H"),
- ("4", "I", "Cyp2c38 hetKO in vivo design", ["KO"], "female 8 +/+, 8 +/-; male 7 +/+, 9 +/-", "Fig4I"),
- ("4", "J", "CYP2C38 protein (DIA proteomics)", ["KO"], "3 of 9 male hetKO not detected; 6 of 9 plotted", "Fig4J"),
- ("4", "K", "Female: predicted Cyp2c38-lipid r vs hetKO lipid t", ["FCG_RNA", "FCG_LIP", "KO"], "21 gonadal female FCG; female 8 v 8", "Fig4K"),
- ("4", "L", "Male: predicted Cyp2c38-lipid r vs hetKO lipid t", ["FCG_RNA", "FCG_LIP", "KO"], "22 gonadal male FCG; male 7 v 9", "Fig4L"),
+ ("4", "D", "Cyp2c38 knockdown RNA level", ["KD_APR_RNA"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig4D"),
+ ("4", "E", "CYP2C38 protein (DIA proteomics)", ["KO"], "3 of 9 male hetKO not detected, drawn as open circles; 6 of 9 in the box and the test", "Fig4E"),
+ ("4", "F", "Cyp2c38: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig4F"),
+ ("4", "G", "Female and male: predicted Cyp2c38-lipid r vs hetKO lipid t", ["FCG_RNA", "FCG_LIP", "KO"], "21 gonadal female and 22 gonadal male FCG; female 8 v 8, male 7 v 9", "Fig4G"),
+ ("4", "H", "Design: lipid treatment of primary hepatocytes", ["LIPTREAT"], "6 lipids + vehicle, 4 wells per arm", "Fig4H"),
+ ("4", "I", "Abundance of each applied lipid in treated hepatocytes, fold change over vehicle", ["LIPTREAT"], "n = 4 wells per arm; single preparation pooled from 2 animals", "Fig4I"),
+ ("4", "J", "Sphingolipid sex effect by N-acyl chain length, and genes changed by each applied chain", ["FCG_LIP", "LIPTREAT"], "FCG n = 43, 138 N-acyl-resolved sphingolipids; n = 4 wells per arm", "Fig4J"),
+ ("4", "K", "Twelve sex-biased genes: FCG testes over ovaries, and C22:0 ceramide over vehicle", ["FCG_RNA", "LIPTREAT"], "FCG n = 43; n = 4 replicate blocks", "Fig4K"),
  ("5", "A", "PC/PP hepatocyte nucleus proportions per mouse", ["FCG_ZON"], "21 female, 22 male", "Fig5A"),
  ("5", "B", "Whole-section FISH PC/PP tissue area: F sham, M sham, M GDX", ["FISH"], "6 female sham, 6 male sham, 5 male GDX", "Fig5B"),
  ("5", "C", "Hepatocyte sex bias vs zonation bias (sci-RNA-seq)", ["FCG_ZON"], "-", "Fig5C"),
@@ -643,7 +642,7 @@ PANELS = [
  ("S10", "D", "Lipid response to each COSMOS+ knockdown by lipid class, ion modes merged (803 lipids)", ["KD_CSB336_LIP"], "-", "FigS10D"),
  ("S11", "A", "Gene expression response to lipid treatment", ["LIPTREAT"], "-", "FigS11A"),
  ("S11", "B", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "FigS11B"),
- ("S11", "C", "Liver and body weight, hetKO omics mice (Fig 4I-L)", ["KO_PHENO"], S11C_N, "FigS11C"),
+ ("S11", "C", "Liver and body weight, hetKO omics mice (Fig 4E, 4G)", ["KO_PHENO"], S11C_N, "FigS11C"),
  ("S11", "D", "LPS 18:0* in lipid-treated hepatocytes, vehicle vs LPS(18:0) per replicate set", ["LIPTREAT"], "-", "FigS11D"),
  ("S11", "E", "The Cyp2c family in lipid-treated hepatocytes", ["LIPTREAT"], "seven arms, n = 4 wells per arm", "FigS11E"),
  ("S12", "A", "COSMOS+ directed TF-to-lipid network", ["FCG_RNA", "FCG_LIP", "KD_CSB336_LIP", "KD_CSB336"], "-", "FigS12A"),
@@ -704,7 +703,7 @@ SPECIAL = {  # per-panel overrides on top of the cohort join
 }
 # ("6", "I") was here while 6I was the spatial-sorting design cartoon; it left Figure 6 for Figure 5F on
 # 28 December 2026 and Figure 6I is now the N-acyl chain panel, which is not a schematic.
-SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("4", "D"), ("4", "I"),
+SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("4", "H"),
          ("7", "A")}
 
 idx = json.load(open(track("docs/manuscript_index.json", "panel -> workflow/asset map")))
@@ -774,8 +773,8 @@ disc("Fig 5B", "6 female sham, 6 male sham and 5 male GDX mice", C["FISH"]["n"],
      "n matches. Legend does not mention the no-pump mice or the pump-only sensitivity test.", "low")
 disc("Fig 2F, 2G, 5D-E, S13C, S13D, S13E, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
      "Legends give no sample n. Unit = TMA cores, one core per mouse, 10 mice; tests treat cells as replicates.", "medium")
-disc("Fig 3D-G, 4E-H, 6E-F, S8C, S9B, S17C", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
-     "n = 4 are technical wells from one preparation; the biological n is 1 preparation (pooled from 2 mice). Stated in the legends of Fig 4E, 4F, 6E and S8C; the legends of S9B and S17C give no n.", "low")
+disc("Fig 3D-G, 4D, 4F, 4I-K, 6E-F, S8C, S9B, S17C", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
+     "n = 4 are technical wells from one preparation; the biological n is 1 preparation (pooled from 2 mice). Stated in the legends of Fig 4D, 4I, 6E and S8C; the legends of S9B and S17C give no n.", "low")
 disc("Fig S10B / Table S19", "no samples were excluded", C["KD_ALL"]["n"],
      "Consistent (no exclusions). n differs between rounds; the panel prints it for every target, the legend does not.", "low")
 disc("Fig 2I-K, S6E-G, Table S14", "donors aged 50 years or younger (9 female, 4 male donors) or older than 50 years (22 donors", C["HUMAN"]["n"],
@@ -785,7 +784,7 @@ disc("Fig S5C-D / Table S10", "leaving 38 mice (Table S10)", C["GDX_HR"]["n"], "
 disc("Fig S18A", "One liver weight is missing (n = 6 female Western diet)", C["WD"]["n"], "Matches data/cohorts/cf453/Mouse_phenotypes.csv.", "info")
 disc("Fig 1I-K, S2D", "n = 1,920", "men vs women: AusDiab 5,110 men and 5,229 women (10,339); menopause contrast: 1,920 women",
      "Legends state only the menopause n. The AusDiab n of the men-versus-women contrast is in Results, not in the legends.", "low")
-disc("Fig S11C vs 4I", "females, 8 wild-type and 8 hetKO; males, 7 wild-type and 9 hetKO", C["KO_PHENO"]["n"],
+disc("Fig S11C vs 4E", "females, 8 wild-type and 8 hetKO; males, 7 wild-type and 9 hetKO", C["KO_PHENO"]["n"],
      "Matches data. The organ table's label and genotype errors are settled by the CSB327 sample sheet: row 4 is label 20; labels 23, 24 and 27 have the key's genotype.", "info")
 
 # ---------------------------------------------------------------- cohorts, datasets and panels (part a)
@@ -1020,10 +1019,10 @@ KEY_DS = {
 PICK = {
  "GDX_HR": {"csb177_rna": "S5C S2E", "csb177_lip": "S5D"},
  "SORT": {"tfn29_lip": "5G 5J S1G 6I S16E S16F S16G", "tfn29_met": "S16D", "tfn29_rna": "S16D S17D S13G"},
- "KO": {"csb327_lip": "4I 4K 4L S2B S2C S2F", "csb327_prot": "3B 3C 4I 4J"},
+ "KO": {"csb327_lip": "4G S2B S2C S2F", "csb327_prot": "3B 3C 4E"},
  "PNPLA3KO": {"pnpla3_lip": "S5G", "pnpla3_rna": "S13G"},
  "KD_CSB334": {"k334_rna": "3D 3E", "k334_lip": "3D 3F 3G S8C"},
- "LIPTREAT": {"t335_rna": "4D 4H S11B S11A S11E S17D", "t335_lip": "4D 4F S11D"},
+ "LIPTREAT": {"t335_rna": "4H 4J 4K S11B S11A S11E S17D", "t335_lip": "4H 4I S11D"},
  "WD": {"cf453_lip": "7A 7E 7F 7H 7K 7L 7M S2B S2C S2F S7C S18A S19A S19B S19C S19D S19E S19F S19G",
         "cf453_rna": "7A 7F 7G 7I 7J 7L 7M S18A S18D S18E S19D S19E",
         "cf453_pheno": "7A 7B 7C 7D S18A S18B S18C S19B"},

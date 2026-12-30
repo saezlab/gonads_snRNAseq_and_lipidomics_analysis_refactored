@@ -78,7 +78,7 @@
 # as words, exactly as the sorting cartoon set "Lipidomics". The two pictures of the MALDI chain are
 # the artwork's own rasters, as they have been since 25 December 2026: they are drawings of
 # particular machines that no script or data here can produce, they are tracked, and the panel is
-# incomplete without them - Figure 4I lost its spectrometers the night they were left to Illustrator.
+# incomplete without them - the Cyp2c38 hetKO design lost its spectrometers the night they were left to Illustrator.
 #
 # WHAT THE DATA DECIDE, on every run:
 #   the six cores      Experiment 4 of the MALDI-MSI upload, one tissue-microarray core per mouse,
@@ -157,7 +157,7 @@ FIG5F_PICTURES <- data.frame(
 # The sorting chain. Each stage has its own band so that a change to one does not push another off
 # the page, and the bands are checked against the page and against each other below.
 FIG5F_SORTING <- list(
-  # The isolation: Figure 4D's cluster of three cartoon hepatocytes, at 4D's own size and offsets.
+  # The isolation: the hepatocyte perturbation design's cluster of three cartoon hepatocytes, at that design's own size and offsets.
   isolation = c(x = 3, y = 38 + FIG5F_SORTING_DY),
   arrow1 = c(x = 31, y = 47 + FIG5F_SORTING_DY, xend = 41, yend = 47 + FIG5F_SORTING_DY),
   # The magnet step: the tube, the cells in it, the antibody on one bead-bound cell, and the magnet
@@ -398,12 +398,12 @@ fig5f_panel <- function(sections, cohort) {
         function(f) {px <- dim(png::readPNG(f)); px[2L] / px[1L]}, numeric(1L))) < .005),
     "Figure 5F's read-out lines are not set on one gap" =
       length(unique(round(diff(FIG5F_READOUT_Y), 4L))) == 1L,
-    # The isolation stage IS Figure 4D's cluster, not one of this panel's own.
-    "The isolation stage of Figure 5F is not the cluster Figure 4D draws" =
+    # The isolation stage IS the hepatocyte perturbation design's cluster, not one of this panel's own.
+    "The isolation stage of Figure 5F is not the cluster the hepatocyte perturbation design draws" =
       file.exists(hepatocyte_path) && nrow(isolation) == 3L &&
       identical(SSD_ISOLATION$file, "fig3d_hepatocyte.png") &&
       max(abs(c(SSD_ISOLATION$width, SSD_ISOLATION$height) - c(12.035, 11.796))) < 1e-9,
-    "The three hepatocytes of Figure 5F no longer overlap as Figure 4D's do" =
+    "The three hepatocytes of Figure 5F no longer overlap as the hepatocyte perturbation design's do" =
       all(diff(isolation$x) < SSD_ISOLATION$width),
     "The isolation stage of Figure 5F runs past its page" =
       min(isolation$x) >= 1 && max(isolation$x + isolation$width) <= width - 1,

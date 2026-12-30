@@ -1,7 +1,7 @@
-# Figure 4F–G uses matched lipids and the original per-lipid limma statistics.
+# Figures 4F and S9C use matched lipids and the original per-lipid limma statistics.
 fig3fg_genes <- c(F = "Cyp2d9", G = "Cyp2c38")
 
-fig3fg_check_inputs <- function(t_table, network, genes, label = "Figure 4F\u2013G") {
+fig3fg_check_inputs <- function(t_table, network, genes, label = "Figures 4F and S9C") {
   if (!all(c("ID", tolower(genes)) %in% names(t_table)) ||
       anyNA(t_table$ID) || any(!nzchar(t_table$ID)) || anyDuplicated(t_table$ID)) {
     stop(label, " requires unique lipid IDs and a knockdown t-statistic column per gene.")
@@ -13,7 +13,7 @@ fig3fg_check_inputs <- function(t_table, network, genes, label = "Figure 4F\u201
 }
 
 # One gene's matched-lipid ULM: the fit is restricted to the lipids the in vivo
-# network assigns to that gene, which is what Figure 4G (Cyp2c38) and Figure
+# network assigns to that gene, which is what Figure 4F (Cyp2c38) and Figure
 # 3F (Cyp2d9) plot. Table S19 reports the same statistic
 # (scripts/reports/cohort_panels_sirna.R).
 fig3fg_matched_ulm <- function(t_table, network, gene, label = gene) {

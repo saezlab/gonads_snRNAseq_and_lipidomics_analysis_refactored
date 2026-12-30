@@ -1,7 +1,10 @@
-# Figure 4D: the primary-hepatocyte perturbation design, drawn from the repository.
+# The primary-hepatocyte perturbation design, drawn from the repository. It is in no figure since
+# 30 December 2026: it was Figure 4D, whose siRNA arm Figure 3D already shows and whose lipid arm became
+# Figure 4H (figure_4h_lipid_treatment_schematic.R). That script, Figure 3D and the spatial sorting
+# schematic read their pictograms, icons and well counts from this file.
 #
-#   Rscript scripts/reports/figure_4d_design_schematic.R                 # to results/figure_panels/Figure4/
-#   Rscript scripts/reports/figure_4d_design_schematic.R --output=DIR    # to a scratch directory
+#   Rscript scripts/reports/hepatocyte_perturbation_design_schematic.R                 # to results/figure_panels/_candidates/
+#   Rscript scripts/reports/hepatocyte_perturbation_design_schematic.R --output=DIR    # to a scratch directory
 #
 # HISTORY. The panel was first scripted on 24 December 2026 as boxes of text, and withdrawn the same
 # day in favour of the pictograms, which were drawn by hand instead.
@@ -9,8 +12,8 @@
 # (25 December 2026), so the panel can be a link like the rest of Figure 3.
 #
 # WHAT IT SAYS. One preparation of primary hepatocytes, two perturbations of it, two read-outs: siRNA
-# transfection (the April round behind Figures 4E and 4G) and lipid treatment (the CSB335 round behind
-# Figures 4F and 4H), each read out by lipidomics and by RNA-seq.
+# transfection (the April round behind Figures 4D and 4F) and lipid treatment (the CSB335 round behind
+# Figures 4I to 4K), each read out by lipidomics and by RNA-seq.
 #
 # THE NUMBERS. None is printed, as in the artwork; the Figure 3 legend and the Methods carry them. They
 # are still recomputed and asserted on every run, and kept with the plotted data:
@@ -26,11 +29,19 @@
 # drawn here. The perfusion unit, the six-well plate, the hepatocyte and the sequencer are illustrations
 # that no script or data here can produce; they are the artwork's own images, lifted out of the .ai with
 # their soft masks at native resolution, and tracked in support/artwork/instruments/. The mass spectrometer
-# is the drawing Figure 4I already uses, and is read from the same file. The panel letter stays in
+# is the drawing the Cyp2c38 hetKO design uses, and is read from the same file. The panel letter stays in
 # Illustrator.
 
-setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",
-  grep("^--file=", commandArgs(FALSE), value = TRUE)[1L]))))))
+## The repository root, from this script's own path when it is run as a script. When it is SOURCED -
+## figure_4h_lipid_treatment_schematic.R reads its lipid icon and its well counts from here - the
+## --file argument belongs to the caller, so the directory is only changed when it resolves to the
+## repository and the caller's directory is kept otherwise.
+local({
+  arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
+  here <- if (length(arg)) dirname(dirname(dirname(normalizePath(sub("^--file=", "", arg[1L]))))) else ""
+  if (nzchar(here) && file.exists(file.path(here, "scripts/config/plotting_themes.R"))) setwd(here)
+  stopifnot("Run this from the repository root" = file.exists("scripts/config/plotting_themes.R"))
+})
 source("scripts/config/analysis_release.R")
 source("scripts/config/plotting_themes.R")
 source("scripts/reports/manuscript_panel_io.R")       # msp_width_pt, manuscript_panel_graphics
@@ -100,8 +111,8 @@ FIG3D_LIPID_WEIGHT <- 23
 
 ## ---- the numbers, and what must still be true of them -----------------------
 
-# The siRNA arm: the April 2025 primary-hepatocyte round, which is the round behind Figures 4E and
-# 3E. Its arms are the contrasts of Table S20c, each fitted against the negative-control siRNA, and
+# The siRNA arm: the April 2025 primary-hepatocyte round, which is the round behind Figures 4D and
+# 4F. Its arms are the contrasts of Table S20c, each fitted against the negative-control siRNA, and
 # its well count is Table S19's for the same round. Both are tracked outputs, so this schematic does
 # not need the external count matrix that Workflow 19 reads.
 fig3d_sirna <- function(
@@ -124,7 +135,7 @@ fig3d_sirna <- function(
   list(arms = length(arms), control = control, wells = as.integer(wells))
 }
 
-# The lipid arm: the CSB335 treatment round behind Figures 4F, 4H and S11B, counted from its
+# The lipid arm: the CSB335 treatment round behind Figures 4I, 4J, 4K and S11B, counted from its
 # own sample sheet rather than from a result table, so a well that was never analysed still counts
 # as a well that was treated.
 fig3d_lipids <- function(path = "../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv") {
@@ -142,7 +153,7 @@ fig3d_numbers <- function() {
   lipids <- fig3d_lipids()
   # The panel draws the two arms alike and the legend gives one well count for both, so the two rounds
   # have to agree about it. They do, at four wells each.
-  stopifnot("The two arms of Figure 4D no longer share a well count" = sirna$wells == lipids$wells)
+  stopifnot("The two arms of the perturbation design no longer share a well count" = sirna$wells == lipids$wells)
   list(sirna_arms = sirna$arms, sirna_control = sirna$control, lipid_arms = lipids$arms,
     wells = sirna$wells)
 }
@@ -176,7 +187,7 @@ fig3d_lipid_layers <- function(at) {
 # mostly empty border: its ink stops well inside the rectangle it is placed in.
 fig3d_cell_ink <- function(picture, threshold = .1) {
   cells <- picture[picture$file == "fig3d_hepatocyte.png", ]
-  stopifnot("Figure 4D no longer draws three hepatocytes" = nrow(cells) == 3L)
+  stopifnot("The perturbation design no longer draws three hepatocytes" = nrow(cells) == 3L)
   do.call(rbind, lapply(seq_len(nrow(cells)), function(i) {
     image <- png::readPNG(cells$path[i])
     alpha <- if (length(dim(image)) == 3L && dim(image)[3L] %in% c(2L, 4L))
@@ -226,17 +237,17 @@ fig3d_panel <- function(numbers) {
     fig3d_gap_to_arrow(lipids, readouts$x[i], readouts$y[i], readouts$xend[i], readouts$yend[i]),
     numeric(1L))
   stopifnot(
-    "A Figure 4D picture is missing from support/artwork/instruments" = all(file.exists(picture$path)),
-    "Figure 4D's text runs past its page" = all(text$x >= FIG3D_PAGE[1L] & text$right <= right) &&
+    "A perturbation design picture is missing from support/artwork/instruments" = all(file.exists(picture$path)),
+    "The perturbation design's text runs past its page" = all(text$x >= FIG3D_PAGE[1L] & text$right <= right) &&
       all(text$baseline - .716 * FIG3D_TEXT_PT >= FIG3D_PAGE[2L] &
         text$baseline + .212 * FIG3D_TEXT_PT <= bottom),
-    "A Figure 4D picture runs past its page" = all(picture$x >= FIG3D_PAGE[1L] &
+    "A perturbation design picture runs past its page" = all(picture$x >= FIG3D_PAGE[1L] &
       picture$y >= FIG3D_PAGE[2L] & picture$x + picture$width <= right & picture$y + picture$height <= bottom),
-    "Figure 4D draws one arrow into the hepatocytes and one to each read-out" =
+    "The perturbation design draws one arrow into the hepatocytes and one to each read-out" =
       setequal(stats::na.omit(FIG3D_ARROWS$readout), c("lipidomics", "RNA-seq")) && sum(is.na(FIG3D_ARROWS$readout)) == 1L,
-    "A Figure 4D read-out arrow no longer leaves the hepatocytes themselves" =
+    "A perturbation design read-out arrow no longer leaves the hepatocytes themselves" =
       all(abs(cell_gap - FIG3D_CELL_GAP) <= FIG3D_CELL_GAP_TOL),
-    "A Figure 4D read-out arrow passes too close to the lipid-treatment icons" =
+    "A perturbation design read-out arrow passes too close to the lipid-treatment icons" =
       all(lipid_gap >= FIG3D_LIPID_GAP))
   layers <- c(
     lapply(seq_len(nrow(picture)), function(i)
@@ -256,13 +267,13 @@ fig3d_panel <- function(numbers) {
 
 fig3d_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
-    stop("Usage: figure_4d_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
-  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure4"
+    stop("Usage: hepatocyte_perturbation_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
+  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/_candidates"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   numbers <- fig3d_numbers()
   panel <- fig3d_panel(numbers)
-  manuscript_panel_graphics(panel$plot, file.path(output, "Figure4D"), panel$width, panel$height, panel$bg)
-  message(sprintf("Figure4D  %.2f x %.2f mm (%g x %g pt), top left %g, %g on the artboard",
+  manuscript_panel_graphics(panel$plot, file.path(output, "hepatocyte_perturbation_design"), panel$width, panel$height, panel$bg)
+  message(sprintf("hepatocyte_perturbation_design  %.2f x %.2f mm (%g x %g pt), top left %g, %g on the artboard",
     panel$width, panel$height, FIG3D_PAGE[3L], FIG3D_PAGE[4L], FIG3D_PAGE[1L], FIG3D_PAGE[2L]))
   print(numbers)
   invisible(panel)

@@ -33,7 +33,7 @@
 #    lipidomics control (luciferase on 19 March, where no Neg2 wells were
 #    measured; Neg2 on 25 March). The concordance score is then the MATCHED-LIPID
 #    ULM of the arm against its own gene's in vivo lipid set, computed by the same
-#    repository function that produces Figures 4G and 6F
+#    repository function that produces Figures 4F and 6F
 #    (fig3fg_matched_ulm in scripts/core/validation_fig3fg.R). The whole-matrix
 #    variant that Table S9 reports is computed alongside and written out, so the
 #    two are never mixed. Round-2 scores are recomputed here from the tracked

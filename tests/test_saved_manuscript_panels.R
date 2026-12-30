@@ -87,23 +87,20 @@ clear <- apart(network$nodes$x, network$nodes$width) | apart(network$nodes$y, ne
 stopifnot(setequal(network$nodes$node, s12a$nodes$node), nrow(network$edges) == 231L, all(clear[upper.tri(clear)]),
   sum(network$nodes$position == "artwork") == 91L, nrow(fig3[[3L]]$data$edges) == 25L)
 
-for (label in c("4G", "S9C", "4K", "4L", "6F")) {
+for (label in c("4F", "S9C", "4G", "4G_male", "6F")) {
   panel <- msp_networks(label, io, paths)
   validation <- panel$data
-  n <- switch(label, `4G` = 210L, `S9C` = 210L, `4K` = 755L, `4L` = 755L, `6F` = 325L)
-  # 24 December 2026: Figure 4G is the Cyp2c38 knockdown scatter, which reached that letter in two
-  # steps the same day -- from 3G to 3F when the Cyp2d9 arm left the figure, and on to 3G again when
-  # Figure 4E was split into E and F and everything after it moved up one. The Cyp2d9 scatter is
-  # Figure S9C, and the C22:0 ceramide chain panel is Figure 4H, which is not drawn here.
-  if (label %in% c("4G", "S9C")) stopifnot(all(validation$points$gene == c(`4G` = "Cyp2c38", `S9C` = "Cyp2d9")[[label]]))
+  n <- switch(label, `4F` = 210L, `S9C` = 210L, `4G` = 755L, `4G_male` = 755L, `6F` = 325L)
+  # Figure 4F is the Cyp2c38 knockdown scatter and Figure 4G the in vivo pair, female then male. The
+  # Cyp2d9 scatter is Figure S9C, and the C22:0 ceramide chain panel is Figure 4J, not drawn here.
+  if (label %in% c("4F", "S9C")) stopifnot(all(validation$points$gene == c(`4F` = "Cyp2c38", `S9C` = "Cyp2d9")[[label]]))
   stopifnot(nrow(validation$points) == n, !anyDuplicated(validation$points$lipid))
   if (label == "6F") stopifnot(validation$ULM$n_KD_background == 554L, all(validation$points$n_animals == 22L))
-  # The three Figure 4 scatters are drawn at 194 x 207 pt and placed at
-  # 100% and their 7 and 8 pt are printed points; shrink them back and the type stops matching 3E and 3J
-  # beside them. 6F is drawn at 178 x 199 pt, the height of the rows of Figure 6. S9C keeps the
+  # The three Figure 4 scatters are drawn at 156 x 218 pt and placed at
+  # 100%, so their 7 and 8 pt are printed points. 6F is drawn at 178 x 199 pt, the height of the rows of Figure 6. S9C keeps the
   # 167 x 189 pt page it had on 18 December: supplementary figures never go through Illustrator.
   stopifnot(identical(floor(c(panel$width, panel$height) / 25.4 * 72),
-    switch(label, `6F` = c(178, 199), `S9C` = c(167, 189), c(194, 207))))
+    switch(label, `6F` = c(178, 199), `S9C` = c(167, 189), c(156, 218))))
 }
 zone <- msp_zonation("5C", io, paths)$data$counts
 stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP == zone$dual_bias,

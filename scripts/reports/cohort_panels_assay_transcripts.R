@@ -17,7 +17,7 @@ assay_april_counts <- function(path) {
 
 # Figure 6E's page width, in points. It was 85 pt until 28 December 2026, when the lobule cartoon was dropped
 # from Figure 6D and the 24 pt it freed in that row went to this panel, which James asked to be bigger. The
-# width is carried here rather than changed in assay_scaled_box()'s default because Figure 4E and the Cyp2d9
+# width is carried here rather than changed in assay_scaled_box()'s default because Figure 4D and the Cyp2d9
 # efficiency panel are drawn by the same function and keep the 30 mm the three of them shared.
 ASSAY_FIG6E_WIDTH_PT <- 109
 # Figure 6E's page height, in points, carried here for the same reason the width is. It was 119 pt (42 mm) until
@@ -100,7 +100,7 @@ assay_april_markers <- function(input, zone_markers = NULL) {
 }
 
 # Figure 3E: how deep each enzyme knockdown actually went, in the format
-# of Figure 4E (rotated; see below). CSB334 has one well per siRNA in each of four replicate sets; the points are
+# of Figure 6E (rotated; see below). CSB334 has one well per siRNA in each of four replicate sets; the points are
 # library-size CPM scaled by each gene's maximum well, and the test is the same two-sided
 # Wilcoxon. 
 # Colour: red is the female-biased enzyme and blue the male-biased one, which is what red

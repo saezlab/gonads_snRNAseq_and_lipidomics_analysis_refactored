@@ -1,5 +1,5 @@
 # Independent siRNA/global-network branch of the frozen Workflow 07 engine.
-# Reuse the frozen global fit and render Figure 4F–G from matched lipids.
+# Reuse the frozen global fit and render Figures 4F and S9C from matched lipids.
 source("scripts/core/zonation_update_fcg.R")
 source("scripts/core/validation_fig3fg.R")
 
@@ -12,7 +12,7 @@ validation_fig3fg_run <- function(output, validate_only = FALSE) {
   knockdown_path <- paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/",
                            "in_vitro_validation/knockdown_t_table.csv")
   inputs <- c(knockdown_path, validation_global_network_path)
-  if (!all(file.exists(inputs))) stop("Missing Figure 4F–G input: ", paste(inputs[!file.exists(inputs)], collapse = ", "))
+  if (!all(file.exists(inputs))) stop("Missing Figures 4F and S9C input: ", paste(inputs[!file.exists(inputs)], collapse = ", "))
   t_table <- utils::read.csv(knockdown_path, check.names = FALSE)
   sif <- utils::read.csv(validation_global_network_path)
   network <- stats::setNames(sif[c("node1", "node2", "mor")], c("source", "target", "mor"))

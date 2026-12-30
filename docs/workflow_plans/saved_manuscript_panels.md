@@ -32,9 +32,9 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
 | S8A–B, S19A | 03, 06, 15. Chain parsing and summaries of saved FCG effects, and exact species matches to the saved within-sex diet effects. | `figure_s11.R`, `figure_s24.R` |
 | 2B–D, S3I, S4E, `cell_type_pseudobulk_pca`, `xx_testes_vs_ovaries_hepatocyte_genes` | 01 and 02. Centred PCA from the released scaled pseudobulks, followed by saved effect, enrichment and concordance tables. | `figure_2.R`, `figure_s5.R`, `figure_s6.R`, `figure_s7.R` |
 | 2F, 4D | 10. Use the retained `All_Hepatocytes_Sex` and `Portal_vs_Central` workbook sheets and the `gdg` genes from the Xenium panel. `--input-root` pointed at a Workflow 10 run draws them from the rebuilt workbooks. | `figure_2.R`, `figure_4.R` |
-| 3A–C | 03 and 04. The selected HDF5 model, enrichment fit, sparse graph and lipid contrast determine the quantitative Figure 3 components. 3B also reads its node positions from `support/Fig3B_network_layout.csv`. | `figure_3.R` and the artwork in `FCGL_Fig3.ai` |
+| 4A–C | 03 and 04. The selected HDF5 model, enrichment fit, sparse graph and lipid contrast determine the quantitative Figure 4 components. 4B also reads its node positions from `support/Fig3B_network_layout.csv`. | `figure_3.R` and the artwork in `FCGL_Fig3.ai` |
 | S9A | 03 and 04. The full 98-node, 231-edge sparse network, released edge table, lipid contrast and full Cytoscape view. | Released Workflow 04 network and `cor_networks_MOFA.cys` |
-| 3F–G, 3J–K, 5F | 04, 05, 07 and 11. Use the matched-lipid siRNA results, sex-matched full KO references and the stated male-periportal result. | `figure_3.R`, `figure_5.R` |
+| 4F, 4G (two pages), S9C, 6F | 04, 05, 07 and 11. Use the matched-lipid siRNA results, sex-matched full KO references and the stated male-periportal result. | `figure_3.R`, `figure_5.R` |
 | 4C, 5A–D, S14C, S14F, S17A | 02, 03, 05 and 17. Use the expanded-marker contrasts, selection, lipid-class membership, four selected subnetworks and threshold sweep. | `figure_4.R`, `figure_5.R`, `figure_s19.R`, `figure_s20.R`, `figure_s23.R` |
 
 ## Display and inference

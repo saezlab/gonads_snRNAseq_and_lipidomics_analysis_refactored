@@ -44,7 +44,7 @@ difference 6.0 × 10⁻¹⁴; 3,845 global scores, 9.8 × 10⁻¹⁵.
 **Two ULM variants exist in the repository and must not be mixed.** Restricting
 the fit to the matched lipids instead of the whole matrix gives a different
 number — for the Mtmr11 set under the Cyp2d9 knockdown, −8.31 rather than
-−7.66. The matched-lipid variant is what Figures 4F–G report (Cyp2c38 −4.27,
+−7.66. The matched-lipid variant is what Figures 4F and S9C report (Cyp2c38 −4.27,
 Cyp2d9 −0.366); the whole-matrix variant is what the saved validation score
 tables carry (−4.00, −0.46). Both are correct for what they are.
 
@@ -106,7 +106,7 @@ independence of the arms; that is the separate shared-response control.
 
 Taken from the paper's own validation
 claim that a knockdown reverses its gene's in vivo lipid associations
-(Figure 4F Cyp2d9 −0.37, Figure 4G Cyp2c38 −4.27, Figure 6F Mtmr11 −6.79 are
+(Figure S9C Cyp2d9 −0.37, Figure 4F Cyp2c38 −4.27, Figure 6F Mtmr11 −6.79 are
 all stated as negative):
 
 > A gene–lipid link counts as gene-specific if its own-gene double-centred
@@ -150,7 +150,7 @@ reproduces exactly, as do the quoted cross-scores.
 - Cyp2d9 is nominally null on its own global set (−0.46, p = 0.65) yet
   significant after double-centring, because its knockdown shifts the whole
   network positively, so zero is already below its row's expectation. That is a
-  statement about the row, not a rescue of the Figure 4F claim, and should not
+  statement about the row, not a rescue of the Figure S9C claim, and should not
   be presented as one.
 
 ## Outputs

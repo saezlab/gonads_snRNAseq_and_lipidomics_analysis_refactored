@@ -1,7 +1,8 @@
-# Figure 4I: the Cyp2c38 heterozygous knockout study design, drawn from the repository.
+# The Cyp2c38 heterozygous knockout study design, drawn from the repository. It was Figure 4I and is in
+# no figure since 30 December 2026; the design is described in the Figure 4 legend and the Methods.
 #
-#   Rscript scripts/reports/figure_4i_design_schematic.R                 # to results/figure_panels/Figure4/
-#   Rscript scripts/reports/figure_4i_design_schematic.R --output=DIR    # to a scratch directory
+#   Rscript scripts/reports/cyp2c38_hetko_design_schematic.R                 # to results/figure_panels/_candidates/
+#   Rscript scripts/reports/cyp2c38_hetko_design_schematic.R --output=DIR    # to a scratch directory
 #
 # This panel was one of the last hand-made panels of Figure 3. It is a two-by-two design grid of livers with the
 # two read-outs beside it, and a schematic made of boxes, text, arrows and the paper's own liver icon is
@@ -38,7 +39,7 @@
 # moment the artwork under the link was deleted. Since commit 7a02b17 the script places both itself with
 # msp_picture_pt(), from the crops tracked in support/artwork/instruments/ (see FIG3I_PICTURES below). The
 # page is still transparent, but nothing of the panel depends on that any more, and the panel letter is
-# now the only manual part of Figure 4I.
+# now its only manual part.
 #
 # TWO DEPARTURES FROM THE ARTWORK, both deliberate and both reported:
 #   1. The livers are the artwork's own 17.68 pt again, centred in what is left of the cell below the
@@ -49,14 +50,14 @@
 # WIDER AND SHORTER, 29 December 2026. James: "4I: to avoid having too much white space either side, you
 # can make the panel wider, e.g. move the instrument cartoons to the right of the text or move the +/+ and
 # +/- to the left of the livers (making the boxes wider and shorter accordingly)". Both moves are made,
-# because the panel has to fill the column its row shares with 4J and one of them alone does not reach:
+# because the panel has to fill the column its row then shared with the protein panel and one of them alone does not reach:
 #   - the genotype label now sits BESIDE its liver instead of above it, so each cell is 39 x 16.5 pt
 #     rather than 27.109 x 23.923, and the grid is 79.1 pt wide and 34.1 pt tall instead of 55.3 x 48.9;
 #   - the two instrument pictures now sit in a column to the RIGHT of "lipidomics" and "proteomics"
 #     rather than above and below them, which is what takes 14 pt off the panel's height.
 # The page is 184 x 54 pt instead of 132 x 68, drawn at that size and never scaled: every type size,
 # rule weight, arrow and the liver icon itself are the ones measured off FCGL_Fig3.ai, and only the
-# arrangement has changed. The panel's ink now spans 178.6 pt, the width of 4D-4F's column above it.
+# arrangement has changed. The panel's ink now spans 178.6 pt, the width of the column above it at the time.
 
 setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",
   grep("^--file=", commandArgs(FALSE), value = TRUE)[1L]))))))
@@ -103,7 +104,7 @@ FIG3I_PICTURES <- local({
   size <- data.frame(file = c("fig3h_lipidomics.png", "fig3h_proteomics.png"),
     readout = c("lipidomics", "proteomics"), width = c(21.60, 11.31),
     height = c(15.72, FIG3I_D_INSTRUMENT_H), above = c(TRUE, FALSE), stringsAsFactors = FALSE)
-  stopifnot("A Figure 4I instrument picture is missing from support/artwork/instruments" =
+  stopifnot("A hetKO design instrument picture is missing from support/artwork/instruments" =
     all(file.exists(file.path("support/artwork/instruments", size$file))))
   size
 })
@@ -130,13 +131,13 @@ fig3h_cohort <- function(lipidomics = paste0("../misc/data/metabolomics/cyp2c38k
     by = "sample_id", suffixes = c("_lipid", "_protein"))
   n <- table(lip$class)
   stopifnot(
-    "Figure 4I is drawn for the four delivered Cyp2c38 groups" =
+    "The hetKO design is drawn for the four delivered Cyp2c38 groups" =
       !anyNA(lip$class) && !anyNA(pro$class) && all(n > 0L),
-    "Figure 4I's lipidomics and proteomics deliveries are the same 32 mice" =
+    "the Cyp2c38 hetKO design's lipidomics and proteomics deliveries are the same 32 mice" =
       nrow(lip) == 32L && nrow(pro) == 32L && nrow(paired) == 32L,
-    "Every Figure 4I mouse is in the same group in both deliveries" =
+    "Every hetKO design mouse is in the same group in both deliveries" =
       identical(as.character(paired$class_lipid), as.character(paired$class_protein)),
-    "Figure 4I's controls and heterozygotes are both present in both sexes" =
+    "the Cyp2c38 hetKO design's controls and heterozygotes are both present in both sexes" =
       all(table(lip$class) >= 5L))
   design <- data.frame(group = groups, sex = c("female", "female", "male", "male"),
     genotype = c("+/+", "+/-", "+/+", "+/-"), mice = as.integer(n[groups]),
@@ -212,27 +213,27 @@ fig3h_panel <- function(design) {
     # The label now stands beside the liver, so what has to be true is horizontal: it keeps 1.5 pt
     # clear of the cell rule on its left and 1.5 pt clear of the liver on its right, whatever the
     # genotype is written as.
-    "A Figure 4I genotype label does not fit beside its liver" =
+    "A hetKO design genotype label does not fit beside its liver" =
       all(FIG3I_LABEL_OFFSET - msp_width_pt(cell$genotype, FIG3I_CELL_PT) / 2 >= 1.5) &&
       all(FIG3I_LABEL_OFFSET + msp_width_pt(cell$genotype, FIG3I_CELL_PT) / 2 + 1.5 <=
         FIG3I_LIVER_OFFSET - FIG3I_LIVER_WIDTH / 2),
-    "Figure 4I's two columns overlap" =
+    "the Cyp2c38 hetKO design's two columns overlap" =
       FIG3I_COL_X[["female"]] + FIG3I_CELL[["width"]] < FIG3I_COL_X[["male"]] &&
       FIG3I_ROW_Y[["+/+"]] + FIG3I_CELL[["height"]] < FIG3I_ROW_Y[["+/-"]],
     # Mirrors Figure 1I: every line has to sit inside the cell it belongs to, with room for the cap
     # height above its baseline, so a cell that outgrew its box stops here.
-    "Figure 4I's text stays inside its own cell" =
+    "the Cyp2c38 hetKO design's text stays inside its own cell" =
       all(cell$genotype_baseline - cap(FIG3I_CELL_PT) > cell$top &
         cell$genotype_baseline < cell$top + FIG3I_CELL[["height"]]),
-    "A Figure 4I liver runs outside its own cell" =
+    "A hetKO design liver runs outside its own cell" =
       all(cell$liver_y - liver_height / 2 > cell$top) &&
       all(cell$liver_y + liver_height / 2 < cell$top + FIG3I_CELL[["height"]]) &&
       all(cell$liver_x + FIG3I_LIVER_WIDTH / 2 < cell$left + FIG3I_CELL[["width"]]),
     # Mirrors Figure 1I's second assertion: the read-out words are set alike, each the same distance
     # below its own arrow tip, so the looser one of the artwork cannot come back unnoticed.
-    "Figure 4I's read-out words are not set alike" =
+    "the Cyp2c38 hetKO design's read-out words are not set alike" =
       length(unique(round(label$baseline - label$yend, 4L))) == 1L,
-    "Figure 4I's drawing runs past its page" =
+    "the Cyp2c38 hetKO design's drawing runs past its page" =
       FIG3I_TITLE[["x"]] >= FIG3I_PAGE[1L] &&
       FIG3I_TITLE[["x"]] + title_width <= right &&
       max(FIG3I_LABEL_X + label$width) <= right &&
@@ -243,7 +244,7 @@ fig3h_panel <- function(design) {
       max(picture$y + picture$height) <= bottom,
     # The arrows have to start clear of the grid they come out of, which a shorter, wider grid is the
     # thing most likely to break.
-    "A Figure 4I arrow starts inside the design grid" =
+    "A hetKO design arrow starts inside the design grid" =
       min(FIG3I_ARROWS$x) > max(FIG3I_COL_X) + FIG3I_CELL[["width"]])
 
   layers <- c(
@@ -278,13 +279,13 @@ fig3h_panel <- function(design) {
 
 fig3h_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
-    stop("Usage: figure_4i_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
-  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure4"
+    stop("Usage: cyp2c38_hetko_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
+  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/_candidates"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   design <- fig3h_cohort()
   panel <- fig3h_panel(design)
-  manuscript_panel_graphics(panel$plot, file.path(output, "Figure4I"), panel$width, panel$height, panel$bg)
-  message(sprintf("Figure4I  %.2f x %.2f mm (%g x %g pt), top left %g, %g on the artboard",
+  manuscript_panel_graphics(panel$plot, file.path(output, "cyp2c38_hetko_design"), panel$width, panel$height, panel$bg)
+  message(sprintf("cyp2c38_hetko_design  %.2f x %.2f mm (%g x %g pt), top left %g, %g on the artboard",
     panel$width, panel$height, FIG3I_PAGE[3L], FIG3I_PAGE[4L], FIG3I_PAGE[1L], FIG3I_PAGE[2L]))
   print(design)
   invisible(panel)

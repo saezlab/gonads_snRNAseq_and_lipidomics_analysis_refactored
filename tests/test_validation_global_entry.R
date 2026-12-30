@@ -4,7 +4,7 @@ source("scripts/workflows/07_validation_experiments.R")
 zonation_validation_run(c("--global-only","--validate-only"))
 stopifnot(isTRUE(zonation_validation_run(c("--fig3fg-only","--validate-only"))))
 stopifnot(!any(grepl('"results/zonation/',validation_global_runtime(tempfile("validation_global_test_")),fixed=TRUE)))
-# The matched-lipid ULM recomputed from the saved t table and network must equal the saved Figure 4F-G scores.
+# The matched-lipid ULM recomputed from the saved t table and network must equal the saved scores of Figures 4F and S9C.
 local({
   source("scripts/core/validation_fig3fg.R",local=TRUE)
   dir<-"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation"
@@ -60,6 +60,6 @@ if(length(args)){
     isTRUE(all.equal(x,y[match(paste(x$gene,x$lipid_class),paste(y$gene,y$lipid_class)),],check.attributes=FALSE,tolerance=1e-12)))
   err<-tryCatch(zonation_validation_run(c("--global-only",paste0("--output=",output))),error=identity)
   stopifnot(inherits(err,"error"),grepl("fresh --output",conditionMessage(err),fixed=TRUE))
-  cat("Verified the original KD/global outputs and the matched-only Figure 4F–G fits and exports.\n")
+  cat("Verified the original KD/global outputs and the matched-only fits of Figures 4F and S9C and exports.\n")
 }
 cat("WF07 independent entry checks passed.\n")

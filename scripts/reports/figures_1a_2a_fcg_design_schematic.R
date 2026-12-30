@@ -48,7 +48,7 @@
 #
 # The render is cropped to the cloud's own extent, so no empty margin is drawn, and the raster keeps
 # the cloud's aspect and is centred in the box the discs occupied. Its rows are NOT reversed: see
-# msp_picture_pt() in saved_panels_networks.R, where reversing them shipped Figure 4I's cartoons
+# msp_picture_pt() in saved_panels_networks.R, where reversing them shipped the Cyp2c38 hetKO design's cartoons
 # upside down. annotation_raster() resolves ymin and ymax through scale_y_reverse() itself. Checked
 # numerically rather than by eye, which is what missed it the first time: the drawn thumbnail matches
 # the embedding and not its mirror or its rotation, and fcg_thumbnail() additionally requires each
@@ -282,7 +282,7 @@ fcg_umap_raster <- function(thumbnail, pale = FALSE, pixels = FCG_UMAP_PIXELS) {
 # The raster, fitted into the box the artwork gives the thumbnail and centred in it, keeping the
 # cloud's own aspect. The rows are NOT reversed: annotation_raster() resolves ymin and ymax through
 # scale_y_reverse() and lays the raster's first row along the top of the rectangle either way, so
-# reversing them would turn the embedding upside down, as it did to Figure 4I's cartoons.
+# reversing them would turn the embedding upside down, as it did to the Cyp2c38 hetKO design's cartoons.
 fcg_umap <- function(raster, centre_x, centre_y, width, height) {
   scale <- min(width / ncol(raster), height / nrow(raster))
   drawn <- c(ncol(raster), nrow(raster)) * scale

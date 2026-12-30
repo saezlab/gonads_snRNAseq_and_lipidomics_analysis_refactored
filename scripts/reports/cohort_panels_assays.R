@@ -4,6 +4,7 @@ source("scripts/reports/cohort_panels_assay_transcripts.R", local = TRUE)
 source("scripts/reports/cohort_panels_assay_responses.R", local = TRUE)
 source("scripts/core/lipid_intake_wf49.R", local = TRUE)
 source("scripts/reports/cohort_panels_lipid_loading.R", local = TRUE)
+source("scripts/reports/cohort_panels_flat_box.R", local = TRUE)
 
 assays_cohort_panels <- function(input, panels, overrides = character()) {
   bulk <- file.path(input, "bulk_rnaseq")
@@ -17,14 +18,14 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     "fcg-lipids" = analysis_current("01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"),
     fcg = "data/RNA/fcg_pseudobulks.rds", gdx = "data/RNA/gdx_pseudobulks.rds",
     markers = "data/RNA/zonation/current/Zonation_Genes.csv",
-    # Figure 4F reads tracked files only. The sample sheet stands for them in the input ledger:
+    # Figure 4I reads tracked files only. The sample sheet stands for them in the input ledger:
     # it is what says which well had which treatment, and the panel is wrong if it changes. The
     # saved uptake table and the saved FCG chain axis the panel also reads are named in its
     # manuscript-index entry.
     "lipid-treatment-samples" = "../misc/data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv")
   paths[names(overrides)] <- unname(overrides)
-  required <- list("4E" = "april", "4F" = "lipid-treatment-samples",
-    "cyp2d9_knockdown_efficiency" = "april", "4J" = "ko-proteome", "6E" = "april",
+  required <- list("4D" = "april", "4I" = "lipid-treatment-samples",
+    "cyp2d9_knockdown_efficiency" = "april", "4E" = "ko-proteome", "6E" = "april",
     S1G = c("sorted-lipids", "fcg-lipids"), S4C = "fcg", S4D = c("fcg", "gdx"),
     S9B = "april", prespecified_knockdown_efficiency = "csb336", S10C = "csb336", S10A = c("april", "csb336"),
     S11A = "csb335", S11E = "csb335", S17C = c("april", "markers"))
@@ -68,19 +69,9 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
       TableS21_csb335_lipid_treatments_limma = section_for("TableS21")), title = "Manuscript panels from local assays")
   if ("april" %in% names(paths)) {
     counts <- assay_april_counts(paths[["april"]])
-    # Figure 4E is the Cyp2c38 knockdown alone. The Cyp2d9 knockdown is in Figure S10B and Table S19,
+    # Figure 4D is the Cyp2c38 knockdown alone. The Cyp2d9 knockdown is in Figure S10B and Table S19,
     # and is drawn by itself as cyp2d9_knockdown_efficiency.
-    # HEIGHT, 28 December 2026. James: "4E-F: please make the plots a bit shorter so that their
-    # bottom can be aligned with the bottom of G-H". 4E comes down from a 42 mm (119 pt) page to
-    # 117 pt, which is as far as the PAIR can go: 4F beside it has a measured floor of 111 pt (its
-    # rotated two-line y-axis title is clipped by the page below that, see
-    # cohort_panels_lipid_loading.R), and E and F are levelled on their x-axis rules, which holds
-    # only while E stays 6 pt taller than F - their top and bottom margins differ by that much.
-    # Shortening the pair is therefore not what brings the row's feet together; 4G and 4H are
-    # dropped onto E and F's x-axis rule instead. The default single-gene page is unchanged and is
-    # still what cyp2d9_knockdown_efficiency draws on.
-    if ("4E" %in% panels) result$panels[["4E"]] <- assay_april_efficiency(counts, "Cyp2c38",
-      height_mm = msp_page_mm(117))
+    if ("4D" %in% panels) result$panels[["4D"]] <- assay_knockdown_flat(assay_april_efficiency(counts, "Cyp2c38"))
     if ("cyp2d9_knockdown_efficiency" %in% panels) result$panels[["cyp2d9_knockdown_efficiency"]] <- assay_april_efficiency(counts, "Cyp2d9")
     if ("6E" %in% panels) result$panels[["6E"]] <- assay_april_efficiency(counts, "Mtmr11",
       width_mm = msp_page_mm(ASSAY_FIG6E_WIDTH_PT), height_mm = msp_page_mm(ASSAY_FIG6E_HEIGHT_PT))
@@ -92,8 +83,8 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
   # The loading of the applied ceramides reads tracked files only -- the Workflow 49 intake, the
   # sample sheet, the saved uptake table and the saved FCG chain axis -- so it needs no delivery
   # path and sits outside the April block.
-  if ("4F" %in% panels) result$panels[["4F"]] <- assay_applied_loading_panel()
-  if ("4J" %in% panels) result$panels[["4J"]] <- assay_ko_proteomics_panel(paths[["ko-proteome"]])
+  if ("4I" %in% panels) result$panels[["4I"]] <- assay_applied_loading_panel()
+  if ("4E" %in% panels) result$panels[["4E"]] <- assay_protein_flat(assay_ko_proteomics_panel(paths[["ko-proteome"]]))
   if ("S1G" %in% panels) {
     result$panels[["S1G"]] <- assay_sorted_lipid_panel(paths[["sorted-lipids"]], paths[["fcg-lipids"]])
     # Table S3c is the full sorted-hepatocyte fit behind this panel, matched feature by feature to

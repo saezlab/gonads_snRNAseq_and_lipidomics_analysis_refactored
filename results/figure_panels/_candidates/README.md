@@ -30,7 +30,9 @@ are current: their producers still draw them, from the same data as the figures.
 | `xenium_panel_gene_selection.pdf` | The genes of the Xenium panel among the hepatocyte sex effects. The values are in Table S6. | `scripts/reports/render_saved_manuscript_panels.R` |
 | `human_direction_agreement.pdf` | Share of mouse sex-biased genes with the same direction in human hepatocytes. Figure 2I gives the same shares and p value. | Workflow 19, `--cohort=human` |
 | `pnpla3_hetko_design.pdf` | Design of the *Pnpla3* hetKO lipidomics shown in Figure S5G. | `scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R` |
-| `lipid_treatment_design.pdf` | Design of the lipid treatment of primary hepatocytes shown in Figures 4F and S11A, S11B and S11D. | `scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R` |
+| `hepatocyte_perturbation_design.pdf` | Design of the siRNA transfection and the lipid treatment of primary hepatocytes. Figure 3D shows the first and Figure 4H the second. | `scripts/reports/hepatocyte_perturbation_design_schematic.R` |
+| `cyp2c38_hetko_design.pdf` | Design of the *Cyp2c38* hetKO cohort shown in Figures 4E and 4G. | `scripts/reports/cyp2c38_hetko_design_schematic.R` |
+| `lipid_treatment_design.pdf` | Design of the lipid treatment of primary hepatocytes shown in Figures 4I to 4K and S11A, S11B and S11D. | `scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R` |
 | `cers6_elovl1_sex_bias.pdf` | Sex bias of *Cers6* and *Elovl1* in hepatocytes. Both genes are named in Figure S7A. | `scripts/reports/pnpla3_candidate_panels.R` |
 | `c22_lipidome_response_by_class.pdf` | Response of each lipid class to C22:0 ceramide. The values per lipid are in Table S31. | `scripts/reports/c22_ceramide_chain_specificity.R` |
 | `enzyme_knockdown_class_survey.pdf` | Response of eighteen lipid classes to each enzyme knockdown. The values are in Table S15. | `scripts/reports/enzyme_knockdown_class_survey.R` |

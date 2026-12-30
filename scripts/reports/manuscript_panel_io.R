@@ -2,7 +2,7 @@
 manuscript_panel_font <- "Arial"
 
 # Files of a manuscript panel are named by its label; a panel that is in no figure keeps its descriptive name.
-manuscript_panel_stem <- function(panel) ifelse(grepl("^S?[0-9]+[A-Z]$", panel), paste0("Figure", panel), panel)
+manuscript_panel_stem <- function(panel) ifelse(grepl("^S?[0-9]+[A-Z](_[a-z]+)?$", panel), paste0("Figure", panel), panel)
 
 manuscript_panel_pdf <- function(filename, width, height, bg) {
   if (capabilities("aqua")) {

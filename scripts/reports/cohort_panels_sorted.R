@@ -260,7 +260,7 @@ fig5j_zonation_check <- function(stats, published = SORTED_MALDI_PUBLISHED_SPECI
   invisible(NULL)
 }
 
-# Drawn in Figure 4J's style: filled boxes with every sample as a point, each lipid scaled to its own maximum on an
+# Drawn in Figure 6E's style: filled boxes with every sample as a point, each lipid scaled to its own maximum on an
 # axis that starts at zero, the zone under each box and the sex under each pair. The scaling is for display only.
 fig5j_zonation_panel <- function(path) {
   found <- fig5j_zonation_values(path)

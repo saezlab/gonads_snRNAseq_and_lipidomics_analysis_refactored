@@ -105,7 +105,7 @@ cf453_p_text <- function(p) {
   formatC(p, digits = 2, format = "g")
 }
 
-# One phenotype per panel in the Figure 4E/4I box format: Female and Male facets, SD versus WD boxes filled with the sex
+# One phenotype per panel in the upright box format of Figure 6E: Female and Male facets, SD versus WD boxes filled with the sex
 # colour, black points (filled on SD, open on WD) and the within-sex Wilcoxon WD-versus-SD p. The diet x sex interaction p
 # of lm(y ~ diet * sex) is in the *_stats.csv source table of each panel, as p_diet_sex_interaction. page is in points.
 # 7B and 7C, two of the five panels of a row. 102 rather than 107 pt wide: 7A and 7D are drawn in absolute page

@@ -1357,7 +1357,7 @@
      "availability_note": "Public tracked/nonignored files with the required software environment."
     },
     {
-     "name": "Saved siRNA t-statistics for Figure 4F–G",
+     "name": "Saved siRNA t-statistics for Figures 4F and S9C",
      "paths": [
       "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
      ],
@@ -1484,12 +1484,12 @@
      "mode": "--global-only explicit fresh output"
     },
     {
-     "name": "Matched-lipid Figure 4F–G",
+     "name": "Matched-lipid Figures 4F and S9C",
      "paths": [
       "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/",
       "results/runs/fig3fg_matched/cyp2d9_validation_scatter.pdf",
       "results/runs/fig3fg_matched/cyp2c38_validation_scatter.pdf",
-      "results/runs/fig3fg_matched/Fig4G-G_matched.pdf",
+      "results/runs/fig3fg_matched/Fig4F-G_matched.pdf",
       "results/runs/fig3fg_matched/Fig3FG_matched_lipids.csv",
       "results/runs/fig3fg_matched/Fig3FG_matched_ULM.csv"
      ],
@@ -1562,7 +1562,7 @@
     },
     {
      "command": "Rscript scripts/workflows/07_validation_experiments.R --fig3fg-only --output=results/runs/fig3fg_matched",
-     "effect": "Render Figure 4F–G and export the matched points and scores using the saved knockdown and global network tables."
+     "effect": "Render Figures 4F and S9C and export the matched points and scores using the saved knockdown and global network tables."
     },
     {
      "command": "Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --validate-only",
@@ -1602,6 +1602,7 @@
     "scripts/core/lipid_classes.R",
     "scripts/core/validation_lipid_treatment.R",
     "scripts/reports/c22_ceramide_chain_specificity.R",
+    "scripts/reports/c22_sex_biased_gene_response.R",
     "scripts/reports/invitro_cell_health.R",
     "scripts/core/engines/07_validation_experiments_legacy.R"
    ]
@@ -2105,7 +2106,7 @@
     "No report-only mode; PDF builder separate.",
     "Phase 4 pairing: 1999 within-sex and 1999 within-sex-and-genotype CYP2C38 permutations, seed 20261209; --pairing-permutations (else --permutations) and --pairing-seed override.",
     "The proteomics and the lipidomics name each sample by its mouse; cyp2c38ko_liver_samples.csv holds sex and genotype.",
-    "Phase 4 also reports CYP2C38 by group with four cross-sex comparisons (Welch and Wilcoxon) and an arachidonate-pathway panel of 37 proteins; these test the saturation premise of the Figure 4H-K text and are exploratory.",
+    "Phase 4 also reports CYP2C38 by group with four cross-sex comparisons (Welch and Wilcoxon) and an arachidonate-pathway panel of 37 proteins; these test the saturation premise of the text on Figures 4E and 4G and are exploratory.",
     "limma prints 'Partial NA coefficients for 27 probes' in the arachidonate panel: proteins detected in only one sex, such as the male-specific Cyp4a12 proteins, are left as NA instead of imputed."
    ],
    "evidence": [
@@ -3274,7 +3275,7 @@
      ],
      "producer": "07",
      "mode": "sorted 6I",
-     "role": "The FCG curve of Figures 4H and S7C, with which the curve of each sorted zone is compared."
+     "role": "The FCG curve of Figures 4J and S7C, with which the curve of each sorted zone is compared."
     },
     {
      "name": "Executed TFN29 fit and sorting benchmarks",
@@ -3443,7 +3444,7 @@
      "mode": "human"
     },
     {
-     "name": "4E, 4F, 4J, 6E, S1G, S4C, S4D, S9B, S11A, S10A, S10C, S17C and Tables S8, S20 and S21",
+     "name": "4D, 4E, 4I, 6E, S1G, S4C, S4D, S9B, S11A, S10A, S10C, S17C and Tables S8, S20 and S21",
      "paths": [
       "<cohort-output>/section/panels/",
       "<cohort-output>/section/source_data/",
@@ -3633,6 +3634,8 @@
     "scripts/reports/cohort_panels_human.R",
     "scripts/reports/cohort_panels_assays.R",
     "scripts/reports/cohort_panels_assay_reference.R",
+    "scripts/reports/cohort_panels_flat_box.R",
+    "scripts/reports/figure_4h_lipid_treatment_schematic.R",
     "scripts/reports/cohort_panels_assay_responses.R",
     "scripts/reports/cohort_panels_assay_transcripts.R",
     "scripts/reports/cohort_panels_binding.R",
@@ -5683,7 +5686,7 @@
      ],
      "producer": "07",
      "mode": "plot-only",
-     "role": "Figure 4F–G and 6F"
+     "role": "Figures 4F, S9C and 6F"
     },
     {
      "name": "Independent in-vivo CYP2C38 validation",
@@ -5693,7 +5696,7 @@
      ],
      "producer": "11",
      "mode": "plot-only",
-     "role": "Figure 4J–K sex-matched full-universe estimates"
+     "role": "Figure 4G sex-matched full-universe estimates"
     },
     {
      "name": "Retained Xenium workbooks",
@@ -5917,7 +5920,7 @@
      ],
      "producer": "curated",
      "mode": "plot-only",
-     "role": "The schematic's drawn elements, shared with the Figure 4D schematic",
+     "role": "The schematic's drawn elements, shared with the hepatocyte perturbation schematic",
      "availability_note": "Shipped in Git."
     }
    ],
@@ -5940,11 +5943,11 @@
     }
    ],
    "notes": [
-    "The pictograms and the siRNA duplex icon are taken from the Figure 4D schematic, so the two design panels keep one drawing idiom."
+    "The pictograms and the siRNA duplex icon are taken from the hepatocyte perturbation schematic, so the two design panels keep one drawing idiom."
    ],
    "evidence": [
     "scripts/reports/enzyme_knockdown_design_schematic.R",
-    "scripts/reports/figure_4d_design_schematic.R",
+    "scripts/reports/hepatocyte_perturbation_design_schematic.R",
     "scripts/reports/saved_panels_networks.R"
    ]
   },
@@ -7366,7 +7369,7 @@
    ],
    "notes": [
     "The round-2 experiment follows up BOTH networks and docs/workflow_plans/07_validation_experiments.md records the split: \"Global candidates are Cyp2d9/Cyp2b9/Cyp2c38; zonal adaptive candidates are Sult3a1/Mtmr11 when available.\" The 5 x 5 design matrix therefore has a complete diagonal. Cyp2b9 also falls inside the 173 zonal genes; that arm is reported as off-design and kept out of the BH family so it cannot move the other genes' q values.",
-    "decoupleR's ULM fits the readout on the weight vector across every feature of the matrix, with weight 0 outside the set; restricting the fit to the matched lipids instead gives a different number (Mtmr11 set, Cyp2d9 knockdown: -7.52 against -8.08). The matched-lipid variant is what Figures 4F-G report (Cyp2c38 -3.39, Cyp2d9 +0.72); the whole-matrix variant is what the saved validation score tables carry (-3.13, +0.51). Both are correct for what they are; do not mix them. All six values moved with the 22 December deduplication; before it they were -7.66 against -8.31, -4.27 and -0.366, -4.00 and -0.46, and the Cyp2d9 pair also changed sign.",
+    "decoupleR's ULM fits the readout on the weight vector across every feature of the matrix, with weight 0 outside the set; restricting the fit to the matched lipids instead gives a different number (Mtmr11 set, Cyp2d9 knockdown: -7.52 against -8.08). The matched-lipid variant is what Figures 4F and S9C report (Cyp2c38 -3.39, Cyp2d9 +0.72); the whole-matrix variant is what the saved validation score tables carry (-3.13, +0.51). Both are correct for what they are; do not mix them. All six values moved with the 22 December deduplication; before it they were -7.66 against -8.31, -4.27 and -0.366, -4.00 and -0.46, and the Cyp2d9 pair also changed sign.",
     "Each permutation draw applies one lipid relabelling to all five knockdowns at once, so the between-knockdown correlation - the shared transfection response - is preserved. This workflow therefore tests gene-lipid pairing, not independence of the arms.",
     "Only Cyp2c38 is the most negative cell in both its row and its column of the design matrix. Cyp2d9 wins its column but not its row: its own knockdown hits the Mtmr11 Figure 5 set harder (-7.52) than the Mtmr11 knockdown does (-6.65). Mtmr11 wins its row but not its column. Cyp2b9 wins its column but not its row, Sult3a1 neither, and Sult3a1 scores positively on its own set.",
     "The direction of the decision rule (one-sided negative) follows the paper's own validation claim, not the permutation null. Sult3a1 and the off-design Cyp2b9 zonal arm score positively and are failures under that rule, not nulls; their two-sided p values are 0.061 and 0.089.",
@@ -7487,7 +7490,7 @@
      ],
      "producer": "07",
      "mode": "all",
-     "role": "554 lipids x 5 round-2 knockdowns; the readout Workflow 35 and Figures 4G/6F use.",
+     "role": "554 lipids x 5 round-2 knockdowns; the readout Workflow 35 and Figures 4F/6F use.",
      "availability_note": "Tracked."
     },
     {
@@ -7761,7 +7764,7 @@
      ],
      "producer": "07",
      "mode": "all",
-     "role": "554 lipids x 5 round-2 knockdowns, and the two tracked matched-lipid scores of Figures 4G and 6F that the reproduction check must return.",
+     "role": "554 lipids x 5 round-2 knockdowns, and the two tracked matched-lipid scores of Figures 4F and 6F that the reproduction check must return.",
      "availability_note": "Tracked."
     },
     {
@@ -7879,7 +7882,7 @@
     }
    ],
    "calls": [],
-   "validation": "Before any result is reported, the workflow recomputes the two tracked matched-lipid panel scores of Figures 4G and 6F and the five tracked whole-matrix design scores of Workflow 35 from the same inputs; a difference above 1e-8 stops the run. The verified run reproduced all seven to 5.3e-15. The matched-lipid fit is not reimplemented here: it calls fig3fg_matched_ulm, the function the panels themselves use.",
+   "validation": "Before any result is reported, the workflow recomputes the two tracked matched-lipid panel scores of Figures 4F and 6F and the five tracked whole-matrix design scores of Workflow 35 from the same inputs; a difference above 1e-8 stops the run. The verified run reproduced all seven to 5.3e-15. The matched-lipid fit is not reimplemented here: it calls fig3fg_matched_ulm, the function the panels themselves use.",
    "overwrite": "Writes only under --output; existing files in that directory are replaced.",
    "commands": [
     {
@@ -7911,7 +7914,7 @@
     "scripts/workflows/39_within_sex_gene_lipid_correlations.R"
    ],
    "plan": "docs/workflow_plans/39_within_sex_gene_lipid_correlations.md",
-   "purpose": "Recompute all 540,796 Figure 3 gene-lipid edges within each gonadal sex and as a partial correlation adjusting for gonadal sex, split each edge's covariance into between-sex and within-sex parts, and rescore the Figure 4G and 6F validations against each version of the network. Answers whether the published coefficients describe coupling within an animal or shared sex bias.",
+   "purpose": "Recompute all 540,796 Figure 3 gene-lipid edges within each gonadal sex and as a partial correlation adjusting for gonadal sex, split each edge's covariance into between-sex and within-sex parts, and rescore the Figure 4F and 6F validations against each version of the network. Answers whether the published coefficients describe coupling within an animal or shared sex bias.",
    "status": "Executable; verified run 22 December 2026 on the deduplicated panel (results/revision_controls/task05_within_sex_correlations). Reproduces all 540,796 published coefficients to 1.1e-13. The result is a negative.",
    "inputs": [
     {
@@ -7967,7 +7970,7 @@
      "availability_note": "Tracked."
     },
     {
-     "name": "Tracked Figure 4G / 4G matched-lipid ULM",
+     "name": "Tracked Figure 4F / 6F matched-lipid ULM",
      "paths": [
       "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
      ],

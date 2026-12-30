@@ -20,7 +20,7 @@ time, and nothing is traced or typed in by eye.
     measured from the artwork, which is NOT the supplementary convention (there the letter sits
     at the panel's left edge with its baseline 1 mm below the panel top; the artwork's letters run from
     28.8 pt left of that to 31.8 pt right of it, and from 37.7 pt above it to 24.5 pt below);
-  * five panels — 2G, 3D, 4E, 4F and 6D — are still drawn by hand in the artwork and are not yet
+  * some panels, 2G, 3D and 6D among them, were still drawn by hand in the artwork and are not
     links. Their scripts draw them on the exact artboard region they occupy, so this assembly
     places the repository's version of each and the page is complete without them being relinked;
   * every panel is placed at 100%, because type must print at more than 7 pt with sufficient

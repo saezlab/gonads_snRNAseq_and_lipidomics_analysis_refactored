@@ -63,7 +63,7 @@
 #
 # 5. DECISION RULE, FIXED NOW. The direction is one-sided NEGATIVE: the paper's
 #    validation claim is that a knockdown reverses its gene's in vivo lipid
-#    associations (Figure 4F/4G Cyp2d9 -0.37 and Cyp2c38 -4.27, Figure 6F
+#    associations (Figure S9C Cyp2d9 -0.37 and Figure 4F Cyp2c38 -4.27, Figure 6F
 #    Mtmr11 -6.79 are all stated as negative scores). A gene-lipid link counts
 #    as gene-specific if its own-gene residual has one-sided permutation
 #    p < 0.05 after Benjamini-Hochberg across the FIVE DESIGN ARMS. The

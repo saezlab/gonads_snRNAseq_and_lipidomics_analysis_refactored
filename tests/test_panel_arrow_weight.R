@@ -79,7 +79,7 @@ stopifnot("No R scripts were found to check" = length(sources) > 50L)
 
 # Every top-level `NAME <- value` in the repository whose value is a number or another such name.
 # One table for all the scripts, because a schematic may deliberately read a sibling's constant
-# (Figure 3D takes Figure 4D's shaft and head at load time, so the two cannot drift apart).
+# (Figure 3D takes the hepatocyte perturbation design's shaft and head at load time, so the two cannot drift apart).
 constants <- new.env(parent = emptyenv())
 for (path in sources) {
   for (expression in as.list(parse(path, keep.source = FALSE))) {
@@ -178,7 +178,7 @@ stopifnot("The arrow-weight migration list has grown; it is empty and may only s
 
 # The two schematics swept on 27 December 2026, named so that a revert is caught by name and not
 # only by the sweep above: the spatial sorting schematic's own constant (it was Figure 6I until
-# 28 December 2026 and is now unplaced, bound for Figure 5E), and Figure 4D's pair, which 3D reads.
+# 28 December 2026 and is now unplaced, bound for Figure 5E), and the hepatocyte perturbation design's pair, which 3D reads.
 source("scripts/reports/manuscript_panel_io.R")
 stopifnot("msp_page_arrow()'s default shaft is no longer the paper's one connector weight" =
     formals(msp_page_arrow)$line == ARROW_PT,
@@ -186,12 +186,12 @@ stopifnot("msp_page_arrow()'s default shaft is no longer the paper's one connect
     formals(msp_page_arrow)$head == 2.76 && formals(msp_page_arrow)$half == 1.6,
   "The spatial sorting schematic no longer draws its arrows at the paper's one connector weight" =
     resolve("SSD_ARROW_PT") == ARROW_PT,
-  "Figures 3D and 4D no longer draw their arrows at the paper's one connector weight" =
+  "Figures 3D and 4H no longer draw their arrows at the paper's one connector weight" =
     resolve("FIG3D_ARROW_PT") == ARROW_PT && resolve("EKDS_ARROW_PT") == ARROW_PT,
   # The four schematics swept on 28 December 2026, which emptied the migration list.
   "Figure 1I no longer draws its arrows at the paper's one connector weight" =
     resolve("FIG1I_ARROW_PT") == ARROW_PT,
-  "Figure 4I no longer draws its arrows at the paper's one connector weight" =
+  "The Cyp2c38 hetKO design no longer draws its arrows at the paper's one connector weight" =
     resolve("FIG3I_ARROW_PT") == ARROW_PT,
   "Figure S10's schematics no longer draw their arrows at the paper's one connector weight" =
     resolve("S10_ARROW_PT") == ARROW_PT,
@@ -199,7 +199,7 @@ stopifnot("msp_page_arrow()'s default shaft is no longer the paper's one connect
   "Figure S10's boxes have been swept with its arrows" = resolve("S10_BOX_PT") == .3,
   # An equilateral side of 3.2 pt is msp_page_arrow()'s head to within 0.01 pt: depth 2.771 against
   # 2.76, half-width exactly 1.6. The two schematics draw their heads from a side, not from a depth.
-  "Figures 3D and 4D no longer draw msp_page_arrow()'s head" =
+  "Figures 3D and 4H no longer draw msp_page_arrow()'s head" =
     abs(resolve("FIG3D_HEAD_PT") * sqrt(3) / 2 - 2.76) < .02 &&
     abs(resolve("FIG3D_HEAD_PT") / 2 - 1.6) < 1e-9)
 

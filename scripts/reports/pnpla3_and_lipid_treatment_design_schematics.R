@@ -1,5 +1,5 @@
 # pnpla3_hetko_design and lipid_treatment_design: two design schematics, drawn from the repository.
-# Neither is in a figure; the drawing helpers are shared with Figures 4I and 5F.
+# Neither is in a figure; the drawing helpers are shared with cyp2c38_hetko_design_schematic.R and Figure 5F.
 #
 #   Rscript scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R                 # to results/figure_panels/_candidates/
 #   Rscript scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R --output=DIR    # to a scratch directory
@@ -22,14 +22,14 @@
 # TWO THINGS THIS SCRIPT DELIBERATELY DOES NOT DRAW
 #
 # 1. No construct diagram in pnpla3_hetko_design: no exons, no loxP sites, no cut sites, no allele name - groups and
-#    read-out only, which is what the Figure 4H pattern shows. The mice are heterozygous knockouts
+#    read-out only, which is what the Cyp2c38 hetKO design shows. The mice are heterozygous knockouts
 #    against controls, of the allele B6N.129S6-Pnpla3tm1Eek/J, JAX 020621.
-#    The delivery itself writes only Ctrl and KO; the panel prints that KO as hetKO, the word Figure 4H
+#    The delivery itself writes only Ctrl and KO; the panel prints that KO as hetKO, the word that design
 #    uses for the Cyp2c38 mice. samples.csv keeps the facility's own labels
 #    (../misc/data/metabolomics/pnpla3ko_liver_20250424/README.md).
 #
 # 2. No male hetKO cell in pnpla3_hetko_design. The cohort is Female-Ctrl 7, Female-KO 9, Male-Ctrl 5 and nothing
-#    else; a 2 x 2 grid copied from Figure 4H would invent a group that does not exist. The fourth cell
+#    else; a 2 x 2 grid copied from it would invent a group that does not exist. The fourth cell
 #    is therefore drawn as an empty dashed box reading "none", and the panel says in words what follows
 #    from it: the genotype contrast is within females and the sex contrast is within controls. That is
 #    the README's own sentence, and the reason the two contrasts are fitted in one model.

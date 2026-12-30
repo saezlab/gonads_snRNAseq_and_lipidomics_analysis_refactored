@@ -30,7 +30,7 @@ wp1_pairing_key <- function(paths = wp1_pairing_paths()) {
 #' razor_peptides >= 2; quantified in >= 75% of replicates of at least one
 #' facility condition; log2 with zeros as missing; limma::normalizeQuantiles on
 #' the retained proteins. This reproduces the facility's 8,349 normalised
-#' proteins, so CYP2C38 per mouse equals the values plotted in Figure 4I.
+#' proteins, so CYP2C38 per mouse equals the values plotted in Figure 4E.
 wp1_pairing_protein <- function(paths = wp1_pairing_paths(), key = wp1_pairing_key(paths)) {
   m <- utils::read.csv(paths$matrix, check.names = FALSE, stringsAsFactors = FALSE)
   columns <- grep("^Cyp-", names(m), value = TRUE)
@@ -79,7 +79,7 @@ wp1_pairing_join <- function(meta, protein) {
 
 #' CYP2C38 protein by group, and the cross-sex comparisons.
 #'
-#' The manuscript's reading of Figure 4H-K is that a female liver keeps enough
+#' The manuscript's reading of Figures 4E and 4G is that a female liver keeps enough
 #' CYP2C38 after losing one allele to stay above the level a normal male liver
 #' carries, so the lipid phenotype appears only in males. That premise is a
 #' statement about protein amount, and the pairing lets it be measured. The
@@ -293,7 +293,7 @@ wp1_pairing_plot <- function(file, d, scores, palette) {
 #' CYP2C38 protein per mouse, by group, against the wild-type male range.
 #'
 #' The shaded band is the range measured in wild-type males. The saturation
-#' reading of Figure 4H-K predicts that female hetKO mice sit above it.
+#' reading of Figures 4E and 4G predicts that female hetKO mice sit above it.
 wp1_pairing_levels_plot <- function(file, d, palette) {
   groups <- wp1_group_levels()
   grDevices::cairo_pdf(file, width = 4.6, height = 3.8, family = "Arial")
@@ -362,7 +362,7 @@ wp1_pairing_readme <- function(out, d, protein, ulm, concordance, score_cor, dis
     "",
     "## What this does",
     "",
-    sprintf("Each of the %d mice has a P4562 liver proteome and a KO lipidome. Both name a sample by its mouse. CYP2C38 protein uses the facility's filter and quantile normalisation (%d of %d proteins retained), which reproduces the Figure 4I values. CYP2C38 was not detected in %d male hetKO mice (%s).",
+    sprintf("Each of the %d mice has a P4562 liver proteome and a KO lipidome. Both name a sample by its mouse. CYP2C38 protein uses the facility's filter and quantile normalisation (%d of %d proteins retained), which reproduces the Figure 4E values. CYP2C38 was not detected in %d male hetKO mice (%s).",
             nrow(d), protein$n_retained, protein$n_supplied, sum(!d$CYP2C38_measured), undetected),
     "",
     "Within each sex, every one of the 1,055 primary KO lipids is regressed on the mouse's own log2 CYP2C38. The weighting and moderation are as in the Workflow 11 KO model. Slopes are log2 lipid change per log2 unit (two-fold) of CYP2C38. The slope t-values are then scored against the FCG Cyp2c38-lipid correlations (ULM, same networks as `ulm_followup/`).",
@@ -371,7 +371,7 @@ wp1_pairing_readme <- function(out, d, protein, ulm, concordance, score_cor, dis
     "",
     "## How much CYP2C38 each group carries",
     "",
-    "The manuscript reads Figure 4H-K as saturation: a female liver that loses one allele still holds more CYP2C38 than a normal male liver, so only males cross into a lipid phenotype. That premise is about protein amount, and the pairing measures it. Undetected values are left out here, so the male hetKO mean is an upper bound.",
+    "The manuscript reads Figures 4E and 4G as saturation: a female liver that loses one allele still holds more CYP2C38 than a normal male liver, so only males cross into a lipid phenotype. That premise is about protein amount, and the pairing measures it. Undetected values are left out here, so the male hetKO mean is an upper bound.",
     "",
     "| group | mice | detected | mean log2 | sd | range |",
     "|---|---:|---:|---:|---:|---|",

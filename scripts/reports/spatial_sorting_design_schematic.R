@@ -64,15 +64,15 @@
 #
 #   THE ISOLATION STAGE IS THREE HEPATOCYTES AND NO WORDS. The perfusion unit and the two lines
 #   "Hepatocyte / isolation" beside it are gone, replaced by the cluster of three cartoon hepatocytes
-#   Figure 4D draws, at 4D's own sizes and relative offsets (FIG3D_PICTURES: 12.035 x 11.796 pt each,
+#   the hepatocyte perturbation design draws, at that design's own sizes and relative offsets (FIG3D_PICTURES: 12.035 x 11.796 pt each,
 #   offset 0 / 7.476 / 13.196 pt across and 0.326 / 5.895 / 0 pt down). The cluster is the artwork's
-#   red raster, as 4D places it, because at this stage nothing has been sorted and no zone is being
+#   red raster, as that design places it, because at this stage nothing has been sorted and no zone is being
 #   claimed. It is centred on the column's axis now that no text stands beside it, and it occupies
 #   almost exactly the band the perfusion unit did (25.23 x 17.69 pt against 23.03 x 17.71), so the
 #   arrows above and below it did not have to move again.
 #   THE PANEL NO LONGER SAYS "Hepatocyte isolation" ANYWHERE. Two of the five strings went with this
 #   change and three are left. **Figure 6's legend has to name the isolation step instead.**
-#   fig3d_perfusion.png is NOT orphaned and is not removed: Figure 4D still places it.
+#   fig3d_perfusion.png is NOT orphaned and is not removed: The hepatocyte perturbation design still places it.
 #
 # The sort is NOT symmetric, and the drawing must not suggest that it is. E-cadherin is a periportal
 # surface marker, so the beads are on the PERIPORTAL cells only: the bead-bound cells held on the
@@ -99,7 +99,7 @@
 # DRAWN AND PLACED. The lobule slice is msp_lobule_wedge(), the cartoon Figures 5A, 5C, 6A, 6D and 7F
 # all carry, laid on its side with the central vein at the left. The isolation stage is three copies of
 # the tracked illustration support/artwork/instruments/fig3d_hepatocyte.png, at the size and in the cluster
-# Figure 4D places them, so the two schematics draw the same isolation step. Everything else - cells,
+# the hepatocyte perturbation design places them, so the two schematics draw the same isolation step. Everything else - cells,
 # antibody, bead, tube, magnet, fractions - is a vector shape drawn here.
 #
 # Everything is placed in absolute page points from the top left corner, x right and y down, as
@@ -165,8 +165,8 @@ SSD_CELL_PT <- 2.6        # a cell in the tube
 SSD_NUCLEUS_SHARE <- .32
 SSD_NUCLEUS_KEEP <- .72
 SSD_NUCLEUS_MIN_PT <- 4   # below this a nucleus prints as a smudge, so the cell is drawn without one
-# The isolation stage: the three cartoon hepatocytes Figure 4D draws, at 4D's own size and in 4D's own
-# cluster. Taken from FIG3D_PICTURES in scripts/reports/figure_4d_design_schematic.R, as offsets from
+# The isolation stage: the three cartoon hepatocytes the hepatocyte perturbation design draws, at that design's own size and in that design's own
+# cluster. Taken from FIG3D_PICTURES in scripts/reports/hepatocyte_perturbation_design_schematic.R, as offsets from
 # the cluster's top left corner - that file cannot be sourced here, because it setwd()s at load - and
 # asserted against those numbers below so the two schematics cannot drift apart.
 SSD_ISOLATION <- list(file = "fig3d_hepatocyte.png", width = 12.035, height = 11.796,
@@ -215,7 +215,7 @@ SSD_LAYOUT <- list(
   heading = c(x = SSD_AXIS_PT, baseline = 11.2),
   wedge = c(left = 19, top = 14.5, length = 66, width = 19),
   arrow1 = c(x = SSD_AXIS_PT, from = 34.5, to = 41.8),
-  # The isolation: Figure 4D's cluster of three hepatocytes, centred on the column's axis because no
+  # The isolation: the hepatocyte perturbation design's cluster of three hepatocytes, centred on the column's axis because no
   # words stand beside it any more. x, y is the cluster's top left corner. It sits in the band the
   # perfusion unit held (42.5 to 60.19, against 42.5 to 60.21), so the arrows around it did not move.
   isolation = c(x = SSD_AXIS_PT - (max(SSD_ISOLATION$dx) + SSD_ISOLATION$width) / 2, y = 42.5),
@@ -385,7 +385,7 @@ sorting_design_panel <- function(cohort) {
       SSD_ZONE_GREYS, towards = "right", long_side = "top", labels = c(NA, NA)),
     zone_label("PC", .27), zone_label("PP", .75))
 
-  # Stage 2: the isolation, three cartoon hepatocytes in Figure 4D's own cluster and at 4D's own size.
+  # Stage 2: the isolation, three cartoon hepatocytes in the hepatocyte perturbation design's own cluster and at that design's own size.
   # It writes no words: three freshly isolated hepatocytes IS the isolation step, and the two lines
   # that used to stand beside the perfusion unit went with it on 28 December 2026.
   hepatocyte_path <- file.path("support/artwork/instruments", SSD_ISOLATION$file)
@@ -449,7 +449,7 @@ sorting_design_panel <- function(cohort) {
   #   "1\u02da" of "1\u02da hepatocyte" - primary against immortalised is a Methods distinction, not
   #       something a column of six pictures is making.
   # TWO MORE WENT ON 28 DECEMBER 2026 with the perfusion unit they stood beside: "Hepatocyte" and
-  # "isolation". Three freshly isolated cells say the step, as they do in Figure 4D. THIS IS THE ONE
+  # "isolation". Three freshly isolated cells say the step, as they do in the hepatocyte perturbation design. THIS IS THE ONE
   # CUT THE DRAWING DOES NOT FULLY REPLACE - three cells alone do not say where they came from - so
   # FIGURE 6'S LEGEND HAS TO NAME THE ISOLATION STEP. Three strings are left: the tissue, the antigen
   # the sort is run on, and the readout, plus the two zone names written on the fractions.
@@ -505,18 +505,18 @@ sorting_design_panel <- function(cohort) {
       wedge[["left"]] >= 5 && wedge[["left"]] + wedge[["length"]] <= width - 5,
     "The isolation stage of Figure 6I runs past its page" =
       min(isolation$x) >= 3 && max(isolation$x + isolation$width) <= width - 3,
-    # The isolation stage IS Figure 4D's cluster, not a cluster of this panel's own: three copies of
-    # one tracked illustration, at 4D's size and 4D's relative offsets, read from FIG3D_PICTURES in
-    # scripts/reports/figure_4d_design_schematic.R. Change 4D's cluster and this has to be changed
+    # The isolation stage IS the hepatocyte perturbation design's cluster, not a cluster of this panel's own: three copies of
+    # one tracked illustration, at that design's size and that design's relative offsets, read from FIG3D_PICTURES in
+    # scripts/reports/hepatocyte_perturbation_design_schematic.R. Change that design's cluster and this has to be changed
     # with it, which is the point of asserting the numbers rather than trusting the comment.
-    "The isolation stage of Figure 6I is not the cluster Figure 4D draws" =
+    "The isolation stage of Figure 6I is not the cluster the hepatocyte perturbation design draws" =
       file.exists(hepatocyte_path) && nrow(isolation) == 3L &&
       identical(SSD_ISOLATION$file, "fig3d_hepatocyte.png") &&
       max(abs(c(SSD_ISOLATION$width, SSD_ISOLATION$height) - c(12.035, 11.796))) < 1e-9 &&
       max(abs(SSD_ISOLATION$dx - (c(101.709, 109.185, 114.905) - 101.709))) < 1e-9 &&
       max(abs(SSD_ISOLATION$dy - (c(269.159, 274.728, 268.833) - 268.833))) < 1e-9,
-    # The cluster overlaps, as 4D's does - three cells side by side would be a row, not a handful.
-    "The three hepatocytes of Figure 6I no longer overlap as Figure 4D's do" =
+    # The cluster overlaps, as that design's does - three cells side by side would be a row, not a handful.
+    "The three hepatocytes of Figure 6I no longer overlap as the hepatocyte perturbation design's do" =
       all(diff(isolation$x) < SSD_ISOLATION$width),
     # It stands on the column's axis, because no words stand beside it any more.
     "The isolation stage of Figure 6I is no longer centred on the column's axis" =

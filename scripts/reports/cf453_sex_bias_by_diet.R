@@ -22,7 +22,7 @@
 # Intervals: 95% percentile bootstrap over mice within sex and diet.
 # S19B. The Workflow 14 lipid model with body weight added. Body weight is partly a result of the diet, so this is a
 #   sensitivity check and not a better estimate.
-# 7H. The N-acyl chain axis of Figures 4H and S7C on each diet: median limma t (Workflow 15 contrasts sex_SD and
+# 7H. The N-acyl chain axis of Figures 4J and S7C on each diet: median limma t (Workflow 15 contrasts sex_SD and
 #   sex_WD) of the chain-resolved sphingolipids of each N-acyl chain length (scripts/core/n_acyl_chain.R; lengths with
 #   at least three species). The test is the one of S19C with the species of a chain length in place of the lipids
 #   of a class: mean male-minus-female log2 difference on each diet and its diet x sex term, BH over the chain lengths.
@@ -732,7 +732,7 @@ sbd_panel_s19c <- function(result) {
       legend.box.spacing = grid::unit(1, "mm"), legend.key.spacing.y = grid::unit(.3, "mm"))
 }
 
-# 7H in the form of Figures 4H and S7C: median t of the species of each N-acyl chain length, red where the species
+# 7H in the form of Figures 4J and S7C: median t of the species of each N-acyl chain length, red where the species
 # are higher in females and blue where they are higher in males; SD filled and WD open, as in S19C. Stars mark the
 # chain lengths whose mean sex difference changes with diet (diet x sex term, BH q <= 0.05 over the chain lengths).
 # The key stands on one line over the curves and shows the line with the circle. Nothing else is written in the
