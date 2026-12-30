@@ -68,11 +68,11 @@ reproducing the manuscript's Figure 6B–C numbers exactly.
 
 Reading the sweep: the empirical FDR falls monotonically with the threshold,
 so 0.65 is not the point of lowest false discovery — 0.8 is. What 0.65 buys is
-that it is the lowest threshold at which the membership statistic separates
-cleanly from its null: at 0.5 almost every lipid joins the network in
+a balance between specificity and coverage: at 0.5 almost every lipid joins the network in
 permuted data too (938 of 1,069 by chance against 1,027 observed, FDR 91%),
 whereas at 0.65 the observed 520 is 3.1× the null mean and above every one of
-10,000 permutations. Going further to 0.8 would halve the FDR again but keep
+10,000 permutations. The 748 lipids at 0.6 also exceed every permutation, but
+at a membership FDR of 52% against 32% at 0.65. Going further to 0.8 would halve the FDR again but keep
 only 42 lipid species, too few to support a class-level description.
 
 The null distributions are wide — the pair count's null 95% interval at 0.65
