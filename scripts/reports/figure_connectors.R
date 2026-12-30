@@ -13,7 +13,8 @@
 #   Figure2_connectors.pdf   the sci-RNA-seq arm of 2A to the five cell types of 2B
 #   Figure4_connectors.pdf   "Top 3 correlated genes per lipid" of 4A to the network of 4B
 #   Figure5_connectors.pdf   the headings XENIUM over 5D and 5E and SPATIAL LIPIDOMICS over 5F; the box
-#                            round the Xenium panels 5D and 5E and the L round 5F to 5J
+#                            round the Xenium panels 5D and 5E and the L round 5F to 5K; the
+#                            lines from the two lipid rows of 5I to the axis titles of their plots in 5J
 #
 # They are not manuscript panels, so they have no entry in docs/manuscript_index.json. Their checksums are in
 # results/figure_panels/connector_manifest.csv, which this script writes and
@@ -314,9 +315,13 @@ FIG5_BOXES <- data.frame(
   right = c(590.640, 590.572), bottom = c(443.738, 738.662),
   pad = c(6, 7), stringsAsFactors = FALSE)
 
-# What a heading is centred on, in points from the left of the panel's own page: the middle of the two images of 5D
-# and of the axis under them, and the middle of the ink of 5F (gs -sDEVICE=bbox).
-FIG5_INK_CENTRE_PT <- c(Fig5D = 89, Fig5D_plot = 89, Fig5F = 78.30)
+# What a heading is centred on, in points from the left of the panel's own page: the middle of the plot of 5D, and
+# the middle of the ink of 5F (gs -sDEVICE=bbox).
+FIG5_INK_CENTRE_PT <- c(Fig5D = 102.30, Fig5F = 78.30)
+
+# The lines from 5I to 5J, in points on the page of each panel: the right edge of the male images and the middles of the
+# two lipid rows of 5I, and where the lines end on 5J's page, just before the y axis title.
+FIG5_I_TO_J <- list(image_right = 164.44, row_middle = c(130.16, 214.04), end = 2.6)
 
 # How far the L's notch stands off the Xenium box, on both of the notch's edges.
 FIG5_NOTCH_CLEARANCE_PT <- 5
@@ -339,14 +344,14 @@ fig5_point_in_ring <- function(px, py, x, y) {
 
 connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv") {
   # The two assay headings, 12 pt Arial Bold on one baseline, each centred on what stands under it (James, 29 December
-  # 2026): SPATIAL LIPIDOMICS on the left arm of the L, which 5F is centred in, and XENIUM on the ink of 5D's images
-  # and plot. XENIUM was in the scatter's own page until 29 December 2026, when the Cyp2c38 images became panel D and
+  # 2026): SPATIAL LIPIDOMICS on the left arm of the L, which 5F is centred in, and XENIUM on 5D's plot. XENIUM was in the scatter's own page until 29 December 2026, when the Cyp2c38 images became panel D and
   # took the left of the box: a heading that names both panels stands at the start of their row. The top row of the
   # figure has no heading (James). Drawn as grobs because the 7 to 9 pt rule for panel text applies to text layers.
   letters <- utils::read.csv(layout)
   letters <- letters[letters$figure == "5" & nzchar(trimws(letters$letter)), ]
   pages <- utils::read.csv(layout)
-  images <- pages[pages$reference == "Fig5D", ]
+  images <- pages[pages$reference == "Fig5E", ]
+  plot_top <- pages$top_pt[pages$reference == "Fig5D"] + 27.5   # the ink of the scatter (gs -sDEVICE=bbox)
   centre_of <- function(reference) pages$left_pt[pages$reference == reference] + FIG5_INK_CENTRE_PT[[reference]]
   boxes <- FIG5_BOXES
   boxes$left <- connector_snap_pt(boxes$left - boxes$pad)
@@ -377,8 +382,6 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
     fig5_point_in_ring(letters$letter_x_pt, letters$letter_baseline_pt - cap, ring_x, ring_y)
   stopifnot(
     "Figure 5F is not centred in the left arm of the L" = abs(centre_of("Fig5F") - heading$centre[1L]) < .3,
-    "The images and the plot of Figure 5D are not on one centre line" =
-      abs(centre_of("Fig5D") - centre_of("Fig5D_plot")) < .3,
     "A box of Figure 5 is wider than the artboard's art span" = all(boxes$right < 598.92),
     "A box of Figure 5 runs off the page" = all(boxes$left > 0 & boxes$top > 0 & boxes$bottom < 792),
     # The notch is cut out of the ring, so the Xenium box now stands OUTSIDE the L, in the cut-out, and the
@@ -394,14 +397,14 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
       all(fig5_point_in_ring(heading$x[1L] + c(0, heading_width), rep(heading$baseline[1L] - .716 * 12, 2L),
         ring_x, ring_y)),
     # The boxes are drawn from measurements, so the thing that moves them is a panel moving in the layout.
-    # F to J must all be inside the L and D and E outside it, and it fails here if a letter is added, moved or
+    # F to K must all be inside the L and D and E outside it, and it fails here if a letter is added, moved or
     # relettered without the boxes being measured again.
-    "The L of Figure 5 does not hold exactly F to J" =
-      identical(sort(letters$letter[held]), c("F", "G", "H", "I", "J")),
-    "Figure 5D's images hang below the L's underside" =
+    "The L of Figure 5 does not hold exactly F to K" =
+      identical(sort(letters$letter[held]), c("F", "G", "H", "I", "J", "K")),
+    "Figure 5E's images hang below the L's underside" =
       nrow(images) == 1L && images$top_pt + images$height_pt < notch_y,
-    "The XENIUM heading of Figure 5 runs into the images under it" =
-      heading$baseline[2L] + 2 < images$top_pt)
+    "The XENIUM heading of Figure 5 runs into the plot under it" =
+      heading$baseline[2L] + 2 < plot_top)
   # THE SAME CHECK FIGURE 1 HAS, extended to Figure 5 on 28 December 2026, because Figure 5 had the
   # same fault and nobody was looking: the L's bottom rule at 745.66 pt sits inside Figure 5H's page
   # (571.024 to 746.02) and 5H's opaque white page painted it out, which is exactly what James saw
@@ -415,17 +418,29 @@ connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv"
   closed_x <- c(ring_x, ring_x[1L]); closed_y <- c(ring_y, ring_y[1L])
   box_x <- boxes[xenium, c("left", "right", "right", "left", "left")]
   box_y <- boxes[xenium, c("top", "top", "bottom", "bottom", "top")]
-  ink <- do.call(rbind, c(
+  at <- function(reference) unlist(pages[pages$reference == reference, c("left_pt", "top_pt")])
+  link <- FIG5_I_TO_J
+  start_x <- at("Fig5I")[[1L]] + link$image_right
+  end_x <- connector_snap_pt(at("Fig5J")[[1L]] + link$end)
+  bus_x <- connector_snap_pt((start_x + end_x) / 2)
+  row_y <- connector_snap_pt(at("Fig5I")[[2L]] + link$row_middle)
+  plot_y <- connector_snap_pt(at("Fig5J")[[2L]] + MSP_PC_PP_TOP + unname(MSP_PC_PP_ZERO))
+  stopifnot("The lines from Figure 5I to 5J have no room between the panels" = end_x - start_x > 12)
+  links <- lapply(1:2, function(i)
+    connector_path(c(start_x, bus_x, bus_x, end_x), c(row_y[i], row_y[i], plot_y[i], plot_y[i])))
+  link_ink <- do.call(rbind, lapply(1:2, function(i) rbind(edge(start_x + .1, row_y[i], bus_x, row_y[i]),
+    edge(bus_x, row_y[i], bus_x, plot_y[i]), edge(bus_x, plot_y[i], end_x, plot_y[i]))))
+  ink <- do.call(rbind, c(list(link_ink),
     lapply(seq_len(length(closed_x) - 1L), function(i)
       edge(closed_x[i], closed_y[i], closed_x[i + 1L], closed_y[i + 1L])),
     lapply(1:4, function(i)
       edge(box_x[[i]], box_y[[i]], box_x[[i + 1L]], box_y[[i + 1L]]))))
-  connector_assert_not_painted_over(ink, figure = 5L, exempt = c("5D", "5E", "5H"))
+  connector_assert_not_painted_over(ink, figure = 5L, exempt = c("5D", "5H", "5I", "5J"))
   rect <- ggplot2::annotate("rect", xmin = boxes$left[xenium], xmax = boxes$right[xenium],
     ymin = boxes$top[xenium], ymax = boxes$bottom[xenium], fill = NA, colour = "black",
     linewidth = msp_linewidth(.2), linejoin = "mitre")
   msp_artboard_panel(list(ggplot2::annotation_custom(text), rect,
-      connector_path(c(ring_x, ring_x[1L]), c(ring_y, ring_y[1L]), .2)),
+      connector_path(c(ring_x, ring_x[1L]), c(ring_y, ring_y[1L]), .2), links),
     list(heading = heading, boxes = boxes,
       ring = data.frame(x = ring_x, y = ring_y)),
     CONNECTOR_PAGE, bg = "transparent")

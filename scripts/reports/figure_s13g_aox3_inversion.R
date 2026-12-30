@@ -3,7 +3,7 @@
 #   Rscript scripts/reports/figure_s13g_aox3_inversion.R                 # to results/figure_panels/FigureS13/
 #   Rscript scripts/reports/figure_s13g_aox3_inversion.R --output=DIR    # to a scratch directory
 #
-# James, 29 December 2026, with the new Aox3 panel (Figure 5D): "and then a Supp one showing the full inversion evidence
+# James, 29 December 2026, with the new Aox3 panel (Figure 5E): "and then a Supp one showing the full inversion evidence
 # across cohorts". Each row is one analysis; the two points are its zonation estimate in each gonadal sex,
 # periportal minus pericentral, so an inversion is a row whose two points lie on opposite sides of zero.
 #

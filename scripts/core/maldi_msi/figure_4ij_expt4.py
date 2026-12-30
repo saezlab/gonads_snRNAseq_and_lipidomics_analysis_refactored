@@ -1,9 +1,9 @@
 """Figure 5I: Experiment 4 cores, one per sex (female core 05, male core 02), on one slide and one scale.
 
-A 3 (image) down x 2 (sex) across grid: RNA FISH, SM 40:1;O2 and PI 36:2. The sorted-hepatocyte abundance of the
+A 3 (image) down x 2 (sex) across grid: RNA FISH of Cyp2e1 and Cyp2f2, SM 40:1;O2 and PI 36:2. The sorted-hepatocyte abundance of the
 same two lipids is Figure 5J, drawn beside it by scripts/reports/cohort_panels_sorted.R.
 
-EACH CORE IS CROPPED TO A SQUARE INSCRIBED IN IT, 193 x 193 MALDI pixels (2.895 x 2.895 mm) about the core's
+EACH CORE IS CROPPED TO A RECTANGLE INSCRIBED IN IT, 181 x 193 MALDI pixels (2.715 x 2.895 mm) about the core's
 own centroid, asserted at run time to lie wholly inside that core's mask. One common crop is used for every tile
 so that the sexes keep one spatial scale. The tile has the crop's own shape, so the pixels stay square.
 
@@ -39,31 +39,29 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from sex_symbol import draw_sex_symbol, width_pt  # noqa: E402
+from sex_symbol import draw_sex_symbol  # noqa: E402
 
 NPZ, OUT = sys.argv[1:3]
 COLOURS = {"Female": ("#bf2e2e", "#ff6969"), "Male": ("#205cbc", "#7ba7ff")}   # pericentral, periportal (Figure 5)
-# Each column is keyed by its own two sex-by-zone colours, a sex symbol and a zone each: the four colours of
-# ZONATION_GONAD_COLORS_FULL in scripts/config/plotting_themes.R, used by Figures 5A and 5J and by the FISH tiles.
-SEX_KEY = {"Female": (("PC", "#bf2e2e"), ("PP", "#ff6969")),
-           "Male": (("PC", "#205cbc"), ("PP", "#7ba7ff"))}
 MZ = {"CerP 40:1;O2": "700.56", "SM 40:1;O2": "771.64", "PI 36:2": "861.55", "PI 40:6": "909.55"}
 # Only the two lipids whose sex-by-zone pattern the sorted hepatocytes reproduce (Figure 5J). James, 29 December 2026:
 # "here show only lipids with corroborating spatial sorting data as the highest confidence hits".
 PANELS = {"Figure5I": ["SM 40:1;O2", "PI 36:2"]}
 # One row per image, one column per sex. The page is in points and is placed at 100%, so printed type is drawn type.
-#   down:   TILES_TOP_PT + 3 x TILE_H_PT + 2 x GAP_PT = 270.14, the 738.66 pt the figure's columns end on.
-#   across: LEFT_PT + 2 x TILE_W_PT + GAP_PT = PAGE_W.
+#   down:   TILES_TOP_PT + 3 x TILE_H_PT + 2 x GAP_PT = 251.48, the x axis of Figures 5J and 5K; the key stands under it.
+#   across: LEFT_PT + 2 x TILE_W_PT + COLUMN_GAP_PT = PAGE_W.
 LEFT_PT = 15.0                       # the row-label column, left of the tiles
-CROP_W_PX, CROP_H_PX = 193, 193      # the crop, in MALDI pixels, across and down; both odd
+CROP_W_PX, CROP_H_PX = 181, 193      # the crop, in MALDI pixels, across and down; both odd
 TILE_H_PT = 74.88
 TILE_W_PT = TILE_H_PT * CROP_W_PX / CROP_H_PX
-GAP_PT = 14.0                        # between tiles, both ways
-PAGE_W, PAGE_H = LEFT_PT + 2 * TILE_W_PT + GAP_PT, 273.0
-HEAD_BASELINE_PT = 10.5              # the sex-by-zone key, baseline from the page top
-TILES_TOP_PT = 17.5                  # top of the first tile row, from the page top
+GAP_PT = 9.0                         # between the rows of tiles
+COLUMN_GAP_PT = 9.0                  # between the two sexes
+PAGE_W, PAGE_H = LEFT_PT + 2 * TILE_W_PT + COLUMN_GAP_PT, 273.0
+SYMBOL_MIDDLE_PT = 260.48            # the middle of the sex symbols, from the page top
+SEX_COLOURS = {"Female": "#e54141", "Male": "#4173d8"}  # MSP_SEX_COLORS
+TILES_TOP_PT = 8.84                  # top of the first tile row, from the page top
 # 7 pt is the paper's floor for in-panel type (MSP_TEXT_PT in scripts/reports/manuscript_panel_io.R) and 9 pt the
-# ceiling. The headings and the zone keys are at the floor. Nothing here may go below
+# ceiling. The labels are at the floor. Nothing here may go below
 # 7 pt: a label that does not fit is wrapped or shortened instead.
 LABEL_PT = 7
 LIPID_QUANTILE, FISH_QUANTILE, GAMMA, CYP2E1_BRIGHTNESS, BAR_UM = 99.5, 90, 0.45, 0.65, 500
@@ -123,7 +121,7 @@ def lipid_tile(core, name):
 
 def tile_axes(fig, column, row):
     """One tile, placed in absolute page points from the top left of the page."""
-    x = LEFT_PT + column * (TILE_W_PT + GAP_PT)
+    x = LEFT_PT + column * (TILE_W_PT + COLUMN_GAP_PT)
     y = TILES_TOP_PT + row * (TILE_H_PT + GAP_PT)
     return fig.add_axes([x / PAGE_W, 1 - (y + TILE_H_PT) / PAGE_H, TILE_W_PT / PAGE_W, TILE_H_PT / PAGE_H])
 
@@ -133,17 +131,12 @@ def page_text(fig, x, baseline, label, size, **kwargs):
     return fig.text(x / PAGE_W, 1 - baseline / PAGE_H, label, fontsize=size, **kwargs)
 
 
-def check_labels_fit(fig, axes, keys, labels):
+def check_labels_fit(fig, axes, labels):
     """The grid is absolute page points, so a longer name or larger type fails here instead of overprinting."""
     fig.draw_without_rendering()
     renderer = fig.canvas.get_renderer()
-    for column, texts in enumerate(keys):           # each sex's key, inside its own column and not overlapping
-        tile = axes[0][column].get_window_extent()
-        boxes = [t.get_window_extent(renderer) for t in texts]
-        assert all(abs(b.width / fig.dpi * 72 - 9.8) < 0.7 for b in boxes), "PC or PP is not as wide as its place"
-        assert tile.x0 + 8 <= boxes[0].x0 and boxes[0].x1 < boxes[1].x0 and boxes[1].x1 <= tile.x1, "a sex-by-zone key does not fit"
     left = axes[0][0].get_window_extent().x0
-    for row, text in enumerate(labels):             # each row label, in the left column and on its own row
+    for row, text in labels:                        # each row label, in the left column and on its own row
         tile, box = axes[row][0].get_window_extent(), text.get_window_extent(renderer)
         assert 0 <= box.x0 and box.x1 <= left and tile.y0 <= box.y0 and box.y1 <= tile.y1, \
             f"the row label {text.get_text()!r} does not fit"
@@ -163,24 +156,19 @@ for panel, lipids in PANELS.items():
     rows = ["FISH"] + lipids
     fig = plt.figure(figsize=(PAGE_W / 72, PAGE_H / 72))
     axes = [[tile_axes(fig, j, i) for j in range(len(cores))] for i in range(len(rows))]
-    keys = []
-    for j, sex in enumerate(sexes):
-        centre = LEFT_PT + j * (TILE_W_PT + GAP_PT) + TILE_W_PT / 2
-        # Symbol, 1.5 pt, zone name; the two pairs stand 8 pt apart about the middle of the tile.
-        name_w = 9.8                                      # "PC" and "PP" at 7 pt, checked below
-        pair_w = width_pt(sex.lower()) + 1.5 + name_w
-        pair = []
-        for left, (label, colour) in zip((centre - 4.0 - pair_w, centre + 4.0), SEX_KEY[sex]):
-            draw_sex_symbol(fig, sex.lower(), left + width_pt(sex.lower()) / 2, PAGE_H - HEAD_BASELINE_PT + 0.358 * LABEL_PT,
-                            colour)
-            pair.append(page_text(fig, left + pair_w - name_w, HEAD_BASELINE_PT, label, LABEL_PT, va="baseline", ha="left",
-                                  color=colour))
-        keys.append(pair)
+    for j, sex in enumerate(sexes):                      # under each column, level with the symbols of Figure 5J
+        draw_sex_symbol(fig, sex.lower(), LEFT_PT + j * (TILE_W_PT + COLUMN_GAP_PT) + TILE_W_PT / 2,
+                        PAGE_H - SYMBOL_MIDDLE_PT, SEX_COLOURS[sex])
     # The m/z values are in the legend and in source_data/Figure5I_display.csv.
-    labels = [page_text(fig, LEFT_PT - 5.0, TILES_TOP_PT + i * (TILE_H_PT + GAP_PT) + TILE_H_PT / 2,
-                        "RNA FISH" if row == "FISH" else row, LABEL_PT, ha="right", va="center", rotation=90,
-                        fontweight="normal" if row == "FISH" else "bold")
-              for i, row in enumerate(rows)]
+    # The row of the RNA FISH names its two genes in the greys of the pericentral and periportal wedges of Figure 5C.
+    labels = []
+    for i, row in enumerate(rows):
+        middle = TILES_TOP_PT + i * (TILE_H_PT + GAP_PT) + TILE_H_PT / 2
+        words = ((row, "black", 0, "center", "normal"),) if row != "FISH" else (
+            ("Cyp2e1", "#666666", 2.5, "top", "italic"), ("Cyp2f2", "#BBBBBB", -2.5, "bottom", "italic"))
+        labels += [(i, page_text(fig, LEFT_PT - 5.0, middle + shift, name, LABEL_PT, ha="right", va=va, rotation=90,
+                             color=colour, fontweight="bold", fontstyle=style))
+                   for name, colour, shift, va, style in words]
     for i, column in enumerate(rows):
         for j, (core, sex) in enumerate(zip(cores, sexes)):
             ax = axes[i][j]
@@ -194,7 +182,7 @@ for panel, lipids in PANELS.items():
                 scale_bar(ax, tile.shape, pixel_um, "white" if sex == "Male" else "black")
             ax.set_xticks([]); ax.set_yticks([])
             for spine in ax.spines.values():
-                spine.set_visible(False)
+                spine.set_linewidth(0.35); spine.set_zorder(10)
             limits = fish_limits if column == "FISH" else None
             # The record has to be what is drawn, so the gamma, the per-channel brightness and the crop go in
             # beside the limits: the limits alone would not say how the values between them were mapped.
@@ -213,7 +201,7 @@ for panel, lipids in PANELS.items():
                             um_per_image_pixel=pixel_um / up if column == "FISH" else pixel_um,
                             tile_width_pt=round(TILE_W_PT, 3), tile_height_pt=TILE_H_PT,
                             um_per_pt=CROP_H_PX * pixel_um / TILE_H_PT))
-    check_labels_fit(fig, axes, keys, labels)
+    check_labels_fit(fig, axes, labels)
     fig.savefig(os.path.join(OUT, "panels", f"{panel}.pdf"), transparent=True)   # never hides the panel letter
     plt.close(fig)
     print("wrote", panel)

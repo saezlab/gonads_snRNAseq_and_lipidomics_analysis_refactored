@@ -1,6 +1,6 @@
-"""Xenium image panels: Figures 5D, S13C and S13D.
+"""Xenium image panels: Figures 5E, S13C and S13D.
 
-Places Xenium Explorer exports; nothing is drawn by hand. All exports show one run
+Places Xenium Explorer exports (S13C, S13D) and transcript counts (5E); nothing is drawn by hand. All exports show one run
 (BioImage Archive S-BIAD3448, slide 0018188, Region_1).
 
   python -s scripts/core/xenium/xenium_image_panels.py                 writes the canonical panels
@@ -15,8 +15,7 @@ Sex: the slide position of the export, with Xist-positive hepatocytes counted in
 Image changes, each applied to every pixel of both compared tiles:
   S13C  inverted (255 - value), so transcripts are black on white, as in the first submission
   S13D  none
-  5D    the exports' 22 viridis steps replaced by 22 greys, white (<= 1) to black (>= 22), as in Figure 5I; the
-        count behind each step and the two ends of the scale are the exports' own
+  5E    no export: transcripts per bin (panel_data/marker_density.csv.gz) as greys, white (<= 1) to black (>= 22)
 """
 import sys
 from pathlib import Path
@@ -195,78 +194,70 @@ def s13d():
 S13D_OFFSET = {"20260315/fpc_dapi": (103.0, 45.0), "20260315/fpp_dapi": (103.0, 45.0)}
 
 
-# ---- Figure 5D: Aox3 in a female and a male core ---------------------------------------------------
-# The middle 1131 x 1131 um of the two fields Figure S17D showed until 29 December 2026 (1131 x 1580 um), one crop
-# size and one colour scale for both sexes. Square since 30 December 2026: a smaller crop, not a stretched image. The plot under this page (Figure5D_plot.pdf) carries the numbers for all ten cores.
-AOX3_FIELDS = {"female": (8312.0, 1460.5, 1131.0, 1131.0), "male": (2344.0, 1460.5, 1131.0, 1131.0)}
-AOX3_SCALE = (1, 22)                         # transcripts per 10 x 10 um bin at the ends of the colour scale
-AOX3_COLOURS = {"female": "#e54141", "male": "#4173d8"}
+# ---- Figure 5E: Gls2 and Aox3 in a female and a male core --------------------------------------------
+# One field per sex, the same for both genes, on one scale; the images show the middle 994 um of its 1131 um width. Gls2 is a periportal marker without a sex bias. The
+# transcripts per bin were counted from the deposit by xenium_marker_density.py.
+FIG5E_FIELDS = {"female": (8312.0, 1460.5, 1131.0, 1131.0), "male": (2344.0, 1460.5, 1131.0, 1131.0)}
+FIG5E_GENES = ("Gls2", "Aox3")               # upper and lower row
+FIG5E_SCALE = (1, 22)                         # transcripts per 10 x 10 um bin at the ends of the grey scale
+FIG5E_COLOURS = {"female": "#e54141", "male": "#4173d8"}
+BIN_UM = 10
 PT = 25.4 / 72
 
 
-def fig5d():
-    lo, hi = AOX3_SCALE
-    # The pair runs from 28 to 150 pt of the page: the span of the x axis under it (FIG5D_AXIS_PT in
-    # scripts/reports/figure_5d_zonation_panel.R, whose page has the same left edge and width).
-    page_w, page_h, left_pt, top_pt, tile_w, gap_pt = 180.0, 74.0, 28.0, 17.0, 54.0, 14.0
-    tile_h = tile_w
-    assert all(f[2] == f[3] for f in AOX3_FIELDS.values()), "an Aox3 field is not square"
-    assert top_pt + tile_h < page_h, "the Aox3 tiles run off the foot of their page"
+FIG5E_SHOWN_UM = 994.0
+
+
+def fig5e():
+    # The foot of the lower images is the x axis of Figure 5D, and the sex symbols stand under them. Each image shows the middle FIG5E_SHOWN_UM of its field's width.
+    page_w, page_h, left_pt, top_pt, tile_pt, gap_pt = 160.0, 158.0, 40.6, 7.68, 61.45, 10.0
+    assert all(f[2] == f[3] for f in FIG5E_FIELDS.values()), "a field of Figure 5E is not square"
+    assert top_pt + 2 * tile_pt + gap_pt < page_h, "the images of Figure 5E run off the foot of their page"
     fig, tile, text = page(page_w * PT, page_h * PT)
-    palettes = [flat_colours(export(f"20260520/{sex}_aox3_viridisdensity")[0]) for sex in AOX3_FIELDS]
-    steps = max(palettes, key=len)
-    assert len(steps) == hi - lo + 1 and set(map(tuple, min(palettes, key=len))) <= set(map(tuple, steps)), \
-        "Aox3: the two sexes were exported on different colour scales"
-    for i, (sex, field) in enumerate(AOX3_FIELDS.items()):
-        name = f"20260520/{sex}_aox3_viridisdensity"
-        assert REG.loc[name].sex == sex, f"{name} is not a {sex} export"
-        x = left_pt + i * (tile_w + gap_pt)
-        draw_sex_symbol(fig, sex, x + tile_w / 2, page_h - 8.0, AOX3_COLOURS[sex])
-        ax = tile(x * PT, top_pt * PT, tile_w * PT, tile_h * PT)
-        show(ax, grey_scale(crop(name, *field), steps), *field)
-        scale_bar(ax, field, 200, "black", mm_per_um=tile_w * PT / field[2])
-        LOG.append({"panel": "5D", "tile": sex, "x_um": field[0], "y_um": field[1], "width_um": field[2],
-                    "height_um": field[3]})
-    bar_x, bar_h = left_pt + 2 * tile_w + gap_pt + 7.0, 36.0
-    bar_y = top_pt + tile_h - bar_h
-    text((bar_x - 1.0) * PT, (bar_y - 7.0) * PT, "Aox3", fontsize=8, fontstyle="italic", fontweight="bold", va="baseline")
-    ax = tile(bar_x * PT, bar_y * PT, 4.5 * PT, bar_h * PT, frame=True)      # the white end needs an outline
-    for sp in ax.spines.values():
-        sp.set_linewidth(0.2)
-    ax.imshow(grey_scale(steps[::-1, None].astype(np.uint8), steps), aspect="auto", extent=(0, 1, 0, 1))
-    for v, s in ((0, f"\u2264{lo}"), (1, f"\u2265{hi}")):
-        ax.text(1.4, v, s, ha="left", va="center", fontsize=7)
-    save(fig, "Figure5D")
+    fields = {s: (x + (w - FIG5E_SHOWN_UM) / 2, y, FIG5E_SHOWN_UM, h) for s, (x, y, w, h) in FIG5E_FIELDS.items()}
+    wide_pt = tile_pt * FIG5E_SHOWN_UM / FIG5E_FIELDS["female"][3]
+    density = pd.read_csv(DATA / "marker_density.csv.gz")
+    lo, hi = FIG5E_SCALE
+    for row, gene in enumerate(FIG5E_GENES):
+        y = top_pt + row * (tile_pt + gap_pt)
+        for i, (sex, field) in enumerate(fields.items()):
+            x = left_pt + i * (wide_pt + gap_pt)
+            if row == 1:
+                draw_sex_symbol(fig, sex, x + wide_pt / 2, page_h - (y + tile_pt + 9.0), FIG5E_COLOURS[sex])
+            ax = tile(x * PT, y * PT, wide_pt * PT, tile_pt * PT, frame=True)
+            for sp in ax.spines.values():
+                sp.set_linewidth(0.35); sp.set_zorder(10)
+            img, box = binned(density[(density.gene == gene) & (density.sex == sex)], FIG5E_FIELDS[sex], lo, hi)
+            show(ax, img, *box)
+            ax.set_xlim(field[0], field[0] + field[2]); ax.set_ylim(field[1] + field[3], field[1])
+            scale_bar(ax, field, 200, "black", mm_per_um=tile_pt * PT / field[3])
+            LOG.append({"panel": "5E", "tile": f"{gene} {sex}", "x_um": field[0], "y_um": field[1],
+                        "width_um": field[2], "height_um": field[3]})
+        bar_x, bar_h = left_pt - 11.5, 36.0               # the grey scale stands left of its row of images
+        bar_y = y + tile_pt - bar_h
+        text((bar_x + 4.5) * PT, (bar_y - 7.0) * PT, gene, ha="right", fontsize=8, fontstyle="italic", fontweight="bold", va="baseline")
+        ax = tile(bar_x * PT, bar_y * PT, 4.5 * PT, bar_h * PT, frame=True)      # the white end needs an outline
+        for sp in ax.spines.values():
+            sp.set_linewidth(0.2)
+        greys = np.round(255 * np.linspace(0, 1, hi - lo + 1)).astype(np.uint8)
+        ax.imshow(np.repeat(greys[:, None, None], 3, axis=2), aspect="auto", extent=(0, 1, 0, 1))
+        for v, s in ((0, f"\u2264{lo}"), (1, f"\u2265{hi}")):
+            ax.text(-0.4, v, s, ha="right", va="center", fontsize=7)
+    save(fig, "Figure5E")
 
 
-def grey_scale(img, steps):
-    """A density export with its colour steps, first to last, replaced by even greys from white to black.
-
-    Each pixel takes the grey of the nearest point on the line through the steps, so the pixels the export blended
-    between two neighbouring bins stay between them.
-    """
-    colours, back = np.unique(img.reshape(-1, 3), axis=0, return_inverse=True)
-    a, d = steps[:-1].astype(float), np.diff(steps.astype(float), axis=0)
-    along = np.clip(((colours[:, None] - a) * d).sum(2) / (d ** 2).sum(1), 0, 1)
-    away = ((colours[:, None] - (a + along[..., None] * d)) ** 2).sum(2)
-    k = away.argmin(1)
-    level = (k + along[np.arange(len(k)), k]) / (len(steps) - 1)
-    grey = np.round(255 * (1 - level)).astype(np.uint8)[back.ravel()].reshape(img.shape[:2])
-    return np.repeat(grey[..., None], 3, axis=2)
-
-
-def flat_colours(img):
-    """The distinct bin colours of a density export, darkest first: one per transcript count."""
-    a = img[60:1200, 400:2600].astype(int)
-    c = a[1:-1, 1:-1]
-    flat = np.logical_and.reduce([(c == n).all(2) for n in (a[:-2, 1:-1], a[2:, 1:-1], a[1:-1, :-2], a[1:-1, 2:])])
-    v, n = np.unique(c[flat], axis=0, return_counts=True)
-    v = v[n > 0.0004 * n.sum()]
-    return v[np.argsort(v[:, 1])]
+def binned(d, field, lo, hi):
+    """Transcripts per bin as even greys, white (<= lo) to black (>= hi), and the slide box of the whole bins."""
+    x0, y0 = (int(np.floor(v / BIN_UM)) for v in field[:2])
+    x1, y1 = (int(np.ceil((v + w) / BIN_UM)) for v, w in zip(field[:2], field[2:]))
+    counts = np.zeros((y1 - y0, x1 - x0))
+    counts[d.y_um // BIN_UM - y0, d.x_um // BIN_UM - x0] = d.transcripts
+    grey = np.round(255 * (1 - (np.clip(counts, lo, hi) - lo) / (hi - lo))).astype(np.uint8)
+    return np.repeat(grey[..., None], 3, axis=2), (x0 * BIN_UM, y0 * BIN_UM, (x1 - x0) * BIN_UM, (y1 - y0) * BIN_UM)
 
 
 OUT.mkdir(parents=True, exist_ok=True)
-for draw in (s13c, s13d, fig5d):
+for draw in (s13c, s13d, fig5e):
     draw()
 pd.DataFrame(LOG).to_csv(LOG_FILE, index=False)
 print(pd.DataFrame(LOG).to_string())

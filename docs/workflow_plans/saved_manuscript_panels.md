@@ -4,7 +4,7 @@ Run the plot-only entry from the repository root with a fresh destination.
 
 ```sh
 Rscript scripts/reports/render_saved_manuscript_panels.R --output=results/runs/revised_saved_panels
-Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,5C,5E --output=results/runs/selected_manuscript_panels
+Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,5C,5D --output=results/runs/selected_manuscript_panels
 ```
 
 The default renders all 47 labels below using the selected release. `--panels`

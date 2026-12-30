@@ -1,6 +1,6 @@
-# Xenium image panels: Figures 2G, 5D, S13C, S13D, S13E and S13F
+# Xenium image panels: Figures 2G, 5E, S13C, S13D, S13E and S13F
 
-Figures 2G, S13E and S13F have [their own section](#figures-2g-s13e-and-s13f). The rest of this page is about S13C, S13D and 5D.
+Figures 2G, S13E and S13F have [their own section](#figures-2g-s13e-and-s13f). The rest of this page is about S13C, S13D and 5E.
 
 Xenium Explorer exports and the small tables that place them. Drawn by
 [`xenium_image_panels.py`](../../../scripts/core/xenium/xenium_image_panels.py) as part of
@@ -21,10 +21,10 @@ Tested on `transcripts.parquet` (quality value 20 or more) and the DAPI focus im
   *Hal* are high, and *Krt19*-positive bile-duct cells lie at its edge (113 *Krt19* transcripts within
   25 µm, against 0 at the CV). Both lumens hold almost no transcripts and no nuclei. The panel has no
   arterial marker, so PT is a portal tract; the hepatic artery is not shown.
-- **5D, colour-scale numbers: confirmed.** In every sampled bin of the four exports the colour step equals the
+- **5E, colour-scale numbers: confirmed.** In every sampled bin of the four exports the colour step equals the
   transcripts in that 10 × 10 µm bin. The lowest step holds 0 and 1, the highest 55 or more (*Cyp2f2*) or
   22 or more (*Aox3*).
-- **5D, *Aox3*: the sex inversion holds in all ten cores.** Mean log2(periportal/pericentral) transcripts
+- **5E, *Aox3*: the sex inversion holds in all ten cores.** Mean log2(periportal/pericentral) transcripts
   per hepatocyte, one value per core: female −1.42 (−1.52 to −1.35), male 0.35 (0.28 to 0.42). The male bias
   is consistent but small, about 1.3-fold. The male core drawn has the smallest bias of the five.
 
@@ -32,16 +32,17 @@ Tested on `transcripts.parquet` (quality value 20 or more) and the DAPI focus im
 
 | File | Content |
 | --- | --- |
-| `source_images/*.png` | Twenty Xenium Explorer exports, unchanged copies, eight for S13C, S13D and 5D and twelve for 2G, S13E and S13F; SHA-256 in `source_images.sha256` |
+| `source_images/*.png` | Twenty Xenium Explorer exports, unchanged copies, eight for S13C, S13D and 5E and twelve for 2G, S13E and S13F; SHA-256 in `source_images.sha256` |
 | `panel_data/coarse_registration.json` | Position of each export on the slide, from `xenium_image_panels_register.py` |
 | `panel_data/export_registration.csv` | Per export: measured scale bar, slide field, match score, sex; from `xenium_image_panels_prepare.py` |
+| `panel_data/marker_density.csv.gz` | 5E: *Gls2* and *Aox3* transcripts (quality value 20 or more) per 10 × 10 µm bin of the two fields; from `xenium_marker_density.py` |
 | `panel_data/s13d_cells.csv.gz` | Cell outlines and zonal calls in the two S13D fields; from the same script |
 | `panel_data/panel_log.csv` | Outline sizes and cells per type in the drawn fields; rewritten by the panel script |
 | `panel_data/main_figure_tiles.csv` | Figures 2G, S13E, S13F: one row per tile with export, gene, sex, core, scale bar, slide position, crop and rotation |
 | `panel_data/main_figure_log.csv` | Figures 2G, S13E, S13F: drawn scale-bar lengths, and each outline's place and area on the slide; rewritten by the script |
 | `panel_data/main_figure_check.csv` | Figures 2G, S13E, S13F: result of `--check` on the transcripts |
 
-A redraw needs only this folder. The two preparation scripts also need `cell_feature_matrix.h5`,
+A redraw needs only this folder. `xenium_marker_density.py` needs `transcripts.parquet`; the other two preparation scripts need `cell_feature_matrix.h5`,
 `cells.csv.gz`, `cell_boundaries.parquet` and `nucleus_boundaries.parquet` of BioImage Archive
 [S-BIAD3448](https://www.ebi.ac.uk/biostudies/BioImages/studies/S-BIAD3448), and the packages
 scikit-image and pyarrow, which the Workflow 10 environment does not hold. Export folders in the
@@ -55,7 +56,7 @@ tables (`20260414/`, `20260520/`, `20260315/`) are the dates of the exports.
   at the bar's own scale for every export.
 - Sex: slide position, plus Xist-positive hepatocytes in that core (female 93%, male 9%). Agrees with
   the file names.
-- One female core supplies S13C, S13D and the female half of 5D; one male core supplies the male half.
+- One female core supplies S13C, S13D and the female half of 5E; one male core supplies the male half.
 
 ## How each panel was made
 
@@ -68,8 +69,10 @@ tables (`20260414/`, `20260520/`, `20260315/`) are the dates of the exports.
   boundaries, colours the repository's `cell_type_annotations.csv`. A nucleus missing there because its
   pair was merged takes its partner's type (within 1 µm). The periportal field holds the portal vessel
   outlined in S13C.
-- **5D.** `*_viridisdensity.png`; the 22 viridis steps are replaced by 22 even greys, white (≤ 1) to black (≥ 22). Both sexes share one scale: their
-  discrete bin colours are identical, and the script stops if they are not.
+- **5E.** The counts of `marker_density.csv.gz` as even greys, white (≤ 1) to black (≥ 22), one scale for both genes
+  and both sexes. *Gls2* is periportal and has no sex bias in FCG hepatocytes (log fold change −0.016, FDR 1). The
+  *Aox3* counts equal the colour steps of `*_aox3_viridisdensity.png`, the Xenium Explorer exports of the same two
+  cores, in every bin of the two fields; the exports themselves are no longer drawn.
 
 ## Verification (24 December 2026)
 

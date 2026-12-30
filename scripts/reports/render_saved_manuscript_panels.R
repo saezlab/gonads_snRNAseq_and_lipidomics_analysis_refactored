@@ -16,7 +16,7 @@ source("scripts/reports/saved_panels_zonation.R")
 # drill-downs; they are drawn by scripts/reports/cohort_panels_subclass.R under Workflow 19.
 saved_panel_groups <- list(lipids = c("1B", "1C", "1D", "1E", "1F", "1G", "1H", "S1A", "S1B", "S1C", "S1D", "S1E",
   "S8A", "S8B", "S19C", "lipid_classes_below_enrichment_threshold"),
-  expression = c("2B", "2C", "2D", "2F", "5E", "S3I", "S4E", "cell_type_pseudobulk_pca",
+  expression = c("2B", "2C", "2D", "2F", "5D", "S3I", "S4E", "cell_type_pseudobulk_pca",
     "xx_testes_vs_ovaries_hepatocyte_genes", "xenium_panel_gene_selection"),
   networks = c("4A", "4B", "4C", "4F", "4G", "4G_male", "6F", "S9C", "S9A"),
   zonation = c("5C", "6A", "6B", "6C", "6D", "S14C", "S14F", "S17B"))

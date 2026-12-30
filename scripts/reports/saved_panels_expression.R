@@ -423,6 +423,9 @@ msp_xenium <- function(panel, io, paths) {
     hjust = c(1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1),
     lead_x = c(NA, NA, NA, NA, NA, 2.3, NA, NA, NA, NA, NA, NA), lead_y = c(NA, NA, NA, NA, NA, 2.9, NA, NA, NA, NA, NA, NA))
   stopifnot(setequal(placement$gene, d$gene[d$labelled]))
+  # Aox3, the gene of the images in Figure 5E, passes the sex threshold only and is named in black.
+  aox3 <- data.frame(gene = "Aox3", label_x = .72, label_y = -3.75, hjust = 0)
+  stopifnot("Aox3 of Figure 5D has left its group" = identical(d$category[d$gene == "Aox3"], "Testes only"))
   colours <- c(Other = "#DEDEDE", `PP only` = "#D3D3D3", `PC only` = "#C3C3C3",
     `Ovaries only` = "#EABDB9", `Testes only` = "#BBCAF0", msp_zonal_colours)
   d <- d[order(match(d$category, names(colours))), ]
@@ -431,6 +434,7 @@ msp_xenium <- function(panel, io, paths) {
     ggplot2::geom_hline(yintercept = c(-threshold, threshold), linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_point(size = 1.05) +
     msp_placed_labels(d, placement, "gene", "zonation_logfc", "sex_logfc", colours, gap = .06, size = 7, face = "italic") +
+    msp_placed_labels(d, aox3, "gene", "zonation_logfc", "sex_logfc", "black", gap = .06, size = 7, face = "italic") +
     # First-submission corner labels: they name the end of the zonation axis each corner belongs to,
     # red above the sex-bias threshold (ovaries) and blue below it (testes).
     msp_zone_corner_labels() +
@@ -452,7 +456,7 @@ msp_xenium <- function(panel, io, paths) {
 msp_expression <- function(panel, io, paths) {
   if (panel %in% c("2B", "2C", "cell_type_pseudobulk_pca")) return(msp_expression_pca(panel, io, paths))
   if (panel %in% c("2D", "S4E")) return(msp_expression_agreement(panel, io, paths))
-  if (panel %in% c("2F", "5E")) return(msp_xenium(panel, io, paths))
+  if (panel %in% c("2F", "5D")) return(msp_xenium(panel, io, paths))
   if (panel == "S3I") return(msp_pathway_heatmap(io, paths))
   if (panel == "xx_testes_vs_ovaries_hepatocyte_genes") {
     result <- msp_volcano(msp_rna_effects(io, paths, "XXT vs XXO"), "Difference, XXT vs XXO (SD)",

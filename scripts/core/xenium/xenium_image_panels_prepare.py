@@ -1,4 +1,4 @@
-"""One-off preparation for the Xenium image panels (Figures S13C, S13D and 5D).
+"""One-off preparation for the Xenium image panels (Figures S13C, S13D and 5E).
 
 Places the Xenium Explorer exports on the slide of BioImage Archive S-BIAD3448 and writes the two
 small tables the panel script reads. Needs the bundle's

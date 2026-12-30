@@ -144,7 +144,7 @@ fcg_composition_panel <- function(d) {
     ggtext::geom_richtext(data = brackets, ggplot2::aes(x = x + .006, y = (y + yend) / 2, label = label),
       inherit.aes = FALSE, angle = -90, vjust = 0, hjust = .5, fill = NA, label.colour = NA,
       label.padding = grid::unit(rep(0, 4L), "pt"), label.margin = grid::unit(rep(0, 4L), "pt"),
-      family = manuscript_panel_font, size = 7.7 / ggplot2::.pt) +
+      family = manuscript_panel_font, size = 6.2 / ggplot2::.pt) +
     ggplot2::scale_fill_manual(values = colours, guide = "none") +
     ggplot2::scale_y_discrete(labels = NULL) +
     ggplot2::scale_x_continuous(position = "top", breaks = seq(.3, .5, .05), labels = msp_sparse_labels(c(.3, .4, .5)),

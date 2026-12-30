@@ -870,11 +870,15 @@ does:
 All three, the match count and the envelope the points were laid out for are asserted, so
 a change in the matching or in the source table fails the render rather than printing a
 new number. Both axes are log2 pericentral over periportal as the saved table holds them:
-neither is negated as Figure 5E negates its zonation axis, and neither is taken as male
+neither is negated as Figure 5H negates its zonation axis, and neither is taken as male
 minus female as S15F draws its interaction, because the panel is read as an agreement
 plot between two measurements of one quantity. The caveats of S15F apply unchanged: the
 cohorts are wild-type, matching is by m/z alone and a match is a candidate, not an
 identification.
+
+The panel names three ions in each quadrant where the assays agree, those with the largest
+smaller of the two |log2 PC / PP|: PE 40:3, FA 20:3 and PI 40:4 pericentrally, FA 16:1,
+CL 74:8 and PE 38:7 periportally.
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=5G \

@@ -35,9 +35,7 @@ complement of PP, each test gives the same p on either block, so a bracket can
 sit in whichever block has room beside it.
 The heading row is drawn whole: RNA-FISH, the slide with its two coloured
 squares, an arrow, the slide scanner, an arrow and "zones". The slide and the
-scanner are the pictures that used to be added in Illustrator, now read from
-<artwork_dir> and placed at the page points they occupied there, so the panel
-can be linked instead of assembled by hand. The page stays transparent.
+scanner are read from <artwork_dir>. The row is centred on the black rectangle. The page stays transparent.
 """
 import os
 import re
@@ -230,7 +228,7 @@ def draw_plot(ax, fs, k=1):
                                          ("m_s_v", "m_g_v", "PP", p_gdx)):
         ya, yb = YPOS[rows.index((group_a, zone))], YPOS[rows.index((group_b, zone))]
         ax.plot([x, x + 0.4, x + 0.4, x], [ya, ya, yb, yb], color="k", lw=0.5 * k, clip_on=False)
-        P_TEXT.append(ax.text(x + 0.7, (ya + yb) / 2, p_label(test), va="center", ha="left", fontsize=fs, clip_on=False))
+        P_TEXT.append(ax.text(x + 0.7, (ya + yb) / 2, p_label(test), va="center", ha="left", fontsize=6.2, clip_on=False))
     ax.set_xlim(41, 59)
     ax.set_xticks([45, 50, 55])
 
@@ -255,28 +253,29 @@ def axes_at(x, y, width, height):
     return fig.add_axes([x / PAGE_W, 1 - (y + height) / PAGE_H, width / PAGE_W, height / PAGE_H])
 
 
-# The slide and the scanner, the heading row's two pictures, at the page points they occupied in
-# FCGL_Fig4.ai (x and y of the top left corner, width, height), so that the link needs no repositioning.
+# The slide and the scanner, the heading row's two pictures (x and y of the top left corner, width, height, in page
+# points). HEAD_DX moves the whole row right, so that it is centred on the black rectangle under it.
+HEAD_DX = 7.4
 # They go on their own axes first, so the squares and the type below are drawn over them.
 # interpolation="none" keeps them at their own 1130 and 1159 dpi instead of resampling to the figure's.
 for png, (px, py, pw, ph) in (("rna_fish_slide.png", (19.832, 18.036, 29.960, 10.964)),
                               ("slide_scanner.png", (68.774, 13.109, 20.000, 21.367))):
     pic = plt.imread(os.path.join(art_dir, png))
     assert abs(pic.shape[1] / pic.shape[0] / (pw / ph) - 1) < 1e-3, (png, pic.shape)   # never stretched
-    ax_pic = axes_at(px, py, pw, ph)
+    ax_pic = axes_at(px + HEAD_DX, py, pw, ph)
     ax_pic.imshow(pic, interpolation="none", aspect="equal")
     ax_pic.set_axis_off()
 
 page = axes_at(0, 0, PAGE_W, PAGE_H)
 page.set(xlim=(0, PAGE_W), ylim=(PAGE_H, 0))
 page.set_axis_off()
-page.text(60.9, 8, "RNA-FISH", fontsize=8)
-for x in (54.4, 90.5):                  # slide -> scanner, scanner -> zones
+page.text(61.3, 8, "RNA-FISH", fontsize=8)
+for x in (54.4 + HEAD_DX, 90.5 + HEAD_DX):                  # slide -> scanner, scanner -> zones
     page.plot([x, x + 9], [23.8, 23.8], color="k", lw=0.4, solid_capstyle="butt")
     page.fill([x + 12.17, x + 8.71, x + 8.71], [23.8, 21.8, 25.8], color="k", lw=0)
-page.text(104.4, 26.1, "zones", fontsize=8)
+page.text(104.4 + HEAD_DX, 26.1, "zones", fontsize=8)
 # The two squares on the slide: the pericentral and periportal probes, in the Cyp2e1 and Cyp2f2 colours.
-for sx, colour in ((32.070, "#e54141"), (38.156, "#4173d8")):
+for sx, colour in ((32.070 + HEAD_DX, "#e54141"), (38.156 + HEAD_DX, "#4173d8")):
     page.fill([sx, sx + 5.203, sx + 5.203, sx], [20.916, 20.916, 26.119, 26.119], color=colour, lw=0)
 
 axi = axes_at(29.12, 48.39, 101.92, 101.92 * CH / CW)      # centred over the dot-plot axes

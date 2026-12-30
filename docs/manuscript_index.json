@@ -5,7 +5,7 @@
     "2": "ABCDEFGHIJ",
     "3": "ABCDEFGH",
     "4": "ABCDEFGHIJK",
-    "5": "ABCDEFGHIJ",
+    "5": "ABCDEFGHIJK",
     "6": "ABCDEFGHI",
     "7": "ABCDEFGHIJKLM",
     "S1": "ABCDEFGHI",
@@ -29,8 +29,7 @@
     "S19": "ABCDEFG"
   },
   "continuation_panels": [
-    "Fig4G_male",
-    "Fig5D_plot"
+    "Fig4G_male"
   ],
   "table_count": 33,
   "sections": [
@@ -3072,45 +3071,6 @@
       "sections": [
         "04"
       ],
-      "title": "Xenium tissue images of Aox3 in a female and a male core",
-      "state": "output",
-      "producer": "10",
-      "workflows": [],
-      "assets": [
-        "scripts/core/sex_symbol.py",
-        "scripts/core/xenium/xenium_image_panels.py",
-        "data/Xenium/image_panels/README.md",
-        "data/Xenium/image_panels/panel_data/export_registration.csv",
-        "data/Xenium/image_panels/panel_data/panel_log.csv",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/xenium_manuscript_statistics.csv"
-      ],
-      "note": "Aox3 transcript density in one female and one male core, 1131 x 1131 um each, from the Xenium Explorer exports of the S-BIAD3448 run on one colour scale; 200 um scale bars. Fig5D_plot is its other page. The exports' 22 viridis steps are redrawn as 22 even greys, white (<= 1 transcript per bin) to black (>= 22); the counts and the ends of the scale are unchanged."
-    },
-    {
-      "refs": [
-        "Fig5D_plot"
-      ],
-      "sections": [
-        "02"
-      ],
-      "title": "Aox3 zonation in each Xenium core, under the images of Figure 5D",
-      "state": "output",
-      "workflows": [],
-      "assets": [
-        "scripts/reports/figure_5d_zonation_panel.R",
-        "scripts/core/xenium/aox3_panel_sources.py",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/aox3_zonation_by_core.csv"
-      ],
-      "note": "The ten cores of the microarray as replicates, pericentral and periportal mean per core. The letter E on the images labels both pages.",
-      "producer": "10"
-    },
-    {
-      "refs": [
-        "Fig5E"
-      ],
-      "sections": [
-        "04"
-      ],
       "title": "Hepatocyte zonation bias versus sex bias in Xenium",
       "state": "output",
       "workflows": [
@@ -3121,8 +3081,33 @@
         "support/FCGL_Xenium_Panel.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx"
       ],
-      "note": "The retained Portal_vs_Central and All_Hepatocytes_Sex sheets are joined by gene. The colours use the display cutoff |logFC| > 0.5 on each axis. Workflow 10 rebuilds both sheets from BioImage Archive S-BIAD3448, and the saved-panel renderer draws 5E from that run with --input-root: 41 of the 81 gdg genes pass the cutoff on both axes.",
+      "note": "The retained Portal_vs_Central and All_Hepatocytes_Sex sheets are joined by gene. The colours use the display cutoff |logFC| > 0.5 on each axis. Workflow 10 rebuilds both sheets from BioImage Archive S-BIAD3448, and the saved-panel renderer draws 5D from that run with --input-root: 41 of the 81 gdg genes pass the cutoff on both axes.",
       "producer": "saved_manuscript_panels"
+    },
+    {
+      "refs": [
+        "Fig5E"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Xenium tissue images of Gls2 and Aox3 in a female and a male core",
+      "state": "output",
+      "producer": "10",
+      "workflows": [],
+      "assets": [
+        "scripts/core/sex_symbol.py",
+        "scripts/core/xenium/xenium_image_panels.py",
+        "data/Xenium/image_panels/README.md",
+        "data/Xenium/image_panels/panel_data/export_registration.csv",
+        "data/Xenium/image_panels/panel_data/marker_density.csv.gz",
+        "scripts/core/xenium/xenium_marker_density.py",
+        "data/Xenium/image_panels/panel_data/panel_log.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/xenium_manuscript_statistics.csv",
+        "scripts/core/xenium/aox3_panel_sources.py",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/aox3_zonation_by_core.csv"
+      ],
+      "note": "Transcript density of Gls2 (periportal, without a sex bias) and Aox3 in one female and one male core, one 994 x 1131 um field a sex, in 10 um bins of the S-BIAD3448 run, white (<= 1 transcript per bin) to black (>= 22); 200 um scale bars. The bins were counted from the deposit's transcripts. aox3_zonation_by_core.csv holds the periportal minus pericentral difference of Aox3 in all ten cores."
     },
     {
       "refs": [
@@ -3161,7 +3146,7 @@
         "docs/workflow_plans/19_manuscript_cohort_panels.md",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS15F_sorted_maldi_ions.csv"
       ],
-      "note": "New on 28 December 2026, in the corner the three-way comparison held for a day, which went to the supplement as Figure S15G. James: \"replace the new 5H with a plot showing MALDI-MSI zonation bias vs spatial sorting zonation bias for all matched lipids; theme-wise as close as possible to E\". The prior question to Figure S15F's: before the sex x zone interaction is believed to replicate between the two spatial assays, do they agree about zonation itself? One point per matched ion over the same 126 sorted-to-MALDI matches that S15F draws, read from the committed FigureS15F_sorted_maldi_ions.csv so the two panels cannot drift apart; nothing is recomputed from the deliveries. The plotted value is the mean of the female and the male log2 PC / PP in each assay, so the panel is about zonation and not about sex, and the two sexes' correlations are printed as well because a mean can agree while neither sex does: Spearman rho +0.299 (p 6.8e-4), 79 of 126 ions agreeing in sign, +0.251 in females and +0.324 in males. Both axes are log2 pericentral over periportal as the saved table holds them, neither negated as Figure 5E negates its zonation axis nor taken as male minus female as S15F draws its interaction, because the panel is read as an agreement plot between two measurements of one quantity. The three correlations, the match count and the envelope the points were laid out for are asserted, so a change in the matching or the source table fails the render instead of printing a new number. Themed on the MALDI scatter beside it (Figure 5F): the same msp_theme sizes, the same 0.24 pt dashed zero lines and 1.05 pt points, no legend box, the agreeing ions in black over the rest in grey. It was drawn at 176 x 204 pt for one day so that its ink ended level with the two MALDI image panels at 738.66 pt. SWAPPED WITH THE MALDI SEX-BIAS SCATTER ON 28 DECEMBER 2026 and SQUARED TO 175 x 175 pt. James: \"swap f and g, because sex-agnostic (g) should come before sex-biased (f)\", \"5g: can you make it format-wise as close as possible to 5f\", \"5g: label the four specific points that will be shown in h-i\", and answer 18, \"5G becomes shorter, like 5F\". So this panel is Figure 5F, it has moved up into the middle of the left column, and it is redrawn at the square of the panel it is matched to rather than scaled to it; the 29 pt of height that frees is what pays for the merged Figure 5E cartoon. Brought into line with Figure 5G: one-line bold-keyword axis titles (\"Sorted hepatocytes (log2 PC / PP)\", \"MALDI-MSI (log2 PC / PP)\") in place of the two-line markdown ones, and the Figure 5 ions named on their points in 7 pt bold with a leader, by hand-placed spots, exactly as maldi_scatter_labels() names them in 5G. ONLY THREE OF THE FOUR NAMES CAN BE DRAWN: CerP 40:1;O2 has no sorted measurement at all - the sorted lipidome holds no ceramide-phosphate species - so it is not one of the 126 matched ions and has no point to label, for the same reason its facet left the Figure 5H zonation plot. SM 40:1;O2 (sorted 0.178, MALDI 0.309), PI 40:6 (0.158, 0.380) and PI 36:2 (-0.108, -0.049) are named, and the producer asserts both the set and that no name is set on top of a marker. The statistics block stays in the top left corner, where its widest line (86 pt against a 140 pt plotting area) is the only place it fits, and the head room went from 0.20 to 0.30 of the data range because at 175 pt the topmost ion (0.226, 0.431) printed through its third line. Page 175 x 175 pt, placed at 100%. 29 December 2026: this panel was Figure 5F and is Figure 5G, redrawn in the format of the MALDI scatter below it (Figure 5H): symmetric axes, and no coefficient on the page. The least-squares line stays; its Pearson r is 0.25 and belongs to the legend. Dashed lines mark |log2 PC / PP| = 0.05 on both axes, the zonation cutoff of Figure 5H. Points are grey and the labelled ones black, because a point averages both sexes (30 December 2026). Bold names are the MS/MS-confirmed ions; the plain ones come from maldi_rule_ions(), one per 5H group that has no confirmed ion."
+      "note": "New on 28 December 2026, in the corner the three-way comparison held for a day, which went to the supplement as Figure S15G. James: \"replace the new 5H with a plot showing MALDI-MSI zonation bias vs spatial sorting zonation bias for all matched lipids; theme-wise as close as possible to E\". The prior question to Figure S15F's: before the sex x zone interaction is believed to replicate between the two spatial assays, do they agree about zonation itself? One point per matched ion over the same 126 sorted-to-MALDI matches that S15F draws, read from the committed FigureS15F_sorted_maldi_ions.csv so the two panels cannot drift apart; nothing is recomputed from the deliveries. The plotted value is the mean of the female and the male log2 PC / PP in each assay, so the panel is about zonation and not about sex, and the two sexes' correlations are printed as well because a mean can agree while neither sex does: Spearman rho +0.299 (p 6.8e-4), 79 of 126 ions agreeing in sign, +0.251 in females and +0.324 in males. Both axes are log2 pericentral over periportal as the saved table holds them, neither negated as Figure 5H negates its zonation axis nor taken as male minus female as S15F draws its interaction, because the panel is read as an agreement plot between two measurements of one quantity. The three correlations, the match count and the envelope the points were laid out for are asserted, so a change in the matching or the source table fails the render instead of printing a new number. Themed on the MALDI scatter beside it (Figure 5F): the same msp_theme sizes, the same 0.24 pt dashed zero lines and 1.05 pt points, no legend box, the agreeing ions in black over the rest in grey. It was drawn at 176 x 204 pt for one day so that its ink ended level with the two MALDI image panels at 738.66 pt. SWAPPED WITH THE MALDI SEX-BIAS SCATTER ON 28 DECEMBER 2026 and SQUARED TO 175 x 175 pt. James: \"swap f and g, because sex-agnostic (g) should come before sex-biased (f)\", \"5g: can you make it format-wise as close as possible to 5f\", \"5g: label the four specific points that will be shown in h-i\", and answer 18, \"5G becomes shorter, like 5F\". So this panel is Figure 5F, it has moved up into the middle of the left column, and it is redrawn at the square of the panel it is matched to rather than scaled to it; the 29 pt of height that frees is what pays for the merged Figure 5E cartoon. Brought into line with Figure 5G: one-line bold-keyword axis titles (\"Sorted hepatocytes (log2 PC / PP)\", \"MALDI-MSI (log2 PC / PP)\") in place of the two-line markdown ones, and the Figure 5 ions named on their points in 7 pt bold with a leader, by hand-placed spots, exactly as maldi_scatter_labels() names them in 5G. ONLY THREE OF THE FOUR NAMES CAN BE DRAWN: CerP 40:1;O2 has no sorted measurement at all - the sorted lipidome holds no ceramide-phosphate species - so it is not one of the 126 matched ions and has no point to label, for the same reason its facet left the Figure 5H zonation plot. PI 40:4, PE 40:3 and FA 20:3 (pericentral) and CL 74:8, FA 16:1 and PE 38:7 (periportal) are named, and the producer asserts both the set and that no name is set on top of a marker. The statistics block stays in the top left corner, where its widest line (86 pt against a 140 pt plotting area) is the only place it fits, and the head room went from 0.20 to 0.30 of the data range because at 175 pt the topmost ion (0.226, 0.431) printed through its third line. Page 175 x 175 pt, placed at 100%. 29 December 2026: this panel was Figure 5F and is Figure 5G, redrawn in the format of the MALDI scatter below it (Figure 5H): symmetric axes, and no coefficient on the page. The least-squares line stays; its Pearson r is 0.25 and belongs to the legend. Dashed lines mark |log2 PC / PP| = 0.05 on both axes, the zonation cutoff of Figure 5H. Points are grey and the labelled ones black, because a point averages both sexes (30 December 2026). The names are sum compositions: in each quadrant where the assays agree, the three ions with the largest smaller of the two |log2 PC / PP|."
     },
     {
       "refs": [
@@ -3209,7 +3194,7 @@
       "sections": [
         "04"
       ],
-      "title": "Abundance of SM 40:1;O2 and PI 36:2 in sorted pericentral and periportal hepatocytes",
+      "title": "SM 40:1;O2 and PI 36:2 in sorted hepatocytes, by sex",
       "state": "output",
       "producer": "19",
       "workflows": [],
@@ -3219,7 +3204,26 @@
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure5J_zonation_points.csv",
         "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure5J_zonation_stats.csv"
       ],
-      "note": "Negative-ion TIC-normalised abundance in each sorted fraction of five female and five male mice, scaled to the maximum of each lipid; one plot per lipid, each with its own y axis title. The sex x zone p compares the per-mouse log2 PC / PP of the two sexes (two-sided t test): 0.016 for SM 40:1;O2 and 0.0022 for PI 36:2, checked against the Figure S15F species table."
+      "note": "Negative-ion TIC-normalised abundance in magnetically sorted hepatocytes of five female and five male mice, joined to the rows of Figure 5I, on y axes shared with Figure 5K. SM 40:1;O2: log2 abundance in the pericentral fraction, in SD about the mean of all mice (two-sided t test on log2 abundance, p = 1.0 x 10^-6; male minus female +1.26). PI 36:2: per-mouse log2(PC / PP); the sex x zone p compares the ratios of the two sexes (two-sided t test, 0.0022). The sex x zone p of SM 40:1;O2 is 0.016. The zonation means are checked against the Figure S15F species table."
+    },
+    {
+      "refs": [
+        "Fig5K"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Elovl3, Cers6, Mtmr11 and Fads2 in FCG hepatocytes, by gonadal sex",
+      "state": "output",
+      "producer": "05",
+      "workflows": [],
+      "assets": [
+        "scripts/reports/figure_5k_lipid_enzymes.R",
+        "docs/workflow_plans/05_zonation_analysis.md",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/lipid_enzyme_zonation/tables/lipid_enzyme_zonation_stats.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/lipid_enzyme_zonation/tables/lipid_enzyme_zonation_points.csv"
+      ],
+      "note": "Pericentral and periportal pseudobulk profile of 43 FCG mice (21 with ovaries, 22 with testes), counts per million plus one, on the y axes of Figure 5J. Elovl3 and Cers6: log2 pericentral expression, in SD about the mean of all mice. Mtmr11 and Fads2: per-mouse log2(PC / PP). Two-sided t tests on log2 values, BH-adjusted over the 11,510 genes with a mean of at least 2 counts per million. Pericentrally, Elovl3 is higher and Cers6 lower with testes; Mtmr11 and Fads2 lean periportal with testes, as PI 36:2 does."
     },
     {
       "refs": [
@@ -4267,7 +4271,7 @@
       "assets": [
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx"
       ],
-      "note": "The retained Xenium workbook is Table S25. Central_vs_MidLobular, MidLobular_vs_Portal and Portal_vs_Central each report 100 genes. The last sheet supplies Figure 5E. Workflow 10 reproduces all three sheets from BioImage Archive S-BIAD3448."
+      "note": "The retained Xenium workbook is Table S25. Central_vs_MidLobular, MidLobular_vs_Portal and Portal_vs_Central each report 100 genes. The last sheet supplies Figure 5D. Workflow 10 reproduces all three sheets from BioImage Archive S-BIAD3448."
     },
     {
       "refs": [
@@ -4695,7 +4699,7 @@
         "04",
         "05"
       ],
-      "role": "Xenium tables rebuilt from the public BioImage Archive deposit S-BIAD3448 and checked against the retained assay exports. The tissue images (Figures 2G, 5D, S13C, S13D, S13E, S17D) are Xenium Explorer exports placed by script."
+      "role": "Xenium tables rebuilt from the public BioImage Archive deposit S-BIAD3448 and checked against the retained assay exports. The tissue images (Figures 2G, 5E, S13C, S13D, S13E, S17D) are Xenium Explorer exports placed by script."
     },
     {
       "workflows": [
@@ -5043,7 +5047,7 @@
       "02": "39e13dfcc405df99074eb7aa35261a2864978d91fb69e2c7c8e1ddcdf525bc35",
       "03": "844e335722cb9ff249d95ebbe2994024db10ee613d96660eb1d381510b5e460a",
       "04": "4a71874b5a4fc74f8a330fc8f60565ec26ed2e050592206bbbfd217f51962567",
-      "05": "48d18f9e1c47e1f9907c1f687fe6c354c63fb78963c629e82df5c68cae779e68",
+      "05": "5bb655a165f1b09267e06af7de34ceaf62a2fcfc91e2e6eb09a66a001267bbfa",
       "05b": "e49c061b8cf9041219bda85e72dbdb1f70d266b7e2475b62667da115d953be9a",
       "05c": "1739cea32c99cd68c158f5e6ed0d9963ca49fdb10d3309c9a61a4ddb30471229",
       "06": "713b3d5922f33c2c2e1fe517f613a50fbab421c35cbe0e1a412b037a29bb84fe",
@@ -5052,23 +5056,23 @@
       "07c": "e6a6c532b4ed894f1744d66a07f7c21e3d3e6f75ee8f67f54e385f2d638ed5e0",
       "08": "602bb8d479a843e9054a99d08f331397ffdb65245472894ab5c39200d97300e6",
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
-      "10": "571e4e7a9a1264309017fa72a6cd3ffefb5922717d8063a1dddc6099fc524ff5",
+      "10": "00346aa9c3a52574512a2261578aed43a4847e99efd57d7e7a2553ddc7cfcbe8",
       "11": "72056298da00e9a0ee5a850dbb8753805dbd4d86bf25b693aa60505ed313054d",
       "12": "92a055e5773413be0fd8364187264d3e0891b27dd5ff7d46c54912d94109bf85",
       "14": "86ff9c5a80bbf58fb034831941356f50fbac1af8112be4da920928a178f36dd1",
       "15": "e9342a66fa5e6e10b871844540f7bfa911b61c07048fed312297fd805abe6eea",
       "16": "69986445980d6f2624d319d03b19d28705bef96ad052a5ca151b3dbac5cfa724",
       "17": "37cee43432716f510434a3cb1aeba1a6beab693fad9a23cda3a84d18d2672727",
-      "18": "993b0af25edf07c962e8964fc273951b81beadc5aae856569ec1cb5b1d85393d",
-      "19": "acd64cb0eae9e7a21a324f35e56d121b3174bf64f03ec2b4952c4058d8326338",
-      "23": "2288b110a15d2c3a44d3237d9133f3e2964994ebf0460f8334a01c78e0219808",
-      "24": "8624c0fd2c73a3ef6862b4571c5ae89f8c5348cd08388299145ec0e644f3a7c1",
+      "18": "76abf63889f0e3cb8e2eddd9f4292321d58387628fec3cf46749abf1de97db6f",
+      "19": "05c3be015ca8f9fde5c71335fe125a9a44aa44c1e9fbd447deb77e3c6063ad18",
+      "23": "cfaf89753b650be2b4bbd81e308ff74d6742bca8f8cbb8f03ffe46eafe484fad",
+      "24": "fe3cc6937799643ed8e8f53f5b77b5ce7fc1533fc25ef8db4fbc246782578f2e",
       "25": "3232628295c3ee76d5d3d802e4ad6c7859c21879c3ae78c14e37d407e26ab708",
-      "26": "b947fa32aef329d01ea1c582ca3134d1308672f51164f1fb05e73813800bd10a",
+      "26": "39494188acf757689264d5638d630c397a68b1901b11ff271dc083fa326678ce",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "0cb828c17862176b4824609c09af1a3a78aaf99a1f4105254419a3725586bf0b",
       "29": "a78bb21b8a3ba1da8b445516c991d8a12936d9fa7bd97be304d5aac4ea927e03",
-      "30": "2cea4535b53a86bfbc3716aab8bbbe2b3fd4469ca9093817a917ed2fcbc16c1a",
+      "30": "7d5a6916510f0164dbf06727b1592f83be984a2c728740773d817ffee034adeb",
       "31": "2532db14a015bddd9bf3591e338465887b0d467014bb9047957415522a0d4cb0",
       "32": "7e64b8f80cde1d67393af78c04487c30b41fd7113aafad400c5b53f1b9c9f82b",
       "33": "10716104d5069ed4e15f7e02a667d4a4fb9e0f61ea87199c234e480b8f09f1ac",
@@ -5099,21 +5103,21 @@
       "56": "1afda31448abb8575a169118271c4578d288eb3797f2dd8d4559d88453c35ff9",
       "6A_layouts": "0e47d5e2bcf1ec6decfe11d1423002f3d6f91581ab397dbac057cfb3aeb52fd3",
       "6BE_manuscript": "a0fc6b5ca823edfbcf655a00cd041d506d52cdc9c116a5ab9d9de5e993e3de8f",
-      "6BE_revised": "a590a86d21fda3866c42fbe8c682356bb12e8f648bde05a74fcda0e8465b7337",
+      "6BE_revised": "6fd77f2157b44a924c0ed977fd8a55089ebcaa19f52d3971bb461aa105c52740",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "053d19c43dcf91c3d3f1d52ca30b48df753108e929c907aa1ba0285674474795",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "596733b0d3d1fd923d095b28219f58cef28d948a1c3f9c3956080e08aa84b3a1",
+      "MOON_MANUSCRIPT": "6da9d4c40110a50b50df1c040fa7b1e6bfd906279d7dd3d6f07cb0af080444c7",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "8549c694bc70b5975f9bef1c0c72aaa3f5c7bf1e2279e1c9f90a7567dc8bd364",
-      "enzyme_knockdown_arm_grid": "dea782d196e8af4f4fc7c8fa30e4cf8c1646beaa9d8885cb84868bd4a391b3ae",
+      "enzyme_knockdown_arm_grid": "28904baa4c4254783c0707215058892ecc00a912132b72c70ea05c62ecf5d1fc",
       "enzyme_knockdown_class_survey": "550aeb4e75862f7c899a7e5b566488df0cb7fec35a5cabfa81cfc6c5a115433e",
       "enzyme_knockdown_design_schematic": "bd96ca0158ee41f4b57fa4348012869a376b8b7f33a0ede9bd77a99fffda454e",
-      "enzyme_panel_zonation": "f0cac48225151e66d12be9498de0e71f92593e0e09b850d667034c58f00958d8",
-      "saved_manuscript_panels": "40e73774bbabda0092dd6bf59762b27df4f6bcb50cdb0c14ceacdb50e4d31abf",
-      "spatial_sorting_design_schematic": "8998e7d8cd9f64136bdb5807c66466a864a4b816b1a426c6b919e6a2ac54fffa",
-      "sphingolipid_chain_length_panels": "a5fdba7bd500ce264907bbc1a4d6cb18c1a93e9793ffad7560aece21e77afb67"
+      "enzyme_panel_zonation": "8fc59ea836dd80ccfddddb808c123c8ba8887d7e1201b9d98f9da7280d78f2ae",
+      "saved_manuscript_panels": "2efb9e20dd9f1033d63ea672bbba39771c8fcfed089c97775828764f3278fd20",
+      "spatial_sorting_design_schematic": "a9ca776650c454903844170c032188334a1d5edeb0fa21412cc1d0288f8d70b7",
+      "sphingolipid_chain_length_panels": "47696e5e5184eca3465c9aa6ffc364f617b9c11ac65b089d6f613e0d0e12f5f1"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -5127,14 +5131,14 @@
       "scripts/core/maldi_msi": "27a126c54817b2ca8537734681385e85e0f5e3e6f058de676d3784f04d6d188b",
       "scripts/core/maldi_msi/notebooks": "d19f66ee7819b1294a856e98741706c19d5c8a59217f1e009181f21c491d58da",
       "scripts/core/sorted_hepatocytes": "0f70a5ca4125655ba6f5ce7d06a87a7886763217b3ba3738d452357f02c1dcdf",
-      "scripts/core/xenium": "729de8e0cc7f634e7910432b3d88b6ff79ccb87bb5c078c81e0c07ad8e4152b4",
+      "scripts/core/xenium": "93f9d9235901d7853d88a754a488007944bbd4b1caf9a9af3b6e708564caa72b",
       "scripts/figures": "b15856d7816b3897107c8afd9c1a7e48d2e075b78f7e5e640b13031db5d4ff82",
       "scripts/figures/assemble": "9b80c26838cce7554ee11d5e6e49f557a185115af473d16b5816884be97cf237",
       "scripts/maintenance": "0ffc05b00f6afadc3842699e0a800ac5c978bbce2ed690b9dcdca4b8f257a4a4",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "a63087b0d0d8edc5055b3c34811d36f8edcfe3cba3b34fd4560e58bd63c23445",
+      "scripts/reports": "69a246e1ce1ff50dc2070ba3a92fb15f5ca0ff7611174c68fcf43a4115d10e24",
       "scripts/runners": "15c31bbcc91e9d0a679d5f3b7c2c9604505b01d5b17e71e8fa8d2ab8809015cb",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",

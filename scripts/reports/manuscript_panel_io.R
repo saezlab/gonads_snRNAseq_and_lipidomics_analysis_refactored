@@ -910,3 +910,73 @@ msp_diet_key <- function(x, y, line = FALSE, facet = NULL) {
   ggplot2::layer(data = facet, stat = "identity", position = "identity", geom = ggplot2::GeomCustomAnn, inherit.aes = FALSE,
     params = list(grob = key, xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf))
 }
+
+# Figures 5J and 5K: the two lipids of 5I and enzymes of the same pathways. The row of SM 40:1;O2 is the level in the
+# pericentral hepatocytes, log2, in SD about the mean of all mice; the row of PI 36:2 is the per-mouse log2(PC / PP). The two
+# panels stand side by side, a row a lipid, and only 5J draws the y axis, so both read these limits, ticks and heights.
+# Points, from the top of the two pages, which are level on the artboard.
+MSP_PC_PP_PAGE_HEIGHT <- 273
+MSP_PC_PP_PLOT <- c(width = 44, height = 92)
+MSP_PC_PP_TOP <- c(30.92, 162.48)
+MSP_PC_PP_HEAD <- 17                                        # the bracket and its label, over the axis
+MSP_PC_PP_ROWS <- list(
+  "SM 40:1;O2" = list(title = "Relative PC level (SD)", limits = c(-2, 2), ticks = -2:2, labelled = c(-2, 0, 2)),
+  "PI 36:2" = list(title = "log2(PC / PP)", limits = c(-2, 1), ticks = -2:1, labelled = -2:1))
+# From the top of a plot to its zero line: the height of the axis title and of the line from 5I.
+MSP_PC_PP_ZERO <- vapply(MSP_PC_PP_ROWS, function(row) MSP_PC_PP_HEAD +
+  row$limits[2L] / diff(row$limits) * (MSP_PC_PP_PLOT[["height"]] - MSP_PC_PP_HEAD), 0)
+
+# p = 0.0022, or p = 1.0 x 10^-6, as an expression for a grid text.
+msp_p_expression <- function(p) {
+  if (p >= .001) return(bquote(italic(p) == .(formatC(p, digits = 2, format = "g"))))
+  parts <- strsplit(formatC(p, digits = 1, format = "e"), "e", fixed = TRUE)[[1L]]
+  bquote(italic(p) == .(parts[1L]) %*% 10^.(as.integer(parts[2L])))
+}
+
+# One plot in the box style of Figures 6E and 6H: a box a sex in its colour, females left and males right, a black point a
+# mouse, a dashed line at zero, behind them, and the bracket of the sex comparison. p is written over the bracket.
+msp_pc_pp_plot <- function(values, sex, row, left, p, name = NULL, axis = FALSE, radius = 1.42) {
+  scale <- MSP_PC_PP_ROWS[[row]]
+  top <- MSP_PC_PP_TOP[[match(row, names(MSP_PC_PP_ROWS))]]
+  width <- MSP_PC_PP_PLOT[["width"]]; height <- MSP_PC_PP_PLOT[["height"]]
+  stopifnot("A mouse lies outside the shared axis of Figures 5J and 5K" =
+      all(values >= scale$limits[1L] & values < scale$limits[2L]),
+    setequal(sex, c("female", "male")))
+  head <- MSP_PC_PP_HEAD
+  y <- function(v) top + head + (scale$limits[2L] - v) / diff(scale$limits) * (height - head)
+  centre <- left + width * c(female = .27, male = .73)
+  set.seed(1L)
+  marks <- lapply(c("female", "male"), function(s) {
+    v <- values[sex == s]
+    # The box and whiskers of geom_boxplot(): quartiles, and the last mouse within 1.5 interquartile ranges.
+    q <- stats::quantile(v, c(.25, .5, .75), names = FALSE)
+    ends <- range(v[v >= q[1L] - 1.5 * (q[3L] - q[1L]) & v <= q[3L] + 1.5 * (q[3L] - q[1L])])
+    half <- .185 * width
+    across <- (sample(length(v)) - (length(v) + 1) / 2) / max(length(v) - 1, 1) * half
+    list(msp_page_line(rep(centre[[s]], 2L), y(c(ends[2L], q[3L])), .43), msp_page_line(rep(centre[[s]], 2L), y(c(q[1L], ends[1L])), .43),
+      grid::rectGrob(msp_x(centre[[s]]), msp_y(y(q[1L])), grid::unit(2 * half, "bigpts"),
+        grid::unit(y(q[1L]) - y(q[3L]), "bigpts"), vjust = 0,
+        gp = grid::gpar(fill = MSP_SEX_COLORS[[s]], col = "black", lwd = msp_lwd(.43), linejoin = "mitre")),
+      msp_page_line(centre[[s]] + c(-half, half), rep(y(q[2L]), 2L), .43),
+      grid::circleGrob(msp_x(centre[[s]] + across), msp_y(y(v)), grid::unit(radius, "bigpts"),
+        gp = grid::gpar(fill = "black", col = NA)))
+  })
+  zero <- grid::linesGrob(msp_x(left + c(0, width)), msp_y(rep(y(0), 2L)),
+    gp = grid::gpar(col = "grey32", lwd = msp_lwd(.5), lty = "44", lineend = "butt"))
+  foot <- top + height
+  # The bracket stands within the height of the axis, its arms clear of the highest point of either panel.
+  bar <- top + c(19.5, 16.5)[[match(row, names(MSP_PC_PP_ROWS))]]
+  stopifnot("A mouse reaches the bracket of Figure 5J or 5K" = min(y(values)) - radius > bar + 3)
+  text <- grid::textGrob(msp_p_expression(p), msp_x(left + width / 2), msp_y(bar - 3), hjust = .5, vjust = 0,
+    gp = grid::gpar(fontsize = 6.2, fontfamily = manuscript_panel_font))
+  symbols <- lapply(c("female", "male"), function(s) msp_sex_symbol(s,
+    msp_x(centre[[s]] - if (s == "male") .5 * .72 * 72 / 25.4 else 0),
+    msp_y(foot + 9) + grid::unit((if (s == "female") .95 else -.5) * .72, "mm"), MSP_SEX_COLORS[[s]])$geom_params$grob)
+  c(list(zero), unlist(marks, recursive = FALSE), symbols, list(text,
+      msp_page_line(centre[c(1L, 1L, 2L, 2L)], bar + c(3, 0, 0, 3), .43),
+      msp_page_line(left + c(0, width), rep(foot, 2L), .2)),
+    if (!is.null(name)) list(msp_page_text(name, left + width / 2, bar - 15.5, 7, face = "bold.italic", hjust = .5)),
+    if (axis) c(list(msp_page_line(rep(left, 2L), c(y(scale$limits[2L]), foot), .2)),
+      lapply(scale$ticks, function(v) msp_page_line(left - c(0, 2.27), rep(y(v), 2L), .2)),
+      lapply(scale$labelled, function(v) msp_page_text(sub("-", "\u2212", format(v)), left - 4, y(v) + 2.5, 7, hjust = 1))))
+}

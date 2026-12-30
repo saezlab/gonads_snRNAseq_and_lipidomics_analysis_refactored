@@ -272,18 +272,21 @@ FIG5G_THRESHOLD <- .05
 # The axes are symmetric about zero, as Figure 5H's are, and hold the envelope below.
 FIG5G_LIMITS <- list(x = c(-.76, .76), y = c(-.45, .45))
 SORTED_MALDI_ZONATION_N <- 126L
-# The four ions Figure 5H names, and where each name is set on this panel. text_x,
-# text_y is the end of the name the leader does NOT leave from, in data units; hjust says which end
-# that is, as in maldi_scatter_labels(). CerP 40:1;O2 carries no spot because the sorted lipidome has
-# no ceramide-phosphate species and the ion is therefore not among the 126 matches (see above).
-SORTED_MALDI_ZONATION_IONS <- c("CerP 40:1;O2", "SM 40:1;O2", "PI 36:2", "PI 40:6")
-SORTED_MALDI_ZONATION_SPOTS <- utils::read.csv(text = "label,text_x,text_y,hjust
-SM 40:1;O2,-.12,.330,1
-PI 40:6,-.12,.410,1
-PI 36:2,.06,-.380,0
-PE 40:3,.47,.410,0
-CL 74:8,-.42,-.330,1
-PS 38:6,-.30,-.410,1")
+# The ions named: in each of the two quadrants where the assays agree, the three with the largest smaller of the two
+# |log2 PC / PP|. The names are sum compositions. text_x, text_y is the end of the name the leader does NOT leave from,
+# in data units; hjust says which end that is.
+SORTED_MALDI_ZONATION_SPOTS <- utils::read.csv(text = "species,label,text_x,text_y,hjust
+PI(40:4),PI 40:4,.29,.460,0
+PE(20:0_20:3),PE 40:3,.49,.405,0
+FA(20:3),FA 20:3,.575,.300,1
+CL(18:1_18:2_18:2_20:3),CL 74:8,-.42,-.200,1
+FA(16:1),FA 16:1,-.42,-.300,1
+PE(16:1_22:6),PE 38:7,-.30,-.390,1")
+sorted_maldi_agreed_ions <- function(ions, n = 3L) {
+  agreed <- pmin(abs(ions$sorted_zonation), abs(ions$maldi_zonation)) * ions$same_sign_zonation
+  ions[unlist(lapply(c(1, -1), function(side)
+    utils::head(order(ifelse(sign(ions$sorted_zonation) == side, agreed, -1), decreasing = TRUE), n))), , drop = FALSE]
+}
 # The envelope the panel was laid out for, a hundredth of a unit outside the data as it stands
 # (sorted -.533 to .750, MALDI -.300 to .431). The axes are left to ggplot's expansion rather than
 # fixed to these numbers, so this is an assertion and not a clipping rule: a point that leaves the
@@ -333,28 +336,14 @@ sorted_maldi_zonation_panel <- function(path) {
   maldi <- new.env()
   sys.source("scripts/core/maldi_msi/maldi_msi_analysis.R", envir = maldi)
   stopifnot("A Figure 5G ion has no Figure 5H group" = all(ions$maldi_category %in% names(maldi$MALDI_ZONE_SEX_COLOURS)))
-  # The Figure 5 ions, named on their own points as Figure 5H names them. The leader leaves the end of
-  # the name that hjust does not set, so the words never cross the line that points at the marker.
-  named <- ions[!is.na(ions$maldi_figure4_lipid) & nzchar(ions$maldi_figure4_lipid), , drop = FALSE]
-  named$label <- named$maldi_figure4_lipid
-  # Beside them, in plain type, one ion for each group of Figure 5H that has none of them, found by the rule and
-  # checked against the three Figure 5H names.
+  # Figure 5H names three of its ions by a rule over this panel's ions.
   rule <- maldi$maldi_rule_ions(ions)
-  stopifnot("The naming rule of Figures 5G and 5H no longer gives the three ions they name" =
+  stopifnot("The naming rule of Figure 5H no longer gives the three ions it names" =
     setequal(paste(rule$maldi_id, rule$species), paste(maldi$MALDI_RULE_IONS$expt4_id, maldi$MALDI_RULE_IONS$species)))
-  rule$label <- maldi$MALDI_RULE_IONS$lipid[match(rule$maldi_id, maldi$MALDI_RULE_IONS$expt4_id)]
-  confirmed <- named$label
-  named <- rbind(named, rule)
-  spots <- SORTED_MALDI_ZONATION_SPOTS
-  stopifnot(
-    "The ions Figure 5G names are not the ones with a place for their name" =
-      setequal(named$label, spots$label) && nrow(named) == nrow(spots),
-    "An ion named here is no longer one of the four Figure 5H names" =
-      all(confirmed %in% SORTED_MALDI_ZONATION_IONS),
-    "CerP 40:1;O2 has appeared in the sorted-to-MALDI matches and now needs a spot of its own" =
-      !"CerP 40:1;O2" %in% ions$maldi_figure4_lipid)
-  named <- merge(named, spots, by = "label")
-  named$face <- ifelse(named$label %in% confirmed, "bold", "plain")
+  named <- sorted_maldi_agreed_ions(ions)
+  stopifnot("The ions Figure 5G names are not the ones with a place for their name" =
+    setequal(named$species, SORTED_MALDI_ZONATION_SPOTS$species) && nrow(named) == nrow(SORTED_MALDI_ZONATION_SPOTS))
+  named <- merge(named, SORTED_MALDI_ZONATION_SPOTS, by = "species")
   named$segment_x <- named$text_x + ifelse(named$hjust == 1, .01, -.01)
   # A name must not be set on top of a marker. The box each name covers is measured in data units from
   # the real Arial metrics and the axis spans the panel was laid out for, and no point may fall in it.
@@ -362,7 +351,7 @@ sorted_maldi_zonation_panel <- function(path) {
   y_range <- FIG5G_LIMITS$y * 1.1
   span <- c(diff(x_range), diff(y_range))
   per_pt <- span / c(140, 140)   # the plotting area of a 175 x 175 pt page, less axes and titles
-  named$width <- vapply(named$label, msp_width_pt, numeric(1L), size = 7, face = "bold") * per_pt[1L]
+  named$width <- vapply(named$label, msp_width_pt, numeric(1L), size = 7, face = "plain") * per_pt[1L]
   named$left <- named$text_x - named$hjust * named$width
   named$half <- .716 * 7 * per_pt[2L] / 2
   covered <- vapply(seq_len(nrow(named)), function(i) any(
@@ -382,7 +371,7 @@ sorted_maldi_zonation_panel <- function(path) {
       yend = maldi_zonation), linewidth = .25, inherit.aes = FALSE) +
     ggplot2::geom_point(data = named, size = 1.05) +
     ggplot2::geom_text(data = named, ggplot2::aes(x = text_x, y = text_y, label = label, hjust = hjust),
-      size = 7, size.unit = "pt", fontface = named$face, family = manuscript_panel_font, inherit.aes = FALSE) +
+      size = 7, size.unit = "pt", family = manuscript_panel_font, inherit.aes = FALSE) +
     ggplot2::scale_x_continuous(breaks = seq(-.5, .5, .25), labels = msp_sparse_labels(c(-.5, 0, .5))) +
     ggplot2::scale_y_continuous(breaks = c(-.4, -.2, 0, .2, .4), labels = msp_sparse_labels(c(-.4, 0, .4))) +
     ggplot2::coord_cartesian(xlim = FIG5G_LIMITS$x, ylim = FIG5G_LIMITS$y, clip = "off") +

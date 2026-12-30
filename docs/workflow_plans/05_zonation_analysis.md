@@ -227,6 +227,26 @@ Rscript scripts/reports/enzyme_zone_by_sex.R --validate-only
 Rscript scripts/reports/enzyme_zone_by_sex.R --output=results/runs/NEW_DIR
 ```
 
+## Figure 5K: four lipid enzymes beside the lipids of Figure 5J
+
+`scripts/reports/figure_5k_lipid_enzymes.R` reads the counts of the FCG zonation pseudobulks
+(`data/RNA/pseudobulk_csv/current_fcg_zonation/`, 43 mice, 21 with ovaries and 22 with testes) and
+draws four genes on the y axes of Figure 5J. *Elovl3* and *Cers6*, beside SM 40:1;O2, are drawn as
+log2 pericentral expression in SD about the mean of all mice; *Mtmr11* and *Fads2*, beside PI 36:2,
+as the per-mouse log2(PC / PP). Expression is counts per million plus one. The tests are those of
+Figure 5J, two-sided equal-variance t tests on log2 values, BH-adjusted over the 11,510 genes with a
+mean of at least 2 counts per million.
+
+Pericentrally, *Elovl3* is higher with testes (+5.21 log2, FDR 1.3 × 10−12) and *Cers6* lower (−1.58,
+FDR 5.4 × 10−12). The ratio of *Mtmr11* is lower with testes (−1.05, FDR 1.9 × 10−11), as is that of
+*Fads2* (−0.47, FDR 7.5 × 10−5). A ratio does not depend on the level of a gene, whereas the
+zonation of Table S24 is a difference in SD of the scaled expression and does.
+
+```sh
+Rscript scripts/reports/figure_5k_lipid_enzymes.R --validate-only
+Rscript scripts/reports/figure_5k_lipid_enzymes.R --output=results/runs/NEW_DIR
+```
+
 ## Figure 6G: the chain-length enzyme panel, in zonation
 
 `scripts/reports/enzyme_panel_zonation.R` draws the first panel of Figure 6's bottom row, which puts
