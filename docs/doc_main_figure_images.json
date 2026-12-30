@@ -99,17 +99,17 @@
       "width_pt": 451.2756
     },
     "7": {
-      "height_pt": 565.37,
-      "legend": "Figure 7: Chronic Western diet remodels lipids and gene expression in a sex-specific manne",
-      "objectId": "kix.msh3l4k3xu6m",
+      "height_pt": 570.27,
+      "legend": "Figure 7: Chronic Western diet remodels gene-lipid programmes in a sex-specific manner",
+      "objectId": "kix.hgg5mwubht53",
       "png": "FCGL_Fig7.png",
       "png_px": [
         2488,
-        3117
+        3144
       ],
-      "png_sha256": "b90e6dd496b3e4ac00f39abcc644db295d6de9ef8129c0044809bb05599dcb29",
-      "pushed_at": "2026-12-29T04:09:45+01:00",
-      "pushed_revision": "AIABs5-PT82VWvX0piirOvOb4kXlWjyz9wOZ388IGBpr3nwDcbu3B5wJiUHK-bo50WaosL9pizVJT-5A3UHI4YWbSsquTqmzPJkxWp-gq7Ke",
+      "png_sha256": "d671f521e1c241b1a5a3a02702399e925ce09c059b41e1412ba63dcb311b1c33",
+      "pushed_at": "2026-12-30T09:36:06+01:00",
+      "pushed_revision": "AIABs589XjDFSh-cHzmhFK79nLUO9l4B2_D0voQ9zWo4BDuXucCiboa_46ZC77GMNS1p9n2Q1YrC2QfF-JVvlzAgiBt2tr2sXtQBjhU0FlJN",
       "source": "script_png",
       "url": "https://www.dropbox.com/scl/fi/22rquhlj7rrlxbq95ievt/FCGL_Fig7.png?rlkey=ldornb8i2sq6zrp3iwyjauivc&raw=1",
       "width_pt": 451.2788
