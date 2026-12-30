@@ -263,8 +263,10 @@ connectors_2 <- function() {
 ## ---- Figures 4 and 5 ---------------------------------------------------------
 
 connectors_3 <- function() {
-  # Its last stretch, with the arrowhead, is drawn inside Figure 4B.
-  line <- data.frame(x = c(266.27, 288.776, 288.776, 329.18), y = c(187.092, 187.092, 50.95, 50.95))
+  # Its last stretch, with the arrowhead, is drawn inside Figure 4B, 33.48 pt below the top of its page. Each segment
+  # sits in the middle of a band of the 0.72 pt lattice shared by 200 and 300 dpi where a 0.4 pt line is always 1 px
+  # and 2 px wide (0.18 to 0.30 or 0.42 to 0.54 pt), so the whole arrow rasterises to one weight.
+  line <- data.frame(x = c(266.27, 288.96, 288.96, 329.18), y = c(186.96, 186.96, 50.88, 50.88))
   msp_artboard_panel(list(connector_path(line$x, line$y, .4)), list(line = line), CONNECTOR_PAGE, bg = "transparent")
 }
 

@@ -801,6 +801,10 @@ msp_lipid_validation <- function(panel, io, paths) {
     p <- p + ggplot2::theme(axis.title.y = ggplot2::element_blank(), axis.text.y = ggplot2::element_blank(),
       axis.ticks.y = ggplot2::element_blank(), axis.line.y = ggplot2::element_blank())
   }
+  # The no-relationship line: no effect of the perturbation on the lipid, in the paper's dashed zero-line style.
+  # It is the first layer and msp_reference_lines_under() keeps it there, behind the points, the fit and the labels.
+  zero <- ggplot2::geom_hline(yintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24)
+  p$layers <- c(list(zero), p$layers)
   tables <- list(points = points, ULM = stats)
   if (length(labels)) {
     p <- p + msp_placed_labels(points, placement, "lipid", "x", "plot_t", colour, gap = .012 * diff(limits[1:2]))
@@ -815,10 +819,10 @@ msp_lipid_validation <- function(panel, io, paths) {
   # The Cyp2d9 scatter is a supplementary panel from 24 December 2026. Supplementary figures are
   # assembled by script and never placed in Illustrator, so it keeps the 59 x 67 mm page it was
   # drawn at on 18 December rather than the 1.162 x frame the Figure 3 scatters need.
-  if (panel == "S9C") return(msp_panel(p, tables, 59, 67))
+  if (panel == "S9C") return(msp_panel(msp_reference_lines_under(p), tables, 59, 67))
   # 199 pt tall since 29 December 2026, when Figure 6's three rows were set to one height; 200 pt wide since
   # 30 December 2026, with the 22 pt that 6E gave up.
-  if (!fig3) return(msp_panel(p, tables, msp_page_mm(200), msp_page_mm(199)))
+  if (!fig3) return(msp_panel(msp_reference_lines_under(p), tables, msp_page_mm(200), msp_page_mm(199)))
   # Figure 4's three scatters stand side by side in row 2 on one 156 x 218 pt page.
   # MSP_FIG4_SCATTER_YPAD is a right-hand margin on the rotated y-axis title, which moves the title
   # against the plot without moving the panel's ink edge. msp_assert_labels_clear() below reads each
@@ -830,7 +834,7 @@ msp_lipid_validation <- function(panel, io, paths) {
   tables$placement <- placement
   msp_assert_labels_clear(p, points, placement, "lipid", "x", "plot_t", size[[1L]], size[[2L]],
     paste0("Figure ", sub("_", " ", panel)))
-  msp_panel(p, tables, msp_page_mm(size[[1L]]), msp_page_mm(size[[2L]]))
+  msp_panel(msp_reference_lines_under(p), tables, msp_page_mm(size[[1L]]), msp_page_mm(size[[2L]]))
 }
 
 # The setting of a Figure 4 scatter, written above its plot in bold in the colour of its points, after the
