@@ -54,7 +54,9 @@ cf453_manuscript_panels_run <- function(args = commandArgs(TRUE)) {
     if (length(match)) sub("^[^=]*=", "", match) else default
   }
   output <- analysis_assert_not_approved_output(value("--output"))
-  if (file.exists(output) || dir.exists(output)) stop("Choose a fresh output directory.")
+  if (dir.exists(output) && !length(list.files(output, all.files = TRUE, no.. = TRUE))) {
+    output <- normalizePath(output)
+  } else if (file.exists(output)) stop("Choose a fresh output directory.")
   lipid_path <- value("--lipids", analysis_current("cf453_direct_diet/tables/lipid_results.csv"))
   edge_path <- value("--edges", analysis_current("cf453_rewiring/source_data/Fig6C_network_gain_loss.csv"))
   input_paths <- c(lipid_path, edge_path)
