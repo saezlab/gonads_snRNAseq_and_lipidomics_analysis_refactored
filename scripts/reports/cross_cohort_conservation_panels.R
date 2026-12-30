@@ -23,10 +23,9 @@ OUT <- opt("output", "results/figure_panels/_candidates")
 RESULTS <- opt("results", "results/current")
 read <- function(section, name) utils::read.csv(Sys.glob(file.path(RESULTS, paste0(section, "_*"), "cross_cohort_conservation", name)))
 FEMALE <- unname(GONADAL_COLORS[["Ovaries"]]); MALE <- unname(GONADAL_COLORS[["Testes"]])
-W <- 280; H <- 190
-save_panel <- function(plot, name) {
+save_panel <- function(plot, name, width = 280, height = 190) {
   dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
-  manuscript_panel_graphics(plot, file.path(OUT, paste0("cross_cohort_", name)), W * 25.4 / 72, H * 25.4 / 72)
+  manuscript_panel_graphics(plot, file.path(OUT, paste0("cross_cohort_", name)), width * 25.4 / 72, height * 25.4 / 72)
 }
 LABELS <- c("B6 38 wk" = "B6 38 weeks", "Cyp2c38 WT" = "*Cyp2c38* controls", "Pnpla3 WT" = "*Pnpla3* controls",
   "GDX sham" = "Gonadectomy shams", "Sorted hepatocytes" = "Sorted hepatocytes",
@@ -84,13 +83,13 @@ share_plot <- function(d, facets, headings, x_title) {
 }
 genes <- read("02", "gene_and_tf_summary.csv")
 save_panel(share_plot(genes[genes$set == "FCG FDR < 0.05", ], c("gene", "TF activity"),
-  c("Sex-biased genes", "Transcription factor activity"), "**Same direction as in FCG** (%)"), "genes")
+  c("Sex-biased genes", "Transcription factor activity"), "**Same direction as in FCG** (%)"), "genes", height = 170)
 
 zones <- read("04", "gene_zonation_summary.csv"); lipid_zones <- read("04", "lipid_zonation_summary.csv")
 zones <- rbind(zones[zones$set == "FCG FDR < 0.05", intersect(names(zones), names(lipid_zones))],
   lipid_zones[lipid_zones$set == "imaging FDR < 0.05", intersect(names(zones), names(lipid_zones))])
 save_panel(share_plot(zones, c("zonation in females", "zonation in males", "sex x zone interaction"),
-  c("Zonation, \u2640", "Zonation, \u2642", "Sex \u00d7 zone"), "**Same direction as in reference** (%)"), "zonation")
+  c("Zonation, \u2640", "Zonation, \u2642", "Sex \u00d7 zone"), "**Same direction as in reference** (%)"), "zonation", width = 270, height = 170)
 
 ## ---- enzymes ----
 enzymes <- read("03", "enzyme_enrichment.csv")
