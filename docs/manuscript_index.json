@@ -1161,7 +1161,7 @@
         "data/cohorts/cf453/reprocessed/nuclei.csv.gz",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_study_design/groups.csv"
       ],
-      "note": "cf453_study_design_panel.R draws the whole panel in points, on a page of 82 x 124 pt. Liver length follows the cube root of the mean liver weight and droplet number the mean macrovesicular steatosis score. The UMAP is the embedding of the 345,861 reprocessed nuclei, rendered by sdp_umap_raster() from the two files of Figure S18D: hepatocytes in the sex colours, every other nucleus and the 2,847 hepatocyte-labelled nuclei of res-0.03 cluster 7 in grey. The filled (SD) and open (WD) circles in the column headers are those of the other panels."
+      "note": "cf453_study_design_panel.R draws the whole panel in points, on a page of 82 x 124 pt. Liver length follows the cube root of the mean liver weight and droplet number the mean macrovesicular steatosis score. The UMAP is the embedding of the 345,861 reprocessed nuclei, rendered by sdp_umap_raster() from the two files of Figure S18D: hepatocytes in the sex colours, every other nucleus and the 2,847 hepatocyte-labelled nuclei of res-0.03 cluster 7 in grey. The rows are named by the drawn sex symbols of msp_sex_symbol()."
     },
     {
       "refs": [
@@ -1182,7 +1182,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure7B_points.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_phenotype/source_data/Figure7B_stats.csv"
       ],
-      "note": "Workflow 19 (--cohort=cf453 --panels=7B) plots body weight per mouse in the upright box format of Figure 6E (Female and Male facets, SD vs WD; points filled on SD and open on WD) with the within-sex Wilcoxon p. The diet x sex interaction p of lm(y ~ diet * sex) is in the stats table, not on the panel (9.6e-4)."
+      "note": "Workflow 19 (--cohort=cf453 --panels=7B) plots body weight per mouse in the upright box format of Figure 6E (one facet for each sex, named by its drawn symbol, SD vs WD; points filled on SD and open on WD) with the within-sex Wilcoxon p. The diet x sex interaction p of lm(y ~ diet * sex) is in the stats table, not on the panel (9.6e-4)."
     },
     {
       "refs": [

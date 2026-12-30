@@ -48,6 +48,9 @@ cf6_revised_plot_b <- function(data) {
     "Figure 7E's topmost lipid name is outside the panel: re-tune the six hand-placed positions" = ylim >= max(place$y))
   place <- merge(place, labels[labels$labelled, c("lipid_label", "diet_sex_male_minus_female", "minus_log10_q", "larger_diet_effect")])
   labels$plot_label[labels$lipid_label %in% place$lipid_label] <- ""
+  count <- function(sex, symbol, x, hjust) ggplot2::annotation_custom(msp_sex_text(
+    paste(symbol, sum(data$larger_diet_effect == sex)), grid::unit((x + 1.24 * xlim) / (2.24 * xlim), "npc"),
+    grid::unit((.07 + .04 * ylim) / (1.04 * ylim), "npc"), cf6_revised_label_pt, colours[[sex]], hjust))
   ggplot2::ggplot(data, ggplot2::aes(diet_sex_male_minus_female, minus_log10_q)) +
     ggplot2::geom_vline(xintercept = 0, colour = "grey77", linewidth = .2) +
     ggplot2::geom_hline(yintercept = -log10(cf6_revised_q), linetype = "dashed", colour = "black", linewidth = .2) +
@@ -57,12 +60,10 @@ cf6_revised_plot_b <- function(data) {
       yend = minus_log10_q + sign(lead_y - minus_log10_q) * .11), linewidth = .22) +
     ggplot2::geom_text(data = place, ggplot2::aes(x, y, label = text, hjust = hjust, colour = larger_diet_effect),
       lineheight = .8, size = cf6_revised_label_pt, size.unit = "pt", family = cf6_revised_font) +
-    ggplot2::annotate("text", x = -1.2 * xlim, y = .07, hjust = 0, vjust = 0, size = cf6_revised_label_pt,
-      size.unit = "pt", colour = colours[["female"]], family = cf6_revised_font,
-      label = paste("\u2640", sum(data$larger_diet_effect == "female"))) +
-    ggplot2::annotate("text", x = xlim * .97, y = .07, hjust = 1, vjust = 0, size = cf6_revised_label_pt,
-      size.unit = "pt", colour = colours[["male"]], family = cf6_revised_font,
-      label = paste("\u2642", sum(data$larger_diet_effect == "male"))) +
+    # The counts of the two sexes, each after its drawn symbol, and the axis title with the same symbols.
+    count("female", "\u2640", -1.2 * xlim, 0) + count("male", "\u2642", xlim * .97, 1) +
+    ggplot2::annotation_custom(msp_sex_text("Diet effect\n\u2642 \u2212 \u2640 (log2 WD/SD)", grid::unit(.5, "npc"),
+      grid::unit(-24.2, "bigpts"), cf6_revised_label_pt, lineheight = .872)) +
     ggrepel::geom_text_repel(data = labels, ggplot2::aes(label = plot_label, colour = larger_diet_effect),
       size = cf6_revised_label_pt / ggplot2::.pt, family = cf6_revised_font, seed = 1606, point.size = .53,
       point.padding = grid::unit(.35, "mm"), box.padding = grid::unit(.75, "mm"), segment.size = .22,
@@ -72,7 +73,7 @@ cf6_revised_plot_b <- function(data) {
     ggplot2::coord_cartesian(xlim = c(-1.24 * xlim, xlim), ylim = c(-.04 * ylim, ylim), expand = FALSE, clip = "off") +
     # The axis titles are plain. "Lipid significance" is -log10 of the BH-adjusted q of the diet x sex interaction, not
     # an abundance or an effect size: the breaks are -log10 values and the dashed line is -log10(0.05), as the legend says.
-    ggplot2::labs(x = "Diet effect<br>male \u2212 female (log2 WD/SD)",
+    ggplot2::labs(x = "\u00a0<br>\u00a0",  # two empty lines: the title is drawn above, with its symbols
       y = "Lipid significance") +  # plain text: plotmath subscripts split apart in Illustrator
     # The right margin holds the rightmost x tick label, which overhangs the axis end by about 2.5 pt.
     cf6_revised_theme() + ggplot2::theme(axis.title.x = ggtext::element_markdown(lineheight = 1.05),
@@ -128,23 +129,30 @@ cf6_revised_plot_c <- function(data) {
   # The row each gene is MEASURED in, named in the top left corner of that row. The columns are headed by the sex and
   # zone a gene was SELECTED in ("\u2640 PC" ... "\u2642 PP"), so without this the two readings of sex collide. The base
   # sex red and blue of 7E, not one of the four class shades. The corner is empty in both rows, because the leftmost
-  # genes are the strongly pericentral ones and all of their points sit below zero. Positioned at -Inf / Inf: an
-  # infinite position does not train the scale, so the glyph does not widen the x range.
+  # genes are the strongly pericentral ones and all of their points sit below zero. Placed in points
+  # from the corner, so it does not widen the x range.
   rows <- data.frame(sex = factor(sexes, sexes), label = c("\u2640", "\u2642"),
     colour = unname(c(GONADAL_COLORS[["Ovaries"]], GONADAL_COLORS[["Testes"]])))
-  text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = cf6_revised_font)
+  # Both sets of names carry their sex as the drawn symbol. A head stands at y = 27 over its own columns.
+  across <- range(genes$column) + c(-.8, .8)
+  upper <- data.frame(sex = factor("Female", sexes))
+  heads <- lapply(seq_len(nrow(classes)), function(i) msp_sex_heading(classes$label[i], upper,
+    grid::unit((classes$column[i] - across[1L]) / diff(across), "npc"),
+    grid::unit((27 - limits[1L]) / diff(limits), "npc") - grid::unit(.358 * 7, "bigpts"), colour = classes$colour[i],
+    symbols = c(female = classes$colour[i], male = classes$colour[i])))
+  corners <- lapply(seq_len(nrow(rows)), function(i) msp_sex_heading(rows$label[i], rows["sex"][i, , drop = FALSE],
+    grid::unit(6.7, "bigpts"), grid::unit(1, "npc") - grid::unit(5.2 + .358 * 7, "bigpts"),
+    symbols = c(female = rows$colour[1L], male = rows$colour[2L])))
   ggplot2::ggplot(lines) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed", linewidth = .2) +
     ggplot2::geom_segment(ggplot2::aes(column, SD, xend = column, yend = WD, colour = colour), linewidth = .45) +
     ggplot2::geom_point(data = points, ggplot2::aes(column, y, colour = colour, fill = fill), shape = 21, size = 1.4, stroke = .4) +
     # Beside the sex symbol of the upper row, over the pericentral genes, whose points all lie below zero.
     msp_diet_key(16, 5.5, facet = data.frame(sex = factor("Female", sexes))) +
-    text(data = classes, ggplot2::aes(column, 27, label = label, colour = colour)) +
+    heads + corners +
     # 9 pt and bold: the star carries significance on its own, so it has to be seen.
     ggplot2::geom_text(data = stars, ggplot2::aes(column, y = limits[1], label = "*"), colour = "black",
       vjust = 1, size = 9, size.unit = "pt", fontface = "bold", family = cf6_revised_font) +
-    ggplot2::geom_text(data = rows, ggplot2::aes(x = -Inf, y = Inf, label = label, colour = colour),
-      hjust = -.5, vjust = 1.3, size = 9, size.unit = "pt", family = cf6_revised_font) +
     ggplot2::facet_wrap(~sex, ncol = 1) +
     ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +
     ggplot2::scale_x_continuous(breaks = genes$column, expand = ggplot2::expansion(add = .8),

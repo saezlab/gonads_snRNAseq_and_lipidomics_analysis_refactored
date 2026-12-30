@@ -123,10 +123,13 @@ sdp_plot <- function(g, umap) {
     "A column header of Figure 7A runs off the page" = min(left) > 0 && max(right) < SDP_PAGE[["width"]] &&
       max(title$y) + .73 * head$size < SDP_PAGE[["height"]],
     "Figure 7A's column headers print over its grid" = min(title$y) - .21 * head$size > at$top)
-  labels <- data.frame(sex = names(rows), y = unname(rows))
+  # The sex of each row, as the drawn symbol, 5.4 pt left of the boxes to its middle.
+  symbols <- lapply(names(rows), function(sex) ggplot2::annotation_custom(msp_sex_text(c(Female = "\u2640", Male = "\u2642")[[sex]],
+    grid::unit((at$left - at$box / 2 - 5.4) / SDP_PAGE[["width"]], "npc"),
+    grid::unit(rows[[sex]] / SDP_PAGE[["height"]], "npc") - grid::unit(.358 * 7, "bigpts"),
+    symbols = c(female = colours[["Female"]], male = colours[["Male"]]))))
   p + text(data = title, ggplot2::aes(x, y, label = label), size = head$size, hjust = 0, vjust = 0, fontface = "bold") +
-    text(data = labels, ggplot2::aes(at$left - at$box / 2 - 4.6, y, label = sex, colour = sex), size = 7, angle = 90, fontface = "bold") +
-    ggplot2::scale_colour_manual(values = colours, guide = "none") +
+    symbols +
     ggplot2::coord_fixed(xlim = c(0, SDP_PAGE[["width"]]), ylim = c(0, SDP_PAGE[["height"]]), expand = FALSE, clip = "off") +
     ggplot2::theme_void(base_family = manuscript_panel_font)
 }

@@ -65,9 +65,12 @@ histology_7d <- function(tiles) {
   tiles <- tiles[tiles$row == "he", ]
   tiles <- histology_place(tiles, match(tiles$diet, c("SD", "WD")), match(tiles$sex, names(sexes)), at)
   middle <- at$size / 2 + at$pitch * 0:1
-  msp_artboard_panel(c(histology_images(tiles, at$size),
-    list(msp_text_pt(at$left + middle, at$top - 3, c("SD", "WD"), 7),
-      msp_text_pt(at$left - 3.5, at$top + middle, names(sexes), 8, angle = 90, colour = unname(sexes), fontface = "bold"))),
+  # The sex of each row, as the drawn symbol, 5.7 pt left of the tiles to its middle.
+  symbols <- lapply(1:2, function(i) ggplot2::annotation_custom(msp_sex_text(c("\u2640", "\u2642")[i],
+    grid::unit((at$left - 5.7) / at$page[1L], "npc"),
+    grid::unit(1 - (at$top + middle[i]) / at$page[2L], "npc") - grid::unit(.358 * 7, "bigpts"),
+    symbols = c(female = sexes[["Female"]], male = sexes[["Male"]]))))
+  msp_artboard_panel(c(histology_images(tiles, at$size), list(msp_text_pt(at$left + middle, at$top - 3, c("SD", "WD"), 7)), symbols),
     list(tiles = tiles[c("file", "row", "group", "left", "top")]), c(0, 0, at$page))
 }
 

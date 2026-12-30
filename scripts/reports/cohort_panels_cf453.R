@@ -113,7 +113,7 @@ cf453_p_text <- function(p) {
 # from 7B, 7C (5 pt each) and 7E (4 pt). The page is narrower, nothing is scaled, and the type keeps its size.
 CF453_PHENOTYPE_PAGE <- c(width = 102, height = 124)
 CF453_LIVER_WEIGHT_PAGE <- c(width = 124, height = 124)    # S18B
-cf453_phenotype_panel <- function(per_mouse, metric, page = CF453_PHENOTYPE_PAGE) {
+cf453_phenotype_panel <- function(per_mouse, metric, page = CF453_PHENOTYPE_PAGE, sex_symbols = TRUE) {
   stats <- cf453_phenotype_stats(per_mouse, cf453_phenotype_metrics)
   stats <- stats[stats$metric == metric, ]
   keep <- !is.na(per_mouse[[metric]])
@@ -132,7 +132,8 @@ cf453_phenotype_panel <- function(per_mouse, metric, page = CF453_PHENOTYPE_PAGE
     msp_diet_points() +
     msp_box_bracket(tests$facet, tests$label, y = top * 1.12, drop = top * .04) +
     ggplot2::coord_cartesian(ylim = c(0, top * 1.28), clip = "off") +
-    ggplot2::labs(x = NULL, y = cf453_phenotype_metrics[[metric]]) + msp_theme() + msp_box_format(colours)
+    ggplot2::labs(x = NULL, y = cf453_phenotype_metrics[[metric]]) + msp_theme() +
+    msp_box_format(colours, sex_symbols = sex_symbols)
   msp_panel(plot, list(points = points, stats = stats), msp_page_mm(page[["width"]]), msp_page_mm(page[["height"]]))
 }
 
@@ -154,7 +155,7 @@ cf453_cohort_panels <- function(input, panels, overrides = character()) {
   rendered <- list(S18A = function() cf453_quality_panel(per_mouse),
     `7B` = function() cf453_phenotype_panel(per_mouse, "body_weight"),
     `7C` = function() cf453_phenotype_panel(per_mouse, "pathology_score"),
-    S18B = function() cf453_phenotype_panel(per_mouse, "liver_weight", CF453_LIVER_WEIGHT_PAGE))
+    S18B = function() cf453_phenotype_panel(per_mouse, "liver_weight", CF453_LIVER_WEIGHT_PAGE, sex_symbols = FALSE))
   list(panels = lapply(rendered[panels], function(render) render()), tables = list(), provenance = provenance,
     title = "CF453 per-animal quality control", section = "06_western_diet_and_gene_lipid_circuitry",
     description = c("S18A pairs nucleus QC and recorded phenotypes with the frozen Workflow 14 lipid intake metrics.",

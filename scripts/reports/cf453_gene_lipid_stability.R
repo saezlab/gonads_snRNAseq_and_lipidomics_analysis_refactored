@@ -358,12 +358,15 @@ gls_panel_classes <- function(classes, class_order, width = GLS_CLASSES_PAGE[["w
   # The triangle sits beside the number, on the same line, with air between them: a cell then has to be one line
   # of type deep rather than two, which is where most of the 30% comes from. The number keeps the middle of its
   # cell, so the four rows of numbers still read straight across, and the triangle hangs off its left.
-  # The row labels are set right-aligned on x = .3, gls_classes_strip - 0.2 cells from the left edge of the plot;
-  # "♀ PC" is 16.9 pt at 7 pt Arial. 1.4 pt of white is left either side of the widest cell.
+  # The row labels, with drawn sex symbols, are set right-aligned on x = .3, gls_classes_strip - 0.2 cells from the
+  # left edge of the plot. 1.4 pt of white is left either side of the widest cell.
+  rows <- data.frame(y = 4:1, label = c("♀ PC", "♀ PP", "♂ PC", "♂ PP"), colour = unname(gls_colours()))
+  row_width <- max(vapply(rows$label, function(label)
+    attr(msp_sex_text(label, grid::unit(0, "npc"), grid::unit(0, "npc")), "width_pt"), 0))
   stopifnot("A number of Figure 7L and its triangle are wider than their cell" =
       max(digits) + air + 2 * half + 2.8 < cell[1L],
     "A number of Figure 7L is taller than its cell" = max(5.01, tall) + 1.6 < cell[2L],
-    "A row label of Figure 7L is wider than the strip beside the grid" = (gls_classes_strip - .2) * cell[1L] > 17.2)
+    "A row label of Figure 7L is wider than the strip beside the grid" = (gls_classes_strip - .2) * cell[1L] > row_width)
   d$label_y <- d$y
   triangle <- function(...) gls_triangle(..., half = half / cell[1L], tall = tall / cell[2L])
   moved <- d[d$value != 0, ]
@@ -412,7 +415,11 @@ gls_panel_classes <- function(classes, class_order, width = GLS_CLASSES_PAGE[["w
       max(key_group) <= key_width + 1e-9)
   key_lines <- data.frame(x = centre_x, y = vapply(c("title", "title2", "high", "low"), y_at, 0),
     label = c("|WD \u2212 SD|", "(% points)", if (max(d$shade) > gls_classes_cap) "\u2265 15" else "15", "0"))
-  rows <- data.frame(y = 4:1, label = c("♀ PC", "♀ PP", "♂ PC", "♂ PP"), colour = unname(gls_colours()))
+  x_limits <- c(.5 - gls_classes_strip, length(order) + .5 + (key[["grid_gap"]] + key_width) / cell[1L])
+  row_labels <- lapply(seq_len(nrow(rows)), function(i) ggplot2::annotation_custom(msp_sex_text(rows$label[i],
+    grid::unit((.3 - x_limits[1L]) / diff(x_limits), "npc"),
+    grid::unit((rows$y[i] - .5) / 4, "npc") - grid::unit(.358 * 7, "bigpts"), colour = rows$colour[i], hjust = 1,
+    symbols = c(female = rows$colour[i], male = rows$colour[i]))))
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = manuscript_panel_font)
   ggplot2::ggplot(d, ggplot2::aes(x, y)) +
     ggplot2::geom_tile(ggplot2::aes(fill = shade), colour = "black", linewidth = msp_linewidth(.2)) +
@@ -425,13 +432,12 @@ gls_panel_classes <- function(classes, class_order, width = GLS_CLASSES_PAGE[["w
     ggplot2::geom_polygon(data = key_marks, ggplot2::aes(x, y, group = id), fill = "black") +
     text(data = key_text, ggplot2::aes(x, y, label = label), hjust = 0) +
     text(data = key_lines, ggplot2::aes(x, y, label = label), hjust = .5) +
-    text(data = rows, ggplot2::aes(.3, y, label = label), colour = rows$colour, hjust = 1) +
+    row_labels +
     ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, gls_classes_cap), oob = scales::squish,
       guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq_along(order), labels = order, expand = c(0, 0)) +
     ggplot2::scale_y_continuous(expand = c(0, 0), breaks = NULL) +
-    ggplot2::coord_cartesian(xlim = c(.5 - gls_classes_strip,
-      length(order) + .5 + (key[["grid_gap"]] + key_width) / cell[1L]), ylim = c(.5, 4.5), clip = "off") +
+    ggplot2::coord_cartesian(xlim = x_limits, ylim = c(.5, 4.5), clip = "off") +
     ggplot2::labs(x = NULL, y = NULL) +
     ggplot2::theme_minimal(base_size = 7, base_family = manuscript_panel_font) +
     # The class names stand upright from 28 December 2026 (James: "rotate column labels 90 degrees to the left, so
@@ -504,32 +510,8 @@ gls_ink <- function(fill) {
   if (1.05 / (luminance + .05) > (luminance + .05) / .05) "white" else "black"
 }
 
-# The sex symbol as plain coordinates in millimetres, so that it can stand in a panel drawn in millimetres rather
-# than on a page: the circle and the strokes of msp_page_sex(), which draws the same glyph on a page, at the same
-# 7.5 pt and with y turned over because this panel's y runs upwards. The glyph is centred on its own ink box, not
-# on the ring, so the female's tail and the male's arrow do not push it off the line it stands on.
-GLS_SEX_PT <- 7.5
+# The sex symbol beside each slice of Figure 7M is msp_sex_text()'s, and this is the air between the two.
 GLS_SEX_GAP_MM <- 1
-gls_sex_strokes <- function(sex) {
-  female <- sex == "female"
-  circle <- seq(0, 2 * pi, length.out = 65L)
-  radius <- if (female) 1.92 else 1.985
-  strokes <- if (female) list(x = c(0, 0, -1.9, 1.9), y = c(1.92, 5.5, 3.69, 3.69), id = c(1L, 1L, 2L, 2L)) else
-    list(x = c(.79, 2.35, -.08, 2.35, 3.01), y = c(-1.83, -5.3, -4.11, -5.3, -2.67), id = c(1L, 1L, 2L, 2L, 2L))
-  rbind(data.frame(x = radius * cos(circle), y = -radius * sin(circle), id = 0L),
-    data.frame(x = strokes$x, y = -strokes$y, id = strokes$id))
-}
-# Half the width of the widest symbol, in millimetres, so that one can be set a known distance clear of a cartoon.
-gls_sex_half_mm <- function() {
-  max(vapply(c("female", "male"), function(sex) diff(range(gls_sex_strokes(sex)$x)), 0)) / 2 * 25.4 / 72
-}
-gls_sex_symbol <- function(sex, x, y, block, colour) {
-  marks <- gls_sex_strokes(sex)
-  pt <- 25.4 / 72
-  marks$x <- (marks$x - mean(range(marks$x))) * pt + x
-  marks$y <- (marks$y - mean(range(marks$y))) * pt + y
-  data.frame(x = marks$x, y = marks$y, piece = paste(block, marks$id), block = block, colour = colour)
-}
 
 gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = GLS_LINKS_PAGE[["height"]]) {
   content <- 48.5; step <- 4.15; colours <- gls_colours()
@@ -661,22 +643,24 @@ gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = G
     data.frame(x = fit$centre, y = wedge[["base"]] + wedge[["width"]] / 2 - .358 * 7 * 25.4 / 72,
       label = drawn, colour = gls_ink(colour))
   }))
-  sexes <- do.call(rbind, lapply(seq_len(nrow(gls_blocks)), function(b) {
-    left <- gls_blocks$zone[b] == "Pericentral"
-    at <- centres[b] + (if (left) -1 else 1) * (wedge[["length"]] / 2 + GLS_SEX_GAP_MM + gls_sex_half_mm())
-    gls_sex_symbol(if (gls_blocks$male[b]) "male" else "female", at,
-      wedge[["base"]] + wedge[["width"]] / 2, b, unname(colours[gls_blocks$context[b]]))
-  }))
+  symbol_of <- ifelse(gls_blocks$male, "\u2642", "\u2640")
+  half_mm <- vapply(symbol_of, function(symbol)
+    attr(msp_sex_text(symbol, grid::unit(0, "npc"), grid::unit(0, "npc")), "width_pt"), 0) / 2 * 25.4 / 72
+  sex_x <- centres + ifelse(gls_blocks$zone == "Pericentral", -1, 1) * (wedge[["length"]] / 2 + GLS_SEX_GAP_MM + half_mm)
+  sex_y <- wedge[["base"]] + wedge[["width"]] / 2
+  sexes <- lapply(seq_len(nrow(gls_blocks)), function(b) {
+    colour <- unname(colours[gls_blocks$context[b]])
+    ggplot2::annotation_custom(msp_sex_text(symbol_of[b], grid::unit(sex_x[b] / width, "npc"),
+      grid::unit(sex_y / height, "npc") - grid::unit(.358 * 7, "bigpts"), symbols = c(female = colour, male = colour)))
+  })
   stopifnot("A lobule slice of Figure 7M runs outside the column it names" =
       all(centres - wedge[["length"]] / 2 >= unname(lefts) & centres + wedge[["length"]] / 2 <= unname(lefts) + content + extra) &&
-      all(tapply(sexes$x, sexes$block, min) >= unname(lefts)) &&
-      all(tapply(sexes$x, sexes$block, max) <= unname(lefts) + content + extra),
+      all(sex_x - half_mm >= unname(lefts)) && all(sex_x + half_mm <= unname(lefts) + content + extra),
     "A lobule slice of Figure 7M runs into the row heading under it" = wedge[["base"]] > max(heads$y) + 1.3,
     "A lobule slice of Figure 7M runs off the top of the page" = wedge[["base"]] + wedge[["width"]] <= height,
-    "A sex symbol of Figure 7M stands on the slice it names" =
-      all(abs(sexes$x - centres[sexes$block]) > wedge[["length"]] / 2),
+    # The female symbol is the taller, 3.9 ring radii of 0.72 mm.
     "A sex symbol of Figure 7M runs off the top or the foot of its band" =
-      min(sexes$y) > max(heads$y) + 1.3 && max(sexes$y) <= height)
+      sex_y - 1.95 * .72 > max(heads$y) + 1.3 && sex_y + 1.95 * .72 <= height)
   stopifnot("A lobule slice of Figure 7M would paint its periportal zone over its pericentral one" =
       all(wedges$part[wedges$zone == "PP"] %% 2L == 1L),
     "A lobule slice of Figure 7M is not two-toned" =
@@ -693,8 +677,7 @@ gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = G
       family = manuscript_panel_font, linewidth = .2, label.r = grid::unit(1.6, "mm"), label.padding = grid::unit(.8, "mm")) +
     ggplot2::geom_polygon(data = wedges, ggplot2::aes(x, y, group = part), fill = wedges$fill) +
     text(data = zone_names, ggplot2::aes(x, y, label = label), colour = zone_names$colour, size = 7, vjust = 0) +
-    ggplot2::geom_path(data = sexes, ggplot2::aes(x, y, group = piece), colour = sexes$colour,
-      linewidth = msp_linewidth(.5), lineend = "square", linejoin = "mitre") +
+    sexes +
     text(data = heads, ggplot2::aes(left + 1, y, label = row_label), hjust = 0, size = 7) +
     text(data = diet, ggplot2::aes(x, y, label = label), size = 7) +
     ggplot2::scale_fill_gradient(low = "white", high = "black", limits = c(0, 1), guide = "none") +

@@ -374,10 +374,19 @@ msp_round_box <- function(nodes, width, height, radius) {
 
 # First-submission box format: group name in colour below the x axis, 0 and 1 the only labelled ticks, thin
 # medians, a bracket with drops and an italic p.
-msp_box_format <- function(colours, italic = FALSE) {
+# sex_symbols: the groups are Female and Male, and each is named by its drawn symbol, 16 pt below the x axis as in
+# Figure 5J. The strip keeps its line of type, empty, so the plot keeps its size.
+msp_box_format <- function(colours, italic = FALSE, sex_symbols = FALSE) {
   mark <- if (italic) "***" else "**"
   strips <- stats::setNames(sprintf("<span style='color:%s'>%s%s%s</span>", colours, mark, names(colours), mark), names(colours))
-  list(ggplot2::facet_wrap(ggplot2::vars(facet), nrow = 1, strip.position = "bottom", labeller = ggplot2::as_labeller(strips)),
+  symbols <- if (sex_symbols) {
+    stopifnot(setequal(names(colours), c("Female", "Male")))
+    strips[] <- "\u00a0"
+    lapply(names(colours), function(sex) msp_sex_heading(c(Female = "\u2640", Male = "\u2642")[[sex]],
+      data.frame(facet = factor(sex, levels = names(colours))), grid::unit(.5, "npc"), grid::unit(-16 - .358 * 7, "bigpts"),
+      symbols = c(female = colours[["Female"]], male = colours[["Male"]])))
+  }
+  list(symbols, ggplot2::facet_wrap(ggplot2::vars(facet), nrow = 1, strip.position = "bottom", labeller = ggplot2::as_labeller(strips)),
     ggplot2::scale_fill_manual(values = colours, guide = "none"),
     ggplot2::theme(strip.background = ggplot2::element_blank(), strip.placement = "outside",
       strip.text = ggtext::element_markdown(size = 8, margin = ggplot2::margin(.5, 0, 0, 0, "mm")),

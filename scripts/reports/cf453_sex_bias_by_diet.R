@@ -480,11 +480,10 @@ SBD_LEVELS_X <- c("FCG male-biased SD" = 1, "FCG male-biased WD" = 1.8,
 # The sex of the feature set is named by its symbol alone on the first line, with "biased" centred under it on the
 # second, so no hyphen is needed. The symbols stay black: red and blue inside this panel mean the sex that was
 # measured, and a coloured symbol here would read as data rather than as the name of a feature set.
-# The symbol is set bold and the word under it is not (James, 28 December 2026: "make the male/female symbols a bit
-# thicker"), so the labels are ggtext markdown and the axis text is drawn by element_markdown. Bold is Arial Bold,
-# not a second typeface: the two glyphs keep their width class, and the assertion below holds the bold symbol inside
-# the space the plain one had.
-SBD_LEVELS_PAIRS <- c("FCG male-biased" = "**\u2642**<br>biased", "FCG female-biased" = "**\u2640**<br>biased")
+# The symbols are drawn in the strokes of msp_sex_symbol(), so the first line of each label is empty.
+SBD_LEVELS_PAIRS <- c("FCG male-biased" = "\u2642", "FCG female-biased" = "\u2640")
+SBD_LEVELS_SYMBOL_DROP <- 5.5      # points from the x axis to the middle of a symbol
+SBD_LEVELS_LABEL_TOP <- 4          # points of white over the two lines of a label, which keeps the symbol clear of the word
 
 # Where the p value is written, in the units of the y axis: above every interval, and clear of the top of the axis.
 SBD_LEVELS_P_AT <- .715
@@ -634,13 +633,13 @@ sbd_panel_levels <- function(result) {
   higher <- ifelse(bars$level_male > bars$level_female, "FCG male-biased", "FCG female-biased")
   stopifnot("A pair of Figure 7F is named for the sex that is lower in it" = all(higher == bars$quantity))
   pairs <- vapply(names(SBD_LEVELS_PAIRS), function(q) mean(SBD_LEVELS_X[paste(q, c("SD", "WD"))]), 0)
-  # The sex symbols are set bold from 28 December 2026. A bold glyph is wider than its plain one, so the widest
-  # line of a label is measured here rather than assumed: the two labels stand 2.2 x-units apart at their nearest
-  # edges, which is 2.2/4.8 of a facet panel, and the facet panel is at least a third of the page.
-  symbols <- c("\u2642", "\u2640")
-  label_width <- max(vapply(symbols, msp_width_pt, 0, size = 7, face = "bold"), msp_width_pt("biased", 7))
-  stopifnot("A bold sex symbol of Figure 7F is wider than the space between its two x labels" =
-    label_width < 2.2 / 4.8 * (SBD_LEVELS_PAGE[["width"]] / 3))
+  # "biased" is wider than either symbol, and the two labels of a column stand 2.6 of its 4.8 x-units apart.
+  stopifnot("The two x labels of a column of Figure 7F run into each other" =
+    msp_width_pt("biased", 7) < 2.2 / 4.8 * (SBD_LEVELS_PAGE[["width"]] / 3))
+  x_limits <- range(SBD_LEVELS_X) + c(-.7, .7)
+  symbols <- lapply(names(pairs), function(q) ggplot2::annotation_custom(msp_sex_text(SBD_LEVELS_PAIRS[[q]],
+    grid::unit((pairs[[q]] - x_limits[1L]) / diff(x_limits), "npc"), grid::unit(-SBD_LEVELS_SYMBOL_DROP - .358 * 7, "bigpts"),
+    symbols = c(male = "black", female = "black"))))
   text <- function(...) ggplot2::geom_text(..., size = 7, size.unit = "pt", family = manuscript_panel_font)
   plot <- ggplot2::ggplot(points, ggplot2::aes(x, level, colour = colour)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .2, linetype = "dashed") +
@@ -651,7 +650,8 @@ sbd_panel_levels <- function(result) {
     ggplot2::facet_wrap(~set, nrow = 1) +
     text(data = tests, ggplot2::aes(mean(SBD_LEVELS_X), SBD_LEVELS_P_AT, label = label), parse = TRUE, inherit.aes = FALSE, colour = "black") +
     ggplot2::scale_fill_identity() + ggplot2::scale_colour_identity() +
-    ggplot2::scale_x_continuous(limits = range(SBD_LEVELS_X) + c(-.7, .7), breaks = unname(pairs), labels = unname(SBD_LEVELS_PAIRS), expand = c(0, 0)) +
+    ggplot2::scale_x_continuous(limits = x_limits, breaks = unname(pairs), labels = rep("\u00a0<br>biased", 2L), expand = c(0, 0)) +
+    symbols + ggplot2::coord_cartesian(clip = "off") +
     ggplot2::scale_y_continuous(limits = range, breaks = seq(-.5, .5, .25), labels = msp_sparse_labels(c(-.5, 0, .5)), expand = c(0, 0)) +
     ggplot2::labs(x = NULL, y = "Standard-diet centered (log2)") +
     msp_theme(8) +
@@ -659,7 +659,8 @@ sbd_panel_levels <- function(result) {
     # not a position, so they carry no tick mark.
     ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_blank(),
       axis.ticks.x = ggplot2::element_blank(),
-      axis.text.x = ggtext::element_markdown(size = 7, lineheight = .85, colour = "black", halign = .5))
+      axis.text.x = ggtext::element_markdown(size = 7, lineheight = .85, colour = "black", halign = .5,
+        margin = ggplot2::margin(t = SBD_LEVELS_LABEL_TOP)))
   # The plot keeps the whole width of the page; the cartoons, the headings and the rules are drawn on the page above it,
   # each placed on the facet panels ggplot2 reports for its columns.
   facets <- sbd_facet_centres(plot, page[["width"]], page[["plot"]])
@@ -774,7 +775,10 @@ sbd_panel_chain <- function(result) {
     ggplot2::scale_x_continuous(limits = c(15, 27), breaks = seq(16, 26, 2), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(limits = range, breaks = c(-10, -5, 0, 5), labels = scales::label_number(style_negative = "minus"),
       expand = c(0, 0)) +
-    ggplot2::labs(x = "N-acyl chain length (carbons)", y = "Male \u2212 female<br>(median t)") +
+    ggplot2::labs(x = "N-acyl chain length (carbons)", y = "\u00a0<br>\u00a0") +  # two empty lines: the title is drawn, with its symbols
+    ggplot2::annotation_custom(msp_sex_text("\u2642 \u2212 \u2640\n(median t)", grid::unit(-19.4, "bigpts"), grid::unit(.5, "npc"), 8,
+      rot = 90, lineheight = .872)) +
+    ggplot2::coord_cartesian(clip = "off") +
     msp_theme() + msp_markdown_titles("y") +
     # The x title is wider than the axis: set a little to the left, it stays on the page.
     ggplot2::theme(axis.title.x = ggtext::element_markdown(hjust = .8))
@@ -817,7 +821,7 @@ sbd_panel_enzyme <- function(result, gene, page, from_zero = TRUE) {
     ggplot2::coord_cartesian(ylim = c(floor_y, ceiling_y), clip = "off") +
     ggplot2::scale_y_continuous(expand = c(0, 0)) +
     ggplot2::labs(x = NULL, y = sprintf("***%s*** expression<br>(ln normalized counts)", gene)) +
-    msp_theme() + msp_box_format(colours) + msp_markdown_titles("y")
+    msp_theme() + msp_box_format(colours, sex_symbols = TRUE) + msp_markdown_titles("y")
   facets <- sbd_facet_centres(plot, page[["width"]], page[["height"]])
   # An exponent is drawn at 0.8 of the type size, so the plain text is never narrower than the printed label.
   widest <- msp_width_pt(gsub("<[^>]*>|[*]", "", msp_p_markdown(tests$p)), 7)
@@ -883,18 +887,21 @@ sbd_panel_scd1_lipids <- function(result) {
     min(response$y) > range[1L] && max(response$y) < 2.6)
   colours <- sbd_sex_colours()
   under <- unique(response[c("facet", "sex", "x")])
-  low <- function(data, points_down, size, ...) ggplot2::geom_text(data = data, ..., y = -Inf, vjust = 1 + points_down / size,
-    inherit.aes = FALSE, size = size, size.unit = "pt", family = manuscript_panel_font)
+  x_limits <- c(.35, 2.65)
+  # The sex under each box, as the drawn symbol, 5.6 pt below the axis to its middle.
+  symbols <- lapply(seq_len(nrow(under)), function(i) msp_sex_heading(c(female = "\u2640", male = "\u2642")[[under$sex[i]]],
+    under["facet"][i, , drop = FALSE], grid::unit((under$x[i] - x_limits[1L]) / diff(x_limits), "npc"),
+    grid::unit(-5.6 - .358 * 7, "bigpts"), symbols = colours))
   plot <- ggplot2::ggplot(response, ggplot2::aes(x, y, group = x, fill = sex)) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed", linewidth = .2) +
     ggplot2::geom_boxplot(width = .62, outlier.shape = NA, linewidth = .2, median.linewidth = .2) +
     msp_diet_points() +
     ggtext::geom_richtext(data = tests, ggplot2::aes(1.5, range[2L], label = label), inherit.aes = FALSE, vjust = 1, lineheight = 1.05,
       fill = NA, label.colour = NA, label.padding = grid::unit(0, "pt"), size = 7 / ggplot2::.pt, family = manuscript_panel_font) +
-    low(under, 2, 9, ggplot2::aes(x, label = ifelse(sex == "female", "\u2640", "\u2642")), colour = unname(colours[under$sex])) +
+    symbols +
     ggplot2::facet_wrap(~facet, nrow = 1) +
     ggplot2::scale_fill_manual(values = colours, guide = "none") +
-    ggplot2::scale_x_continuous(limits = c(.35, 2.65), breaks = NULL, expand = c(0, 0)) +
+    ggplot2::scale_x_continuous(limits = x_limits, breaks = NULL, expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = -1:2, labels = msp_minus, expand = c(0, 0)) +
     ggplot2::coord_cartesian(ylim = range, clip = "off") +
     # "Western diet" and not "Western-diet" (James, 28 December 2026): the diet is a noun here, not a
