@@ -13,7 +13,7 @@
 #    does not share a failure mode with the marker-detection rule 00G now uses.
 #
 # 2. What is the pericentral share of these eight animals when nothing is
-#    sorted? That is the Figure 5A measure computed on the same animals, and it
+#    sorted? That is the Figure 4A measure computed on the same animals, and it
 #    is the number the 2n and 4n fractions should bracket.
 #
 # The zonation rule is 00G's, which is 00B's: full PC/PP panel, 5-95% detection

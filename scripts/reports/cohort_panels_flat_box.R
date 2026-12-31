@@ -1,4 +1,4 @@
-# Figures 4D and 4E lie on their side (James, 30 December 2026: "rotate them 90 degrees to the
+# Figures 3D and 3E lie on their side (James, 30 December 2026: "rotate them 90 degrees to the
 # right"), so the two checks stack inside the height of the scatters beside them. assay_flat_box() redraws a panel that
 # assay_scaled_box() has built, from the same points, tests and undetected animals; nothing is
 # recomputed here, and the statistics drawn as stars are the ones the panel was built with.
@@ -68,8 +68,8 @@ assay_flat_box <- function(panel, colours, axis_title, width, height, symbols = 
   msp_panel(plot, panel$data, width, height)
 }
 
-# Figure 4D: the Cyp2c38 transcript in control and knockdown wells. left_mm puts its x axis under the
-# x axis of Figure 4E, which stands below it on a page of the same width.
+# Figure 3D: the Cyp2c38 transcript in control and knockdown wells. left_mm puts its x axis under the
+# x axis of Figure 3E, which stands below it on a page of the same width.
 assay_knockdown_flat <- function(panel) {
   red <- get_color_palette("gonadal")[["Ovaries"]]
   assay_flat_box(panel, c(Cyp2c38 = red),
@@ -78,7 +78,7 @@ assay_knockdown_flat <- function(panel) {
     rows = c(Ctrl = "siCtrl", KD = "siCyp2c38"), left_mm = .984)
 }
 
-# Figure 4E: CYP2C38 protein in the livers of the heterozygous knockout, females above males.
+# Figure 3E: CYP2C38 protein in the livers of the heterozygous knockout, females above males.
 assay_protein_flat <- function(panel) {
   gonadal <- get_color_palette("gonadal")
   assay_flat_box(panel, c(Female = gonadal[["Ovaries"]], Male = gonadal[["Testes"]]),

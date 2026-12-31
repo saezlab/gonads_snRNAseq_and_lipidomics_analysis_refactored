@@ -1,9 +1,9 @@
-# Figure 2H: the mouse-liver-to-human-liver single-nucleus schematic, drawn from the repository.
+# old Figure 2H: the mouse-liver-to-human-liver single-nucleus schematic, drawn from the repository.
 #
-#   Rscript scripts/reports/figure_2h_design_schematic.R                 # to results/figure_panels/Figure2/
+#   Rscript scripts/reports/figure_2h_design_schematic.R                 # to results/figure_panels/orphaned_panels/
 #   Rscript scripts/reports/figure_2h_design_schematic.R --output=DIR    # to a scratch directory
 #
-# 2H was the last hand-made panel of Figure 2, and it is the single-nucleus counterpart of Figure 1I:
+# old 2H was the last hand-made panel of Figure 2, and it is the single-nucleus counterpart of Figure 1I:
 # four boxes of text joined by three arrows, on exactly the same grid. Every number in it comes from
 # this repository, so the paper's hard rule applies to it like any other panel: derived from scripts
 # and data here, written to results/figure_panels/, linked into Illustrator and never embedded
@@ -34,7 +34,7 @@
 # Every measurement is kept below and placed in absolute points, as the hard rule for redrawing
 # that artwork requires; hard-coded coordinates are correct here, not a smell.
 #
-# LINE SPACING is regularised, so that the text within each box of 1I and 2H is spaced the same way;
+# LINE SPACING is regularised, so that the text within each box of 1I and old 2H is spaced the same way;
 # the artwork left the third box with bigger gaps between lines. The
 # artwork's gaps are irregular -- 5.892 pt under a bold heading and 5.202 pt elsewhere in boxes 1 and
 # 4, but 5.512 and 5.660 pt in box 2 and 7.200 pt in box 3. fig2h_regular_baselines() imposes the two
@@ -42,12 +42,12 @@
 # first and last baseline is where the artwork had it. Box heights and the page size do not change.
 #
 # TYPE SIZE, and why the panel grows, and why this script does not know about 92%. The artwork sets
-# all of 2H in 6 pt Arial. That is under the paper's own floor: MSP_TEXT_PT is c(7, 9) and
+# all of old 2H in 6 pt Arial. That is under the paper's own floor: MSP_TEXT_PT is c(7, 9) and
 # msp_type_rules() clamps every panel's type into it, so a 6 pt layer would reach the page at 7 pt and
 # overrun boxes drawn for 6 pt text. The whole schematic is therefore drawn at FIG2H_SCALE = 7/6:
 # every length, gap and radius keeps its proportion and the panel reads exactly as it was, one size
 # larger. The link page goes from 95 x 142 pt to 109 x 163 pt, so the link must be repositioned once.
-# The 1I link is placed at 92% in Illustrator and 2H is meant to match; that 92% belongs in the
+# The 1I link is placed at 92% in Illustrator and old 2H is meant to match; that 92% belongs in the
 # artwork and not here, because 7 pt x 0.92 is 6.44 pt and msp_type_rules() would clamp it straight
 # back to 7. The panel letter H stays in Illustrator, above the page.
 
@@ -96,13 +96,13 @@ fig2h_mouse <- function(nuclei = "data/cohorts/fcg/zonation_score_per_nucleus.cs
   msp_require(d, c("sample_name", "Hepatocytes"), "sample_name")
   per_mouse <- table(z$sample_name)
   stopifnot(
-    "Figure 2H is drawn for the Four Core Genotypes, four groups of mice" = length(unique(z$group)) == 4L,
-    "Figure 2H's mouse roster is the roster of the Workflow 02 hepatocyte design" =
+    "old Figure 2H is drawn for the Four Core Genotypes, four groups of mice" = length(unique(z$group)) == 4L,
+    "old Figure 2H's mouse roster is the roster of the Workflow 02 hepatocyte design" =
       setequal(names(per_mouse), d$sample_name) && setequal(names(per_mouse), hep$sample_name),
     "Every mouse of the Workflow 02 design contributes hepatocytes" = all(d$Hepatocytes == 1L),
     "The scored hepatocyte nuclei agree mouse by mouse with the Workflow 19 atlas export" =
       identical(as.integer(per_mouse[hep$sample_name]), as.integer(hep$n_nuclei)),
-    "Figure 2H is drawn for the 43 FCG mice" = length(per_mouse) == 43L)
+    "old Figure 2H is drawn for the 43 FCG mice" = length(per_mouse) == 43L)
   list(mice = length(per_mouse), nuclei = sum(per_mouse))
 }
 
@@ -119,7 +119,7 @@ fig2h_human <- function(cells = "data/external/GSE210077/human_rahman_cells.csv.
   c_ <- utils::read.csv(cells, stringsAsFactors = FALSE)
   msp_require(c_, c("cell_id", "donor_id", "sex", "is_hep"), "cell_id")
   stopifnot(
-    "Figure 2H's nucleus table covers exactly the fitted human donors" =
+    "old Figure 2H's nucleus table covers exactly the fitted human donors" =
       setequal(c_$donor_id, fitted$title),
     "Every fitted human donor is in one of the two age bands the panel compares" =
       all(fitted$fitted_age_le50_min20 | fitted$fitted_age_gt50_min20),
@@ -127,8 +127,8 @@ fig2h_human <- function(cells = "data/external/GSE210077/human_rahman_cells.csv.
       !any(fitted$fitted_age_le50_min20 & fitted$fitted_age_gt50_min20),
     "The nucleus table holds the post-QC nuclei the donor roster records" =
       nrow(c_) == sum(fitted$n_nuclei_post_qc),
-    "Figure 2H is drawn for the 35 fitted human donors" = nrow(fitted) == 35L,
-    "Figure 2H's human hepatocytes are a part of the post-QC nuclei" = sum(c_$is_hep) < nrow(c_))
+    "old Figure 2H is drawn for the 35 fitted human donors" = nrow(fitted) == 35L,
+    "old Figure 2H's human hepatocytes are a part of the post-QC nuclei" = sum(c_$is_hep) < nrow(c_))
   list(donors = nrow(fitted), nuclei = sum(c_$is_hep))
 }
 
@@ -241,9 +241,9 @@ FIG2H_LINES <- data.frame(
 FIG2H_HEAD_GAP <- 5.892
 FIG2H_LINE_GAP <- 5.202
 
-# The midpoint each box's regularised block is centred on, 2H being formatted the same as 1I.
+# The midpoint each box's regularised block is centred on, old 2H being formatted the same as 1I.
 # Three of the four are the midpoint between that box's own first and last artwork
-# baseline, which is also what Figure 1I uses; box 3 is Figure 1I's midpoint rather than 2H's own,
+# baseline, which is also what Figure 1I uses; box 3 is Figure 1I's midpoint rather than old 2H's own,
 # because FCGL_Fig2.ai drew that one block a point higher in an otherwise identical box (same top,
 # same height) and the two panels sit side by side in the paper. It moves box 3 down 1.0001 pt.
 FIG2H_BOX_CENTRE <- c(15.9469, 57.2952, 94.9375, 126.3942)
@@ -257,14 +257,14 @@ fig2h_regular_baselines <- function(lines = FIG2H_LINES, centres = FIG2H_BOX_CEN
     lines$baseline[i] <- offsets - mean(range(offsets)) + centres[b]
   }
   stopifnot(
-    "Each box of Figure 2H is centred on the midpoint it is given" =
+    "Each box of old Figure 2H is centred on the midpoint it is given" =
       all(abs(vapply(split(lines, lines$box), function(x) mean(range(x$baseline)), numeric(1L)) -
         centres) < 1e-9),
-    "Figure 2H's lines stay in the order the artwork set them" =
+    "old Figure 2H's lines stay in the order the artwork set them" =
       all(diff(lines$baseline) > 0),
     # Box 3 moves furthest, by the 1.0001 pt its centre was shifted onto Figure 1I's plus the 0.9990
     # pt the spacing rule itself costs its two lines; every other line moves under half a point.
-    "No line of Figure 2H moves more than two and a half points from where it was drawn" =
+    "No line of old Figure 2H moves more than two and a half points from where it was drawn" =
       max(abs(lines$baseline - lines$artwork_baseline)) < 2.5)
   lines
 }
@@ -320,17 +320,17 @@ fig2h_panel <- function(numbers) {
   # The drawing has to hold the numbers it is given, not the ones it was measured with. A longer count
   # or a renamed cohort fails here instead of running over a box rule in the artwork.
   stopifnot(
-    "Every line of Figure 2H fits its box with a point and a half of clearance on each side" =
+    "Every line of old Figure 2H fits its box with a point and a half of clearance on each side" =
       all(lines$width + 3 <= width),
-    "Figure 2H's drawing fits its page" =
+    "old Figure 2H's drawing fits its page" =
       max(FIG2H_BOXES$top + FIG2H_BOXES$height) * k + 2 * FIG2H_MARGIN_PT <= FIG2H_PAGE[4L] &&
       width + 2 * FIG2H_MARGIN_PT <= FIG2H_PAGE[3L],
     # As in Figure 1I: each line has to sit inside the box it belongs to, with room for the cap height
     # above the first baseline, so a regularised block that outgrew its box stops here.
-    "Figure 2H's text stays inside its own box" =
+    "old Figure 2H's text stays inside its own box" =
       all(lines$baseline - 4.3 > FIG2H_BOXES$top[lines$box] &
         lines$baseline < (FIG2H_BOXES$top + FIG2H_BOXES$height)[lines$box]),
-    "Figure 2H's lines are spaced by the panel's two gaps and nothing else" =
+    "old Figure 2H's lines are spaced by the panel's two gaps and nothing else" =
       all(round(diff(lines$baseline)[diff(lines$box) == 0L], 4L) %in%
         round(c(FIG2H_HEAD_GAP, FIG2H_LINE_GAP), 4L)))
 
@@ -356,13 +356,13 @@ fig2h_panel <- function(numbers) {
 fig2h_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
     stop("Usage: figure_2h_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
-  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure2"
+  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/orphaned_panels"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   computed <- fig2h_numbers()
   numbers <- computed$frame
   panel <- fig2h_panel(numbers)
-  manuscript_panel_graphics(panel$plot, file.path(output, "Figure2H"), panel$width, panel$height, panel$bg)
-  message(sprintf("Figure2H  %.2f x %.2f mm (%g x %g pt)", panel$width, panel$height,
+  manuscript_panel_graphics(panel$plot, file.path(output, "old_Figure2H"), panel$width, panel$height, panel$bg)
+  message(sprintf("old_Figure2H  %.2f x %.2f mm (%g x %g pt)", panel$width, panel$height,
     FIG2H_PAGE[3L], FIG2H_PAGE[4L]))
   print(numbers)
   message("Matched orthologs in the runs the panel does not print: ",

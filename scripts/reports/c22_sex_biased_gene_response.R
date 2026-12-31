@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
-# Figure 4K: does the C22:0 ceramide response look like the male programme?
+# Figure 3K: does the C22:0 ceramide response look like the male programme?
 #
-# Figure 4J shows that one applied chain, C22:0, changed 1,749 genes while the others changed
+# Figure 3J shows that one applied chain, C22:0, changed 1,749 genes while the others changed
 # none, and that C22:0 is the one male-biased chain of the FCG liver lipidome. This panel asks the
 # obvious next question - whether the genes it moved are the genes gonadal sex moves, and in the
 # same direction - and answers it twice: in examples a reader can check, and in a statistic over
@@ -275,13 +275,13 @@ c22k_run <- function(args = commandArgs(TRUE)) {
   if (length(args) && (any(!grepl("^--(output|shuffles)=.+$", args)) || anyDuplicated(keys)))
     stop("Usage: c22_sex_biased_gene_response.R [--output=DIRECTORY] [--shuffles=N]", call. = FALSE)
   options <- as.list(stats::setNames(sub("^[^=]*=", "", args), keys))
-  output <- if (is.null(options$output)) "results/figure_panels/Figure4" else options$output
+  output <- if (is.null(options$output)) "results/figure_panels/Figure3" else options$output
   shuffles <- if (is.null(options$shuffles)) 5000L else as.integer(options$shuffles)
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
 
   effects <- c22k_effects()
   panel <- c22k_panel(effects)
-  manuscript_panel_graphics(panel$plot, file.path(output, "Figure4K"), panel$width, panel$height,
+  manuscript_panel_graphics(panel$plot, file.path(output, "Figure3K"), panel$width, panel$height,
     "transparent")
 
   responsive <- c22k_responsive(effects)
@@ -296,7 +296,7 @@ c22k_run <- function(args = commandArgs(TRUE)) {
 
   raised <- responsive$sex_log2fc[responsive$c22_log2fc > 0] > 0
   lowered <- responsive$sex_log2fc[responsive$c22_log2fc < 0] > 0
-  message(sprintf(paste("Figure4K  %d sex-biased genes changed by C22:0; male-biased share %.1f%%",
+  message(sprintf(paste("Figure3K  %d sex-biased genes changed by C22:0; male-biased share %.1f%%",
     "of those raised (n = %d) against %.1f%% of those lowered (n = %d)"),
     nrow(responsive), 100 * mean(raised), length(raised), 100 * mean(lowered), length(lowered)))
   print(permutation)

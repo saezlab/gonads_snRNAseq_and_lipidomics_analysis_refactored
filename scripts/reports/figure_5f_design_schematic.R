@@ -1,11 +1,11 @@
-# Figure 5F: SPATIAL LIPIDOMICS - one cartoon for both spatial assays, drawn from the repository.
+# Figure 4F: SPATIAL LIPIDOMICS - one cartoon for both spatial assays, drawn from the repository.
 #
-#   Rscript scripts/reports/figure_5f_design_schematic.R                 # to results/figure_panels/Figure5/
+#   Rscript scripts/reports/figure_5f_design_schematic.R                 # to results/figure_panels/Figure4/
 #   Rscript scripts/reports/figure_5f_design_schematic.R --output=DIR    # to a scratch directory
 #
 # WHAT THIS PANEL BECAME, 28 DECEMBER 2026. James: "fig 5: can you pls fold key aspects of the fig6I
 # cartoon into 5E (which should become a dual maldi-msi + spatial sorting cartoon... perhaps you can
-# write SPATIAL LIPIDOMICS above it to capture both methods)", "and then drop 6I, of course". So the
+# write SPATIAL LIPIDOMICS above it to capture both methods)", "and then drop 5I, of course". So the
 # panel is now TWO chains, one per assay, each read left to right, stacked:
 #
 #   top row     MALDI-MS imaging: the Experiment 4 slide of six cores -> the MALDI source -> the FISH
@@ -13,7 +13,7 @@
 #               the panel used to be, re-laid landscape at the new page size.
 #   bottom row  spatial sorting: primary hepatocytes -> a tube on a magnet, E-cadherin beads holding
 #               the periportal cells at its wall -> the two fractions -> Lipidomics and RNA-seq.
-#               This is Figure 6I's cartoon, which ceased to exist that day. Its drawing code and its
+#               This is Figure 5I's cartoon, which ceased to exist that day. Its drawing code and its
 #               constants are still in scripts/reports/spatial_sorting_design_schematic.R and are
 #               sourced here, so the two can never draw different cells, beads, tubes or magnets.
 #
@@ -42,16 +42,16 @@
 # fraction cartoons for the two zones by shade and find them identical. The luminance assertion is
 # replaced below by one that the beads read on the cartoon and one that the cartoon is the PNG's.
 #
-# The heading over the panel is SPATIAL LIPIDOMICS, which replaces MALDI-MS IMAGING on the Figure 5
+# The heading over the panel is SPATIAL LIPIDOMICS, which replaces MALDI-MS IMAGING on the Figure 4
 # connector page: one cartoon covers both assays, so the heading must stop naming only one. It is not
 # drawn here - it is a connector, not a panel, and figure_connectors.R sets it with XENIUM.
 #
 # REDRAWN, NOT RESCALED. The page was 143 x 52 pt, a window on to FCGL_Fig4.ai's own coordinates. It
 # is 156 x 74 pt now, and every coordinate below is a fresh page point, x right and y down from the
 # top left corner, because a panel that changes shape is redrawn at the new size. The height comes
-# from squaring Figure 5G to 175 x 175 (answer 18, +29 pt). The width comes from the Xenium scatter moving
+# from squaring Figure 4G to 175 x 175 (answer 18, +29 pt). The width comes from the Xenium scatter moving
 # 20 pt right and the Xenium box loosening to a 6 pt pad (answer 17), together with this panel taking
-# the left column's own left edge, which Figures 5G and 5H already sit on and which it did not.
+# the left column's own left edge, which Figures 4G and 4H already sit on and which it did not.
 # Hard-coded coordinates are correct here, not a smell.
 #
 # WHAT WAS CUT, AND WHY. 74 pt of height for two chains is about 35 pt a chain, so the sorting column
@@ -100,7 +100,7 @@ source("scripts/reports/manuscript_panel_io.R")       # msp_page, msp_page_text,
 source("scripts/reports/saved_panels_networks.R")     # msp_picture_pt
 # FEMALE and MALE, the paper's two sex colours.
 source("scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R")
-# The cells, beads, antibody, tube and magnet of the retired Figure 6I, and its cohort check. That
+# The cells, beads, antibody, tube and magnet of the retired Figure 5I, and its cohort check. That
 # file guards its run behind sys.nframe() and does not setwd(), so it can be sourced here.
 source("scripts/reports/spatial_sorting_design_schematic.R")
 
@@ -194,7 +194,7 @@ FIG5F_BOUND_CELLS <- data.frame(x = c(60.6, 60.6, 59.6),
   y = c(41.5, 46.5, 51.5) + FIG5F_SORTING_DY, beads = 3L)
 FIG5F_FREE_CELLS <- data.frame(x = c(50.3, 49, 51), y = c(41.2, 46.2, 51.2) + FIG5F_SORTING_DY)
 # The antibody that holds a bead, drawn on the uppermost bead-bound cell. Its stem, arms and bead are
-# the retired Figure 6I's, at the size this cell takes.
+# the retired Figure 5I's, at the size this cell takes.
 FIG5F_ANTIBODY <- c(cell_x = 60.6, cell_y = 41.5 + FIG5F_SORTING_DY, cell_r = FIG5F_TUBE_CELL_R,
   stem = 2.4, arm = 1.8, spread = 40, bead_at = 4.3, bead_r = 1.3)
 
@@ -211,17 +211,17 @@ fig5f_sections <- function(samples = "data/maldi_msi/expt4/samples.csv",
   z <- utils::read.csv(means, colClasses = "character")
   sexes <- c(Male = "male", Female = "female")
   stopifnot(
-    "The Experiment 4 zone means still carry the columns Figure 5F reads" =
+    "The Experiment 4 zone means still carry the columns Figure 4F reads" =
       all(c("zone_method", "core", "zone") %in% names(z)),
-    "Figure 5F is drawn for the six Experiment 4 cores" =
+    "Figure 4F is drawn for the six Experiment 4 cores" =
       nrow(d) == 6L && !anyDuplicated(d$core),
-    "Figure 5F is drawn for three mice of each sex" =
+    "Figure 4F is drawn for three mice of each sex" =
       identical(as.integer(table(factor(d$sex, names(sexes)))), c(3L, 3L)),
-    "Figure 5F's cores are one per mouse" =
+    "Figure 4F's cores are one per mouse" =
       all(grepl("one tissue-microarray core per mouse", d$mouse_note, fixed = TRUE)),
-    "Figure 5F's cores are the cores the zone means were derived for" =
+    "Figure 4F's cores are the cores the zone means were derived for" =
       setequal(z$core, d$core),
-    "Figure 5F's read-outs are the two FISH zones of Experiment 4" =
+    "Figure 4F's read-outs are the two FISH zones of Experiment 4" =
       setequal(z$zone[z$zone_method == "fish_zone"], c("periportal", "pericentral")))
   sections <- data.frame(core = d$core, sex = unname(sexes[d$sex]), stringsAsFactors = FALSE)
   sections$colour <- c(female = FEMALE, male = MALE)[sections$sex]
@@ -255,7 +255,7 @@ fig5f_panel <- function(sections, cohort) {
   # One dot per core, along each sex's own row in roster order.
   dots <- do.call(rbind, lapply(names(FIG5F_CORE_Y), function(sex) {
     rows <- sections[sections$sex == sex, ]
-    stopifnot("A Figure 5F row has more cores than the slide has places" =
+    stopifnot("A Figure 4F row has more cores than the slide has places" =
       nrow(rows) == length(FIG5F_CORE_X))
     data.frame(core = rows$core, sex = sex, colour = rows$colour,
       x = FIG5F_CORE_X, y = unname(FIG5F_CORE_Y[[sex]]), stringsAsFactors = FALSE)
@@ -362,12 +362,12 @@ fig5f_panel <- function(sections, cohort) {
   sorting_top <- min(isolation$y, tube[["tube_top"]], magnet$top, ab$top,
     fr[["pc_y"]] - fr[["radius"]] - SSD_FRACTION_BEAD_PT)
   stopifnot(
-    "Figure 5F is no longer two rows, one per assay" = maldi_bottom + 4 < sorting_top,
-    "The names of Figure 5F's two machines read as one word" = min(labels$left[c(2L, 4L)]) - max(labels$right[c(1L, 3L)]) > 3,
-    "A label of Figure 5F runs past its page" =
+    "Figure 4F is no longer two rows, one per assay" = maldi_bottom + 4 < sorting_top,
+    "The names of Figure 4F's two machines read as one word" = min(labels$left[c(2L, 4L)]) - max(labels$right[c(1L, 3L)]) > 3,
+    "A label of Figure 4F runs past its page" =
       all(labels$left >= 1) && all(labels$right <= width - 1) &&
       all(labels$top >= 0) && all(labels$bottom <= height),
-    "Two labels of Figure 5F overlap" = {
+    "Two labels of Figure 4F overlap" = {
       pair <- utils::combn(nrow(labels), 2L)
       all(labels$right[pair[1L, ]] < labels$left[pair[2L, ]] - .5 |
           labels$right[pair[2L, ]] < labels$left[pair[1L, ]] - .5 |
@@ -375,116 +375,116 @@ fig5f_panel <- function(sections, cohort) {
           labels$bottom[pair[2L, ]] < labels$top[pair[1L, ]])
     },
     # The slide: the cores stay on its body, clear of the frosted band and of its edges.
-    "A Figure 5F core runs outside the slide" =
+    "A Figure 4F core runs outside the slide" =
       all(dots$x - FIG5F_CORE_R > frost & dots$x + FIG5F_CORE_R < slide_right) &&
       all(dots$y - FIG5F_CORE_R > slide[["top"]] & dots$y + FIG5F_CORE_R < slide_bottom),
-    "Figure 5F no longer sets the female cores above the male ones" =
+    "Figure 4F no longer sets the female cores above the male ones" =
       FIG5F_CORE_Y[["female"]] < FIG5F_CORE_Y[["male"]],
-    "Figure 5F's three cores of a sex are not evenly spaced" =
+    "Figure 4F's three cores of a sex are not evenly spaced" =
       length(unique(round(diff(FIG5F_CORE_X), 6L))) == 1L,
     # The machines: each stands between the arrow that ends before it and the arrow that starts after
     # it, hangs above the word that names it, and keeps its own file's shape.
-    "A Figure 5F instrument picture is not on the step it belongs to" =
+    "A Figure 4F instrument picture is not on the step it belongs to" =
       identical(FIG5F_PICTURES$step, FIG5F_STEPS$label[1:2]),
-    "A Figure 5F instrument picture runs off its page" =
+    "A Figure 4F instrument picture runs off its page" =
       all(FIG5F_PICTURES$x >= 0 & FIG5F_PICTURES$x + FIG5F_PICTURES$width <= width &
         FIG5F_PICTURES$y >= 0 & FIG5F_PICTURES$y + FIG5F_PICTURES$height <= height),
-    "A Figure 5F instrument picture runs into an arrow" =
+    "A Figure 4F instrument picture runs into an arrow" =
       all(FIG5F_PICTURES$x > FIG5F_ARROWS$xend[-nrow(FIG5F_ARROWS)] &
         FIG5F_PICTURES$x + FIG5F_PICTURES$width < FIG5F_ARROWS$x[-1L]),
-    "A Figure 5F instrument picture runs into the word that names it" =
+    "A Figure 4F instrument picture runs into the word that names it" =
       all(FIG5F_PICTURES$y + FIG5F_PICTURES$height < FIG5F_STEPS$baseline[1:2] - cap),
-    "A Figure 5F instrument picture is drawn out of its own shape" =
+    "A Figure 4F instrument picture is drawn out of its own shape" =
       all(abs(FIG5F_PICTURES$width / FIG5F_PICTURES$height - vapply(FIG5F_PICTURES$file,
         function(f) {px <- dim(png::readPNG(f)); px[2L] / px[1L]}, numeric(1L))) < .005),
-    "Figure 5F's read-out lines are not set on one gap" =
+    "Figure 4F's read-out lines are not set on one gap" =
       length(unique(round(diff(FIG5F_READOUT_Y), 4L))) == 1L,
     # The isolation stage IS the hepatocyte perturbation design's cluster, not one of this panel's own.
-    "The isolation stage of Figure 5F is not the cluster the hepatocyte perturbation design draws" =
+    "The isolation stage of Figure 4F is not the cluster the hepatocyte perturbation design draws" =
       file.exists(hepatocyte_path) && nrow(isolation) == 3L &&
       identical(SSD_ISOLATION$file, "fig3d_hepatocyte.png") &&
       max(abs(c(SSD_ISOLATION$width, SSD_ISOLATION$height) - c(12.035, 11.796))) < 1e-9,
-    "The three hepatocytes of Figure 5F no longer overlap as the hepatocyte perturbation design's do" =
+    "The three hepatocytes of Figure 4F no longer overlap as the hepatocyte perturbation design's do" =
       all(diff(isolation$x) < SSD_ISOLATION$width),
-    "The isolation stage of Figure 5F runs past its page" =
+    "The isolation stage of Figure 4F runs past its page" =
       min(isolation$x) >= 1 && max(isolation$x + isolation$width) <= width - 1,
     # The sorting chain runs left to right, each arrow leaving one stage and entering the next.
-    "An arrow of Figure 5F's sorting chain does not run to the right" = all(flow$xend > flow$x),
+    "An arrow of Figure 4F's sorting chain does not run to the right" = all(flow$xend > flow$x),
     # Three, not four: the fork out of the fractions is one arrow since 28 December 2026.
-    "Figure 5F's sorting chain no longer draws three arrows" = nrow(flow) == 3L,
+    "Figure 4F's sorting chain no longer draws three arrows" = nrow(flow) == 3L,
     # The riser: straight up the page, leaving the sorting read-outs and ending under the lipid
     # read-outs, with type clear at both ends. "Straight vertical" is the whole reason the MALDI row
     # moved right, so it is asserted and not eyeballed.
-    "Figure 5F's two read-out columns are no longer on one x, so the riser cannot be vertical" =
+    "Figure 4F's two read-out columns are no longer on one x, so the riser cannot be vertical" =
       FIG5F_READOUT_X == at$readout[["x"]],
-    "Figure 5F's riser does not run up the page" = riser[["yend"]] < riser[["y"]],
-    "Figure 5F's riser does not stand inside both read-out blocks" =
+    "Figure 4F's riser does not run up the page" = riser[["yend"]] < riser[["y"]],
+    "Figure 4F's riser does not stand inside both read-out blocks" =
       riser[["x"]] > max(FIG5F_READOUT_X, at$readout[["x"]]) &&
       riser[["x"]] < min(FIG5F_READOUT_X + min(labels$width[5:6]),
         at$readout[["x"]] + min(labels$width[7:8])),
-    "Figure 5F's riser runs into the type at either end" =
+    "Figure 4F's riser runs into the type at either end" =
       riser[["y"]] < at$readout[["baseline1"]] - cap &&
       riser[["yend"]] > FIG5F_READOUT_Y[2L] + FIG5F_DESCENDER * type,
     # It leaves from inside the sorting row's own band, so what has to be true is that nothing but
     # white stands in the column it rises through: it is right of every drawn stage of either chain
     # and of the arrow that ends on the read-outs.
-    "Figure 5F's riser rises through a stage of a chain" =
+    "Figure 4F's riser rises through a stage of a chain" =
       riser[["x"]] > max(magnet$right, fr[["x"]] + fr[["radius"]] + SSD_FRACTION_BEAD_PT,
         flow$xend, FIG5F_ARROWS$xend, FIG5F_PICTURES$x + FIG5F_PICTURES$width),
-    "An arrow of Figure 5F is not drawn at the paper's one connector thickness" = SSD_ARROW_PT == .4,
-    "The magnet of Figure 5F does not stand clear of the tube, at its wall" =
+    "An arrow of Figure 4F is not drawn at the paper's one connector thickness" = SSD_ARROW_PT == .4,
+    "The magnet of Figure 4F does not stand clear of the tube, at its wall" =
       magnet$left > tube[["tube_right"]] && magnet$right <= width - 1 &&
       magnet$left - tube[["tube_right"]] < 6,
-    "A cell or a bead of Figure 5F is not inside its tube" =
+    "A cell or a bead of Figure 4F is not inside its tube" =
       all(reach + in_tube$r <= tube_r + 1e-9) &&
       all(in_tube$y - in_tube$r >= tube[["tube_top"]]),
-    "Two cells of Figure 5F run into each other" = all(apart),
-    "The bead-bound cells of Figure 5F are not the ones at the magnet's wall" =
+    "Two cells of Figure 4F run into each other" = all(apart),
+    "The bead-bound cells of Figure 4F are not the ones at the magnet's wall" =
       min(FIG5F_BOUND_CELLS$x) > max(FIG5F_FREE_CELLS$x),
-    "Figure 5F puts beads on a pericentral cell" = !"beads" %in% names(FIG5F_FREE_CELLS),
-    "Figure 5F no longer holds the periportal fraction on the beads" =
+    "Figure 4F puts beads on a pericentral cell" = !"beads" %in% names(FIG5F_FREE_CELLS),
+    "Figure 4F no longer holds the periportal fraction on the beads" =
       all(FIG5F_BOUND_CELLS$beads > 0L),
-    "The antibody of Figure 5F is not on a bead-bound periportal cell" =
+    "The antibody of Figure 4F is not on a bead-bound periportal cell" =
       any(abs(FIG5F_BOUND_CELLS$x - FIG5F_ANTIBODY[["cell_x"]]) < 1e-9 &
         abs(FIG5F_BOUND_CELLS$y - FIG5F_ANTIBODY[["cell_y"]]) < 1e-9),
-    "The antibody of Figure 5F runs off its page" = ab$right <= width - 1 && ab$top >= 0,
-    "The two fractions of Figure 5F overlap" =
+    "The antibody of Figure 4F runs off its page" = ab$right <= width - 1 && ab$top >= 0,
+    "The two fractions of Figure 4F overlap" =
       fr[["pp_y"]] - fr[["pc_y"]] > 2 * (fr[["radius"]] + SSD_FRACTION_BEAD_PT),
-    "A fraction of Figure 5F runs off its page" =
+    "A fraction of Figure 4F runs off its page" =
       fr[["pc_y"]] - fr[["radius"]] - SSD_FRACTION_BEAD_PT >= 0 &&
       fr[["pp_y"]] + fr[["radius"]] + SSD_FRACTION_BEAD_PT <= height,
     # THE BEADS ARE WHAT TELLS THE TWO FRACTIONS APART, now that both are drawn as one cartoon
     # (James, 28 December 2026: "the green dots are the distinguishing feature between PC and PP").
     # Three things have to hold for that to be true of the drawing and not only of the intention.
-    "The Figure 5F beads are no longer the green James named" =
+    "The Figure 4F beads are no longer the green James named" =
       identical(tolower(SSD_BEAD_COLOUR), "#37e616"),
-    "The Figure 5F beads do not read on the cartoon cell they are drawn on" =
+    "The Figure 4F beads do not read on the cartoon cell they are drawn on" =
       (fig5f_luminance(SSD_BEAD_COLOUR) + .05) / (fig5f_luminance(SSD_CELL_FILL) + .05) > 2.5,
     # One cartoon throughout: the vector cells of this row are the colours of the picture the
     # isolation stage places, measured from the PNG itself, so the two cannot drift apart. The zone
     # greys that used to tell PC from PP are no longer drawn anywhere on this page.
-    "Figure 5F's vector cells are not the colours of the cartoon its isolation stage places" = {
+    "Figure 4F's vector cells are not the colours of the cartoon its isolation stage places" = {
       pixels <- png::readPNG(hepatocyte_path)
       opaque <- if (dim(pixels)[3L] == 4L) pixels[, , 4L] > .99 else array(TRUE, dim(pixels)[1:2])
       hex <- grDevices::rgb(pixels[, , 1L][opaque], pixels[, , 2L][opaque], pixels[, , 3L][opaque])
       modal <- names(sort(table(toupper(hex)), decreasing = TRUE))[1:2]
       setequal(modal, toupper(c(SSD_CELL_FILL, SSD_CELL_NUCLEUS)))
     },
-    "Figure 5F still tells its two fractions apart by shade rather than by beads" =
+    "Figure 4F still tells its two fractions apart by shade rather than by beads" =
       !any(vapply(SSD_ZONE_GREYS, identical, logical(1L), SSD_CELL_FILL)),
     # The magnet keeps its own near-black; it is not a bead.
-    "The magnet of Figure 5F has been coloured like a bead" =
+    "The magnet of Figure 4F has been coloured like a bead" =
       SSD_MAGNET_COLOUR != SSD_BEAD_COLOUR && fig5f_luminance(SSD_MAGNET_COLOUR) < .1,
     # No count reaches the page: the n of either assay belongs in the legend.
-    "Figure 5F prints a number" = !any(grepl("[0-9]", labels$label)),
-    "Figure 5F has grown words again" = nrow(labels) == 8L,
-    "Figure 5F no longer names both assays of its top row" =
+    "Figure 4F prints a number" = !any(grepl("[0-9]", labels$label)),
+    "Figure 4F has grown words again" = nrow(labels) == 8L,
+    "Figure 4F no longer names both assays of its top row" =
       all(c("MALDI", "-MSI", "RNA", "FISH") %in% labels$label),
-    "Figure 5F no longer reads out both lipidomics and RNA-seq" =
+    "Figure 4F no longer reads out both lipidomics and RNA-seq" =
       all(FIG5F_READOUTS %in% labels$label),
-    "Figure 5F has drawn the wild-type liver row again" =
+    "Figure 4F has drawn the wild-type liver row again" =
       !any(grepl("liver", labels$label, ignore.case = TRUE)),
-    "Figure 5F draws type below the paper's floor" = type >= MSP_TEXT_PT[1L])
+    "Figure 4F draws type below the paper's floor" = type >= MSP_TEXT_PT[1L])
 
   page <- Reduce(`+`, c(
     lapply(seq_len(nrow(FIG5F_PICTURES)), function(i) msp_picture_pt(FIG5F_PICTURES$file[i],
@@ -505,16 +505,16 @@ fig5f_panel <- function(sections, cohort) {
 fig5f_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
     stop("Usage: figure_5f_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
-  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure5"
+  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure4"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   sections <- fig5f_sections()
   cohort <- sorting_design_cohort()
   panel <- fig5f_panel(sections, cohort)
-  manuscript_panel_graphics(panel$plot, file.path(output, "Figure5F"), panel$width, panel$height, panel$bg)
-  message(sprintf("Figure5F  %g x %g pt; %d MALDI cores, %d mice per sex; %d sorted mice, %d per gonadal sex, %d fractions each (%s)",
+  manuscript_panel_graphics(panel$plot, file.path(output, "Figure4F"), panel$width, panel$height, panel$bg)
+  message(sprintf("Figure4F  %g x %g pt; %d MALDI cores, %d mice per sex; %d sorted mice, %d per gonadal sex, %d fractions each (%s)",
     FIG5F_PAGE[["width"]], FIG5F_PAGE[["height"]], nrow(sections), nrow(sections) / 2L,
     cohort$mice, cohort$per_sex, cohort$fractions_per_mouse, cohort$zones))
-  cat(sprintf("Figure5F drawn ink: x %.2f to %.2f, y %.2f to %.2f of a %g x %g pt page\n",
+  cat(sprintf("Figure4F drawn ink: x %.2f to %.2f, y %.2f to %.2f of a %g x %g pt page\n",
     panel$ink[["left"]], panel$ink[["right"]], panel$ink[["top"]], panel$ink[["bottom"]],
     FIG5F_PAGE[["width"]], FIG5F_PAGE[["height"]]))
   print(sections)

@@ -1,12 +1,12 @@
 #!/usr/bin/env Rscript
-# Figure 5K: four lipid enzymes in the hepatocytes of the FCG cohort, by gonadal sex, beside the sorted lipids of Figure 5J
+# Figure 4K: four lipid enzymes in the hepatocytes of the FCG cohort, by gonadal sex, beside the sorted lipids of Figure 4J
 # and on their axes. Elovl3 (elongates to C22) and Cers6 (makes the C16 ceramides) stand in the row of SM 40:1;O2, Mtmr11
 # (a myotubularin-related protein) and Fads2 (delta-6 desaturase) in the row of PI 36:2.
 #
 # Points: 43 mice, a pericentral and a periportal pseudobulk profile each (data/RNA/pseudobulk_csv/current_fcg_zonation/),
 #   in counts per million, plus one. First row: the pericentral profile, log2, in SD about the mean of all mice. Second row:
 #   log2(PC / PP).
-# Statistics: the tests of Figure 5J, two-sided t tests with equal variance between the gonadal sexes, on the log2
+# Statistics: the tests of Figure 4J, two-sided t tests with equal variance between the gonadal sexes, on the log2
 #   pericentral expression and on log2(PC / PP), for every gene with a mean of at least 2 counts per million,
 #   BH-adjusted over those genes.
 # The ratio is relative, so it differs from the zonation of Table S24, which is a difference in SD of the scaled
@@ -32,7 +32,7 @@ f5k_analysis <- function(paths) {
   profiles <- utils::read.csv(paths[["metadata"]])
   stopifnot(identical(colnames(counts), profiles$.profile_id))
   mice <- unique(profiles[c("sample_name", "gonadal_type")])
-  stopifnot("Figure 5K expects 21 ovary-bearing and 22 testis-bearing mice with two profiles each" =
+  stopifnot("Figure 4K expects 21 ovary-bearing and 22 testis-bearing mice with two profiles each" =
     nrow(mice) == 43L && !anyDuplicated(mice$sample_name) && sum(mice$gonadal_type == "Ovaries") == 21L &&
     all(table(profiles$sample_name, profiles$zonation_type) == 1L))
   cpm <- sweep(counts, 2L, colSums(counts), "/") * 1e6
@@ -66,8 +66,8 @@ f5k_analysis <- function(paths) {
   stats$drawn <- stats$measure == ifelse(stats$lipid == "SM 40:1;O2", "log2_CPM_PC", "log2_PC_PP")
   rownames(stats) <- NULL
   shown <- stats[stats$drawn, ]
-  stopifnot("A comparison drawn in Figure 5K is no longer significant at FDR 5%" = all(shown$FDR < .05),
-    "A sex difference of Figure 5K changed its direction" =
+  stopifnot("A comparison drawn in Figure 4K is no longer significant at FDR 5%" = all(shown$FDR < .05),
+    "A sex difference of Figure 4K changed its direction" =
       identical(sign(shown$male_minus_female[match(c("Elovl3", "Cers6", "Mtmr11", "Fads2"), shown$gene)]), c(1, -1, -1, -1)))
   points <- do.call(rbind, lapply(seq_along(genes), function(i) {
     g <- genes[i]
@@ -106,12 +106,12 @@ f5k_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(output, "tables"), recursive = TRUE)
   dir.create(file.path(output, "panels"))
   for (name in names(result)) utils::write.csv(result[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
-  manuscript_panel_graphics(f5k_panel(result), file.path(output, "panels/Figure5K"),
+  manuscript_panel_graphics(f5k_panel(result), file.path(output, "panels/Figure4K"),
     msp_page_mm(F5K_PAGE_WIDTH), msp_page_mm(MSP_PC_PP_PAGE_HEIGHT), "transparent")
   utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256"))),
     file.path(output, "input_sha256.csv"), row.names = FALSE)
-  message("Wrote Figure 5K and its tables to ", output)
+  message("Wrote Figure 4K and its tables to ", output)
   invisible(result)
 }
 

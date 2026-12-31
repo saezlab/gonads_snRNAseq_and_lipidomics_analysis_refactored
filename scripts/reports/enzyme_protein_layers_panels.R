@@ -1,16 +1,16 @@
-# Figure 3, panels B and C: the lipid-enzyme sex bias carried by PROTEIN, in two independent
+# Figure 2G and old Figure 3C: the lipid-enzyme sex bias carried by PROTEIN, in two independent
 # liver proteomes.
 #
 #   Rscript scripts/reports/enzyme_protein_layers_panels.R                 # to results/figure_panels/
 #   Rscript scripts/reports/enzyme_protein_layers_panels.R --output=DIR    # to a scratch directory
 #
 # WHAT THE PANELS SAY.
-#   Fig 3B  The enzyme panel's enrichment among sex-biased features, as an odds ratio with its
+#   Fig 2G  The enzyme panel's enrichment among sex-biased features, as an odds ratio with its
 #           95% interval, for all three layers (hepatocyte RNA, the TMT proteome P3225, the
 #           Astral proteome P4562's wild-type arm) on each of three universes: each arm's own,
 #           the 6,008 genes detected in all three, and that universe matched on protein
 #           abundance. The protein arms stand away from 1 and the RNA arm does not.
-#   Fig 3C  The same panel enzymes gene by gene: the TMT moderated t against the Astral
+#   old Fig 3C  Left the figure and is kept in results/figure_panels/orphaned_panels/. The same panel enzymes gene by gene: the TMT moderated t against the Astral
 #           moderated t, both male minus female, over the 209 enzymes both proteomes quantify.
 #
 # NOTHING HERE FITS A MODEL. Every value is read from the committed source tables written by
@@ -18,9 +18,9 @@
 #
 # THE GEOMETRY HELPERS ARE SHARED, NOT COPIED. panel_geometry(), place_labels(),
 # label_overlaps(), label_layers(), dot_r() and msp_title_line_pt() are sourced from
-# scripts/reports/sphingolipid_chain_length_panels.R, which draws Figures 1K and 3A. One
-# copy of the measured-placement rules serves the whole figure, so a gene name in 3C is placed
-# and asserted by exactly the machinery that places 3A's.
+# scripts/reports/sphingolipid_chain_length_panels.R, which draws Figures 1K and 2E. One
+# copy of the measured-placement rules serves the whole figure, so a gene name in old 3C is placed
+# and asserted by exactly the machinery that places 2E's.
 
 setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",
   grep("^--file=", commandArgs(FALSE), value = TRUE)[1L]))))))
@@ -35,18 +35,19 @@ EPL_SRC <- paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/en
 FEMALE <- unname(GONADAL_COLORS[["Ovaries"]])
 MALE   <- unname(GONADAL_COLORS[["Testes"]])
 
-## The four enzymes the knockdown read-outs follow, as Figures 3A and S7A name them. Cers6 and
-## Sgms1 are NOT quantified in the TMT proteome, so 3C can only name the two that both
+## The four enzymes the knockdown read-outs follow, as Figures 2E and S7A name them. Cers6 and
+## Sgms1 are NOT quantified in the TMT proteome, so old 3C can only name the two that both
 ## proteomes measure; the legend says which two are missing and why, rather than letting a
 ## reader infer that they disagreed.
 EPL_FOLLOWED <- c("Cers6", "Elovl1", "Sgms1", "Scd1")
 
-epl_panels <- function(output) {
-  dir.create(output, recursive = TRUE, showWarnings = FALSE)
+epl_panels <- function(output, orphaned) {
+  for (d in c(output, orphaned)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
   PT <- 25.4 / 72
   saved <- list()
   save_panel <- function(plot, reference, width_pt, height_pt) {
-    manuscript_panel_graphics(plot, file.path(output, reference), width_pt * PT, height_pt * PT)
+    folder <- if (startsWith(reference, "old_")) orphaned else output
+    manuscript_panel_graphics(plot, file.path(folder, reference), width_pt * PT, height_pt * PT)
     saved[[reference]] <<- c(w = width_pt, h = height_pt)
     message(sprintf("%s  %.0f x %.0f pt", reference, width_pt, height_pt))
   }
@@ -54,12 +55,12 @@ epl_panels <- function(output) {
   ## =====================================================================
   ## B - the enrichment, three layers x three universes
   ## =====================================================================
-  g <- utils::read.csv(file.path(EPL_SRC, "Figure3B_enzyme_enrichment_three_layers_source.csv"))
-  stopifnot("Figure 3B's source is no longer the nine three-layer enrichment rows" = nrow(g) == 9L,
-            "Figure 3B's source has lost a layer or a universe" =
+  g <- utils::read.csv(file.path(EPL_SRC, "Figure2G_enzyme_enrichment_three_layers_source.csv"))
+  stopifnot("Figure 2G's source is no longer the nine three-layer enrichment rows" = nrow(g) == 9L,
+            "Figure 2G's source has lost a layer or a universe" =
               setequal(g$layer, c("RNA", "Protein (TMT)", "Protein (Astral)")) &&
               setequal(g$universe_label, c("Own universe", "Shared universe", "Abundance-matched")),
-            "an odds ratio of Figure 3B has no interval" =
+            "an odds ratio of Figure 2G has no interval" =
               !anyNA(g$ci_low) && !anyNA(g$ci_high) && all(g$ci_low > 0))
   ## RNA at the top of each block, then the two proteomes, so the eye runs down the layers in
   ## the order the figure argues them. Reversed because a discrete y axis counts upwards.
@@ -73,14 +74,14 @@ epl_panels <- function(output) {
   ## distance either side of 1.
   B_BREAKS <- c(0.5, 1, 2, 4)
   B_LIMITS <- c(min(g$ci_low) / 1.12, max(g$ci_high) * 1.12)
-  stopifnot("an interval of Figure 3B runs outside the axis it is drawn on" =
+  stopifnot("an interval of Figure 2G runs outside the axis it is drawn on" =
               all(g$ci_low >= B_LIMITS[1L]) && all(g$ci_high <= B_LIMITS[2L]),
-            "the Figure 3B axis no longer carries its reference at 1" =
+            "the Figure 2G axis no longer carries its reference at 1" =
               B_LIMITS[1L] < 1 && B_LIMITS[2L] > 1)
   ## The protein arms are set in the gonadal palette's weight-free greys rather than in red and
-  ## blue: red and blue mean a SEX everywhere else in this figure, and nothing in 3B is one sex
+  ## blue: red and blue mean a SEX everywhere else in this figure, and nothing in 2G is one sex
   ## or the other. The two proteomes are told apart by marker shape, which is scale-free.
-  B_X_TITLE <- "**Enzyme panel** sex-bias<br>enrichment (odds ratio)"
+  B_X_TITLE <- "**Sex-bias** enrichment<br>(odds ratio)"
   pB <- ggplot2::ggplot(g, ggplot2::aes(or_conditional, layer)) +
     ggplot2::geom_vline(xintercept = 1, linetype = "22", linewidth = msp_pt_to_linewidth(0.3),
                         colour = "grey45") +
@@ -99,26 +100,26 @@ epl_panels <- function(output) {
       strip.text = ggplot2::element_text(size = 7, colour = "black", hjust = 0),
       axis.ticks.y = ggplot2::element_blank(),
       panel.spacing = grid::unit(2.2, "mm"))
-  B_W <- 154; B_H <- 212
+  B_W <- 136; B_H <- 196
   ## Three facets, so the single-panel geometry helper does not apply: the width of the
   ## plotting area is taken by plotting_width_pt(), which answers for a faceted plot.
   g_plot_w <- plotting_width_pt(pB, B_W, B_H)
-  stopifnot("a line of Figure 3B's x axis title is wider than the plotting area it sits under" =
+  stopifnot("a line of Figure 2G's x axis title is wider than the plotting area it sits under" =
               all(msp_title_line_pt(B_X_TITLE) <= g_plot_w))
-  cat(sprintf("3B: %d rows, odds ratios %.2f-%.2f, axis %.2f-%.2f, plotting area %.1f pt wide\n",
+  cat(sprintf("2G: %d rows, odds ratios %.2f-%.2f, axis %.2f-%.2f, plotting area %.1f pt wide\n",
               nrow(g), min(g$or_conditional), max(g$or_conditional), B_LIMITS[1L], B_LIMITS[2L],
               g_plot_w))
-  save_panel(pB, "Figure3B", B_W, B_H)
+  save_panel(pB, "Figure2G", B_W, B_H)
 
   ## =====================================================================
   ## C - the two proteomes, enzyme by enzyme
   ## =====================================================================
-  h <- utils::read.csv(file.path(EPL_SRC, "Figure3C_panel_enzyme_two_proteomes_source.csv"))
-  stopifnot("Figure 3C draws fewer than twenty panel enzymes" = nrow(h) >= 20L,
-            "a Figure 3C enzyme is listed twice" = !anyDuplicated(h$gene),
-            "Figure 3C has lost one of its two moderated t columns" =
+  h <- utils::read.csv(file.path(EPL_SRC, "old_Figure3C_panel_enzyme_two_proteomes_source.csv"))
+  stopifnot("old Figure 3C draws fewer than twenty panel enzymes" = nrow(h) >= 20L,
+            "a old Figure 3C enzyme is listed twice" = !anyDuplicated(h$gene),
+            "old Figure 3C has lost one of its two moderated t columns" =
               !anyNA(h$tmt_t) && !anyNA(h$astral_t))
-  ## Red and blue mean the same thing here as everywhere else in Figure 3: the sex the feature
+  ## Red and blue mean the same thing here as everywhere else in Figure 2: the sex the feature
   ## is biased towards. A gene the two proteomes disagree about has no such sex, so it is grey.
   h$direction <- ifelse(!h$same_direction, "discordant",
                         ifelse(h$tmt_t > 0, "male-biased", "female-biased"))
@@ -127,9 +128,9 @@ epl_panels <- function(output) {
   r <- stats::cor.test(h$tmt_t, h$astral_t, method = "pearson")
   concord <- sum(h$same_direction)
   ## The workflow's own verdict must still be the one the panel draws.
-  stopifnot("Figure 3C no longer draws the positive agreement the workflow reports" =
+  stopifnot("old Figure 3C no longer draws the positive agreement the workflow reports" =
               r$estimate > 0 && r$p.value < 0.05)
-  cat(sprintf("3C: %d enzymes, Pearson r %+.4f (p = %.3g), %d of %d share sign\n",
+  cat(sprintf("old 3C: %d enzymes, Pearson r %+.4f (p = %.3g), %d of %d share sign\n",
               nrow(h), r$estimate, r$p.value, concord, nrow(h)))
   ## James, 30 December 2026: the correlation keeps its r; the p value and the grey zero lines go.
   subtitle_C <- sprintf("Pearson r = %s",
@@ -137,21 +138,21 @@ epl_panels <- function(output) {
   C_POINT <- 1.3
   ## The axes stop at +/-C_LIM, so that the packed middle of the cloud can be read (James, 29 December
   ## 2026: "cropped x and y axes to better show off the packed cloud in the middle"). An enzyme beyond
-  ## a limit is drawn on it, as Figure 3G draws a species beyond its own; r and the line are fitted on
+  ## a limit is drawn on it, as old Figure 3G draws a species beyond its own; r and the line are fitted on
   ## the values themselves.
   C_LIM <- 10
   h$x <- pmax(pmin(h$tmt_t, C_LIM), -C_LIM)
   h$y <- pmax(pmin(h$astral_t, C_LIM), -C_LIM)
   held <- sum(abs(h$tmt_t) > C_LIM | abs(h$astral_t) > C_LIM)
-  stopifnot("too many enzymes of Figure 3C are held at its axis limit" = held / nrow(h) < .05)
-  cat(sprintf("3C: %d of %d enzymes lie beyond +/-%g t and are drawn on the limit\n", held, nrow(h), C_LIM))
+  stopifnot("too many enzymes of old Figure 3C are held at its axis limit" = held / nrow(h) < .05)
+  cat(sprintf("old 3C: %d of %d enzymes lie beyond +/-%g t and are drawn on the limit\n", held, nrow(h), C_LIM))
   fit <- stats::lm(astral_t ~ tmt_t, data = h)
   h_line <- data.frame(tmt_t = seq(-C_LIM, C_LIM, length.out = 400))
   h_line$astral_t <- unname(stats::predict(fit, h_line))
   h_line <- h_line[abs(h_line$astral_t) <= C_LIM, ]
   C_X_TITLE <- "**TMT proteome** sex bias<br>(t-statistic, \u2642 \u2212 \u2640)"
   C_Y_TITLE <- "**Astral proteome** sex bias<br>(t-statistic, \u2642 \u2212 \u2640)"
-  ## The symbols are set as in Figure 4K's axis titles: 9.5 pt, in the colour of the sex.
+  ## The symbols are set as in Figure 3K's axis titles: 9.5 pt, in the colour of the sex.
   symbols <- function(title) sub("\u2640", sprintf("<b style='color:%s;font-size:9.5pt'>\u2640</b>", FEMALE),
     sub("\u2642", sprintf("<b style='color:%s;font-size:9.5pt'>\u2642</b>", MALE), title))
   pC_base <- ggplot2::ggplot(h, ggplot2::aes(x, y)) +
@@ -173,17 +174,17 @@ epl_panels <- function(output) {
   C_LEADER <- 3
   C_DOT_R <- dot_r(C_POINT)
   geo_C <- panel_geometry(pC_base, C_W, C_H)
-  stopifnot("a line of Figure 3C's x axis title is wider than the plotting area it sits under" =
+  stopifnot("a line of old Figure 3C's x axis title is wider than the plotting area it sits under" =
               all(msp_title_line_pt(C_X_TITLE) <= geo_C$w),
-            "a line of Figure 3C's y axis title is longer than the plotting area it stands beside" =
+            "a line of old Figure 3C's y axis title is longer than the plotting area it stands beside" =
               all(msp_title_line_pt(C_Y_TITLE) <= geo_C$h))
   ## The genes of interest that BOTH proteomes quantify, named with unconditional leaders, as
-  ## Figure 3A names its four. Cers6 and Sgms1 are absent from the TMT proteome and so cannot
+  ## Figure 2E names its four. Cers6 and Sgms1 are absent from the TMT proteome and so cannot
   ## appear; the legend states that rather than leaving it to be inferred.
   named <- h[h$gene %in% EPL_FOLLOWED, ]
-  stopifnot("neither gene of interest is quantified in both proteomes, so Figure 3C can name nothing" =
+  stopifnot("neither gene of interest is quantified in both proteomes, so old Figure 3C can name nothing" =
               nrow(named) >= 1L,
-            "a gene has appeared in Figure 3C that Figure 3A does not follow" =
+            "a gene has appeared in old Figure 3C that Figure 2E does not follow" =
               all(named$gene %in% EPL_FOLLOWED))
   h_obs <- data.frame(x = h$x, y = h$y, r = C_DOT_R)
   h_soft <- data.frame(x = h_line$tmt_t, y = h_line$astral_t, r = 0.8)
@@ -192,14 +193,14 @@ epl_panels <- function(output) {
   h_named$face <- "bold.italic"
   h_named$own_r <- C_DOT_R
   h_named <- place_labels(geo_C, h_named, hard = h_obs, soft = h_soft, min_leader = C_LEADER)
-  stopifnot("a name in Figure 3C sits on a marker or another name" =
+  stopifnot("a name in old Figure 3C sits on a marker or another name" =
               all(label_overlaps(geo_C, h_named, h_obs) == 0L),
-            "a name in Figure 3C carries no leader line" = all(h_named$leader))
+            "a name in old Figure 3C carries no leader line" = all(h_named$leader))
   pC <- Reduce(`+`, label_layers(geo_C, h_named), pC_base)
-  check_geometry(pC, geo_C, C_W, C_H, "placing Figure 3C's names moved its panel")
-  cat(sprintf("3C names: %s\n", paste(sprintf("%s %+.1f,%+.1f pt", h_named$label,
+  check_geometry(pC, geo_C, C_W, C_H, "placing old Figure 3C's names moved its panel")
+  cat(sprintf("old 3C names: %s\n", paste(sprintf("%s %+.1f,%+.1f pt", h_named$label,
     h_named$cx - h_named$px, h_named$cy - h_named$py), collapse = "; ")))
-  save_panel(pC, "Figure3C", C_W, C_H)
+  save_panel(pC, "old_Figure3C", C_W, C_H)
 
   invisible(saved)
 }
@@ -207,8 +208,8 @@ epl_panels <- function(output) {
 epl_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
     stop("Usage: enzyme_protein_layers_panels.R [--output=DIRECTORY]", call. = FALSE)
-  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure3"
-  epl_panels(output)
+  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure2"
+  epl_panels(output, if (length(args)) output else "results/figure_panels/orphaned_panels")
 }
 
 if (sys.nframe() == 0L) epl_run()

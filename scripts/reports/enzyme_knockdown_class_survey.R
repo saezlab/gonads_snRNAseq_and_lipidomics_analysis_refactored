@@ -3,21 +3,21 @@
 #   Rscript scripts/reports/enzyme_knockdown_class_survey.R                 # to results/figure_panels/_candidates/
 #   Rscript scripts/reports/enzyme_knockdown_class_survey.R --output=DIR    # to a scratch directory
 #
-# WHAT IT SAYS. The breadth behind Figure 3G's specificity claim: each siRNA arm against all 739
+# WHAT IT SAYS. The breadth behind old Figure 3G's specificity claim: each siRNA arm against all 739
 # species of the eighteen lipid classes the knockdown lipidomics measured, so that "it moved its own
 # set and left the rest where they were" can be read class by class rather than taken on trust.
-# Figure 3G carries the tests; this page carries the survey they were run inside.
+# old Figure 3G carries the tests; this page carries the survey they were run inside.
 #
-# WHERE IT CAME FROM. Main Figure 3F until the knockdown read-outs became one grid. Two things
+# WHERE IT CAME FROM. Main Figure 2I until the knockdown read-outs became one grid. Two things
 # changed with the move. It is drawn from Table S15 rather than from the saved
 # enzyme_knockdown_class_survey_points.csv, which holds four arms and not the Elovl1 one, so the arm reported
-# as an Elovl1 knockdown - the arm Figures 3E and 3F are built on -
+# as an Elovl1 knockdown - the arm Figures 2H and 2I are built on -
 # is on the page for the first time. And the page is taller than the 148 pt it had in the main
 # figure, so the background cloud is drawn small again and the marked sets large: at one marker
 # size the 2,000-odd background species and the marked ones no longer separated.
 #
 # COLOUR. A row is drawn in the gonadal colour of the gene it depletes, read from the same saved
-# hepatocyte fit that colours Figures 3E to 3G, and the siRNA name in the strip is that coloured word. A
+# hepatocyte fit that colours Figures 2H to old 3G, and the siRNA name in the strip is that coloured word. A
 # set marked in a row whose own test it is not - the C16:0 N-acyl sphingolipids are marked in the
 # Sgms1 row as well as the Cers6 row, because Sgms1 was prespecified to leave them alone - is drawn
 # in a mid grey under the row's own set. An arm with no prespecified set says so in its strip.

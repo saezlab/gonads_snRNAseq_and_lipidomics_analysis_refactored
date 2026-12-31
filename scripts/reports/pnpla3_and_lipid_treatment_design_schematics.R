@@ -1,5 +1,5 @@
 # pnpla3_hetko_design and lipid_treatment_design: two design schematics, drawn from the repository.
-# Neither is in a figure; the drawing helpers are shared with cyp2c38_hetko_design_schematic.R and Figure 5F.
+# Neither is in a figure; the drawing helpers are shared with cyp2c38_hetko_design_schematic.R and Figure 4F.
 #
 #   Rscript scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R                 # to results/figure_panels/_candidates/
 #   Rscript scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R --output=DIR    # to a scratch directory
@@ -114,7 +114,7 @@ s10h_design <- function(path = "data/metabolomics/lipid_treatment_csb335_exp3_20
 
 ## ---- icons -----------------------------------------------------------------
 
-# The liver of Figure 7A and Figure 1A, as five outlines in the pixels of the enlarged icon (1200 wide,
+# The liver of Figure 6A and Figure 1A, as five outlines in the pixels of the enlarged icon (1200 wide,
 # y downwards). Copied from sdp_shapes in scripts/reports/cf453_study_design_panel.R so that pnpla3_hetko_design's
 # livers are the paper's liver; that script ends in its own run call and cannot be sourced for them.
 s10_liver_shapes <- list(
@@ -130,7 +130,7 @@ s10_liver_shapes <- list(
   tail = c(22,635, 40,530, 85,440, 100,500, 125,548, 90,605, 45,672))
 
 # Closed smooth curve through the points, in a unit box about the origin (centripetal parameter keeps
-# the corners tight). y comes back pointing UP, as in Figure 7A; s10_liver() turns it over for a page
+# the corners tight). y comes back pointing UP, as in Figure 6A; s10_liver() turns it over for a page
 # whose y runs down.
 s10_liver_curve <- function(xy, n = 240L) {
   p <- matrix(xy, ncol = 2L, byrow = TRUE)
@@ -142,7 +142,7 @@ s10_liver_curve <- function(xy, n = 240L) {
 }
 
 # Liver centred at x, y and `width` points across, in one sex colour: the silhouette in a darkened
-# shade with the four lobes laid over it, exactly as Figure 7A builds it.
+# shade with the four lobes laid over it, exactly as Figure 6A builds it.
 s10_liver <- function(x, y, width, colour) {
   shade <- grDevices::colorRampPalette(c(colour, "black"))(100L)[18L]
   place <- function(s) data.frame(x = x + width * s$x, y = y - width * s$y)

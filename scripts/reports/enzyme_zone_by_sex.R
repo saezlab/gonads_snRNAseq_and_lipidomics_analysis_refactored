@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Figure 6H: Cers6 by gonadal sex inside each hepatocyte zone of the FCG cohort.
+# Figure 5H: Cers6 by gonadal sex inside each hepatocyte zone of the FCG cohort.
 #
 # Points: the scaled expression the Workflow 05 zonation model was fitted to (data/RNA/zonation/current/fcg/), one
 #   pericentral and one periportal profile for each of 43 mice. The unit is one SD of the gene across the 86 profiles.
@@ -31,7 +31,7 @@ ezs_analysis <- function(paths) {
   stopifnot(identical(colnames(scaled), profiles$sample), all(EZS_ENZYMES %in% rownames(scaled)),
     setequal(profiles$zonation_type, c("Pericentral", "Periportal")), setequal(profiles$gonadal_type, c("Ovaries", "Testes")))
   mice <- unique(profiles[c("sample_name", "gonadal_type")])
-  stopifnot("Figure 6H expects 21 ovary-bearing and 22 testis-bearing mice with two profiles each" =
+  stopifnot("Figure 5H expects 21 ovary-bearing and 22 testis-bearing mice with two profiles each" =
     nrow(mice) == 43L && !anyDuplicated(mice$sample_name) && sum(mice$gonadal_type == "Ovaries") == 21L &&
     sum(mice$gonadal_type == "Testes") == 22L && all(table(profiles$sample_name, profiles$zonation_type) == 1L))
   value <- function(gene, zone) {
@@ -61,7 +61,7 @@ ezs_analysis <- function(paths) {
   }
   for (gene in EZS_ENZYMES) stopifnot("Group means of the scaled expression do not reproduce Table S24" =
     max(abs(from_points(gene)[saved$effect[saved$gene == gene]] - saved$difference_sd[saved$gene == gene])) < 1e-8)
-  # What Figure 6H and the text say about Cers6.
+  # What Figure 5H and the text say about Cers6.
   get <- function(effect) saved[saved$gene == "Cers6" & saved$effect == effect, ]
   stopifnot("Cers6 is no longer female-biased in both zones" =
       get("sex_pericentral")$difference_sd < 0 && get("sex_periportal")$difference_sd < 0 &&
@@ -70,24 +70,24 @@ ezs_analysis <- function(paths) {
   list(enzyme_zone_by_sex_contrasts = saved, enzyme_zone_by_sex_expression = expression)
 }
 
-# The box format of Figure 7I: a block of two columns for each gonadal sex, one point per mouse, the zone under
+# The box format of Figure 6I: a block of two columns for each gonadal sex, one point per mouse, the zone under
 # each column and the sex under each block in its own colour, and an x axis that breaks between the blocks. Each
-# box keeps its own sex-and-zone colour, the four colours Figure 6G draws, so the row speaks one language: red is
+# box keeps its own sex-and-zone colour, the four colours Figure 5G draws, so the row speaks one language: red is
 # female and blue is male, dark is pericentral and light is periportal. The fills make this panel the row's key,
-# which is why 6G and 6I write none.
+# which is why 5G and 5I write none.
 # The value over each bracket is the BH-adjusted p of the saved sex contrast inside one zone, so it is labelled
-# FDR where Figure 7I prints a p. Those comparisons run across the blocks (PC with PC, PP with PP), so the
+# FDR where Figure 6I prints a p. Those comparisons run across the blocks (PC with PC, PP with PP), so the
 # brackets cross the break and are drawn at two heights. That is why the blocks are laid out on one pair of axes
 # and not as facets, which a bracket cannot cross.
 EZS_SOURCE_6G <- "scripts/reports/enzyme_panel_zonation.R"
 # The page, in points. Narrowed from 141 to 129 pt on 27 December 2026, when a cartoon of the sorting
 # approach was added to this row as its own panel, and WIDENED to 170 pt on 28 December 2026, when that
-# cartoon left Figure 6 for Figure 5F and the row came down from four panels to three. The row's three
-# pages, its gutter and its margins are recorded in the Fig6H row of
+# cartoon left Figure 5 for Figure 4F and the row came down from four panels to three. The row's three
+# pages, its gutter and its margins are recorded in the Fig5H row of
 # results/figure_panels/main_figure_layout.csv. It is REDRAWN at 170 pt, never scaled: the type, the
 # ticks and the points keep their own sizes and the four columns are simply laid across more paper.
 EZS_PAGE_PT <- c(width = 157, height = 199)
-# From the axis down to the middle of the sex symbols, in points, and their size, as in Figure 5J.
+# From the axis down to the middle of the sex symbols, in points, and their size, as in Figure 4J.
 EZS_SYMBOL_DROP_PT <- 16
 EZS_SYMBOL_SIZE <- .72
 # The x axis is drawn as two geom segments, one per sex. Theme axes are printed at 0.2 pt whatever their linewidth, a
@@ -97,7 +97,7 @@ EZS_COLUMNS <- data.frame(
   key = c("F PC", "F PP", "M PC", "M PP"), sex = c("female", "female", "male", "male"),
   zone = c("pericentral", "periportal", "pericentral", "periportal"),
   class = c("OPC", "OPP", "TPC", "TPP"),
-  # Column centres one unit apart and .6 from the ends of their block, as in a facet of Figure 7I; the blocks are
+  # Column centres one unit apart and .6 from the ends of their block, as in a facet of Figure 6I; the blocks are
   # .2 apart, which at this page width is the 1.5 mm between the facets there.
   x = c(1, 2, 3.4, 4.4), stringsAsFactors = FALSE)
 EZS_BLOCKS <- data.frame(sex = c("female", "male"), from = c(.4, 2.8), to = c(2.6, 5))
@@ -107,13 +107,13 @@ ezs_panel <- function(result, gene = "Cers6") {
   d <- d[d$gene == gene, ]
   columns <- EZS_COLUMNS
   columns$colour <- unname(get_color_palette("zonation_gonad")[columns$class])
-  # This panel keys 6G's four classes, so a colour that no longer appears there fails here.
+  # This panel keys 5G's four classes, so a colour that no longer appears there fails here.
   src <- paste(readLines(EZS_SOURCE_6G, warn = FALSE), collapse = "\n")
-  stopifnot("A column colour of Figure 6H is not one Figure 6G draws" =
+  stopifnot("A column colour of Figure 5H is not one Figure 5G draws" =
     all(vapply(columns$colour, grepl, logical(1L), x = src, fixed = TRUE)),
     # The column name is the label as drawn, so it is asserted to name its own sex first and its own
-    # zone second, the order Figure 7's zonation cartoon writes them in.
-    "A column name of Figure 6H does not put its sex before its zone" =
+    # zone second, the order Figure 6's zonation cartoon writes them in.
+    "A column name of Figure 5H does not put its sex before its zone" =
       identical(columns$key, paste(toupper(substr(columns$sex, 1L, 1L)),
         c(pericentral = "PC", periportal = "PP")[columns$zone])))
   points <- do.call(rbind, lapply(seq_len(nrow(columns)), function(i) {
@@ -122,7 +122,7 @@ ezs_panel <- function(result, gene = "Cers6") {
   }))
   points$key <- factor(points$key, levels = columns$key)
   points$x <- columns$x[as.integer(points$key)]
-  stopifnot("A column of Figure 6H does not hold every mouse of its gonadal sex" =
+  stopifnot("A column of Figure 5H does not hold every mouse of its gonadal sex" =
     all(table(points$key)[columns$key] == table(d$gonadal_sex)[columns$sex]))
   tests <- result$enzyme_zone_by_sex_contrasts
   tests <- tests[tests$gene == gene, ]
@@ -186,12 +186,12 @@ ezs_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(output, "tables"), recursive = TRUE)
   dir.create(file.path(output, "panels"))
   for (name in names(result)) utils::write.csv(result[[name]], file.path(output, "tables", paste0(name, ".csv")), row.names = FALSE)
-  manuscript_panel_graphics(ezs_panel(result), file.path(output, "panels/Figure6H"),
+  manuscript_panel_graphics(ezs_panel(result), file.path(output, "panels/Figure5H"),
     msp_page_mm(EZS_PAGE_PT[["width"]]), msp_page_mm(EZS_PAGE_PT[["height"]]))
   utils::write.csv(analysis_portable_manifest(data.frame(role = names(paths), path = unname(paths),
     sha256 = vapply(paths, digest::digest, "", file = TRUE, algo = "sha256"))),
     file.path(output, "input_sha256.csv"), row.names = FALSE)
-  message("Wrote Figure 6H and its tables to ", output)
+  message("Wrote Figure 5H and its tables to ", output)
   invisible(result)
 }
 

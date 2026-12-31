@@ -192,7 +192,7 @@ FIG1I_BOXES <- data.frame(top = c(0, 39.9649, 82.1291, 113.594),
 FIG1I_ARROWS <- data.frame(from = c(33.2961, 74.4609, 106.9256), to = c(36.8711, 78.0359, 110.5006))
 
 # label is filled in from the recomputed numbers; face and box are the artwork's. The baselines are
-# NOT taken one by one from the artwork any more: the text within each box of 1I and 2H is spaced
+# NOT taken one by one from the artwork any more: the text within each box of 1I and old 2H is spaced
 # the same way, where the artwork left the third box with bigger gaps between lines. The artwork
 # sets box 3 on a 7.2 pt line and box 2 on 5.5123 and 5.6597,
 # against 5.202 everywhere else, so the same two-line run reads looser in one box than another. One

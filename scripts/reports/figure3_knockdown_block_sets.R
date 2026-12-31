@@ -1,4 +1,4 @@
-# Figure 3 knockdown block, candidate "sets": every arm against every named lipid set.
+# Figure 2 knockdown block, candidate "sets": every arm against every named lipid set.
 #
 #   Rscript scripts/reports/figure3_knockdown_block_sets.R                 # to _candidates/
 #   Rscript scripts/reports/figure3_knockdown_block_sets.R --output=DIR    # to a scratch directory
@@ -166,8 +166,8 @@ fks_run <- function(args = commandArgs(TRUE)) {
   panel <- fks_panel()
   fkb_save(panel$plot, output, "fig3dg_sets", panel$width, panel$height)
 
-  ## The block this candidate proposes, over the area Figure 3 gives D to G: the design schematic
-  ## and the two read-out panels as the figure already carries them, with this grid in place of 3F.
+  ## The block this candidate proposes, over the area Figure 2 gives D to G: the design schematic
+  ## and the two read-out panels as the figure already carries them, with this grid in place of 2I.
   ## E and F are rebuilt from the same tables rather than lifted from the live panels, so the
   ## preview is one script's output; their content is unchanged.
   source("scripts/reports/enzyme_knockdown_design_schematic.R")

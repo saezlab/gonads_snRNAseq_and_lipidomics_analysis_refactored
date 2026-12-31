@@ -165,7 +165,7 @@ gdx_restoration_by_class <- function(tab, class, min_lipids = 10L) {
 # gdx_cell_types transport (gdx_sci/gdx_pseudobulks.rds, the original alignment)
 # with the identical filterByExpr / TMM / voom / eBayes steps as the 38-mouse
 # fit. It is the same fit that supplies every other vehicle-only GDX number in
-# the paper, so this also brings Table S10a into line with Figures 1C, 2D, 4B
+# the paper, so this also brings Table S10a into line with Figures 1C, old 2D, 3B
 # and pnpla3_hetko_design rather than creating a third convention.
 gdx_vehicle_gene_fit <- function(vehicle, role = gdx_vehicle_rna_role) {
   src <- ctc_read(role)

@@ -1,7 +1,7 @@
-# Loading of the applied lipids in the CSB335 primary-hepatocyte treatment, per well: Figure 4I.
+# Loading of the applied lipids in the CSB335 primary-hepatocyte treatment, per well: Figure 3I.
 #
 # The experiment applied four ceramides - C16:0, C18:0, C22:0 and C24:1 - and one sphingomyelin,
-# and Figure 4J counts the genes each arm changed: 1,749 for C22:0 and none for the rest. That
+# and Figure 3J counts the genes each arm changed: 1,749 for C22:0 and none for the rest. That
 # count only means anything if every arm was delivered, which is what this panel shows. One box
 # per applied lipid along the x axis, each well drawn, the dashed line at 0 standing for the
 # vehicle wells the lipid is measured against.
@@ -19,7 +19,7 @@
 #     at 0 by construction, so drawing it spent half the panel's height saying nothing.
 # The applied sphingomyelin was added the same evening ("add the SM that was included in the
 # experiment"), and the lipids are written with their full names rather than by chain, so the
-# panel names the same species as Figure 4J's axis and the legend. The boxes were turned upright
+# panel names the same species as Figure 3J's axis and the legend. The boxes were turned upright
 # later that day ("flip axes so Lipid abundance is Y and lipid conditions X").
 #
 # Every value is read from tracked files: the deduplicated Workflow 49 intake of the CSB335
@@ -47,10 +47,10 @@ LOADING_SAMPLES <- "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/s
 LOADING_UPTAKE <- file.path("results/current/03_gonadal_sex_biased_regulatory_circuitry",
   "in_vitro_validation/lipid_treatment/tables/applied_species_uptake.csv")
 
-# The page, in points, of the slot Figure 4I occupies in the third row of the assembled figure
+# The page, in points, of the slot Figure 3I occupies in the third row of the assembled figure
 # (results/figure_panels/main_figure_layout.csv). It is drawn at that size and placed at 100%, so
-# its 7 and 8 pt type prints at 7 and 8 pt. The y axis is as tall as the two plots of Figure 4J
-# beside it, 124 pt, so both ends of the two panels are level; the names hang below, as in 4K.
+# its 7 and 8 pt type prints at 7 and 8 pt. The y axis is as tall as the two plots of Figure 3J
+# beside it, 124 pt, so both ends of the two panels are level; the names hang below, as in 3K.
 if (!exists("LOADING_PAGE_PT")) LOADING_PAGE_PT <- c(150, 174)
 LOADING_PAGE_MM <- LOADING_PAGE_PT / 72 * 25.4
 
@@ -67,7 +67,7 @@ loading_n_acyl <- function(species) {
   carbons
 }
 
-# Figure 4I. One box per applied lipid: the four treated wells of that arm, as log2 of their own
+# Figure 3I. One box per applied lipid: the four treated wells of that arm, as log2 of their own
 # arm's fold change over the four vehicle wells, with a box across them and the saved FDR as stars.
 assay_applied_loading <- function(arms = LOADING_ARMS) {
   stopifnot(length(arms) == 5L, !is.null(names(arms)), !anyDuplicated(arms))
@@ -131,11 +131,11 @@ assay_applied_loading <- function(arms = LOADING_ARMS) {
   # the dashed line at 0 is the vehicle every lipid is measured against, so it must stay on the page.
   limits <- c(-.3, 6.2)
   breaks <- c(0, 2, 4, 6)
-  stopifnot("A well of Figure 4I lies outside its axis" =
+  stopifnot("A well of Figure 3I lies outside its axis" =
     all(points$log2_fold_change > limits[1L] & points$log2_fold_change < limits[2L]),
-    "Figure 4I's axis no longer contains the vehicle line" =
+    "Figure 3I's axis no longer contains the vehicle line" =
       limits[1L] < 0 && limits[2L] > 0,
-    "Figure 4I's axis no longer contains its breaks" =
+    "Figure 3I's axis no longer contains its breaks" =
       all(breaks >= limits[1L] & breaks <= limits[2L]))
 
   # Stars above the highest well of each lipid. * p < 0.05, ** p < 0.01, *** p < 0.001; the exact
@@ -146,10 +146,10 @@ assay_applied_loading <- function(arms = LOADING_ARMS) {
       ifelse(statistics$adj.P.Val < .01, "**", "*")))
   tests$at <- as.numeric(tapply(points$log2_fold_change, points$species, max)[
     as.character(tests$species)]) + .3
-  stopifnot("A Figure 4I star lies outside its axis" = all(tests$at < limits[2L]))
+  stopifnot("A Figure 3I star lies outside its axis" = all(tests$at < limits[2L]))
 
   # Each lipid name is turned and written over two lines, breaking after the backbone, so the axis
-  # carries full names without the panel growing far below the x axes of Figures 4J and 4K.
+  # carries full names without the panel growing far below the x axes of Figures 3J and 3K.
   lipid_label <- function(v) sprintf("<span style='color:%s'>%s/<br>%s</span>",
     colours[v], sub("/.*", "", v), sub(".*/", "", v))
 

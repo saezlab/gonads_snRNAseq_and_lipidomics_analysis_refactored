@@ -1,4 +1,4 @@
-# FCG hepatocyte nucleus assignments and composition (5A, S13B, S13A, S14A; Table S22).
+# FCG hepatocyte nucleus assignments and composition (4A, S13B, S13A, S14A; Table S22).
 fcg_zone_labels <- c("Pericentral", "Periportal")
 fcg_gonad_labels <- c(Ovaries = "Gonadal female", Testes = "Gonadal male")
 
@@ -77,7 +77,7 @@ fcg_fraction_test <- function(x, gonad) {
     p_wilcox = stats::wilcox.test(f, m)$p.value)
 }
 
-# First-submission 4A layout: horizontal boxes in the order of the zone wedges on the left (female PP, female PC,
+# First-submission 3A layout: horizontal boxes in the order of the zone wedges on the left (female PP, female PC,
 # male PC, male PP from the top), proportions on a top axis, and each zone's female-versus-male Wilcoxon p rotated
 # beside a bracket on the right (inner bracket PC, outer bracket PP).
 #
@@ -120,11 +120,11 @@ fcg_composition_panel <- function(d) {
   # real data, where every group is far over the bar.
   cohort <- min(confounds$n_female, confounds$n_male) >= 10L
   stopifnot(
-    "Figure 5A's three fractions no longer sum to one" =
+    "Figure 4A's three fractions no longer sum to one" =
       max(abs(counts$n_pc + counts$n_pp + counts$n_unassigned - counts$n_nuclei)) == 0L,
-    "The unassigned fraction of Figure 5A no longer differs between the gonadal types" = !cohort ||
+    "The unassigned fraction of Figure 4A no longer differs between the gonadal types" = !cohort ||
       confounds$p_wilcox[confounds$fraction == "unassigned_of_all"] < .001,
-    "The pericentral shift of Figure 5A no longer survives the assigned-nuclei denominator" = !cohort ||
+    "The pericentral shift of Figure 4A no longer survives the assigned-nuclei denominator" = !cohort ||
       (confounds$p_wilcox[confounds$fraction == "pericentral_of_assigned"] < .01 &&
       confounds$shift_male_minus_female_pp[confounds$fraction == "pericentral_of_assigned"] < 0))
   edge <- max(points$proportion)
@@ -162,7 +162,7 @@ fcg_composition_panel <- function(d) {
       axis.ticks.x = ggplot2::element_line(linewidth = line))
   # To the left of the plot, the female slice of the lobule above the male one, meeting at the central vein, with a tick
   # from each zone to its row. row holds the heights of the four rows of boxes on the page; the gap between the slices is
-  # at 112.27 pt, and main_figure_layout.csv sets it level with zero on the y axes of Figures 5B and 5C.
+  # at 112.27 pt, and main_figure_layout.csv sets it level with zero on the y axes of Figures 4B and 4C.
   row <- c(69.95, 98.25, 126.55, 154.85)
   zone_names <- data.frame(label = c("Periportal", "Pericentral", "Pericentral", "Periportal"),
     colour = unname(rev(colours)), y = row + 2.8)
@@ -339,9 +339,9 @@ fcg_cohort_panels <- function(input, panels, overrides = character()) {
   out <- list(panels = list(), tables = list(fcg_executed_marker_detection = marker_table,
     fcg_zonation_assignment_coverage = coverage),
     title = "FCG nucleus zonation and composition", section = "04_pericentral_and_periportal_hepatocyte_bias",
-    description = c("4A uses all hepatocyte nuclei per mouse. S14A uses the nuclei assigned under each rule.",
+    description = c("3A uses all hepatocyte nuclei per mouse. S14A uses the nuclei assigned under each rule.",
       "Workflow 05 analyses the adjacent frozen paired zonal pseudobulks."), provenance = provenance)
-  if ("5A" %in% panels) out$panels[["5A"]] <- fcg_composition_panel(nuclei)
+  if ("4A" %in% panels) out$panels[["4A"]] <- fcg_composition_panel(nuclei)
   if ("S13B" %in% panels) out$panels[["S13B"]] <- fcg_score_panel(nuclei)
   if ("marker_counts" %in% names(path)) {
     marker_nuclei <- fmn_read(input, cells = nuclei$cell)

@@ -2,7 +2,17 @@
 manuscript_panel_font <- "Arial"
 
 # Files of a manuscript panel are named by its label; a panel that is in no figure keeps its descriptive name.
-manuscript_panel_stem <- function(panel) ifelse(grepl("^S?[0-9]+[A-Z](_[a-z]+)?$", panel), paste0("Figure", panel), panel)
+# A panel that left the main figures keeps the label it had, as old_2B, and its file is old_Figure2B
+# (results/figure_panels/orphaned_panels/); its entry in the index is under orphaned_panels.
+manuscript_panel_stem <- function(panel) {
+  sub("^((?:old_)?)(S?[0-9]+[A-Z](?:_[a-z]+)?)$", "\\1Figure\\2", panel, perl = TRUE)
+}
+manuscript_panel_reference <- function(panel) sub("^((?:old_)?)", "\\1Fig", panel, perl = TRUE)
+manuscript_panel_entries <- function(index) {
+  entries <- c(index$entries, index$orphaned_panels)
+  stats::setNames(rep(entries, lengths(lapply(entries, `[[`, "refs"))),
+    unlist(lapply(entries, `[[`, "refs"), use.names = FALSE))
+}
 
 manuscript_panel_pdf <- function(filename, width, height, bg) {
   if (capabilities("aqua")) {
@@ -42,7 +52,7 @@ manuscript_panel_merge_svg_labels <- function(file) {
 }
 
 # A panel that must keep its dashed reference line under the data, against the rule below. These
-# are Figure 1D, whose zero line separates the two gonadal sexes, and the knockdown scatters 4F, 4G, 6F
+# are Figure 1D, whose zero line separates the two gonadal sexes, and the knockdown scatters 3F, 3G, 5F
 # and S9C: the line is drawn under the cloud, so the species nearest zero stay visible.
 # Mark the finished plot with this and msp_reference_lines_on_top() leaves the line where it is;
 # the type and axis rules, and the band rule, still apply. Remove the call to put 1D back under the
@@ -104,9 +114,9 @@ MSP_TEXT_PT <- c(7, 9)
 MSP_AXIS_PT <- 0.2
 
 # The neutral emphasis colour for the enzyme this paper follows, Cers6, wherever a panel marks it apart from
-# the colour scheme it is drawn in rather than inside it. Figure 6G drew that marker in black until
+# the colour scheme it is drawn in rather than inside it. Figure 5G drew that marker in black until
 # 28 December 2026, when James asked for a dark grey instead; it is named here rather than written into one
-# script because Cers6 is marked out in Figure 3A and in the knockdown read-outs too, and the three must not
+# script because Cers6 is marked out in Figure 2E and in the knockdown read-outs too, and the three must not
 # drift apart. It is deliberately not one of the gonadal or zonation colours, and not black: a panel that
 # needs "this is the gene the figure is about" and nothing else uses this.
 MSP_LEAD_ENZYME_GREY <- "grey25"
@@ -181,7 +191,7 @@ manuscript_panel_graphics <- function(plot, stem, width, height, bg = "white") {
 # House labels of the supplementary panels, set when the panel is drawn (30 December 2026): a hyphen before a digit becomes
 # U+2212; a label that is only a sex, with or without "Gonadal", a zone or a number of animals, takes the drawn sex
 # symbol; and a comparison of the sexes ("male - female", "male / female") takes the symbols. So does every
-# other "male" and "female", as in Figure 4C ("Male-biased", "Male gonadectomy"). A ggtext title is laid out word by word, so it is changed as a
+# other "male" and "female", as in Figure 3C ("Male-biased", "Male gonadectomy"). A ggtext title is laid out word by word, so it is changed as a
 # string before the plot is built (msp_house_plot) and left alone afterwards.
 msp_house_text <- function(label) {
   label <- gsub("(^|[ (=,\u00b1\n])-(?=[.]?[0-9])", "\\1\u2212", label, perl = TRUE)
@@ -308,7 +318,7 @@ msp_theme <- function(size = 8) {
 }
 
 # First-submission axis titles put the defining word in bold ("**Zonation** bias (logFC)"). With
-# second_line = TRUE the plain part goes on its own line, as in the original Figure 1C and 2D; that form is
+# second_line = TRUE the plain part goes on its own line, as in the original Figure 1C and old 2D; that form is
 # ggtext markdown (plotmath atop() leaves a wide gap between lines), so the plot must also add
 # msp_markdown_titles() for that axis. The one-line form is plotmath and needs nothing extra.
 msp_axis_title <- function(bold, rest, second_line = FALSE) {
@@ -353,7 +363,7 @@ msp_zone_corner_labels <- function(size = 7) {
 # Labels at fixed positions, each joined to its point by a straight leader line. placement needs the key
 # column, label_x, label_y and hjust (0 = text starts at label_x, 1 = text ends there). The line starts beside
 # the text, or at lead_x, lead_y where those are given, and a FALSE in a lead column leaves it out for a label
-# that already sits beside its point (Figure 2B).
+# that already sits beside its point (old Figure 2B).
 msp_placed_labels <- function(points, placement, key, x, y, colour, gap, size = 7, face = "plain", line = .2) {
   d <- merge(points, placement, by = key)
   stopifnot(nrow(d) == nrow(placement))
@@ -511,7 +521,7 @@ msp_round_box <- function(nodes, width, height, radius) {
 # First-submission box format: group name in colour below the x axis, 0 and 1 the only labelled ticks, thin
 # medians, a bracket with drops and an italic p.
 # sex_symbols: the groups are Female and Male, and each is named by its drawn symbol, 16 pt below the x axis as in
-# Figure 5J. The strip keeps its line of type, empty, so the plot keeps its size.
+# Figure 4J. The strip keeps its line of type, empty, so the plot keeps its size.
 msp_box_format <- function(colours, italic = FALSE, sex_symbols = FALSE) {
   mark <- if (italic) "***" else "**"
   strips <- stats::setNames(sprintf("<span style='color:%s'>%s%s%s</span>", colours, mark, names(colours), mark), names(colours))
@@ -545,9 +555,9 @@ msp_box_bracket <- function(facet, p_label, y, drop, size = 7, markdown = FALSE)
 # on one baseline, at one size. Values below 0.001 are not written as "1.1 %*% 10^-6" here:
 # R plotmath draws an exponent at 0.7 em: at the 6.2-7 pt these labels are given
 # that put the exponent on the page at 4.9 pt, under the MSP_TEXT_PT floor, and it is a superscript,
-# which Illustrator opens as loose pieces. The first submission writes such values plainly - Figure 5A
+# which Illustrator opens as loose pieces. The first submission writes such values plainly - Figure 4A
 # prints "p = 1.1e-06" (cohort_panels_fcg.R builds it with the same formatC), and the 18 December
-# style pass replaced Figure 7E's plotmath y title with a plain "-log10(BH q)" for the same reason.
+# style pass replaced Figure 6E's plotmath y title with a plain "-log10(BH q)" for the same reason.
 # So the exponent is written inline here too. Still plotmath, for the italic p; draw with parse = TRUE.
 msp_p_plotmath <- function(p) {
   vapply(p, function(x) {
@@ -561,7 +571,7 @@ msp_p_plotmath <- function(p) {
 # raised. Draw with ggtext::geom_richtext().
 # bare_mantissa drops the trailing zero of a one-figure mantissa, so that "2.0 x 10^-11" is written
 # "2 x 10^-11" (James, 28 December 2026, of Figure 3G's column of four: "no trailing zero on the
-# mantissa"). It is an argument rather than the behaviour because Figure 7's brackets were set with
+# mantissa"). It is an argument rather than the behaviour because Figure 6's brackets were set with
 # the trailing zero and are not this batch's to change; the two should be brought to one convention.
 msp_p_markdown <- function(p, bare_mantissa = FALSE) vapply(p, function(x) {
   stopifnot(is.finite(x), x > 0)
@@ -654,14 +664,14 @@ msp_ellipse <- function(nodes, x_radius, y_radius) {
 # Furniture around a plot: lobule wedges, headings, brackets and connecting arrows. They are
 # grid grobs, laid out like the artwork they replace: in points (1/72 inch) from the top left corner of the page,
 # x to the right and y down, as Illustrator shows them. Text drawn here is not reached by msp_type_rules(), so it is
-# given at 7-9 pt; the exceptions, all taken over from the artwork, are the 12 pt headings of 4C and 4D and the 5 pt
-# "CV" inside the veins of 4A.
+# given at 7-9 pt; the exceptions, all taken over from the artwork, are the 12 pt headings of 3C and 3D and the 5 pt
+# "CV" inside the veins of 3A.
 msp_x <- function(v) grid::unit(v, "bigpts")
 msp_y <- function(v) grid::unit(1, "npc") - grid::unit(v, "bigpts")
 msp_lwd <- function(pt) pt * 96 / 72  # grid line width for a line of pt points
 
 # x, y: start (hjust = 0), middle (.5) or end (1) of the baseline. rot turns the text about that point,
-# counter-clockwise in degrees; rot = -90 reads downwards with the ascenders to the right (Figure 2C).
+# counter-clockwise in degrees; rot = -90 reads downwards with the ascenders to the right (old Figure 2C).
 msp_page_text <- function(label, x, y, size = 8, colour = "black", face = "plain", hjust = 0, rot = 0) {
   grid::textGrob(label, msp_x(x), msp_y(y), hjust = hjust, vjust = 0, rot = rot,
     gp = grid::gpar(fontsize = size, col = colour, fontface = face, fontfamily = manuscript_panel_font))
@@ -700,15 +710,15 @@ msp_page_sex <- function(sex, x, y, colour = "black") {
 
 # THE SLICE THAT NAMES A COLUMN, since 28 December 2026, in millimetres and at ONE size for the whole paper.
 # James: "7F: make the lobule cartoons have the same height and orientation as in M, but keep their colouring and
-# text". Figure 7M draws 13.7 x 3.6 mm lying on its side with the vein at the left (towards = "right",
-# long_side = "bottom"); Figure 7F drew 48 x 12.912 pt (16.9 x 4.6 mm) the other way up, which is both a different
+# text". Figure 6M draws 13.7 x 3.6 mm lying on its side with the vein at the left (towards = "right",
+# long_side = "bottom"); Figure 6F drew 48 x 12.912 pt (16.9 x 4.6 mm) the other way up, which is both a different
 # shape and a different height in the same figure.
-# WHY 3.6 mm IS THE NUMBER FOR BOTH. 3.6 mm is 10.2 pt and 7F writes PC, PP and PC+PP INSIDE its cartoons at the
+# WHY 3.6 mm IS THE NUMBER FOR BOTH. 3.6 mm is 10.2 pt and 6F writes PC, PP and PC+PP INSIDE its cartoons at the
 # paper's 7 pt floor, so the question was whether the type still clears both slanted ends at that height. Measured
 # with the panel's own guard rather than assumed: at 13.7 x 3.6 mm the tightest of the three names, PP on the
 # periportal ring, clears its ends by 1.44 pt, and PC and PC+PP by 2.63 and 4.35 pt. It fits, so the smallest
-# height that passes in both panels is the one 7M already draws, and nothing is raised and no type is shrunk.
-# Figure 7M's wedges are unchanged by this; 7F's come to meet them.
+# height that passes in both panels is the one 6M already draws, and nothing is raised and no type is shrunk.
+# Figure 6M's wedges are unchanged by this; 6F's come to meet them.
 MSP_COLUMN_SLICE_MM <- c(length = 13.7, width = 3.6)
 msp_column_slice_pt <- function() MSP_COLUMN_SLICE_MM * 72 / 25.4
 
@@ -729,7 +739,7 @@ msp_outline_ends_x <- function(x, y, at) {
 
 # Where a zone name sits on a lobule slice, and how much room it has: the centre of area of the outline along x,
 # and the clearance from the name's two ends to the slanted ends of the slice, measured at the foot and at the head
-# of the capitals. Figures 7F and 7M both write a zone name on a slice and both assert the fit with this, so the
+# of the capitals. Figures 6F and 6M both write a zone name on a slice and both assert the fit with this, so the
 # two cannot drift apart. `unit_pt` is the panel's own unit in points - 1 for a page drawn in points, 72/25.4 for
 # one drawn in millimetres - and `depth` is which way the slice lies across its corner, -1 for long_side = "bottom".
 msp_wedge_label_fit <- function(outline, width, label, size = 7, unit_pt = 1, depth = 1) {
@@ -743,7 +753,7 @@ msp_wedge_label_fit <- function(outline, width, label, size = 7, unit_pt = 1, de
 }
 
 # The outline of a slice of the liver lobule, as plain coordinates rather than as grobs on a page, so that a panel
-# drawn in data units of its own can carry the same cartoon the pages carry (Figure 7M names its four columns with
+# drawn in data units of its own can carry the same cartoon the pages carry (Figure 6M names its four columns with
 # it). Arguments as in msp_lobule_wedge() below, which draws its zones from this. One row per vertex, x to the right
 # and y DOWNWARDS from the corner x, y, as the page coordinates of msp_y() run; zone names the piece, periportal
 # first, because with both zones the periportal one is the whole slice and the pericentral one is painted over it.
@@ -773,7 +783,7 @@ msp_lobule_wedge_zones <- function(x, y, length, width, towards = "up", long_sid
 }
 
 # A slice of the liver lobule from the central vein to the portal side: the pericentral and the periportal zone in
-# the two shades of one sex (Figures 5A, 6A and 6D), on the page.
+# the two shades of one sex (Figures 4A, 5A and 5D), on the page.
 #   x, y       the corner at the central vein, on the long side of the slice
 #   length     along the long side; width: across the slice
 #   colours    fills named PC and PP, e.g. msp_wedge_colours("Ovaries")
@@ -785,7 +795,7 @@ msp_lobule_wedge_zones <- function(x, y, length, width, towards = "up", long_sid
 #   labels     names written in the zones (NA for none), centred at the fractions label_at of the length
 #   vein       radii across and along the slice of the dashed arc around the central vein, or NULL
 #   vein_label letters stacked inside that arc, and vein_label_size their type size. The artwork set them at 5 pt,
-#              under the MSP_TEXT_PT floor and unreadable at print size; they are now 7 pt, and the arc of 4A was
+#              under the MSP_TEXT_PT floor and unreadable at print size; they are now 7 pt, and the arc of 3A was
 #              scaled by the same 7/5 so the stack keeps exactly the clearance it had (see the stopifnot below).
 msp_lobule_wedge <- function(x, y, length, width, colours, towards = "up", long_side = "right",
                              boundary = c(.53, .41), short = .875, zones = c("PC", "PP"), labels = zones,
@@ -837,7 +847,7 @@ msp_wedge_colours <- function(gonad) {
 }
 
 # Small correlation-matrix icon on the page: a grid of empty cells, x, y at its top left corner, in points.
-# Named apart from msp_matrix_icon() in saved_panels_networks.R, which places the 3A icon in shares of its
+# Named apart from msp_matrix_icon() in saved_panels_networks.R, which places the 2E icon in shares of its
 # plotting area from its centre; that file is sourced after this one, so a shared name would hide this one.
 msp_page_matrix_icon <- function(x, y, width, height, columns, rows, line = .2, colour = "black") {
   across <- x + width * seq(0, 1, length.out = columns + 1L)
@@ -850,7 +860,7 @@ msp_page_matrix_icon <- function(x, y, width, height, columns, rows, line = .2, 
 # A page of width x height points holding furniture (a list of the grobs above) and, if given, a plot in the region
 # c(left, top, width, height). The plot is drawn exactly as it would be on a page of its own of that size. Without a
 # plot, layers can be added to the page itself: its data units are the same points, y counted down from the top.
-# Several plots are placed by passing a list of plots and the matching list of regions (Figures 2B and 2C put the
+# Several plots are placed by passing a list of plots and the matching list of regions (old Figures 2B and 2C put the
 # ridges and the volcano on one page). Save with msp_page_mm() of the same width and height and a transparent
 # background.
 msp_page <- function(width, height, furniture = list(), plot = NULL, region = NULL) {
@@ -877,7 +887,7 @@ msp_page <- function(width, height, furniture = list(), plot = NULL, region = NU
 # here keeps rounding in the conversion from costing one.
 msp_page_mm <- function(points) (points + .01) / 72 * 25.4
 
-# Standard diet is a filled circle and Western diet an open one wherever Figure 7 and its supplement draw the two
+# Standard diet is a filled circle and Western diet an open one wherever Figure 6 and its supplement draw the two
 # diets, and every such panel carries the same key.
 msp_diet_fill <- function(diet, colour = "black") ifelse(as.character(diet) == "SD", colour, "white")
 
@@ -911,9 +921,9 @@ msp_diet_key <- function(x, y, line = FALSE, facet = NULL) {
     params = list(grob = key, xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf))
 }
 
-# Figures 5J and 5K: the two lipids of 5I and enzymes of the same pathways. The row of SM 40:1;O2 is the level in the
+# Figures 4J and 4K: the two lipids of 4I and enzymes of the same pathways. The row of SM 40:1;O2 is the level in the
 # pericentral hepatocytes, log2, in SD about the mean of all mice; the row of PI 36:2 is the per-mouse log2(PC / PP). The two
-# panels stand side by side, a row a lipid, and only 5J draws the y axis, so both read these limits, ticks and heights.
+# panels stand side by side, a row a lipid, and only 4J draws the y axis, so both read these limits, ticks and heights.
 # Points, from the top of the two pages, which are level on the artboard.
 MSP_PC_PP_PAGE_HEIGHT <- 273
 MSP_PC_PP_PLOT <- c(width = 44, height = 92)
@@ -922,7 +932,7 @@ MSP_PC_PP_HEAD <- 17                                        # the bracket and it
 MSP_PC_PP_ROWS <- list(
   "SM 40:1;O2" = list(title = "Relative PC level (SD)", limits = c(-2, 2), ticks = -2:2, labelled = c(-2, 0, 2)),
   "PI 36:2" = list(title = "log2(PC / PP)", limits = c(-2, 1), ticks = -2:1, labelled = -2:1))
-# From the top of a plot to its zero line: the height of the axis title and of the line from 5I.
+# From the top of a plot to its zero line: the height of the axis title and of the line from 4I.
 MSP_PC_PP_ZERO <- vapply(MSP_PC_PP_ROWS, function(row) MSP_PC_PP_HEAD +
   row$limits[2L] / diff(row$limits) * (MSP_PC_PP_PLOT[["height"]] - MSP_PC_PP_HEAD), 0)
 
@@ -933,13 +943,13 @@ msp_p_expression <- function(p) {
   bquote(italic(p) == .(parts[1L]) %*% 10^.(as.integer(parts[2L])))
 }
 
-# One plot in the box style of Figures 6E and 6H: a box a sex in its colour, females left and males right, a black point a
+# One plot in the box style of Figures 5E and 5H: a box a sex in its colour, females left and males right, a black point a
 # mouse, a dashed line at zero, behind them, and the bracket of the sex comparison. p is written over the bracket.
 msp_pc_pp_plot <- function(values, sex, row, left, p, name = NULL, axis = FALSE, radius = 1.42) {
   scale <- MSP_PC_PP_ROWS[[row]]
   top <- MSP_PC_PP_TOP[[match(row, names(MSP_PC_PP_ROWS))]]
   width <- MSP_PC_PP_PLOT[["width"]]; height <- MSP_PC_PP_PLOT[["height"]]
-  stopifnot("A mouse lies outside the shared axis of Figures 5J and 5K" =
+  stopifnot("A mouse lies outside the shared axis of Figures 4J and 4K" =
       all(values >= scale$limits[1L] & values < scale$limits[2L]),
     setequal(sex, c("female", "male")))
   head <- MSP_PC_PP_HEAD
@@ -966,7 +976,7 @@ msp_pc_pp_plot <- function(values, sex, row, left, p, name = NULL, axis = FALSE,
   foot <- top + height
   # The bracket stands within the height of the axis, its arms clear of the highest point of either panel.
   bar <- top + c(19.5, 16.5)[[match(row, names(MSP_PC_PP_ROWS))]]
-  stopifnot("A mouse reaches the bracket of Figure 5J or 5K" = min(y(values)) - radius > bar + 3)
+  stopifnot("A mouse reaches the bracket of Figure 4J or 4K" = min(y(values)) - radius > bar + 3)
   text <- grid::textGrob(msp_p_expression(p), msp_x(left + width / 2), msp_y(bar - 3), hjust = .5, vjust = 0,
     gp = grid::gpar(fontsize = 6.2, fontfamily = manuscript_panel_font))
   symbols <- lapply(c("female", "male"), function(s) msp_sex_symbol(s,

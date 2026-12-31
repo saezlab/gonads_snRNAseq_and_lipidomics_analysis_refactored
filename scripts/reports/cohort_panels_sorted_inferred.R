@@ -1,6 +1,6 @@
-# Figure S15E (right) and the letter's sorted-fraction test of the Figure 6
+# Figure S15E (right) and the letter's sorted-fraction test of the Figure 5
 # zone associations: does the zone a lipid is ASSOCIATED with through its
-# sex-polarised partner gene (Figure 6B-C, Table S28) match the zone in which
+# sex-polarised partner gene (Figure 5B-C, Table S28) match the zone in which
 # the lipid is MEASURED in the magnetically sorted PC and PP fractions?
 #
 # Sorted lipidome: both ion modes of the TIC-normalised curated export, cleaned
@@ -155,7 +155,7 @@ sorted_inferred_zone_agreement <- function(path) {
   }))
   summary <- rbind(summary, lipid_summary)
   primary <- summary[summary$comparison == "unsigned, all matched partners (primary)" & startsWith(summary$level, "gene"), ]
-  message(sprintf("S15E inferred vs sorted zone: %d of %d genes agree (%.1f%%; null %.1f%%, p = %.3g); %d of %d Figure 6 lipids matched",
+  message(sprintf("S15E inferred vs sorted zone: %d of %d genes agree (%.1f%%; null %.1f%%, p = %.3g); %d of %d Figure 5 lipids matched",
     primary$n_agree[1], primary$n[1], primary$pct_agree[1], primary$null_mean_pct[1], primary$perm_p[1], length(unique(matched$node2)), length(unique(edges$node2))))
   list(summary = summary, per_gene = as.data.frame(per_gene),
     per_edge = matched[c("node1", "node2", "category", "sex", "zone", "correlation", "sorted_log2_PC_PP", "sorted_p",
@@ -181,7 +181,7 @@ sorted_inferred_zone_plot <- function(result) {
       colour = "black", vjust = 1) +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::scale_y_continuous(limits = c(0, 100), expand = ggplot2::expansion(mult = c(0, .02))) +
-    ggplot2::labs(x = "Figure 6 gene class", y = "Genes whose partner lipids are\nmeasured in the gene's zone (%)") +
+    ggplot2::labs(x = "Figure 5 gene class", y = "Genes whose partner lipids are\nmeasured in the gene's zone (%)") +
     msp_theme(7.5) + ggplot2::theme(axis.ticks.x = ggplot2::element_blank())
 }
 
@@ -201,7 +201,7 @@ sorted_inferred_zone_plot <- function(result) {
 #
 # One point per species, female log2 PC / PP against male log2 PC / PP, all 774. A species is coloured
 # when the two sexes put it on OPPOSITE sides of zero AND at least one sex reaches a nominal p < 0.05,
-# in the colour of the sex that reads pericentral (ZONATION_GONAD_COLORS, the scheme Figure 5 and the
+# in the colour of the sex that reads pericentral (ZONATION_GONAD_COLORS, the scheme Figure 4 and the
 # rest of Figure S15 are drawn in); every other species is grey. The two quadrant counts are printed
 # small inside their own quadrants in their own colour, so they are the panel's key as well as its
 # result - the first submission's habit of writing a key as coloured words rather than a legend box.

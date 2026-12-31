@@ -1,7 +1,7 @@
-# The upright page of assay_ko_proteomics_panel(), from which Figure 4E is redrawn on its side.
+# The upright page of assay_ko_proteomics_panel(), from which Figure 3E is redrawn on its side.
 if (!exists("FIG4_PROTEIN_PAGE_PT")) FIG4_PROTEIN_PAGE_PT <- c(117, 122)
 # FCG and GDX RNA, sorted-hepatocyte lipidomics and KO proteomics panels.
-# fold_gene = TRUE (single-gene panels such as 6E): the coloured gene name moves
+# fold_gene = TRUE (single-gene panels such as 5E): the coloured gene name moves
 # from the label under the boxes into the y-axis title ("Cyp2c38 expression (max-normalised)").
 # `top` is where the normalised data tops out: 1 when the scaling is to the maximum, which every
 # panel uses today and which leaves this function's geometry exactly as it was. A panel may
@@ -9,7 +9,7 @@ if (!exists("FIG4_PROTEIN_PAGE_PT")) FIG4_PROTEIN_PAGE_PT <- c(117, 122)
 # dividing by the maximum would put the applied ceramide at 1 and squash the four vehicle wells
 # onto the floor. Its data therefore runs to ~24, so the bracket, the limits and the breaks are
 # expressed as fractions of `top` rather than of 1.
-# `below` (Figure 4E: the three points at 0, signposted in the legend) is the animals in which the protein was not
+# `below` (Figure 3E: the three points at 0, signposted in the legend) is the animals in which the protein was not
 # quantified at all. They are drawn as open markers on the zero line and are NOT in `points`, so
 # they enter neither the boxes nor the test: the limma contrast was fitted without them, and a box
 # that included them would describe a different set of animals from the p value printed above it.
@@ -101,7 +101,7 @@ assay_ko_proteomics_panel <- function(path) {
     "A measured CYP2C38 animal sits on the zero line" = min(points$scaled[points$measured]) > .05)
   result <- assay_scaled_box(points[points$measured, ], tests,
     stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), names(comparisons)),
-    # This upright form is what Figure 4E is redrawn from, lying on its side, by assay_protein_flat()
+    # This upright form is what Figure 3E is redrawn from, lying on its side, by assay_protein_flat()
     # in cohort_panels_flat_box.R.
     "**CYP2C38** protein<br>(max-normalised)", msp_page_mm(FIG4_PROTEIN_PAGE_PT[[1L]]),
     msp_page_mm(FIG4_PROTEIN_PAGE_PT[[2L]]),

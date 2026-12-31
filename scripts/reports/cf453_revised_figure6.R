@@ -1,4 +1,4 @@
-# Render revised manuscript Figure 7E and 7G from the saved Workflow 15 and 16 tables.
+# Render revised manuscript Figure 6E and 6G from the saved Workflow 15 and 16 tables.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 source("scripts/config/analysis_release.R")
 source("scripts/config/plotting_themes.R")
@@ -9,7 +9,7 @@ source("scripts/reports/manuscript_panel_io.R")
 
 cf6_revised_usage <- paste(
   "Rscript scripts/reports/cf453_revised_figure6.R --output=FRESH_DIR [--full-edges=WF16/tables/edges.csv]",
-  "Without --full-edges the network reference is skipped; 7E and 7G need only the shipped tables.",
+  "Without --full-edges the network reference is skipped; 6E and 6G need only the shipped tables.",
   "Optional overrides for saved CSVs: --lipids=PATH --anchors=PATH --classes=PATH --network=PATH --class-order=PATH",
   sep = "\n"
 )
@@ -76,10 +76,10 @@ cf6_revised_run <- function(args = commandArgs(TRUE)) {
   dir.create(file.path(staged, "source_data"))
 
   manifest <- rbind(
-    # 7E is 109 rather than 113 pt wide: with 7A and 7D fixed in absolute page points, the 13.4 pt that lifts
-    # row 1's ink gaps from 21.65 to 25 pt comes from 7B, 7C (5 pt each) and 7E (4 pt). Nothing is scaled.
-    cf6_revised_export("Figure7E", cf6_revised_plot_b(b), b, "lipids", msp_page_mm(109), msp_page_mm(124), staged),
-    cf6_revised_export("Figure7G", cf6_revised_plot_c(c), c, "anchors", msp_page_mm(354), msp_page_mm(158), staged),
+    # 6E is 109 rather than 113 pt wide: with 6A and 6D fixed in absolute page points, the 13.4 pt that lifts
+    # row 1's ink gaps from 21.65 to 25 pt comes from 6B, 6C (5 pt each) and 6E (4 pt). Nothing is scaled.
+    cf6_revised_export("Figure6E", cf6_revised_plot_b(b), b, "lipids", msp_page_mm(109), msp_page_mm(124), staged),
+    cf6_revised_export("Figure6G", cf6_revised_plot_c(c), c, "anchors", msp_page_mm(354), msp_page_mm(158), staged),
     cf6_revised_export("Heatmap6J_two_blocks", cf6_revised_reference_6j(d), d, c("classes", "class-order"), 118, 70, staged),
     if (with_network) cf6_revised_export("Network6K_reference", cf6_revised_plot_e(e$source), e$source,
       c("network", "full-edges"), 121, 94, staged)
@@ -102,11 +102,11 @@ cf6_revised_run <- function(args = commandArgs(TRUE)) {
     file.path(staged, "panel_checks.csv"), row.names = FALSE)
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staged, "sessionInfo.txt"))
   writeLines(c(
-    "# Revised manuscript Figure 7E and 7G", "",
-    "- [7E · Diet × sex interaction in whole-liver lipids](panels/Figure7E.pdf). Positive values are a more positive WD-minus-SD log₂ change in males. The y axis is written as \"Lipid significance\" but is −log₁₀ of the BH-adjusted q of the diet × sex interaction, not an abundance or an effect size; the dashed line marks BH q = 0.05 across the Workflow 15 lipid interaction family.",
-    "- [7G · Bidirectional tracking of sex-polarised zonation](panels/Figure7G.pdf). Each column is one of the 35 tracked genes. Filled circles are SD and open circles are WD. All 35 genes are named and all are drawn at full colour; the ten named in bold carry a black star in the gap between the two panels and have a direct diet × sex × zone BH q ≤ 0.05. Selection can induce regression towards zero.",
-    "- [Two-block layout of 7L · Lipid-class association shifts](panels/Heatmap6J_two_blocks.pdf), for reference; cf453_gene_lipid_stability.R draws Figure 7L. Labels show signed WD-minus-SD changes in percentage points. Shading shows the magnitude, capped at 25. The source retains all class estimates and bootstrap intervals. The display follows the Figure 1 class order and shows classes with at least five species; FAHFA species are counted as FA (scripts/core/lipid_classes.R).",
-    "- [Network reference for 7M · Selected gene–lipid networks](panels/Network6K_reference.pdf). cf453_gene_lipid_stability.R draws the manuscript Figure 7M; this network shows the same selected pairs. The boxes give the same pairs’ Pearson correlations on SD and WD. Black edges mark higher |r| on WD and grey edges mark lower |r|. The pooled BH family tests within-diet correlations. Changes in 7L and 7M are exploratory.",
+    "# Revised manuscript Figure 6E and 6G", "",
+    "- [6E · Diet × sex interaction in whole-liver lipids](panels/Figure6E.pdf). Positive values are a more positive WD-minus-SD log₂ change in males. The y axis is written as \"Lipid significance\" but is −log₁₀ of the BH-adjusted q of the diet × sex interaction, not an abundance or an effect size; the dashed line marks BH q = 0.05 across the Workflow 15 lipid interaction family.",
+    "- [6G · Bidirectional tracking of sex-polarised zonation](panels/Figure6G.pdf). Each column is one of the 35 tracked genes. Filled circles are SD and open circles are WD. All 35 genes are named and all are drawn at full colour; the ten named in bold carry a black star in the gap between the two panels and have a direct diet × sex × zone BH q ≤ 0.05. Selection can induce regression towards zero.",
+    "- [Two-block layout of 6L · Lipid-class association shifts](panels/Heatmap6J_two_blocks.pdf), for reference; cf453_gene_lipid_stability.R draws Figure 6L. Labels show signed WD-minus-SD changes in percentage points. Shading shows the magnitude, capped at 25. The source retains all class estimates and bootstrap intervals. The display follows the Figure 1 class order and shows classes with at least five species; FAHFA species are counted as FA (scripts/core/lipid_classes.R).",
+    "- [Network reference for 6M · Selected gene–lipid networks](panels/Network6K_reference.pdf). cf453_gene_lipid_stability.R draws the manuscript Figure 6M; this network shows the same selected pairs. The boxes give the same pairs’ Pearson correlations on SD and WD. Black edges mark higher |r| on WD and grey edges mark lower |r|. The pooled BH family tests within-diet correlations. Changes in 6L and 6M are exploratory.",
     "", "Red indicates female and blue indicates male. PC is darker and PP is lighter. RNA is zone-specific and lipids are measured in whole liver.",
     "", "The [panel manifest](panel_manifest.csv) lists PDF exports, placement dimensions and plotted CSVs. The [input hashes](input_sha256.csv) identify the saved inputs. The [panel checks](panel_checks.csv) contain the counts computed from those inputs."
   ), file.path(staged, "README.md"), useBytes = TRUE)
@@ -114,7 +114,7 @@ cf6_revised_run <- function(args = commandArgs(TRUE)) {
   if (file.exists(output) || !file.rename(staged, output)) {
     stop("Could not move the completed render to a fresh directory: ", output, call. = FALSE)
   }
-  message("Rendered revised Figure 7E and 7G to ", output)
+  message("Rendered revised Figure 6E and 6G to ", output)
   invisible(manifest)
 }
 

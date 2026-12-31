@@ -1,9 +1,9 @@
-# Figure 2E: the tissue microarray and Xenium design, drawn from the repository.
+# Figure 2A: the tissue microarray and Xenium design, drawn from the repository.
 #
 #   Rscript scripts/reports/figure_2e_xenium_design_schematic.R                 # to results/figure_panels/Figure2/
 #   Rscript scripts/reports/figure_2e_xenium_design_schematic.R --output=DIR    # to a scratch directory
 #
-# 2E is three labels, two arrows and three icons: the wild-type livers, the microarray they were cored
+# 2A is three labels, two arrows and three icons: the wild-type livers, the microarray they were cored
 # into, and the instrument that read it. It was a hand-made panel with every icon placed as a bitmap
 # until 24 December 2026, so the paper's hard rule applies to it like any other panel: derived from
 # scripts and data here, written to results/figure_panels/, linked into Illustrator and never embedded
@@ -23,7 +23,7 @@
 #   the sexes        each core's sex is the one Workflow 10 settled by Xist, not the collaborator's
 #                    label, which had the two columns swapped; the script re-checks the separation.
 #
-# WHAT IS A DRAWING AND NOTHING ELSE. The liver outline (shared with Figures 1A, 2A and 6A), the glass
+# WHAT IS A DRAWING AND NOTHING ELSE. The liver outline (shared with Figures 1A, old 2A and 5A), the glass
 # slide and the Xenium analyser are cartoons: no file in this repository says what any of them looks
 # like. They are written out as corner lists in scripts/reports/study_design_icons.R so that a script
 # can draw them and the panel can be a link rather than embedded artwork, which is what the paper's
@@ -36,7 +36,7 @@
 # points from the top left of the artboard. Hard-coded coordinates are correct here, not a smell.
 #
 # TYPE SIZE. Every label is 8 pt, measured against the Arial metrics, which is inside MSP_TEXT_PT, so
-# unlike Figures 1I and 2H this panel is drawn at the artwork's own size and the link goes back at
+# unlike Figures 1I and old 2H this panel is drawn at the artwork's own size and the link goes back at
 # 100% where the drawing is now. The panel letter E stays in Illustrator.
 
 setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",
@@ -103,7 +103,7 @@ xen_cores <- function(path = analysis_current(paste0("02_gonadal_sex_and_hepatoc
   rownames(d) <- NULL
   female <- d$sex == "female"
   stopifnot(
-    "Figure 2E is drawn for the ten cores of one tissue microarray" = nrow(d) == 10L,
+    "Figure 2A is drawn for the ten cores of one tissue microarray" = nrow(d) == 10L,
     "The microarray holds five female and five male cores" = sum(female) == 5L && sum(!female) == 5L,
     "Every core carries hepatocytes" = all(d$hepatocytes > 0L),
     "Xist separates the female cores from the male cores" =
@@ -209,7 +209,7 @@ xen_panel <- function(design) {
   per_row <- table(design$sex)
   row_span <- (max(per_row) - 1L) * XEN_LIVER[["pitch"]] + XEN_LIVER[["width"]]
   stopifnot(
-    "Every label of Figure 2E fits its page" =
+    "Every label of Figure 2A fits its page" =
       XEN_CENTRE + max(widths) / 2 + XEN_MARGIN_PT <= XEN_PAGE[1L] + XEN_PAGE[3L] &&
       XEN_CENTRE - max(widths) / 2 - XEN_MARGIN_PT >= XEN_PAGE[1L],
     "The liver row fits its page" =
@@ -245,8 +245,8 @@ xen_run <- function(args = commandArgs(TRUE)) {
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   design <- xen_design()
   panel <- xen_panel(design)
-  manuscript_panel_graphics(panel$plot, file.path(output, "Figure2E"), panel$width, panel$height, panel$bg)
-  message(sprintf("Figure2E  %.2f x %.2f mm (%g x %g pt) at (%.3f, %.3f) on the artboard",
+  manuscript_panel_graphics(panel$plot, file.path(output, "Figure2A"), panel$width, panel$height, panel$bg)
+  message(sprintf("Figure2A  %.2f x %.2f mm (%g x %g pt) at (%.3f, %.3f) on the artboard",
     panel$width, panel$height, XEN_PAGE[3L], XEN_PAGE[4L], XEN_PAGE[1L], XEN_PAGE[2L]))
   print(design[c("core", "column", "row", "sex", "x_um", "y_um", "hepatocytes")])
   invisible(panel)

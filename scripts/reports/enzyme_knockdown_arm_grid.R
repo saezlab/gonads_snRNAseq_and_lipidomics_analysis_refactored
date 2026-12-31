@@ -1,29 +1,30 @@
-# Figure 3E, 3F and 3G: the enzyme-knockdown read-outs, one row per depleted gene across all three.
+# Figure 2H, 2I and old 3G: the enzyme-knockdown read-outs, one row per depleted gene across all three.
 #
-#   Rscript scripts/reports/enzyme_knockdown_arm_grid.R                 # to results/figure_panels/Figure3/
+#   Rscript scripts/reports/enzyme_knockdown_arm_grid.R                 # to results/figure_panels/Figure2/
 #   Rscript scripts/reports/enzyme_knockdown_arm_grid.R --output=DIR    # to a scratch directory
 #
 # WHAT IT SAYS. A row is one knocked-down gene and reads left to right as one sentence: the gene,
-# named at the far left; its transcript was depleted (E); the sphingolipids of its own N-acyl lengths
-# moved away from the control (F); and its own lipid set moved and the comparison set did not (G).
+# named at the far left; its transcript was depleted (page E, Figure 2H); the sphingolipids of its own N-acyl lengths
+# moved away from the control (page F, Figure 2I); and its own lipid set moved and the comparison set did
+# not (page G, old Figure 3G, which left the figure and is kept in orphaned_panels/).
 # The gene is named in the color of its gonadal bias in hepatocytes, at the left of E, and that color marks its knockdown in all three panels. Gray is the control in E and the comparison set in G.
 #
 # THE ROW ORDER IS THE BIAS. Cers6 and Sgms1 are female-biased in hepatocytes, Elovl1 and Scd1
 # male-biased, and the rows run in that order (James, 27 December 2026). E, F and G share FKA_ARMS,
 # so the three panels can only move together.
 #
-# THREE PAGES, ONE SET OF ROWS. Each panel is its own page, drawn in absolute page points. The four
-# rows take their heights from FKA_ROW_TOP and FKA_ROW_HEIGHT, which all three pages share, so a row
-# is level across the panels by construction. Every plot has its own axes; the tick labels of the x
+# ONE SET OF ROWS. Each panel is its own page, drawn in absolute page points. The four rows take
+# their heights from FKA_ROW_TOP and FKA_ROW_HEIGHT, which 2H and 2I share, so a row is level across
+# them by construction; old 3G keeps the rows it had. Every plot has its own axes; the tick labels of the x
 # axes, which are the same in all four rows, are printed under the last one.
 #
 # THE PLOT TOPS CARRY THE LETTERS. The top of the first row stands FKA_ROW_TOP[1] below the page top,
-# and the layout sets the letters E, F and G on that line. The p values of E stand in the clear
+# and the layout sets the letters H and I on that line. The p values of E stand in the clear
 # band above each row.
 #
 # E IS BALANCED ON ITS INK. The turned knockdown names, siCers6 to siScd1, stand at the
 # far left on the figure's own margin. The plot stands to their right with the same white space either
-# side of it as the ink of Figure 3F leaves on its own side - FKA_PLOT_CLEAR_PT, measured ink to ink -
+# side of it as the ink of Figure 2I leaves on its own side - FKA_PLOT_CLEAR_PT, measured ink to ink -
 # so the panel is not read as a plot shoved against its labels. The names never move; only the plot does.
 #
 # F IS A CONTRAST, NOT AN ABUNDANCE. Each point is one well read against the control well of its own
@@ -67,30 +68,29 @@ FKA_SET_LABEL <- c(Cers6 = "C16:0 N-acyl", Sgms1 = "SM", Elovl1 = "C24+ N-acyl",
 FKA_REFERENCE_LABEL <- c("Other N-acyl", "All other lipids", "Other glycerolipid", "Other N-acyl")
 names(FKA_REFERENCE_LABEL) <- FKB_TEST
 
-FKA_SOURCE_DATA <- file.path(FKB_KD, "source_data/Figure3F_points.csv")
+FKA_SOURCE_DATA <- file.path(FKB_KD, "source_data/Figure2I_points.csv")
 FKA_YLIM <- 25            # G draws a species beyond +/- this t on the limit
 FKA_CHANGE <- c(-1.6, 1.6)       # F's y axis, knockdown minus control in log2
 FKA_SEED <- 11L
 
 ## ---- the pages, in points ----------------------------------------------------
 
-# 33 -> 42 pt on 30 December 2026 (James: "E-G too small"), when the design schematic left this row.
-FKA_ROW_HEIGHT <- 42
+FKA_ROW_HEIGHT <- 50
 # 14 -> 28 pt on 29 December 2026 (James: "increase the distance between each of the four rows in D-F so
 # its easier to appreciate that each one is a different RNAi condition").
-FKA_ROW_GAP <- 34
-FKA_ROW_TOP <- 30 + (seq_along(FKA_ARMS) - 1L) * (FKA_ROW_HEIGHT + FKA_ROW_GAP)
+FKA_ROW_GAP <- 24
+FKA_ROW_TOP <- 12 + (seq_along(FKA_ARMS) - 1L) * (FKA_ROW_HEIGHT + FKA_ROW_GAP)
 FKA_BLOCK <- c(FKA_ROW_TOP[1L], max(FKA_ROW_TOP) + FKA_ROW_HEIGHT)
-FKA_HEIGHT_PT <- 340
+FKA_HEIGHT_PT <- 322
 # F came down from 173 to 145 pt on 28 December 2026, when the four bars per chain length were
 # dropped (James: "i dont like the bar plots as they use alot of space to show four points side by
 # side"). A cell no longer has to be wide enough to read a bar across, only wide enough for the four
 # wells and their mean tick, so the nine lengths pack into a 113.5 pt axis instead of a 141.5 pt one.
-FKA_WIDTH_PT <- c(E = 80, F = 126, G = 126)
+FKA_WIDTH_PT <- c(E = 104, F = 453, G = 126)
 FKA_RIGHT_X <- FKA_WIDTH_PT - c(3, 3, 3)          # the right end of each x axis
 FKA_NAME_X <- 11.5                                # baseline of the turned gene names, on E
 
-# The white space Figure 3's second row leaves between the ink of one panel and the ink of the next
+# The white space Figure 2's second row leaves between the ink of one panel and the ink of the next
 # (main_figure_layout.csv: 25.31 pt). Until 28 December 2026 panel E set its plot that same distance
 # from its own turned gene names, so that the plot had equal white either side of it. James read the
 # result as a fault rather than as symmetry - "bring plots closer to left row titles (Cers6 KD etc)
@@ -136,7 +136,7 @@ FKA_G_TEXT_WIDEST <- max(vapply(c(unname(FKA_SET_LABEL), paste("vs", unname(FKA_
 FKA_G_AXIS_PT <- FKA_G_INK_PT + (FKA_TITLE_X[["G"]] - FKA_CAP * FKA_TITLE_PT) - FKA_AXIS_X[["G"]]
 FKA_RIGHT_X[["G"]] <- FKA_AXIS_X[["G"]] + FKA_G_AXIS_PT
 FKA_G_TEXT_X <- FKA_RIGHT_X[["G"]] + FKA_G_TEXT_GAP
-stopifnot("Figure 3G's narrowed x axis is less than half the one it replaced" =
+stopifnot("old Figure 3G's narrowed x axis is less than half the one it replaced" =
   FKA_G_AXIS_PT > FKA_G_AXIS_WAS / 6)
 
 ## The two columns of E are named by sign: the control well and the knockdown well of the row.
@@ -155,7 +155,7 @@ FKA_AXIS_X[["E"]] <- FKA_TITLE_X[["E"]] + FKA_TITLE_TO_AXIS
 
 # The panel's p values are set as the Results text sets them - italic p, mantissa, U+00D7, 10 and a
 # raised exponent with a U+2212 minus - which msp_p_markdown() builds and msp_richtext_pt() draws;
-# Figure 7's brackets already set theirs that way. fka_p() strips the markup for the console line,
+# Figure 6's brackets already set theirs that way. fka_p() strips the markup for the console line,
 # so the log and the page carry the same value.
 fka_p <- function(p) sub("^p = ", "",
   gsub("<[^>]*>|[*]", "", msp_p_markdown(p, bare_mantissa = TRUE)))
@@ -195,7 +195,7 @@ fka_axes <- function(panel, x_at, y_at, limits, y_labels = msp_minus(y_at),
 
 # A one-line y axis title, turned and centred on the four rows.
 # PLAIN, not bold, since 28 December 2026. James's rule for a bold keyword in an axis title is that
-# it belongs "only ... for plots like 3B and 2D which show two similar measures [where] bolding one
+# it belongs "only ... for plots like 2G and old 2D which show two similar measures [where] bolding one
 # word helps to distinguish them". These three panels each carry a single measure against a single
 # axis, so there is nothing for a bold word to tell apart and the bold came off all three. The
 # title is now one string drawn in one piece; there is no markdown renderer left on it to leave a
@@ -220,7 +220,7 @@ fka_depletion <- function(colour_of) {
   p <- vapply(FKA_ARMS, function(a)
     stats::wilcox.test(scaled ~ group, data = eff[eff$gene == a, ], exact = FALSE)$p.value, 0)
   stopifnot("a depletion test is not the Wilcoxon the legend reports" = all(abs(p - .0294) < .01),
-            "an arm of Figure 3E is not four wells of each kind" =
+            "an arm of Figure 2H is not four wells of each kind" =
               all(table(eff$gene, eff$group) == FKB_WELLS))
   limits <- c(0, 1.08)
   left <- FKA_AXIS_X[["E"]]
@@ -233,7 +233,7 @@ fka_depletion <- function(colour_of) {
     rep((seq_len(FKB_WELLS) - (FKB_WELLS + 1) / 2) * .15, length.out = nrow(eff)) * pitch
   eff$py <- fka_y(eff$scaled, eff$gene, limits)
   ## A BOX, AS assay_scaled_box() DRAWS ONE, with every well on top of it. James, 28 December 2026: "make
-  ## the plots format-wise like 4J" (the protein panel, Figure 4E now): a box of the quartiles with the
+  ## the plots format-wise like 4J" (the protein panel, Figure 3E now): a box of the quartiles with the
   ## median ruled across it, every point overlaid, a max-normalised axis and one p value per
   ## comparison printed above. That helper is a ggplot panel and this page is drawn in absolute
   ## page points on a grid of four rows shared with F and G, so its geometry cannot be called here;
@@ -270,9 +270,9 @@ fka_depletion <- function(colour_of) {
                        p = unname(p[FKA_ARMS]),
                        stringsAsFactors = FALSE)
   p_text$width <- vapply(p_text$label, msp_width_pt, 0, size = FKA_TEXT_PT)
-  stopifnot("a star of Figure 3E is wider than the plot it stands over" =
+  stopifnot("a star of Figure 2H is wider than the plot it stands over" =
               all(p_text$width <= FKA_RIGHT_X[["E"]] - left),
-            "a star of Figure 3E stands outside the row it belongs to" =
+            "a star of Figure 2H stands outside the row it belongs to" =
               all(p_text$baseline - FKA_CAP * FKA_TEXT_PT >= FKA_ROW_TOP) &&
               all(p_text$baseline + FKA_DESCENDER * FKA_TEXT_PT <=
                     FKA_ROW_TOP + FKA_ROW_HEIGHT))
@@ -282,27 +282,27 @@ fka_depletion <- function(colour_of) {
   kd <- stats::setNames(paste0("si", FKA_ARMS), FKA_ARMS)
   names_wide <- vapply(kd, msp_width_pt, 0, size = FKA_TITLE_PT, face = "bold")
   stopifnot("a gene name is longer than its row is tall" = all(names_wide < FKA_ROW_HEIGHT),
-            "Figure 3E's plot no longer stands FKA_NAME_CLEAR_PT from its gene names" =
+            "Figure 2H's plot no longer stands FKA_NAME_CLEAR_PT from its gene names" =
               abs((FKA_TITLE_X[["E"]] - FKA_CAP * FKA_TITLE_PT - FKA_NAME_RIGHT) -
                   FKA_NAME_CLEAR_PT) < 1e-9,
-            "Figure 3E's gene names run into its plot" =
+            "Figure 2H's gene names run into its plot" =
               FKA_NAME_RIGHT < FKA_TITLE_X[["E"]] - FKA_CAP * FKA_TITLE_PT,
-            "a tick label of Figure 3E is wider than the room left of its axis" =
+            "a tick label of Figure 2H is wider than the room left of its axis" =
               max(vapply(c("0", "1"), msp_width_pt, 0, size = FKA_TEXT_PT)) <
               FKA_AXIS_X[["E"]] - FKA_TICK - 1.4 - (FKA_TITLE_X[["E"]] + FKA_DESCENDER * FKA_TITLE_PT),
-            "a group label of Figure 3E is wider than its column" =
+            "a group label of Figure 2H is wider than its column" =
               max(vapply(FKA_E_GROUPS, msp_width_pt, 0, size = FKA_TEXT_PT)) < pitch,
-            "a group label of Figure 3E runs into the p value of the row under it" =
+            "a group label of Figure 2H runs into the p value of the row under it" =
               FKA_TICK + 1.6 + (FKA_CAP + FKA_DESCENDER) * FKA_TEXT_PT <
               FKA_ROW_GAP - FKA_ABOVE - FKA_CAP * FKA_TEXT_PT)
-  cat(sprintf("3E: depletion p %s\n", paste(sprintf("%s %.3f", FKA_ARMS, p), collapse = ", ")))
-  cat(sprintf("3E: names end at %.2f pt, plot ink starts at %.2f pt, plot ends at %.2f pt\n",
+  cat(sprintf("2H: depletion p %s\n", paste(sprintf("%s %.3f", FKA_ARMS, p), collapse = ", ")))
+  cat(sprintf("2H: names end at %.2f pt, plot ink starts at %.2f pt, plot ends at %.2f pt\n",
               FKA_NAME_RIGHT, FKA_TITLE_X[["E"]] - FKA_CAP * FKA_TITLE_PT, FKA_RIGHT_X[["E"]]))
   fka_page("E", c(
     lapply(seq_along(FKA_ARMS), function(i)
       msp_text_pt(FKA_NAME_X, FKA_ROW_TOP[i] + FKA_ROW_HEIGHT / 2, kd[[i]], FKA_TITLE_PT,
                   angle = 90, colour = colour_of[[FKA_ARMS[i]]], fontface = "bold")),
-    fka_title("E", "Target expression (max-normalised)"),
+    fka_title("E", "Target expression (max-normalized)"),
     fka_axes("E", centre, c(0, 1), limits, y_minor = c(.25, .5, .75)),
     ## The box: whisker, hinges and median, then the four wells on top of it.
     list(ggplot2::geom_segment(data = box, ggplot2::aes(x = px, xend = px, y = y_lower,
@@ -310,7 +310,7 @@ fka_depletion <- function(colour_of) {
          ggplot2::geom_rect(data = box, ggplot2::aes(xmin = px - half, xmax = px + half,
            ymin = y_q3, ymax = y_q1, colour = ink), fill = NA,
            linewidth = msp_pt_to_linewidth(FKA_AXIS_PT)),
-         fka_bars(med, .9), fka_dots(eff, 1.2),
+         fka_bars(med, .9), fka_dots(eff, 1.5),
          msp_text_pt(p_text$x, p_text$baseline, p_text$label, FKA_TEXT_PT, fontface = "bold"),
          msp_text_pt(rep(centre, each = length(feet)), rep(feet, times = 2L),
                      rep(FKA_E_GROUPS, each = length(feet)), FKA_TEXT_PT))),
@@ -322,21 +322,49 @@ fka_depletion <- function(colour_of) {
 # One point per well: that well's sphingolipids of one N-acyl length against the control well of the
 # SAME replicate block, so the block is differenced out rather than averaged over. The bar is the mean
 # of the four, which is the quantity Table S15 fits, and fkb_abundance() asserts it against that fit.
+# THE TINT RULE. A length is tinted in a row when it is one the depleted enzyme is expected to make -
+# C14 to C16 for the ceramide synthase Cers6, C24 and longer for the elongase Elovl1; Sgms1 and Scd1
+# set no N-acyl length - and it falls in the knockdown: two-sided paired t test over the four replicate
+# blocks, BH q < 0.05 over the nine lengths of the row. The color is the sixteenth of a hundred steps
+# from white to the color of the row, as in Figure 1J.
+FKA_EXPECTED <- list(Cers6 = c(14L, 16L), Sgms1 = integer(0), Elovl1 = 24:26, Scd1 = integer(0))
+fka_tints <- function(d, shift, centre, pitch, colour_of) {
+  lengths <- FKB_CHAIN_LENGTHS
+  rule <- do.call(rbind, lapply(FKA_ARMS, function(g) {
+    e <- d[d$gene == g, ]
+    p <- vapply(lengths, function(k) stats::t.test(e$delta[e$n_acyl_carbons == k])$p.value, 0)
+    data.frame(gene = g, carbons = lengths, change = unname(shift[g, ]), p = p,
+               q = stats::p.adjust(p, "BH"), expected = lengths %in% FKA_EXPECTED[[g]])
+  }))
+  rule$tinted <- rule$expected & rule$change < 0 & rule$q < .05
+  cat("2I: the lengths each enzyme is expected to make, and the ones tinted\n")
+  print(rule[rule$expected, ], digits = 2, row.names = FALSE)
+  tints <- rule[rule$tinted, ]
+  stopifnot("no length of Figure 2I passes the tint rule" = nrow(tints) > 0L)
+  tints$x0 <- centre[match(tints$carbons, lengths)] - pitch / 2
+  tints$x1 <- tints$x0 + pitch
+  tints$y0 <- FKA_ROW_TOP[match(tints$gene, FKA_ARMS)]
+  tints$y1 <- tints$y0 + FKA_ROW_HEIGHT
+  tints$fill <- vapply(unname(colour_of[tints$gene]), function(k)
+    grDevices::colorRampPalette(c("white", k))(100L)[16L], "")
+  tints
+}
+
 fka_change <- function(colour_of) {
   wells <- fkb_abundance(FKB_ARMS[FKB_ARMS %in% FKA_ARMS])
   control <- wells[wells$depleted_gene == "none", ]
-  stopifnot("Figure 3F has no control well for a replicate block and length" =
+  stopifnot("Figure 2I has no control well for a replicate block and length" =
               !anyDuplicated(control[c("replicate_block", "n_acyl_carbons")]))
   d <- wells[wells$depleted_gene %in% FKA_ARMS, ]
   d$gene <- d$depleted_gene
   d$delta <- d$mean_log2_abundance - control$mean_log2_abundance[
     match(paste(d$replicate_block, d$n_acyl_carbons),
           paste(control$replicate_block, control$n_acyl_carbons))]
-  stopifnot("a knockdown well of Figure 3F has no control well of its own replicate block" =
+  stopifnot("a knockdown well of Figure 2I has no control well of its own replicate block" =
               !anyNA(d$delta),
-            "Figure 3F does not draw four wells per length and gene" =
+            "Figure 2I does not draw four wells per length and gene" =
               all(table(d$gene, d$n_acyl_carbons) == FKB_WELLS),
-            "a change of Figure 3F runs past its axis" =
+            "a change of Figure 2I runs past its axis" =
               all(d$delta > FKA_CHANGE[1L] & d$delta < FKA_CHANGE[2L]))
 
   ## The nine lengths stand at an even pitch, as the approved mock draws them: 22 to 26 run one by one
@@ -350,7 +378,7 @@ fka_change <- function(colour_of) {
   d <- d[order(d$gene, d$n_acyl_carbons, d$replicate_block), ]
   d$ink <- unname(colour_of[d$gene])
   d$px <- x_of(d$n_acyl_carbons) +
-    rep((seq_len(FKB_WELLS) - (FKB_WELLS + 1) / 2) * .17, length.out = nrow(d)) * pitch
+    rep((seq_len(FKB_WELLS) - (FKB_WELLS + 1) / 2) * 4.2, length.out = nrow(d))   # the wells stand 4.2 pt apart
   d$py <- fka_y(d$delta, d$gene, FKA_CHANGE)
 
   mean_of <- stats::aggregate(delta ~ gene + n_acyl_carbons, d, mean)
@@ -363,29 +391,34 @@ fka_change <- function(colour_of) {
   ## "no bars without points" rule was protecting in the first place; the cell is narrower for it,
   ## and the panel came down from 173 to 145 pt. The nine chain lengths keep their own positions -
   ## C14 is still its own column, which is the whole point of the panel.
-  mean_of$half <- .30 * pitch
+  mean_of$half <- 9
   mean_of$py <- fka_y(mean_of$delta, mean_of$gene, FKA_CHANGE)
 
   zero <- fka_y(0, FKA_ARMS, FKA_CHANGE)
   foot <- FKA_BLOCK[2L]
   label_y <- foot + FKA_TICK + 1.6 + FKA_CAP * FKA_TEXT_PT
-  title <- c("N-acyl chain length", "(carbons)")
-  stopifnot("Figure 3F's x title is wider than its axis" =
+  title <- "N-acyl chain length (carbons)"
+  stopifnot("Figure 2I's x title is wider than its axis" =
               all(vapply(title, msp_width_pt, 0, size = FKA_TITLE_PT) <
                     FKA_RIGHT_X[["F"]] - left),
-            "a length label of Figure 3F is wider than its column" =
+            "a length label of Figure 2I is wider than its column" =
               max(vapply(as.character(lengths), msp_width_pt, 0, size = FKA_TEXT_PT)) < pitch)
   shift <- xtabs(delta ~ gene + n_acyl_carbons, mean_of)[FKA_ARMS, ]
-  cat("3F: knockdown minus control, mean log2 abundance\n")
+  cat("2I: knockdown minus control, mean log2 abundance\n")
   print(round(shift, 2))
+  tints <- fka_tints(d, shift, centre, pitch, colour_of)
+  stopifnot("a tint of Figure 2I runs off its axis" =
+              all(tints$x0 >= left - 1e-6 & tints$x1 <= FKA_RIGHT_X[["F"]] + 1e-6))
   panel <- fka_page("F", c(
+    list(ggplot2::geom_rect(data = tints, ggplot2::aes(xmin = x0, xmax = x1, ymin = y0, ymax = y1,
+      fill = fill))),
     fka_title("F", "Sphingolipid change (log2, siGene \u2212 siCtrl)"),
     fka_axes("F", centre, c(-1, 0, 1), FKA_CHANGE, y_minor = c(-1.5, -.5, .5, 1.5)),
     list(msp_line_pt(left, zero, FKA_RIGHT_X[["F"]], zero, .3, colour = "grey35"),
-         fka_dots(d, 1.2), fka_bars(mean_of, .9),
+         fka_dots(d, 1.6), fka_bars(mean_of, .9),
          lapply(FKA_ROW_TOP + FKA_ROW_HEIGHT + FKA_TICK + 1.6 + FKA_CAP * FKA_TEXT_PT,
                 function(y) msp_text_pt(centre, y, lengths, FKA_TEXT_PT)),
-         msp_text_pt((left + FKA_RIGHT_X[["F"]]) / 2, label_y + 10.2 + c(0, 9.2), title,
+         msp_text_pt((left + FKA_RIGHT_X[["F"]]) / 2, label_y + 10.2, title,
                      FKA_TITLE_PT))),
     list(points = d, means = mean_of))
   c(panel, list(source = wells))
@@ -406,17 +439,27 @@ FKA_COLUMN_X <- FKA_AXIS_X[["G"]] + FKA_G_AXIS_PT * c(set = .75, reference = .25
 FKA_JITTER <- .36 * FKA_G_AXIS_PT / 2           # the half-width a column's cloud spreads over
 FKA_BAR_HALF <- .40 * FKA_G_AXIS_PT / 2         # and the half-width of its median bar
 
+# old 3G is drawn on the rows it had in the figure it left, which are lower and further apart than those of 2H and 2I.
+fka_old_rows <- function() {
+  FKA_ROW_HEIGHT <<- 42
+  FKA_ROW_GAP <<- 34
+  FKA_ROW_TOP <<- 30 + (seq_along(FKA_ARMS) - 1L) * (FKA_ROW_HEIGHT + FKA_ROW_GAP)
+  FKA_BLOCK <<- c(FKA_ROW_TOP[1L], max(FKA_ROW_TOP) + FKA_ROW_HEIGHT)
+  FKA_HEIGHT_PT <<- 340
+}
+
 fka_sets <- function(colour_of) {
+  fka_old_rows()
   pre <- fkb_tests()
   members <- fkb_memberships()
   pre$gene <- as.character(pre$reported)
   members$gene <- as.character(members$reported)
   own <- pre[pre$gene %in% FKA_ARMS & pre$set == FKA_OWN_SET[pre$gene], ]
   own <- own[match(FKA_ARMS, own$gene), ]
-  stopifnot("a row of Figure 3G has no named test of its own gene's lipids" =
+  stopifnot("a row of old Figure 3G has no named test of its own gene's lipids" =
               nrow(own) == length(FKA_ARMS) && !anyNA(own$gene),
-            "a row of Figure 3G draws a test whose target is not that row's gene" = all(own$own),
-            "Figure 3G still carries the Sgms1 C16:0 cell the panel dropped" =
+            "a row of old Figure 3G draws a test whose target is not that row's gene" = all(own$own),
+            "old Figure 3G still carries the Sgms1 C16:0 cell the panel dropped" =
               !any(own$gene == "Sgms1" & own$set == "C16:0 N-acyl sphingolipid"))
   own$set_label <- unname(FKA_SET_LABEL[own$gene])
   own$reference_label <- paste("vs", unname(FKA_REFERENCE_LABEL[own$test]))
@@ -425,10 +468,10 @@ fka_sets <- function(colour_of) {
 
   d <- do.call(rbind, lapply(seq_len(nrow(own)), function(i) {
     rows <- members[members$gene == own$gene[i] & members$test == own$test[i], ]
-    stopifnot("a row of Figure 3G has no rebuilt membership for its own test" = nrow(rows) > 0L)
+    stopifnot("a row of old Figure 3G has no rebuilt membership for its own test" = nrow(rows) > 0L)
     rows
   }))
-  stopifnot("Figure 3G does not draw every species of both groups of every row" =
+  stopifnot("old Figure 3G does not draw every species of both groups of every row" =
               nrow(d) == sum(own$n_set + own$n_reference))
 
   limits <- c(-FKA_YLIM, FKA_YLIM)
@@ -439,14 +482,14 @@ fka_sets <- function(colour_of) {
     withr::with_seed(FKA_SEED, stats::runif(nrow(d), -1, 1)) * FKA_JITTER
   d$py <- fka_y(pmax(pmin(d$t, FKA_YLIM), -FKA_YLIM), d$gene, limits)
   squished <- sum(abs(d$t) > FKA_YLIM)
-  stopifnot("too much of Figure 3G is held at its axis limit to draw it this way" =
+  stopifnot("too much of old Figure 3G is held at its axis limit to draw it this way" =
               squished / nrow(d) < .01,
-            "a cloud of Figure 3G runs past its axis" =
+            "a cloud of old Figure 3G runs past its axis" =
               all(d$px > left & d$px < FKA_RIGHT_X[["G"]]),
-            "a median bar of Figure 3G runs past its axis" =
+            "a median bar of old Figure 3G runs past its axis" =
               min(centre) - FKA_BAR_HALF > left &&
               max(centre) + FKA_BAR_HALF < FKA_RIGHT_X[["G"]],
-            "the two columns of a row of Figure 3G run into each other" =
+            "the two columns of a row of old Figure 3G run into each other" =
               abs(diff(centre)) > 2 * FKA_BAR_HALF && abs(diff(centre)) > 2 * FKA_JITTER)
 
   bars <- data.frame(
@@ -486,28 +529,28 @@ fka_sets <- function(colour_of) {
   p_text$width <- vapply(gsub("<[^>]*>|[*]", "", p_text$label), msp_width_pt, 0, size = FKA_TEXT_PT)
   p_text$x <- pmin(pmax(unname(FKA_COLUMN_X[["set"]]), left + p_text$width / 2),
                    FKA_RIGHT_X[["G"]] - p_text$width / 2)
-  stopifnot("a line of Figure 3G's text runs past its page" =
+  stopifnot("a line of old Figure 3G's text runs past its page" =
               all(start_x >= 3) && all(start_x + line_w <= FKA_WIDTH_PT[["G"]] - 3),
-            "a line of Figure 3G's text does not clear the row above it" =
+            "a line of old Figure 3G's text does not clear the row above it" =
               all(text$baseline - FKA_CAP * FKA_TEXT_PT >=
                     FKA_ROW_TOP[rows] - FKA_ROW_GAP),
-            "a p value of Figure 3G stands outside the row it names" =
+            "a p value of old Figure 3G stands outside the row it names" =
               all(p_text$baseline - FKA_CAP * FKA_TEXT_PT >= FKA_ROW_TOP[rows]) &&
               all(p_text$baseline + FKA_DESCENDER * FKA_TEXT_PT <=
                     FKA_ROW_TOP[rows] + FKA_ROW_HEIGHT),
-            "a p value of Figure 3G runs past its plot" =
+            "a p value of old Figure 3G runs past its plot" =
               all(p_text$x + p_text$width / 2 <= FKA_RIGHT_X[["G"]]),
-            "Figure 3G is not the width the second row leaves it" =
+            "old Figure 3G is not the width the second row leaves it" =
               abs((FKA_RIGHT_X[["G"]] - (FKA_TITLE_X[["G"]] -
                      FKA_CAP * FKA_TITLE_PT)) - FKA_G_INK_PT) < 1e-6)
 
   zero <- fka_y(0, FKA_ARMS, limits)
-  cat(sprintf("3G: %d of %d drawn species sit outside +/- %g t and are drawn on the limit\n",
+  cat(sprintf("old 3G: %d of %d drawn species sit outside +/- %g t and are drawn on the limit\n",
               squished, nrow(d), FKA_YLIM))
-  cat(sprintf("3G rows: %s\n", paste(sprintf("%s %s (n = %d, median %.2f) %s (n = %d, %.2f), p = %s",
+  cat(sprintf("old 3G rows: %s\n", paste(sprintf("%s %s (n = %d, median %.2f) %s (n = %d, %.2f), p = %s",
     own$gene, own$set_label, own$n_set, own$median_t_set, own$reference_label, own$n_reference,
     own$median_t_reference, fka_p(own$p_ranksum)), collapse = "; ")))
-  cat(sprintf("3G: axis %.2f to %.2f pt (%.2f wide); widest line %.2f pt of a %g pt page\n",
+  cat(sprintf("old 3G: axis %.2f to %.2f pt (%.2f wide); widest line %.2f pt of a %g pt page\n",
               left, FKA_RIGHT_X[["G"]], FKA_G_AXIS_PT, max(line_w), FKA_WIDTH_PT[["G"]]))
   fka_page("G", c(
     fka_title("G", "Knockdown effect (t-statistic, siGene \u2212 siCtrl)"),
@@ -522,22 +565,26 @@ fka_sets <- function(colour_of) {
 ## ---- run --------------------------------------------------------------------
 
 fka_run <- function(args = commandArgs(TRUE)) {
-  output <- fkb_output(args, "results/figure_panels/Figure3")
+  output <- fkb_output(args, "results/figure_panels/Figure2")
   arms <- fkb_arms()
   arms <- arms[match(FKA_ARMS, as.character(arms$reported)), ]
   stopifnot("a gene of the knockdown rows has no hepatocyte gonadal bias" = all(arms$sex_biased))
   colour_of <- stats::setNames(arms$colour, FKA_ARMS)
   panels <- list(E = fka_depletion(colour_of), F = fka_change(colour_of), G = fka_sets(colour_of))
+  ## E and F are Figure 2H and 2I; G left the figure and is drawn into the folder of such panels.
+  orphaned <- if (length(args)) output else "results/figure_panels/orphaned_panels"
+  stems <- c(E = file.path(output, "Figure2H"), F = file.path(output, "Figure2I"),
+             G = file.path(orphaned, "old_Figure3G"))
   for (letter in names(panels)) {
     panel <- panels[[letter]]
-    manuscript_panel_graphics(panel$plot, file.path(output, paste0("Figure3", letter)), panel$width,
-                              panel$height, panel$bg)
-    message(sprintf("Figure3%s  %g x %g pt", letter, FKA_WIDTH_PT[[letter]], FKA_HEIGHT_PT))
+    manuscript_panel_graphics(panel$plot, stems[[letter]], panel$width, panel$height, panel$bg)
+    message(sprintf("%s  %.0f x %.0f pt", basename(stems[[letter]]), panel$width * 72 / 25.4,
+                    panel$height * 72 / 25.4))
   }
   ## The well-level abundances F draws go beside the knockdown tables, or into the scratch
   ## directory of a trial run. They hang off panel F, which read them - not off E.
   source_data <- if (length(args)) file.path(output, basename(FKA_SOURCE_DATA)) else FKA_SOURCE_DATA
-  stopifnot("Figure 3F's source data is empty" = NROW(panels$F$source) > 0L)
+  stopifnot("Figure 2I's source data is empty" = NROW(panels$F$source) > 0L)
   utils::write.csv(panels$F$source, source_data, row.names = FALSE)
   invisible(panels)
 }

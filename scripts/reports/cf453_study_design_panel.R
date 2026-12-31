@@ -1,4 +1,4 @@
-# Figure 7A: study design of the chronic Western diet cohort (diet-by-sex grid and the two assays).
+# Figure 6A: study design of the chronic Western diet cohort (diet-by-sex grid and the two assays).
 #
 #   Rscript scripts/reports/cf453_study_design_panel.R --output=FRESH_DIRECTORY
 #
@@ -22,12 +22,12 @@ sdp_droplets_per_point <- 16
 # The page in points; the drawing is laid out in points as well, with y running upwards from the foot.
 SDP_PAGE <- c(width = 82, height = 124)
 # left: centre of the SD column. The two columns stand 5.5 pt apart, half the 11 pt they were drawn at first; the
-# Western column is the one that moves, so the panel keeps its left edge and Figure 7 keeps the single left edge
-# that 7A, 7F, 7H and 7L share. The width that frees stays as margin on the right: 7A shares its row with 7B-7E
+# Western column is the one that moves, so the panel keeps its left edge and Figure 6 keeps the single left edge
+# that 6A, 6F, 6H and 6L share. The width that frees stays as margin on the right: 6A shares its row with 7B-7E
 # and the page stays 82 pt wide.
 SDP_GRID <- c(left = 24.2, pitch = 34.5, box = 29, high = 24.6, gap = 1.8, top = 105.6)
 # The column headers, one over each column of the grid: the diet name in bold over two lines, centred on its own
-# column. The filled and open circles that stood before them are gone - the key under Figure 7F carries that.
+# column. The filled and open circles that stood before them are gone - the key under Figure 6F carries that.
 SDP_HEAD <- c(size = 7, base = 4.4, lead = 7.9)
 
 sdp_inside <- function(x, y, shape) {
@@ -119,10 +119,10 @@ sdp_plot <- function(g, umap) {
   # The widest lines of the two headers are almost as wide as the boxes under them, so the white between the two
   # headers is about the 5.5 pt between the columns themselves; 3 pt is about half a space at 7 pt and is the least
   # that still reads as two headers rather than one line.
-  stopifnot("Figure 7A's two column headers are set too close to be read apart" = min(left[western]) - max(right[!western]) > 3,
-    "A column header of Figure 7A runs off the page" = min(left) > 0 && max(right) < SDP_PAGE[["width"]] &&
+  stopifnot("Figure 6A's two column headers are set too close to be read apart" = min(left[western]) - max(right[!western]) > 3,
+    "A column header of Figure 6A runs off the page" = min(left) > 0 && max(right) < SDP_PAGE[["width"]] &&
       max(title$y) + .73 * head$size < SDP_PAGE[["height"]],
-    "Figure 7A's column headers print over its grid" = min(title$y) - .21 * head$size > at$top)
+    "Figure 6A's column headers print over its grid" = min(title$y) - .21 * head$size > at$top)
   # The sex of each row, as the drawn symbol, 5.4 pt left of the boxes to its middle.
   symbols <- lapply(names(rows), function(sex) ggplot2::annotation_custom(msp_sex_text(c(Female = "\u2640", Male = "\u2642")[[sex]],
     grid::unit((at$left - at$box / 2 - 5.4) / SDP_PAGE[["width"]], "npc"),
@@ -137,7 +137,7 @@ sdp_plot <- function(g, umap) {
 # The UMAP thumbnail: the real embedding, rendered to a raster here rather than read from a stored image, so the panel
 # stays reproducible from the two tracked nucleus files. Hepatocytes carry the panel's own sex colours - female red,
 # male blue, the same two values as the livers above - and everything else is one grey, so the thumbnail says both
-# which nuclei the rest of Figure 7 uses and that the two hepatocyte lobes are the sexes. Drawn in a random order so
+# which nuclei the rest of Figure 6 uses and that the two hepatocyte lobes are the sexes. Drawn in a random order so
 # neither sex is systematically painted over the other, and off-screen at 300 dpi because the thumbnail occupies about
 # 13 mm in the finished panel and a vector layer of 345,861 points cannot be opened in Illustrator.
 #
@@ -189,7 +189,7 @@ sdp_run <- function(args = commandArgs(TRUE)) {
   groups <- sdp_groups("data/cohorts/cf453/Mouse_phenotypes.csv")
   utils::write.csv(groups, file.path(output, "groups.csv"), row.names = FALSE)
   umap <- sdp_umap_raster()
-  manuscript_panel_graphics(sdp_plot(groups, umap), file.path(output, "Figure7A"),
+  manuscript_panel_graphics(sdp_plot(groups, umap), file.path(output, "Figure6A"),
     msp_page_mm(SDP_PAGE[["width"]]), msp_page_mm(SDP_PAGE[["height"]]))
   print(groups)
 }

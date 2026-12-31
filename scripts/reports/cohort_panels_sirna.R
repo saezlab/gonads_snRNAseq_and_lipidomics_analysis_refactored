@@ -71,7 +71,7 @@ sirna_round_results <- function(input, round, control) {
     roster = transform(fit$metadata, round = round))
 }
 
-# Table S19 reports the matched-lipid ULM, the statistic Figure 4F (Cyp2c38)
+# Table S19 reports the matched-lipid ULM, the statistic Figure 3F (Cyp2c38)
 # and Figure S9C (Cyp2d9) plot: the univariate fit is restricted to the lipids
 # the in vivo network assigns to the knocked-down gene, rather than run across
 # all 661 measured lipids with a weight of zero outside the set. Table S9 keeps
@@ -95,7 +95,7 @@ SIRNA_ULM_CONVENTION_NOTE <- c(
   "`ulm_score`, `ulm_p` and `ulm_q` are the **matched-lipid** ULM, and the",
   "`ulm_convention` column says so on every scored row. `decoupleR::run_ulm()` is run",
   "over only those lipids the in vivo network assigns to the knocked-down gene, each",
-  "weighted by its in vivo correlation. This is the statistic Figure 4F (Cyp2c38) and",
+  "weighted by its in vivo correlation. This is the statistic Figure 3F (Cyp2c38) and",
   "Figure S9C (Cyp2d9) plot. It is computed by `fig3fg_matched_ulm()` in",
   "`scripts/core/validation_fig3fg.R`, and extended to every arm of every lipidomics",
   "round, each against the network its round was drawn from, by",
@@ -103,7 +103,7 @@ SIRNA_ULM_CONVENTION_NOTE <- c(
   "",
   "The repository holds a second, equally live convention, the **whole-matrix** ULM:",
   "the same fit is run over the entire knockdown lipid matrix, with every lipid the",
-  "network does not match carried at a weight of zero. Figure 6F prints a whole-matrix",
+  "network does not match carried at a weight of zero. Figure 5F prints a whole-matrix",
   "score, and `TableS9_global_knockdown_ULM.csv` (Table S18) holds the whole-matrix",
   "scores for the April round.",
   "",
@@ -113,7 +113,7 @@ SIRNA_ULM_CONVENTION_NOTE <- c(
   "| Convention | Lipids in the fit | Score | p |",
   "| --- | --- | --- | --- |",
   "| matched-lipid \u2014 this table | 325 matched lipids | \u22127.19 | 4.5e\u221212 |",
-  "| whole-matrix \u2014 Figure 6F | the same 325, within a 554-lipid background at weight 0 | \u22126.65 | 7.2e\u221211 |",
+  "| whole-matrix \u2014 Figure 5F | the same 325, within a 554-lipid background at weight 0 | \u22126.65 | 7.2e\u221211 |",
   "",
   "The whole-matrix pair is written by `scripts/core/zonation_update_fcg.R` to",
   "`results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_prespecified_ULM.csv`.",
@@ -155,7 +155,7 @@ sirna_matched_ulm <- function(inputs, genes) {
   fig3fg_check_inputs(round2, global, april, "Table S19")
   matched <- allround_concordance(t_tables, global, zonal, gene_context, genes)
 
-  # The two genes Figures 4F and 6F plot must come out at the saved panel values.
+  # The two genes Figures 3F and 5F plot must come out at the saved panel values.
   figure <- cohort_csv(inputs[["fig3fg"]])
   msp_require(figure, c("gene", "n_matched_lipids", "ULM_score", "nominal_ULM_p"), "gene")
   shared <- match(paste("2025-04-23", figure$gene), paste(matched$round, matched$gene))
@@ -244,7 +244,7 @@ sirna_efficiency_table <- function(summary, inputs) {
   # reports the matched-lipid fit of each arm against the network its round was
   # drawn from, so the three lipid columns of every lipidomics round differ from
   # the handoff by design. They are checked in sirna_matched_ulm() against the
-  # saved Figures 4F/6F panel values and against Workflow 38, so they are
+  # saved Figures 3F/5F panel values and against Workflow 38, so they are
   # skipped here; every other column of every row is still compared.
   rescored <- table$round %in% SIRNA_NETWORK_ROUNDS
   stopifnot(sum(rescored) == nrow(matched), all(is.na(table$ulm_score[!rescored])),
@@ -275,7 +275,7 @@ sirna_efficiency_table <- function(summary, inputs) {
       all(table$ulm_q >= table$ulm_p - 1e-12, na.rm = TRUE))
 
   # The column said "ulm_score" and nothing said which of the repository's two live
-  # ULM conventions it held, so a reviewer checking Figure 6F's -6.65 against this
+  # ULM conventions it held, so a reviewer checking Figure 5F's -6.65 against this
   # table found -7.19 for the same Mtmr11 arm and had no way to see that both are
   # right. The letter sends reviewers here ("All results are now in the new Table
   # S19"), so the convention has to travel with the exported table, not only with the
@@ -371,7 +371,7 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
     knockdown = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"),
     network = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv"),
     "fig3fg" = analysis_current("03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"),
-    # The round-1 lipidomics and the zonal (Figure 6) networks, so that every
+    # The round-1 lipidomics and the zonal (Figure 5) networks, so that every
     # arm of every round can be scored against the network it was drawn from.
     # Workflow 49 tables, read through the Workflow 50 crosswalk, exactly as Workflow 38
     # reads them (22 Dec 2026, gap C); the retired facility merges were
@@ -415,5 +415,5 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
     panel_inputs = data.frame(panel = panels, input = names(paths), path = unname(paths)),
     section = "03_gonadal_sex_biased_regulatory_circuitry", title = "Primary-hepatocyte knockdown efficiency",
     description = c("Five RNA-seq rounds supply the blocked limma-voom contrasts and TMM CPM ratios.",
-      "Table S19 verifies all targets and reports the matched-lipid ULM of Figures 4F and 6F."))
+      "Table S19 verifies all targets and reports the matched-lipid ULM of Figures 3F and 5F."))
 }

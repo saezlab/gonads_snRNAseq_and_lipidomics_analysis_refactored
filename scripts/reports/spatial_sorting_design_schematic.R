@@ -2,26 +2,26 @@
 #
 #   Rscript scripts/reports/spatial_sorting_design_schematic.R --output=DIR
 #
-# THIS WAS FIGURE 6I UNTIL 28 DECEMBER 2026, when James asked for its key elements to be folded into
-# Figure 5F - which becomes one cartoon covering MALDI-MS imaging and spatial sorting together - and
-# for the panel to be dropped from Figure 6. Figure 6's bottom row is G, H and I, and Figure 6I is now
-# the N-acyl chain panel that was 6J. The name Figure 6I in the comments and assertions below is
-# therefore historical; the artwork's new home is Figure 5's business, which is why this script no
-# longer has a default output directory and refuses to write into Figure 6 at all.
+# THIS WAS FIGURE 5I UNTIL 28 DECEMBER 2026, when James asked for its key elements to be folded into
+# Figure 4F - which becomes one cartoon covering MALDI-MS imaging and spatial sorting together - and
+# for the panel to be dropped from Figure 5. Figure 5's bottom row is G, H and I, and Figure 5I is now
+# the N-acyl chain panel that was 6J. The name Figure 5I in the comments and assertions below is
+# therefore historical; the artwork's new home is Figure 4's business, which is why this script no
+# longer has a default output directory and refuses to write into Figure 5 at all.
 #
-# The three plots of Figure 6's bottom row are read against one experiment that the figure never showed:
+# The three plots of Figure 5's bottom row are read against one experiment that the figure never showed:
 # hepatocytes of a wild-type liver separated by zone and measured as two fractions of each mouse. This
 # panel is that experiment, as a cartoon, in the column form the design schematics of this paper use.
 #
 # WHAT IT DRAWS, AND WHY IT IS THE PROTOCOL AND NOT A SPLIT. Until 27 December 2026 this panel was text
 # and flat shapes - a heading, a wedge, two arrows, two grey discs - which is why it did not read like
-# Figures 3D and 7A. It follows those cartoons now, reusing the hepatocyte cells and adding a magnetic
+# Figures old 3D and 6A. It follows those cartoons now, reusing the hepatocyte cells and adding a magnetic
 # bead. It is now drawn as the Methods
 # describe the sort, in the pictorial register of Oskar's thesis Figure 4a, which draws the same
 # experiment left to right: liver -> semi-automated perfusion -> a periportal hepatocyte carrying the
 # biotinylated anti-E-cadherin antibody and a streptavidin Dynabead -> a tube on a magnet, the
 # bead-bound cells held against the wall while the free cells stay in suspension. The column runs
-# downwards here, because Figures 3D and 7A do.
+# downwards here, because Figures old 3D and 6A do.
 #
 # FEWER WORDS, AND THE READOUT REACHED FROM BOTH FRACTIONS. The 27 December redraw described above
 # left seven strings on the page. James asked the same day for less text and for the single short
@@ -44,7 +44,7 @@
 # it - and it took 0.7 pt from its `to` end as well. No stage was shrunk and the page did not grow.
 # The shaft went 0.3 -> 0.4 pt with the arrow rule of 27 December 2026 (see SSD_ARROW_PT).
 #
-# A LITTLE SMALLER, 27 DECEMBER 2026. James asked for 6I to be a bit smaller and the bottom row to be
+# A LITTLE SMALLER, 27 DECEMBER 2026. James asked for 5I to be a bit smaller and the bottom row to be
 # distributed evenly. Height is fixed by the row, so the page narrowed, 96 -> 91 pt, by redrawing at
 # the new size: nothing is scaled, and no coordinate but the label's text_x moved.
 #
@@ -93,10 +93,10 @@
 # repository on every run, not written here: the lipidomics sample sheet of the sorted-hepatocyte
 # experiment supplies the mice, their gonadal sexes and the two fractions of each. NO NUMBER IS PRINTED
 # on the page - no bead count, no cell count, no n; the n belongs in the legend, as it does in Figures
-# 3C and 5F - but a delivery that is no longer ten mice in two fractions, balanced between the sexes,
+# old 3C and 4F - but a delivery that is no longer ten mice in two fractions, balanced between the sexes,
 # fails in sorting_design_cohort() below.
 #
-# DRAWN AND PLACED. The lobule slice is msp_lobule_wedge(), the cartoon Figures 5A, 6A, 6D and 7F
+# DRAWN AND PLACED. The lobule slice is msp_lobule_wedge(), the cartoon Figures 4A, 5A, 5D and 6F
 # all carry, laid on its side with the central vein at the left. The isolation stage is three copies of
 # the tracked illustration support/artwork/instruments/fig3d_hepatocyte.png, at the size and in the cluster
 # the hepatocyte perturbation design places them, so the two schematics draw the same isolation step. Everything else - cells,
@@ -119,25 +119,25 @@ SSD_SAMPLES <- paste0("data/metabolomics/sorted_hepatocytes_exp1_20261106/",
 # The page. Widened from 78 to 96 pt on 27 December 2026: a tube, a magnet and a labelled cell do not
 # fit in 78 pt, and the 18 pt came out of the bottom row's three gutters (13.7556 -> 7.7556 pt), so no
 # data panel of the row was narrowed or rescaled to make room for it. Narrowed again to 91 pt later
-# the same day, when James asked for 6I to be a bit smaller: dropping the anti-E-cadherin label below
+# the same day, when James asked for 5I to be a bit smaller: dropping the anti-E-cadherin label below
 # the cell freed its text_x, so the drawing's right-hand ink came in from 91.25 to 85.60 pt and the
 # page could follow it. The page hugs the drawing throughout.
-SSD_PAGE_PT <- c(width = 91, height = 175)   # the Fig6I row of results/figure_panels/main_figure_layout.csv
+SSD_PAGE_PT <- c(width = 91, height = 175)   # the Fig5I row of results/figure_panels/main_figure_layout.csv
 SSD_ZONE_GREYS <- c(PC = "grey25", PP = "grey62")
-SSD_TEXT_PT <- 8          # Figure 3D's type, read from FIG3D_TEXT_PT in the artwork
+SSD_TEXT_PT <- 8          # old Figure 3D's type, read from FIG3D_TEXT_PT in the artwork
 SSD_ZONE_LABEL_PT <- 7    # the zone names, as every other lobule slice in the paper sets them
 # 0.4 pt since 27 December 2026, when James asked that connector arrows be one thickness across every
 # figure ("make this a rule across the figures that such arrows should always have the same
-# thickness"). It was 0.3 pt, Figure 3D's shaft; 0.4 pt is msp_page_arrow()'s own default and the
+# thickness"). It was 0.3 pt, old Figure 3D's shaft; 0.4 pt is msp_page_arrow()'s own default and the
 # weight the majority of the paper's flow arrows already carried. tests/test_panel_arrow_weight.R
 # holds every arrow-helper call site in the repository to it. The head is unchanged.
 SSD_ARROW_PT <- .4        # the paper's one connector-arrow shaft
-SSD_HEAD_SIDE_PT <- 2.99  # Figure 3D's arrowhead, as the side of an equilateral triangle
+SSD_HEAD_SIDE_PT <- 2.99  # old Figure 3D's arrowhead, as the side of an equilateral triangle
 SSD_CAP <- .716           # Arial capital height, as a share of the type size
 SSD_DESCENDER <- .212
 SSD_AXIS_PT <- 52         # the column's axis, a little right of centre: the magnet stands at the
                           # tube's right-hand wall and the labelled cell at the far left
-# FLUORO GREEN SINCE 28 DECEMBER 2026, when this cartoon became the bottom row of Figure 5F. James,
+# FLUORO GREEN SINCE 28 DECEMBER 2026, when this cartoon became the bottom row of Figure 4F. James,
 # answer 21: "a fluoro green for the E-cadherin beads, chosen to read clearly on the zone greys". The
 # bead colour and the magnet's body were ONE constant until then, which is why the magnet now has its
 # own: a magnet is not a bead and must not turn green with them. figure_5f_design_schematic.R asserts
@@ -149,7 +149,7 @@ SSD_BEAD_COLOUR <- "#37e616"
 SSD_MAGNET_COLOUR <- "grey15"
 # THE CARTOON HEPATOCYTE'S OWN TWO COLOURS, measured from support/artwork/instruments/fig3d_hepatocyte.png
 # as the modal opaque pixel of its body and of its nucleus. They exist because James asked on
-# 28 December 2026 that Figure 5F "use the same hepatocyte cartoon throughout the bottom row instead
+# 28 December 2026 that Figure 4F "use the same hepatocyte cartoon throughout the bottom row instead
 # of the grey and black hexagons... the green dots are the distinguishing feature between PC and PP".
 # A cell drawn in these colours is the cartoon that the isolation stage places as a picture, drawn as
 # a vector at whatever size the stage needs; figure_5f_design_schematic.R asserts that the two
@@ -172,7 +172,7 @@ SSD_NUCLEUS_MIN_PT <- 4   # below this a nucleus prints as a smudge, so the cell
 SSD_ISOLATION <- list(file = "fig3d_hepatocyte.png", width = 12.035, height = 11.796,
   dx = c(0, 7.476, 13.196), dy = c(.326, 5.895, 0))
 
-# The head msp_page_arrow() takes, from the equilateral side Figure 3D draws.
+# The head msp_page_arrow() takes, from the equilateral side old Figure 3D draws.
 SSD_HEAD_PT <- SSD_HEAD_SIDE_PT * sqrt(3) / 2
 SSD_HALF_PT <- SSD_HEAD_SIDE_PT / 2
 
@@ -276,7 +276,7 @@ ssd_nucleus_colour <- function(fill) {
 # a nucleus. The nucleus is dropped when the cell is too small to show one, or when it carries its
 # zone's name in the middle, where a nucleus would print under the word.
 # fill overrides the zone's grey, for a caller that draws every cell as one cartoon and tells the
-# zones apart by their beads instead of by their shade. Figure 5F does; this schematic does not.
+# zones apart by their beads instead of by their shade. Figure 4F does; this schematic does not.
 ssd_hepatocyte <- function(x, y, r, zone, nucleus = TRUE, fill = SSD_ZONE_GREYS[[zone]]) {
   angle <- seq(0, 2 * pi, length.out = 7L)[-7L]
   cell <- grid::polygonGrob(msp_x(x + r * cos(angle)), msp_y(y - r * sin(angle)),
@@ -497,40 +497,40 @@ sorting_design_panel <- function(cohort) {
     fr[["centre_y"]] + fr[["radius"]] + SSD_FRACTION_BEAD_PT, labels$bottom[3L])
 
   stopifnot(
-    "Figure 6I is no longer a column" = height > width,
-    "A label of Figure 6I runs past its page" =
+    "Figure 5I is no longer a column" = height > width,
+    "A label of Figure 5I runs past its page" =
       all(labels$left >= 3) && all(labels$right <= width - 3) &&
       all(labels$top >= 0) && all(labels$bottom <= height),
-    "The lobule slice of Figure 6I runs off its page" =
+    "The lobule slice of Figure 5I runs off its page" =
       wedge[["left"]] >= 5 && wedge[["left"]] + wedge[["length"]] <= width - 5,
-    "The isolation stage of Figure 6I runs past its page" =
+    "The isolation stage of Figure 5I runs past its page" =
       min(isolation$x) >= 3 && max(isolation$x + isolation$width) <= width - 3,
     # The isolation stage IS the hepatocyte perturbation design's cluster, not a cluster of this panel's own: three copies of
     # one tracked illustration, at that design's size and that design's relative offsets, read from FIG3D_PICTURES in
     # scripts/reports/hepatocyte_perturbation_design_schematic.R. Change that design's cluster and this has to be changed
     # with it, which is the point of asserting the numbers rather than trusting the comment.
-    "The isolation stage of Figure 6I is not the cluster the hepatocyte perturbation design draws" =
+    "The isolation stage of Figure 5I is not the cluster the hepatocyte perturbation design draws" =
       file.exists(hepatocyte_path) && nrow(isolation) == 3L &&
       identical(SSD_ISOLATION$file, "fig3d_hepatocyte.png") &&
       max(abs(c(SSD_ISOLATION$width, SSD_ISOLATION$height) - c(12.035, 11.796))) < 1e-9 &&
       max(abs(SSD_ISOLATION$dx - (c(101.709, 109.185, 114.905) - 101.709))) < 1e-9 &&
       max(abs(SSD_ISOLATION$dy - (c(269.159, 274.728, 268.833) - 268.833))) < 1e-9,
     # The cluster overlaps, as that design's does - three cells side by side would be a row, not a handful.
-    "The three hepatocytes of Figure 6I no longer overlap as the hepatocyte perturbation design's do" =
+    "The three hepatocytes of Figure 5I no longer overlap as the hepatocyte perturbation design's do" =
       all(diff(isolation$x) < SSD_ISOLATION$width),
     # It stands on the column's axis, because no words stand beside it any more.
-    "The isolation stage of Figure 6I is no longer centred on the column's axis" =
+    "The isolation stage of Figure 5I is no longer centred on the column's axis" =
       abs(mean(range(c(isolation$x, isolation$x + isolation$width))) - SSD_AXIS_PT) < 1e-9,
-    "The stages of Figure 6I are no longer in order down the page" =
+    "The stages of Figure 5I are no longer in order down the page" =
       all(stage_top < stage_bottom) &&
       all(stage_bottom[-length(stage_bottom)] < stage_top[-1L]),
-    "Figure 6I does not join every pair of stages by an arrow" =
+    "Figure 5I does not join every pair of stages by an arrow" =
       setequal(paste(flow$from_stage, flow$to_stage),
         paste(seq_len(length(stage_top) - 1L), seq_len(length(stage_top) - 1L) + 1L)),
-    "An arrow of Figure 6I does not run down the page from one stage into the next" =
+    "An arrow of Figure 5I does not run down the page from one stage into the next" =
       all(flow$yend > flow$y) && all(flow$to_stage == flow$from_stage + 1L) &&
       all(flow$y > stage_bottom[flow$from_stage]) && all(flow$yend < stage_top[flow$to_stage]),
-    "Figure 6I no longer draws seven arrows" = nrow(flow) == 7L,
+    "Figure 5I no longer draws seven arrows" = nrow(flow) == 7L,
     # James asked on 27 December 2026 for the three arrows on the column's axis to be "a bit longer".
     # They were 4.5, 4.8 and 5.5 pt. Holding them at 7 pt keeps that, and makes a future tightening of
     # a stage fail here instead of quietly eating the arrows again.
@@ -544,7 +544,7 @@ sorting_design_panel <- function(cohort) {
       at$label_step[["baseline1"]] - .5 * SSD_CAP * type > at$label_step[["cell_y"]] &&
       identical(unname(at$label_step[c("cell_x", "cell_y", "cell_r", "bead_at", "bead_r")]),
         c(15, 77, 5.5, 8.95, 2.6)),
-    "The anti-E-cadherin label of Figure 6I runs into the arrow below it" =
+    "The anti-E-cadherin label of Figure 5I runs into the arrow below it" =
       labels$bottom[2L] < at$arrow3[["from"]],
     "The fork out of the magnet does not send one arm to each fraction" = {
       fork <- flow[flow$from_stage == 4L, ]
@@ -556,7 +556,7 @@ sorting_design_panel <- function(cohort) {
     # The readout is reached by one arrow from under each fraction, not by one from the pair. Each
     # has to leave from under its own disc, clear of the beads on it, converge towards the column's
     # axis without crossing the other, and be no shorter than an arm of the fork above it.
-    "The readout of Figure 6I is not reached from under each fraction" = {
+    "The readout of Figure 5I is not reached from under each fraction" = {
       join <- flow[flow$from_stage == 5L, ]
       fork <- flow[flow$from_stage == 4L, ]
       nrow(join) == 2L &&
@@ -566,45 +566,45 @@ sorting_design_panel <- function(cohort) {
         min(join$xend) < at$readout[["x"]] && max(join$xend) > at$readout[["x"]] &&
         all(join$length >= max(fork$length))
     },
-    "Figure 6I runs off the foot of its page" = stage_bottom[length(stage_bottom)] <= height,
-    "The magnet of Figure 6I does not stand clear of the tube, at its wall" =
+    "Figure 5I runs off the foot of its page" = stage_bottom[length(stage_bottom)] <= height,
+    "The magnet of Figure 5I does not stand clear of the tube, at its wall" =
       magnet$left > sorting[["tube_right"]] && magnet$right <= width - 3 &&
       magnet$left - sorting[["tube_right"]] < 6,
-    "A cell or a bead of Figure 6I is not inside its tube" =
+    "A cell or a bead of Figure 5I is not inside its tube" =
       all(reach + in_tube$r <= tube_r + 1e-9) &&
       all(in_tube$y - in_tube$r >= sorting[["tube_top"]]),
-    "Two cells of Figure 6I run into each other" = all(apart),
-    "The bead-bound cells of Figure 6I are not the ones at the magnet's wall" =
+    "Two cells of Figure 5I run into each other" = all(apart),
+    "The bead-bound cells of Figure 5I are not the ones at the magnet's wall" =
       min(SSD_BOUND_CELLS$x) > max(SSD_FREE_CELLS$x),
-    "Figure 6I puts beads on a pericentral cell" = !"beads" %in% names(SSD_FREE_CELLS),
-    "Figure 6I no longer holds the periportal fraction on the beads" =
+    "Figure 5I puts beads on a pericentral cell" = !"beads" %in% names(SSD_FREE_CELLS),
+    "Figure 5I no longer holds the periportal fraction on the beads" =
       all(SSD_BOUND_CELLS$beads > 0L),
-    "The two fractions of Figure 6I overlap" =
+    "The two fractions of Figure 5I overlap" =
       fr[["right"]] - fr[["left"]] > 2 * (fr[["radius"]] + SSD_FRACTION_BEAD_PT),
-    "A fraction of Figure 6I runs off its page" =
+    "A fraction of Figure 5I runs off its page" =
       fr[["left"]] - fr[["radius"]] - SSD_FRACTION_BEAD_PT >= 3 &&
       fr[["right"]] + fr[["radius"]] + SSD_FRACTION_BEAD_PT <= width - 3,
     # No count reaches the page, and since the "1\u02da" went on 27 December 2026 no digit of any
     # kind does. A bead count, a cell count or an n fails here.
-    "Figure 6I prints a number" = !any(grepl("[0-9]", labels$label)),
+    "Figure 5I prints a number" = !any(grepl("[0-9]", labels$label)),
     # The cuts of 27 and 28 December 2026 are held: three labels, each on one line, and the two zone
     # names written on the fraction cells. A fourth label is a step backwards and fails here.
-    "Figure 6I has grown words again" = nrow(labels) == 3L,
-    "Figure 6I no longer names E-cadherin as the sort antigen" =
+    "Figure 5I has grown words again" = nrow(labels) == 3L,
+    "Figure 5I no longer names E-cadherin as the sort antigen" =
       any(grepl("E-cadherin", labels$label, fixed = TRUE)),
     # EVERY CELL IS THE SAME CARTOON. The two fractions, the labelled cell and the cells in the tube
     # are all drawn by the same hepatocyte, so none of them can quietly go back to being a disc, and
     # the shape stays the one measured off the artwork (2r wide by 1.732r tall).
-    "A cell of Figure 6I is no longer drawn as the paper's hepatocyte cartoon" =
+    "A cell of Figure 5I is no longer drawn as the paper's hepatocyte cartoon" =
       length(ssd_hepatocyte(0, 0, 1, "PP", nucleus = FALSE)[[1L]]$x) == 6L &&
       abs(ssd_hex_radius(1, 0) - 1) < 1e-9 &&
       abs(ssd_hex_radius(1, pi / 6) - cos(pi / 6)) < 1e-9 &&
       abs(ssd_hex_radius(1, -pi / 3) - 1) < 1e-9,
-    "The hepatocyte of Figure 6I no longer takes the artwork's nucleus" =
+    "The hepatocyte of Figure 5I no longer takes the artwork's nucleus" =
       abs(SSD_NUCLEUS_SHARE - .32) < 1e-9 && abs(SSD_NUCLEUS_KEEP - .72) < 1e-9,
     # The nucleus never prints under a zone name: the fractions are the only labelled cells and they
     # are drawn without one, so a change that starts drawing it there fails here.
-    "Figure 6I prints a nucleus under a zone name" =
+    "Figure 5I prints a nucleus under a zone name" =
       length(ssd_hepatocyte(0, 0, fr[["radius"]], "PC", nucleus = FALSE)) == 1L)
 
   # The three hepatocytes go on last of the pictures, after the vector furniture, as the perfusion
@@ -625,21 +625,21 @@ sorting_design_panel <- function(cohort) {
 
 ssd_run <- function(args = commandArgs(TRUE)) {
   # THIS CARTOON NO LONGER BELONGS TO FIGURE 6. On 28 December 2026 James asked for its key elements to
-  # be folded into Figure 5F, which becomes a dual MALDI-MSI and spatial-sorting cartoon, and for the
-  # panel to be dropped from Figure 6: "fig 5: can you pls fold key aspects of the fig6I cartoon into
-  # 5E ... and then drop 6I, of course". Figure 6's bottom row is now G, H and I, and Figure 6I is the
+  # be folded into Figure 4F, which becomes a dual MALDI-MSI and spatial-sorting cartoon, and for the
+  # panel to be dropped from Figure 5: "fig 5: can you pls fold key aspects of the fig6I cartoon into
+  # 5E ... and then drop 6I, of course". Figure 5's bottom row is now G, H and I, and Figure 5I is the
   # N-acyl chain panel that was 6J.
   # The default output directory is therefore GONE rather than changed. It used to be
   # results/figure_panels/Figure6, where a run of this script would now overwrite the chain panel with
-  # a cartoon. Where the merged artwork is published is Figure 5's business and is not decided here, so
+  # a cartoon. Where the merged artwork is published is Figure 4's business and is not decided here, so
   # this asks for the directory instead of guessing one.
   if (!length(args) || length(args) > 1L || !startsWith(args, "--output="))
     stop("Usage: spatial_sorting_design_schematic.R --output=DIRECTORY\n",
-      "  This panel left Figure 6 on 28 December 2026 and has no default output; see Figure 5F.",
+      "  This panel left Figure 5 on 28 December 2026 and has no default output; see Figure 4F.",
       call. = FALSE)
   output <- sub("^--output=", "", args)
-  stopifnot("This schematic must not be written into Figure 6: 6I is the N-acyl chain panel now" =
-    !grepl("figure_panels/Figure6/?$", output))
+  stopifnot("This schematic must not be written into Figure 5: 5I is the N-acyl chain panel now" =
+    !grepl("figure_panels/Figure5/?$", output))
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   cohort <- sorting_design_cohort()
   panel <- sorting_design_panel(cohort)

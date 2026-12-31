@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
-# Does the standard-diet lipid sex difference of Figure 7 survive in pure C57BL/6J of the same age?
+# Does the standard-diet lipid sex difference of Figure 6 survive in pure C57BL/6J of the same age?
 #
-# The Figure 7 cohort (CF453) is a 38-week-old F1 hybrid on standard or Western diet. A reviewer can
+# The Figure 6 cohort (CF453) is a 38-week-old F1 hybrid on standard or Western diet. A reviewer can
 # say its standard-diet sex differences are an artefact of the F1 background or of the age. CSB343
 # is an independent 38-week-old pure C57BL/6J liver lipidome, six females and six males, standard
 # diet only, measured in its own batch. This script asks whether the same lipids differ by sex in
@@ -22,7 +22,7 @@
 #                    B6, one row each, and `opposite_classes`, their count by lipid class against
 #                    the class's share of the tested set. These are the disagreements, listed so
 #                    they can be read rather than summarised away.
-#   gap              The Figure 7F quantity -- half the gap between the FCG male-biased and the FCG
+#   gap              The Figure 6F quantity -- half the gap between the FCG male-biased and the FCG
 #                    female-biased lipids -- computed per mouse in each cohort and arm, so the B6
 #                    standard-diet gap can be put beside CF453's two diets on one axis.
 #   classes          Mean male-minus-female effect of each lipid class with at least five species in
@@ -44,7 +44,7 @@
 #     towards zero by regression to the mean. Direction agreement is not affected by this; the
 #     ratio of the two effect sizes is.
 #
-# Written for both the FCG manuscript (Figure 7 robustness) and the Blakytny manuscript's last
+# Written for both the FCG manuscript (Figure 6 robustness) and the Blakytny manuscript's last
 # figure, which makes the same point; the output names are deliberately cohort-neutral.
 #
 # Usage: Rscript scripts/reports/b6_vs_f1_standard_diet_sex_bias.R --output=FRESH_DIR | --validate-only
@@ -133,7 +133,7 @@ bvf_agreement <- function(subset, b6, f1_effect, male, relabellings, label) {
     mean_b6_effect = mean(bvf_difference(b6$x, male)[subset]), stringsAsFactors = FALSE)
 }
 
-# Figure 7F's quantity in one cohort: per mouse, half the gap between the FCG male-biased and the
+# Figure 6F's quantity in one cohort: per mouse, half the gap between the FCG male-biased and the
 # FCG female-biased lipids. A shift of every lipid towards one sex cancels out.
 bvf_gap <- function(x, fcg, lipids) {
   use <- lipids[lipids %in% rownames(x)]
@@ -246,7 +246,7 @@ bvf_analysis <- function(paths) {
       stringsAsFactors = FALSE)))
   gap <- gap[order(gap$cohort, gap$arm), ]
   rownames(gap) <- NULL
-  # The sex difference of the gap within each cohort and arm pairing, which is what Figure 7F plots.
+  # The sex difference of the gap within each cohort and arm pairing, which is what Figure 6F plots.
   gap_sex <- do.call(rbind, lapply(split(per_mouse, paste(per_mouse$cohort, sub("^._", "", per_mouse$arm))),
     function(d) { m <- startsWith(d$arm, "M")
       data.frame(cohort = d$cohort[1L], diet = sub("^._", "", d$arm[1L]),

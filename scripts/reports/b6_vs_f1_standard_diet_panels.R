@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # Figures S19A and S19B: the standard-diet sex difference in a second genetic background.
 #
-# Figure 7 and Figure S19 rest on CF453, a 38-week-old F1 hybrid cohort. A reviewer can answer
+# Figure 6 and Figure S19 rest on CF453, a 38-week-old F1 hybrid cohort. A reviewer can answer
 # that its standard-diet sex differences are an artefact of the F1 background rather than of sex.
 # CSB343 is an independent 38-week-old pure C57BL/6J liver lipidome, six females and six males,
 # standard diet only, measured in its own batch. These two panels put that control in the

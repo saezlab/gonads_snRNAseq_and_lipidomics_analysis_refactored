@@ -1,4 +1,4 @@
-# Figure 3 knockdown block, candidate "forest": the size of each knockdown's own effect, with
+# Figure 2 knockdown block, candidate "forest": the size of each knockdown's own effect, with
 # its interval, against the same four sets scored in every arm.
 #
 #   Rscript scripts/reports/figure3_knockdown_block_forest.R                 # to _candidates/

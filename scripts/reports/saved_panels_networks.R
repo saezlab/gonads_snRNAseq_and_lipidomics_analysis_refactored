@@ -1,12 +1,12 @@
-# Figure 4 scatter pages, set by the reorder of 30 December 2026 (see msp_lipid_validation below).
-# The in vitro scatter is Figure 4F and the two in vivo scatters are the two pages of Figure 4G:
-# "4G" is the female page, which carries the letter, and "4G_male" its continuation. All three
+# Figure 3 scatter pages, set by the reorder of 30 December 2026 (see msp_lipid_validation below).
+# The in vitro scatter is Figure 3F and the two in vivo scatters are the two pages of Figure 3G:
+# "3G" is the female page, which carries the letter, and "3G_male" its continuation. All three
 # are drawn on one page size, so the three plots of the row are the same width and height
 # (James, 30 December 2026: "make the three scatter plots on the 2nd row the same width").
 if (!exists("MSP_FIG4_SCATTER_PAGE")) MSP_FIG4_SCATTER_PAGE <- list(
-  "4F" = c(156, 218), "4G" = c(156, 218), "4G_male" = c(156, 218))
+  "3F" = c(156, 218), "3G" = c(156, 218), "3G_male" = c(156, 218))
 if (!exists("MSP_FIG4_SCATTER_YPAD")) MSP_FIG4_SCATTER_YPAD <- list(
-  "4F" = -2, "4G" = 0, "4G_male" = 0)
+  "3F" = -2, "3G" = 0, "3G_male" = 0)
 # December MOFA and validation panels from Workflow 04, Workflow 07 and Workflow 11.
 msp_mofa_variance <- function(model) {
   if (requireNamespace("rhdf5", quietly = TRUE)) {
@@ -21,12 +21,12 @@ msp_mofa_variance <- function(model) {
   script <- "scripts/reports/read_mofa_panel_source.py"
   text <- suppressWarnings(system2(python, c(shQuote(script), shQuote(model)), stdout = TRUE, stderr = TRUE))
   if (!is.null(attr(text, "status"))) {
-    stop("Figure 4A needs R rhdf5 or an FCG_PANEL_PYTHON interpreter with h5py.\n", paste(text, collapse = "\n"), call. = FALSE)
+    stop("Figure 3A needs R rhdf5 or an FCG_PANEL_PYTHON interpreter with h5py.\n", paste(text, collapse = "\n"), call. = FALSE)
   }
   utils::read.csv(text = paste(text, collapse = "\n"))
 }
 
-# Figures 4A-C in the layout of the artwork. The three panels had been restyled by hand in Illustrator; since
+# Figures 3A-C in the layout of the artwork. The three panels had been restyled by hand in Illustrator; since
 # 23 December 2026 the script draws that artwork, so that they can be links like the other panels. Everything is
 # placed in points from the top left of the Figure 3 artboard, so each number can be compared with FCGL_Fig3.ai.
 # page = left, top, width and height of the link on the artboard, in whole points because Cairo cuts a page down to
@@ -50,7 +50,7 @@ msp_text_pt <- function(x, y, label, size = 8, hjust = .5, angle = 0, ...) {
 
 # The same, for a line that carries a superscript or an italic word: ggtext markdown rather than
 # plain text, drawn by gridtext so the exponent of a p value is raised and reduced rather than
-# written inline. This is how Figure 7 already sets its p values (msp_p_markdown), and it is the
+# written inline. This is how Figure 6 already sets its p values (msp_p_markdown), and it is the
 # only way to set one here: the Arial this repository renders with carries superscript one, two and
 # three and NO other superscript digit and no superscript minus, so a value such as 8.8 x 10^-7
 # written in Unicode superscripts comes out of cairo as tofu boxes.
@@ -118,7 +118,7 @@ msp_gonad_symbol <- function(gonad, x, y) {
       linewidth = width, linejoin = "mitre"))
 }
 
-# Empty grid that stands for a gene-by-lipid correlation matrix (Figures 4A and 6B). x, y is its centre; positions
+# Empty grid that stands for a gene-by-lipid correlation matrix (Figures 3A and 5B). x, y is its centre; positions
 # and sizes are grid units, and plain numbers are shares of the space it is drawn in.
 msp_matrix_icon <- function(x, y, width, height, columns, rows, line_pt = .3) {
   npc <- function(v) if (grid::is.unit(v)) v else grid::unit(v, "npc")
@@ -152,8 +152,8 @@ msp_mofa_factors <- function(io, paths) {
   d$factor <- factor(d$factor, levels = factors)
   # Drawing in the layout of the artwork: factor 1 on top, one row per factor across heatmap, arrow and bars.
   number <- function(factor) as.integer(sub("^Factor", "", factor))
-  stopifnot("Figure 4A is laid out for factors 1 to 10" = setequal(number(enrichment$factor), 1:10),
-    "A bar of Figure 4A is longer than its axis" = max(enrichment$absolute_ULM) < 38.12)
+  stopifnot("Figure 3A is laid out for factors 1 to 10" = setequal(number(enrichment$factor), 1:10),
+    "A bar of Figure 3A is longer than its axis" = max(enrichment$absolute_ULM) < 38.12)
   tile <- c(16.863, 13.576)
   column_x <- 42.31 + tile[1L] * (seq_along(views) - .5)
   row_y <- 72.92 + tile[2L] * (1:10 - .5)
@@ -207,7 +207,7 @@ msp_mofa_factors <- function(io, paths) {
     msp_line_pt(tick_x, 71.83, tick_x, 70.33, .305), msp_text_pt(tick_x, 68.58, ticks),
     msp_text_pt(222.4, 58.2, "Gonad enrichment"),
     msp_gonad_symbol("Ovaries", 218.34, 44.69), msp_gonad_symbol("Testes", 225.3, 48.56),
-    # How the network of Figure 4B is made from the correlations. The two shafts were 0.6 pt, measured
+    # How the network of Figure 3B is made from the correlations. The two shafts were 0.6 pt, measured
     # in the artwork, until 27 December 2026, when James asked that connector arrows be one thickness
     # across every figure; they are 0.4 pt now, as every other flow arrow in the paper is. Only the
     # shaft changed - these two keep the artwork's own 5.98 pt arrowhead, which is not a flow head.
@@ -268,7 +268,7 @@ msp_network_tables <- function(io, paths) {
   stopifnot(all(is.finite(nodes$weight)), all(sign(nodes$weight[lipids]) == sign(nodes$gonadal_t[lipids])))
   nodes$bias <- ifelse(ifelse(lipids, nodes$gonadal_t, nodes$weight) > 0, "Testes", "Ovaries")
   nodes$fill <- unname(GONADAL_COLORS[nodes$bias])
-  # Edge opacity as in the artwork of Figures 3B and 3C (its positive end was 216, not 255; 23 December 2026).
+  # Edge opacity as in the artwork of Figures 2G and old 3C (its positive end was 216, not 255; 23 December 2026).
   edges$opacity <- stats::approx(c(-.9403, .0032, .9467), c(133, 194, 216) / 255, edges$mor, rule = 2)$y
   list(nodes = nodes, edges = edges)
 }
@@ -321,7 +321,7 @@ msp_species_network <- function(io, paths) {
     position = ifelse(is.na(loc), "beside its neighbours", "artwork"))
   arrow <- data.frame(x = 340.2, y = 39.68, width = 28, height = 4)
   nodes <- msp_place_new_nodes(nodes, edges, arrow)
-  page <- c(326.3, 6.2, 199, 55)  # the lower edge meets the page of Figure 4C
+  page <- c(326.3, 6.2, 199, 55)  # the lower edge meets the page of Figure 3C
   stopifnot(!anyDuplicated(nodes[c("x", "y")]),
     all(abs(nodes$x - page[1L] - page[3L] / 2) + nodes$width / 2 < page[3L] / 2),
     all(abs(nodes$y - page[2L] - page[4L] / 2) + nodes$height / 2 < page[4L] / 2))
@@ -354,14 +354,14 @@ msp_species_network <- function(io, paths) {
       linewidth = thin),
     ggplot2::geom_polygon(data = shapes, ggplot2::aes(x, y, group = node, fill = fill)),
     msp_text_pt(477.56, c(20.59, 31.39), c("FULL SPECIES-LEVEL", "NETWORK"), 9),
-    # The end of the line from Figure 4A, and the line on to the frame of Figure 4C
+    # The end of the line from Figure 3A, and the line on to the frame of Figure 3C
     msp_arrow_pt(288.78, 39.68, 354.17, 39.68, .4, 3.98),
     ggplot2::annotate("path", x = c(418.86, 524.83, 524.83), y = c(39.68, 39.68, 61.42),
       linewidth = msp_pt_to_linewidth(.4), linejoin = "mitre"))
   msp_artboard_panel(layers, list(nodes = nodes, edges = edges), page)
 }
 
-# The yellow of the sphingolipid border in Figure 4C, which marks the ceramides more plainly than the
+# The yellow of the sphingolipid border in Figure 3C, which marks the ceramides more plainly than the
 # earlier highlight did. Yellow is free to take this job: Figure 3 is drawn in the gonadal red and blue, grey,
 # black and white and in nothing else, so a yellow border cannot be read as a value on either scale.
 # #FFBC00 since later the same evening, a slightly lighter shade and one
@@ -410,12 +410,12 @@ msp_cyp_subnetwork <- function(io, paths) {
   # 3B and 3C alike. It marks a class, not a chain: three of the ten lipids here are sphingolipids,
   # which is a minority of the excerpt, and no C22 ceramide edges Cyp2c38 anywhere in the network --
   # its ceramides are 17:0, 18:0, 24:4, 24:5, 26:4 and 26:5. The C22 chain comes from the FCG mice
-  # (Figures 4J and S7D), never from the network.
+  # (Figures 3J and S7D), never from the network.
   sphingo <- grepl("Cer", harmonised_lipid_class(lipid_nodes$node), fixed = TRUE) |
     harmonised_lipid_class(lipid_nodes$node) %in% c("SM", "SPB", "SPBP")
   # The border has to be the panel's sphingolipids and all of them, so a changed network cannot leave
   # one unmarked or mark something that is not one.
-  stopifnot("The bordered nodes are not exactly the sphingolipids of the Figure 4C excerpt" =
+  stopifnot("The bordered nodes are not exactly the sphingolipids of the Figure 3C excerpt" =
     setequal(lipid_nodes$node[sphingo],
       c("Cer(18:0;O2/24:4)", "HexCer(18:1;O2/18:0)", "SHexCer(34:2;O2)")))
   # The tile of the artwork, and the weight of the border the marked ones are outlined in. The border
@@ -434,14 +434,14 @@ msp_cyp_subnetwork <- function(io, paths) {
     marked != other)
   clear <- pmax(abs(lipid_nodes$x[neighbours$marked] - lipid_nodes$x[neighbours$other]) - tile[["width"]],
     abs(lipid_nodes$y[neighbours$marked] - lipid_nodes$y[neighbours$other]) - tile[["height"]])
-  stopifnot("A Figure 4C sphingolipid border would reach a neighbouring tile" = min(clear) > border / 2)
+  stopifnot("A Figure 3C sphingolipid border would reach a neighbouring tile" = min(clear) > border / 2)
   lines <- strsplit(lipid_nodes$label, "\n", fixed = TRUE)
   baseline <- lapply(lengths(lines), function(n) if (n == 1L) 2.13 else c(-2.66, 6.94))
   lipid_names <- data.frame(x = rep(lipid_nodes$x, lengths(lines)), y = rep(lipid_nodes$y, lengths(lines)) + unlist(baseline),
     label = unlist(lines))
   layers <- list(
     # 0.2 pt, the house weight for a rule, since 25 December 2026: it was 0.3 pt and read heavy beside
-    # the 0.2 pt tile outlines inside it, the same fault as in Figures 5I and 5J.
+    # the 0.2 pt tile outlines inside it, the same fault as in Figures 4I and 4J.
     ggplot2::annotate("polygon", x = c(310.13, 310.13, 451.3, 451.3, 598.36, 598.36), fill = NA, colour = "black",
       y = c(208.73, 74.15, 74.15, 61.42, 61.42, 208.73), linewidth = msp_pt_to_linewidth(.2), linejoin = "mitre"),
     msp_text_pt(524.84, 72.84, "CYP SUBNETWORK", 9),
@@ -486,7 +486,7 @@ msp_label_width_in <- function(labels, size = MSP_TEXT_PT[1L], face = "plain") {
 }
 
 # A lipid species name that is wider than its tile goes on two lines, broken after the separator that
-# leaves the two halves closest in length. This is how Figure 4C already fits the long names into its
+# leaves the two halves closest in length. This is how Figure 3C already fits the long names into its
 # boxes (its split_labels), and it keeps the name white inside the tile instead of running it out onto
 # the page. Names that fit are left on one line.
 msp_wrap_species <- function(labels, fits) {
@@ -673,13 +673,13 @@ msp_full_network <- function(io, paths) {
 }
 
 msp_lipid_validation <- function(panel, io, paths) {
-  if (panel %in% c("4F", "S9C")) {
+  if (panel %in% c("3F", "S9C")) {
     # Workflow 07 labels the knockdown rows by panel letter, and those letters are the data's, not the
-    # figure's: F = Cyp2d9, G = Cyp2c38. In the paper the Cyp2c38 scatter is Figure 4F and the Cyp2d9
+    # figure's: F = Cyp2d9, G = Cyp2c38. In the paper the Cyp2c38 scatter is Figure 3F and the Cyp2d9
     # scatter Figure S9C: that knockdown is null on its own network set -- ULM +0.72, p = 0.47 on the
     # deduplicated lipid panel -- so it earns a supplementary panel and not a main one. The map is kept
     # because everything below keys off the data letter, whatever the figure does next.
-    letter <- c("4F" = "G", "S9C" = "F")[[panel]]
+    letter <- c("3F" = "G", "S9C" = "F")[[panel]]
     data <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_lipids.csv")), panel == letter)
     stats <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_ULM.csv")), panel == letter)
     points <- transform(data, x = pearson_r, t = knockdown_t, plot_t = display_t)
@@ -690,7 +690,7 @@ msp_lipid_validation <- function(panel, io, paths) {
     # Headroom keeps S9C's score box off the points capped at 10. The Cyp2c38 scatter stops just above 10
     # (James, 30 December 2026); its box stands clear to the right of the named species.
     limits <- c(-1, 1, -10.7, if (letter == "G") 10.8 else 14.8)
-    stopifnot("A point of Figure 4F lies above its axis" = max(points$plot_t) <= limits[4L])
+    stopifnot("A point of Figure 3F lies above its axis" = max(points$plot_t) <= limits[4L])
     ticks <- list(x = c(-1, 0, 1), y = c(-10, 0, 10))
     stopifnot(nrow(points) == stats$n_matched_lipids,
       all(abs(pmax(-10, pmin(10, points$t)) - points$plot_t) < 1e-12),
@@ -701,8 +701,8 @@ msp_lipid_validation <- function(panel, io, paths) {
     placement <- if (letter == "G") data.frame(lipid = labels, label_x = c(-.60, -.50, -.50, .22, .06, .06),
       label_y = c(10.7, 9.1, 7.8, -7.6, -9.0, -10.4), hjust = c(0, 0, 0, 1, 1, 1)) else
       data.frame(lipid = labels, label_x = -.66, label_y = 11.2, hjust = 0)
-  } else if (panel %in% c("4G", "4G_male")) {
-    sex <- if (panel == "4G") "female" else "male"
+  } else if (panel %in% c("3G", "3G_male")) {
+    sex <- if (panel == "3G") "female" else "male"
     comparison <- paste0(sex, "_KO_vs_WT")
     data <- subset(io$csv(file.path(paths$vivo, "ULM_matched_lipid_edges.csv")),
       reference_universe == "full" & contrast == comparison & reference_set == sex)
@@ -714,7 +714,7 @@ msp_lipid_validation <- function(panel, io, paths) {
     gene <- "Cyp2c38"
     colour <- GONADAL_COLORS[[if (sex == "female") "Ovaries" else "Testes"]]
     limits <- c(-1, 1, -5.4, 4.8)
-    stopifnot("A point of Figure 4G lies outside the y axis its two pages share" =
+    stopifnot("A point of Figure 3G lies outside the y axis its two pages share" =
       min(points$t) >= limits[3L] && max(points$t) <= limits[4L])
     ticks <- list(x = c(-1, 0, 1), y = c(-4, 0, 4))
     # Male page: the KO run calls the SM 39:1;O2 peak SM 18:1;O2/21:0; the RT-checked crosswalk (Workflow 50)
@@ -749,7 +749,7 @@ msp_lipid_validation <- function(panel, io, paths) {
   msp_require(points, c("x", "t", "plot_t"), "lipid")
   stopifnot(nrow(stats) == 1L, all(is.finite(points$x) & abs(points$x) <= 1 & is.finite(points$t)),
     all(labels %in% points$lipid))
-  if (panel != "6F") {
+  if (panel != "5F") {
     correlation <- stats::cor(points$t, points$x)
     check <- correlation * sqrt((nrow(points) - 2) / (1 - correlation^2))
     stopifnot(abs(check - score) < 1e-8, abs(2 * stats::pt(-abs(check), nrow(points) - 2L) - nominal) < 1e-9)
@@ -757,18 +757,18 @@ msp_lipid_validation <- function(panel, io, paths) {
   points$labelled <- points$lipid %in% labels
   # The Mtmr11 display trend follows the capped points. Other display trends
   # follow the original t statistics. The displayed score always comes from upstream.
-  points$trend_t <- if (panel == "6F") points$plot_t else points$t
+  points$trend_t <- if (panel == "5F") points$plot_t else points$t
   # First-submission layout: no in-panel title, the coloured gene name opens both two-line axis titles,
   # only the end and zero ticks are labelled, and the score box is centred text.
   name <- msp_gene_markdown(gene, colour)
   box_x <- limits[2L] - .16 * diff(limits[1:2])
   # Main-figure scatters: 67 mm tall to fill the Figure 3 rows. The C22:0 ceramide panel left this
   # set on 24 December 2026, when it took the letter the Cyp2c38 scatter had held.
-  fig3 <- panel %in% c("4F", "4G", "4G_male")
-  # Black and regular on the three Figure 4 scatters (James, 30 December 2026); italic because it is a gene.
+  fig3 <- panel %in% c("3F", "3G", "3G_male")
+  # Black and regular on the three Figure 3 scatters (James, 30 December 2026); italic because it is a gene.
   if (fig3) name <- paste0("*", gene, "*")
   # The setting is written above each plot (fig4_heading); the in vivo pair is a heterozygous knockout.
-  fig4_y <- list("4F" = "*Cyp2c38* depletion effect (t-statistic)", "4G" = NULL, "4G_male" = NULL)
+  fig4_y <- list("3F" = "*Cyp2c38* depletion effect (t-statistic)", "3G" = NULL, "3G_male" = NULL)
   # Scores to two significant figures on the Figure 3 scatters and on the Cyp2d9 scatter that
   # left Figure 3 for the supplement the same day, so the two Cyp knockdowns stay readable
   # against each other wherever they are printed.
@@ -788,16 +788,16 @@ msp_lipid_validation <- function(panel, io, paths) {
   # axes came from the knockdown mice, so the axis says "FCG correlation" instead, to avoid
   # confusion with the Cyp2c38 KO in vivo data. Every x here is a Pearson r
   # computed in the FCG cohort - 43 mice pooled, 21 female or 22 male for the sex-specific
-  # references, and the 22 FCG males for 5F's pericentral reference.
+  # references, and the 22 FCG males for 4F's pericentral reference.
     ggplot2::labs(x = paste0(name, " FCG correlation<br>(Pearson coefficient)"),
       y = if (fig3) fig4_y[[panel]] else paste0(name, " ", y_axis[1L], "<br>", y_axis[2L])) + msp_theme() + msp_markdown_titles()
   # The page is 14 pt taller than the plot needs, which is the room of the heading.
-  if (fig3) p <- p + fig4_heading(c("4F" = "IN VITRO", "4G" = "IN VIVO", "4G_male" = "IN VIVO")[[panel]], colour,
-      c("4F" = NA, "4G" = "female", "4G_male" = "male")[[panel]]) +
+  if (fig3) p <- p + fig4_heading(c("3F" = "IN VITRO", "3G" = "IN VIVO", "3G_male" = "IN VIVO")[[panel]], colour,
+      c("3F" = NA, "3G" = "female", "3G_male" = "male")[[panel]]) +
     ggplot2::theme(plot.margin = ggplot2::margin(2 + 14 / 72 * 25.4, 2, 2, 2, "mm"))
   # The male scatter shares the y axis of the female one beside it and draws none of its own (James, 30 December
   # 2026), so the two keep the same limits and stand level.
-  if (panel == "4G_male") {
+  if (panel == "3G_male") {
     p <- p + ggplot2::theme(axis.title.y = ggplot2::element_blank(), axis.text.y = ggplot2::element_blank(),
       axis.ticks.y = ggplot2::element_blank(), axis.line.y = ggplot2::element_blank())
   }
@@ -813,17 +813,17 @@ msp_lipid_validation <- function(panel, io, paths) {
   # The Mtmr11 scatter (24 December 2026) was drawn 59 x 62 mm
   # (167 x 175 pt) and placed at 106.43% in FCGL_Fig5.ai, which holds it in a 177.744 x 186.259 pt
   # frame, so its 7 pt labels printed at 7.45 pt and its 8 pt axis titles at 8.51 pt - inside the
-  # 7-9 pt band, but half a point larger than 5E and 5H beside it, which link at 100%. It is now
+  # 7-9 pt band, but half a point larger than 4E and 4H beside it, which link at 100%. It is now
   # drawn 178 x 186 pt, the frame it already occupies, so a 100% link prints what the clamp
   # promises; this link must be set to 100% too, and the printed area then moves by 0.26 pt.
   # The Cyp2d9 scatter is a supplementary panel from 24 December 2026. Supplementary figures are
   # assembled by script and never placed in Illustrator, so it keeps the 59 x 67 mm page it was
   # drawn at on 18 December rather than the 1.162 x frame the Figure 3 scatters need.
   if (panel == "S9C") return(msp_panel(msp_reference_lines_under(p), tables, 59, 67))
-  # 199 pt tall since 29 December 2026, when Figure 6's three rows were set to one height; 200 pt wide since
-  # 30 December 2026, with the 22 pt that 6E gave up.
+  # 199 pt tall since 29 December 2026, when Figure 5's three rows were set to one height; 200 pt wide since
+  # 30 December 2026, with the 22 pt that 5E gave up.
   if (!fig3) return(msp_panel(msp_reference_lines_under(p), tables, msp_page_mm(200), msp_page_mm(199)))
-  # Figure 4's three scatters stand side by side in row 2 on one 156 x 218 pt page.
+  # Figure 3's three scatters stand side by side in row 2 on one 156 x 218 pt page.
   # MSP_FIG4_SCATTER_YPAD is a right-hand margin on the rotated y-axis title, which moves the title
   # against the plot without moving the panel's ink edge. msp_assert_labels_clear() below reads each
   # species name's printed rectangle off the drawn panel and stops if two of them crowd.
@@ -837,8 +837,8 @@ msp_lipid_validation <- function(panel, io, paths) {
   msp_panel(msp_reference_lines_under(p), tables, msp_page_mm(size[[1L]]), msp_page_mm(size[[2L]]))
 }
 
-# The setting of a Figure 4 scatter, written above its plot in bold in the colour of its points, after the
-# sex symbol of the in vivo pair: msp_sex_symbol() at the size of Figure 4E.
+# The setting of a Figure 3 scatter, written above its plot in bold in the colour of its points, after the
+# sex symbol of the in vivo pair: msp_sex_symbol() at the size of Figure 3E.
 fig4_heading <- function(label, colour, sex = NA, size = .72) {
   mm <- function(v) grid::unit(v * size, "mm")
   pt <- function(v) grid::unit(v, "bigpts")
@@ -854,9 +854,9 @@ fig4_heading <- function(label, colour, sex = NA, size = .72) {
 }
 
 msp_networks <- function(panel, io, paths) {
-  if (panel == "4A") return(msp_mofa_factors(io, paths))
-  if (panel == "4B") return(msp_species_network(io, paths))
-  if (panel == "4C") return(msp_cyp_subnetwork(io, paths))
+  if (panel == "3A") return(msp_mofa_factors(io, paths))
+  if (panel == "3B") return(msp_species_network(io, paths))
+  if (panel == "3C") return(msp_cyp_subnetwork(io, paths))
   if (panel == "S9A") return(msp_full_network(io, paths))
   msp_lipid_validation(panel, io, paths)
 }

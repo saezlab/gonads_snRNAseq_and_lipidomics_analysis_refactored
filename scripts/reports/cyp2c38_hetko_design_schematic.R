@@ -1,5 +1,5 @@
-# The Cyp2c38 heterozygous knockout study design, drawn from the repository. It was Figure 4I and is in
-# no figure since 30 December 2026; the design is described in the Figure 4 legend and the Methods.
+# The Cyp2c38 heterozygous knockout study design, drawn from the repository. It was Figure 3I and is in
+# no figure since 30 December 2026; the design is described in the Figure 3 legend and the Methods.
 #
 #   Rscript scripts/reports/cyp2c38_hetko_design_schematic.R                 # to results/figure_panels/_candidates/
 #   Rscript scripts/reports/cyp2c38_hetko_design_schematic.R --output=DIR    # to a scratch directory
@@ -26,7 +26,7 @@
 # artboard, so the Illustrator positions are the page's own and every coordinate below is an artboard
 # point, directly comparable with the .ai. Hard-coded coordinates are correct here, not a smell.
 #
-# TYPE SIZE, and why the panel does NOT grow. Unlike Figures 1I and 2H, nothing here is set under the
+# TYPE SIZE, and why the panel does NOT grow. Unlike Figures 1I and old 2H, nothing here is set under the
 # paper's floor: the title is 9 pt, the read-out words 8 pt and the genotype labels 7 pt, and MSP_TEXT_PT
 # is c(7, 9). The schematic is therefore drawn at the artwork's own size, the link page keeps the
 # artwork's coordinates and it is placed at 100% without resizing anything.

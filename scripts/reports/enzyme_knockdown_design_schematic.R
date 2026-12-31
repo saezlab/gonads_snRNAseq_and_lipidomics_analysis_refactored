@@ -1,11 +1,11 @@
-# Figure 3D: the CSB334 enzyme-knockdown design, drawn from the repository.
+# old Figure 3D: the CSB334 enzyme-knockdown design, drawn from the repository.
 #
-#   Rscript scripts/reports/enzyme_knockdown_design_schematic.R                 # to results/figure_panels/Figure3/
+#   Rscript scripts/reports/enzyme_knockdown_design_schematic.R                 # to results/figure_panels/orphaned_panels/
 #   Rscript scripts/reports/enzyme_knockdown_design_schematic.R --output=DIR    # to a scratch directory
 #
 # WHAT IT SAYS. One preparation of primary hepatocytes, one perturbation, two read-outs: siRNA
 # transfection against five lipid enzymes and a negative control, read out 48 h later by lipidomics and
-# by RNA-seq on the same wells (README.md of the CSB334 delivery, and the Figure 3D legend).
+# by RNA-seq on the same wells (README.md of the CSB334 delivery, and the old Figure 3D legend).
 #
 # THE NAMES. The arms are not printed; the legend and the panels beside it name the enzymes. That the
 # Elovl1 siRNA leaves Elovl1 at a quarter of control is recomputed from elovl_arm_depletion.csv on
@@ -20,7 +20,7 @@
 #   758 lipids                      feature_ledger.csv, fate == "kept", which has to equal the number
 #                                   of distinct lipids per arm in Table S15
 #
-# GEOMETRY. The panel is the sibling of Figure 4H, the lipid treatment (James, 30 December 2026: "make D
+# GEOMETRY. The panel is the sibling of Figure 3H, the lipid treatment (James, 30 December 2026: "make D
 # format-wise more like 4H"). Both are fig3d_flow_panel() of
 # scripts/reports/hepatocyte_perturbation_design_schematic.R - one page, one type size, one set of
 # pictograms and arrows - and differ only in the treatment line and the icons beside the cells.
@@ -139,13 +139,13 @@ ekds_panel <- function(numbers) {
 ekds_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
     stop("Usage: enzyme_knockdown_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
-  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure3"
+  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/orphaned_panels"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   numbers <- ekds_numbers()
   panel <- ekds_panel(numbers)
-  manuscript_panel_graphics(panel$plot, file.path(output, "Figure3D"), panel$width, panel$height,
+  manuscript_panel_graphics(panel$plot, file.path(output, "old_Figure3D"), panel$width, panel$height,
     panel$bg)
-  message(sprintf("Figure3D  %.2f x %.2f mm (%g x %g pt); %d arms, %d wells, %d libraries, %d lipids",
+  message(sprintf("old_Figure3D  %.2f x %.2f mm (%g x %g pt); %d arms, %d wells, %d libraries, %d lipids",
     panel$width, panel$height, FIG3D_FLOW_PAGE[3L], FIG3D_FLOW_PAGE[4L], numbers$arms, numbers$total_wells,
     numbers$rna_libraries, numbers$lipids))
   print(numbers)

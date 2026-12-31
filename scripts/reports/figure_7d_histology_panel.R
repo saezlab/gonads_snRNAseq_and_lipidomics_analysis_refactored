@@ -1,8 +1,8 @@
-# Figures 7D and S18C: representative livers per sex and diet, laid out from the tracked tiles.
+# Figures 6D and S18C: representative livers per sex and diet, laid out from the tracked tiles.
 #
 #   Rscript scripts/reports/figure_7d_histology_panel.R --output=DIR
 #
-# 7D: H&E, females over males, standard beside Western diet. S18C: the whole-liver photographs over the Sirius Red
+# 6D: H&E, females over males, standard beside Western diet. S18C: the whole-liver photographs over the Sirius Red
 # fields of the same four groups.
 #
 # The images are photographs and stained sections, so nothing here redraws them: the script places the twelve tiles
@@ -10,7 +10,7 @@
 # (data/cohorts/cf453/histology/cf453_histology_panel.png), each checked against its SHA-256 in crops.csv before it is
 # drawn. The 100 um scale bars are the ones burned into the H&E and Sirius Red tiles; the livers lie on paper ruled in
 # 5 mm squares, which is their scale. The photographs are turned by 180 degrees. The tiles are 621-625 pixels wide,
-# about 830 per inch in 7D and 580 in S18C.
+# about 830 per inch in 6D and 580 in S18C.
 
 setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",
   grep("^--file=", commandArgs(FALSE), value = TRUE)[1L]))))))
@@ -91,10 +91,10 @@ histology_run <- function(args = commandArgs(TRUE)) {
   output <- sub("^--output=", "", args)
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   tiles <- histology_tiles()
-  panels <- list(Figure7D = histology_7d(tiles), FigureS18C = histology_s18c(tiles))
+  panels <- list(Figure6D = histology_7d(tiles), FigureS18C = histology_s18c(tiles))
   for (name in names(panels)) manuscript_panel_graphics(panels[[name]]$plot, file.path(output, name),
     panels[[name]]$width, panels[[name]]$height, panels[[name]]$bg)
-  message("Wrote Figure 7D and Figure S18C to ", output)
+  message("Wrote Figure 6D and Figure S18C to ", output)
   invisible(panels)
 }
 

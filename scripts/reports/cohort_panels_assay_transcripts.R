@@ -15,21 +15,21 @@ assay_april_counts <- function(path) {
   list(counts = counts, condition = condition)
 }
 
-# Figure 6E's page width, in points. It was 85 pt until 28 December 2026, when the lobule cartoon was dropped
-# from Figure 6D and the 24 pt it freed in that row went to this panel, which James asked to be bigger. The
-# width is carried here rather than changed in assay_scaled_box()'s default because Figure 4D and the Cyp2d9
+# Figure 5E's page width, in points. It was 85 pt until 28 December 2026, when the lobule cartoon was dropped
+# from Figure 5D and the 24 pt it freed in that row went to this panel, which James asked to be bigger. The
+# width is carried here rather than changed in assay_scaled_box()'s default because Figure 3D and the Cyp2d9
 # efficiency panel are drawn by the same function and keep the 30 mm the three of them shared.
-# 87 pt since 30 December 2026 (James: "make E 20% smaller overall"); the 22 pt it frees went to 6F.
+# 87 pt since 30 December 2026 (James: "make E 20% smaller overall"); the 22 pt it frees went to 5F.
 ASSAY_FIG6E_WIDTH_PT <- 87
-# Figure 6E's page height, in points, carried here for the same reason the width is. It was 119 pt (42 mm) until
-# 28 December 2026, when James asked for the panel to be "a bit taller". Figure 6's middle row ends on F's ink at
+# Figure 5E's page height, in points, carried here for the same reason the width is. It was 119 pt (42 mm) until
+# 28 December 2026, when James asked for the panel to be "a bit taller". Figure 5's middle row ends on F's ink at
 # 416.21 pt and E's page ran to 375.99, so E can grow 40.2 pt before it reaches that edge; at 155 pt it ends at
 # 411.99, which leaves the row's bottom edge and the G/H/I row below it exactly where they were. The panel grows
 # DOWNWARD, so its letter stays on the row's common baseline.
-# 202 pt from 29 December 2026, when Figure 6's three rows were set to one height. 183 pt since 30 December 2026
+# 202 pt from 29 December 2026, when Figure 5's three rows were set to one height. 183 pt since 30 December 2026
 # (James: "make 6E shorter and with x axis aligned with that of F"): the panel keeps the row's top and its x axis,
-# 18.01 pt above its foot, stands level with the x axis of 6F. 146 pt since later that day, 20% smaller each way:
-# the type keeps its size, the plot area shrinks, and the x axis stays level with that of 6F.
+# 18.01 pt above its foot, stands level with the x axis of 5F. 146 pt since later that day, 20% smaller each way:
+# the type keeps its size, the plot area shrinks, and the x axis stays level with that of 5F.
 ASSAY_FIG6E_HEIGHT_PT <- 146
 
 assay_april_efficiency <- function(input, genes, width_mm = NULL, height_mm = NULL) {
@@ -53,7 +53,7 @@ assay_april_efficiency <- function(input, genes, width_mm = NULL, height_mm = NU
     if (!is.null(height_mm)) height_mm else 42, italic = TRUE, fold_gene = single)
 }
 
-# Figure 6E: the Mtmr11 transcript, its two groups named by their siRNA.
+# Figure 5E: the Mtmr11 transcript, its two groups named by their siRNA.
 assay_mtmr11_efficiency <- function(input) {
   panel <- assay_april_efficiency(input, "Mtmr11", width_mm = msp_page_mm(ASSAY_FIG6E_WIDTH_PT),
     height_mm = msp_page_mm(ASSAY_FIG6E_HEIGHT_PT))
@@ -112,8 +112,8 @@ assay_april_markers <- function(input, zone_markers = NULL) {
   msp_panel(plot, list(points = points, dot_values = summary), 76, max(90, 23 + 2.8 * length(genes)))
 }
 
-# Figure 3E: how deep each enzyme knockdown actually went, in the format
-# of Figure 6E (rotated; see below). CSB334 has one well per siRNA in each of four replicate sets; the points are
+# Figure 2H: how deep each enzyme knockdown actually went, in the format
+# of Figure 5E (rotated; see below). CSB334 has one well per siRNA in each of four replicate sets; the points are
 # library-size CPM scaled by each gene's maximum well, and the test is the same two-sided
 # Wilcoxon. 
 # Colour: red is the female-biased enzyme and blue the male-biased one, which is what red
@@ -145,7 +145,7 @@ assay_csb334_dosage <- function(input, genes = c(Cers6 = "Cers6", Elovl1 = "Elov
   ## expression along the bottom, so this panel reads sideways: Ctrl and KD are rows, expression runs along
   ## the bottom, and the two genes are stacked rather than side by side. Drawn here rather
   ## than through assay_scaled_box() because that helper draws every other dosage panel in the
-  ## paper (3D, prespecified_knockdown_efficiency, S10C, S10A, S11B, 5E) and none of those turns.
+  ## paper (old 3D, prespecified_knockdown_efficiency, S10C, S10A, S11B, 4E) and none of those turns.
   colours <- colours[names(genes)]
   p_label <- ifelse(tests$p_value < .001, msp_p_plotmath(tests$p_value),
     sprintf('italic(p) == "%s"', sub("^p = ", "", tests$label)))
@@ -307,7 +307,7 @@ assay_csb_knockdown_panel <- function(fit, efficiency) {
       ggplot2::geom_text(data = stats, ggplot2::aes(y = max(points$fraction) + .12, label = label),
         family = manuscript_panel_font, size = 6.2 / ggplot2::.pt, vjust = 0) +
       ggplot2::facet_grid(cols = ggplot2::vars(gene), scales = "free_x", space = "free_x") +
-      # The groups are named by their siRNA, as in Figure 4D; the facet titles are the transcripts measured.
+      # The groups are named by their siRNA, as in Figure 3D; the facet titles are the transcripts measured.
       ggplot2::scale_x_discrete(labels = function(x) paste0("si", ifelse(x == "Neg2", "Ctrl", x))) +
       ggplot2::labs(x = "siRNA", subtitle = "Labels show log2FC and BH FDR\nversus siCtrl")
   }
@@ -354,7 +354,7 @@ assay_lipid_treatment_panel <- function(fit) {
     ggplot2::geom_point(ggplot2::aes(colour = direction), size = .5, alpha = .7) +
     msp_labels(labels, ggplot2::aes(label = gene_name), size = 6.6, italic = TRUE) +
     ggplot2::scale_colour_manual(values = c(colours, Other = "grey77"), guide = "none") +
-    # Plain text with a true minus, as msp_volcano() and Figure 7E set it: a plotmath subscript prints at
+    # Plain text with a true minus, as msp_volcano() and Figure 6E set it: a plotmath subscript prints at
     # 0.7 em (the "2" and "10" of an 8 pt title at 5.6 pt, under the 7 pt floor) and Illustrator opens the
     # whole expression as loose pieces. The first submission wrote this axis "-log10(p)" in figure_s1.R.
     ggplot2::labs(x = "log2FC, C22:0 ceramide vs vehicle", y = "\u2212log10(p)") +
@@ -383,7 +383,7 @@ assay_lipid_treatment_panel <- function(fit) {
   list(panel = panel, table = fit$table)
 }
 
-# The Cyp2c family in the lipid-treated hepatocytes (Figure S11C, 28 December 2026).
+# The Cyp2c family in the lipid-treated hepatocytes (Figure S11C December 2026).
 #
 # James, of the Cyp2c38 paragraph: "was Cyp2c38 one of the genes affected by C22 treatment? there
 # should be a Supp panel addressing this, especially because of the loaded opening sentence of this

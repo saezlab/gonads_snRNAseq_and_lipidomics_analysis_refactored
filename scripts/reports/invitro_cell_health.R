@@ -322,7 +322,7 @@ experiment_labels <- c(
   "2025-03-19" = "Mar I", "2025-03-25" = "Mar II", "2025-04-23" = "Apr",
   "CSB334" = "CSB334", "CSB335" = "CSB335", "CSB336" = "CSB336")
 
-## Row labels. The siRNA arms are named by their siRNA, as in Figure 4D; the CSB335 arms
+## Row labels. The siRNA arms are named by their siRNA, as in Figure 3D; the CSB335 arms
 ## are the applied lipid.
 arm_labels <- c(
   luc = "siLuc", cyp2b9 = "siCyp2b9", cyp2b13 = "siCyp2b13", cyp2c38 = "siCyp2c38",

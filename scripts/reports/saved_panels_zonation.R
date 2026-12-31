@@ -12,7 +12,7 @@ msp_selected_threshold <- function(metrics, threshold = 4.4) {
 }
 
 msp_zone_scatter <- function(panel, io, paths) {
-  if (panel == "5B") {
+  if (panel == "4B") {
     contrasts <- msp_zonation_contrasts(io, paths)
     x <- subset(contrasts, contrast == "portal_vs_Central")
     y <- subset(contrasts, contrast == "testes_vs_ova")
@@ -67,9 +67,9 @@ msp_zone_scatter <- function(panel, io, paths) {
   d$labelled <- d$gene %in% genes
   bg <- subset(d, category == "Other")
   foreground <- subset(d, category != "Other")
-  # Fixed label positions in the order of genes, as laid out in the first submission: 5A clear of both bands,
-  # 4C clear of the points, with two labels above the capped genes at the top.
-  placement <- if (panel == "6A") data.frame(gene = genes,
+  # Fixed label positions in the order of genes, as laid out in the first submission: 4A clear of both bands,
+  # 3C clear of the points, with two labels above the capped genes at the top.
+  placement <- if (panel == "5A") data.frame(gene = genes,
     # The three gonadal female pericentral labels (Cyp2b13, Sult3a1, Rnf170) share one left edge to the right
     # of their points, connectors drawn from that edge, so that the connectors line up.
     label_x = c(-12.6, -12.6, -12.6, 15.4, 12.4, 15.4, -2.2, 2, -2.2, 2.2, -2.2, -2.2, -10.2),
@@ -83,28 +83,28 @@ msp_zone_scatter <- function(panel, io, paths) {
       lead_x = c(NA, NA, NA, 19.3, NA, NA, NA, -20, -16.7, 18.7, NA, 20), lead_y = c(NA, NA, NA, 21.5, NA, NA, NA, -19.3, -17.5, -17, NA, -19))
   bounds <- c(-1, 1) * (low + .8)
   plot <- ggplot2::ggplot(d, ggplot2::aes(plot_x, plot_y)) +
-    ggplot2::geom_point(data = bg, colour = "#CECECE", size = if (panel == "6A") .7 else .51, stroke = 0) + annotations +
-    ggplot2::geom_point(data = foreground, ggplot2::aes(colour = category), size = if (panel == "6A") 1.05 else .65, stroke = 0) +
+    ggplot2::geom_point(data = bg, colour = "#CECECE", size = if (panel == "5A") .7 else .51, stroke = 0) + annotations +
+    ggplot2::geom_point(data = foreground, ggplot2::aes(colour = category), size = if (panel == "5A") 1.05 else .65, stroke = 0) +
     msp_placed_labels(d, placement, "gene", "plot_x", "plot_y", c(msp_zonal_colours, Other = "grey60"), gap = .25, size = 7, face = "italic",
-      line = if (panel == "5B") msp_linewidth(.2) else .2) +
+      line = if (panel == "4B") msp_linewidth(.2) else .2) +
     ggplot2::scale_colour_manual(values = c(msp_zonal_colours, Other = "#666666"), guide = "none") +
     ggplot2::scale_x_continuous(breaks = c(-1, -.5, 0, .5, 1) * low, labels = msp_sparse_labels(c(-low, 0, low))) +
     ggplot2::scale_y_continuous(breaks = c(-1, -.5, 0, .5, 1) * low, labels = msp_sparse_labels(c(-low, 0, low))) +
-    ggplot2::coord_fixed(xlim = bounds, ylim = if (panel == "5B") c(-21.8, 22.9) else bounds, expand = FALSE) +
+    ggplot2::coord_fixed(xlim = bounds, ylim = if (panel == "4B") c(-21.8, 22.9) else bounds, expand = FALSE) +
     ggplot2::labs(x = axis_names[[1L]], y = axis_names[[2L]]) + msp_theme() +
-    # 5A only, where the y-axis title sat too far out and has to match the x axis: the y-axis
+    # 4A only, where the y-axis title sat too far out and has to match the x axis: the y-axis
     # title sat ~0.25 mm further from its tick labels than the x-axis title does, because the
     # rotated glyph box clears the widest label. Trim the right margin so the two gaps match.
-    (if (panel == "6A") msp_markdown_titles() + ggplot2::theme(axis.title.y = ggtext::element_markdown(
+    (if (panel == "5A") msp_markdown_titles() + ggplot2::theme(axis.title.y = ggtext::element_markdown(
       angle = 90, margin = ggplot2::margin(r = 1.3))) else NULL)
   tables <- c(list(points = d), output_tables)
-  if (panel == "5B") {
-    # No lobule of its own: the one of Figure 5A stands beside it, its gap level with zero on this y axis. The page is
-    # that of Figure 5C, so the two plots have one size and one level.
+  if (panel == "4B") {
+    # No lobule of its own: the one of Figure 4A stands beside it, its gap level with zero on this y axis. The page is
+    # that of Figure 4C, so the two plots have one size and one level.
     return(msp_panel(msp_page(194, 206, list(msp_page_text("", 0, 0)), plot, c(0, 0, 194, 206)), tables,
       msp_page_mm(194), msp_page_mm(206), "transparent"))
   }
-  # 5A: the slice of the male lobule along the y axis and of the female one under the x axis, each pointing from
+  # 4A: the slice of the male lobule along the y axis and of the female one under the x axis, each pointing from
   # pericentral to periportal as its axis does. The plot itself keeps the 175 x 192 pt it had as a page of its own.
   wedges <- list(
     msp_lobule_wedge(16.7, 113.45, 61.8, 14.93, msp_wedge_colours("Testes"), boundary = c(.512, .336), short = .883,
@@ -115,11 +115,11 @@ msp_zone_scatter <- function(panel, io, paths) {
 }
 
 # How many genes were selected in each context, and what was done with them: correlation with the lipids, which gives
-# the associations in 6C. Laid out in points of its own page (171 x 154, y down from the top).
-# The page is transparent and reaches 43.4 pt over the left margin of 6C, so that the last four arrows can end at its
-# bars. 6B therefore has to be DRAWN AFTER 6C: 6C's page is opaque, and panels are merged in the order of the rows of
-# results/figure_panels/main_figure_layout.csv, so the Fig6B row follows the Fig6C row there. The assembly report
-# lists the two crop boxes as overlapping, which is what this overlap is: no ink of 6C is covered.
+# the associations in 5C. Laid out in points of its own page (171 x 154, y down from the top).
+# The page is transparent and reaches 43.4 pt over the left margin of 5C, so that the last four arrows can end at its
+# bars. 5B therefore has to be DRAWN AFTER 5C: 5C's page is opaque, and panels are merged in the order of the rows of
+# results/figure_panels/main_figure_layout.csv, so the Fig5B row follows the Fig5C row there. The assembly report
+# lists the two crop boxes as overlapping, which is what this overlap is: no ink of 5C is covered.
 msp_zone_counts <- function(io, paths) {
   counts <- subset(io$csv(file.path(paths$zone, "panel_source_data/Fig5B_selected_gene_counts.csv")), version == "revised_reoptimized")
   genes <- io$csv(file.path(paths$zone, "sex_specific_zonation_genes_summary.csv"))
@@ -128,7 +128,7 @@ msp_zone_counts <- function(io, paths) {
     all(counts$n_genes == table(genes$category)[cats[counts$context]]))
   counts$context <- factor(counts$context, levels = names(cats))
   # Axis from 0 to 100 genes; bars in the order of names(cats) from the top. The bars carry no row labels: their
-  # colours are those of 6A, whose wedges name the zones.
+  # colours are those of 5A, whose wedges name the zones.
   zero <- 5
   gene <- .59085
   axis <- 137.7
@@ -136,35 +136,35 @@ msp_zone_counts <- function(io, paths) {
     y = 32.87 + 29.11 * (as.integer(counts$context) - 1))
   stopifnot(max(bars$n_genes) <= 100)
   icon <- c(left = 97.2, width = 17.94, height = 16.73)
-  # The last arrows end at the segments of the first class (TG) in 6C that hold each context's lipids: periportal and
+  # The last arrows end at the segments of the first class (TG) in 5C that hold each context's lipids: periportal and
   # pericentral female above, pericentral and periportal male below. They are asserted below to stay inside the
-  # overlap the Fig6B row of main_figure_layout.csv gives this page over 6C.
+  # overlap the Fig5B row of main_figure_layout.csv gives this page over 5C.
   link <- data.frame(context = names(cats), bend = c(130.98, NA, 130.98, 123.76), y = c(44.3, 61.9, 120.9, 130.4))
   link <- link[match(bars$context, link$context), ]
-  stopifnot("A Figure 6B arrow has lost its context" =
+  stopifnot("A Figure 5B arrow has lost its context" =
     identical(as.character(link$context), as.character(bars$context)))
-  # Where the arrows stop, in this page's own points. The tips have to land beyond 6C's left edge, which is where
-  # 6C's bars are, and inside this page; both edges are read from the figure's own layout, so a future move of
+  # Where the arrows stop, in this page's own points. The tips have to land beyond 5C's left edge, which is where
+  # 5C's bars are, and inside this page; both edges are read from the figure's own layout, so a future move of
   # either panel fails here instead of printing four arrows into white space or off the page.
   tip <- 170
   layout <- utils::read.csv("results/figure_panels/main_figure_layout.csv", stringsAsFactors = FALSE)
   slot <- function(reference) layout[layout$reference == reference, ]
-  b <- slot("Fig6B"); cc <- slot("Fig6C")
-  stopifnot("Figure 6B and 6C are no longer a single row of the layout" = nrow(b) == 1L && nrow(cc) == 1L,
-    "Figure 6B is no longer drawn after 6C, so 6C's page would cover its arrows" =
-      which(layout$reference == "Fig6B") > which(layout$reference == "Fig6C"),
-    "A Figure 6B arrow stops short of 6C" = tip > cc$left_pt - b$left_pt,
-    "A Figure 6B arrow runs off its own page" = tip <= b$width_pt,
+  b <- slot("Fig5B"); cc <- slot("Fig5C")
+  stopifnot("Figure 5B and 5C are no longer a single row of the layout" = nrow(b) == 1L && nrow(cc) == 1L,
+    "Figure 5B is no longer drawn after 5C, so 5C's page would cover its arrows" =
+      which(layout$reference == "Fig5B") > which(layout$reference == "Fig5C"),
+    "A Figure 5B arrow stops short of 5C" = tip > cc$left_pt - b$left_pt,
+    "A Figure 5B arrow runs off its own page" = tip <= b$width_pt,
     # ONE WEIGHT AND ONE HEAD FOR ALL EIGHT, held here as well as in tests/test_panel_arrow_weight.R.
     # James asked on 27 December 2026 for these arrows to be harmonised, on the reading that their
     # shafts were of different thicknesses. Measured at 600 dpi they are not: every shaft is 0.36 to
     # 0.48 pt, which is ONE nominal 0.4 pt line falling on different pixel phases, and the eight heads
     # are identical to within one pixel. They are identical because all eight take msp_page_arrow()'s
     # defaults - no call below passes a width or a head - and that is what is asserted.
-    "The eight arrows left of Figure 6C no longer share one shaft and one head" =
+    "The eight arrows left of Figure 5C no longer share one shaft and one head" =
       identical(unname(unlist(formals(msp_page_arrow)[c("line", "head", "half")])), c(.4, 2.76, 1.6)),
-    # All four tips land on one vertical, so the heads line up against 6C's bars rather than stepping.
-    "The four arrows into Figure 6C no longer tip on one vertical" = length(tip) == 1L)
+    # All four tips land on one vertical, so the heads line up against 5C's bars rather than stepping.
+    "The four arrows into Figure 5C no longer tip on one vertical" = length(tip) == 1L)
   # THE ONE THING THAT DOES DIFFER, AND WHY IT STAYS. The lowest arrow bends at x = 123.76 and the two
   # above it at 130.98, so its last horizontal run is 7.22 pt longer. That stagger is structural, not
   # an oversight: put the lowest bend at 130.98 too and the pericentral-male vertical (y 91.09 to
@@ -172,7 +172,7 @@ msp_zone_counts <- function(io, paths) {
   # feeding two tips, so a reader could not tell which bar reaches which class. Asserted, so that
   # "harmonising" the bends later fails here with the reason rather than quietly merging two arrows.
   bent <- which(!is.na(link$bend))
-  stopifnot("Two arrows of Figure 6B share a vertical, so one cannot be told from the other" =
+  stopifnot("Two arrows of Figure 5B share a vertical, so one cannot be told from the other" =
     length(bent) < 2L || all(utils::combn(bent, 2L, function(pair) {
       i <- pair[1L]; j <- pair[2L]
       if (abs(link$bend[i] - link$bend[j]) >= 2) return(TRUE)   # staggered: nothing can merge
@@ -267,13 +267,13 @@ msp_zone_classes <- function(io, paths) {
   msp_panel(plot, list(proportions = p, species = d), 92, 72)
 }
 
-# Figure 6D's page and the region the four networks are drawn into, in points. The page was 276 pt wide while a
+# Figure 5D's page and the region the four networks are drawn into, in points. The page was 276 pt wide while a
 # lobule cartoon stood in its first 26 pt; with the cartoon dropped the networks move to the page's own left
 # margin and the page loses exactly those 26 pt. Nothing is scaled: the region keeps its 247.58 x 150.45 pt and
 # only its left edge moves, so every box, leader and name keeps the size it had.
 # The 2 pt left margin is the one the cartoon used to leave: with the region hard against x = 0 the key's first
 # rule lands on the page edge itself, which is the one place a renderer can clip.
-# 39 pt taller since 29 December 2026, when Figure 6's three rows were set to one height. The unit of the
+# 39 pt taller since 29 December 2026, when Figure 5's three rows were set to one height. The unit of the
 # drawing is unchanged (2.691 pt), so boxes, names and lines keep their size and only the white space grows.
 MSP_6D_PAGE <- c(width = 252, height = 191)
 MSP_6D_REGION <- c(2, 0, 247.58, 189.45)
@@ -281,7 +281,7 @@ MSP_6D_UNITS <- c(width = 92, height = 55.9 + 39 * 92 / 247.58)
 
 msp_zonal_boxes <- function(io, paths) {
   genes <- data.frame(gene = c("Fmo3", "Mtmr11", "Sult3a1", "Kitl"), context = c("OPP", "TPP", "OPC", "TPC"),
-    # Units of .95 mm (2.691 pt): the 92 x 55.9 mm layout at the 95.2% it had been placed at in Figure 5.
+    # Units of .95 mm (2.691 pt): the 92 x 55.9 mm layout at the 95.2% it had been placed at in Figure 4.
     x = c(22.6, 69.4, 22.6, 69.4), y = MSP_6D_UNITS[["height"]] - c(3.3, 3.3, 38.9, 38.9))
   genes$fill <- unname(ZONATION_GONAD_COLORS[genes$context])
   genes$text <- "white"
@@ -330,16 +330,16 @@ msp_zonal_boxes <- function(io, paths) {
   # THE LOBULE CARTOON IS GONE, 28 December 2026. Until today a female slice of the lobule stood above a male
   # one at the left of this page, meeting at the central vein, and carried the four PC / PP zone names that
   # keyed the four network colours. James asked for it to be dropped and the rest of the panel moved left, and
-  # for no replacement zone labels: "they are in A just above and that should be obvious enough". Figure 6A
+  # for no replacement zone labels: "they are in A just above and that should be obvious enough". Figure 5A
   # stands directly over this panel on the same four sex-and-zone colours and names both zones on its own axes,
   # so the key is read there. The drawing occupied the first 26 pt of the page; the networks now start where it
-  # did and the page is 26 pt narrower, which is the width Figure 6E grows into.
-  stopifnot("Figure 6D's region no longer keeps one unit in both directions" =
+  # did and the page is 26 pt narrower, which is the width Figure 5E grows into.
+  stopifnot("Figure 5D's region no longer keeps one unit in both directions" =
       abs(MSP_6D_REGION[3L] / MSP_6D_UNITS[["width"]] - MSP_6D_REGION[4L] / MSP_6D_UNITS[["height"]]) < .01,
-    "A box of Figure 6D reaches the key or the network below it" =
+    "A box of Figure 5D reaches the key or the network below it" =
       min(nodes$box_y) - 3.1 > 1.6 + 1.3 && min(nodes$box_y[nodes$gene_y == max(nodes$gene_y)]) - 3.1 > min(nodes$gene_y) + 2.7,
-    "The networks of Figure 6D no longer start at the page's own left margin" = MSP_6D_REGION[1L] <= 2,
-    "Figure 6D's region no longer fits its page" =
+    "The networks of Figure 5D no longer start at the page's own left margin" = MSP_6D_REGION[1L] <= 2,
+    "Figure 5D's region no longer fits its page" =
       MSP_6D_REGION[1L] + MSP_6D_REGION[3L] <= MSP_6D_PAGE[["width"]] &&
       MSP_6D_REGION[2L] + MSP_6D_REGION[4L] <= MSP_6D_PAGE[["height"]])
   msp_panel(msp_page(MSP_6D_PAGE[["width"]], MSP_6D_PAGE[["height"]], list(), plot, MSP_6D_REGION),
@@ -413,7 +413,7 @@ msp_zone_threshold <- function(io, paths) {
 
 msp_zonation <- function(panel, io, paths) {
   switch(panel,
-    `5B` = msp_zone_scatter(panel, io, paths), `6A` = msp_zone_scatter(panel, io, paths),
-    `6B` = msp_zone_counts(io, paths), `6C` = msp_zone_classes(io, paths), `6D` = msp_zonal_boxes(io, paths),
+    `4B` = msp_zone_scatter(panel, io, paths), `5A` = msp_zone_scatter(panel, io, paths),
+    `5B` = msp_zone_counts(io, paths), `5C` = msp_zone_classes(io, paths), `5D` = msp_zonal_boxes(io, paths),
     S14C = msp_zonal_heatmap(panel, io, paths), S14F = msp_zonal_heatmap(panel, io, paths), S17B = msp_zone_threshold(io, paths))
 }

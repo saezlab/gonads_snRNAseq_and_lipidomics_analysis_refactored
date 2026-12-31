@@ -1,12 +1,12 @@
-# Figures 1A and 2A: the Four Core Genotypes design, drawn from the repository.
+# Figures 1A and old 2A: the Four Core Genotypes design, drawn from the repository.
 #
 #   Rscript scripts/reports/figures_1a_2a_fcg_design_schematic.R                 # to results/figure_panels/
 #   Rscript scripts/reports/figures_1a_2a_fcg_design_schematic.R --output=DIR    # to a scratch directory
 #
-# 1A and 2A are the same drawing: the 2 x 2 Four Core Genotypes grid, a liver in each cell, and an arm
+# 1A and old 2A are the same drawing: the 2 x 2 Four Core Genotypes grid, a liver in each cell, and an arm
 # to each of the two assays. Figure 1A is about the bulk lipidome, so its lipidomics arm is black and
-# its sci-RNA-seq arm is the artwork's 33% grey; Figure 2A is about the nuclei, and the two swap.
-# Figure 1A also carries the title "Four Core Genotypes", which Figure 2A does not. Everything else is
+# its sci-RNA-seq arm is the artwork's 33% grey; old Figure 2A is about the nuclei, and the two swap.
+# Figure 1A also carries the title "Four Core Genotypes", which old Figure 2A does not. Everything else is
 # one layout, written once here, so the two panels cannot drift apart - which they already had: in
 # FCGL_Fig1.ai and FCGL_Fig2.ai the livers sit 0.6 pt differently inside their boxes, the instrument is
 # 2.8 pt higher in Figure 2 than in Figure 1, and the two "Chr3" column heads of each grid are on
@@ -35,13 +35,13 @@
 # lived only in a Workflow 00b run. The panel now draws the real embedding, so the coordinates of
 # the 43 FCG mice were cut out of that run into
 # data/cohorts/fcg/umap_coordinates.csv.gz - cell, mouse, cell type and the two UMAP axes, the columns
-# Figure S3F plots - and the thumbnail is now that scatter, drawn exactly as Figure 7A draws the
+# Figure S3F plots - and the thumbnail is now that scatter, drawn exactly as Figure 6A draws the
 # chronic Western diet embedding: rendered to a raster here from the tracked coordinates rather than
 # read from a stored image, so the panel stays reproducible from data this repository keeps.
 #
-# Colour is CELLTYPE_COLORS, the five cell-type colours Figure S3F labels, not Figure 7A's one class
-# black and the rest grey. Figure 7A is grey because the rest of Figure 6 uses hepatocytes only;
-# Figures 2B and 2C use all five cell types, and at the 40 pt the artwork gives the thumbnail the five
+# Colour is CELLTYPE_COLORS, the five cell-type colours Figure S3F labels, not Figure 6A's one class
+# black and the rest grey. Figure 6A is grey because the rest of Figure 6 uses hepatocytes only;
+# old Figures 2B and 2C use all five cell types, and at the 40 pt the artwork gives the thumbnail the five
 # clusters are far enough apart that colour alone separates them, with no room for a 7 pt label. In
 # Figure 1A, where sci-RNA-seq is the arm that is not the subject, the same colours are paled towards
 # white by sdi_pale(), as the discs were.
@@ -64,7 +64,7 @@
 # equilateral head, kept at the artwork's 3.988 pt because it is a designed head, not a flow head. Hard-coded coordinates are correct
 # here, not a smell.
 #
-# TYPE SIZE. Unlike Figures 1I and 2H, which are set in 6 pt and have to be drawn at 7/6, these two
+# TYPE SIZE. Unlike Figures 1I and old 2H, which are set in 6 pt and have to be drawn at 7/6, these two
 # panels are already inside the paper's range: 8 pt for every label and 9 pt bold for Figure 1A's
 # title, measured glyph by glyph against the Arial metrics (ArialMT "Chr3" is 17.336 pt wide in the
 # artwork and 17.340 pt here). They are therefore drawn at the artwork's own size and the link goes
@@ -72,7 +72,7 @@
 # column and row heads, which the artwork sets as a 5.302 pt superscript; see FCG_SUPER_PT.
 #
 # THE PAGE IS TRANSPARENT. Figure 1A has the two leader lines to Figure 1B starting 0.37 pt below the
-# bottom box, and Figure 2A has the connector to Figure 2B starting 0.7 pt right of the drawing, both
+# bottom box, and old Figure 2A has the connector to old Figure 2B starting 0.7 pt right of the drawing, both
 # of which a white page would cover. Those lines run between panels and stay in Illustrator, so the
 # page behind these two panels is transparent and the old artwork underneath has to be deleted rather
 # than covered. Panel letters stay in Illustrator too.
@@ -92,7 +92,7 @@ FCG_TITLE_PT <- 9               # "Four Core Genotypes", bold, Figure 1A only
 # unless the size is mapped rather than set, which is the escape it documents ("mapped sizes are left
 # to the producer"); fcg_text() maps it, so the superscript reaches the page at the size set here.
 # This is the only type in the three design schematics outside the 7-9 pt range, and it is a
-# superscript taken over from the artwork, like the 5 pt "CV" of Figure 5A.
+# superscript taken over from the artwork, like the 5 pt "CV" of Figure 4A.
 FCG_SUPER_PT <- 5.302
 FCG_SUPER_RISE <- 2.664         # how far the superscript's baseline sits above the line's
 FCG_RULE_PT <- .5               # box rules, measured in both files
@@ -139,8 +139,8 @@ FCG_THUMBNAIL_HEIGHT <- 39.96             # the thumbnail's box; the discs are f
 FCG_PAGES <- list(
   Figure1A = list(page = c(29.414, 9.084, 188, 130), origin = c(55.238, 53.637),
     title = TRUE, black = "lipidomics", figure = "Figure1", shaft = FCG_ARROW_PT),
-  Figure2A = list(page = c(27.977, 26.638, 188, 114), origin = c(53.801, 55.141),
-    title = FALSE, black = "sci_rna_seq", figure = "Figure2", shaft = FCG_ARROW_PT))
+  old_Figure2A = list(page = c(27.977, 26.638, 188, 114), origin = c(53.801, 55.141),
+    title = FALSE, black = "sci_rna_seq", figure = "orphaned_panels", shaft = FCG_ARROW_PT))
 
 ## ---- the design, and what must still be true of it --------------------------
 
@@ -165,7 +165,7 @@ fcg_design <- function(overview = "data/Suppl_Table_1_OverviewData.xlsx",
   design$lipid_mice <- as.integer(table(lipid$group)[design$group])
   design$sci_mice <- as.integer(table(mice$group)[design$group])
   stopifnot(
-    "Figures 1A and 2A are drawn for the four Four Core Genotypes groups" =
+    "Figures 1A and old 2A are drawn for the four Four Core Genotypes groups" =
       identical(sort(design$group), c("XXO", "XXT", "XYO", "XYT")),
     "The lipidomics and sci-RNA-seq rosters describe the same four groups" =
       identical(design[c("group", "gonadal_type", "allosome_type")][order(design$group), ],
@@ -243,7 +243,7 @@ fcg_rect <- function(left, top, width, height) data.frame(
   x = left + c(0, width, width, 0), y = top + c(0, 0, height, height))
 
 # The embedding, rendered off-screen to a raster, cropped to the cloud's own extent. A vector layer of
-# 419,906 points cannot be opened in Illustrator, which is why Figure 7A rasterises its own UMAP too.
+# 419,906 points cannot be opened in Illustrator, which is why Figure 6A rasterises its own UMAP too.
 # FCG_UMAP_PIXELS is the long side: 800 px over the 40 pt the artwork gives the thumbnail is about
 # 1,440 dpi at the printed size. The page behind these panels is transparent, so the raster is drawn on
 # a transparent ground and paints no white square over the artwork underneath.
@@ -388,7 +388,7 @@ fcg_panel <- function(spec, design, rasters, centres) {
     "The sci-RNA-seq thumbnail clears its label and its page" =
       rna_row$icon_centre - FCG_THUMBNAIL_HEIGHT / 2 >= rna_row$first_baseline + 2 &&
       at_y(rna_row$icon_centre + FCG_THUMBNAIL_HEIGHT / 2) <= page[2L] + page[4L] - FCG_MARGIN_PT,
-    "Figures 1A and 2A fit their page" =
+    "Figures 1A and old 2A fit their page" =
       left + right <= page[1L] + page[3L] - FCG_MARGIN_PT &&
       at_x(FCG_CHROMOSOMAL[["baseline"]] - FCG_TEXT_PT) >= page[1L] &&
       at_y(max(FCG_ROW_TOP) + FCG_BOX[["height"]]) <= page[2L] + page[4L] - FCG_MARGIN_PT &&
@@ -414,7 +414,7 @@ fcg_run <- function(args = commandArgs(TRUE)) {
   thumbnail <- fcg_thumbnail()
   centres <- attr(thumbnail, "centres")
   # One render of each ink, shared by the two panels: full colour where sci-RNA-seq is the subject
-  # (Figure 2A), paled where it is not (Figure 1A).
+  # (old Figure 2A), paled where it is not (Figure 1A).
   rasters <- list(full = fcg_umap_raster(thumbnail), pale = fcg_umap_raster(thumbnail, pale = TRUE))
   print(design)
   print(centres)

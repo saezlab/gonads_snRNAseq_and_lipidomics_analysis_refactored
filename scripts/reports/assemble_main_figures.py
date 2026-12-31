@@ -13,23 +13,23 @@ the text matrices of their panel letters). Nothing is read from outside the repo
 time, and nothing is traced or typed in by eye.
 
   * the page is the artboard, 612 x 792 pt, for all six figures;
-  * each figure draws, bottom to top, the connector page of Figures 1 to 4
+  * each figure draws, bottom to top, the connector page of Figures 1, 3 and 4
     (figure_connectors.R: the lines, frames, brackets and the "MALDI-MS IMAGING" heading), then
     the panel PDFs at the position and scale the artwork gives them, then the panel letters;
   * the letters are the artwork's own: Arial Bold 12 pt, black, each at the baseline and left edge
     measured from the artwork, which is NOT the supplementary convention (there the letter sits
     at the panel's left edge with its baseline 1 mm below the panel top; the artwork's letters run from
     28.8 pt left of that to 31.8 pt right of it, and from 37.7 pt above it to 24.5 pt below);
-  * some panels, 2G, 3D and 6D among them, were still drawn by hand in the artwork and are not
+  * some panels, 2C, old 3D and 5D among them, were still drawn by hand in the artwork and are not
     links. Their scripts draw them on the exact artboard region they occupy, so this assembly
     places the repository's version of each and the page is complete without them being relinked;
   * every panel is placed at 100%, because type must print at more than 7 pt with sufficient
     white space between panels: a link at 94.9% prints 7 pt type at 6.6 pt, so scaling at
     placement is what breaks that rule. Five links were off 100% in the artwork
-    (1J 99.71%, 2I 102.42%, the gene-agreement cloud 104.17%, 3F 94.86%, 5G 96.42%; the cloud was
-    2J then and is Figure S6F since 28 December 2026); rather than let the artwork
+    (1J 99.71%, old 2I 102.42%, the gene-agreement cloud 104.17%, 2I 94.86%, 4G 96.42%; the cloud was
+    old 2J then and is Figure S6F since 28 December 2026); rather than let the artwork
     scale, each of those five scripts was changed to draw its page at the slot size.
-    artwork_scale is now 1 for all 66 rows, as
+    artwork_scale is now 1 for every row, as
     scale always was, so every panel prints the type size its own script sets.
 
 The page is the reference for what a main figure currently is. The six .ai files were archived on
@@ -63,7 +63,7 @@ from index_manuscript_replays import INDEX, ROOT
 LAYOUT = PANEL_ROOT / "main_figure_layout.csv"
 CONNECTOR_MANIFEST = PANEL_ROOT / "connector_manifest.csv"
 OUTPUT = PANEL_ROOT / "full_main_figures"
-FIGURES = ("1", "2", "3", "4", "5", "6", "7")
+FIGURES = ("1", "2", "3", "4", "5", "6")
 # The artboard of all six .ai files, measured from %AI3_Cropmarks on 25 December 2026. US Letter,
 # so the page is given in points.
 ARTBOARD = (612.0, 792.0)
@@ -83,7 +83,7 @@ def read_layout():
     for row in rows:
         figure = row["figure"]
         if figure not in by_figure:
-            raise ValueError(f"main_figure_layout.csv names a figure that is not 1-7: {figure}")
+            raise ValueError(f"main_figure_layout.csv names a figure that is not 1-6: {figure}")
         for key in ("left_pt", "top_pt", "width_pt", "height_pt", "scale", "artwork_scale"):
             row[key] = float(row[key])
         if row["scale"] != 1:
@@ -212,7 +212,7 @@ def write_index(staging, placements, spec):
     lines = [
         "# Full main figures", "",
         "Each PDF is one page the size of the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, 612 x 792 pt,",
-        "carrying the connector page of Figures 1 to 4, the current checksummed panels from the folder above,",
+        "carrying the connector page of Figures 1, 3 and 4, the current checksummed panels from the folder above,",
         "and the artwork's own panel letters. Every position, scale and letter comes from",
         "[main_figure_layout.csv](../main_figure_layout.csv), measured from those six files on 25 December 2026.",
         "", "These pages are the reference for the main figures. The `.ai` files were archived on 25 December",
@@ -226,8 +226,8 @@ def write_index(staging, placements, spec):
         lines.append(f"| [Figure {figure}](Figure{figure}.pdf) | {letters} | {connectors} | "
                      f"{ARTBOARD[0]:.0f} × {ARTBOARD[1]:.0f} |")
         # Row order in the layout is merge order, and merge order is z-order: a panel whose page is
-        # opaque hides whatever was merged before it. Figure 6 places 6C before 6B so that 6B's
-        # connector arrows are drawn over 6C's white page rather than clipped by it. So compare the
+        # opaque hides whatever was merged before it. Figure 5 places 5C before 5B so that 5B's
+        # connector arrows are drawn over 5C's white page rather than clipped by it. So compare the
         # set of panels, not their order; the index fixes which panels a figure has, not how they stack.
         if sorted(letters) != sorted(spec["figures"][figure]):
             raise ValueError(f"Figure {figure} assembles panels {''.join(sorted(letters))}, the "
@@ -247,8 +247,8 @@ def write_index(staging, placements, spec):
                        f"{item[8] * item[11]:.1f} × {item[9] * item[11]:.1f} |"
                        for item in sorted(off_scale, key=lambda item: item[2])]
                     if off_scale else
-                    ["None: every link is at 100% since 25 December 2026, when 1J, 2I, the gene-agreement cloud (2J then,",
-                     "Figure S6F now), 3F and 5G were redrawn at",
+                    ["None: every link is at 100% since 25 December 2026, when 1J, old 2I, the gene-agreement cloud (old 2J then,",
+                     "Figure S6F now), 2I and 4G were redrawn at",
                      "their slot sizes. A row appearing here again means a panel's script no longer draws it at the size",
                      "the artwork gives it, and its type will not print at the size the script sets."]))
     lines.extend(["", "## Panels whose rectangles overlap", "",

@@ -1,9 +1,9 @@
 # The study-design icons of the paper: the mouse liver, the LC-MS instrument and the Xenium analyser.
 #
-# These outlines were written for Figure 7A (scripts/reports/cf453_study_design_panel.R, 20 December
+# These outlines were written for Figure 6A (scripts/reports/cf453_study_design_panel.R, 20 December
 # 2026), which redrew the liver and the instrument of Figure 1A from the bitmap icons placed
-# there in the artwork. On 24 December 2026 Figures 1A, 2A and 2E stopped being hand-made panels, so the same two
-# icons are now wanted in three scripts and they live here, defined once. Figure 7A keeps its own
+# there in the artwork. On 24 December 2026 Figures 1A, old 2A and 2A stopped being hand-made panels, so the same two
+# icons are now wanted in three scripts and they live here, defined once. Figure 6A keeps its own
 # droplets and its own layout; only the shapes and the instrument moved.
 #
 # Two kinds of thing are in this file, and the difference matters for the paper's rule that a panel is
@@ -14,7 +14,7 @@
 #   * what the panels do with them - how many livers, what colour, where they sit - comes from the
 #     rosters, and is asserted in the panel scripts.
 #
-# sdp_* names are Figure 7A's own and are kept so that it reads unchanged; sdi_* are the page helpers
+# sdp_* names are Figure 6A's own and are kept so that it reads unchanged; sdi_* are the page helpers
 # the artboard panels use, which place an icon in absolute points with y running DOWN the page, as
 # msp_artboard_panel() does.
 
@@ -71,7 +71,7 @@ sdp_instrument <- function() {
 # 10x Xenium analyser. Corners in a 1000 x 598 box, y downwards, the proportions of the icon in
 # FCGL_Fig2.ai (ink 39.12 x 23.40 pt, measured 24 December 2026). Like sdp_instrument() this is a
 # drawing and nothing else: no file in this repository says what the machine looks like. It is written
-# out here so that Figure 2E can be a link instead of embedded artwork.
+# out here so that Figure 2A can be a link instead of embedded artwork.
 sdi_xenium <- function() {
   shape <- function(fill, ...) list(fill = fill, xy = matrix(c(...), ncol = 2L, byrow = TRUE))
   box <- function(fill, x0, y0, x1, y1) shape(fill, x0, y0, x1, y0, x1, y1, x0, y1)
@@ -127,7 +127,7 @@ sdi_icon_height <- function(parts, width) {
 
 # The de-emphasised arm of a design schematic. FCGL_Fig1.ai and FCGL_Fig2.ai each draw one assay in
 # black and the other in the artwork's 33% grey, and they fade the two icons differently: the
-# instrument of Figure 2A is grey, and the nucleus thumbnail of Figure 1A keeps its colours and is
+# instrument of old Figure 2A is grey, and the nucleus thumbnail of Figure 1A keeps its colours and is
 # only lightened. Both fades are here, each matching the artwork it comes from. SDI_GREY is the grey
 # the artwork gives the faded label and arrow, measured in both files.
 SDI_GREY <- "#a6a8ab"

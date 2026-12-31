@@ -16,10 +16,10 @@ source("scripts/reports/saved_panels_zonation.R")
 # drill-downs; they are drawn by scripts/reports/cohort_panels_subclass.R under Workflow 19.
 saved_panel_groups <- list(lipids = c("1B", "1C", "1D", "1E", "1F", "1G", "1H", "S1A", "S1B", "S1C", "S1D", "S1E",
   "S8A", "S8B", "S19C", "lipid_classes_below_enrichment_threshold"),
-  expression = c("2B", "2C", "2D", "2F", "5D", "S3I", "S4E", "cell_type_pseudobulk_pca",
+  expression = c("old_2B", "old_2C", "old_2D", "2B", "4D", "S3I", "S4E", "cell_type_pseudobulk_pca",
     "xx_testes_vs_ovaries_hepatocyte_genes", "xenium_panel_gene_selection"),
-  networks = c("4A", "4B", "4C", "4F", "4G", "4G_male", "6F", "S9C", "S9A"),
-  zonation = c("5B", "6A", "6B", "6C", "6D", "S14C", "S14F", "S17B"))
+  networks = c("3A", "3B", "3C", "3F", "3G", "3G_male", "5F", "S9C", "S9A"),
+  zonation = c("4B", "5A", "5B", "5C", "5D", "S14C", "S14F", "S17B"))
 
 # Panels that are in no figure have no entry in the manuscript index.
 saved_unplaced_panels <- list(
@@ -34,7 +34,7 @@ saved_unplaced_panels <- list(
 
 saved_panel_usage <- function() {
   paste0("Rscript scripts/reports/render_saved_manuscript_panels.R --output=FRESH_DIR",
-    " [--panels=1B,2F,...] [--input-root=RESULT_TREE] [--lipid-matrix=FCG_MATRIX_CSV]\n",
+    " [--panels=1B,2B,...] [--input-root=RESULT_TREE] [--lipid-matrix=FCG_MATRIX_CSV]\n",
     "Available panels: ", paste(unlist(saved_panel_groups, use.names = FALSE), collapse = ", "))
 }
 
@@ -68,8 +68,7 @@ render_saved_manuscript_panels <- function(args = commandArgs(TRUE)) {
   index <- jsonlite::fromJSON("docs/manuscript_index.json", simplifyVector = FALSE)
   sections <- stats::setNames(vapply(index$sections, `[[`, character(1L), "folder"),
     vapply(index$sections, `[[`, character(1L), "id"))
-  figure_entries <- stats::setNames(rep(index$entries, lengths(lapply(index$entries, `[[`, "refs"))),
-    unlist(lapply(index$entries, `[[`, "refs"), use.names = FALSE))
+  figure_entries <- manuscript_panel_entries(index)
   io <- msp_readers()
   paths <- msp_file_paths(root, sections)
   # FCG samples x lipids matrix behind the 1B/S1A PCA (21 Dec 2026: the deduplicated matrix is
@@ -85,7 +84,7 @@ render_saved_manuscript_panels <- function(args = commandArgs(TRUE)) {
   for (panel in requested) {
     group <- names(saved_panel_groups)[vapply(saved_panel_groups, function(x) panel %in% x, logical(1L))]
     entry <- saved_unplaced_panels[[panel]]
-    if (is.null(entry)) entry <- figure_entries[[paste0("Fig", panel)]]
+    if (is.null(entry)) entry <- figure_entries[[manuscript_panel_reference(panel)]]
     section <- sections[[entry$sections[[1L]]]]
     message("Rendering ", manuscript_panel_stem(panel))
     render <- get(paste0("msp_", group), mode = "function")

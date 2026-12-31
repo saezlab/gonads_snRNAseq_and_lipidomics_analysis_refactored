@@ -9,7 +9,7 @@
 # and 2.35 x 6.85 in); keep them, or the links move on the artboard and have to be repositioned.
 # The supplementary panels that share these readers (S1A, S1C) keep their own layouts.
 FIG1B_PAGE_MM <- c(54.61, 52.07)   # 2.15 x 2.05 in
-# Figure 1C is set as Figure 2D is, on 2D's page width; the page is 10 pt taller, so that its foot is
+# Figure 1C is set as old Figure 2D is, on old 2D's page width; the page is 10 pt taller, so that its foot is
 # level with the foot of Figure 1D.
 FIG1C_PAGE <- c(width = 197, height = 188)
 FIG1C_REGION <- c(1.877, 1.474, 193.879, 184.713)
@@ -151,7 +151,7 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
   # point, another label or the panel edge; the leader directions keep the ovary labels in the lower
   # half and the testis labels in the upper half, which is what stops the two colours reaching
   # across each other. The r value sits in the empty bottom-right corner on a leader to the fitted
-  # line, as Figure 2D sets its own.
+  # line, as old Figure 2D sets its own.
   r <- stats::cor(d$fcgl, d$gdx_t)
   stopifnot(nrow(s) == 1L, "Figure 1C's r is no longer the saved statistic with its sign flipped" =
       abs(r + s$r) < 1e-12, sum(d$labelled) == length(labels),
@@ -165,7 +165,7 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
   stopifnot("A line of Figure 1C's y title is longer than its axis is tall" =
       max(vapply(y_title_lines, msp_width_pt, numeric(1), 8.93)) < 143.4,
     "Lipids of Figure 1C lie over the r value" = !any(d$plot_t > 11.5 & d$gdx_t > -5.4 & d$gdx_t < -3.2))
-  # Type sizes, line weights, tick lengths, sparse labels and the leader of r are Figure 2D's.
+  # Type sizes, line weights, tick lengths, sparse labels and the leader of r are old Figure 2D's.
   p <- ggplot2::ggplot(d, ggplot2::aes(plot_t, gdx_t)) +
     ggplot2::geom_point(ggplot2::aes(colour = group), size = 1.392, stroke = 0) +
     ggplot2::geom_ribbon(data = line, ggplot2::aes(x = fcgl, ymin = lwr, ymax = upr), inherit.aes = FALSE,

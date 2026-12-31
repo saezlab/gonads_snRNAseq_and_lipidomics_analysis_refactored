@@ -1,6 +1,6 @@
 # The primary-hepatocyte perturbation design, drawn from the repository. It is in no figure since
-# 30 December 2026: it was Figure 4D, whose siRNA arm Figure 3D already shows and whose lipid arm became
-# Figure 4H (figure_4h_lipid_treatment_schematic.R). That script, Figure 3D and the spatial sorting
+# 30 December 2026: it was Figure 3D, whose siRNA arm old Figure 3D already shows and whose lipid arm became
+# Figure 3H (figure_4h_lipid_treatment_schematic.R). That script, old Figure 3D and the spatial sorting
 # schematic read their pictograms, icons and well counts from this file.
 #
 #   Rscript scripts/reports/hepatocyte_perturbation_design_schematic.R                 # to results/figure_panels/_candidates/
@@ -12,8 +12,8 @@
 # (25 December 2026), so the panel can be a link like the rest of Figure 3.
 #
 # WHAT IT SAYS. One preparation of primary hepatocytes, two perturbations of it, two read-outs: siRNA
-# transfection (the April round behind Figures 4D and 4F) and lipid treatment (the CSB335 round behind
-# Figures 4I to 4K), each read out by lipidomics and by RNA-seq.
+# transfection (the April round behind Figures 3D and 3F) and lipid treatment (the CSB335 round behind
+# Figures 3I to 3K), each read out by lipidomics and by RNA-seq.
 #
 # THE NUMBERS. None is printed, as in the artwork; the Figure 3 legend and the Methods carry them. They
 # are still recomputed and asserted on every run, and kept with the plotted data:
@@ -52,7 +52,7 @@ FIG3D_TEXT_PT <- 8               # measured in FCGL_Fig3.ai
 # kind be the same thickness across every figure. It was 0.3 pt with a 2.99 pt arrowhead side, measured
 # in FCGL_Fig3.ai; it is now msp_page_arrow()'s own 0.4 pt shaft and its head, whose depth is 2.76 pt
 # and whose half-width is 1.6 pt - an equilateral side of 3.2 pt reproduces that head to within 0.01 pt.
-# Figure 3D reads both constants out of this file at load time, so the two schematics move together.
+# old Figure 3D reads both constants out of this file at load time, so the two schematics move together.
 # tests/test_panel_arrow_weight.R holds every arrow-helper call site in the repository to the shaft.
 FIG3D_ARROW_PT <- .4             # arrow shaft
 FIG3D_HEAD_PT <- 3.2             # arrowhead side; depth 2.771 pt, half-width 1.6 pt
@@ -111,8 +111,8 @@ FIG3D_LIPID_WEIGHT <- 23
 
 ## ---- the numbers, and what must still be true of them -----------------------
 
-# The siRNA arm: the April 2025 primary-hepatocyte round, which is the round behind Figures 4D and
-# 4F. Its arms are the contrasts of Table S20c, each fitted against the negative-control siRNA, and
+# The siRNA arm: the April 2025 primary-hepatocyte round, which is the round behind Figures 3D and
+# 3F. Its arms are the contrasts of Table S20c, each fitted against the negative-control siRNA, and
 # its well count is Table S19's for the same round. Both are tracked outputs, so this schematic does
 # not need the external count matrix that Workflow 19 reads.
 fig3d_sirna <- function(
@@ -135,7 +135,7 @@ fig3d_sirna <- function(
   list(arms = length(arms), control = control, wells = as.integer(wells))
 }
 
-# The lipid arm: the CSB335 treatment round behind Figures 4I, 4J, 4K and S11D, counted from its
+# The lipid arm: the CSB335 treatment round behind Figures 3I, 3J, 3K and S11D, counted from its
 # own sample sheet rather than from a result table, so a well that was never analysed still counts
 # as a well that was treated.
 fig3d_lipids <- function(path = "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv") {
@@ -262,12 +262,12 @@ fig3d_panel <- function(numbers) {
   msp_artboard_panel(unname(layers), list(numbers = as.data.frame(numbers)), FIG3D_PAGE, bg = "transparent")
 }
 
-## ---- the compact column that Figures 3D and 4H share --------------------------
+## ---- the compact column that Figures old 3D and 3H share --------------------------
 
 # One treatment of the hepatocytes as a short column: isolation, one arrow, the treatment line over the
 # cells with its icons on either side of them, and one arrow that branches to the two instruments, with
-# the length of the treatment beside its stem. James set it for the lipid treatment (4H) on 30 December
-# 2026 and asked for the siRNA design (3D) in the same format the same day. The page is 4 pt wider than
+# the length of the treatment beside its stem. James set it for the lipid treatment (3H) on 30 December
+# 2026 and asked for the siRNA design (old 3D) in the same format the same day. The page is 4 pt wider than
 # the drawing to the left of x = 0 so that "lipidomics" is not cut off at the page edge. `icons` are the
 # layers drawn beside the cells.
 FIG3D_FLOW_PAGE <- c(-4, 0, 68, 110)
@@ -282,9 +282,9 @@ fig3d_flow_panel <- function(treatment, hours, icons, numbers) {
   text <- data.frame(label = c("1\u02da hepatocyte", "isolation", treatment, "lipidomics", "RNA-seq"),
     centre = c(rep(FIG3D_FLOW_X, 3L), 13.5, 48), baseline = c(6, 13.3, 46.5, 92.5, 92.5))
   width <- vapply(text$label, msp_width_pt, numeric(1L), size = FIG3D_FLOW_TEXT_PT)
-  stopifnot("The text of the Figure 3D and 4H design runs past its page" =
+  stopifnot("The text of the design of Figures old 3D and 3H runs past its page" =
     all(text$centre - width / 2 >= 0 & text$centre + width / 2 <= FIG3D_FLOW_PAGE[3L] + FIG3D_FLOW_PAGE[1L]))
-  stopifnot("A pictogram of the Figure 3D and 4H design is stretched" =
+  stopifnot("A pictogram of the design of Figures old 3D and 3H is stretched" =
     max(abs(picture$width / picture$height / (FIG3D_PICTURES$width / FIG3D_PICTURES$height) - 1)) < .005)
   x <- FIG3D_FLOW_X
   layers <- c(lapply(seq_len(nrow(picture)), function(i) msp_picture_pt(file.path("support/artwork/instruments",

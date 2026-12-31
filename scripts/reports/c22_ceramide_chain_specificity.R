@@ -1,4 +1,4 @@
-### C22:0 ceramide chain specificity (Figures 4J, S7D and S11D) ###
+### C22:0 ceramide chain specificity (Figures 3J, S7D and S11D) ###
 #
 # Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
 # experiment (Figure S11B, Tables S21 and S31) shows that of six applied lipids
@@ -10,7 +10,7 @@
 #   S7D C22 is the only N-acyl chain length that is male-biased in the FCG liver
 #        lipidome, and the same male bias appears in an independent wild-type
 #        cohort on standard diet.
-#   3F   Each enzyme removes its own end of the chain axis: Cers6 knockdown
+#   2I   Each enzyme removes its own end of the chain axis: Cers6 knockdown
 #        depletes C16 sphingolipids, Elovl1 knockdown depletes C24+, and neither
 #        touches the other's range. The page is drawn by
 #        scripts/reports/sphingolipid_chain_length_panels.R from the tables below.
@@ -22,10 +22,10 @@
 #        downwards, and 225 of the 238 outside the ceramide class that was applied.
 #
 # Delivery specificity -- each applied ceramide rises in its own arm and nowhere else -- is
-# Figure 4I. The loading matrix behind that statement is computed here, written to
+# Figure 3I. The loading matrix behind that statement is computed here, written to
 # chain_specificity/tables/applied_species_loading_matrix.csv and asserted on every run.
 #
-# Figure 4J stacks the FCG sex effect by N-acyl chain length over the chain axis and, under it on
+# Figure 3J stacks the FCG sex effect by N-acyl chain length over the chain axis and, under it on
 # the same axis, the number of genes each applied chain changed. Every value is recomputed from
 # the saved tables.
 #
@@ -53,7 +53,7 @@
 # Run:
 #   Rscript scripts/reports/c22_ceramide_chain_specificity.R
 #
-# Writes panels to results/figure_panels/Figure4/ (4J), results/figure_panels/FigureS11/ (S11D),
+# Writes panels to results/figure_panels/Figure3/ (3J), results/figure_panels/FigureS11/ (S11D),
 # results/figure_panels/FigureS7/ (S7D), the unplaced lipidome panel to
 # results/figure_panels/_candidates/, and tables to
 # results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/.
@@ -82,7 +82,7 @@ dir.create(out_tab, recursive = TRUE, showWarnings = FALSE)
 panel_main <- repo("results/figure_panels/FigureS11")
 panel_supp <- repo("results/figure_panels/FigureS7")
 panel_unplaced <- repo("results/figure_panels/_candidates")
-panel_fig4 <- repo("results/figure_panels/Figure4")
+panel_fig4 <- repo("results/figure_panels/Figure3")
 for (d in c(panel_main, panel_supp, panel_fig4, panel_unplaced)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
 source(repo("scripts/reports/manuscript_panel_io.R"))   # msp_theme, manuscript_panel_graphics
 source(repo("scripts/core/lipid_classes.R"))            # harmonised_lipid_class, lipid_class_min_species
@@ -165,9 +165,9 @@ de$C <- c("C16-Cer" = 16, "C18-Cer" = 18, "C22-Cer" = 22, "C24-Cer" = 24)[de$con
 ## source table this script writes, flagged `in_figure`, so the arms are saved, not dropped.
 ## This was done knowing what it cost: those two arms were the delivery controls that
 ## carried the "delivery does not explain the response" claim. See the reply of 20 December
-## 2026 and the Task 47 block of TASKS.md. The C18:0 arm is back in Figure 4J from
+## 2026 and the Task 47 block of TASKS.md. The C18:0 arm is back in Figure 3J from
 ## 24 December, with the 18 December design.
-## 24 December 2026: the chain-length panel is a main figure again (Figure 4J), drawn to
+## 24 December 2026: the chain-length panel is a main figure again (Figure 3J), drawn to
 ## the 18 December design, and that design plots the whole ceramide chain series. All four
 ## ceramide arms are back in the figure, which is what makes the delivery control visible
 ## inside the panel rather than only in the table: the C18:0 arm reached 39.8-fold over
@@ -301,7 +301,7 @@ p_fig4j <- ggplot(kd_chain, aes(C, median_t)) +
   labs(x = "N-acyl chain length (carbons)", y = "Knockdown effect (median t)") +
   msp_theme()
 
-## The chain curve is now drawn into main Figure 3F by scripts/reports/enzyme_knockdown_arm_grid.R,
+## The chain curve is now drawn into main Figure 2I by scripts/reports/enzyme_knockdown_arm_grid.R,
 ## from the same saved tables; it is kept here as the source of those tables and of the guards above.
 
 ## ---- The loading matrix: the evidence, no longer a panel --------------------
@@ -309,9 +309,9 @@ p_fig4j <- ggplot(kd_chain, aes(C, median_t)) +
 ## Each applied species against every treatment arm. The diagonal is the lipid that was
 ## applied; everything off it is what that treatment did to the other applied species.
 ##
-## This was Figure S11D until the panel was dropped, because Figure 4I now draws the delivery of all four applied ceramides in a main
+## This was Figure S11D until the panel was dropped, because Figure 3I now draws the delivery of all four applied ceramides in a main
 ## figure and supersedes it. The drawing is gone; the evidence is not. The specificity
-## claim the panel carried moves into Figure 4I's legend, and this table is what backs
+## claim the panel carried moves into Figure 3I's legend, and this table is what backs
 ## it, so it is written over every applied species and every arm rather than over the
 ## three arms the panel was restricted to. That restriction dropped the Cyp2c38-associated
 ## lipids and LPS from the panel, and it was about what the panel showed; with no panel there is nothing for it to restrict, and the claim
@@ -351,10 +351,10 @@ stopifnot(
   "The applied sphingomyelin no longer falls in the C22:0 ceramide arm" =
     nrow(sm_in_c22) == 1L && sm_in_c22$logFC < 0 && sm_in_c22$adj.P.Val < 0.05)
 
-## ---- Figure 4J: the sex-biased chain is the bioactive chain ----------------
+## ---- Figure 3J: the sex-biased chain is the bioactive chain ----------------
 ##
-## Recovered from commit d4553ec (18 December 2026, "Reorganise Figure 3 around the C22
-## ceramide result"), whose Figure 3G this was: the FCG sex effect by N-acyl chain length
+## Recovered from commit d4553ec (18 December 2026, "Reorganise Figure 2 around the C22
+## ceramide result"), whose old Figure 3G this was: the FCG sex effect by N-acyl chain length
 ## over a 15-27 carbon axis, and under it, on the same axis, the number of genes each
 ## applied chain changed in primary hepatocytes. The panel was brought back from an earlier
 ## version of the figure, so the geometry below is that earlier layout, not a
@@ -376,15 +376,15 @@ stopifnot(
 ## delivery_versus_response.csv, in Table S31 and in the run summary below.
 
 applied <- applied[order(applied$C), ]
-stopifnot("Figure 4J expects the four ceramide arms" = nrow(applied) == 4L,
-          "A Figure 4J gene count is off the axis" = max(applied$total) < 2200,
-          "A Figure 4J chain curve point is off the axis" =
+stopifnot("Figure 3J expects the four ceramide arms" = nrow(applied) == 4L,
+          "A Figure 3J gene count is off the axis" = max(applied$total) < 2200,
+          "A Figure 3J chain curve point is off the axis" =
             all(chain$median_t[chain$C >= x_lim[1] & chain$C <= x_lim[2]] > -18 &
                 chain$median_t[chain$C >= x_lim[1] & chain$C <= x_lim[2]] < 8),
           ## Each gene count is centred on its own chain length. Two carbons of the lower
           ## block's axis print 20.3 pt wide and the widest count, "1,749", 17.5 pt, so arms
           ## one carbon apart would overprint each other's labels.
-          "Two Figure 4J arms are too close for their gene counts" =
+          "Two Figure 3J arms are too close for their gene counts" =
             min(diff(applied$C)) >= 2)
 
 p_top <- ggplot(chain, aes(C, median_t)) +
@@ -405,7 +405,7 @@ p_top <- ggplot(chain, aes(C, median_t)) +
   scale_y_continuous(limits = c(-18, 8), breaks = c(-15, -10, -5, 0, 5),
                      labels = sparse(c(-15, 0, 5))) +
   ## PLAIN since 28 December 2026. Both titles of this panel carried a bold defining word, as
-  ## Figure 3F's chain titles did. James narrowed the rule that day: bold "should only be done
+  ## Figure 2I's chain titles did. James narrowed the rule that day: bold "should only be done
   ## for plots like 3B and 2D which show two similar measures and bolding one word helps to
   ## distinguish them". This panel's two blocks set a median t against a gene count - different
   ## quantities in different units, which no reader can confuse - so neither needs the bold.
@@ -424,7 +424,7 @@ p_top <- ggplot(chain, aes(C, median_t)) +
 ## the numbers stay reproducible; only the drawn text is gone.
 delivery_range <- range(uptake$fold_change[uptake$treatment %in% FIG3_ARMS])
 stopifnot("The delivery control would misreport an arm" = all(is.finite(delivery_range)),
-          "An arm of Figure 4J has no delivery measurement" =
+          "An arm of Figure 3J has no delivery measurement" =
             sum(uptake$treatment %in% FIG3_ARMS) == length(FIG3_ARMS))
 
 ## format() pads a numeric vector to a common width, so the three small counts carried four
@@ -461,7 +461,7 @@ if (FIG4_C22_YPAD_PT > 0) {
     margin = margin(r = FIG4_C22_YPAD_PT, unit = "bigpts")))
   p_fig4j <- (p_top + pad_y) / (p_bot + pad_y) + plot_layout(heights = c(1.3, 1))
 }
-manuscript_panel_graphics(p_fig4j, file.path(panel_fig4, "Figure4J"),
+manuscript_panel_graphics(p_fig4j, file.path(panel_fig4, "Figure3J"),
   FIG4_C22_PAGE_PT[[1L]] / 72 * 25.4, FIG4_C22_PAGE_PT[[2L]] / 72 * 25.4)
 
 ## ---- the delivery control, kept as a table only -----------------------------
@@ -565,7 +565,7 @@ changed_ref <- read.csv(file.path(ltx_dir, "lipids_changed_per_treatment.csv"))
 changed_ref <- changed_ref[changed_ref$treatment == "C22-Cer", ]
 
 c22_lip <- ltx_lip[ltx_lip$treatment == "C22-Cer", ]
-## The paper's own class vocabulary (scripts/core/lipid_classes.R), the one the Figure 4C
+## The paper's own class vocabulary (scripts/core/lipid_classes.R), the one the Figure 3C
 ## network uses, so a class is named here as it is named everywhere else. It differs from
 ## Table S31's own lipid_class column only in folding CoQ8 and CoQ9 into CoQ, neither of
 ## which is a ceramide; the applied-class split is asserted against that column below.

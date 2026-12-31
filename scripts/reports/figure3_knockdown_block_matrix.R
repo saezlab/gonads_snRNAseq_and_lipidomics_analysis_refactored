@@ -1,4 +1,4 @@
-# Figure 3 knockdown block, candidate "matrix": every arm against every lipid class and every set.
+# Figure 2 knockdown block, candidate "matrix": every arm against every lipid class and every set.
 #
 #   Rscript scripts/reports/figure3_knockdown_block_matrix.R                 # to _candidates/
 #   Rscript scripts/reports/figure3_knockdown_block_matrix.R --output=DIR    # to a scratch directory

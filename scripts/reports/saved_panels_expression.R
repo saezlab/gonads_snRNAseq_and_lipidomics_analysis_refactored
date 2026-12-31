@@ -27,11 +27,11 @@ msp_rna_pca <- function(io, paths, pooled) {
   }, if (pooled) "pooled FCG pseudobulk PCA" else "per-cell-type FCG pseudobulk PCA")
 }
 
-# Figures 2B and 2C as they were assembled in FCGL_Fig2.ai: the per-cell-type ridges of the PC1 score at the top,
+# old Figures 2B and 2C as they were assembled in FCGL_Fig2.ai: the per-cell-type ridges of the PC1 score at the top,
 # the hepatocyte volcano of the same contrast framed below, and a bracket from the hepatocyte row to that frame.
 # Until 23 December 2026 the two were simply stacked by patchwork and the assembly was hand-made in Illustrator.
 # Everything below is points from the top left corner of the page, as Illustrator counts them, measured off the
-# artwork. The ridge block sits further left on the 2C page, where "Density per cell type" takes the right margin.
+# artwork. The ridge block sits further left on the old 2C page, where "Density per cell type" takes the right margin.
 MSP_PCA_PAGE <- c(width = 156, height = 337)
 MSP_PCA_PC1 <- 134.5          # the drawn half-width of the PC1 axis; samples outside it are cut, not dropped
 MSP_PCA_RIDGE <- c(top = .50, bottom = 132.50, width = 95.91, left_2B = 43.75, left_2C = 35.84)
@@ -43,7 +43,7 @@ MSP_PCA_VOLCANO <- c(left = 20.36, top = 186.49, right = 150.07, bottom = 308.62
 # The two group names over the ridges and under the volcano, the row names and their ticks, the frame and the
 # bracket. The legend of both plots is off, so these are the only keys the panel carries.
 # Two weights since 30 December 2026 (James: "B-C has inconsistent line thickness"): MSP_PCA_CONNECTOR for what leads
-# somewhere - the bracket, its line to the frame and the gene leaders, as the arrows from 2A - and MSP_PCA_RULE for
+# somewhere - the bracket, its line to the frame and the gene leaders, as the arrows from old 2A - and MSP_PCA_RULE for
 # axes, ticks, ridge baselines, the gate and the frame. The bracket was .5 pt, the baselines and the frame .3.
 MSP_PCA_CONNECTOR <- .4
 MSP_PCA_RULE <- .2
@@ -115,7 +115,7 @@ msp_expression_pca <- function(panel, io, paths) {
         y = sprintf("PC2 (%.0f%%)", fit$variance$percent[2L])) + msp_theme()
     return(msp_panel(p, list(points = points, variance = fit$variance), 88, 62))
   }
-  chromosome <- panel == "2B"
+  chromosome <- panel == "old_2B"
   colour <- if (chromosome) ALLOSOME_COLORS else GONADAL_COLORS
   contrast <- if (chromosome) "XY vs XX" else "Testes vs Ovaries"
   d <- msp_rna_pca(io, paths, pooled = FALSE)
@@ -123,16 +123,16 @@ msp_expression_pca <- function(panel, io, paths) {
   stopifnot(all(d$group %in% names(colour)))
   d$cell <- factor(msp_cell_types[d$cell_type], levels = rev(msp_cell_types))
   d$in_display_range <- abs(d$PC1) <= MSP_PCA_PC1
-  # Ridge height as a share of the row spacing. 2C's ridges are the shorter ones: at .9 the top row would
-  # reach the group names and, because it would then set the top of the plot, push the five rows of 2C out of
-  # line with those of 2B. .808 is the height in the artwork, and leaves the rows of the two panels level.
+  # Ridge height as a share of the row spacing. old 2C's ridges are the shorter ones: at .9 the top row would
+  # reach the group names and, because it would then set the top of the plot, push the five rows of old 2C out of
+  # line with those of old 2B. .808 is the height in the artwork, and leaves the rows of the two panels level.
   ridges <- ggplot2::ggplot(d, ggplot2::aes(PC1, cell, fill = group)) +
     ggridges::geom_density_ridges(scale = if (chromosome) .9 else .808, alpha = .7, colour = NA) +
     ggplot2::scale_fill_manual(values = colour, guide = "none") + ggplot2::labs(x = "PC1 score", y = NULL) +
     ggplot2::scale_x_continuous(breaks = c(-100, 0, 100), labels = msp_sparse_labels(c(-100, 0, 100)),
       expand = c(0, 0)) +
-    # The bottom row sits on the x axis and the headroom above the top one is fixed, so that the five rows of 2B
-    # and 2C stand at the same heights, 27.28 pt apart, as they do in the artwork.
+    # The bottom row sits on the x axis and the headroom above the top one is fixed, so that the five rows of old 2B
+    # and old 2C stand at the same heights, 27.28 pt apart, as they do in the artwork.
     ggplot2::scale_y_discrete(expand = ggplot2::expansion(add = c(0, .838))) +
     ggplot2::coord_cartesian(xlim = c(-1, 1) * MSP_PCA_PC1) +
     msp_theme() + ggplot2::theme(legend.position = "none", plot.margin = ggplot2::margin(),
@@ -168,18 +168,18 @@ msp_expression_pca <- function(panel, io, paths) {
     msp_page_mm(MSP_PCA_PAGE[["width"]]), msp_page_mm(MSP_PCA_PAGE[["height"]]), "transparent")
 }
 
-# Figure 2D keeps the first-submission form held in FCGL_Fig2.ai: two-line axis titles with the cohort
+# old Figure 2D keeps the first-submission form held in FCGL_Fig2.ai: two-line axis titles with the cohort
 # in bold, ticks every ten and every five with only the ends and nought labelled, and the correlation on a leader
 # down to the fitted line. Its page is the footprint of that artwork. S4E, drawn by the same function, is unchanged.
 MSP_AGREEMENT_PAGE <- c(width = 197, height = 178)
-# The y title of 2D runs along the panel's height, and the page is 178 pt tall. Measured on
+# The y title of old 2D runs along the panel's height, and the page is 178 pt tall. Measured on
 # 28 December 2026 from the rendered panel: the title is centred 73.3 pt below the page top and the
 # x tick labels start 145.2 pt below it, so no line of it may be longer than 2 * min(73.3 - 1.5,
 # 145.2 - 73.3) = 143.4 pt.
 MSP_2D_Y_TITLE_PT <- 143.4
 
 msp_expression_agreement <- function(panel, io, paths) {
-  gdx <- panel == "2D"
+  gdx <- panel == "old_2D"
   label_genes <- c("Cyp2b9", "Cyp2b13", "Stambpl1", "Cyp2d9", "Slco1a1", "Mup20")
   if (gdx) {
     f <- io$csv(file.path(paths$rna, "tval_full_df.csv"))
@@ -203,8 +203,8 @@ msp_expression_agreement <- function(panel, io, paths) {
   d <- d[stats::complete.cases(d[c("RNA", "reference")]), ]
   cor <- stats::cor.test(d$RNA, d$reference)
   summary <- data.frame(n = nrow(d), r = unname(cor$estimate), p = cor$p.value)
-  # Both axes are held inside the drawn range, as in the artwork of 2D and as S4E already did on x. The
-  # correlation above is of the saved t values, before either cap. 23 December 2026: 2D capped x again, so that
+  # Both axes are held inside the drawn range, as in the artwork of old 2D and as S4E already did on x. The
+  # correlation above is of the saved t values, before either cap. 23 December 2026: old 2D capped x again, so that
   # Cyp2b9, Cyp2b13, Cyp2d9 and Mup20, all beyond 25, are drawn where their labels point.
   d$plot_x <- pmax(-25, pmin(25, d$RNA))
   cap <- if (gdx) 10 else 30
@@ -229,11 +229,11 @@ msp_expression_agreement <- function(panel, io, paths) {
     trend <- stats::coef(stats::lm(plot_y ~ plot_x, data = d))
     y_title_lines <- c("GDX", "gonadal sex bias (t-statistic)")
     stopifnot(setequal(placement$ID, d$ID[d$labelled]),
-      "Figure 2D no longer reads as a positive relationship" = summary$r > 0,
-      "A line of Figure 2D's y title is longer than the page is tall" =
+      "old Figure 2D no longer reads as a positive relationship" = summary$r > 0,
+      "A line of old Figure 2D's y title is longer than the page is tall" =
         max(vapply(y_title_lines, msp_width_pt, numeric(1), 8.93)) < MSP_2D_Y_TITLE_PT,
-      "The leader of r in Figure 2D misses the fitted line" = abs(trend[[1L]] + trend[[2L]] * 13.82 - 3.37) < .3,
-      "Genes of Figure 2D lie over the r value" = !any(d$plot_x > 15 & d$plot_y < -2.9 & d$plot_y > -5))
+      "The leader of r in old Figure 2D misses the fitted line" = abs(trend[[1L]] + trend[[2L]] * 13.82 - 3.37) < .3,
+      "Genes of old Figure 2D lie over the r value" = !any(d$plot_x > 15 & d$plot_y < -2.9 & d$plot_y > -5))
     p <- p + msp_placed_labels(transform(d, category = group), placement, "ID", "plot_x", "plot_y",
       GONADAL_COLORS, gap = .25, size = 7.93, face = "italic", line = msp_pt_to_linewidth(.258)) +
       # The correlation sits in the empty lower right, on a leader up to the fitted line: the corner
@@ -337,13 +337,13 @@ msp_xenium <- function(panel, io, paths) {
   msp_require(d, "logfoldchanges", "gene")
   stopifnot(all(is.finite(d$logfoldchanges)), all(is.finite(d$pvals_adj) & d$pvals_adj >= 0 & d$pvals_adj <= 1))
   threshold <- .5
-  if (panel == "2F") {
+  if (panel == "2B") {
     d$plot_effect <- pmax(-5, pmin(5, d$logfoldchanges))
     d$plot_logq <- pmin(200, -log10(pmax(d$pvals_adj, .Machine$double.xmin)))
-    # 2F carries the same curved threshold lines as the 2B-2C volcanoes.
+    # 2B carries the same curved threshold lines as the 2B-2C volcanoes.
     # msp_volcano()'s gate, in this panel's own rotated axes: the significance axis runs across and the
     # fold change up, so the curve is read as x = gate(y) rather than y = gate(x). The function is the
-    # one volcano_nice() uses and 2B and 2C draw, with the same two constants - the 0.05 significance
+    # one volcano_nice() uses and old 2B and old 2C draw, with the same two constants - the 0.05 significance
     # line and an asymptote at the fold-change cut-off. In msp_volcano that asymptote is a tenth of the
     # effect axis, which here is 5, so it is 0.5: the same number this panel already used as its
     # straight cut-off, and the curve is therefore a tightening of the old rule rather than a different
@@ -373,16 +373,16 @@ msp_xenium <- function(panel, io, paths) {
     gate_curve <- data.frame(x = c(gate(rev(fold)), gate(fold)), y = c(-rev(fold), fold),
       side = rep(c("Ovaries", "Testes"), each = length(fold)))
     stopifnot(
-      "Figure 2F's gate starts at the right-hand edge the old square gate started at" =
+      "Figure 2B's gate starts at the right-hand edge the old square gate started at" =
         abs(max(gate_curve$x) - 206) < .5,
-      "Every gene Figure 2F colours is on the significant side of its own gate" =
+      "Every gene Figure 2B colours is on the significant side of its own gate" =
         all(d$plot_logq[d$group != "Other"] > gate(d$logfoldchanges[d$group != "Other"])),
-      "Figure 2F's curved gate admits no gene the straight cut-offs rejected" =
+      "Figure 2B's curved gate admits no gene the straight cut-offs rejected" =
         all(d$pvals_adj[d$group != "Other"] < .05))
-    # Bold: the genes whose Xenium images are shown in Figure 2G.
+    # Bold: the genes whose Xenium images are shown in Figure 2C.
     examples$face <- ifelse(examples$gene %in% c("Cyp2b9", "Nipal1", "C8a", "Slco1a1"), "bold.italic", "italic")
     p <- ggplot2::ggplot(d, ggplot2::aes(plot_logq, plot_effect, colour = group)) +
-      # The curved gate, in the weight and colour Figures 2B and 2C draw theirs (msp_volcano's
+      # The curved gate, in the weight and colour old Figures 2B and 2C draw theirs (msp_volcano's
       # first_submission branch: solid black at 70 per cent, and 0.2 pt since 28 December 2026),
       # so the three volcanoes of Figure 2 carry one line at the house rule weight.
       ggplot2::geom_line(data = gate_curve, ggplot2::aes(x, y, group = side), inherit.aes = FALSE,
@@ -423,9 +423,9 @@ msp_xenium <- function(panel, io, paths) {
     hjust = c(1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1),
     lead_x = c(NA, NA, NA, NA, NA, 2.3, NA, NA, NA, NA, NA, NA), lead_y = c(NA, NA, NA, NA, NA, 2.9, NA, NA, NA, NA, NA, NA))
   stopifnot(setequal(placement$gene, d$gene[d$labelled]))
-  # Aox3, the gene of the images in Figure 5E, passes the sex threshold only and is named in black.
+  # Aox3, the gene of the images in Figure 4E, passes the sex threshold only and is named in black.
   aox3 <- data.frame(gene = "Aox3", label_x = .72, label_y = -3.75, hjust = 0)
-  stopifnot("Aox3 of Figure 5D has left its group" = identical(d$category[d$gene == "Aox3"], "Testes only"))
+  stopifnot("Aox3 of Figure 4D has left its group" = identical(d$category[d$gene == "Aox3"], "Testes only"))
   colours <- c(Other = "#DEDEDE", `PP only` = "#D3D3D3", `PC only` = "#C3C3C3",
     `Ovaries only` = "#EABDB9", `Testes only` = "#BBCAF0", msp_zonal_colours)
   d <- d[order(match(d$category, names(colours))), ]
@@ -439,7 +439,7 @@ msp_xenium <- function(panel, io, paths) {
     # red above the sex-bias threshold (ovaries) and blue below it (testes).
     msp_zone_corner_labels() +
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
-    # Each axis is symmetric about 0, as in 4H.
+    # Each axis is symmetric about 0, as in 3H.
     ggplot2::scale_x_continuous(breaks = seq(-4, 4, 2), labels = msp_sparse_labels(c(-4, 0, 4))) +
     ggplot2::scale_y_continuous(breaks = seq(-8, 8, 2), labels = msp_sparse_labels(c(-8, -4, 0, 4, 8))) +
     ggplot2::coord_cartesian(xlim = c(-1, 1) * max(abs(d$zonation_logfc)), ylim = c(-1, 1) * max(abs(d$sex_logfc))) +
@@ -454,9 +454,9 @@ msp_xenium <- function(panel, io, paths) {
 }
 
 msp_expression <- function(panel, io, paths) {
-  if (panel %in% c("2B", "2C", "cell_type_pseudobulk_pca")) return(msp_expression_pca(panel, io, paths))
-  if (panel %in% c("2D", "S4E")) return(msp_expression_agreement(panel, io, paths))
-  if (panel %in% c("2F", "5D")) return(msp_xenium(panel, io, paths))
+  if (panel %in% c("old_2B", "old_2C", "cell_type_pseudobulk_pca")) return(msp_expression_pca(panel, io, paths))
+  if (panel %in% c("old_2D", "S4E")) return(msp_expression_agreement(panel, io, paths))
+  if (panel %in% c("2B", "4D")) return(msp_xenium(panel, io, paths))
   if (panel == "S3I") return(msp_pathway_heatmap(io, paths))
   if (panel == "xx_testes_vs_ovaries_hepatocyte_genes") {
     result <- msp_volcano(msp_rna_effects(io, paths, "XXT vs XXO"), "Difference, XXT vs XXO (SD)",

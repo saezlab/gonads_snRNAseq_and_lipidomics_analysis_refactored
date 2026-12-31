@@ -23,9 +23,11 @@ ASSEMBLED_SUPPLEMENT = "full_supp_figures"
 # than regenerated: the supplementary proofs, and the six assembled main figures
 # (scripts/reports/assemble_main_figures.py, 25 December 2026).
 ASSEMBLED = (ASSEMBLED_SUPPLEMENT, "full_main_figures")
+# Panels that left the main figures, with their own README; carried across a refresh as they are.
+ORPHANED = "orphaned_panels"
 CATALOG = RUNS / "manuscript_catalog.json"
 PANEL_MANIFEST = "panel_manifest.csv"
-# Beside the panels and their manifest: the connector pages of Figures 1 to 4 with their ledger
+# Beside the panels and their manifest: the connector pages of Figures 1, 3 and 4 with their ledger
 # (scripts/reports/figure_connectors.R) and the measured main-figure layout. None is a panel, so
 # none is in panel_manifest.csv, and all are kept when the shelf is rewritten.
 CONNECTOR_MANIFEST = "connector_manifest.csv"
@@ -295,7 +297,7 @@ def check_existing_shelf(catalog, files):
         raise ValueError(f"Invalid file paths in {manifest}")
     actual = {path.relative_to(PANEL_ROOT) for path in PANEL_ROOT.rglob("*")
               if (path.is_file() or path.is_symlink()) and path.name != ".DS_Store"
-              and path.relative_to(PANEL_ROOT).parts[0] not in ASSEMBLED}
+              and path.relative_to(PANEL_ROOT).parts[0] not in (*ASSEMBLED, ORPHANED)}
     extra = (actual - recorded.keys() - kept_beside_panels()
              - {Path("README.md"), Path(PANEL_MANIFEST), Path(CONNECTOR_MANIFEST), Path(MAIN_LAYOUT)})
     if extra:
@@ -320,15 +322,16 @@ def write_shelf(staging, catalog, files):
              "source block for the same three panels and drew them at other page sizes until the saved",
              "route took over their layouts; it is kept for reference only, and the",
              "page sizes here are the ones `FCGL_Fig1.ai` links at 100%.", "",
-             "The lines, frames and heading that run between panels are four artboard-sized pages,",
-             "`Figure1/Figure1_connectors.pdf` to `Figure5/Figure5_connectors.pdf`, drawn by",
+             "The lines, frames and heading that run between panels are three artboard-sized pages,",
+             "`Figure1/Figure1_connectors.pdf`, `Figure3/Figure3_connectors.pdf` and `Figure4/Figure4_connectors.pdf`, drawn by",
              "`scripts/reports/figure_connectors.R` ([checksums](connector_manifest.csv)). Each is linked at",
              "100% with its top left corner on the artboard's, below the panels.", "",
              "`scripts/reports/assemble_main_figures.py` puts the panels, the connector pages and the",
              "artwork's own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, every panel at",
              "100%, from the geometry measured in [main_figure_layout.csv](main_figure_layout.csv).", "",
              "[Panel file checksums](panel_manifest.csv) · [Full supplementary figures](full_supp_figures/README.md)"
-             " · [Full main figures](full_main_figures/README.md)", "", "| Panel | Formats | Workflow |", "| --- | --- | --- |"]
+             " · [Full main figures](full_main_figures/README.md)"
+             " · [Panels that left the main figures](orphaned_panels/README.md)", "", "| Panel | Formats | Workflow |", "| --- | --- | --- |"]
     with (staging / PANEL_MANIFEST).open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(("reference", "format", "file", "sha256"))
@@ -367,7 +370,7 @@ def refresh(catalog):
                 write_shelf(staged, catalog, files)
                 # Assembled pages are rebuilt by assemble_supplementary_figures.py and
                 # assemble_main_figures.py from the panels; keep them rather than drop them here.
-                for folder in ASSEMBLED:
+                for folder in (*ASSEMBLED, ORPHANED):
                     if (PANEL_ROOT / folder).is_dir():
                         shutil.copytree(PANEL_ROOT / folder, staged / folder)
                 # The connector pages and their ledger, and the measured main-figure layout, are not
@@ -400,7 +403,7 @@ def main():
     parser.add_argument("--assembly", type=Path, help="Optional assembly directory with panel_assembly.csv")
     parser.add_argument("--partial-run", type=Path, action="append", default=[],
                         help="Link verified source CSVs while keeping their unfinished panels flagged")
-    parser.add_argument("--promote-only", help="Comma-separated references (e.g. Fig3B,Fig3C). "
+    parser.add_argument("--promote-only", help="Comma-separated references (e.g. Fig2G,old_Fig3C). "
                         "Verify the complete replay and retain other reviewed graphics.")
     args = parser.parse_args()
     try:

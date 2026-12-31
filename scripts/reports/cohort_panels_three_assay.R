@@ -1,6 +1,6 @@
 # Figure S15G: is the hepatic lipid sex bias a zonation phenomenon? Three assays, matched lipid by lipid.
 #
-# THE QUESTION. Figure 1 measures a large sex bias in the bulk liver lipidome. Figures 5H and 5I
+# THE QUESTION. Figure 1 measures a large sex bias in the bulk liver lipidome. Figures 4H and 4I
 # measure zonation, and a sex x zone interaction, in situ. Nothing in the paper had asked whether
 # these are the same thing. If the bulk sex bias were a zonation phenomenon - males and females
 # differing because their pericentral and periportal compartments differ - then the species that
@@ -49,7 +49,7 @@
 # "small" apart from "uncertain" - so the interval is the point, and the eye reads the verdict off
 # which intervals cross zero rather than off a label that asserts it. Filled circles are the
 # intervals that exclude zero, open circles those that do not. The two sex-specific zonation rows
-# take Figure 5's female and male colours; everything else is black.
+# take Figure 4's female and male colours; everything else is black.
 #
 # The interval is Spearman's rho transformed by Fisher's z with the Bonett-Wright standard error
 # 1.06 / sqrt(n - 3), which is the standard interval for a rank correlation of this size.
@@ -145,10 +145,10 @@ three_assay_correlations <- function(species, comparisons = THREE_ASSAY_COMPARIS
 ## ---- the panel ----------------------------------------------------------------
 
 # Everything below is in points on the 612 x 792 artboard, y down. The panel was laid out for the
-# bottom left of Figure 5 and moved to the supplement as Figure S15G on 28 December 2026, when James
-# asked for a main-figure panel carrying the positive cross-assay result instead (now Figure 5G).
+# bottom left of Figure 4 and moved to the supplement as Figure S15G on 28 December 2026, when James
+# asked for a main-figure panel carrying the positive cross-assay result instead (now Figure 4G).
 # A supplementary panel is placed from its own page, so the window these numbers describe no longer
-# has to correspond to anything in main_figure_layout.csv; the panel keeps the Figure 5 corner's
+# has to correspond to anything in main_figure_layout.csv; the panel keeps the Figure 4 corner's
 # geometry, 10 pt shorter since the one-page fit of 28 December 2026 (see THREE_ASSAY_PAGE).
 THREE_ASSAY_PAGE <- c(left = 11, top = 528, width = 176, height = 210)
 THREE_ASSAY_AXIS <- c(left = 102, right = 178, low = -.45, high = .80)
@@ -175,7 +175,7 @@ THREE_ASSAY_AXIS_Y <- c(line = 692.0, tick = 694.5, labels = 702.0, title = 712.
 THREE_ASSAY_TICKS <- seq(-.4, .8, by = .2)
 THREE_ASSAY_NAMED <- c(-.4, 0, .4, .8)
 THREE_ASSAY_HEADINGS <- c(same = "The same effect, two assays", against = "Bulk sex bias against zonation")
-# Figure 5's gonadal colours, by the name the row carries.
+# Figure 4's gonadal colours, by the name the row carries.
 THREE_ASSAY_COLOURS <- c(`Zonation F` = "#e54141", `Zonation M` = "#4173d8")
 
 three_assay_x <- function(rho, axis = THREE_ASSAY_AXIS) {

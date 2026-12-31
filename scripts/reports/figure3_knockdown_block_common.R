@@ -1,8 +1,8 @@
 # Shared readers and the block preview page for the Figure 3 knockdown-block candidates.
 #
 # The candidate scripts figure3_knockdown_block_*.R each draw one alternative arrangement of the
-# material Figure 3 carries in panels D, E, F and G. They are candidates: nothing here is referenced
-# by the manuscript index or by the main-figure layout, and the live Figure 3 panels are untouched.
+# material Figure 2 carries in panels D, E, F and G. They are candidates: nothing here is referenced
+# by the manuscript index or by the main-figure layout, and the live Figure 2 panels are untouched.
 #
 # WHAT THIS FILE PROVIDES.
 #   fkb_arms()        the siRNA arms, the gene each one depletes, and that gene's gonadal colour.
@@ -52,7 +52,7 @@ names(FKB_SET_SHORT) <- FKB_TEST
 ## ---- the arms ---------------------------------------------------------------
 
 # The gonadal colour of an arm is the sign of the depleted gene's own hepatocyte gonadal logFC, read
-# from the saved fit, as Figures 3E to 3G read it. A gene with no significant bias is drawn grey.
+# from the saved fit, as Figures 2H to old 3G read it. A gene with no significant bias is drawn grey.
 fkb_arms <- function(arms = FKB_ARMS, dir_S02 = FKB_S02) {
   ttop <- utils::read.csv(file.path(dir_S02, "pseudobulk/ttop_full_long.csv"),
                           stringsAsFactors = FALSE)
@@ -217,7 +217,7 @@ fkb_set_long <- function(effects = fkb_effects(), order = c(unname(FKB_SET_SHORT
 
 ## ---- the other two read-outs -------------------------------------------------
 
-# Target expression per arm, max-normalised, as Figure 3E reads it.
+# Target expression per arm, max-normalised, as Figure 2H reads it.
 fkb_efficiency <- function(arms = FKB_ARMS) {
   rna <- assay_csb_counts(
     "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv",
@@ -344,12 +344,12 @@ fkb_block <- function(items, file, width_pt, height_pt, bg = "white") {
   invisible(file)
 }
 
-# The schematic Figure 3D draws, as a ggplot, so that a preview can show the block as a whole.
+# The schematic old Figure 3D draws, as a ggplot, so that a preview can show the block as a whole.
 fkb_design_panel <- function() {
   ekds_panel(ekds_numbers())$plot
 }
 
-# The knockdown efficiency read-out, in the box idiom Figures 3E and 6E share. Rebuilt here from the
+# The knockdown efficiency read-out, in the box idiom Figures 2H and 5E share. Rebuilt here from the
 # same counts and the same shared helper rather than taken from the live panel, so that a candidate
 # preview can show the whole block without reaching into another producer's script.
 fkb_efficiency_panel <- function(arms = fkb_arms(), efficiency = fkb_efficiency()) {

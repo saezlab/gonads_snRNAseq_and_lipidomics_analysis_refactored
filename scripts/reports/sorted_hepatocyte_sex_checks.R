@@ -13,7 +13,7 @@
 #                               (FDR > 0.2, |log2 fold change| < 0.3), without Cdh1.
 # 3. zonal_position_per_mouse.csv, zonal_position_genes.csv
 # 4. lipid_sex_by_zone_adjusted.csv  Sex difference of log2(pericentral/periportal) of the lipids of
-#                               Figures 5J and S15E, unadjusted and adjusted for the zonal separation
+#                               Figures 4J and S15E, unadjusted and adjusted for the zonal separation
 #                               of each mouse (position of the pericentral minus the periportal
 #                               fraction).
 # Mice 1-5 are male and 6-10 female; Xist confirms it.
@@ -25,7 +25,7 @@ OUT <- if (length(args)) sub("^--output=", "", args) else file.path(ROOT, "sex_c
 COUNTS <- "data/RNA/sorted_hepatocytes/tfn29/salmon.merged.gene_counts_length_scaled.tsv"
 REFERENCE <- file.path(ROOT, "source_data/FigS15A_sorted_hepatocyte_rnaseq_zone.csv")
 FCG <- "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv"
-LIPIDS <- c("Figure 5J" = file.path(ROOT, "source_data/Figure5J_zonation_points.csv"),
+LIPIDS <- c("Figure 4J" = file.path(ROOT, "source_data/Figure4J_zonation_points.csv"),
   "Figure S15E" = file.path(ROOT, "source_data/FigureS15E_sorted_lipid_zonation_points.csv"))
 stopifnot(file.exists(COUNTS, REFERENCE, FCG, LIPIDS))
 sex_of <- function(mouse) ifelse(as.integer(sub("M", "", mouse)) <= 5L, "male", "female")
@@ -82,13 +82,13 @@ tests <- do.call(rbind, lapply(c("pericentral_fraction", "periportal_fraction", 
     difference = t$estimate[[1L]] - t$estimate[[2L]], CI_low = t$conf.int[1L], CI_high = t$conf.int[2L], p = t$p.value)
 }))
 
-five_j <- utils::read.csv(LIPIDS[["Figure 5J"]])
+five_j <- utils::read.csv(LIPIDS[["Figure 4J"]])
 s15e <- utils::read.csv(LIPIDS[["Figure S15E"]])
 ratios <- rbind(
   do.call(rbind, lapply(unique(five_j$lipid), function(l) {
     d <- five_j[five_j$lipid == l, ]
     a <- tapply(d$log2_area, list(paste0("M", d$mouse), d$zone), mean)
-    data.frame(figure = "Figure 5J", lipid = l, mouse = rownames(a), ratio = a[, "PC"] - a[, "PP"])
+    data.frame(figure = "Figure 4J", lipid = l, mouse = rownames(a), ratio = a[, "PC"] - a[, "PP"])
   })),
   data.frame(figure = "Figure S15E", lipid = s15e$lipid, mouse = s15e$mouse, ratio = s15e$log2_PC_vs_PP))
 lipids <- do.call(rbind, lapply(split(ratios, paste(ratios$figure, ratios$lipid)), function(d) {
