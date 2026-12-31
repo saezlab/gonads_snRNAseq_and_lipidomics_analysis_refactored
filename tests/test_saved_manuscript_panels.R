@@ -7,10 +7,11 @@ sections <- stats::setNames(vapply(index$sections, `[[`, character(1L), "folder"
 paths <- msp_file_paths(analysis_current(), sections)
 io <- msp_readers()
 expected <- unlist(saved_panel_groups, use.names = FALSE)
-linked <- Filter(function(entry) identical(entry$producer, "saved_manuscript_panels"), index$entries)
+linked <- Filter(function(entry) identical(entry$producer, "saved_manuscript_panels"),
+  c(index$entries, index$orphaned_panels))
 stopifnot(length(expected) == 43L, !anyDuplicated(expected),
   all(names(saved_unplaced_panels) %in% expected),
-  setequal(paste0("Fig", setdiff(expected, names(saved_unplaced_panels))), unlist(lapply(linked, `[[`, "refs"))))
+  setequal(manuscript_panel_reference(setdiff(expected, names(saved_unplaced_panels))), unlist(lapply(linked, `[[`, "refs"))))
 
 pca <- msp_lipids("1B", io, paths)$data
 stopifnot(nrow(pca$points) == 43L, sum(pca$points$group == "Ovaries") == 21L,
