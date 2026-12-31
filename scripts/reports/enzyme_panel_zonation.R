@@ -1,7 +1,7 @@
-# Figure 5G: the lipid-structure enzyme panel of Figure 2, read in the zonation fit Figure 5 is
+# Figure S17F: the lipid-structure enzyme panel of Figure 2, read in the zonation fit Figure 5 is
 # built on.
 #
-#   Rscript scripts/reports/enzyme_panel_zonation.R                 # to results/figure_panels/Figure5/
+#   Rscript scripts/reports/enzyme_panel_zonation.R                 # to results/figure_panels/FigureS17/
 #   Rscript scripts/reports/enzyme_panel_zonation.R --output=DIR    # to a scratch directory
 #
 # Figure 2 asks which enzymes of the lipid-structure machinery carry a gonadal sex bias in
@@ -12,7 +12,7 @@
 # Colour is the four sex-and-zone classes of Figure 5A-B, carried by the enzymes that are zonated in
 # exactly one gonadal sex and whose zonation differs between the two, both at |t| > 4.4. Everything
 # else is the grey ground, drawn at the same size and behind
-# them. The page writes no key: 5H stands beside it in the same row and fills its four boxes in the
+# them. The page writes no key: S17G stands beside it in the same row and fills its four boxes in the
 # same four colours, over named sexes and named zones, so the colours are read off it directly. One
 # rule runs across the whole row: the hue is the gonadal sex, red for female and blue for male, and
 # the lightness is the end of the lobule, dark for pericentral and light for periportal.
@@ -64,11 +64,10 @@ EPZ_THRESHOLD <- 4.4
 # named enzyme is ever among them, and the count is printed on every run.
 EPZ_BOUND <- 15
 EPZ_FRAME <- EPZ_BOUND + .8
-EPZ_LAYOUT <- "results/figure_panels/main_figure_layout.csv"
 # The four sex-and-zone classes of Figure 5A-B. The values are HZ_CLASS_COLS in
 # scripts/core/hormone_zonation_panels.R, which draws Figure S17C on the same classes. They are
 # repeated here rather than sourced, and checked against that file at run time so the two pages
-# cannot drift apart. This page writes no key; 5H beside it names the same four colours.
+# cannot drift apart. This page writes no key; S17G beside it names the same four colours.
 EPZ_SOURCE_CLASSES <- "scripts/core/hormone_zonation_panels.R"
 EPZ_CLASS_COLS <- c("Ovaries pericentral" = "#bf2e2e", "Ovaries periportal" = "#ff6969",
   "Testes pericentral" = "#205cbc", "Testes periportal" = "#7ba7ff")
@@ -89,19 +88,12 @@ EPZ_NAMED_INTERACTIONS <- 5L
 epz_check_palette <- function() {
   src <- paste(readLines(EPZ_SOURCE_CLASSES, warn = FALSE), collapse = "\n")
   named <- sprintf('"%s" = "%s"', names(EPZ_CLASS_COLS), unname(EPZ_CLASS_COLS))
-  stopifnot("The shared sex-and-zone palette has changed; Figure 5G no longer matches it" =
+  stopifnot("The shared sex-and-zone palette has changed; Figure S17F no longer matches it" =
     all(vapply(named, function(pair) grepl(pair, src, fixed = TRUE), logical(1L))))
 }
 
-# The page is the slot Figure 6 gives this link, read from the measured layout rather than written
-# here, so the drawn page and the assembled figure can never disagree. Placed at 100%.
-epz_page <- function() {
-  layout <- utils::read.csv(EPZ_LAYOUT, stringsAsFactors = FALSE)
-  slot <- layout[layout$reference == "Fig5G", ]
-  stopifnot("Figure 5G has no single row in main_figure_layout.csv" = nrow(slot) == 1L,
-    "Figure 5G is not placed at 100%" = slot$scale == 1)
-  c(width = slot$width_pt, height = slot$height_pt)
-}
+# The page, in points; the panel is drawn at it and the row of Figure S17 is placed at one scale.
+epz_page <- function() c(width = 199, height = 199)
 
 # The side of the drawn square in points. coord_fixed() makes the square as large as the smaller of
 # the two directions allows once the axis furniture is taken off, so it follows the layout row
@@ -218,11 +210,11 @@ epz_panel <- function(d, square) {
   stopifnot("The enzyme Figure 2 follows is not drawn on this page" = nrow(lead) == 1L,
     "The lead enzyme is now one Figure 5 selects; this page no longer reads as a gonadal result" =
       !lead$selected,
-    "Figure 5G's lead enzyme is drawn in a colour the panel already uses for something else" =
+    "Figure S17F's lead enzyme is drawn in a colour the panel already uses for something else" =
       !toupper(lead_hex) %in% toupper(unname(colours)),
-    "Figure 5G's lead enzyme is drawn in black again, not the dark grey James asked for" =
+    "Figure S17F's lead enzyme is drawn in black again, not the dark grey James asked for" =
       !toupper(lead_hex) %in% c("#000000", "BLACK"),
-    "Figure 5G's lead enzyme no longer stands out against the panel's grey ground" =
+    "Figure S17F's lead enzyme no longer stands out against the panel's grey ground" =
       sum(grDevices::col2rgb(EPZ_LEAD_COLOUR)) < sum(grDevices::col2rgb("#CECECE")) - 300)
   # The names, placed in the empty ground away from their points and joined by a long leader, as
   # the first submission places names: one enzyme for each colour group that holds any and the five
@@ -270,13 +262,13 @@ epz_panel <- function(d, square) {
     min(sqrt((others$plot_x - place$plot_x[i])^2 + (others$plot_y - place$plot_y[i])^2))
   }, numeric(1L))
   length_units <- sqrt((place$plot_x - lead_x)^2 + (place$plot_y - place$label_y)^2)
-  stopifnot("A gene name of Figure 5G sits on an enzyme" = all(clear),
-    "A leader of Figure 5G passes over an enzyme that is not its own" = all(leader >= pmin(.5, neighbour) - 1e-9),
-    "A leader of Figure 5G is too short to say which enzyme its name belongs to" =
+  stopifnot("A gene name of Figure S17F sits on an enzyme" = all(clear),
+    "A leader of Figure S17F passes over an enzyme that is not its own" = all(leader >= pmin(.5, neighbour) - 1e-9),
+    "A leader of Figure S17F is too short to say which enzyme its name belongs to" =
       all(length_units > 3),
-    "A gene name of Figure 5G runs off the frame" =
+    "A gene name of Figure S17F runs off the frame" =
       all(left > -EPZ_FRAME & left + span < EPZ_FRAME & abs(place$label_y) < EPZ_FRAME))
-  # No key is written on this page. Figure 5H stands immediately to its right in the same row and
+  # No key is written on this page. Figure S17G stands immediately to its right in the same row and
   # fills its four boxes in these same four colours over named sexes and named zones; the position of
   # a coloured marker on these axes says the same thing its colour does, so a second key here would
   # only repeat it.
@@ -316,7 +308,7 @@ epz_write <- function(output) {
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   page <- epz_page()
   d <- epz_data()
-  manuscript_panel_graphics(epz_panel(d, epz_square_pt(page)), file.path(output, "Figure5G"),
+  manuscript_panel_graphics(epz_panel(d, epz_square_pt(page)), file.path(output, "FigureS17F"),
     msp_page_mm(page[["width"]]), msp_page_mm(page[["height"]]))
   message(sprintf(paste("%d enzymes; %d zonated at |t| > %.1f in at least one gonadal sex;",
     "r = %.3f between the two gonadal sexes; largest |t| %.2f, %d drawn on the +/- %d limit;",
@@ -331,11 +323,11 @@ epz_write <- function(output) {
   lead <- d[d$gene == EPZ_LEAD, ]
   message(sprintf("%s: ovaries t %.2f, testes t %.2f, interaction t %.2f, class %s", EPZ_LEAD,
     lead$x, lead$y, lead$interaction_t, ifelse(is.na(lead$class), "none", lead$class)))
-  invisible(file.path(output, "Figure5G.pdf"))
+  invisible(file.path(output, "FigureS17F.pdf"))
 }
 
 if (sys.nframe() == 0L) {
   args <- commandArgs(TRUE)
-  output <- if (length(args)) sub("^--output=", "", args[[1L]]) else "results/figure_panels/Figure5"
+  output <- if (length(args)) sub("^--output=", "", args[[1L]]) else "results/figure_panels/FigureS17"
   epz_write(output)
 }

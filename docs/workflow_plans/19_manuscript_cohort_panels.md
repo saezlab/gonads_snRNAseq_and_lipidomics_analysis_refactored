@@ -781,7 +781,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels
   --output=results/runs/sorted_maldi_20261219_v2
 ```
 
-Figure 5I (`scripts/reports/cohort_panels_sorted_chain.R`) draws the N-acyl chain
+Figure S17H (`scripts/reports/cohort_panels_sorted_chain.R`) draws the N-acyl chain
 axis of Figures 3J and S7D inside each gonadal sex and zone. Profiles are the
 sample-median-centred log2 raw areas of the S15E lipid fits, both ion modes,
 reduced to the chain-resolved sphingolipids of `scripts/core/n_acyl_chain.R`
@@ -814,7 +814,7 @@ over each chain length that is significant in both zones. C14 is not drawn: a ch
 needs three species, and C14 has one, Cer(18:1;O2/14:0), measured in all 20 fractions.
 
 The median male-minus-female limma t of each chain length, which that earlier
-panel drew, is still fitted and saved as `Figure5I_chain_axis.csv`: each
+panel drew, is still fitted and saved as `FigureS17H_chain_axis.csv`: each
 species is fitted by limma inside one zone, male against female, five mice per
 sex. C16 (9 species): −6.90 pericentral, −3.06 periportal. C22 (15 species):
 +6.37 and +4.42. Each of those curves follows the FCG curve (Spearman rho 0.86
@@ -829,7 +829,7 @@ males in both zones (−1.21 log2, q = 1.9 × 10−4 pericentral; −0.94,
 q = 1.0 × 10−3 periportal) and C22 higher (+1.10, q = 6.8 × 10−5; +0.95,
 q = 2.7 × 10−4). No interaction passes BH: for C16 the male-minus-female
 difference in log2 PC / PP is −0.27 (p = 0.023, exact p = 0.040, q = 0.18).
-Every sex effect of Figure 5I is male minus female; the lipid fits saved with S15E
+Every sex effect of Figure S17H is male minus female; the lipid fits saved with S15E
 are female minus male. The analysis was chosen after the main results were
 known.
 

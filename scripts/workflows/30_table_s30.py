@@ -561,11 +561,8 @@ PANELS = [
  ("5", "D", "Four representative zonal gene-lipid subnetworks", ["FCG_ZON", "FCG_LIP"], "-", "Fig5D"),
  ("5", "E", "Mtmr11 knockdown RNA level", ["KD_MTMR11"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig5E"),
  ("5", "F", "Mtmr11: male PP in vivo r vs in vitro KD lipid t", ["FCG_ZON", "FCG_LIP", "KD_MTMR11_LIP"], "22 male FCG mice; n = 4 per group", "Fig5F"),
- ("5", "G", f"Zonation of the {n_enzymes} chain-length/saturation enzymes in each gonadal sex", ["FCG_ZON", "FCG_RNA"], "-", "Fig5G"),
- ("5", "H", "Cers6 by gonadal sex inside each hepatocyte zone", ["FCG_ZON"], "21 gonadal female, 22 gonadal male", "Fig5H"),
  # The spatial-sorting design cartoon was 5I until 28 December 2026, when it was folded into Figure 4F
  # and dropped from Figure 5; the chain panel that was J took the letter back.
- ("5", "I", "Sphingolipid abundance by N-acyl chain length in each gonadal sex and zone of sorted hepatocytes", ["SORT"], "n = 5 mice per sex", "Fig5I"),
  ("6", "A", "Western diet study design", ["WD"], "n = 7 per sex and diet", "Fig6A"),
  ("6", "B", "Body weight by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig6B"),
  ("6", "C", "Composite liver pathology score by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig6C"),
@@ -678,6 +675,9 @@ PANELS = [
  ("S17", "C", "FCG sex x zone interaction vs zonation after GDX and GDX + T", ["FCG_ZON", "GDX_HR_ZON"], "-", "FigS17C"),
  ("S17", "D", "Zonation markers after Mtmr11 siRNA", ["KD_MTMR11"], "-", "FigS17D"),
  ("S17", "E", "Cell death and stress programmes, every in vitro arm and culture vs fresh hepatocytes", ["KD_ALL", "LIPTREAT", "SORT"], "33 arms, 4 wells per arm (2 in the March rounds); fresh reference 5 female mice, 10 libraries", "FigS17E"),
+ ("S17", "F", f"Zonation of the {n_enzymes} chain-length/saturation enzymes in each gonadal sex", ["FCG_ZON", "FCG_RNA"], "-", "FigS17F"),
+ ("S17", "G", "Cers6 by gonadal sex inside each hepatocyte zone", ["FCG_ZON"], "21 gonadal female, 22 gonadal male", "FigS17G"),
+ ("S17", "H", "Sphingolipid abundance by N-acyl chain length in each gonadal sex and zone of sorted hepatocytes", ["SORT"], "n = 5 mice per sex", "FigS17H"),
  ("S18", "A", "WD cohort QC: liver-to-body weight, sci-RNA-seq and lipid metrics", ["WD"], "one liver weight missing (n = 6 female WD)", "FigS18A"),
  ("S18", "B", "Liver weight by sex and diet", ["WD"], "n = 7 mice per sex and diet; n = 6 for female WD", "FigS18B"),
  ("S18", "C", "Representative whole livers and Sirius Red staining by sex and diet", ["WD"], "representative", "FigS18C"),
@@ -703,7 +703,7 @@ SPECIAL = {  # per-panel overrides on top of the cohort join
  ("S5", "C"): dict(n_add=VEHICLE_22), ("S5", "D"): dict(n_add=VEHICLE_22),
 }
 # ("5", "I") was here while 5I was the spatial-sorting design cartoon; it left Figure 5 for Figure 4F on
-# 28 December 2026 and Figure 5I is now the N-acyl chain panel, which is not a schematic.
+# 28 December 2026 and Figure 5I was then the N-acyl chain panel (S17H since 31 December 2026), which is not a schematic.
 SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("3", "H"), ("6", "A")}
 
 idx = json.load(open(track("docs/manuscript_index.json", "panel -> workflow/asset map")))
@@ -1027,7 +1027,7 @@ for k in ("HUMPROT",):
 # points to the panels that show their lipids.
 PICK = {
  "GDX_HR": {"csb177_rna": "S5C S2F", "csb177_lip": "S5D"},
- "SORT": {"tfn29_lip": "4G 4J S1H S1I S17A 5I S15E S15F S15G", "tfn29_met": "S15A", "tfn29_rna": "S5F S7C S17A S15A S17E S13G"},
+ "SORT": {"tfn29_lip": "4G 4J S1H S1I S17A S17H S15E S15F S15G", "tfn29_met": "S15A", "tfn29_rna": "S5F S7C S17A S15A S17E S13G"},
  "KO": {"csb327_lip": "3G S1I S2E S2B S2C", "csb327_prot": "2G 3E S5F S7C"},
  "PNPLA3KO": {"pnpla3_lip": "S1I S5H", "pnpla3_rna": "S5F S7C S13G S17A"},
  "KD_CSB334": {"k334_rna": "2H", "k334_lip": "2I S8C"},

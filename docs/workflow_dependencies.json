@@ -1276,7 +1276,7 @@
      "mode": "--cohort=gdx: generated under the selected fresh --output"
     },
     {
-     "name": "Figure 5H: Cers6 by gonadal sex inside each zone, with its tables",
+     "name": "Figure S17G: Cers6 by gonadal sex inside each zone, with its tables",
      "paths": [
       "results/current/04_pericentral_and_periportal_hepatocyte_bias/enzyme_zone_by_sex/"
      ],
@@ -3355,8 +3355,8 @@
       "data/metabolomics/sorted_hepatocytes_exp1_20261106_pos.csv"
      ],
      "producer": "curated",
-     "mode": "assays S1H and sorted S15A/S15E/S15F/5I",
-     "role": "Curated MS-DIAL areas for paired PC and PP fractions. S1H uses negative-mode lipid raw areas. S15A uses the negative-mode small molecules. S15E plots negative-mode TIC areas of PI 36:2 and PI 40:6 and fits both lipid ion modes' raw areas. Figure 5I fits the raw areas of the chain-resolved sphingolipids of both ion modes inside each zone.",
+     "mode": "assays S1H and sorted S15A/S15E/S15F/S17H",
+     "role": "Curated MS-DIAL areas for paired PC and PP fractions. S1H uses negative-mode lipid raw areas. S15A uses the negative-mode small molecules. S15E plots negative-mode TIC areas of PI 36:2 and PI 40:6 and fits both lipid ion modes' raw areas. Figure S17H fits the raw areas of the chain-resolved sphingolipids of both ion modes inside each zone.",
      "availability_note": "The sorted-hepatocyte lipid exports are tracked under data/metabolomics/; the small-molecule raw folder is a local DKFZ path. Both are curated exports from the November core-facility archives, with LF line endings (archive checksums in the folder README)."
     },
     {
@@ -3365,7 +3365,7 @@
       "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv"
      ],
      "producer": "07",
-     "mode": "sorted 5I",
+     "mode": "sorted S17H",
      "role": "The FCG curve of Figures 3J and S7D, with which the curve of each sorted zone is compared."
     },
     {
@@ -3621,11 +3621,11 @@
      "mode": "sirna"
     },
     {
-     "name": "Figure S15A, sorting benchmark data, S15E lipid source data, S15F sorted vs MALDI-MSI comparison and the Figure 5I N-acyl chain axis",
+     "name": "Figure S15A, sorting benchmark data, S15E lipid source data, S15F sorted vs MALDI-MSI comparison and the Figure S17H N-acyl chain axis",
      "paths": [
       "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS15A.pdf",
       "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS15F.pdf",
-      "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/Figure5I.pdf",
+      "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS17H.pdf",
       "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/source_data/"
      ],
      "mode": "sorted"
@@ -6267,12 +6267,12 @@
   },
   {
    "id": "enzyme_panel_zonation",
-   "name": "Figure 5G: the chain-length and saturation enzyme panel, in zonation",
+   "name": "Figure S17F: the chain-length and saturation enzyme panel, in zonation",
    "entrypoints": [
     "scripts/reports/enzyme_panel_zonation.R"
    ],
    "plan": "docs/workflow_plans/05_zonation_analysis.md",
-   "purpose": "Draw Figure 5G at its slot size: every hepatocyte-expressed enzyme of the lipid-structure panel placed on Figure 5A's axes, at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, coloured by the four sex-and-zone classes of Figure 5A-B where |t| > 4.4 in exactly one gonadal sex and the sex-by-zone interaction |t| > 4.4, all at one size, and with Cers6 in dark grey.",
+   "purpose": "Draw Figure S17F at its slot size: every hepatocyte-expressed enzyme of the lipid-structure panel placed on Figure 5A's axes, at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, coloured by the four sex-and-zone classes of Figure 5A-B where |t| > 4.4 in exactly one gonadal sex and the sex-by-zone interaction |t| > 4.4, all at one size, and with Cers6 in dark grey.",
    "status": "Plot-only entry; its artwork moves into Figure 4F",
    "inputs": [
     {
@@ -6295,30 +6295,20 @@
      "mode": "plot-only",
      "role": "The two drawn axes, the sex x zone interaction t of the colour rule, and Figure 5's own selection",
      "availability_note": "Shipped in Git."
-    },
-    {
-     "name": "Measured main-figure layout",
-     "paths": [
-      "results/figure_panels/main_figure_layout.csv"
-     ],
-     "producer": "curated",
-     "mode": "plot-only",
-     "role": "The Fig5G row gives the page its width and height, so the drawn page and the assembled figure cannot disagree",
-     "availability_note": "Shipped in Git."
     }
    ],
    "outputs": [
     {
      "name": "One Figure 6 panel page",
      "paths": [
-      "results/figure_panels/Figure5/Figure5G.pdf"
+      "results/figure_panels/FigureS17/FigureS17F.pdf"
      ],
      "mode": "plot-only"
     }
    ],
    "calls": [],
    "validation": "Re-fits nothing. Checks that the drawn points are exactly the hepatocyte-expressed rows of the enzyme panel, that every one of them is present in the zonation fit, that the ringed enzymes are the ones whose interaction t passes Figure 5's own threshold, that every selected enzyme is named on the page, that no enzyme falls outside the drawn square or stands under a placed name or the colour key, and that the page matches its row of main_figure_layout.csv. No gene count or gene name is written into the file except the two names the page places by hand.",
-   "overwrite": "Writes only Figure5G.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
+   "overwrite": "Writes only FigureS17F.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
    "commands": [
     {
      "command": "Rscript scripts/reports/enzyme_panel_zonation.R --output=results/runs/figure6g_panel",

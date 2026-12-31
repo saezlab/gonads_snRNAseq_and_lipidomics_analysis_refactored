@@ -73,30 +73,30 @@ and `TableS26_expt2_ion_statistics.csv`. Panel: `results/figure_panels/FigureS15
   statistics (807; the S15E values for PI 36:2 and PI 40:6 are reproduced).
 - `FigureS15F_sorted_maldi_expt2_ions.csv`: the Experiment 2 matches.
 
-## Figure 5I: N-acyl chain axis in each gonadal sex and zone
+## Figure S17H: N-acyl chain axis in each gonadal sex and zone
 
 Workflow 19 `--cohort=sorted --panels=6I` (`scripts/reports/cohort_panels_sorted_chain.R`), on the
 tracked curated exports and the FCG curve of Figures 3H and S7D
-(`fcg_sex_effect_by_nacyl_chain.csv`). Panel: `results/figure_panels/Figure5/Figure5I.pdf`.
+(`fcg_sex_effect_by_nacyl_chain.csv`). Panel: `results/figure_panels/FigureS17/FigureS17H.pdf`.
 Profiles are the sample-median-centred log2 raw areas of the S15E lipid fits, both ion modes, reduced
 to the 83 chain-resolved sphingolipids. Every sex effect in these tables is male minus female.
 
-- `Figure5I_chain_axis.csv`: median limma t (male against female, five mice per sex,
+- `FigureS17H_chain_axis.csv`: median limma t (male against female, five mice per sex,
   fitted inside one zone) of the species of each N-acyl chain length with at least three species.
   C16 (9 species): −6.90 pericentral, −3.06 periportal. C22 (15 species): +6.37, +4.42.
-- `Figure5I_chain_axis_vs_fcg.csv`: Spearman correlation of each zone's curve with the FCG curve
+- `FigureS17H_chain_axis_vs_fcg.csv`: Spearman correlation of each zone's curve with the FCG curve
   over the eight chain lengths (0.86 pericentral, 0.95 periportal).
-- `Figure5I_chain_set_tests.csv`: one mean per mouse and zone for each chain length. Sex inside each
+- `FigureS17H_chain_set_tests.csv`: one mean per mouse and zone for each chain length. Sex inside each
   zone (pooled-variance t-test), zonation inside each sex (paired t-test on log2 PC / PP) and the
   sex × zone interaction (pooled-variance t-test and the exact test over the 252 relabellings of sex),
   with BH over the eight chain lengths for each test. C16 is lower in males in both zones
   (−1.21 log2, q = 1.9 × 10−4; −0.94, q = 1.0 × 10−3) and C22 higher (+1.10, q = 6.8 × 10−5; +0.95,
   q = 2.7 × 10−4). No sex × zone interaction passes BH (C16: p = 0.023, exact p = 0.040, q = 0.18).
-- `Figure5I_chain_set_group_means.csv`: the four drawn curves. The mean and standard error of the
+- `FigureS17H_chain_set_group_means.csv`: the four drawn curves. The mean and standard error of the
   per-mouse means in each gonadal sex and zone. C16: females 1.96 pericentral and 1.97 periportal,
   males 0.75 and 1.03 log2. C22: females 0.82 and 0.87, males 1.92 and 1.82. The difference between
-  the two groups of a zone is the sex effect of `Figure5I_chain_set_tests.csv`, which the producer
-  asserts on every run. The panel drew the median t of `Figure5I_chain_axis.csv` as two curves until
+  the two groups of a zone is the sex effect of `FigureS17H_chain_set_tests.csv`, which the producer
+  asserts on every run. The panel drew the median t of `FigureS17H_chain_axis.csv` as two curves until
   27 December 2026, when it took four curves in the four sex × zonation colours. Later the same day
   the C16 attribution stopped being a larger, fully saturated marker and became a pale tint behind
   the C16 half-interval of the x axis, in the style of Figure 1J; every marker is now one size and
@@ -118,8 +118,8 @@ to the 83 chain-resolved sphingolipids. Every sex effect in these tables is male
   over it, and the colour is the enzyme's sex bias and not the lipids' — Elovl1 is male-biased while
   the C24-C26 lipids under its band are female-biased here. Elovl1's star covers C24, C25 and C26,
   every one of which is significant in both zones (q 1.4 × 10−4 to 0.034). No number changed.
-- `Figure5I_chain_set_per_mouse.csv`: those per-mouse means.
-- `Figure5I_chain_species_sex_within_zone.csv`: the per-species fits behind the medians.
+- `FigureS17H_chain_set_per_mouse.csv`: those per-mouse means.
+- `FigureS17H_chain_species_sex_within_zone.csv`: the per-species fits behind the medians.
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=6I \

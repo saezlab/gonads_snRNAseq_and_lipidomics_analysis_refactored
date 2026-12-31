@@ -206,7 +206,7 @@ audit refresh against saved models and archived references. It can rewrite
 presentation/audit outputs and must not be confused with read-only validation.
 Runtime adaptations, source/fit hashes, execution logs and warnings are retained.
 
-## Figure 5H: Cers6 by gonadal sex inside each zone
+## Figure S17G: Cers6 by gonadal sex inside each zone
 
 `scripts/reports/enzyme_zone_by_sex.R` reads the scaled expression this workflow's FCG model was
 fitted to (`data/RNA/zonation/current/fcg/`, one pericentral and one periportal profile for each of
@@ -247,9 +247,9 @@ Rscript scripts/reports/zonation_lipid_enzymes.R --validate-only
 Rscript scripts/reports/zonation_lipid_enzymes.R --output=results/runs/NEW_DIR
 ```
 
-## Figure 5G: the chain-length enzyme panel, in zonation
+## Figure S17F: the chain-length enzyme panel, in zonation
 
-`scripts/reports/enzyme_panel_zonation.R` draws the first panel of Figure 5's bottom row, which puts
+`scripts/reports/enzyme_panel_zonation.R` draws the first panel of the bottom row of Figure S17, which puts
 Figure 2's question on this workflow's axes: every hepatocyte-expressed enzyme of the lipid-structure
 panel (Table S15, Workflow 26; 324 enzymes) is placed at its periportal minus pericentral t inside
 ovary-bearing mice (`portalova_vs_centralova`) against the same inside testis-bearing mice
@@ -259,8 +259,7 @@ sex x zone interaction |t| > 4.4. Figure 5A also asks for |t| < 1 in the other s
 applied here. Every point is one size and the grey ones are drawn first. The five coloured enzymes with
 the largest interaction |t| are named, with one enzyme of each class and *Cers6*. Nothing is refitted.
 
-The tables are read at run time, and the page size is read from the `Fig5G` row of
-`results/figure_panels/main_figure_layout.csv`.
+The tables are read at run time. The page is 199 x 199 pt.
 
 108 of the 324 enzymes reach |t| > 4.4 in at least one gonadal sex, and the two sexes agree (Pearson
 r = 0.84 over all 324). Eleven are coloured: *Abca3* and *Pnpla3* (female periportal); *Acer2*, *Acer3*,

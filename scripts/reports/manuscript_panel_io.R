@@ -114,7 +114,7 @@ MSP_TEXT_PT <- c(7, 9)
 MSP_AXIS_PT <- 0.2
 
 # The neutral emphasis colour for the enzyme this paper follows, Cers6, wherever a panel marks it apart from
-# the colour scheme it is drawn in rather than inside it. Figure 5G drew that marker in black until
+# the colour scheme it is drawn in rather than inside it. Figure S17F drew that marker in black until
 # 28 December 2026, when James asked for a dark grey instead; it is named here rather than written into one
 # script because Cers6 is marked out in Figure 2E and in the knockdown read-outs too, and the three must not
 # drift apart. It is deliberately not one of the gonadal or zonation colours, and not black: a panel that
@@ -943,7 +943,7 @@ msp_p_expression <- function(p) {
   bquote(italic(p) == .(parts[1L]) %*% 10^.(as.integer(parts[2L])))
 }
 
-# One plot in the box style of Figures 5E and 5H: a box a sex in its colour, females left and males right, a black point a
+# One plot in the box style of Figures 5E and S17G: a box a sex in its colour, females left and males right, a black point a
 # mouse, a dashed line at zero, behind them, and the bracket of the sex comparison. p is written over the bracket.
 msp_pc_pp_plot <- function(values, sex, row, left, p, name = NULL, axis = FALSE, radius = 1.42) {
   scale <- MSP_PC_PP_ROWS[[row]]

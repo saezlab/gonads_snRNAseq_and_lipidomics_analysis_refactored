@@ -48,7 +48,7 @@ assay_april_efficiency <- function(input, genes, width_mm = NULL, height_mm = NU
     dplyr::mutate(label = sprintf("p = %.2f", p_value))
   colours <- c(Cyp2d9 = "#526FB1", Cyp2c38 = "#D54D48", Mtmr11 = unname(get_color_palette("zonation_gonad")[["TPP"]]))
   single <- length(genes) == 1L
-  assay_scaled_box(points, tests, colours[genes], if (single) "expression\n(max-normalised)" else "Gene expression\n(max-normalised)",
+  assay_scaled_box(points, tests, colours[genes], if (single) paste0("expression\n(max-normali", if (identical(unname(genes), "Mtmr11")) "z" else "s", "ed)") else "Gene expression\n(max-normalised)",
     if (!is.null(width_mm)) width_mm else if (single) 30 else 44,
     if (!is.null(height_mm)) height_mm else 42, italic = TRUE, fold_gene = single)
 }

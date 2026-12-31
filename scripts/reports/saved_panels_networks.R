@@ -775,7 +775,8 @@ msp_lipid_validation <- function(panel, io, paths) {
   two_sf <- fig3 || panel == "S9C"
   p <- ggplot2::ggplot(points, ggplot2::aes(x, plot_t)) +
     ggplot2::geom_smooth(ggplot2::aes(y = trend_t), method = "lm", formula = y ~ x,
-      colour = "grey50", fill = "grey65", alpha = .45, linewidth = .35) +
+      colour = "grey50", fill = "grey65", alpha = .45,
+      linewidth = if (panel == "5F") msp_pt_to_linewidth(.187) else .35) +  # 5F: the weight of the trend line of Figure 1C
     ggplot2::geom_point(colour = colour, shape = 16, size = .95) +
     ggplot2::annotate("label", x = box_x, y = limits[4L], label = sprintf("ULM score\n%s", sub("^-", "\u2212", sprintf(if (two_sf) "%.2g" else "%.3g", score))),
       family = manuscript_panel_font, size = 7, size.unit = "pt", hjust = .5, vjust = 1, linewidth = .16,
@@ -807,7 +808,8 @@ msp_lipid_validation <- function(panel, io, paths) {
   p$layers <- c(list(zero), p$layers)
   tables <- list(points = points, ULM = stats)
   if (length(labels)) {
-    p <- p + msp_placed_labels(points, placement, "lipid", "x", "plot_t", colour, gap = .012 * diff(limits[1:2]))
+    p <- p + msp_placed_labels(points, placement, "lipid", "x", "plot_t", colour, gap = .012 * diff(limits[1:2]),
+      line = if (panel == "5F") msp_pt_to_linewidth(.258) else .2)  # 5F: the leader weight of Figure 1C
     tables$fixed_labels <- merge(points, placement, by = "lipid")[c("lipid", "x", "plot_t", "label_x", "label_y")]
   }
   # The Mtmr11 scatter (24 December 2026) was drawn 59 x 62 mm

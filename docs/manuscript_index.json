@@ -5,7 +5,7 @@
     "2": "ABCDEFGHI",
     "3": "ABCDEFGHIJK",
     "4": "ABCDEFGHIJK",
-    "5": "ABCDEFGHI",
+    "5": "ABCDEF",
     "6": "ABCDEFGHIJKLM",
     "S1": "ABCDEFGHI",
     "S2": "ABCDEF",
@@ -23,7 +23,7 @@
     "S14": "ABCDEF",
     "S15": "ABCDEFG",
     "S16": "ABCD",
-    "S17": "ABCDE",
+    "S17": "ABCDEFGH",
     "S18": "ABCDE",
     "S19": "ABCDEFG"
   },
@@ -2605,6 +2605,72 @@
     },
     {
       "refs": [
+        "FigS17F"
+      ],
+      "sections": [
+        "05"
+      ],
+      "title": "Zonation of the chain-length and saturation enzyme panel in each gonadal sex",
+      "state": "output",
+      "producer": "enzyme_panel_zonation",
+      "workflows": [
+        "05",
+        "26"
+      ],
+      "assets": [
+        "scripts/reports/enzyme_panel_zonation.R",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/tables/TableS15_enzyme_panel.csv",
+        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv",
+        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/sex_specific_zonation_genes_summary.csv"
+      ],
+      "note": "The lipid-structure enzyme panel of Figure 2, read in the zonation fit Figure 5 is built on. Every hepatocyte-expressed enzyme of Table S15 (324) is drawn at its periportal minus pericentral t in ovary-bearing mice against the same in testis-bearing mice, Figure 5A's axes. An enzyme is coloured, in the four sex-and-zone classes of Figure 5A-B, when |t| > 4.4 in exactly one gonadal sex and the sex-by-zone interaction |t| > 4.4: 11 of 324 (0 female pericentral, 2 female periportal, 8 male pericentral, 1 male periportal). All points are one size and the grey ones are drawn first. The five coloured enzymes with the largest interaction |t| (Elovl3, Acer2, Apoc1, Apoa2 and Abca3) are named, with the one enzyme of the male periportal class (Serinc5), and Cers6 is dark grey with a bold name. Nothing is fitted: the panel reads its tables at run time. Page 199 x 199 pt, placed at 100%. In the supplement since 31 December 2026, with the other two panels of the former bottom row of Figure 5; the pages of Figure S17 are placed at one scale below 100%."
+    },
+    {
+      "refs": [
+        "FigS17G"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Cers6 by gonadal sex inside each hepatocyte zone",
+      "state": "output",
+      "producer": "05",
+      "workflows": [],
+      "assets": [
+        "scripts/reports/enzyme_zone_by_sex.R",
+        "docs/workflow_plans/05_zonation_analysis.md",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/enzyme_zone_by_sex/tables/enzyme_zone_by_sex_contrasts.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/enzyme_zone_by_sex/tables/enzyme_zone_by_sex_expression.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_differential_results.csv"
+      ],
+      "note": "Scaled expression of the pericentral and the periportal profile of each of the 43 FCG mice (21 with ovaries, 22 with testes), with the saved Workflow 05 contrasts of Table S24; nothing is refitted. Testes minus ovaries: −1.73 SD pericentrally (FDR 5.1 × 10−20) and −1.47 SD periportally (FDR 1.6 × 10−16). Their difference (+0.26 SD, p = 0.020) does not pass BH over the genes (FDR 0.13). Centre panel of Figure 5’s bottom row, between the enzyme cloud it names an enzyme of and the sphingolipid chain axis that enzyme sets. Its four box fills are the sex-and-zone colours S17F draws, over columns named sex first and zone second — F PC, F PP, M PC, M PP — so the row needs no separate key. The boxes were grey and the colour sat in the column names until 27 December 2026, when the names went black and the fills took it; the order of the columns has not changed. Page 157 x 199 pt, placed at 100%. In the supplement since 31 December 2026, with the other two panels of the former bottom row of Figure 5; the pages of Figure S17 are placed at one scale below 100%."
+    },
+    {
+      "refs": [
+        "FigS17H"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Sphingolipid sex difference by N-acyl chain length in each zone of sorted hepatocytes",
+      "state": "output",
+      "producer": "19",
+      "workflows": [
+        "07"
+      ],
+      "assets": [
+        "scripts/reports/cohort_panels_sorted_chain.R",
+        "scripts/core/n_acyl_chain.R",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS17H_chain_axis.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS17H_chain_set_group_means.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS17H_chain_set_tests.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS17H_chain_axis_vs_fcg.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv"
+      ],
+      "note": "Workflow 19 fits each chain-resolved sphingolipid inside one zone (limma, male against female, five mice per sex; sample-median-centred log2 raw areas, both ion modes). The panel draws ONE CURVE PER ZONE of the male-minus-female difference in the mean relative abundance of the species of each N-acyl chain length, in grey25 (pericentral) and grey62 (periportal); the median male-minus-female t of every length, and each group's own level, are kept as source tables. The axis was two curves of male minus female t until 27 December 2026, then four absolute-abundance curves in the four sex × zonation colours, and is a difference again from 28 December 2026 (James: \"change the y axis to male-female or whichever measure will better show off the significant m vs f differences\"): every point is then the sex effect itself, and the two curves cross zero. A difference axis has no sex colour left, so the colours are the two zones and the key names them; S17G two panels to the left still keys the four sex × zone colours. The values are read from the test table, so the number under a star and the q it is drawn from are one number. C16 is lower in males in both zones (−1.21 and −0.94 log2; BH q = 1.9 × 10−4 and 1.0 × 10−3 over the eight chain lengths) and C22 higher (+1.10, +0.95); no sex × zone interaction passes BH (C16 p = 0.023, q = 0.18), which is why the two zone curves run close together. The median t of each zone still follows the FCG curve Workflow 07 contributes (Spearman rho 0.86 and 0.95). TWO STRETCHES OF THE X AXIS ARE TINTED, each in the gonadal colour of the enzyme's own measured sex bias and in the style of Figure 1J; every mark on the axis is one size and at full strength. Cers6 (female, red) over C16, the C16:0 N-acyl set the knockdown experiments test it on; Elovl1 (male, blue) over C24-C26, the C24+ N-acyl set Figure 2I reports for it. A tint says that an enzyme THIS WORK KNOCKED DOWN acts on that stretch, coloured by its own sex bias in hepatocytes - not that the enzyme explains the lipid values drawn over it; the chain-length specificities are prior knowledge from the literature and the legend cites them as such. Note that the colour is the enzyme's bias and not the lipids': Elovl1 is male-biased (t = 5.31, FDR 5.4 × 10−5) while the C24-C26 lipids under its band are female-biased here. N18 and N22 are NOT tinted - Cers1 is not expressed in hepatocytes, Cers4 is flat (t = −0.02) and Cers2 is not sex-biased (FDR 0.155) - and Elovl3, the strongest male-biased elongase, is left out entirely because it was never a knockdown arm (James, 28 December 2026). The enzyme's name stands just outside its tint: to the right for Cers6, whose band ends at C17, and mirrored to the left for Elovl1, whose band runs to the axis's own limit. THE STARS ARE ON THE POINTS from 28 December 2026 (James: \"make the asterisks bigger and directly above the pink points with a significant difference (more than 2 if needed)\"), 11 pt and one per chain length, over the higher of that length's two zone points; they stood one per tinted band while the axis drew four curves, because no point on the page was then a difference. A star says that the sex effect at that length is significant in BOTH zones, q ≤ 0.05, five female against five male mice, and nothing else. SEVEN OF THE EIGHT lengths carry one; C20 (q = 0.89 and 0.86) does not, and the gap over it is the panel's own control. It is NOT a sex × zone interaction - no chain length passes BH on that term. The stars are defined in the legend, the two curves are keyed by their zone names in the curves' own greys, Cers6 (red) and Elovl1 (blue) are named on their tints, and the producer asserts that the two zones agree on which lengths are significant, that exactly seven are starred and C20 is not among them, that no interaction is significant, that each band holds exactly its enzyme's own lengths and that both tints stay paler than every curve. The panel carries the heading \"Spatially sorted hepatocytes\", 8 pt Arial Bold since 30 December 2026, the size of the axis titles, and S17H alone, so Figure 4's XENIUM and SPATIAL LIPIDOMICS stay at 12 pt and assay headings are no longer one size across the paper - CENTRED OVER THE X AXIS rather than the page, in a 15 pt strip at the top of its own page; the page keeps the row's height because the row shares one bottom edge, so the heading is paid for out of the PLOT (James: \"make the pannel a bit shorter to accomodate it\"). Last of the THREE panels of Figure 5's bottom row. The axis starts at C16 because a chain length needs three species: C14 has one N-acyl-resolved species, Cer(18:1;O2/14:0), measured in all 20 fractions, so it is not marked as undetected. Page 193 x 199 pt, placed at 100%. In the supplement since 31 December 2026, with the other two panels of the former bottom row of Figure 5; the pages of Figure S17 are placed at one scale below 100%. The band of Elovl1 is a neutral gray since the same day (James): it marks the chain lengths Elovl1 makes and says nothing about sex, because the C24-C26 values drawn on it are female-biased. Male and female symbols stand at the ends of the y axis."
+    },
+    {
+      "refs": [
         "FigS18A"
       ],
       "sections": [
@@ -4381,72 +4447,6 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/primary_contrasts.csv"
       ],
       "note": "The three primary interaction contrasts of the Workflow 15 CF453 fit for all 18,680 eligible genes, re-exported verbatim from cf453_direct_diet/tables/overview.csv by scripts/reports/cf453_diet_gene_interaction_table.py; nothing is refitted and no digit is reformatted. Positive sex is male minus female, positive zone is periportal minus pericentral, diet is Western minus standard. diet_sex = (DS_PC + DS_PP)/2, the diet x sex interaction averaged over zones, positive meaning the Western-minus-standard change is more positive in males than in females; diet_zone = (DZ_female + DZ_male)/2; diet_sex_zone = DS_PP - DS_PC = DZ_male - DZ_female. The script checks those definitions against the saved eight-cell weight matrix in primary_contrasts.csv and fails if they drift. One Benjamini-Hochberg family pools all 18,680 genes x these three contrasts (56,040 tests): 148 genes reach q <= 0.05 for diet_sex (90 positive, 58 negative), 332 for diet_zone and 133 for diet_sex_zone. Effects are natural-log normalized expression differences, not log2 fold changes (Workflow 15 plan, line 129), so the column is named effect_natural_log. This table establishes interactions, never inductions: the saved fit holds no within-sex Western-diet-versus-standard-diet gene contrast, and no such gene contrast exists anywhere in results/current (Workflow 47 plan, section 2, item 1). It supports the Discussion sentence on Scd1, whose diet_sex effect is +0.7796 (SE 0.1396; t = 5.585; p = 9.69e-07; q = 4.21e-04; 95% CI 0.499 to 1.060), the 17th smallest q of the 18,680 genes in that contrast; the paper may say the diet response of Scd1 is more positive in males than in females, not that Scd1 rises in males and not in females. Not yet checked, and worth checking: whether the '10 of the 35 genes showed a direct diet x sex x zone interaction at BH q <= 0.05' quoted for Figure 6G is read from this table's diet_sex_zone column and this BH family, in which case Figure 6H should cite Table S33 as well."
-    },
-    {
-      "refs": [
-        "Fig5G"
-      ],
-      "sections": [
-        "05"
-      ],
-      "title": "Zonation of the chain-length and saturation enzyme panel in each gonadal sex",
-      "state": "output",
-      "producer": "enzyme_panel_zonation",
-      "workflows": [
-        "05",
-        "26"
-      ],
-      "assets": [
-        "scripts/reports/enzyme_panel_zonation.R",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/tables/TableS15_enzyme_panel.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/t_table_zonation.csv",
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/sex_specific_zonation_genes_summary.csv"
-      ],
-      "note": "The lipid-structure enzyme panel of Figure 2, read in the zonation fit Figure 5 is built on. Every hepatocyte-expressed enzyme of Table S15 (324) is drawn at its periportal minus pericentral t in ovary-bearing mice against the same in testis-bearing mice, Figure 5A's axes. An enzyme is coloured, in the four sex-and-zone classes of Figure 5A-B, when |t| > 4.4 in exactly one gonadal sex and the sex-by-zone interaction |t| > 4.4: 11 of 324 (0 female pericentral, 2 female periportal, 8 male pericentral, 1 male periportal). All points are one size and the grey ones are drawn first. The five coloured enzymes with the largest interaction |t| (Elovl3, Acer2, Apoc1, Apoa2 and Abca3) are named, with the one enzyme of the male periportal class (Serinc5), and Cers6 is dark grey with a bold name. Nothing is fitted: the panel reads its tables at run time. Page 199 x 199 pt, placed at 100%."
-    },
-    {
-      "refs": [
-        "Fig5H"
-      ],
-      "sections": [
-        "04"
-      ],
-      "title": "Cers6 by gonadal sex inside each hepatocyte zone",
-      "state": "output",
-      "producer": "05",
-      "workflows": [],
-      "assets": [
-        "scripts/reports/enzyme_zone_by_sex.R",
-        "docs/workflow_plans/05_zonation_analysis.md",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/enzyme_zone_by_sex/tables/enzyme_zone_by_sex_contrasts.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/enzyme_zone_by_sex/tables/enzyme_zone_by_sex_expression.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_differential_results.csv"
-      ],
-      "note": "Scaled expression of the pericentral and the periportal profile of each of the 43 FCG mice (21 with ovaries, 22 with testes), with the saved Workflow 05 contrasts of Table S24; nothing is refitted. Testes minus ovaries: −1.73 SD pericentrally (FDR 5.1 × 10−20) and −1.47 SD periportally (FDR 1.6 × 10−16). Their difference (+0.26 SD, p = 0.020) does not pass BH over the genes (FDR 0.13). Centre panel of Figure 5’s bottom row, between the enzyme cloud it names an enzyme of and the sphingolipid chain axis that enzyme sets. Its four box fills are the sex-and-zone colours 5G draws, over columns named sex first and zone second — F PC, F PP, M PC, M PP — so the row needs no separate key. The boxes were grey and the colour sat in the column names until 27 December 2026, when the names went black and the fills took it; the order of the columns has not changed. Page 157 x 199 pt, placed at 100%."
-    },
-    {
-      "refs": [
-        "Fig5I"
-      ],
-      "sections": [
-        "04"
-      ],
-      "title": "Sphingolipid sex difference by N-acyl chain length in each zone of sorted hepatocytes",
-      "state": "output",
-      "producer": "19",
-      "workflows": [
-        "07"
-      ],
-      "assets": [
-        "scripts/reports/cohort_panels_sorted_chain.R",
-        "scripts/core/n_acyl_chain.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure5I_chain_axis.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure5I_chain_set_group_means.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure5I_chain_set_tests.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure5I_chain_axis_vs_fcg.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv"
-      ],
-      "note": "Workflow 19 fits each chain-resolved sphingolipid inside one zone (limma, male against female, five mice per sex; sample-median-centred log2 raw areas, both ion modes). The panel draws ONE CURVE PER ZONE of the male-minus-female difference in the mean relative abundance of the species of each N-acyl chain length, in grey25 (pericentral) and grey62 (periportal); the median male-minus-female t of every length, and each group's own level, are kept as source tables. The axis was two curves of male minus female t until 27 December 2026, then four absolute-abundance curves in the four sex × zonation colours, and is a difference again from 28 December 2026 (James: \"change the y axis to male-female or whichever measure will better show off the significant m vs f differences\"): every point is then the sex effect itself, and the two curves cross zero. A difference axis has no sex colour left, so the colours are the two zones and the key names them; 5H two panels to the left still keys the four sex × zone colours. The values are read from the test table, so the number under a star and the q it is drawn from are one number. C16 is lower in males in both zones (−1.21 and −0.94 log2; BH q = 1.9 × 10−4 and 1.0 × 10−3 over the eight chain lengths) and C22 higher (+1.10, +0.95); no sex × zone interaction passes BH (C16 p = 0.023, q = 0.18), which is why the two zone curves run close together. The median t of each zone still follows the FCG curve Workflow 07 contributes (Spearman rho 0.86 and 0.95). TWO STRETCHES OF THE X AXIS ARE TINTED, each in the gonadal colour of the enzyme's own measured sex bias and in the style of Figure 1J; every mark on the axis is one size and at full strength. Cers6 (female, red) over C16, the C16:0 N-acyl set the knockdown experiments test it on; Elovl1 (male, blue) over C24-C26, the C24+ N-acyl set Figure 2I reports for it. A tint says that an enzyme THIS WORK KNOCKED DOWN acts on that stretch, coloured by its own sex bias in hepatocytes - not that the enzyme explains the lipid values drawn over it; the chain-length specificities are prior knowledge from the literature and the legend cites them as such. Note that the colour is the enzyme's bias and not the lipids': Elovl1 is male-biased (t = 5.31, FDR 5.4 × 10−5) while the C24-C26 lipids under its band are female-biased here. N18 and N22 are NOT tinted - Cers1 is not expressed in hepatocytes, Cers4 is flat (t = −0.02) and Cers2 is not sex-biased (FDR 0.155) - and Elovl3, the strongest male-biased elongase, is left out entirely because it was never a knockdown arm (James, 28 December 2026). The enzyme's name stands just outside its tint: to the right for Cers6, whose band ends at C17, and mirrored to the left for Elovl1, whose band runs to the axis's own limit. THE STARS ARE ON THE POINTS from 28 December 2026 (James: \"make the asterisks bigger and directly above the pink points with a significant difference (more than 2 if needed)\"), 11 pt and one per chain length, over the higher of that length's two zone points; they stood one per tinted band while the axis drew four curves, because no point on the page was then a difference. A star says that the sex effect at that length is significant in BOTH zones, q ≤ 0.05, five female against five male mice, and nothing else. SEVEN OF THE EIGHT lengths carry one; C20 (q = 0.89 and 0.86) does not, and the gap over it is the panel's own control. It is NOT a sex × zone interaction - no chain length passes BH on that term. The stars are defined in the legend, the two curves are keyed by their zone names in the curves' own greys, Cers6 (red) and Elovl1 (blue) are named on their tints, and the producer asserts that the two zones agree on which lengths are significant, that exactly seven are starred and C20 is not among them, that no interaction is significant, that each band holds exactly its enzyme's own lengths and that both tints stay paler than every curve. The panel carries the heading \"Spatially sorted hepatocytes\", 8 pt Arial Bold since 30 December 2026, the size of the axis titles, and 5I alone, so Figure 4's XENIUM and SPATIAL LIPIDOMICS stay at 12 pt and assay headings are no longer one size across the paper - CENTRED OVER THE X AXIS rather than the page, in a 15 pt strip at the top of its own page; the page keeps the row's height because the row shares one bottom edge, so the heading is paid for out of the PLOT (James: \"make the pannel a bit shorter to accomodate it\"). Last of the THREE panels of Figure 5's bottom row. The axis starts at C16 because a chain length needs three species: C14 has one N-acyl-resolved species, Cer(18:1;O2/14:0), measured in all 20 fractions, so it is not marked as undetected. Page 193 x 199 pt, placed at 100%."
     }
   ],
   "orphaned_panels": [
@@ -5200,7 +5200,7 @@
       "02": "2e13bb0e80a5963ab9b79d894f0980f91c9f5425a6741f589bf4e4d06c3ad276",
       "03": "e530abef2d1e90c8748cc86339c2f8790ac949015dde3d4f5ab02a54a53f26b3",
       "04": "4a71874b5a4fc74f8a330fc8f60565ec26ed2e050592206bbbfd217f51962567",
-      "05": "631d859ed69dd25cb995c627a85300084174396bcebd99b08806e8230fcd7945",
+      "05": "478860c260958eef3ace851ce82986cd121c9ae0c6cbb08a172238af596eeb13",
       "05b": "3dcb9134d13369b22598ada8db3833194adf5af2098923239cc7f30fd6de09ba",
       "05c": "833ac8fda403b276f7e79e474aaa1ce174edcfad0be446c3e0bc4b8510de12a7",
       "06": "688028fd9d479d95b2c49adf11f4fbac05550ae226c974676e970f5e566e51b0",
@@ -5216,16 +5216,16 @@
       "15": "6fca8a5c9beb9bab529615bf8475c4db411c447ac140f17b59436f8a01ec13bd",
       "16": "284814cc21d090817c40425f760335981f6619b0c5a419b30dc3e7d714b98a4c",
       "17": "51fce90c864debb854137f3e0d997af338b58750272cd7a231f1e65a7f698556",
-      "18": "f99e14435d484c9f91da890cedfa9a12d64fee833b228b51b1522ffe907cab7a",
-      "19": "4e66485887e50ade6b18a78d13d58c11fb826d774d21834737531b9f2ed6a3c8",
+      "18": "f867b95226cd8dfcccf21ec6ad2cd3ca34a230b40b26f2f59d35b614d0437d9f",
+      "19": "86d71be72ce75317fd23edcbd5a6f56b4d724c153fcda681e128d07451b46ce4",
       "23": "5703ff773d60a722005bf9d97a789ea0f9a1aef684f2ddc33dddc33f3084048f",
       "24": "81129b05bf561a453da4b7e712c46374229cd99b8cc60455f63e3e5bdd8fdac0",
       "25": "3232628295c3ee76d5d3d802e4ad6c7859c21879c3ae78c14e37d407e26ab708",
-      "26": "ea796c670aaedfe4e97254af68ab7d28a8d46f4c42986f39e7beee025b940a6c",
+      "26": "ce7e5cd3d20f4763b14b2f4d0c5dc8f937bb2680d01a2cd360602cffc2166cf2",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "0cb828c17862176b4824609c09af1a3a78aaf99a1f4105254419a3725586bf0b",
       "29": "9c514f0c0c9628e659554e5a95215b60839b1fdf8b0428d6cb34865b2139e99f",
-      "30": "8a9103736984a53677617eb1d967c77b97b136051d961e4ccf9d782b6fd3fadf",
+      "30": "d20a544a5d768c1cb8a7541418c70e230f9a545571b6376b6ce651091115595b",
       "31": "14350126a3d59c006f5e9c2ee289839215dbef9b447943224b84c5017f4aab3a",
       "32": "17cd37d76b059b0fcfb07f48b4ddd69838a6b938885a1e3ac12f2c731c698db8",
       "33": "024bd0ff820bc119e916b637cfcdc028e981e003bc6ebc1ffa3356fad7c5d607",
@@ -5256,22 +5256,22 @@
       "56": "b09d0fa38b3f0edfdfd9fd0670a52504c1fc0d8e6e20957827e083d42a889366",
       "6A_layouts": "5b8968c5efd017e990f3bf0a70cae4ba67f97f86feac2ba28a30a4fbac4fb699",
       "6BE_manuscript": "a418774f8c9f731cd8d996ecf1792d2a29c5085251ff98d842fe299ae1dd0752",
-      "6BE_revised": "083ea38d458bbabaa93c588b39908a60a6711592d83ebb43035964f97df1b3a4",
+      "6BE_revised": "c39a6ac14976681040cc541f2b9e4c01a5214c33406e0644f3cd1ee0218815db",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "b3897d37ba79a548c0202d549ecbe3e4d8a350d0a6098fe15c3b2b60804364b7",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "a7f0658c849c598caac45c263c45a4a524055c15d1e08e44c5e2317d7f7595f6",
+      "MOON_MANUSCRIPT": "8f0ac0654ab8791bc204d158d6203adc9588d211648849a16a33f5d8987b6b2a",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "8549c694bc70b5975f9bef1c0c72aaa3f5c7bf1e2279e1c9f90a7567dc8bd364",
-      "enzyme_knockdown_arm_grid": "32cff4914605632f80f412c78ea5d55bf3bd39b8516d76e740f65dbbf469165b",
+      "enzyme_knockdown_arm_grid": "7bd30e9c39298f2105eb29d545a15fb093b3c617e92b139d33f52cdeb43cb73b",
       "enzyme_knockdown_class_survey": "7cea74d1f7a0d7646163ff5cc25d9f69d1296ee968029812b7fa4fc844e1c55a",
-      "enzyme_knockdown_design_schematic": "452d20239dbe8b1f95d17f80791a40d7054f716faec456883fd741ef6cc70b3e",
-      "enzyme_panel_zonation": "9ba24640b3dbd7830d6bd74a0da7acadb524362b9a9578fb948d910eab18e32d",
-      "mouse_proteome_panels": "bc5795a8561976fa94ec5374cee47edcb1b17198721106471a84adb0de3d9d75",
-      "saved_manuscript_panels": "137de707f9b1637387ee5412f5db756be03686274573c35e14b8295f81e87fd3",
-      "spatial_sorting_design_schematic": "afb3db9848fdbb5cf21d34fd404e7c9be2eb3d01fce69ecb604a932931f655a0",
-      "sphingolipid_chain_length_panels": "c2ace2a3aaf96ee731e0d31c97efd32c6eb509e686cd1d5d7f65f2833e19877b"
+      "enzyme_knockdown_design_schematic": "b401c2c1179facc590076089744568cd8841f1860212dabe249c051a9ab8d91b",
+      "enzyme_panel_zonation": "2387d2b80d4fa640c616131591a6fb8db576b48c06504670bb0b6fb69b79fce9",
+      "mouse_proteome_panels": "b36f79477b7d427d54b0972084578974a5d2147dd39c94ca498f28d8ff50f197",
+      "saved_manuscript_panels": "8eb82b6a2bb24cb61edfd2b74f3777c7b9639e00167508aa924525e44178d661",
+      "spatial_sorting_design_schematic": "3c9eb40e2aab6b45c75375fa190abfdbe49f578078d1128f4f5d1ccaf87da19e",
+      "sphingolipid_chain_length_panels": "8f5737e7394066773c354c56efcd549606e58636e296950e976c10bf8623fb36"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -5288,15 +5288,15 @@
       "scripts/core/xenium": "ae8a87956ec7767cd53c4c95c902341d4522f1fd0492d3423f4b0f5e2344c871",
       "scripts/figures": "7c602a73092ddc8a8bca7e4d678059d5e7a8fba7812c6cb27301f508176c42d3",
       "scripts/figures/assemble": "9b80c26838cce7554ee11d5e6e49f557a185115af473d16b5816884be97cf237",
-      "scripts/maintenance": "7dbcd94434644675ef6dcdd078ddf1ca18bd7f7e852b99088401600f1289e804",
+      "scripts/maintenance": "096ea5a0a85deed51ce881838be751c22f6193424801d7f4e73ba92da331fa72",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "4e243dd9b348ac2e9a1206980a6a61013de67fbf342922f85e5cc32f599a98bd",
+      "scripts/reports": "72b34b88e58e0d50950092a1499e4dbeb2648d385d2d24c1e0f9f1c0972a5c62",
       "scripts/runners": "dbc242ac2370edc17198f919dec763467c0fbeb1d54ee11e1a43780af0a8d9c5",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "899517517929084d3238dbcd9c04b9f16cf21a62b0f6df2043a963a26e0591eb"
+      "tests": "a88ee75f69a05f3ba25f0c95f4807beb3c64c64895da6315bf5e3e1142474e8a"
     }
   }
 }

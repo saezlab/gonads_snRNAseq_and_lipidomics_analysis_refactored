@@ -1,4 +1,4 @@
-# Figure 5I: the N-acyl chain axis of Figures 3J and S7D inside each gonadal sex and zone of the
+# Figure S17H: the N-acyl chain axis of Figures 3J and S7D inside each gonadal sex and zone of the
 # sorted hepatocytes.
 #
 # Profiles: sample-median-centred log2 raw areas of both ion modes, the profiles of the lipidome-wide fits
@@ -119,12 +119,12 @@ sorted_chain_axis <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
   stopifnot("The drawn curves no longer differ by the sex effect this panel tests" =
     max(abs(difference("PC") - tests$sex_PC_male_minus_female),
       abs(difference("PP") - tests$sex_PP_male_minus_female)) < 1e-9,
-    "A drawn group of Figure 5I is not five mice" = all(groups$n == 5L))
+    "A drawn group of Figure S17H is not five mice" = all(groups$n == 5L))
 
-  # What Figure 5I and the text say, so that a change in the data stops here.
+  # What Figure S17H and the text say, so that a change in the data stops here.
   at <- function(set) tests[tests$set == set, ]
   median_t <- function(zone, k) axis$median_t[axis$zone == zone & axis$C == k]
-  stopifnot("Figure 5I expects eight chain lengths, 9 C16 and 15 C22 species" =
+  stopifnot("Figure S17H expects eight chain lengths, 9 C16 and 15 C22 species" =
       identical(chain, c(16L, 18L, 20L, 22L, 23L, 24L, 25L, 26L)) && at("C16")$species == 9L && at("C22")$species == 15L,
     "C16 sphingolipids are no longer female-biased in both zones of the sorted hepatocytes" =
       median_t("PC", 16L) < 0 && median_t("PP", 16L) < 0 && at("C16")$sex_PC_male_minus_female < 0 &&
@@ -196,7 +196,10 @@ SORTED_CHAIN_ENZYMES <- data.frame(
   to = c(SORTED_CHAIN_CERS6_BAND[2L], SORTED_CHAIN_ELOVL1_BAND[2L]), stringsAsFactors = FALSE)
 SORTED_CHAIN_ENZYMES$carbons <- list(SORTED_CHAIN_CERS6_CARBONS, SORTED_CHAIN_ELOVL1_CARBONS)
 SORTED_CHAIN_ENZYMES$colour <- unname(GONADAL_COLORS[SORTED_CHAIN_ENZYMES$sex])
-SORTED_CHAIN_ENZYMES$tint <- vapply(SORTED_CHAIN_ENZYMES$colour, sorted_chain_tint, "", USE.NAMES = FALSE)
+# The tint of Elovl1 is a neutral gray (James, 31 December 2026): in the blue of the enzyme's male bias it was easily
+# misread, because the C24-C26 lipids drawn on it are female-biased. It says only which lengths Elovl1 makes. This
+# replaces what the notes above say about its color; its name keeps the color of the enzyme's bias.
+SORTED_CHAIN_ENZYMES$tint <- vapply(c(SORTED_CHAIN_ENZYMES$colour[1L], "grey40"), sorted_chain_tint, "", USE.NAMES = FALSE)
 # The heading James asked for over this panel on 28 December 2026 - "write 'Spatially sorted
 # hepatocytes' above J" - and the strip of the page it is drawn in. It is paid for in HEIGHT, not
 # width (James: "make the pannel a bit shorter to accomodate it"), exactly as Figure 4E carries
@@ -211,15 +214,15 @@ SORTED_CHAIN_ENZYMES$tint <- vapply(SORTED_CHAIN_ENZYMES$colour, sorted_chain_ti
 # at 12, so it still fits this page on one line; the width is measured on the device below rather than
 # trusted, so a longer heading fails the build instead of running off the page.
 SORTED_CHAIN_HEADING <- "Spatially sorted hepatocytes"
-SORTED_CHAIN_HEADING_PT <- 8
+SORTED_CHAIN_HEADING_PT <- 9  # the size of every heading in the figures (James, 31 December 2026)
 SORTED_CHAIN_HEADING_BASELINE_PT <- 10.51
 SORTED_CHAIN_HEADING_STRIP_PT <- 15
 # The height both enzyme names stand at, on their tints and clear of every star, in units of the y axis.
 SORTED_CHAIN_NAME_Y <- 2.1
-# The key of the two curves: each zone's name in its own curve's grey, left-aligned in the open ground
-# under the curves between C18 and the Elovl1 tint.
-SORTED_CHAIN_KEY <- data.frame(zone = c("PC", "PP"), label = c("Pericentral", "Periportal"),
-  C = 19.7, y = c(-2.05, -2.55), stringsAsFactors = FALSE)
+# The key of the two curves: PC and PP, each in its own curve's grey, at the top of the plot between the two tints,
+# both centered on x = 20.5 (James). PC stands on the line of the enzyme names.
+SORTED_CHAIN_KEY <- data.frame(zone = c("PC", "PP"), label = c("PC", "PP"),
+  C = 20.5, y = c(SORTED_CHAIN_NAME_Y, SORTED_CHAIN_NAME_Y - .5), stringsAsFactors = FALSE)
 # One size for every mark, since 27 December 2026. Between the 1.1 pt of the de-emphasised marks and
 # the 2.5 pt of the emphasised ones, so neither the tinted nor the untinted region changed weight much.
 SORTED_CHAIN_POINT_PT <- 1.5
@@ -253,10 +256,8 @@ sorted_chain_luminance <- function(colour) {
 # approach was added to this row as its own panel, and again to 150 pt later the same day when James
 # asked for this panel to be a bit narrower and the row distributed evenly. WIDENED to 199 pt on
 # 28 December 2026, when that cartoon left Figure 5 for Figure 4F and the row came down from four
-# panels to three: the width it gives back goes into the row's spacing and into this page and 5H's.
-# The row's three pages, its gutter and its margins are recorded in the Fig5I row of
-# results/figure_panels/main_figure_layout.csv - this panel is Figure 5I from 28 December 2026, having
-# been 6J while the cartoon stood between it and 5H.
+# panels to three: the width it gives back goes into the row's spacing and into this page and S17G's.
+# The panel was Figure 5I from 28 to 31 December 2026, when the row went to Figure S17.
 # 193 x 199 pt since 29 December 2026, when Figure 5's three rows were set to one height.
 # It is REDRAWN at every one of those sizes, never scaled: the type, the ticks and the marks keep
 # their own sizes and the twelve carbons of the x axis are simply laid across more or less paper.
@@ -279,7 +280,7 @@ SORTED_CHAIN_PAGE_PT <- c(width = 193, height = 199)
 # THE COLOURS ARE THE TWO ZONES, NOT THE TWO SEXES, and that is forced rather than chosen: a difference
 # axis has differenced the sexes away, so there is no ovaries red or testes blue left to draw. They are
 # grey25 and grey62, the pair this panel used for its zones until 27 December, which cannot be mistaken
-# for the paper's red and blue. Figure 5H beside it still keys the four sex x zone colours for the panels
+# for the paper's red and blue. Figure S17G beside it still keys the four sex x zone colours for the panels
 # that draw groups; this one names its two curves on the page, SORTED_CHAIN_KEY.
 #
 # THE CHAIN LENGTHS ATTRIBUTED TO AN ENZYME ARE A TINTED REGION, NOT MARKED POINTS. Until 27 December
@@ -352,12 +353,10 @@ sorted_chain_base_plot <- function(d, bands, context, range) {
     ggplot2::scale_x_continuous(limits = c(15, 27), breaks = seq(16, 26, 2), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(limits = range, breaks = c(-2, 0, 2), labels = scales::label_number(style_negative = "minus"),
       expand = c(0, 0)) +
-    ggplot2::labs(x = "N-acyl chain length (carbons)", y = sprintf(paste0("<b style='color:%s;font-size:9.5pt'>\u2642</b> \u2212 ",
-      "<b style='color:%s;font-size:9.5pt'>\u2640</b> (log2 relative abundance)"),
-      GONADAL_COLORS[["Testes"]], GONADAL_COLORS[["Ovaries"]])) +
-    # The row's own type size: 5G and 5H set msp_theme() too, which is 8 pt titles and 6.4 pt ticks.
+    ggplot2::labs(x = "N-acyl chain length (carbons)", y = "Relative abundance (log2 ratio)") +
+    # The row's own type size: S17F and S17G set msp_theme() too, which is 8 pt titles and 6.4 pt ticks.
     # At 7 pt this panel's ticks fell to 5.6 pt, under the first submission's 6-6.4 pt band.
-    msp_theme() + msp_markdown_titles("y")
+    msp_theme()
 }
 
 sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
@@ -397,7 +396,8 @@ sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
   text_carbons <- function(label, italic) systemfonts::string_width(label, family = manuscript_panel_font,
     size = 7, italic = italic, weight = "bold", res = 7200) / 100 / per_carbon
   bands$name_carbons <- text_carbons(bands$gene, TRUE)
-  key$to <- key$C + text_carbons(key$label, FALSE)
+  key$from <- key$C - text_carbons(key$label, FALSE) / 2
+  key$to <- key$C + text_carbons(key$label, FALSE) / 2
   half_line <- .5 * 7 / per_unit
   # ONE STAR PER CHAIN LENGTH, over the higher of its two zone points, when the sex effect is significant
   # in both zones. The rise is the mark's own radius - geom_point sizes a mark in millimetres - plus a
@@ -415,10 +415,10 @@ sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
   # over this stretch of the axis can be shown to clear both.
   d$ink_top <- d$value + ifelse(d$C %in% starred$C, star_rise + star_ink / 2 / per_unit,
     SORTED_CHAIN_POINT_PT * 72 / 25.4 / 2 / per_unit)
-  # Where a curve runs under the key, taken along its straight segments and not only at its points.
+  # Where a curve or a star comes closest under the key, taken along its straight segments and not only at its points.
   under_key <- unlist(lapply(names(full), function(zone) {
     one <- d[d$zone == zone, ]
-    stats::approx(one$C, one$value, seq(min(key$C) - .3, max(key$to) + .3, .05))$y
+    stats::approx(one$C, one$value, seq(min(key$from) - .3, max(key$to) + .3, .05))$y
   }))
   # What each starred length asserts, read from the panel's own tests and not from the legend: the sex
   # effect is significant in BOTH zones, over five female against five male mice.
@@ -426,47 +426,47 @@ sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
   significant <- nrow(starred_rows) > 0L && all(starred_rows$sex_PC_q <= .05) &&
     all(starred_rows$sex_PP_q <= .05) && all(starred_rows$n_female == 5L) && all(starred_rows$n_male == 5L)
   tint_luminance <- vapply(bands$tint, sorted_chain_luminance, 0, USE.NAMES = FALSE)
-  stopifnot("Figure 5I no longer draws both zones at the chain length Cers6 makes" = sum(d$emphasised) == 2L,
-    "Figure 5I's blended pericentral curve is no longer darker than its periportal one" =
+  stopifnot("Figure S17H no longer draws both zones at the chain length Cers6 makes" = sum(d$emphasised) == 2L,
+    "Figure S17H's blended pericentral curve is no longer darker than its periportal one" =
       sorted_chain_luminance(context[["PC"]]) < sorted_chain_luminance(full[["PP"]]) &&
       sorted_chain_luminance(full[["PC"]]) < sorted_chain_luminance(context[["PP"]]),
     # A tint is the panel's only claim about which lengths its enzyme acts on, so it has to hold
     # exactly the lengths that enzyme's prespecified knockdown set maps onto and no other drawn one.
-    "A tinted range of Figure 5I no longer holds exactly the chain lengths its enzyme makes" =
+    "A tinted range of Figure S17H no longer holds exactly the chain lengths its enzyme makes" =
       all(vapply(seq_len(nrow(bands)), function(i) identical(
         sort(unique(d$C[d$C > bands$from[i] & d$C < bands$to[i]])), as.integer(bands$carbons[[i]])),
         logical(1L))),
-    "A tinted range of Figure 5I is not inside its axis" = all(bands$from >= 15 & bands$to <= 27),
-    "The two tinted ranges of Figure 5I overlap" = bands$to[1L] <= bands$from[2L],
+    "A tinted range of Figure S17H is not inside its axis" = all(bands$from >= 15 & bands$to <= 27),
+    "The two tinted ranges of Figure S17H overlap" = bands$to[1L] <= bands$from[2L],
     # Both tints have to stay the palest thing on the page: a band that reads as heavily as a curve
     # would be taken for data rather than for ground, and with two of them in the paper's own red and
     # blue that is the way this device fails. Measured as relative luminance against every curve
     # colour and every blended line tone the page draws.
-    "A tint of Figure 5I is no longer paler than every curve drawn over it" =
+    "A tint of Figure S17H is no longer paler than every curve drawn over it" =
       min(tint_luminance) > max(vapply(c(full, context), sorted_chain_luminance, 0)) + 40,
-    "A value of Figure 5I is outside its axis" =
+    "A value of Figure S17H is outside its axis" =
       min(d$value) > range[1L] + .2 && max(d$ink_top) < range[2L] - .2,
-    "A name of Figure 5I does not fit inside its own tint" =
+    "A name of Figure S17H does not fit inside its own tint" =
       all(bands$name_carbons < bands$to - bands$from - .2),
-    "A name of Figure 5I sits on a drawn value or runs off the top of its axis" =
+    "A name of Figure S17H sits on a drawn value or runs off the top of its axis" =
       SORTED_CHAIN_NAME_Y + half_line < range[2L] &&
       max(d$ink_top[d$C > bands$from[1L] & d$C < bands$to[1L] | d$C > bands$from[2L]]) <
         SORTED_CHAIN_NAME_Y - half_line,
-    "The key of Figure 5I touches a curve, a tint or the foot of its axis" =
-      min(under_key) > max(key$y) + half_line && min(key$C) > bands$to[1L] &&
-      max(key$to) < bands$from[2L] && min(key$y) - half_line > range[1L],
+    "The key of Figure S17H touches a curve, a tint or the top of its axis" =
+      max(under_key, d$ink_top[d$C > min(key$from) - .3 & d$C < max(key$to) + .3]) < min(key$y) - half_line &&
+      min(key$from) > bands$to[1L] && max(key$to) < bands$from[2L] && max(key$y) + half_line < range[2L],
     # If a starred length stops being significant in either zone, the glyph becomes a lie and the build
     # stops rather than drawing it.
-    "Figure 5I stars a chain length whose sex effect is no longer significant in both zones" = significant,
+    "Figure S17H stars a chain length whose sex effect is no longer significant in both zones" = significant,
     # One star per length says "significant in both zones", so the two zones have to agree at every
     # length. If one ever disagrees, the glyph would claim more than the tests support.
-    "The two zones of Figure 5I no longer agree on which chain lengths are significant" = all(agree),
-    "Figure 5I no longer stars the seven chain lengths its legend names" = nrow(starred) == 7L &&
+    "The two zones of Figure S17H no longer agree on which chain lengths are significant" = all(agree),
+    "Figure S17H no longer stars the seven chain lengths its legend names" = nrow(starred) == 7L &&
       !(SORTED_CHAIN_UNSTARRED_CARBONS %in% starred$C),
     # The legend says, in as many words, that no sex x zone interaction is significant at any chain
     # length. If one ever is, a star over a point would be read as that interaction, so stop here
     # rather than let the panel and its legend drift apart.
-    "A sex x zone interaction of Figure 5I is now significant, so its stars would be misread" =
+    "A sex x zone interaction of Figure S17H is now significant, so its stars would be misread" =
       min(tests$sex_by_zone_q) > .05)
   plot <- base +
     # The names, bold italic, on their tints and in the full colour each tint is a wash of: the colour is
@@ -474,7 +474,7 @@ sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
     ggplot2::geom_text(data = bands, ggplot2::aes(name_C, SORTED_CHAIN_NAME_Y, label = gene, colour = colour),
       inherit.aes = FALSE, size = 7, size.unit = "pt", fontface = "bold.italic",
       family = manuscript_panel_font) +
-    ggplot2::geom_text(data = key, ggplot2::aes(C, y, label = label, colour = colour), hjust = 0,
+    ggplot2::geom_text(data = key, ggplot2::aes(C, y, label = label, colour = colour), hjust = .5,
       inherit.aes = FALSE, size = 7, size.unit = "pt", fontface = "bold", family = manuscript_panel_font) +
     # One star per starred chain length, over the higher of its two points. It is set at
     # SORTED_CHAIN_STAR_PT, bigger than the 9 pt the band stars were (James, 28 December 2026: "make the
@@ -498,26 +498,35 @@ sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
     size = SORTED_CHAIN_HEADING_PT, weight = "bold", res = 7200) / 100
   edges <- centre - .5 * heading_width + c(0, heading_width)
   stopifnot(
-    "Figure 5I's heading is not centred over its x axis" =
+    "Figure S17H's heading is not centred over its x axis" =
       abs(mean(edges) - (region[1L] + rect$left + rect$width / 2)) < .05,
-    "Figure 5I's heading runs off its page; set it over two lines rather than below its 8 pt" =
+    "Figure S17H's heading runs off its page; set it over two lines rather than below its 9 pt" =
       edges[1L] > 0 && edges[2L] < page[["width"]],
-    # The page must not change height: 5G, 5H and this panel share one top and one bottom edge in the
+    # The page must not change height: S17F, S17G and this panel share one top and one bottom edge in the
     # row, so the heading is paid for out of the PLOT and never out of the page.
-    "Figure 5I's heading has been taken out of the page instead of out of the plot" =
+    "Figure S17H's heading has been taken out of the page instead of out of the plot" =
       page[["height"]] == 199 && region[2L] + region[4L] == page[["height"]],
-    "Figure 5I's heading does not clear the plot below it" =
+    "Figure S17H's heading does not clear the plot below it" =
       SORTED_CHAIN_HEADING_BASELINE_PT + .3 * SORTED_CHAIN_HEADING_PT <= SORTED_CHAIN_HEADING_STRIP_PT)
   heading <- msp_page_text(SORTED_CHAIN_HEADING, centre, SORTED_CHAIN_HEADING_BASELINE_PT,
     SORTED_CHAIN_HEADING_PT, face = "bold", hjust = .5)
+  # Which end of the y axis is which sex: the drawn value is the male minus the female mean (asserted in
+  # sorted_chain_axis()), so male stands at the top end and female at the bottom end, left of the tick labels, their
+  # ink level with the ends of the axis. 9.5 pt, the size of every sex symbol set with type.
+  symbol_x <- rect$left - 2.27 - 1.76 - msp_width_pt("\u22122", 7) - 4.6
+  axis_top <- region[2L] + rect$top
+  sexes <- list(
+    msp_page_text("\u2642", symbol_x, axis_top + 1441 / 2048 * MSP_INLINE_SEX_PT, MSP_INLINE_SEX_PT, GONADAL_COLORS[["Testes"]], hjust = .5),
+    msp_page_text("\u2640", symbol_x, axis_top + rect$height - 439 / 2048 * MSP_INLINE_SEX_PT, MSP_INLINE_SEX_PT, GONADAL_COLORS[["Ovaries"]], hjust = .5))
+  stopifnot("A sex symbol of Figure S17H runs off its page" = symbol_x > 4)
   at <- function(zone, k) d$value[d$zone == zone & d$C == k]
-  message(sprintf("5I: male minus female %.2f / %.2f at C16, %.2f / %.2f at C22 (PC / PP); stars at %s",
+  message(sprintf("S17H: male minus female %.2f / %.2f at C16, %.2f / %.2f at C22 (PC / PP); stars at %s",
     at("PC", 16), at("PP", 16), at("PC", 22), at("PP", 22), paste0("C", starred$C, collapse = ", ")))
-  message(sprintf("5I: star %g pt, %.2f pt above its mark; plot rectangle %.2f pt wide from %.2f, %.2f pt per log2",
+  message(sprintf("S17H: star %g pt, %.2f pt above its mark; plot rectangle %.2f pt wide from %.2f, %.2f pt per log2",
     SORTED_CHAIN_STAR_PT, star_rise * per_unit, rect$width, rect$left, per_unit))
-  message(sprintf("5I tints: %s; heading %.2f pt wide, centred at %.2f on a %g pt page",
+  message(sprintf("S17H tints: %s; heading %.2f pt wide, centred at %.2f on a %g pt page",
     paste(sprintf("%s %s %g-%g %s", bands$gene, bands$sex, bands$from, bands$to, bands$tint), collapse = "; "),
     heading_width, centre, page[["width"]]))
-  msp_panel(msp_page(page[["width"]], page[["height"]], list(heading), plot, region), result,
+  msp_panel(msp_page(page[["width"]], page[["height"]], c(list(heading), sexes), plot, region), result,
     msp_page_mm(page[["width"]]), msp_page_mm(page[["height"]]))
 }

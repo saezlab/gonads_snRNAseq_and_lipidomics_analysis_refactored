@@ -84,6 +84,11 @@ SPLITS = {}
 # not count and the letters do. In every other figure ROW_GAP separates the panel pages, which is close enough.
 INK_SPACED = {"S2", "S3", "S9", "S12", "S13", "S15", "S17", "S18"}
 INK_GAP = 19.5
+# Figures whose panels all go in at one scale below 100%, so that a page with a further row stays one page of the manuscript.
+# S17 took the bottom row of Figure 5 on 31 December 2026 (James: all panels smaller together, no new figure).
+FIGURE_SCALE = {"S17": 0.88}
+# Points, at 100%, a panel stands below the top of its row, so that the x axes of a row are level: S17F, G and H.
+PANEL_DROP = {"FigS17F": 3.73, "FigS17G": 0.52}
 
 
 class Slot:
@@ -166,13 +171,14 @@ def row_gaps(figure, sized):
                 below.append(height - slot.height * scale)
                 continue
             top, bottom = ink_edges(slot.source)
-            above.append((float(slot.page.cropbox.top) - top) * scale)
-            below.append(height - (float(slot.page.cropbox.top) - bottom) * scale)
+            drop = PANEL_DROP.get(slot.ref, 0)
+            above.append((float(slot.page.cropbox.top) - top + drop) * scale)
+            below.append(height - (float(slot.page.cropbox.top) - bottom + drop) * scale)
         edges.append((min(above), min(below)))
     return [INK_GAP - edges[i][1] - edges[i + 1][0] for i in range(len(edges) - 1)]
 
 
-def fit_page(rows):
+def fit_page(rows, largest=1):
     """Scale each row to the text block, keeping every panel at 100% unless its row cannot fit.
 
     Only the width is fixed. A row packed here never overflows, so it is scaled down only when
@@ -183,8 +189,8 @@ def fit_page(rows):
     sized = []
     for row in rows:
         gap = (len(row) - 1) * COLUMN_GAP
-        scale = min(1, (usable - gap) / sum(slot.width for slot in row))
-        sized.append((row, scale, scale * max(slot.height for slot in row)))
+        scale = min(largest, (usable - gap) / sum(slot.width for slot in row))
+        sized.append((row, scale, scale * max(slot.height + PANEL_DROP.get(slot.ref, 0) for slot in row)))
     return sized
 
 
@@ -243,7 +249,7 @@ def draw_placeholder(drawing, figure, slot, x, y, scale):
 
 
 def assemble(figure, curated, slots, directory):
-    sized = fit_page(pack_rows(curated, slots))
+    sized = fit_page(pack_rows(curated, slots), FIGURE_SCALE.get(figure, 1))
     gaps = row_gaps(figure, sized)
     page = (PAGE_WIDTH, page_height(sized, gaps))
     labels_pdf = io.BytesIO()
@@ -256,7 +262,7 @@ def assemble(figure, curated, slots, directory):
     sheet = writer.add_blank_page(*page)
     placements = []
     for row, column, slot, x, top, scale in place(sized, page[1], gaps):
-        y = top - slot.height * scale
+        y = top - (slot.height + PANEL_DROP.get(slot.ref, 0)) * scale
         if slot.page is None:
             draw_placeholder(drawing, figure, slot, x, y, scale)
         else:

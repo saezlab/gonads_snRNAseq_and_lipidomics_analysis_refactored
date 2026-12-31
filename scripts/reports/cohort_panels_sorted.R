@@ -306,17 +306,17 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
   files["zone-markers"] <- "data/RNA/zonation/current/Zonation_Genes.csv"
   files["fcg-chain-axis"] <- SORTED_CHAIN_FCG_AXIS
   panel_keys <- list(S15A = c(keys[["S15A"]], if (render) c(extras, "zone-markers")), S15E = keys[["S15E"]],
-    S15F = c(keys[["S15E"]], "maldi-expt4", "maldi-expt2"), `5I` = c(keys[["S15E"]], "fcg-chain-axis"),
+    S15F = c(keys[["S15E"]], "maldi-expt4", "maldi-expt2"), `S17H` = c(keys[["S15E"]], "fcg-chain-axis"),
     S15G = keys[["S15E"]], `4G` = "s15f-ions",
     `4J` = keys[["S15E"]])
   required <- unique(unlist(panel_keys[panels], use.names = FALSE))
   # Figure 4J reads the sorted lipid delivery itself, as S15E and S15F do, so it
   # needs S15E's handoff archive even when S15E is not among the panels asked for.
-  needs_sorted_lipids <- any(c("S15F", "S15G", "5I", "4J") %in% panels)
+  needs_sorted_lipids <- any(c("S15F", "S15G", "S17H", "4J") %in% panels)
   data_keys <- unique(unname(keys[intersect(c(panels, if (needs_sorted_lipids) "S15E"), names(keys))]))
   paths <- stats::setNames(files[data_keys], data_keys)
   if ("S15F" %in% panels) paths <- c(paths, files[c("maldi-expt4", "maldi-expt2")])
-  if ("5I" %in% panels) paths <- c(paths, files["fcg-chain-axis"])
+  if ("S17H" %in% panels) paths <- c(paths, files["fcg-chain-axis"])
   if ("4G" %in% panels) paths <- c(paths, files[setdiff("s15f-ions", names(paths))])
   if (render) paths <- c(paths, "zone-markers" = files[["zone-markers"]])
   paths[names(overrides)] <- overrides
@@ -337,8 +337,8 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
     rendered$S15F <- sorted_maldi_panel(paths[[keys[["S15E"]]]],
       c(expt4 = paths[["maldi-expt4"]], expt2 = paths[["maldi-expt2"]]))
   }
-  if ("5I" %in% panels) {
-    rendered[["5I"]] <- sorted_chain_axis_panel(paths[[keys[["S15E"]]]], paths[["fcg-chain-axis"]])
+  if ("S17H" %in% panels) {
+    rendered[["S17H"]] <- sorted_chain_axis_panel(paths[[keys[["S15E"]]]], paths[["fcg-chain-axis"]])
   }
   if ("S15G" %in% panels) {
     rendered[["S15G"]] <- sorted_inverted_species_panel(paths[[keys[["S15E"]]]])
@@ -363,5 +363,5 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
       "4J plots the negative-ion TIC-normalised abundance of the two ions imaged in Figure 4I in each sorted fraction, scaled to the lipid's maximum, by sex and zone; the sex x zone p is computed exactly as S15E computes it, on the per-mouse log2 PC / PP.",
       "4G asks whether the two spatial assays agree about zonation itself, over the same 126 sorted-to-MALDI matches as S15F: one point per matched ion, the mean of the two sexes' log2 PC / PP in each assay, with the female and the male correlations printed beside the overall one.",
       "S15G plots, for each of the 774 sorted-fraction lipid species of S15E's table, the female log2 PC / PP against the male one, and colours the 41 species that the two sexes place on opposite sides of zero with a nominal p < 0.05 in at least one sex (14 female-pericentral / male-periportal, 27 male-pericentral / female-periportal); these are nominal p values and none of the 41 survives Benjamini-Hochberg correction across the lipidome.",
-      "5I draws one curve for each zone: the male minus female difference in the mean relative abundance of the chain-resolved sphingolipids of each N-acyl chain length (sample-median-centred log2 raw areas, both ion modes, one mean per mouse and fraction), with the median male-minus-female limma t of every length kept as a source table. It tests the mean of each chain length per mouse for sex inside each zone, zonation inside each sex and their interaction."))
+      "S17H draws one curve for each zone: the male minus female difference in the mean relative abundance of the chain-resolved sphingolipids of each N-acyl chain length (sample-median-centred log2 raw areas, both ion modes, one mean per mouse and fraction), with the median male-minus-female limma t of every length kept as a source table. It tests the mean of each chain length per mouse for sex inside each zone, zonation inside each sex and their interaction."))
 }

@@ -86,7 +86,7 @@ msp_zone_scatter <- function(panel, io, paths) {
     ggplot2::geom_point(data = bg, colour = "#CECECE", size = if (panel == "5A") .7 else .51, stroke = 0) + annotations +
     ggplot2::geom_point(data = foreground, ggplot2::aes(colour = category), size = if (panel == "5A") 1.05 else .65, stroke = 0) +
     msp_placed_labels(d, placement, "gene", "plot_x", "plot_y", c(msp_zonal_colours, Other = "grey60"), gap = .25, size = 7, face = "italic",
-      line = if (panel == "4B") msp_linewidth(.2) else .2) +
+      line = if (panel == "4B") msp_linewidth(.2) else msp_pt_to_linewidth(.258)) +  # 5A: the leader weight of Figure 1C
     ggplot2::scale_colour_manual(values = c(msp_zonal_colours, Other = "#666666"), guide = "none") +
     ggplot2::scale_x_continuous(breaks = c(-1, -.5, 0, .5, 1) * low, labels = msp_sparse_labels(c(-low, 0, low))) +
     ggplot2::scale_y_continuous(breaks = c(-1, -.5, 0, .5, 1) * low, labels = msp_sparse_labels(c(-low, 0, low))) +
@@ -106,11 +106,12 @@ msp_zone_scatter <- function(panel, io, paths) {
   }
   # 4A: the slice of the male lobule along the y axis and of the female one under the x axis, each pointing from
   # pericentral to periportal as its axis does. The plot itself keeps the 175 x 192 pt it had as a page of its own.
-  wedges <- list(
-    msp_lobule_wedge(16.7, 113.45, 61.8, 14.93, msp_wedge_colours("Testes"), boundary = c(.512, .336), short = .883,
-      label_at = c(PC = .227, PP = .766), label_across = .5, vein = c(5.69, 8.71)),
-    msp_lobule_wedge(96.31, 195.93, 57.44, 14.97, msp_wedge_colours("Ovaries"), towards = "right", long_side = "bottom",
-      boundary = c(.551, .424), label_at = c(PC = .297, PP = .747), label_across = .54, vein = c(5.69, 8.71)))
+  # The two slices are one drawing (James, 31 December 2026): one geometry, only the orientation and the colors differ.
+  # The female one is centered on x = 125.03.
+  slice <- function(x, y, gonad, ...) msp_lobule_wedge(x, y, length = 61.8, width = 14.93, msp_wedge_colours(gonad),
+    boundary = c(.512, .336), short = .883, label_at = c(PC = .227, PP = .766), label_across = .5, vein = c(5.69, 8.71), ...)
+  wedges <- list(slice(16.7, 113.45, "Testes"),
+    slice(125.03 - 61.8 / 2, 195.93, "Ovaries", towards = "right", long_side = "bottom"))
   msp_panel(msp_page(194, 198, wedges, plot, c(19, 0, 175, 192)), tables, msp_page_mm(194), msp_page_mm(198), "transparent")
 }
 
@@ -120,6 +121,12 @@ msp_zone_scatter <- function(panel, io, paths) {
 # bars. 5B therefore has to be DRAWN AFTER 5C: 5C's page is opaque, and panels are merged in the order of the rows of
 # results/figure_panels/main_figure_layout.csv, so the Fig5B row follows the Fig5C row there. The assembly report
 # lists the two crop boxes as overlapping, which is what this overlap is: no ink of 5C is covered.
+# Connectors are 0.4 pt on the printed page, and their horizontal and vertical runs stand on one grid,
+# multiples of 0.72 pt plus 0.24 pt from the top left corner of the page, so that all of them render alike. Here each run
+# stands on a multiple of 0.72 pt from the panel's own corner, and the layout places that corner on the grid of the page.
+MSP_CONNECTOR_PT <- .4
+MSP_LINE_GRID_PT <- .72
+msp_on_grid <- function(v) all(abs(v / MSP_LINE_GRID_PT - round(v / MSP_LINE_GRID_PT)) < 1e-6)
 msp_zone_counts <- function(io, paths) {
   counts <- subset(io$csv(file.path(paths$zone, "panel_source_data/Fig5B_selected_gene_counts.csv")), version == "revised_reoptimized")
   genes <- io$csv(file.path(paths$zone, "sex_specific_zonation_genes_summary.csv"))
@@ -133,13 +140,18 @@ msp_zone_counts <- function(io, paths) {
   gene <- .59085
   axis <- 137.7
   bars <- data.frame(context = counts$context, n_genes = counts$n_genes, end = zero + counts$n_genes * gene,
-    y = 32.87 + 29.11 * (as.integer(counts$context) - 1))
+    y = 33.12 + 28.8 * (as.integer(counts$context) - 1))
   stopifnot(max(bars$n_genes) <= 100)
-  icon <- c(left = 97.2, width = 17.94, height = 16.73)
+  # A square of 8 x 8 cells, each 2.16 pt (James, 31 December 2026): a symbol, so the number of cells carries no data. All of its lines stand on the line grid too, so they are equally
+  # thick and evenly spaced at 100, 200 and 300 dpi.
+  icon <- c(left = 96.48, width = 17.28, height = 17.28)
+  stopifnot("A line of a Figure 5B grid is off the line grid" = msp_on_grid(c(icon[["left"]] + icon[["width"]] * (0:8) / 8,
+    outer(bars$y - icon[["height"]] / 2, icon[["height"]] * (0:8) / 8, "+"))),
+    "A Figure 5B bar leaves no room for its arrow" = max(bars$end) + 2.1 + 2.76 < icon[["left"]] - 2.2)
   # The last arrows end at the segments of the first class (TG) in 5C that hold each context's lipids: periportal and
   # pericentral female above, pericentral and periportal male below. They are asserted below to stay inside the
   # overlap the Fig5B row of main_figure_layout.csv gives this page over 5C.
-  link <- data.frame(context = names(cats), bend = c(130.98, NA, 130.98, 123.76), y = c(44.3, 61.9, 120.9, 130.4))
+  link <- data.frame(context = names(cats), bend = c(131.04, NA, 131.04, 123.84), y = c(44.64, 61.92, 120.96, 130.32))
   link <- link[match(bars$context, link$context), ]
   stopifnot("A Figure 5B arrow has lost its context" =
     identical(as.character(link$context), as.character(bars$context)))
@@ -172,6 +184,7 @@ msp_zone_counts <- function(io, paths) {
   # feeding two tips, so a reader could not tell which bar reaches which class. Asserted, so that
   # "harmonising" the bends later fails here with the reason rather than quietly merging two arrows.
   bent <- which(!is.na(link$bend))
+  stopifnot("A run of a Figure 5B arrow is off the line grid" = msp_on_grid(c(bars$y, link$y, stats::na.omit(link$bend))))
   stopifnot("Two arrows of Figure 5B share a vertical, so one cannot be told from the other" =
     length(bent) < 2L || all(utils::combn(bent, 2L, function(pair) {
       i <- pair[1L]; j <- pair[2L]
@@ -182,10 +195,10 @@ msp_zone_counts <- function(io, paths) {
   arrows <- lapply(seq_len(nrow(bars)), function(i) {
     y <- bars$y[i]
     from <- icon[["left"]] + icon[["width"]] + 1.4
-    list(msp_page_arrow(c(bars$end[i] + 2.1, 95), c(y, y)),
-      msp_page_matrix_icon(icon[["left"]], y - icon[["height"]] / 2, icon[["width"]], icon[["height"]], 10, 6),
-      if (is.na(link$bend[i])) msp_page_arrow(c(from, tip), c(y, y)) else
-        msp_page_arrow(c(from, link$bend[i], link$bend[i], tip), c(y, y, link$y[i], link$y[i])))
+    list(msp_page_arrow(c(bars$end[i] + 2.1, icon[["left"]] - 2.2), c(y, y), MSP_CONNECTOR_PT),
+      msp_page_matrix_icon(icon[["left"]], y - icon[["height"]] / 2, icon[["width"]], icon[["height"]], 8, 8),
+      if (is.na(link$bend[i])) msp_page_arrow(c(from, tip), c(y, y), MSP_CONNECTOR_PT) else
+        msp_page_arrow(c(from, link$bend[i], link$bend[i], tip), c(y, y, link$y[i], link$y[i]), MSP_CONNECTOR_PT))
   })
   ticks <- data.frame(genes = c(0, 50, 100), label = c("0", "", "100"))
   ticks$x <- zero + ticks$genes * gene
@@ -193,7 +206,8 @@ msp_zone_counts <- function(io, paths) {
     family = manuscript_panel_font)
   axis_line <- msp_pt_to_linewidth(MSP_AXIS_PT)
   p <- msp_page(171, 154, c(unlist(arrows, recursive = FALSE),
-      list(msp_page_text("gene x lipid", 106.2, 8.8, hjust = .5), msp_page_text("correlations", 106.2, 18.4, hjust = .5)))) +
+      list(msp_page_text("gene \u00d7 lipid", icon[["left"]] + icon[["width"]] / 2, 9.8, 7, hjust = .5), msp_page_text("correlations", icon[["left"]] + icon[["width"]] / 2, 18.4, 7, hjust = .5),
+        msp_page_text("Gene no.", zero + 50 * gene, axis + 15.4, 8, hjust = .5)))) +
     ggplot2::geom_rect(data = bars, ggplot2::aes(xmin = zero, xmax = end, ymin = y - 9.02, ymax = y + 9.02, fill = context),
       inherit.aes = FALSE) +
     ggplot2::scale_fill_manual(values = ZONATION_GONAD_COLORS, guide = "none") +
@@ -202,8 +216,7 @@ msp_zone_counts <- function(io, paths) {
       linewidth = axis_line, lineend = "square") +
     ggplot2::geom_segment(data = ticks, ggplot2::aes(x, axis, xend = x, yend = axis + 1.5), inherit.aes = FALSE,
       linewidth = axis_line) +
-    type(data = ticks, ggplot2::aes(x, axis + 7.3, label = label)) +
-    type(data = data.frame(x = 34.5, y = axis + 14.6, label = "Gene no."), ggplot2::aes(x, y, label = label))
+    type(data = ticks, ggplot2::aes(x, axis + 7.3, label = label))
   msp_panel(p, counts, msp_page_mm(171), msp_page_mm(154), "transparent")
 }
 
@@ -233,23 +246,36 @@ msp_zone_classes <- function(io, paths) {
     Ovaries.both = "grey74", Testes.both = "grey74", Ovaries.no_association = "white", Testes.no_association = "white")
   # First-submission layout: 0-1 axes on the right under one shared title, sex-bias strip axis on the left,
   # and a key for the two fills that carry no sex or zone colour.
+  # The class names are 7 pt. The height they gave up stands above them, so the bars keep the place at which the
+  # arrows of 5B end on the first class.
+  names_gain <- (max(vapply(class_order, msp_width_pt, 0, size = 8)) - max(vapply(class_order, msp_width_pt, 0, size = 7))) * 25.4 / 72
   bars <- function(gonad) {
     top <- gonad == "Ovaries"
     data <- p[p$gonad_bias == gonad, ]
     scale <- if (top) ggplot2::scale_y_continuous else ggplot2::scale_y_reverse
     axis <- scale(breaks = c(0, 1), expand = c(0, 0), position = "right")
-    theme <- if (top) ggplot2::theme(axis.text.x.top = ggplot2::element_text(angle = 90, hjust = 0, vjust = .5, size = 8)) else
+    theme <- if (top) ggplot2::theme(axis.text.x.top = ggplot2::element_text(angle = 90, hjust = 0, vjust = .5, size = 7)) else
       ggplot2::theme(axis.text.x = ggplot2::element_blank())
     ggplot2::ggplot(data, ggplot2::aes(lipid_class, proportion, fill = key, group = zonation)) +
-      ggplot2::geom_col(width = .76, colour = "black", linewidth = .2) +
+      ggplot2::geom_col(width = .76, colour = "black", linewidth = msp_pt_to_linewidth(.2)) +
+      # Unclipped: the outlines at 0 and 1 lie on the edge of the plotting area, which would cut half of each away.
+      ggplot2::coord_cartesian(clip = "off") +
       ggplot2::scale_fill_manual(values = cols, guide = "none") + axis +
       ggplot2::scale_x_discrete(position = if (top) "top" else "bottom", drop = FALSE) +
       ggplot2::labs(x = NULL, y = NULL) + msp_theme() + theme +
-      ggplot2::theme(plot.margin = ggplot2::margin(0, 1, 0, 2, "mm"), axis.ticks.x = ggplot2::element_blank(),
+      ggplot2::theme(plot.margin = ggplot2::margin(if (top) names_gain else 0, 1, 0, 2, "mm"), axis.ticks.x = ggplot2::element_blank(),
+        plot.background = ggplot2::element_blank(),  # it would cover the male symbol of the strip above
         axis.line.x = ggplot2::element_blank())
   }
+  # Which end of the strip's axis is which sex: plot_t is the female-high statistic (asserted above), so female stands at
+  # the top and male at the bottom, 9.5 pt. The axis title fills the height of the strip, so the symbols stand just
+  # above and below it, left of the tick labels. x: center, in points left of the axis; y: baseline, above each end.
+  sex_mark <- function(label, end, y, sex) ggplot2::annotation_custom(grid::textGrob(label, grid::unit(-20.3, "bigpts"),
+    grid::unit(end, "npc") + grid::unit(y, "bigpts"), hjust = .5, vjust = 0,
+    gp = grid::gpar(fontsize = MSP_INLINE_SEX_PT, col = GONADAL_COLORS[[sex]], fontfamily = manuscript_panel_font)))
   strip <- ggplot2::ggplot(d, ggplot2::aes(lipid_class, plot_t, colour = gonad_bias)) +
-    ggplot2::geom_hline(yintercept = 0, linetype = "dashed", linewidth = .2) +
+    ggplot2::geom_hline(yintercept = 0, linetype = "dashed", linewidth = .24) +
+    sex_mark("\u2640", 1, 1.2, "Ovaries") + sex_mark("\u2642", 0, -5.8, "Testes") + ggplot2::coord_cartesian(clip = "off") +
     ggplot2::geom_point(position = ggplot2::position_jitter(width = .22, height = 0, seed = 1), size = .7, stroke = 0) +
     ggplot2::scale_colour_manual(values = GONADAL_COLORS, guide = "none") +
     ggplot2::scale_x_discrete(drop = FALSE) +
@@ -257,11 +283,13 @@ msp_zone_classes <- function(io, paths) {
       sec.axis = ggplot2::sec_axis(~ ., breaks = NULL, name = "Proportion of lipid species")) +
     ggplot2::labs(x = NULL, y = "Gonadal\nsex bias") + msp_theme() +
     ggplot2::theme(axis.text.x = ggplot2::element_blank(), axis.ticks.x = ggplot2::element_blank(), axis.line.x = ggplot2::element_blank(),
-      axis.line.y.right = ggplot2::element_blank(), plot.margin = ggplot2::margin(1, 1, 1, 2, "mm"))
+      axis.line.y.right = ggplot2::element_blank(),
+      plot.background = ggplot2::element_blank(),  # it would cover half of the outline at 0 of the bars above
+      plot.margin = ggplot2::margin(1, 1, 1, 2, "mm"))
   legend <- data.frame(x = c(.10, .62), fill = c("grey74", "white"), label = c("PC- and PP-associated", "No association"))
   key <- ggplot2::ggplot(legend) +
-    ggplot2::geom_tile(ggplot2::aes(x, 0, fill = fill), width = .03, height = .75, colour = "black", linewidth = .2) +
-    ggplot2::geom_text(ggplot2::aes(x + .025, 0, label = label), hjust = 0, family = manuscript_panel_font, size = 7.5, size.unit = "pt") +
+    ggplot2::geom_tile(ggplot2::aes(x, 0, fill = fill), width = .03, height = .75, colour = "black", linewidth = msp_pt_to_linewidth(.2)) +
+    ggplot2::geom_text(ggplot2::aes(x + .025, 0, label = label), hjust = 0, family = manuscript_panel_font, size = 7, size.unit = "pt") +
     ggplot2::scale_fill_identity() + ggplot2::coord_cartesian(xlim = c(0, 1), ylim = c(-.7, .7), expand = FALSE) + ggplot2::theme_void()
   plot <- patchwork::wrap_plots(bars("Ovaries"), strip, bars("Testes"), key, ncol = 1, heights = c(1, .6, 1, .16))
   msp_panel(plot, list(proportions = p, species = d), 92, 72)
@@ -319,7 +347,7 @@ msp_zonal_boxes <- function(io, paths) {
       size = 7, size.unit = "pt", lineheight = .84, family = manuscript_panel_font) +
     ggplot2::geom_polygon(data = msp_ellipse(genes, 7.6, 2.7), ggplot2::aes(x, y, group = gene, fill = fill), colour = "black", linewidth = .24) +
     ggplot2::geom_text(data = genes, ggplot2::aes(x, y, label = gene, colour = text),
-      size = 7.6, size.unit = "pt", fontface = "italic", family = manuscript_panel_font) +
+      size = 7, size.unit = "pt", fontface = "italic", family = manuscript_panel_font) +
     ggplot2::geom_segment(data = key, ggplot2::aes(x, y, xend = xend, yend = y, linetype = correlation_sign), linewidth = .24) +
     ggplot2::geom_text(data = key, ggplot2::aes(xend + 1, y, label = correlation_sign), hjust = 0,
       size = 7, size.unit = "pt", family = manuscript_panel_font) +
