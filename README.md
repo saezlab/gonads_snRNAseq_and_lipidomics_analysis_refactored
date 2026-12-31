@@ -59,9 +59,9 @@ the checkpoint and networks from the FCG run, together with the saved knockdown
 effects. Use `--parent=PATH` to use an FCG checkpoint from a different output root.
 
 For standalone diet analysis, Workflow 14 reads the expanded-marker diet profiles
-and supplies the model cache to Workflows 15 and 16. The 6B–D renderer uses the full
+and supplies the model cache to Workflows 15 and 16. The 5B–D renderer uses the full
 Workflow 16 edge ledger for the separate network reference. The manuscript
-6E renderer plots correlations by diet from the two shipped source tables. See the [command sequence](PIPELINE.md#standalone-diet-execution).
+5E renderer plots correlations by diet from the two shipped source tables. See the [command sequence](PIPELINE.md#standalone-diet-execution).
 
 Workflow 17 is an optional batch entry that runs these branches together with
 release QA and diet panel exports. Scientific reruns use the shipped derived
@@ -90,12 +90,12 @@ Entries are under `scripts/workflows/`. The [workflow plans](docs/workflow_plans
 
 ## Figures and interpretation
 
-The saved-panel renderer reproduces the indexed layouts from the released data and model results. For Figure 6, index 6B–D under `6BE_revised` and 6E under `6BE_manuscript`. Both renderers export source CSVs and input hashes. [Manuscript index](results/current_panels.md) · [Plot-only replay](PIPELINE.md#revised-manuscript-panel-replay)
+The saved-panel renderer reproduces the indexed layouts from the released data and model results. For Figure 6, index 5B–D under `6BE_revised` and 5E under `6BE_manuscript`. Both renderers export source CSVs and input hashes. [Manuscript index](results/current_panels.md) · [Plot-only replay](PIPELINE.md#revised-manuscript-panel-replay)
 
 The [current figure panels](results/figure_panels/README.md) are grouped by figure and available as PDF for manual assembly. The [refresh procedure](PIPELINE.md#refresh-the-current-figure-panels-and-catalog) updates these files and the local catalog of panels, source data and remaining gaps. Use `--promote-only` to update selected artwork while retaining other reviewed files.
 
 Workflow 19 has been run on all five cohort handoffs from 4 December. Its FCG
-outputs include Figure 5A, Figures S13B, S13A and S14A, Table S22 and the
+outputs include Figure 4A, Figures S13B, S13A and S14A, Table S22 and the
 executed marker ledger. The [pipeline](PIPELINE.md#consolidated-manuscript-replay-index)
 shows how to index the revised panels, supplementary tables and source data
 across the Figure 6 replay, saved panels, factorial fits, MOON and the cohorts.
@@ -108,7 +108,7 @@ The December phenotype, siRNA and sorting replays produce Figures S11A,
 S10B and S15A and the current Table S19. Figure S13H, the whole-section RNA FISH
 zonation of sham-operated and gonadectomised livers, is produced by
 [Workflow 23](docs/workflow_plans/23_gdx_rna_fish_zonation.md). The MALDI-MSI
-panels (Figure 5H–I, S15B–D and S16) and Table S26 are produced by
+panels (Figure 4H–I, S15B–D and S16) and Table S26 are produced by
 [Workflow 24](docs/workflow_plans/24_maldi_msi.md). The enzyme-knockdown lipidomics
 (Figure S8C and the knockdown component of Table S15) is
 [Workflow 07](docs/workflow_plans/07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s8c)
@@ -118,13 +118,13 @@ panels (Figure 5H–I, S15B–D and S16) and Table S26 are produced by
 perturbations (Stat5a/b knockout, GH pulse, STAT5ca) is
 [Workflow 25](docs/workflow_plans/25_gh_stat5_public_reanalysis.md); its GEO inputs are
 fetched with `--fetch` and are not shipped. The chain-length enzyme panel
-(Figures 3A and S7A and the panel part of Table S15) is
+(Figures 2E and S7A and the panel part of Table S15) is
 [Workflow 26](docs/workflow_plans/26_enzyme_panel.md), on counts-only cell-type exports. Workflow 07 supplies the knockdown component of Table S15 for S8C.
 The gonadectomy reversal of the hepatocyte programme (85.0% of genes, GO modules,
 TF activity) is [Workflow 27](docs/workflow_plans/27_gonadectomy_reversal.md).
 The sex-label permutation behind the empirical FDR of the 173 sex-polarised zonation
 genes is [Workflow 28](docs/workflow_plans/28_zonation_sex_permutation.md).
-The Figure 5A composition rescored without sex-biased zonation markers is
+The Figure 4A composition rescored without sex-biased zonation markers is
 [Workflow 29](docs/workflow_plans/29_zonation_sex_neutral_markers.md).
 [Supplementary table files](docs/SUPPLEMENTARY_TABLE_FILES.md) lists the tracked file
 for each supplementary table.

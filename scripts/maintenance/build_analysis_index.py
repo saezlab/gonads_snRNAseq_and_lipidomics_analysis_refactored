@@ -17,6 +17,11 @@ CANON = "results/figure_panels"
 SUPERSEDED = "_illustrator_superseded/"
 # Panels offered for a figure the manuscript does not yet carry; not canonical until taken up.
 CANDIDATES = "_candidates/"
+# Panels that left the main figures. They keep the label they had, as old_Fig2B in the file
+# old_Figure2B.pdf, and are indexed under orphaned_panels in the spec. To move one here: git mv its
+# files, move its entry there, drop its letter from "figures" and its rows from the manifest and the
+# main-figure layout, and add its row to the README of the folder.
+ORPHANED = "orphaned_panels/"
 # Lines, frames and headings between the linked panels, one artboard-sized page per main figure
 # (scripts/reports/figure_connectors.R). They are not panels, so they have their own ledger.
 CONNECTORS = "connector_manifest.csv"
@@ -39,6 +44,8 @@ def anchor(reference):
 
 
 def label(reference):
+    if reference.startswith("old_Fig"):
+        return "Old Figure " + reference.removeprefix("old_Fig").replace("_", " ")
     if reference.startswith("Fig"):
         # A continuation page is not a panel letter, and must not read as one in a reference list.
         panel, _, suffix = reference.removeprefix("Fig").partition("_")
@@ -61,7 +68,7 @@ def check_connector_pages(inventory):
     with (ROOT / ledger).open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
             path = f"{CANON}/{row['file']}"
-            assert re.fullmatch(r"Figure([1-7])/Figure\1_connectors[.]pdf", row["file"]), (
+            assert re.fullmatch(r"Figure([1-6])/Figure\1_connectors[.]pdf", row["file"]), (
                 "Unexpected name of a connector page", row["file"]
             )
             assert path in inventory and path not in recorded and (ROOT / path).is_file(), (
@@ -79,7 +86,7 @@ def check_panel_shelf(recorded):
 
     scripts/reports/refresh_manuscript_catalog.py writes that README, and nothing here
     re-renders it, so a panel dropped from the manifest could leave its row behind: the row for
-    Figure 5H survived ce013250, which removed the panel, until 25 December 2026.
+    Figure 4H survived ce013250, which removed the panel, until 25 December 2026.
     """
     linked = set()
     for line in (ROOT / f"{CANON}/README.md").read_text(encoding="utf-8").splitlines():
@@ -112,7 +119,7 @@ def check_main_figure_layout(spec, inventory):
         return
     expected = {f"Fig{figure}{letter}" for figure, letters in spec["figures"].items()
                 if not figure.startswith("S") for letter in letters}
-    expected |= {f"Fig{figure}_connectors" for figure in "1245"}
+    expected |= {f"Fig{figure}_connectors" for figure in "134"}
     # A panel too tall for one page is laid out as two: the letter goes on the first, and the
     # second is a continuation page, which carries no letter of its own and names no new panel.
     expected |= continuation_panels(spec, expected)
@@ -134,6 +141,21 @@ def check_main_figure_layout(spec, inventory):
             seen.add(reference)
     assert seen == expected, ("The main-figure layout does not cover every panel",
                               sorted(expected - seen), sorted(seen - expected))
+
+
+def check_orphaned_panels(spec, inventory):
+    """Every panel in the folder is indexed and listed in its README, and nothing else is there."""
+    folder = f"{CANON}/{ORPHANED}"
+    expected = {f"{ref.replace('old_Fig', 'old_Figure', 1)}.pdf"
+                for entry in spec.get("orphaned_panels", []) for ref in entry["refs"]}
+    held = {path.removeprefix(folder) for path in inventory if path.startswith(folder)} - {"README.md"}
+    # Connector pages have no index entry in the figures either.
+    assert {name for name in held if not name.endswith("_connectors.pdf")} == expected, (
+        "The index and the orphaned panels disagree", sorted(held ^ expected))
+    if held:
+        text = (ROOT / folder / "README.md").read_text(encoding="utf-8")
+        listed = set(re.findall(r"^\| \[[^]]+\]\(([^)]+[.]pdf)\)", text, flags=re.MULTILINE))
+        assert listed == held, ("The README of the orphaned panels disagrees with the folder", sorted(listed ^ held))
 
 
 def check_canonical_panels(spec, inventory):
@@ -185,11 +207,13 @@ def check_canonical_panels(spec, inventory):
     actual = {path for path in inventory if path.startswith(CANON + "/")
               and not path.startswith(CANON + "/full_supp_figures/")
               and not path.startswith(CANON + "/full_main_figures/")
-              and not path.startswith(CANON + "/" + CANDIDATES)}
+              and not path.startswith(CANON + "/" + CANDIDATES)
+              and not path.startswith(CANON + "/" + ORPHANED)}
     extra = actual - recorded - check_connector_pages(inventory) - {ledger, f"{CANON}/README.md", f"{CANON}/{SUPERSEDED}README.md",
                                  f"{CANON}/{CANDIDATES}README.md", f"{CANON}/{MAIN_LAYOUT}"}
     assert not extra, ("Canonical panel files missing from the manifest", sorted(extra))
     check_main_figure_layout(spec, inventory)
+    check_orphaned_panels(spec, inventory)
     return {"canonical_result_panels": len(panels), "canonical_panel_files": len(recorded)}
 
 
@@ -290,6 +314,17 @@ def build_manuscript_index(workflows, current_root, inventory=None):
             backlinks[workflow].append(entry)
     assert seen == expected, ("Missing manuscript references", sorted(expected - seen))
 
+    orphaned = set()
+    for entry in spec.get("orphaned_panels", []):
+        refs = entry["refs"]
+        assert refs and all(re.fullmatch(r"old_Fig[1-9][A-Z](_[a-z]+)?", ref) for ref in refs), (
+            "A panel that left the figures is named old_Fig and the label it had", refs)
+        assert not orphaned.intersection(refs), ("Repeated orphaned panel", refs)
+        orphaned.update(refs)
+        assert set(entry["sections"]) <= sections.keys() and entry["producer"] in workflows \
+            and set(entry["workflows"]) <= workflows.keys(), ("Unknown section or workflow", refs)
+        assert entry["assets"] and all(repository_asset(Path(asset)) for asset in entry["assets"]), (
+            "Unavailable repository artifact", refs)
     for item in spec["support"]:
         assert set(item["workflows"]) <= workflows.keys(), ("Unknown supporting workflow", item)
         assert set(item["sections"]) <= sections.keys(), ("Unknown supporting Results section", item)
@@ -367,6 +402,18 @@ def build_manuscript_index(workflows, current_root, inventory=None):
                 lines.append(f"| {', '.join(ref_links)} | {cell(entry['title'])} | {STATES[entry['state']]} | "
                              f"{', '.join(workflows_for_row) or '—'} | {'<br>'.join(details) or '—'} |")
             lines.append("")
+    if spec.get("orphaned_panels"):
+        lines.extend(["## Panels that left the main figures", "",
+                      "Kept in [orphaned_panels](figure_panels/orphaned_panels/README.md) under the labels they had.", "",
+                      "| Reference | Analysis | Workflow | Saved files |", "| --- | --- | --- | --- |"])
+        for entry in spec["orphaned_panels"]:
+            ref_links = ", ".join(f'<a name="{anchor(ref)}"></a>{label(ref)}' for ref in entry["refs"])
+            links = [f"**{workflow_links([entry['producer']])}**"]
+            if entry["workflows"]:
+                links.append(workflow_links(entry["workflows"]))
+            lines.append(f"| {ref_links} | {cell(entry['title'])} | {', '.join(links)} | "
+                         f"{'<br>'.join(artifact_link(asset) for asset in entry['assets'])} |")
+        lines.append("")
     lines.extend(["## Supporting workflows", "",
                   "| Workflow | Related Results section | Role |", "| --- | --- | --- |"])
     for item in spec["support"]:

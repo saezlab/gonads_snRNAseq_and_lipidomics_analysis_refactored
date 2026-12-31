@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # Workflow 56: mouse-label permutation null for the |r| >= 0.65 gene-lipid
-# correlation threshold of Figure 6B-C (reviewer 1, point 3).
+# correlation threshold of Figure 5B-C (reviewer 1, point 3).
 #
 # The observed statistic is the one the manuscript reports. The 173
 # sex-polarised zonation-biased genes of Workflow 05 are split by the context
@@ -17,7 +17,7 @@
 #           (173 x 1,069 = 184,937 pairs are tested in all, each gene in the
 #           one context that selected it);
 #   lipids  distinct lipid species with at least one such pair in any context
-#           (the Figure 6C membership statistic, 520 of 1,069 at t = 0.65).
+#           (the Figure 5C membership statistic, 520 of 1,069 at t = 0.65).
 #
 # The null permutes the mouse labels of the lipid matrix against the RNA matrix
 # INDEPENDENTLY WITHIN each context, so gene-gene and lipid-lipid correlation
@@ -128,9 +128,9 @@ gl_run <- function(args = commandArgs(TRUE)) {
   obs065 <- observed[match(0.65, GL_THRESHOLDS), ]
   cat("Observed at |r| >= 0.65:", obs065[["pairs"]], "pairs;",
     obs065[["lipids"]], "of", inp$n_lipids, "lipid species\n")
-  # The manuscript's Figure 6C statistic. A mismatch is reported, never forced.
+  # The manuscript's Figure 5C statistic. A mismatch is reported, never forced.
   if (obs065[["lipids"]] != 520L)
-    warning("Figure 6C membership is 520 lipids in the manuscript; this run gives ",
+    warning("Figure 5C membership is 520 lipids in the manuscript; this run gives ",
       obs065[["lipids"]])
 
   set.seed(seed)

@@ -123,8 +123,8 @@ collect <- function(R_t, arms, nfree, nclass, network) {
       n_permutations = NPERM, stringsAsFactors = FALSE)
   }))
 }
-out <- rbind(collect(R_global, arms_g, ng_free, ng_class, "global (Figure 4)"),
-             collect(R_zonal,  arms_z, nz_free, nz_class, "zonal (Figure 6)"))
+out <- rbind(collect(R_global, arms_g, ng_free, ng_class, "global (Figure 3)"),
+             collect(R_zonal,  arms_z, nz_free, nz_class, "zonal (Figure 5)"))
 out$BH_q_free <- stats::p.adjust(out$perm_p_free, "BH")
 out$BH_q_class_preserving <- stats::p.adjust(out$perm_p_class_preserving, "BH")
 out$same_verdict_at_0.05 <- (out$BH_q_free < 0.05) == (out$BH_q_class_preserving < 0.05)

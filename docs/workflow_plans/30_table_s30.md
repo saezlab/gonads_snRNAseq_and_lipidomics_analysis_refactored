@@ -55,8 +55,8 @@ the panel list of part (b), so the two parts cannot disagree:
   sort) or `KD_ALL` (five siRNA rounds) is resolved panel by panel.
 
 Panel lists are written in figure order with the letters of one figure run
-together, `1A–K; 4A–C, G, H`. A panel that combines datasets is listed under each.
-The design schematics (1A, 1I, 2A, 2E, 2H, 4H, 5F and 7A) are
+together, `1A–K; 3A–C, G, H`. A panel that combines datasets is listed under each.
+The design schematics (1A, 1I, old 2A, 2A, old 2H, 3H, 4F and 6A) are
 listed under the datasets they depict. Supplementary tables are not listed in part
 (a); part (b) has a row for each.
 
@@ -98,8 +98,8 @@ Judgements, none of which breaks the rule:
   (2025-03-19, 2025-03-25, 2025-04-23, CSB334, CSB335, CSB336) are six cohort
   rows. CSB334 has a record of its own, one preparation pooled from two female
   mice (`data/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md`). For the 2025-04-23 round
-  and CSB335 the same is stated in this script and in the legends of Figures 4D,
-  4I and 6E. For the two March rounds and CSB336 the repository has no statement
+  and CSB335 the same is stated in this script and in the legends of Figures 3D,
+  3I and 5E. For the two March rounds and CSB336 the repository has no statement
   of their own; the entry rests on the Methods, which say it of every experiment.
   CSB334 and CSB335 were sequenced in one run (`coldata_JC_20261024.csv`); whether
   they shared an isolation is not recorded.
@@ -134,12 +134,12 @@ Left empty or unstated in part (a), not filled in:
 | FCG zonal pseudobulks | `data/RNA/zonation/current/fcg/meta_data_df_zonation.csv` |
 | Gonadectomy vehicle arms; hormone replacement (38 of 44) | `data/metabolomics/lipidomics_gdxhr.csv`, `data/RNA/meta_data_df_gdxhr.csv`, `data/cohorts/gdx_hormone_replacement/gdx_hormone_roster_44mice_pump_status.csv` |
 | Gonadectomy RNA FISH (17 sections); *Cyp2c38* hetKO RNA FISH (12 sections) | Workflow 23 `segment_per_slide.csv` of each cohort |
-| Hormone replacement profiles of Figures 6G and S5E (38 mice) | `data/RNA/cell_type_counts/gdx_hormone_{zonation,cell_types}/profiles.csv` |
+| Hormone replacement profiles of Figures 5G and S5E (38 mice) | `data/RNA/cell_type_counts/gdx_hormone_{zonation,cell_types}/profiles.csv` |
 | P14 (6 mice) | `data/cohorts/p14/sex_assignment.csv` |
 | XO and XX (24 mice) | class row of `data/metabolomics/xx_vs_xo_20260619/*/Normalized_TIC/Normalized-TIC_curated.txt` (both ion modes must agree) |
 | Sorted hepatocytes (10 mice) | Workflow 19 `FigureS15E_sorted_lipid_zonation_stats.csv` |
 | Xenium (10 cores) | Workflow 10 `xenium/checks/sex_by_core_xist.csv` |
-| MALDI experiment 4 (Fig 5F–I, S16A–D, S15D, S15F; 3 mice per sex, 497 ions) | `data/maldi_msi/expt4/samples.csv`, Workflow 24 `Figure4H_points.csv` |
+| MALDI experiment 4 (Fig 4F–I, S16A–D, S15D, S15F; 3 mice per sex, 497 ions) | `data/maldi_msi/expt4/samples.csv`, Workflow 24 `Figure4H_points.csv` |
 | MALDI experiment 2 (S16C, S15B–C; 1 mouse per sex, 373 ions) | `data/maldi_msi/expt2/sections.csv` and the 373-ion export |
 | WT proteomics (12) | `data/proteomics/wt_liver_proteomics.csv` |
 | *Cyp2c38* hetKO omics (32) and phenotyping (the same 32, of 53 organ records) | the protein–lipid pairing manifest; `data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv`; `data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv` |
@@ -149,7 +149,7 @@ Left empty or unstated in part (a), not filled in:
 | Human snRNA-seq (35 donors) | `data/external/GSE210077/human_rahman_fitted_donors.csv`, `support/human_gse210077_donors.csv` |
 | *Pnpla3* hetKO lipidomics (21) | `data/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv`; ages from the laboratory notebook (below) |
 | Published data (plasma, mouse lipidomes, ChIP-seq, Ben-Moshe, GH/STAT5) | legend, Methods or workflow plan; n not re-derived |
-| Enzyme counts in the descriptions of Figures 3A and S7A | rows of Workflow 26 `enzyme_panel/source_data/enzyme_sex_bias_by_group.csv` and `enzyme_gonadectomy_reversal.csv` |
+| Enzyme counts in the descriptions of Figures 2E and S7A | rows of Workflow 26 `enzyme_panel/source_data/enzyme_sex_bias_by_group.csv` and `enzyme_gonadectomy_reversal.csv` |
 | Part (a): samples of each lipidomics dataset | `data/metabolomics/manifest.csv` and each experiment's `<experiment>_samples.csv` (Workflow 49) |
 | Part (a): sci-RNA-seq libraries of the FCG and csb177 cohorts | `data/cohorts/fcg/sci_metadata.csv`, `data/cohorts/gdx/sci_metadata.csv` |
 | Part (a): sorted-hepatocyte fractions (20 per assay) | the lipidomics sample sheet, the header of the negative-mode metabolomics export and the header of `data/RNA/sorted_hepatocytes/tfn29/salmon.merged.gene_counts_length_scaled.tsv` |
@@ -216,6 +216,6 @@ manuscript is not part of the repository, so nothing from it is written.
 ## Caveats
 
 - Xenium: the unit is the TMA core, one core per mouse (laboratory notebook entry CSB199). Tests are cell-level.
-- Fig 5I shows one Experiment 4 core per sex; the Experiment 2 sections are shown whole in S15B–C.
+- Fig 4I shows one Experiment 4 core per sex; the Experiment 2 sections are shown whole in S15B–C.
 - Knockdown and lipid-treatment n are wells from one hepatocyte preparation pooled from two mice, so they are technical replicates. Part (a) gives each experiment its own preparation.
 - The gonadectomy vehicle arms keep the vehicle mice without a pump, which the hormone-replacement analysis excludes (see the discrepancies file).

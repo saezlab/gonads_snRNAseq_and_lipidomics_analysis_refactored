@@ -126,10 +126,10 @@ the zonation restoration above.
 - `zon_m_gdx` and `zon_f_gdx` share the sham group with the sham sex axis, so their
   |ρ| is inflated by shared noise. The hormone contrasts share no group with it and
   are the cleaner estimate — worth a Methods sentence if the GDX ρ is quoted.
-- The bottom row of Figure 5 was rebuilt on 24 December 2026 and merged on 25 December 2026. James
+- The bottom row of Figure 4 was rebuilt on 24 December 2026 and merged on 25 December 2026. James
   first asked for three panels ("ideally adding a third panel... We should start simple with the
-  zonation equivalent of 1C and 2D"), then cut them to one: "delete 5I. think about how to make 5G
-  and 5H less redundant (same X axis....)", "could we rotate the plots and stack them, such that
+  zonation equivalent of 1C and old 2D"), then cut them to one: "delete 4I. think about how to make 4G
+  and 4H less redundant (same X axis....)", "could we rotate the plots and stack them, such that
   there is a single right axis (FCG) and two bottom axes (GDX and GDX+T)", "and then put them in one
   panel G". The panel is now **Figure S17C**: two scatters side by side, the FCG sex x zone
   interaction as one vertical axis and a zonation axis under each, GDX on the left and GDX + T on
@@ -147,14 +147,14 @@ the zonation restoration above.
   rotated y title must be shorter than the axis it is rotated against, and the centred x-axis title
   and the left-aligned key must clear each other, both measured with `systemfonts::string_width()`.
 - Later the same day the page became the **slot the artwork gives the link, 328 x 179 pt**
-  (`HZ_SLOT_5G_PT`, from `results/figure_panels/main_figure_layout.csv`). `FCGL_Fig5.ai` placed 5G
+  (`HZ_SLOT_5G_PT`, from `results/figure_panels/main_figure_layout.csv`). `FCGL_Fig5.ai` placed 4G
   at 96.417%, so the 340 x 186 pt page printed 327.82 x 179.34 pt and the 8 pt type printed at
   7.71 pt: the artwork, not this script, was setting the type size. Asked whether to redraw at slot
   size or let the artwork scale, James said "redraw" ("the key is to have >7pt font and sufficient
   white space between panels"). The panel now occupies the same region of the artboard at 100%, the
   type prints at the 8 pt set here, and the two plots come to about 141 x 138 pt, still square to
   2%. The y title keeps its one line: 128.7 pt against an axis of about 138 pt.
-- The restoration summary that was 5G, then 5I, is **no longer a panel**. Its numbers stay in
+- The restoration summary that was 4G, then 4I, is **no longer a panel**. Its numbers stay in
   `zonation_restoration.csv` and Table S10c, and the same restoration statistic is drawn for the
   whole-hepatocyte and lipid arms in Figures S5C-D.
 - The two sides share the FCG scale, which is one per-gene value from the FCG cohort, but they do
@@ -197,6 +197,6 @@ sham sex-biased genes; the other ten tables are byte-identical to the 17 Decembe
 `fig5_zonation_genes.csv`, `fig5_zonation_genes_vehicle.csv`,
 `hormone_zonation_statistics.csv`, `hormone_zonation_regression_values.csv`,
 `programme_factor1.csv`, `programme_tf_activity.csv`, `programme_tf_scores.csv`;
-plus `panels/Figure6G.pdf`, `panels/FigureS5E.pdf`,
+plus `panels/Figure5G.pdf`, `panels/FigureS5E.pdf`,
 `input_provenance.csv` and `session_info.txt`. The 17 December 2026 run is published
 at `results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/`.

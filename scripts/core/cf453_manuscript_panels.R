@@ -1,4 +1,4 @@
-# Manuscript Figure 7E and 7M from saved CF453 results.
+# Manuscript Figure 6E and 6M from saved CF453 results.
 # Figure numbers here refer to the manuscript, and upstream CSV names retain Workflow 16 numbering.
 
 cf453_manuscript_lipid_contrasts <- function(tests) {
@@ -33,7 +33,7 @@ cf453_manuscript_lipid_contrasts <- function(tests) {
 }
 
 cf453_manuscript_figure6b <- function(lipids) {
-  # Fixed display thresholds transferred from the expanded-marker Figure 6A rule.
+  # Fixed display thresholds transferred from the expanded-marker Figure 5A rule.
   interaction_cutoff <- 4.4
   other_cutoff <- 1
   interaction_gate <- abs(lipids$interaction_t) > interaction_cutoff
@@ -145,8 +145,8 @@ cf453_manuscript_figure6b <- function(lipids) {
 
 # Sex x zone colours (dark = pericentral, light = periportal) for the A4 panel below. The names
 # here are Workflow 16's, not the manuscript's: Fig6E_four_examples is the A4 rendering of what the
-# manuscript now calls Figure 7M, which scripts/reports/cf453_gene_lipid_stability.R draws instead.
-# An earlier comment said these colours were "shared with 6I and 6J"; they are not shared at all -
+# manuscript now calls Figure 6M, which scripts/reports/cf453_gene_lipid_stability.R draws instead.
+# An earlier comment said these colours were "shared with 5I and 6J"; they are not shared at all -
 # cf453_manuscript_figure6e() is the only caller. ZONATION_GONAD_COLORS remains the one source, so
 # a colour change still reaches every panel that takes it from there, this one included.
 cf6e_colours <- c(female_PC = ZONATION_GONAD_COLORS[["OPC"]], female_PP = ZONATION_GONAD_COLORS[["OPP"]],

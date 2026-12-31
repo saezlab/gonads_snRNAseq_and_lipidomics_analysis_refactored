@@ -165,7 +165,7 @@
    "validation": "The zonation script has no CLI, validate-only mode or source guard: sourcing or Rscript executes every part from raw import onwards, and the public pipeline does not run it. The nucleus exporter recomputes the Y-linked list from the object's feature metadata, checks that the count matrix never exceeds the recorded UMI and gene totals, and compares its summed marker values with Seurat::DotPlot for the 25 S3G genes (tolerance 1e-10). It recomputes the S3G markers on the 43 FCG mice with figure_s5.R's FindAllMarkers settings and compares them with the executed all-nuclei table in marker_check.csv; --check-executed-markers also reruns FindAllMarkers on all nuclei, which reproduced the executed table to 4e-14 on 9 December 2026. --validate-only runs the checks without writing.",
    "overwrite": "The zonation script writes fixed filenames under the cohort directory and overwrites them in place; override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere. The nucleus exporter writes only to a new --output directory, through a staging directory beside it.",
    "notes": [
-    "Producer of all three 1_fcg_zonation handoff files that Workflow 19 --cohort=fcg reads (4A, S13B, S13A, S14A, Table S22).",
+    "Producer of all three 1_fcg_zonation handoff files that Workflow 19 --cohort=fcg reads (3A, S13B, S13A, S14A, Table S22).",
     "Its counts are committed as data/RNA/cell_type_counts/fcg_cell_types, which Workflow 19 reads for S4C/S4D.",
     "Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended.",
     "00b_fcg_nucleus_exports.R (added 2026-12-09) supplies Workflow 19 --cohort=atlas (S3A–E, S3F, S3G, S3H). It exports all 466,412 nuclei, XYT-WT included; Workflow 19 selects the 43 FCG mice. The S3G markers are computed on the 43 FCG mice only; they select the same 25 genes as the executed all-nuclei table, with three stellate-cell markers in a different order. Its 9 December 2026 run is hashed in docs/provenance/fcg_nucleus_exports_20261209.csv and stays local."
@@ -475,7 +475,7 @@
      "registry_keys": [],
      "producer": "curated",
      "mode": "all",
-     "role": "The same published markers Figure 5A uses, so the per-fraction score is the Figure 5A metric.",
+     "role": "The same published markers Figure 4A uses, so the per-fraction score is the Figure 4A metric.",
      "availability_note": "Shipped in Git; the script resolves it relative to the repository root, so run from there."
     }
    ],
@@ -497,10 +497,10 @@
    "validation": "PLOIDY_STAGE selects import, main or all; there is no validate-only mode. The sex block stops the run if the expression call disagrees with the sorting record, if Xist fails to separate the sexes tenfold, if chrY fails to separate them threefold in the right direction, or if the two fractions or three runs of one animal disagree.",
    "overwrite": "Writes fixed filenames under the cohort directory and overwrites them in place. Override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere.",
    "notes": [
-    "Answers a Goldfarb et al. 2022 objection to Figure 5A by direction: 4n nuclei are the more pericentral ones (4n minus 2n +19.4 percentage points of zone-assigned nuclei, 95% CI +8.7 to +30.2, primary score space), whereas inflation by binucleation would need 2n nuclei to be. The difference is clear in males (+29.7) and smaller in females (+9.2, p = 0.12). Of all hepatocyte nuclei it is +28.9, most of it because 2n nuclei are left unassigned more often (35.7% against 11.1%).",
+    "Answers a Goldfarb et al. 2022 objection to Figure 4A by direction: 4n nuclei are the more pericentral ones (4n minus 2n +19.4 percentage points of zone-assigned nuclei, 95% CI +8.7 to +30.2, primary score space), whereas inflation by binucleation would need 2n nuclei to be. The difference is clear in males (+29.7) and smaller in females (+9.2, p = 0.12). Of all hepatocyte nuclei it is +28.9, most of it because 2n nuclei are left unassigned more often (35.7% against 11.1%).",
     "Sorting was stopped per sample, so total nuclei per mouse are not comparable; within a sample the 2n:4n proportion is unbiased at the sorter (James, 25 December 2026). The sequenced nuclei do not keep it, because eight wells of 2n and four of 4n nuclei were loaded per mouse by design, so no 2n:4n share is reported.",
     "Does NOT measure binucleation. FACS on DNA content sorts nuclear ploidy: a binucleated hepatocyte contributes two 2n nuclei and a mononuclear polyploid hepatocyte one 4n nucleus, and this sort does not distinguish them. The binucleation hypothesis itself is addressed by the cell-level Xenium data of Workflow 44.",
-    "Eight mice, four per sex, the standard-diet animals cf453-2 to -5, -15 and -19 to -21, and not the 43 Figure 5A animals; underpowered for the published per-animal difference. Supporting evidence about the behaviour of the measure, never a re-analysis of Figure 5A.",
+    "Eight mice, four per sex, the standard-diet animals cf453-2 to -5, -15 and -19 to -21, and not the 43 Figure 4A animals; underpowered for the published per-animal difference. Supporting evidence about the behaviour of the measure, never a re-analysis of Figure 4A.",
     "The chrY separation threshold is threefold here, not the tenfold of 00F, because these sixteen libraries are combinatorially indexed together and every library sits on ambient cDNA pooled from all sixteen; Xist escapes that floor and keeps the tenfold test. The reasoning is recorded at the assertion.",
     "The per-nucleus calls, the per-animal table, the marker detection and the sex assignment are tracked in data/cohorts/ploidy_sorted/; Workflow 29 --nuclear-ploidy reads them and draws Figure S14D."
    ],
@@ -540,7 +540,7 @@
      "registry_keys": [],
      "producer": "curated",
      "mode": "zonation",
-     "role": "The same published markers Figure 5A uses.",
+     "role": "The same published markers Figure 4A uses.",
      "availability_note": "Shipped in Git; the script resolves it relative to the repository root, so run from there."
     }
    ],
@@ -1276,7 +1276,7 @@
      "mode": "--cohort=gdx: generated under the selected fresh --output"
     },
     {
-     "name": "Figure 6H: Cers6 by gonadal sex inside each zone, with its tables",
+     "name": "Figure 5H: Cers6 by gonadal sex inside each zone, with its tables",
      "paths": [
       "results/current/04_pericentral_and_periportal_hepatocyte_bias/enzyme_zone_by_sex/"
      ],
@@ -1286,7 +1286,7 @@
      "mode": "scripts/reports/enzyme_zone_by_sex.R --output=FRESH_DIR, after this workflow; reads the saved FCG contrasts and refits nothing"
     },
     {
-     "name": "Figure 5K: Elovl3, Cers6, Mtmr11 and Fads2 by gonadal sex, with its tables",
+     "name": "Figure 4K: Elovl3, Cers6, Mtmr11 and Fads2 by gonadal sex, with its tables",
      "paths": [
       "results/current/04_pericentral_and_periportal_hepatocyte_bias/lipid_enzyme_zonation/"
      ],
@@ -1441,7 +1441,7 @@
      "availability_note": "Public tracked/nonignored files with the required software environment."
     },
     {
-     "name": "Saved siRNA t-statistics for Figures 4F and S9C",
+     "name": "Saved siRNA t-statistics for Figures 3F and S9C",
      "paths": [
       "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
      ],
@@ -1568,7 +1568,7 @@
      "mode": "--global-only explicit fresh output"
     },
     {
-     "name": "Matched-lipid Figures 4F and S9C",
+     "name": "Matched-lipid Figures 3F and S9C",
      "paths": [
       "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/",
       "results/runs/fig3fg_matched/cyp2d9_validation_scatter.pdf",
@@ -1581,7 +1581,7 @@
      "mode": "--fig3fg-only and --global-only write fresh outputs. The published copy was rendered with --fig3fg-only."
     },
     {
-     "name": "Enzyme-knockdown lipid effects and the pages behind Figures 3G and S8C",
+     "name": "Enzyme-knockdown lipid effects and the pages behind Figures old 3G and S8C",
      "paths": [
       "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/",
       "results/runs/workflow07_enzyme_kd/tables/TableS15_enzyme_knockdown_lipid_effects.csv",
@@ -1630,7 +1630,7 @@
     },
     {
      "command": "Rscript scripts/workflows/07_validation_experiments.R --output=results/runs/fcg_zonation_reproduction",
-     "effect": "Run zonal validation after Workflow 05 in the same root and add Figure 6F to its panel manifest."
+     "effect": "Run zonal validation after Workflow 05 in the same root and add Figure 5F to its panel manifest."
     },
     {
      "command": "Rscript scripts/workflows/07_validation_experiments.R --parent=results/runs/fcg_zonation_reproduction/fcg05/fcg05_checkpoint.rds --output=results/runs/fcg_zonal_validation",
@@ -1646,7 +1646,7 @@
     },
     {
      "command": "Rscript scripts/workflows/07_validation_experiments.R --fig3fg-only --output=results/runs/fig3fg_matched",
-     "effect": "Render Figures 4F and S9C and export the matched points and scores using the saved knockdown and global network tables."
+     "effect": "Render Figures 3F and S9C and export the matched points and scores using the saved knockdown and global network tables."
     },
     {
      "command": "Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --validate-only",
@@ -1654,7 +1654,7 @@
     },
     {
      "command": "Rscript scripts/workflows/07_validation_experiments.R --enzyme-kd-only --output=results/runs/workflow07_enzyme_kd",
-     "effect": "Fit the CSB334 enzyme knockdowns and write the pages behind Figures 3G and S8C, the Table S15 knockdown component and the stated chain tests."
+     "effect": "Fit the CSB334 enzyme knockdowns and write the pages behind Figures old 3G and S8C, the Table S15 knockdown component and the stated chain tests."
     },
     {
      "command": "Rscript scripts/workflows/07_validation_experiments.R --lipid-treatment-only --validate-only",
@@ -1864,7 +1864,7 @@
     "scripts/workflows/10_xenium_analysis.py"
    ],
    "plan": "docs/workflow_plans/10_xenium_analysis.md",
-   "purpose": "Rebuild the Xenium differential-expression workbooks behind Table S25 and Figures 2F and 5D, and write Table S13, from the public BioImage Archive deposit S-BIAD3448; check every sheet against the retained collaborator workbooks. Place the Xenium Explorer exports of Figures 2G, 5D, S13C, S13D and S17D.",
+   "purpose": "Rebuild the Xenium differential-expression workbooks behind Table S25 and Figures 2B and 4D, and write Table S13, from the public BioImage Archive deposit S-BIAD3448; check every sheet against the retained collaborator workbooks. Place the Xenium Explorer exports of Figures 2C, 4D, S13C, S13D and S17D.",
    "status": "Executable; verified rerun 9 December 2026",
    "inputs": [
     {
@@ -1914,7 +1914,7 @@
      "role": "Reference that every rebuilt sheet is compared with; the run stops if any sheet differs."
     },
     {
-     "name": "Xenium Explorer exports of Figures 2G, 5E, S13E and S13F and their placement",
+     "name": "Xenium Explorer exports of Figures 2C, 4E, S13E and S13F and their placement",
      "paths": [
       "data/Xenium/image_panels/source_images",
       "data/Xenium/image_panels/panel_data/main_figure_tiles.csv"
@@ -1945,7 +1945,7 @@
       "<output>/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx",
       "<output>/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_Doublets_results.xlsx"
      ],
-     "mode": "all; read by render_saved_manuscript_panels.R --input-root=<output> for Figures 2F and 5D"
+     "mode": "all; read by render_saved_manuscript_panels.R --input-root=<output> for Figures 2B and 4D"
     },
     {
      "name": "Table S13",
@@ -1993,10 +1993,10 @@
      "mode": "image panels; --output=DIR writes them elsewhere"
     },
     {
-     "name": "Figures 2G and 5E",
+     "name": "Figures 2C and 4E",
      "paths": [
-      "results/figure_panels/Figure2/Figure2G.pdf",
-      "results/figure_panels/Figure5/Figure5E.pdf",
+      "results/figure_panels/Figure2/Figure2C.pdf",
+      "results/figure_panels/Figure4/Figure4E.pdf",
       "data/Xenium/image_panels/panel_data/main_figure_log.csv",
       "data/Xenium/image_panels/panel_data/main_figure_check.csv"
      ],
@@ -2020,8 +2020,8 @@
      "effect": "Full run in the scripts/core/xenium/environment.yml environment; about a minute on one core."
     },
     {
-     "command": "Rscript scripts/reports/render_saved_manuscript_panels.R --input-root=results/runs/workflow10_xenium_DATE --panels=2F,5D --output=results/runs/workflow10_panels_DATE",
-     "effect": "Draws Figures 2F and 5D from the rebuilt workbooks."
+     "command": "Rscript scripts/reports/render_saved_manuscript_panels.R --input-root=results/runs/workflow10_xenium_DATE --panels=2F,4D --output=results/runs/workflow10_panels_DATE",
+     "effect": "Draws Figures 2B and 4D from the rebuilt workbooks."
     },
     {
      "command": "python -s scripts/core/xenium/xenium_image_panels.py",
@@ -2029,17 +2029,17 @@
     },
     {
      "command": "python -s scripts/core/xenium/xenium_main_figure_panels.py",
-     "effect": "Draws Figures 2G and 5E from the Xenium Explorer exports; seconds, same environment, Arial installed."
+     "effect": "Draws Figures 2C and 4E from the Xenium Explorer exports; seconds, same environment, Arial installed."
     },
     {
      "command": "python -s scripts/core/xenium/xenium_main_figure_panels.py --check=transcripts.parquet",
-     "effect": "Tests the placement and the vessel outlines of Figures 2G, S13E and S13F on the transcripts of S-BIAD3448; needs pyarrow."
+     "effect": "Tests the placement and the vessel outlines of Figures 2C, S13E and S13F on the transcripts of S-BIAD3448; needs pyarrow."
     }
    ],
    "notes": [
     "The collaborator's sex labels for the two columns of cores were swapped; the workbooks keep the collaborator's sheet names and signs, documented in the plan.",
     "The cell-type annotation is frozen; the Leiden clustering behind it does not reproduce across library versions.",
-    "Figures 2G and 5E are the original Xenium Explorer exports placed by script since 25 December 2026; the vessel outlines are the artwork's, checked against the transcripts (main_figure_check.csv).",
+    "Figures 2C and 4E are the original Xenium Explorer exports placed by script since 25 December 2026; the vessel outlines are the artwork's, checked against the transcripts (main_figure_check.csv).",
     "Checked against the transcripts on 24 December 2026: the S13C outlines, the Aox3 colour-scale numbers and the Aox3 inversion in all ten cores (data/Xenium/image_panels/README.md).",
     "Supersedes the collaborator's four notebook-style scripts, archived in miscellaneous/older_code/xenium_collaborator_superseded_20261209/."
    ],
@@ -2190,7 +2190,7 @@
     "No report-only mode; PDF builder separate.",
     "Phase 4 pairing: 1999 within-sex and 1999 within-sex-and-genotype CYP2C38 permutations, seed 20261209; --pairing-permutations (else --permutations) and --pairing-seed override.",
     "The proteomics and the lipidomics name each sample by its mouse; cyp2c38ko_liver_samples.csv holds sex and genotype.",
-    "Phase 4 also reports CYP2C38 by group with four cross-sex comparisons (Welch and Wilcoxon) and an arachidonate-pathway panel of 37 proteins; these test the saturation premise of the text on Figures 4E and 4G and are exploratory.",
+    "Phase 4 also reports CYP2C38 by group with four cross-sex comparisons (Welch and Wilcoxon) and an arachidonate-pathway panel of 37 proteins; these test the saturation premise of the text on Figures 3E and 3G and are exploratory.",
     "limma prints 'Partial NA coefficients for 27 probes' in the arachidonate panel: proteins detected in only one sex, such as the male-specific Cyp4a12 proteins, are left as NA instead of imputed."
    ],
    "evidence": [
@@ -2208,7 +2208,7 @@
     "miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R"
    ],
    "plan": "docs/workflow_plans/12_wdsd_network_comparison.md",
-   "purpose": "Original Figure4/5 conservation versus CF453 SD and descriptive WD-SD changes",
+   "purpose": "Original Figure3/5 conservation versus CF453 SD and descriptive WD-SD changes",
    "status": "Archived historical-definition comparison; saved results retained.",
    "inputs": [
     {
@@ -2585,7 +2585,7 @@
      "mode": "full or saved --plot-only"
     },
     {
-     "name": "Figures 7F, 7H to 7K, S19D and S19E with their tables",
+     "name": "Figures 6F, 6H to 6K, S19D and S19E with their tables",
      "paths": [
       "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/"
      ],
@@ -2709,7 +2709,7 @@
      "mode": "full or --plot-only"
     },
     {
-     "name": "Figures 7L, 7M, S19F and S19G with their tables",
+     "name": "Figures 6L, 6M, S19F and S19G with their tables",
      "paths": [
       "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/"
      ],
@@ -3126,7 +3126,7 @@
      ],
      "producer": "00b",
      "mode": "fcg",
-     "role": "5A and S13B use nucleus scores and the executed marker ledger. S13A and S14A use the marker counts and within-nucleus ranks.",
+     "role": "4A and S13B use nucleus scores and the executed marker ledger. S13A and S14A use the marker counts and within-nucleus ranks.",
      "availability_note": "Tracked; the marker tables are written by scripts/maintenance/export_fcg_marker_nuclei.R."
     },
     {
@@ -3247,7 +3247,7 @@
      ],
      "producer": "02",
      "mode": "human",
-     "role": "Mouse gonadal and chromosome t-statistics for Figures 2I, 2K and S6E."
+     "role": "Mouse gonadal and chromosome t-statistics for Figures old 2I, 2K and S6E."
     },
     {
      "name": "Paired mouse zonation effects",
@@ -3267,7 +3267,7 @@
       "<assay-input>/bulk_rnaseq/salmon.merged.gene_counts_length_scaled_csb336.tsv"
      ],
      "producer": "external",
-     "mode": "assays 3E, 5E, S9B, S10C, S10A, S11B, S17D and Table S20, plus sirna CSB334/336",
+     "mode": "assays 2H, 4E, S9B, S10C, S10A, S11B, S17D and Table S20, plus sirna CSB334/336",
      "role": "Knockdown, marker expression, blocked shared-response and lipid treatment RNA panels. CSB headers supply the sample IDs and blocked condition order.",
      "availability_note": "Original project assay files. The separate CSB sample sheets are runtime-supplied cross-checks when available."
     },
@@ -3355,8 +3355,8 @@
       "data/metabolomics/sorted_hepatocytes_exp1_20261106_pos.csv"
      ],
      "producer": "curated",
-     "mode": "assays S1H and sorted S15A/S15E/S15F/6I",
-     "role": "Curated MS-DIAL areas for paired PC and PP fractions. S1H uses negative-mode lipid raw areas. S15A uses the negative-mode small molecules. S15E plots negative-mode TIC areas of PI 36:2 and PI 40:6 and fits both lipid ion modes' raw areas. Figure 6I fits the raw areas of the chain-resolved sphingolipids of both ion modes inside each zone.",
+     "mode": "assays S1H and sorted S15A/S15E/S15F/5I",
+     "role": "Curated MS-DIAL areas for paired PC and PP fractions. S1H uses negative-mode lipid raw areas. S15A uses the negative-mode small molecules. S15E plots negative-mode TIC areas of PI 36:2 and PI 40:6 and fits both lipid ion modes' raw areas. Figure 5I fits the raw areas of the chain-resolved sphingolipids of both ion modes inside each zone.",
      "availability_note": "The sorted-hepatocyte lipid exports are tracked under data/metabolomics/; the small-molecule raw folder is a local DKFZ path. Both are curated exports from the November core-facility archives, with LF line endings (archive checksums in the folder README)."
     },
     {
@@ -3365,8 +3365,8 @@
       "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/chain_specificity/tables/fcg_sex_effect_by_nacyl_chain.csv"
      ],
      "producer": "07",
-     "mode": "sorted 6I",
-     "role": "The FCG curve of Figures 4J and S7D, with which the curve of each sorted zone is compared."
+     "mode": "sorted 5I",
+     "role": "The FCG curve of Figures 3J and S7D, with which the curve of each sorted zone is compared."
     },
     {
      "name": "Executed TFN29 fit and sorting benchmarks",
@@ -3500,7 +3500,7 @@
    ],
    "outputs": [
     {
-     "name": "FCG 4A, S13B, S13A, S14A and Table S22",
+     "name": "FCG 3A, S13B, S13A, S14A and Table S22",
      "paths": [
       "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/"
      ],
@@ -3514,7 +3514,7 @@
      "mode": "gdx"
     },
     {
-     "name": "CF453 S18A animal-level QC and the Figure 7B, 7C and S18B phenotype plots (body weight, pathology score, liver weight)",
+     "name": "CF453 S18A animal-level QC and the Figure 6B, 6C and S18B phenotype plots (body weight, pathology score, liver weight)",
      "paths": [
       "<cohort-output>/06_western_diet_and_gene_lipid_circuitry/"
      ],
@@ -3528,7 +3528,7 @@
      "mode": "p14"
     },
     {
-     "name": "Human 2I–J, S6E–H and Table S14",
+     "name": "Human old 2I–J, S6E–H and Table S14",
      "paths": [
       "<cohort-output>/02_gonadal_sex_and_hepatocyte_gene_expression/",
       "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/"
@@ -3536,7 +3536,7 @@
      "mode": "human"
     },
     {
-     "name": "4D, 4E, 4I, 6E, S1H, S4C, S4D, S9B, S11B, S10A, S10C, S17D and Tables S8, S20 and S21",
+     "name": "3D, 3E, 3I, 5E, S1H, S4C, S4D, S9B, S11B, S10A, S10C, S17D and Tables S8, S20 and S21",
      "paths": [
       "<cohort-output>/section/panels/",
       "<cohort-output>/section/source_data/",
@@ -3621,11 +3621,11 @@
      "mode": "sirna"
     },
     {
-     "name": "Figure S15A, sorting benchmark data, S15E lipid source data, S15F sorted vs MALDI-MSI comparison and the Figure 6I N-acyl chain axis",
+     "name": "Figure S15A, sorting benchmark data, S15E lipid source data, S15F sorted vs MALDI-MSI comparison and the Figure 5I N-acyl chain axis",
      "paths": [
       "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS15A.pdf",
       "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/FigureS15F.pdf",
-      "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/Figure6I.pdf",
+      "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/panels/Figure5I.pdf",
       "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/source_data/"
      ],
      "mode": "sorted"
@@ -3698,12 +3698,12 @@
    ],
    "notes": [
     "Each cohort has explicit file overrides and a subset of panel labels. The plan records the verified handoff, package versions and numerical differences from the archived benchmarks.",
-    "4A uses all hepatocyte nuclei as denominator. S14A uses assigned nuclei separately for each variant.",
+    "3A uses all hepatocyte nuclei as denominator. S14A uses assigned nuclei separately for each variant.",
     "S3A–E, S3F, S3G and S3H use the 43 FCG mice (419,906 nuclei). James's figure_s5.R and figure_s6.R drew S3F, S3G and S3H on all 466,412 nuclei, five XYT-WT males included; the immune-proportion table reports both populations.",
     "S5A shows the large adult-effect subset and five sex-chromosome markers. S5B uses all matched gonad-dependent genes and exports both denominators in the four-row Table S9 summary.",
     "Human age bands derive from deposited age intervals. The fitted donor ledger records Liver-9's failure at nucleus QC.",
     "S1H source data supply the sorted component of Table S3. S10A exports the shared-response classifications and the two CSB fit components of Table S20.",
-    "Table S3b matches on lipid class and sum composition. 3A uses all 58 matched sphingolipid compositions by chain length, across Cer, SM, HexCer, Hex2Cer, Hex3Cer and GM3. S2C shows the subset with one total double bond.",
+    "Table S3b matches on lipid class and sum composition. 2E uses all 58 matched sphingolipid compositions by chain length, across Cer, SM, HexCer, Hex2Cer, Hex3Cer and GM3. S2C shows the subset with one total double bond.",
     "Table S3a uses within-class shares for Soares species and diet- and strain-adjusted mol% effects for Surma.",
     "S1F uses the independent XO minus XX TIC fit and the FCG XY minus XX fit. S14B uses the executed B1 gene universe.",
     "S10B fixes the voom LOWESS span at 0.5 to reproduce the executed Table S19. S15A uses the executed TFN29 RNA fit."
@@ -3893,7 +3893,7 @@
     "scripts/workflows/24_maldi_msi.R"
    ],
    "plan": "docs/workflow_plans/24_maldi_msi.md",
-   "purpose": "Test sex differences in lipid zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH: Experiment 4 (3 mice per sex) for Figure 5H, S16D and Table S26 and one core per sex for Figure 5I-J, Experiment 2 (one section per sex) for S15B-C, their agreement for S16C, the on-tissue MS/MS of the four Figure 4 lipids for S15D, and the Cyp2f2-free (taurocholate-oriented Leiden) zoning check of Experiment 4 for S16A-B.",
+   "purpose": "Test sex differences in lipid zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH: Experiment 4 (3 mice per sex) for Figure 4H, S16D and Table S26 and one core per sex for Figure 4I-J, Experiment 2 (one section per sex) for S15B-C, their agreement for S16C, the on-tissue MS/MS of the four Figure 4 lipids for S15D, and the Cyp2f2-free (taurocholate-oriented Leiden) zoning check of Experiment 4 for S16A-B.",
    "status": "Executable; verified run 10 December 2026",
    "inputs": [
     {
@@ -3978,11 +3978,11 @@
     }
    ],
    "notes": [
-    "Experiment 4 leads Figure 5H because the mouse is its unit of replication and its sexes share one slide; Experiment 2 sex effects are confounded with slide.",
+    "Experiment 4 leads Figure 4H because the mouse is its unit of replication and its sexes share one slide; Experiment 2 sex effects are confounded with slide.",
     "The sex x zone interaction test and the Experiment 4 text-rule categories are additions to the collaborator's notebooks.",
-    "PI 36:2 is shown at m/z 861.55; the previous 4J image and the Experiment 4 notebook showcase list used the 862.55 isotope.",
-    "S15B-C contrast is set per section (Experiment 2 sexes are on different slides). Figure 5I shares every scale between the sexes because the six Experiment 4 cores are on one slide, one MALDI run and one FISH scan.",
-    "Figure 5I-J are drawn by scripts/core/maldi_msi/figure_4ij_expt4.py, which the workflow calls with the Python in MALDI_PY (default python3; numpy and matplotlib)."
+    "PI 36:2 is shown at m/z 861.55; the previous 3J image and the Experiment 4 notebook showcase list used the 862.55 isotope.",
+    "S15B-C contrast is set per section (Experiment 2 sexes are on different slides). Figure 4I shares every scale between the sexes because the six Experiment 4 cores are on one slide, one MALDI run and one FISH scan.",
+    "Figure 4I-J are drawn by scripts/core/maldi_msi/figure_4ij_expt4.py, which the workflow calls with the Python in MALDI_PY (default python3; numpy and matplotlib)."
    ],
    "evidence": [
     "scripts/workflows/24_maldi_msi.R",
@@ -4083,7 +4083,7 @@
     "scripts/workflows/26_enzyme_panel.R"
    ],
    "plan": "docs/workflow_plans/26_enzyme_panel.md",
-   "purpose": "Score the 97-enzyme acyl-chain panel for hepatocyte gonadal sex bias, male-gonadectomy reversal and cell-type expression on limma-voom fits of raw-count pseudobulks (Figures 3A and S7A, panel component of Table S15).",
+   "purpose": "Score the 97-enzyme acyl-chain panel for hepatocyte gonadal sex bias, male-gonadectomy reversal and cell-type expression on limma-voom fits of raw-count pseudobulks (Figures 2E and S7A, panel component of Table S15).",
    "status": "Executable; verified run 12 December 2026",
    "inputs": [
     {
@@ -4140,7 +4140,7 @@
      "mode": "--output"
     },
     {
-     "name": "Figures 3A and S7A panels and source data",
+     "name": "Figures 2E and S7A panels and source data",
      "paths": [
       "<output>/panels/enzyme_{sex_bias_by_group,gonadectomy_reversal,hepatocyte_expression}.pdf",
       "<output>/source_data/enzyme_{sex_bias_by_group,gonadectomy_reversal,hepatocyte_expression}.csv",
@@ -4176,7 +4176,7 @@
     }
    ],
    "notes": [
-    "The letter quotes Workflow 02 scaled-fit t-values for named enzymes while the manuscript's calls and Figure 3A use voom; Elovl5 and Hacd3 are significant only on voom.",
+    "The letter quotes Workflow 02 scaled-fit t-values for named enzymes while the manuscript's calls and Figure 2E use voom; Elovl5 and Hacd3 are significant only on voom.",
     "The elongation-cycle OR 2.45 in the letter is against all other expressed genes, not the rest of the panel (2.91, p = 0.105).",
     "Workflow 26 produces the S9 canon and the Table S15 expression component. Workflow 07 produces the knockdown component."
    ],
@@ -4350,7 +4350,7 @@
     "scripts/workflows/29_zonation_sex_neutral_markers.R"
    ],
    "plan": "docs/workflow_plans/29_zonation_sex_neutral_markers.md",
-   "purpose": "Rescore every FCG hepatocyte nucleus with zonation marker sets that exclude sex-biased markers and repeat the Figure 5A / Table S22 composition tests (reviewer response: 22 non-sex-biased markers, 19 after the detection filter; 0.43 vs 0.39, p = 0.32; 0.53 vs 0.52, p = 0.91).",
+   "purpose": "Rescore every FCG hepatocyte nucleus with zonation marker sets that exclude sex-biased markers and repeat the Figure 4A / Table S22 composition tests (reviewer response: 22 non-sex-biased markers, 19 after the detection filter; 0.43 vs 0.39, p = 0.32; 0.53 vs 0.52, p = 0.91).",
    "status": "Executable; verified run 12 December 2026",
    "inputs": [
     {
@@ -4413,7 +4413,7 @@
      "availability_note": "Public tracked/nonignored files with the required software environment."
     },
     {
-     "name": "Factorial test of Figure 5A",
+     "name": "Factorial test of Figure 4A",
      "paths": [
       "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_chromosomal_sex/tables/chromosomal_sex_tests.csv"
      ],
@@ -4675,7 +4675,7 @@
      "registry_keys": [],
      "producer": "26",
      "mode": "all",
-     "role": "Number of enzymes named in the descriptions of Figures 3A and S7A.",
+     "role": "Number of enzymes named in the descriptions of Figures 2E and S7A.",
      "availability_note": "Public tracked/nonignored files with the required software environment."
     }
    ],
@@ -4821,7 +4821,7 @@
      "registry_keys": [],
      "producer": "05",
      "mode": "all",
-     "role": "Male and female zonation t-statistics (Figure 6A correlation).",
+     "role": "Male and female zonation t-statistics (Figure 5A correlation).",
      "availability_note": "Public tracked/nonignored files with the required software environment."
     },
     {
@@ -4854,7 +4854,7 @@
      "registry_keys": [],
      "producer": "6BE_revised",
      "mode": "all",
-     "role": "Figure 7G retained selections.",
+     "role": "Figure 6G retained selections.",
      "availability_note": "Public tracked/nonignored files with the required software environment."
     },
     {
@@ -4876,7 +4876,7 @@
      "registry_keys": [],
      "producer": "16",
      "mode": "all",
-     "role": "Figure 7L class bootstrap intervals.",
+     "role": "Figure 6L class bootstrap intervals.",
      "availability_note": "Public tracked/nonignored files with the required software environment."
     },
     {
@@ -5469,7 +5469,7 @@
   },
   {
    "id": "6A_layouts",
-   "name": "Figure 7G saved-anchor visual alternatives",
+   "name": "Figure 6G saved-anchor visual alternatives",
    "entrypoints": [
     "scripts/reports/cf453_figure6a_layouts.R"
    ],
@@ -5539,7 +5539,7 @@
   },
   {
    "id": "6BE_manuscript",
-   "name": "Trajectory view of the Figure 7M diet-sensitive links and the November Figure 7E A4 layout",
+   "name": "Trajectory view of the Figure 6M diet-sensitive links and the November Figure 6E A4 layout",
    "entrypoints": [
     "scripts/reports/cf453_manuscript_panels.R"
    ],
@@ -5588,8 +5588,8 @@
    ],
    "notes": [
     "Workflow17 passes both --lipids and --edges from its own run.",
-    "Figure 7E carries over the fixed Figure 6A t thresholds. The trajectory view preserves every saved pair and its fixed x coordinate.",
-    "The trajectory view is exported as panels/Trajectories6K. The A4 t-statistic layout is a November alternative; the manuscript Figure 7E is the interaction volcano from 6BE_revised. The Workflow 16 source filenames retain their original labels."
+    "Figure 6E carries over the fixed Figure 5A t thresholds. The trajectory view preserves every saved pair and its fixed x coordinate.",
+    "The trajectory view is exported as panels/Trajectories6K. The A4 t-statistic layout is a November alternative; the manuscript Figure 6E is the interaction volcano from 6BE_revised. The Workflow 16 source filenames retain their original labels."
    ],
    "evidence": [
     "scripts/reports/cf453_manuscript_panels.R",
@@ -5599,12 +5599,12 @@
   },
   {
    "id": "6BE_revised",
-   "name": "Revised manuscript Figure 7E and 7G, with reference views of 6J and 6K",
+   "name": "Revised manuscript Figure 6E and 6G, with reference views of 6J and 6K",
    "entrypoints": [
     "scripts/reports/cf453_revised_figure6.R"
    ],
    "plan": "docs/workflow_plans/16_cf453_diet_rewiring_figure6.md",
-   "purpose": "Render the December whole-liver lipid interaction, anchor trajectories and class heatmap panels from saved tables, plus a network view of the Figure 7M pairs for reference.",
+   "purpose": "Render the December whole-liver lipid interaction, anchor trajectories and class heatmap panels from saved tables, plus a network view of the Figure 6M pairs for reference.",
    "status": "Plot-only entry for the revised Results section on chronic Western diet",
    "inputs": [
     {
@@ -5614,7 +5614,7 @@
      ],
      "producer": "15",
      "mode": "plot-only",
-     "role": "6F effect, BH family and eligible lipid IDs",
+     "role": "5F effect, BH family and eligible lipid IDs",
      "availability_note": "Shipped by default. Pass --lipids for a different saved Workflow 15 run."
     },
     {
@@ -5626,7 +5626,7 @@
      ],
      "producer": "16",
      "mode": "plot-only",
-     "role": "Saved estimates and selections for 6H and the 6J and 6K network reference",
+     "role": "Saved estimates and selections for 5H and the 6J and 6K network reference",
      "availability_note": "Shipped by default. Pass --anchors, --classes and --network for a different Workflow 16 run."
     },
     {
@@ -5669,7 +5669,7 @@
     }
    ],
    "notes": [
-    "Draws Figures 7E and 7G. Figures 7A and 7D have their own scripts.",
+    "Draws Figures 6E and 6G. Figures 6A and 6D have their own scripts.",
     "The class heatmap order is the sole FCG presentation dependency. All plotted estimates are from the standalone diet cohort.",
     "The two within-diet correlations per edge contribute to the pooled BH family. Their change and the illustrative edge classes remain exploratory."
    ],
@@ -5701,7 +5701,7 @@
      ],
      "producer": "01",
      "mode": "plot-only",
-     "role": "Sample PCA for 1B, S1A, 2B and 2C"
+     "role": "Sample PCA for 1B, S1A, old 2B and old 2C"
     },
     {
      "name": "Lipid matrix and FCG mouse overview",
@@ -5738,7 +5738,7 @@
      ],
      "producer": "03",
      "mode": "plot-only",
-     "role": "Figure 1, S1, S2, S7, 5C and S19C lipid data"
+     "role": "Figure 1, S1, S2, S7, 3C and S19C lipid data"
     },
     {
      "name": "Retained FCG versus wild-type comparison",
@@ -5771,7 +5771,7 @@
      ],
      "producer": "04",
      "mode": "plot-only",
-     "role": "Figure 4A–C quantitative components and Figure S9A full Cytoscape network layout"
+     "role": "Figure 3A–C quantitative components and Figure S9A full Cytoscape network layout"
     },
     {
      "name": "Matched in-vitro lipid validation and zonal concordance",
@@ -5783,7 +5783,7 @@
      ],
      "producer": "07",
      "mode": "plot-only",
-     "role": "Figures 4F, S9C and 6F"
+     "role": "Figures 3F, S9C and 5F"
     },
     {
      "name": "Independent in-vivo CYP2C38 validation",
@@ -5793,7 +5793,7 @@
      ],
      "producer": "11",
      "mode": "plot-only",
-     "role": "Figure 4G sex-matched full-universe estimates"
+     "role": "Figure 3G sex-matched full-universe estimates"
     },
     {
      "name": "Retained Xenium workbooks",
@@ -5803,7 +5803,7 @@
      ],
      "producer": "external",
      "mode": "plot-only",
-     "role": "Workflow 10 assay context for Figures 2F and 5D"
+     "role": "Workflow 10 assay context for Figures 2B and 4D"
     },
     {
      "name": "Panel design and published zonation markers",
@@ -5813,10 +5813,10 @@
      ],
      "producer": "curated",
      "mode": "plot-only",
-     "role": "Gene definitions for 2F, 5D and S14C"
+     "role": "Gene definitions for 2B, 4D and S14C"
     },
     {
-     "name": "Drawn node positions of Figure 4B",
+     "name": "Drawn node positions of Figure 3B",
      "paths": [
       "support/Fig3B_network_layout.csv"
      ],
@@ -5842,7 +5842,7 @@
      ],
      "producer": "05",
      "mode": "plot-only",
-     "role": "Figure 5B and 6A–D, S14C, S14F and S17B"
+     "role": "Figure 4B and 5A–D, S14C, S14F and S17B"
     },
     {
      "name": "FCG zonation panel count summary",
@@ -5851,7 +5851,7 @@
      ],
      "producer": "17",
      "mode": "plot-only",
-     "role": "Independent annotation replay check for Figure 5B"
+     "role": "Independent annotation replay check for Figure 4B"
     },
     {
      "name": "Within-sex WD versus SD lipid contrasts",
@@ -5878,16 +5878,16 @@
    "commands": [
     {
      "command": "Rscript scripts/reports/render_saved_manuscript_panels.R --output=results/runs/revised_saved_panels",
-     "effect": "Render all 46 verified panel labels from the selected release. Figure 4A needs rhdf5 or Python with h5py. Figure S9A needs xml2."
+     "effect": "Render all 46 verified panel labels from the selected release. Figure 3A needs rhdf5 or Python with h5py. Figure S9A needs xml2."
     },
     {
-     "command": "Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,5C,5D --output=results/runs/selected_manuscript_panels",
+     "command": "Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,3C,4C,4D --output=results/runs/selected_manuscript_panels",
      "effect": "Render only the requested labels and record their inputs."
     }
    ],
    "notes": [
     "Source inputs may be supplied as another results tree with the same section layout using --input-root.",
-    "Figure 4A and 6B produce quantitative components. Schematics and the assembled figures have a separate handoff.",
+    "Figure 3A and 5B produce quantitative components. Schematics and the assembled figures have a separate handoff.",
     "Workflow 19 supplies Figures 1J and S2C from the published workbooks and Figure S14B from the executed B1 comparison exports."
    ],
    "evidence": [
@@ -5903,13 +5903,13 @@
   },
   {
    "id": "sphingolipid_chain_length_panels",
-   "name": "Figures 1K and 3A: sphingolipid chain length and the enzyme panel",
+   "name": "Figures 1K and 2E: sphingolipid chain length and the enzyme panel",
    "entrypoints": [
     "scripts/reports/sphingolipid_chain_length_panels.R"
    ],
-   "plan": "docs/workflow_plans/figure_3_sphingolipid_chain_length.md",
-   "purpose": "Draw Figure 1K and the data panels of Figure 3's top row at their slot sizes from released tables: the N-acyl chain-length sex bias in mouse liver and human plasma, the chain-length and saturation enzyme panel against the hepatocyte gonadal sex bias, and the same enzymes under male gonadectomy.",
-   "status": "Plot-only entry for the revised Figure 3",
+   "plan": "docs/workflow_plans/figure_2_sphingolipid_chain_length.md",
+   "purpose": "Draw Figure 1K and the data panels of Figure 2's top row at their slot sizes from released tables: the N-acyl chain-length sex bias in mouse liver and human plasma, the chain-length and saturation enzyme panel against the hepatocyte gonadal sex bias, and the same enzymes under male gonadectomy.",
+   "status": "Plot-only entry for the revised Figure 2",
    "inputs": [
     {
      "name": "Matched human plasma lipidome comparison",
@@ -5928,16 +5928,16 @@
      ],
      "producer": "02",
      "mode": "plot-only",
-     "role": "Sex bias and gonadectomy effect of every enzyme in the panel, for 3A and S7A",
+     "role": "Sex bias and gonadectomy effect of every enzyme in the panel, for 2E and S7A",
      "availability_note": "Shipped in Git."
     }
    ],
    "outputs": [
     {
-     "name": "Figure 1K and one Figure 3 panel page",
+     "name": "Figure 1K and one Figure 2 panel page",
      "paths": [
       "results/figure_panels/Figure1/Figure1K.pdf",
-      "results/figure_panels/Figure3/Figure3A.pdf"
+      "results/figure_panels/Figure2/Figure2E.pdf"
      ],
      "mode": "plot-only"
     }
@@ -5949,12 +5949,12 @@
    "overwrite": "Writes only the named pages. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
    "commands": [
     {
-     "command": "Rscript scripts/reports/sphingolipid_chain_length_panels.R --output=results/runs/figure3_panels",
+     "command": "Rscript scripts/reports/sphingolipid_chain_length_panels.R --output=results/runs/figure2_panels",
      "effect": "Draw the panels into a scratch directory"
     }
    ],
    "notes": [
-    "3A and S7A call Workflow 26's own fit through ep_fits(), so the enzyme panel is recomputed rather than read from a table.",
+    "2E and S7A call Workflow 26's own fit through ep_fits(), so the enzyme panel is recomputed rather than read from a table.",
     "Each page is drawn at the size it occupies on the artboard and is placed at 100%."
    ],
    "evidence": [
@@ -5965,14 +5965,79 @@
    ]
   },
   {
+   "id": "mouse_proteome_panels",
+   "name": "Figures 2D and 2F: the lipid-enzyme panel in the mouse liver proteome",
+   "entrypoints": [
+    "scripts/reports/mouse_proteome_panels.R"
+   ],
+   "plan": "docs/workflow_plans/figure_2_sphingolipid_chain_length.md",
+   "purpose": "Draw two panels of Figure 2 from released tables: the sex bias of every enzyme of the panel in the TMT liver proteome, by enzyme group, and the sex bias of every gene in hepatocyte RNA against its sex bias in that proteome.",
+   "status": "Plot-only entry for the revised Figure 2",
+   "inputs": [
+    {
+     "name": "RNA and protein sex bias, gene by gene",
+     "paths": [
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/proteomics_rna_concordance.csv"
+     ],
+     "producer": "02",
+     "mode": "plot-only",
+     "role": "The 6,490 genes measured in Four Core Genotypes hepatocyte RNA and in the TMT liver proteome, with both t-statistics",
+     "availability_note": "Shipped in Git."
+    },
+    {
+     "name": "Hepatocyte pseudobulk gonadal contrasts",
+     "paths": [
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/ttop_full_long.csv"
+     ],
+     "producer": "02",
+     "mode": "plot-only",
+     "role": "Gonadal sex bias of every enzyme in the panel, for the colors of 2F",
+     "availability_note": "Shipped in Git."
+    }
+   ],
+   "outputs": [
+    {
+     "name": "Two Figure 2 panel pages and the values they draw",
+     "paths": [
+      "results/figure_panels/Figure2/Figure2D.pdf",
+      "results/figure_panels/Figure2/Figure2F.pdf",
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure2D_mouse_proteome_by_group.csv",
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure2F_rna_protein_source.csv"
+     ],
+     "mode": "plot-only"
+    }
+   ],
+   "calls": [
+    "26"
+   ],
+   "validation": "Checks that no gene or enzyme is listed twice, that fewer than one point in twenty is drawn on the display limit of either panel, that every enzyme group has a label, and that no axis title is longer than its axis and no name covers a marker. Point jitter is drawn under a fixed seed.",
+   "overwrite": "Writes only the named files. The default output is the committed panel shelf and the enzyme-panel source data; pass --output=DIRECTORY to write all four into a scratch directory instead.",
+   "commands": [
+    {
+     "command": "Rscript scripts/reports/mouse_proteome_panels.R --output=results/runs/figure2_panels",
+     "effect": "Draw the panels into a scratch directory"
+    }
+   ],
+   "notes": [
+    "The enzyme panel is read through ep_table(ep_fits()) of Workflow 26.",
+    "A row of 2D is tinted where its group score, membership against the 6,490 proteins, passes q <= 0.10; no row does."
+   ],
+   "evidence": [
+    "scripts/reports/mouse_proteome_panels.R",
+    "scripts/reports/sphingolipid_chain_length_panels.R",
+    "scripts/reports/manuscript_panel_io.R",
+    "scripts/workflows/26_enzyme_panel.R"
+   ]
+  },
+  {
    "id": "enzyme_knockdown_design_schematic",
-   "name": "Figure 3D: primary hepatocyte siRNA transfection design",
+   "name": "old Figure 3D: primary hepatocyte siRNA transfection design",
    "entrypoints": [
     "scripts/reports/enzyme_knockdown_design_schematic.R"
    ],
-   "plan": "docs/workflow_plans/figure_3_sphingolipid_chain_length.md",
+   "plan": "docs/workflow_plans/figure_2_sphingolipid_chain_length.md",
    "purpose": "Draw the vertical design schematic of the CSB334 knockdown round, with every number on it counted from the sample sheet, the count matrix and the released tables.",
-   "status": "Plot-only entry for the revised Figure 3",
+   "status": "Plot-only entry for the revised Figure 2",
    "inputs": [
     {
      "name": "CSB334 sample sheet",
@@ -6023,19 +6088,19 @@
    ],
    "outputs": [
     {
-     "name": "One Figure 3 panel page",
+     "name": "One Figure 2 panel page",
      "paths": [
-      "results/figure_panels/Figure3/Figure3D.pdf"
+      "results/figure_panels/orphaned_panels/old_Figure3D.pdf"
      ],
      "mode": "plot-only"
     }
    ],
    "calls": [],
    "validation": "Every number on the page is recounted at draw time and the script stops if the sample sheet, the count matrix and Table S15 disagree about arms, wells, replicate sets or lipids. Also checks that no pictogram is distorted.",
-   "overwrite": "Writes only Figure3D.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
+   "overwrite": "Writes only old_Figure3D.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
    "commands": [
     {
-     "command": "Rscript scripts/reports/enzyme_knockdown_design_schematic.R --output=results/runs/figure3_panels",
+     "command": "Rscript scripts/reports/enzyme_knockdown_design_schematic.R --output=results/runs/figure2_panels",
      "effect": "Draw the schematic into a scratch directory"
     }
    ],
@@ -6050,12 +6115,12 @@
   },
   {
    "id": "enzyme_knockdown_arm_grid",
-   "name": "Figures 3E, 3F and 3G: the enzyme-knockdown read-outs, one row per depleted gene",
+   "name": "Figures 2H, 2I and old 3G: the enzyme-knockdown read-outs, one row per depleted gene",
    "entrypoints": [
     "scripts/reports/enzyme_knockdown_arm_grid.R"
    ],
-   "plan": "docs/workflow_plans/figure_3_sphingolipid_chain_length.md",
-   "purpose": "Draw the knockdown block of Figure 3 as three pages whose four rows are level: the depletion of each gene, the change of its sphingolipids from the control well by N-acyl chain length, and the effect on its own stated lipid set against the comparison set of that test.",
+   "plan": "docs/workflow_plans/figure_2_sphingolipid_chain_length.md",
+   "purpose": "Draw the knockdown block of Figure 2 as three pages whose four rows are level: the depletion of each gene, the change of its sphingolipids from the control well by N-acyl chain length, and the effect on its own stated lipid set against the comparison set of that test.",
    "status": "Plot-only entry for the revised Figure 3",
    "inputs": [
     {
@@ -6104,22 +6169,22 @@
    ],
    "outputs": [
     {
-     "name": "Three Figure 3 panel pages and the well-level values Figure 3F draws",
+     "name": "Three Figure 2 panel pages and the well-level values Figure 2I draws",
      "paths": [
-      "results/figure_panels/Figure3/Figure3E.pdf",
-      "results/figure_panels/Figure3/Figure3F.pdf",
-      "results/figure_panels/Figure3/Figure3G.pdf",
-      "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure3F_points.csv"
+      "results/figure_panels/Figure2/Figure2H.pdf",
+      "results/figure_panels/Figure2/Figure2I.pdf",
+      "results/figure_panels/orphaned_panels/old_Figure3G.pdf",
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/enzyme_knockdown/source_data/Figure2I_points.csv"
      ],
      "mode": "plot-only"
     }
    ],
    "calls": [],
-   "validation": "Re-fits nothing but the two-sided Wilcoxon test of each gene’s own depletion. Asserts the N-acyl chain lengths drawn, the species count of each, four wells per condition, that every knockdown well has a control well of its own replicate block, and that every knockdown minus control difference in Figure 3F is the mean logFC of the same species in Table S15. Checks that fewer than one species in a hundred is drawn on the display limit of Figure 3G, that each row of Figure 3G draws the two groups of its own stated test, and that no label is wider than its place. Point jitter is drawn under a fixed seed.",
-   "overwrite": "Writes Figure3E.pdf, Figure3F.pdf, Figure3G.pdf and Figure3F_points.csv. The default output is the committed panel shelf and the knockdown source data; pass --output=DIRECTORY to write all four into a scratch directory instead.",
+   "validation": "Re-fits nothing but the two-sided Wilcoxon test of each gene’s own depletion. Asserts the N-acyl chain lengths drawn, the species count of each, four wells per condition, that every knockdown well has a control well of its own replicate block, and that every knockdown minus control difference in Figure 2I is the mean logFC of the same species in Table S15. Checks that fewer than one species in a hundred is drawn on the display limit of old Figure 3G, that each row of old Figure 3G draws the two groups of its own stated test, and that no label is wider than its place. Point jitter is drawn under a fixed seed.",
+   "overwrite": "Writes Figure2H.pdf, Figure2I.pdf, old_Figure3G.pdf and Figure2I_points.csv. The default output is the committed panel shelf and the knockdown source data; pass --output=DIRECTORY to write all four into a scratch directory instead.",
    "commands": [
     {
-     "command": "Rscript scripts/reports/enzyme_knockdown_arm_grid.R --output=results/runs/figure3_panels",
+     "command": "Rscript scripts/reports/enzyme_knockdown_arm_grid.R --output=results/runs/figure2_panels",
      "effect": "Draw the three pages into a scratch directory"
     }
    ],
@@ -6128,7 +6193,7 @@
     "Reads TableS15_enzyme_knockdown_lipid_effects.csv rather than the saved enzyme_knockdown_class_survey_points.csv, which carries only four of the five arms.",
     "Each page is drawn in absolute page points at the size it occupies on the artboard and is placed at 100%.",
     "The rows run Cers6, Sgms1, Elovl1, Scd1 - female-biased in hepatocytes first, then male-biased - and all three panels share them.",
-    "Figure 3F draws the knockdown minus control difference, not the two abundance traces it replaced on 27 December 2026.",
+    "Figure 2I draws the knockdown minus control difference, not the two abundance traces it replaced on 27 December 2026.",
     "The in vivo sex effect by chain length, which the panel this replaced drew above its own curve, is not on the page: Figure 1K carries the same pattern per species."
    ],
    "evidence": [
@@ -6191,7 +6256,7 @@
     }
    ],
    "notes": [
-    "The class-by-class survey that stood in main Figure 3 until 27 December 2026.",
+    "The class-by-class survey that stood in main Figure 2 until 27 December 2026.",
     "Reads TableS15_enzyme_knockdown_lipid_effects.csv so that all five arms are drawn; the saved enzyme_knockdown_class_survey_points.csv carries only four."
    ],
    "evidence": [
@@ -6202,13 +6267,13 @@
   },
   {
    "id": "enzyme_panel_zonation",
-   "name": "Figure 6G: the chain-length and saturation enzyme panel, in zonation",
+   "name": "Figure 5G: the chain-length and saturation enzyme panel, in zonation",
    "entrypoints": [
     "scripts/reports/enzyme_panel_zonation.R"
    ],
    "plan": "docs/workflow_plans/05_zonation_analysis.md",
-   "purpose": "Draw Figure 6G at its slot size: every hepatocyte-expressed enzyme of the lipid-structure panel placed on Figure 6A's axes, at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, coloured by the four sex-and-zone classes of Figure 6A-B where |t| > 4.4 in exactly one gonadal sex and the sex-by-zone interaction |t| > 4.4, all at one size, and with Cers6 in dark grey.",
-   "status": "Plot-only entry; its artwork moves into Figure 5F",
+   "purpose": "Draw Figure 5G at its slot size: every hepatocyte-expressed enzyme of the lipid-structure panel placed on Figure 5A's axes, at its periportal minus pericentral t inside ovary-bearing mice against the same inside testis-bearing mice, coloured by the four sex-and-zone classes of Figure 5A-B where |t| > 4.4 in exactly one gonadal sex and the sex-by-zone interaction |t| > 4.4, all at one size, and with Cers6 in dark grey.",
+   "status": "Plot-only entry; its artwork moves into Figure 4F",
    "inputs": [
     {
      "name": "Chain-length and saturation enzyme panel",
@@ -6228,7 +6293,7 @@
      ],
      "producer": "05",
      "mode": "plot-only",
-     "role": "The two drawn axes, the sex x zone interaction t of the colour rule, and Figure 6's own selection",
+     "role": "The two drawn axes, the sex x zone interaction t of the colour rule, and Figure 5's own selection",
      "availability_note": "Shipped in Git."
     },
     {
@@ -6238,7 +6303,7 @@
      ],
      "producer": "curated",
      "mode": "plot-only",
-     "role": "The Fig6G row gives the page its width and height, so the drawn page and the assembled figure cannot disagree",
+     "role": "The Fig5G row gives the page its width and height, so the drawn page and the assembled figure cannot disagree",
      "availability_note": "Shipped in Git."
     }
    ],
@@ -6246,14 +6311,14 @@
     {
      "name": "One Figure 6 panel page",
      "paths": [
-      "results/figure_panels/Figure6/Figure6G.pdf"
+      "results/figure_panels/Figure5/Figure5G.pdf"
      ],
      "mode": "plot-only"
     }
    ],
    "calls": [],
-   "validation": "Re-fits nothing. Checks that the drawn points are exactly the hepatocyte-expressed rows of the enzyme panel, that every one of them is present in the zonation fit, that the ringed enzymes are the ones whose interaction t passes Figure 6's own threshold, that every selected enzyme is named on the page, that no enzyme falls outside the drawn square or stands under a placed name or the colour key, and that the page matches its row of main_figure_layout.csv. No gene count or gene name is written into the file except the two names the page places by hand.",
-   "overwrite": "Writes only Figure6G.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
+   "validation": "Re-fits nothing. Checks that the drawn points are exactly the hepatocyte-expressed rows of the enzyme panel, that every one of them is present in the zonation fit, that the ringed enzymes are the ones whose interaction t passes Figure 5's own threshold, that every selected enzyme is named on the page, that no enzyme falls outside the drawn square or stands under a placed name or the colour key, and that the page matches its row of main_figure_layout.csv. No gene count or gene name is written into the file except the two names the page places by hand.",
+   "overwrite": "Writes only Figure5G.pdf. The default output is the committed panel shelf; pass --output=DIRECTORY to draw into a scratch directory instead.",
    "commands": [
     {
      "command": "Rscript scripts/reports/enzyme_panel_zonation.R --output=results/runs/figure6g_panel",
@@ -6261,7 +6326,7 @@
     }
    ],
    "notes": [
-    "Figure 3's question read on Figure 6's axes: the panel is Figure 3A's gene set and colour, the axes are Figure 6A's, and the ring is Figure 6's own selection.",
+    "Figure 3's question read on Figure 6's axes: the panel is Figure 2E's gene set and colour, the axes are Figure 5A's, and the ring is Figure 5's own selection.",
     "The page is drawn at the size it occupies on the artboard and is placed at 100%."
    ],
    "evidence": [
@@ -6272,13 +6337,13 @@
   },
   {
    "id": "spatial_sorting_design_schematic",
-   "name": "The spatial sorting approach (was Figure 6I)",
+   "name": "The spatial sorting approach (was Figure 5I)",
    "entrypoints": [
     "scripts/reports/spatial_sorting_design_schematic.R"
    ],
    "plan": "docs/workflow_plans/19_manuscript_cohort_panels.md",
-   "purpose": "Draw the cartoon of the sorted-hepatocyte experiment the sorted-fraction panels are read against: a wild-type liver, magnetic sorting, the pericentral-enriched and periportal-enriched fraction of each mouse, and the lipidomics they were taken for, flowing top to bottom on its page. It was Figure 6I until 28 December 2026, when James asked for its key elements to be folded into Figure 5F and the panel dropped from Figure 6; it draws no committed panel until Figure 5F names it as its producer.",
-   "status": "Plot-only entry; its artwork moves into Figure 5F",
+   "purpose": "Draw the cartoon of the sorted-hepatocyte experiment the sorted-fraction panels are read against: a wild-type liver, magnetic sorting, the pericentral-enriched and periportal-enriched fraction of each mouse, and the lipidomics they were taken for, flowing top to bottom on its page. It was Figure 5I until 28 December 2026, when James asked for its key elements to be folded into Figure 4F and the panel dropped from Figure 5; it draws no committed panel until Figure 4F names it as its producer.",
+   "status": "Plot-only entry; its artwork moves into Figure 4F",
    "inputs": [
     {
      "name": "Sorted-hepatocyte lipidomics sample sheet",
@@ -6300,7 +6365,7 @@
    ],
    "calls": [],
    "validation": "Draws nothing from a fit. Reads the sorted-hepatocyte sample sheet and stops unless the delivery is still a pericentral and a periportal fraction of every mouse, with the zone named in the sample id agreeing with the zone named in its class, and the mice balanced between the gonadal sexes. Also checks that every label fits the page, that the stages run in order down it and that the two fractions neither overlap each other nor run off the page.",
-   "overwrite": "Writes only Figure6I.pdf, into the --output directory, which is now required: the default used to be the committed panel shelf, where a run would overwrite Figure 6I, which since 28 December 2026 is the N-acyl chain panel. The script refuses to write into results/figure_panels/Figure6 at all.",
+   "overwrite": "Writes only Figure5I.pdf, into the --output directory, which is now required: the default used to be the committed panel shelf, where a run would overwrite Figure 5I, which since 28 December 2026 is the N-acyl chain panel. The script refuses to write into results/figure_panels/Figure6 at all.",
    "commands": [
     {
      "command": "Rscript scripts/reports/spatial_sorting_design_schematic.R --output=results/runs/spatial_sorting_cartoon",
@@ -6308,7 +6373,7 @@
     }
    ],
    "notes": [
-    "The lobule slice is msp_lobule_wedge(), the cartoon Figures 5A, 6A, 6D and 7G carry, laid on its side.",
+    "The lobule slice is msp_lobule_wedge(), the cartoon Figures 4A, 5A, 5D and 6G carry, laid on its side.",
     "The page is drawn at the size it occupies on the artboard and is placed at 100%."
    ],
    "evidence": [
@@ -7060,7 +7125,7 @@
     "scripts/workflows/33_gdx_hormone_zonation.R"
    ],
    "plan": "docs/workflow_plans/33_gdx_hormone_zonation.md",
-   "purpose": "Test whether testosterone or estradiol restore sex-biased liver zonation after gonadectomy, whether the 173 Figure 5 sex-polarised zonation genes reproduce in that independent cohort, and whether the hormones induce the Figure 2-3 regulatory programme zonally (manuscript Results sections 3 and 5; Figures 6G, 6H and S5E).",
+   "purpose": "Test whether testosterone or estradiol restore sex-biased liver zonation after gonadectomy, whether the 173 Figure 5 sex-polarised zonation genes reproduce in that independent cohort, and whether the hormones induce the Figure 2-3 regulatory programme zonally (manuscript Results sections 3 and 5; Figures 5G, 5H and S5E).",
    "status": "Executable; verified run 17 December 2026",
    "inputs": [
     {
@@ -7106,7 +7171,7 @@
      ],
      "producer": "05",
      "mode": "all",
-     "role": "The 173 genes of Figure 6A-B (manuscript Table S27), tested in the gonadectomy cohort.",
+     "role": "The 173 genes of Figure 5A-B (manuscript Table S27), tested in the gonadectomy cohort.",
      "availability_note": "Tracked."
     },
     {
@@ -7188,7 +7253,7 @@
     "scripts/workflows/34_chain_length_cohorts.R"
    ],
    "plan": "docs/workflow_plans/34_chain_length_cohorts.md",
-   "purpose": "Test whether the acyl chain-length signature of gonadal sex (Figures 1 and 3, panels S8A/B) reproduces under gonadectomy and hormone replacement (csb177) and whether it is gonadal rather than X-chromosomal (XO vs XX), including the C22 N-acyl claim (reviewer letter, chain-length and C22 paragraphs). Transcriptomic counterpart is Workflow 27.",
+   "purpose": "Test whether the acyl chain-length signature of gonadal sex (Figures 1 and 2, panels S8A/B) reproduces under gonadectomy and hormone replacement (csb177) and whether it is gonadal rather than X-chromosomal (XO vs XX), including the C22 N-acyl claim (reviewer letter, chain-length and C22 paragraphs). Transcriptomic counterpart is Workflow 27.",
    "status": "Executable; verified run 18 December 2026 (results/runs/chain_length_cohorts_20261218), re-validated 23 December 2026 with --validate-only after the lipid deduplication: every CL_EXPECTED guard and both reproduction checks pass on the current tables",
    "inputs": [
     {
@@ -7466,7 +7531,7 @@
    ],
    "notes": [
     "The round-2 experiment follows up BOTH networks and docs/workflow_plans/07_validation_experiments.md records the split: \"Global candidates are Cyp2d9/Cyp2b9/Cyp2c38; zonal adaptive candidates are Sult3a1/Mtmr11 when available.\" The 5 x 5 design matrix therefore has a complete diagonal. Cyp2b9 also falls inside the 173 zonal genes; that arm is reported as off-design and kept out of the BH family so it cannot move the other genes' q values.",
-    "decoupleR's ULM fits the readout on the weight vector across every feature of the matrix, with weight 0 outside the set; restricting the fit to the matched lipids instead gives a different number (Mtmr11 set, Cyp2d9 knockdown: -7.52 against -8.08). The matched-lipid variant is what Figures 4F and S9C report (Cyp2c38 -3.39, Cyp2d9 +0.72); the whole-matrix variant is what the saved validation score tables carry (-3.13, +0.51). Both are correct for what they are; do not mix them. All six values moved with the 22 December deduplication; before it they were -7.66 against -8.31, -4.27 and -0.366, -4.00 and -0.46, and the Cyp2d9 pair also changed sign.",
+    "decoupleR's ULM fits the readout on the weight vector across every feature of the matrix, with weight 0 outside the set; restricting the fit to the matched lipids instead gives a different number (Mtmr11 set, Cyp2d9 knockdown: -7.52 against -8.08). The matched-lipid variant is what Figures 3F and S9C report (Cyp2c38 -3.39, Cyp2d9 +0.72); the whole-matrix variant is what the saved validation score tables carry (-3.13, +0.51). Both are correct for what they are; do not mix them. All six values moved with the 22 December deduplication; before it they were -7.66 against -8.31, -4.27 and -0.366, -4.00 and -0.46, and the Cyp2d9 pair also changed sign.",
     "Each permutation draw applies one lipid relabelling to all five knockdowns at once, so the between-knockdown correlation - the shared transfection response - is preserved. This workflow therefore tests gene-lipid pairing, not independence of the arms.",
     "Only Cyp2c38 is the most negative cell in both its row and its column of the design matrix. Cyp2d9 wins its column but not its row: its own knockdown hits the Mtmr11 Figure 5 set harder (-7.52) than the Mtmr11 knockdown does (-6.65). Mtmr11 wins its row but not its column. Cyp2b9 wins its column but not its row, Sult3a1 neither, and Sult3a1 scores positively on its own set.",
     "The direction of the decision rule (one-sided negative) follows the paper's own validation claim, not the permutation null. Sult3a1 and the off-design Cyp2b9 zonal arm score positively and are failures under that rule, not nulls; their two-sided p values are 0.061 and 0.089.",
@@ -7587,7 +7652,7 @@
      ],
      "producer": "07",
      "mode": "all",
-     "role": "554 lipids x 5 round-2 knockdowns; the readout Workflow 35 and Figures 4F/6F use.",
+     "role": "554 lipids x 5 round-2 knockdowns; the readout Workflow 35 and Figures 3F/5F use.",
      "availability_note": "Tracked."
     },
     {
@@ -7597,7 +7662,7 @@
      ],
      "producer": "07",
      "mode": "all",
-     "role": "758 lipids x 5 siRNAs, column t; the readout Figures 3G and S8C and Table S15 use.",
+     "role": "758 lipids x 5 siRNAs, column t; the readout Figures old 3G and S8C and Table S15 use.",
      "availability_note": "Tracked."
     },
     {
@@ -7861,7 +7926,7 @@
      ],
      "producer": "07",
      "mode": "all",
-     "role": "554 lipids x 5 round-2 knockdowns, and the two tracked matched-lipid scores of Figures 4F and 6F that the reproduction check must return.",
+     "role": "554 lipids x 5 round-2 knockdowns, and the two tracked matched-lipid scores of Figures 3F and 5F that the reproduction check must return.",
      "availability_note": "Tracked."
     },
     {
@@ -7979,7 +8044,7 @@
     }
    ],
    "calls": [],
-   "validation": "Before any result is reported, the workflow recomputes the two tracked matched-lipid panel scores of Figures 4F and 6F and the five tracked whole-matrix design scores of Workflow 35 from the same inputs; a difference above 1e-8 stops the run. The verified run reproduced all seven to 5.3e-15. The matched-lipid fit is not reimplemented here: it calls fig3fg_matched_ulm, the function the panels themselves use.",
+   "validation": "Before any result is reported, the workflow recomputes the two tracked matched-lipid panel scores of Figures 3F and 5F and the five tracked whole-matrix design scores of Workflow 35 from the same inputs; a difference above 1e-8 stops the run. The verified run reproduced all seven to 5.3e-15. The matched-lipid fit is not reimplemented here: it calls fig3fg_matched_ulm, the function the panels themselves use.",
    "overwrite": "Writes only under --output; existing files in that directory are replaced.",
    "commands": [
     {
@@ -8011,7 +8076,7 @@
     "scripts/workflows/39_within_sex_gene_lipid_correlations.R"
    ],
    "plan": "docs/workflow_plans/39_within_sex_gene_lipid_correlations.md",
-   "purpose": "Recompute all 540,796 Figure 3 gene-lipid edges within each gonadal sex and as a partial correlation adjusting for gonadal sex, split each edge's covariance into between-sex and within-sex parts, and rescore the Figure 4F and 6F validations against each version of the network. Answers whether the published coefficients describe coupling within an animal or shared sex bias.",
+   "purpose": "Recompute all 540,796 Figure 3 gene-lipid edges within each gonadal sex and as a partial correlation adjusting for gonadal sex, split each edge's covariance into between-sex and within-sex parts, and rescore the Figure 3F and 5F validations against each version of the network. Answers whether the published coefficients describe coupling within an animal or shared sex bias.",
    "status": "Executable; verified run 22 December 2026 on the deduplicated panel (results/revision_controls/task05_within_sex_correlations). Reproduces all 540,796 published coefficients to 1.1e-13. The result is a negative.",
    "inputs": [
     {
@@ -8067,7 +8132,7 @@
      "availability_note": "Tracked."
     },
     {
-     "name": "Tracked Figure 4F / 6F matched-lipid ULM",
+     "name": "Tracked Figure 3F matched-lipid ULM",
      "paths": [
       "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
      ],
@@ -8330,7 +8395,7 @@
     "scripts/workflows/40_composition_adjusted_zonation.R"
    ],
    "plan": "docs/workflow_plans/40_composition_adjusted_zonation.md",
-   "purpose": "Tests whether the sex-by-zone results are an effect of differing hepatocyte zonal composition between gonad types. Refits the published zonation model, adds the per-animal pericentral fraction as a covariate, reapplies the published gene selection, reruns the gene-lipid step as a partial correlation and rebuilds Figure 6C, and uses the tracked continuous per-nucleus score to ask where the binary cut falls in each gonad.",
+   "purpose": "Tests whether the sex-by-zone results are an effect of differing hepatocyte zonal composition between gonad types. Refits the published zonation model, adds the per-animal pericentral fraction as a covariate, reapplies the published gene selection, reruns the gene-lipid step as a partial correlation and rebuilds Figure 5C, and uses the tracked continuous per-nucleus score to ask where the binary cut falls in each gonad.",
    "status": "Executable; verified run 19 December 2026 and re-run on the deduplicated lipid panel 22 December 2026 (results/revision_controls/task06_composition_adjusted_zonation). Reproduces all 20,123 genes x 7 contrasts to 6.0e-14 and reselects exactly the 173 Table S13 genes. Verdict: mixed. One part is skipped for want of a tracked input.",
    "inputs": [
     {
@@ -8394,7 +8459,7 @@
      "availability_note": "Tracked."
     },
     {
-     "name": "Published Figure 6C proportions",
+     "name": "Published Figure 5C proportions",
      "paths": [
       "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5C_faithful_butterfly_proportions.csv"
      ],
@@ -8455,7 +8520,7 @@
      "mode": "--output"
     },
     {
-     "name": "Lipid step and Figure 6C",
+     "name": "Lipid step and Figure 5C",
      "paths": [
       "<output>/lipid_zonation_adjusted.csv",
       "<output>/figure5c_proportions.csv"
@@ -8489,7 +8554,7 @@
    ],
    "notes": [
     "The covariate is constant within a mouse and so is nearly orthogonal to a within-mouse zonation contrast: the interaction t correlates at r = 0.9999 before and after adjustment. Part (a) passing means this adjustment does not disturb the gene calls, not that the calls have been shown robust to composition in general. Part (c) addresses the concern directly.",
-    "The verdict is mixed: 99.4% of the 173 genes are reselected (rule: >= 70%) but the Figure 6C proportions rank-correlate at rho = 0.676 (rule: >= 0.80). That rho is driven by classes holding one or two lipids; over the 15 classes holding at least 10 species it is 0.746 (97 of the 116 cells). The stated threshold is not revised.",
+    "The verdict is mixed: 99.4% of the 173 genes are reselected (rule: >= 70%) but the Figure 5C proportions rank-correlate at rho = 0.676 (rule: >= 0.80). That rho is driven by classes holding one or two lipids; over the 15 classes holding at least 10 species it is 0.746 (97 of the 116 cells). The stated threshold is not revised.",
     "Adjusting for composition moves lipids towards association, not away: 520 associated lipids become 571.",
     "SKIPPED: the per-gene sex-by-position spline. It needs per-nucleus expression, and the tracked pseudobulk transport declares individual_nuclei: false. REPOSITORY GAP: the repository lets a reader verify the zonation assignment and the pseudobulk that follows, but not re-bin the nuclei on a continuous grid. It limits re-analysis, not the reproduction of a published number.",
     "The lipid gonad bias is not recomputed, since a bulk lipid measurement carries no nuclear composition."
@@ -8608,8 +8673,8 @@
     "scripts/workflows/42_maldi_resampled_contrasts.R"
    ],
    "plan": "docs/workflow_plans/42_maldi_resampled_contrasts.md",
-   "purpose": "Asks whether the Figure 5H contrasts depend on treating MALDI pixels as replicates. Audits the unit the published statistics actually use, reproduces Figure 5H from the tracked core-zone means, bootstraps and leave-one-out resamples at the mouse level, compares pixel-weighted with equal-weight aggregation, quantifies what pixel-level testing would have done to the p values, and establishes the n behind Figure 5F from tracked tables.",
-   "status": "Executable; verified run 19 December 2026. The premise of the concern does not hold: Figure 5H already takes one mean per ion x mouse x zone, reproduced to 4.66e-15 with 0 of 497 ions changing category. Four of five stated rules pass; R3 fails and is reported in full.",
+   "purpose": "Asks whether the Figure 4H contrasts depend on treating MALDI pixels as replicates. Audits the unit the published statistics actually use, reproduces Figure 4H from the tracked core-zone means, bootstraps and leave-one-out resamples at the mouse level, compares pixel-weighted with equal-weight aggregation, quantifies what pixel-level testing would have done to the p values, and establishes the n behind Figure 4F from tracked tables.",
+   "status": "Executable; verified run 19 December 2026. The premise of the concern does not hold: Figure 4H already takes one mean per ion x mouse x zone, reproduced to 4.66e-15 with 0 of 497 ions changing category. Four of five stated rules pass; R3 fails and is reported in full.",
    "inputs": [
     {
      "name": "Experiment 4 sample sheet",
@@ -8628,7 +8693,7 @@
      ],
      "producer": "24",
      "mode": "all",
-     "role": "13,536 rows = 2 zone methods x 6 cores x 2 zones x 564 ions, with pixel counts; the unit every Figure 5H statistic is built on.",
+     "role": "13,536 rows = 2 zone methods x 6 cores x 2 zones x 564 ions, with pixel counts; the unit every Figure 4H statistic is built on.",
      "availability_note": "Tracked."
     },
     {
@@ -8649,7 +8714,7 @@
      ],
      "producer": "curated",
      "mode": "all",
-     "role": "550,497 pixels with zone calls and one ion intensity (taurocholate m/z 514.28); supplies the pixel-level versus mouse-level demonstration and the Figure 5F pixel counts.",
+     "role": "550,497 pixels with zone calls and one ion intensity (taurocholate m/z 514.28); supplies the pixel-level versus mouse-level demonstration and the Figure 4F pixel counts.",
      "availability_note": "Tracked. Carries only one ion, which is why a pixel-level recomputation across all 564 ions is impossible from the repository."
     },
     {
@@ -8661,7 +8726,7 @@
      ],
      "producer": "curated",
      "mode": "all",
-     "role": "One whole section per sex; supplies the Experiment 2 half of the Figure 5F n.",
+     "role": "One whole section per sex; supplies the Experiment 2 half of the Figure 4F n.",
      "availability_note": "Tracked. n = 1 mouse per sex, so no between-mouse resample exists there."
     }
    ],
@@ -8701,7 +8766,7 @@
      "mode": "--output"
     },
     {
-     "name": "Power, Figure 5F n, rules",
+     "name": "Power, Figure 4F n, rules",
      "paths": [
       "<output>/F_mouse_level_power_fish_zone.csv",
       "<output>/F_mouse_level_power_maldi_zone.csv",
@@ -8722,7 +8787,7 @@
     }
    ],
    "calls": [],
-   "validation": "Rule R1: the reproduction of Figure 5H from the tracked core-zone means must match the published log2FC to better than 1e-4. Observed 4.66e-15 with 0 of 497 ions changing category, so the published panel is confirmed to be a mouse-level statistic before any resampling is done.",
+   "validation": "Rule R1: the reproduction of Figure 4H from the tracked core-zone means must match the published log2FC to better than 1e-4. Observed 4.66e-15 with 0 of 497 ions changing category, so the published panel is confirmed to be a mouse-level statistic before any resampling is done.",
    "overwrite": "Writes only into --output; creates it if absent. Never writes to data/maldi_msi.",
    "commands": [
     {
@@ -8736,10 +8801,10 @@
    ],
    "notes": [
     "The concern the task was written to address does not apply: Workflow 24 already aggregates to one mean per ion x mouse x zone before testing. The task was therefore run as the stronger control, asking whether the six-mouse design survives mouse-level resampling.",
-    "Bootstrap intervals, Figure 5H FISH zones, published count [95% percentile interval]: female pericentral 115 [104-126], female periportal 57 [41-78], male pericentral 22 [15-34], male periportal 41 [30-62]. R2a 0.978 and R2b 0.996 both pass.",
+    "Bootstrap intervals, Figure 4H FISH zones, published count [95% percentile interval]: female pericentral 115 [104-126], female periportal 57 [41-78], male pericentral 22 [15-34], male periportal 41 [30-62]. R2a 0.978 and R2b 0.996 both pass.",
     "R3 FAILS and is reported in full: the largest relative change in a category count over the six leave-one-mouse-out refits is 0.409 against a rule of 0.25 (0.320 with Leiden zones), driven by the two smallest categories. The continuous effects are unmoved (Pearson r >= 0.998 zonation, >= 0.985 sex, in every refit), so what is fragile is the threshold rule on small counts, not the measurement. The threshold was not revised.",
     "Pseudo-replication quantified on real data: for taurocholate, female versus male pericentral is null between mice (p = 0.85) but reaches p = 1.5e-113 if pixels are treated as replicates; effect sizes agree and only the p values differ. R5 reports 303.6 orders of magnitude after flooring an underflowed p at .Machine$double.xmin.",
-    "Figure 5F n, computed from tracked tables and agreeing with the existing Table S30 row: Experiment 4 is 6 mice (3 female, 3 male), one TMA core each, 550,497 pixels of which 477,404 are zoned; Experiment 2 is 2 mice, one whole section each, 380,950 pixels of which 341,698 are zoned.",
+    "Figure 4F n, computed from tracked tables and agreeing with the existing Table S30 row: Experiment 4 is 6 mice (3 female, 3 male), one TMA core each, 550,497 pixels of which 477,404 are zoned; Experiment 2 is 2 mice, one whole section each, 380,950 pixels of which 341,698 are zoned.",
     "SKIPPED, declared in the plan: a pixel-level recomputation across all 564 ions, because only one ion's per-pixel intensities are tracked; and any Experiment 2 between-mouse resample, because n = 1 per sex."
    ],
    "evidence": [
@@ -9374,7 +9439,7 @@
     }
    ],
    "notes": [
-    "Reported in the reviewer letter only, as a volunteered negative in the Reviewer 1 point 9 response. No manuscript text rests on it. Figure 7L is association-enrichment, not abundance; the lipid-class comparison is read accordingly."
+    "Reported in the reviewer letter only, as a volunteered negative in the Reviewer 1 point 9 response. No manuscript text rests on it. Figure 6L is association-enrichment, not abundance; the lipid-class comparison is read accordingly."
    ],
    "evidence": [
     "results/revision_controls/task14_human_fig6/SECTION.md",
@@ -9645,7 +9710,7 @@
     "scripts/workflows/51_b6_vs_f1_standard_diet.R"
    ],
    "plan": "docs/workflow_plans/51_b6_vs_f1_standard_diet.md",
-   "purpose": "Figure 7 and Figure S19 rest on CF453, a 38-week-old F1 hybrid cohort, so a reviewer can answer that their standard-diet sex differences are an artefact of the F1 background or of the age rather than of sex. CSB343 is an independent 38-week-old pure C57BL/6J liver lipidome (Janvier Labs), six females and six males, standard diet only, measured in its own batch. This workflow asks whether the lipids that differ by sex on CF453 standard diet differ in the same direction there, writes the ten comparison tables, and draws Figures S19A and S19B from them. It recomputes nothing at drawing time.",
+   "purpose": "Figure 6 and Figure S19 rest on CF453, a 38-week-old F1 hybrid cohort, so a reviewer can answer that their standard-diet sex differences are an artefact of the F1 background or of the age rather than of sex. CSB343 is an independent 38-week-old pure C57BL/6J liver lipidome (Janvier Labs), six females and six males, standard diet only, measured in its own batch. This workflow asks whether the lipids that differ by sex on CF453 standard diet differ in the same direction there, writes the ten comparison tables, and draws Figures S19A and S19B from them. It recomputes nothing at drawing time.",
    "status": "Executable; the comparison first run 22 December 2026 and reproduced byte-for-byte on 23, 24 and 27 December 2026; the panels drawn 27 December 2026. 222 of the 310 lipids sex-biased on CF453 standard diet (BH q <= 0.05) go the same way in B6 (71.61 %), permutation p = 0.131 over all 924 relabellings; 13 of the 18 lipid classes with at least five shared species agree in direction. The direction is reproduced in a second background; the permutation does not let that be called more than consistent.",
    "inputs": [
     {
@@ -9667,7 +9732,7 @@
      ],
      "producer": "49",
      "mode": "all",
-     "role": "Seven mice per sex on each of standard and Western diet; the cohort Figure 7 is built on. 1,015 lipids pass the same cut, 812 are measured in both cohorts.",
+     "role": "Seven mice per sex on each of standard and Western diet; the cohort Figure 6 is built on. 1,015 lipids pass the same cut, 812 are measured in both cohorts.",
      "availability_note": "The data/ files ship in Git; the ../misc/ files are held outside Git, in the misc folder beside the repository."
     },
     {
@@ -9687,7 +9752,7 @@
      ],
      "producer": "03",
      "mode": "all",
-     "role": "Defines the FCG male- and female-biased lipid sets behind the per-mouse gap, the quantity Figure 7F plots.",
+     "role": "Defines the FCG male- and female-biased lipid sets behind the per-mouse gap, the quantity Figure 6F plots.",
      "availability_note": "Tracked."
     }
    ],
@@ -9848,11 +9913,11 @@
    ],
    "notes": [
     "The replicate unit is the mouse (one liver core per mouse), never the cell: 5 female against 5 male. Treating nuclei as replicates is the flaw the workflow exists to test.",
-    "Cohort: 10 wild-type C57BL/6J mice, NOT the 43 Four Core Genotypes mice of Figure 5A. Never present it as a re-analysis of Figure 5A.",
-    "Headline: counting nuclei instead of cells moves the female-minus-male pericentral share by -0.32 pp (95% CI -0.53 to -0.10) under the published merge and -0.12 pp (-0.48 to +0.25) over all candidate pairs. The sign is negative under every definition, so nucleus counting makes females look less pericentral, not more, and the magnitude is under one point against the 8.2-point Figure 5A gap.",
+    "Cohort: 10 wild-type C57BL/6J mice, NOT the 43 Four Core Genotypes mice of Figure 4A. Never present it as a re-analysis of Figure 4A.",
+    "Headline: counting nuclei instead of cells moves the female-minus-male pericentral share by -0.32 pp (95% CI -0.53 to -0.10) under the published merge and -0.12 pp (-0.48 to +0.25) over all candidate pairs. The sign is negative under every definition, so nucleus counting makes females look less pericentral, not more, and the magnitude is under one point against the 8.2-point Figure 4A gap.",
     "Goldfarb's second premise fails here: binucleation is periportally enriched, per-core paired Central minus Portal -8.47 pp (CI -10.35 to -6.60) published, -6.15 pp (-7.89 to -4.42) candidate. Binucleation is not established as female-biased (+0.71 pp, CI -0.84 to +2.27).",
-    "5 against 5 gives 80% power at 6.60 pp on the pericentral share, so the cohort cannot test a sex difference of Figure 5A's size. The inflation estimate is unaffected, being a within-core paired comparison of two ways of counting the same objects.",
-    "Marker audit: of the seven hepatocyte zonation genes the Xenium clustering rests on, four (Cyp2e1, Glul, Cyp2f2, Sds) are sex-biased and are by name four of the eleven published30 markers that compromised the Figure 5A score. The only two Central-high genes on the panel are both sex-biased, so a sex-neutral Xenium zonation call is not constructible. The Xenium pericentral share by sex is therefore NOT independent corroboration of zonal composition and must not be cited as such.",
+    "5 against 5 gives 80% power at 6.60 pp on the pericentral share, so the cohort cannot test a sex difference of Figure 4A's size. The inflation estimate is unaffected, being a within-core paired comparison of two ways of counting the same objects.",
+    "Marker audit: of the seven hepatocyte zonation genes the Xenium clustering rests on, four (Cyp2e1, Glul, Cyp2f2, Sds) are sex-biased and are by name four of the eleven published30 markers that compromised the Figure 4A score. The only two Central-high genes on the panel are both sex-biased, so a sex-neutral Xenium zonation call is not constructible. The Xenium pericentral share by sex is therefore NOT independent corroboration of zonal composition and must not be cited as such.",
     "No figure panel, by decision on 25 December 2026."
    ],
    "evidence": [
@@ -9866,7 +9931,7 @@
     "scripts/workflows/52_enzyme_protein_vs_rna_universe.R"
    ],
    "plan": "docs/workflow_plans/52_enzyme_protein_vs_rna_universe.md",
-   "purpose": "The Results and the Discussion state that the gonadal sex bias on the lipid-metabolic enzyme panel is carried more clearly by protein than by RNA, and the contrast is proposed as a main Figure 3 panel. The two odds ratios were first computed on different gene universes - 6,724 detected proteins against 13,827 genes passing filterByExpr - and lipid-metabolic enzymes are abundant, so they are over-represented among detected proteins before sex bias is considered. This workflow recomputes the RNA enrichment restricted to the proteome-detected genes, so both arms share one universe, one panel definition and one calling rule, adds a protein-abundance-stratified estimate for each arm and a stacked logistic interaction that tests the two odds ratios against each other, and writes the committed source a main panel would read.",
+   "purpose": "The Results and the Discussion state that the gonadal sex bias on the lipid-metabolic enzyme panel is carried more clearly by protein than by RNA, and the contrast is proposed as a main Figure 2 panel. The two odds ratios were first computed on different gene universes - 6,724 detected proteins against 13,827 genes passing filterByExpr - and lipid-metabolic enzymes are abundant, so they are over-represented among detected proteins before sex bias is considered. This workflow recomputes the RNA enrichment restricted to the proteome-detected genes, so both arms share one universe, one panel definition and one calling rule, adds a protein-abundance-stratified estimate for each arm and a stacked logistic interaction that tests the two odds ratios against each other, and writes the committed source a main panel would read.",
    "status": "Executable; run 29 December 2026 from committed inputs only, no refitting. Verdict REAL, not detection: on the 6,306-gene shared universe the RNA odds ratio is 1.221 (Fisher p = 0.49) and 1.064 once protein abundance is held fixed, while protein is 3.248 (p = 7.5e-06) and 2.518 after the same adjustment; the ratio of the two odds ratios is 2.661 (95 % CI 1.288-5.497, p = 0.0082). The control reproduces the committed RNA odds ratio of 1.012 (p = 1.00) from its own background, so the manuscript's 1.05 and 1.67 are both superseded. Two asymmetries are reported rather than removed and belong in any legend: the protein arm is intact male versus intact female, so gonadal and chromosomal sex are confounded there, and it is whole liver against a hepatocyte transcriptome. Sample size and global call rate both favour the RNA arm, so neither explains the contrast.",
    "validation": "The run stops unless the published RNA odds ratio reproduces from its own committed background to within 5e-3 of the conditional MLE 1.0122, because nothing downstream would mean anything otherwise. The shared universe is asserted to carry the identical panel on both arms. Every enrichment is reported as the conditional MLE, the sample odds ratio, the exact confidence interval and the four cell counts, so a reader can refit any of them; the protein-versus-RNA difference is tested by the in_panel x arm interaction rather than inferred from two separate tests, and each arm also carries a Mantel-Haenszel estimate across ten shared protein-abundance deciles.",
    "overwrite": "Writes into --output, creating it if absent, and one source table into --source-data, which defaults to the promoted enzyme-panel source_data folder and is otherwise placed beside --output. Every repository input is read read-only.",
@@ -9905,9 +9970,9 @@
      "mode": "--output"
     },
     {
-     "name": "Panel source for the proposed Figure 3 enrichment comparison",
+     "name": "Panel source for the proposed Figure 2 enrichment comparison",
      "paths": [
-      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3_protein_vs_rna_enrichment_source.csv"
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure2_protein_vs_rna_enrichment_source.csv"
      ],
      "mode": "--source-data"
     },
@@ -9927,7 +9992,7 @@
     "scripts/workflows/53_enzyme_protein_second_proteome.R"
    ],
    "plan": "docs/workflow_plans/53_enzyme_protein_second_proteome.md",
-   "purpose": "Workflow 52 established the protein-versus-RNA contrast on the lipid-metabolic enzyme panel from ONE proteome, the twelve-channel fractionated TMT run P3225. This workflow adds the second liver proteome the repository holds - P4562, the Astral DIA-NN run of the CSB327 Cyp2c38 hetKO cohort - using its WILD-TYPE CONTROL ARM ALONE, 8 female WT and 7 male WT, which is an intact male-versus-female liver contrast of exactly the kind P3225 is, on different animals, a different instrument and a different quantification method. It asks two things and draws each as a main Figure 3 panel: whether the panel's sex bias enriches among sex-biased proteins in the second proteome as it does in the first, on a universe shared by all three layers, and whether the two proteomes agree gene by gene on which panel enzymes are sex-biased and in which direction.",
+   "purpose": "Workflow 52 established the protein-versus-RNA contrast on the lipid-metabolic enzyme panel from ONE proteome, the twelve-channel fractionated TMT run P3225. This workflow adds the second liver proteome the repository holds - P4562, the Astral DIA-NN run of the CSB327 Cyp2c38 hetKO cohort - using its WILD-TYPE CONTROL ARM ALONE, 8 female WT and 7 male WT, which is an intact male-versus-female liver contrast of exactly the kind P3225 is, on different animals, a different instrument and a different quantification method. It asks two things and draws each as a panel (Figure 2G and old Figure 3C): whether the panel's sex bias enriches among sex-biased proteins in the second proteome as it does in the first, on a universe shared by all three layers, and whether the two proteomes agree gene by gene on which panel enzymes are sex-biased and in which direction.",
    "status": "Executable; run 29 December 2026 from committed inputs only. REPLICATED and AGREED. On the 6,008-gene three-layer universe the Astral wild-type arm gives a conditional odds ratio of 2.147 (Fisher p = 0.0036) and 1.831 once protein abundance is held fixed (p = 0.029), beside the TMT arm's 3.330 and 2.582 and the RNA arm's 1.263 (p = 0.41) and 1.096. The two proteomes' moderated t statistics correlate at Pearson r = +0.823 (p = 7.4e-16) over the 60 panel enzymes both quantify, 49 of 60 agreeing in sign and 37 of the 39 either calls at BH < 0.05. The formal in_panel x arm interaction against RNA is 2.638 (p = 0.0093) for the TMT arm and 1.700 (p = 0.154) for the smaller Astral arm, which is reported as it stands. The P4562 wild-type fit itself carries 8,263 proteins, 2,480 called at BH < 0.05. NEITHER protein arm separates gonadal from chromosomal sex and both are whole liver, so they report SEX bias; the gonadal attribution rests on the RNA arm.",
    "validation": "The Workflow 52 control is re-run first and stops the script unless the published RNA odds ratio reproduces from its own committed background to within 5e-3 of the conditional MLE 1.0122. The P4562 arm is joined through cyp2c38ko_liver_samples.csv and never by replicate number, the key's own checks run, and the wild-type arm is asserted to be 8 female and 7 male. The facility filter and quantile normalisation are reused unchanged from scripts/core/cyp2c38_protein_pairing.R, which reproduces the delivered values. The sign of the contrast is asserted male minus female on four canonical sex-biased liver enzymes, and the three-layer universe is asserted to carry the identical panel on all three arms. Every enrichment is reported as the conditional MLE, the sample odds ratio, the exact interval and the four cell counts.",
    "overwrite": "Writes into --output, creating it if absent, and two panel source tables into --source-data, which defaults to the promoted enzyme-panel source_data folder and is otherwise placed beside --output. Every repository input is read read-only.",
@@ -9979,10 +10044,10 @@
      "mode": "--output"
     },
     {
-     "name": "Panel sources for Figure 3B and Figure 3C",
+     "name": "Panel sources for Figure 2G and old Figure 3C",
      "paths": [
-      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3B_enzyme_enrichment_three_layers_source.csv",
-      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3C_panel_enzyme_two_proteomes_source.csv"
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure2G_enzyme_enrichment_three_layers_source.csv",
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/old_Figure3C_panel_enzyme_two_proteomes_source.csv"
      ],
      "mode": "--source-data"
     },
@@ -10002,7 +10067,7 @@
     "scripts/workflows/54_human_liver_proteome.R"
    ],
    "plan": "docs/workflow_plans/54_human_liver_proteome.md",
-   "purpose": "Asks whether the 324-enzyme panel is sex-biased in human liver protein, and whether it differs between women aged 50 and over and women under 50 (GTEx records no menopausal status). Writes the sources of Figure 3H, which scripts/reports/human_proteome_panel.R draws.",
+   "purpose": "Asks whether the 324-enzyme panel is sex-biased in human liver protein, and whether it differs between women aged 50 and over and women under 50 (GTEx records no menopausal status). Writes the sources of old Figure 3H, which scripts/reports/human_proteome_panel.R draws.",
    "status": "Executable; run 29 December 2026 from committed inputs only. At p < 0.05, 50 of 219 panel enzymes (22.8%) differ between men and women against 863 of 8,084 other proteins (10.7%), odds ratio 2.47 (95% CI 1.75-3.44), label-shuffle p = 0.034.",
    "validation": "Stops unless the donor table matches the matrix columns, the cohort is 89 men and 41 women and the panel is 324 genes. Enrichment and group p values come from 5,000 shuffles of the donor labels within covariate strata. Liver ischaemic time and a 60-and-over cut are run as sensitivity analyses.",
    "overwrite": "Writes into --output and --source-data, which default to the committed locations. Inputs are read-only.",
@@ -10036,7 +10101,7 @@
      ],
      "producer": "02",
      "mode": "all",
-     "role": "The mouse column of Figure 3H.",
+     "role": "The mouse column of old Figure 3H.",
      "availability_note": "Tracked."
     }
    ],
@@ -10050,10 +10115,10 @@
      "mode": "--output"
     },
     {
-     "name": "Sources of Figure 3H",
+     "name": "Sources of old Figure 3H",
      "paths": [
-      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3H_human_proteome_points.csv",
-      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/Figure3H_human_proteome_group_tests.csv"
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/old_Figure3H_human_proteome_points.csv",
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/old_Figure3H_human_proteome_group_tests.csv"
      ],
      "mode": "--source-data"
     }
@@ -10223,7 +10288,7 @@
      ],
      "producer": "19",
      "mode": "all",
-     "role": "The 126 ions of Figures 5G and S15F.",
+     "role": "The 126 ions of Figures 4G and S15F.",
      "availability_note": "Tracked."
     },
     {
@@ -10263,9 +10328,9 @@
     "scripts/workflows/56_gene_lipid_threshold_permutation_null.R"
    ],
    "plan": "docs/workflow_plans/56_gene_lipid_threshold_permutation_null.md",
-   "purpose": "Calibrates the |r| >= 0.65 cut on the Figure 6B-C gene-lipid correlations (reviewer 1, point 3). Workflow 05 chose the threshold by an internal entropy/stability/specificity score; this workflow adds the null, permuting the mouse labels of the lipid matrix within each gonad-by-zone context so that gene-gene and lipid-lipid structure, sample size and marginals are preserved and only the gene-lipid pairing is broken.",
+   "purpose": "Calibrates the |r| >= 0.65 cut on the Figure 5B-C gene-lipid correlations (reviewer 1, point 3). Workflow 05 chose the threshold by an internal entropy/stability/specificity score; this workflow adds the null, permuting the mouse labels of the lipid matrix within each gonad-by-zone context so that gene-gene and lipid-lipid structure, sample size and marginals are preserved and only the gene-lipid pairing is broken.",
    "status": "Executable; run 30 December 2026. Observed at |r| >= 0.65: 1,176 gene-lipid pairs and 520 of 1,069 lipid species, reproducing the manuscript exactly. 10,000 permutations in 131 s: null mean 227.8 pairs (95% interval 102-511, p = 1.0e-3) and 166.8 lipids (88-278, p < 1e-4); empirical FDR 19.4% on pairs and 32.1% on lipid membership.",
-   "validation": "Stops unless the 173 sex-polarised genes split 93 TPC, 39 TPP, 17 OPC, 24 OPP, every gene is in the RNA matrix and every context mouse is in the lipid matrix. A Figure 6C membership other than 520 lipids is reported as a warning, never forced.",
+   "validation": "Stops unless the 173 sex-polarised genes split 93 TPC, 39 TPP, 17 OPC, 24 OPP, every gene is in the RNA matrix and every context mouse is in the lipid matrix. A Figure 5C membership other than 520 lipids is reported as a warning, never forced.",
    "overwrite": "Writes only its two CSVs; --output= redirects them.",
    "calls": [],
    "evidence": [

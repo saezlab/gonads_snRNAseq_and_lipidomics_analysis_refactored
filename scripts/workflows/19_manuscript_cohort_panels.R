@@ -10,15 +10,15 @@ source("scripts/core/cell_type_counts.R")
 source("scripts/core/fcg_marker_nuclei.R")
 
 run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
-  panel_sets <- list(fcg = c("5A", "S13B", "S13A", "S14A"), atlas = c("S3A", "S3B", "S3C", "S3D", "S3E", "S3F", "S3G", "S3H"),
-    cf453 = c("7B", "7C", "S18B", "S18A"),
+  panel_sets <- list(fcg = c("4A", "S13B", "S13A", "S14A"), atlas = c("S3A", "S3B", "S3C", "S3D", "S3E", "S3F", "S3G", "S3H"),
+    cf453 = c("6B", "6C", "S18B", "S18A"),
     gdx = c("S5C", "S5D"), p14 = c("S5A", "S5B"),
-    # The gene-agreement cloud left Figure 2 on 28 December 2026: it was 2J and is S6F now, the
-    # mouse-human scatter that was 2K is 2J, and S6's old F and G moved down to G and H.
-    human = c("2I", "2J", "human_direction_agreement", "S6E", "S6F", "S6G", "S6H"),
-    assays = c("4D", "cyp2d9_knockdown_efficiency", "4E", "4I", "6E", "S1H", "S4C", "S4D", "S9B", "prespecified_knockdown_efficiency", "S10C", "S10A", "S11B", "S11C", "S17D"),
+    # The gene-agreement cloud left Figure 2 on 28 December 2026: it was old 2J and is S6F now, the
+    # mouse-human scatter that was 2K is old 2J, and S6's old F and G moved down to G and H.
+    human = c("old_2I", "old_2J", "human_direction_agreement", "S6E", "S6F", "S6G", "S6H"),
+    assays = c("3D", "cyp2d9_knockdown_efficiency", "3E", "3I", "5E", "S1H", "S4C", "S4D", "S9B", "prespecified_knockdown_efficiency", "S10C", "S10A", "S11B", "S11C", "S17D"),
     plasma = c("1J", "S2D"), subclass = c("S2E", "S2B", "S2C"), mouse = "S2A", xo = "S1F", binding = "S4B",
-    sorted = c("S15A", "S15E", "S15F", "S15G", "6I", "5G", "5J"), assignment = "S14B", phenotype = "S11A", sirna = "S10B")
+    sorted = c("S15A", "S15E", "S15F", "S15G", "5I", "4G", "4J"), assignment = "S14B", phenotype = "S11A", sirna = "S10B")
   files <- list(fcg = c("scores", "markers"), atlas = c("nuclei", "genes", "markers", "expression"),
     cf453 = c("cells", "scores", "phenotype"),
     gdx = c("metadata", "rna", "lipids"), p14 = c("p14", "fcg", "gdx"),

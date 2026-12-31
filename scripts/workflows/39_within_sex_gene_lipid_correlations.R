@@ -2,7 +2,7 @@
 # Revision control, Task 5: are the gene-lipid correlations coupling, or shared
 # sex bias?
 #
-# Every edge of the Figure 4 network is a Pearson correlation across 43 FCG
+# Every edge of the Figure 3 network is a Pearson correlation across 43 FCG
 # animals whose dominant axis of variation is gonadal sex. A gene that is high
 # in males and a lipid that is high in males will correlate strongly whether or
 # not they have anything to do with each other. This workflow recomputes every
@@ -17,7 +17,7 @@
 # ANALYSIS PLAN (see REPORT.md)
 #
 # 1. The edges are the tracked ones, not new ones. The gene and lipid rosters
-#    come from the tracked Figure 4 network; this workflow only recomputes the
+#    come from the tracked Figure 3 network; this workflow only recomputes the
 #    coefficient on each existing edge, from the same two tracked matrices that
 #    Workflow 04 used (hepatocyte pseudobulk scaled_RNA and the cleaned FCG
 #    lipid table). The pooled recomputation must return the tracked coefficient
@@ -32,7 +32,7 @@
 #               indicator first. With a binary covariate this is the
 #               sex-adjusted (pooled within-sex) correlation.
 #
-# 3. (a) The Figure 6 zonal networks are reported, not recomputed. They are
+# 3. (a) The Figure 5 zonal networks are reported, not recomputed. They are
 #    built within one gonad type and one zone already
 #    (scripts/core/engines/05_zonation_analysis_legacy.R correlates
 #    scaled_RNA[, "Pericentral_Ovaries"] against the lipids of those same
@@ -45,7 +45,7 @@
 #    coefficient and each within-sex coefficient across all edges; and the share
 #    of edges whose within-sex coefficient lies within +/- 0.2 of zero.
 #
-# 5. (c) The ULM validation scores of Figures 4F and 6F recomputed against the
+# 5. (c) The ULM validation scores of Figures 3F and 5F recomputed against the
 #    female, male and partial networks, using the repository's own matched-lipid
 #    function so that the only thing that changes is the weight vector. All five
 #    round-2 arms are reported, not only the two the figures show.
@@ -77,7 +77,7 @@
 #   undefined_edges.csv          edges with no coefficient in a stratum, and why
 #   class_summary.csv            (d) the covariance split by lipid class
 #   ulm_validation_by_network.csv (c) the arms scored against each network
-#   zonal_network_check.csv      (a) the Figure 6 reproduction check
+#   zonal_network_check.csv      (a) the Figure 5 reproduction check
 #   all_statistics.csv           one tidy row per statistic reported
 #   Task5_within_sex.pdf         pooled against within-sex r, and the class split
 #   sessionInfo.txt
@@ -120,9 +120,9 @@ for (p in P_RNA) need(p, "hepatocyte pseudobulk scaled RNA (split file)")
 need(P_LIP, "cleaned FCG lipid table, one row per mouse")
 need(P_META, "RNA sample metadata: gonadal type per sample")
 need(P_KDT, "round-2 knockdown lipid t-table, for the ULM rescoring")
-need(P_FIG, "tracked Figure 4F / 3F matched-lipid ULM, for reproduction")
+need(P_FIG, "tracked Figure 3F matched-lipid ULM, for reproduction")
 need(P_T13, "the sex-polarised zonation-biased genes and their contexts")
-need(P_ZONAL, "one Figure 6 zonal network, for the within-sex-by-construction check")
+need(P_ZONAL, "one Figure 5 zonal network, for the within-sex-by-construction check")
 need(P_PB, "FCG zone pseudobulk counts, to recompute that network inside one gonad type")
 
 stats_rows <- list()
@@ -143,7 +143,7 @@ source("scripts/core/validation_fig3fg.R", local = TRUE)   # fig3fg_matched_ulm
 sif <- utils::read.csv(P_GLOB, stringsAsFactors = FALSE)
 names(sif) <- c("gene", "lipid", "r_tracked")
 GENES <- unique(sif$gene)
-cat(sprintf("Tracked Figure 4 network: %d edges, %d genes, %d targets\n",
+cat(sprintf("Tracked Figure 3 network: %d edges, %d genes, %d targets\n",
             nrow(sif), length(GENES), length(unique(sif$lipid))))
 
 # ---------------------------------------------------- 2. the two tracked matrices
@@ -369,9 +369,9 @@ check <- merge(fig[c("gene", "ULM_score")],
                ulm[ulm$network == "r_tracked", c("gene", "ulm_score")], by = "gene")
 stopifnot(nrow(check) == nrow(fig))
 if (max(abs(check$ULM_score - check$ulm_score)) > 1e-8) {
-  stop("Task 5 does not reproduce the tracked Figure 4F / 3F ULM scores.")
+  stop("Task 5 does not reproduce the tracked Figure 3F ULM scores.")
 }
-record("c_ulm_reproduction", "max |difference| against the tracked Figure 4F / 3F ULM",
+record("c_ulm_reproduction", "max |difference| against the tracked Figure 3F ULM",
        max(abs(check$ULM_score - check$ulm_score)), sprintf("%d values", nrow(check)))
 for (i in seq_len(nrow(ulm))) {
   record("c_ulm", paste0(ulm$gene[i], " against the ", ulm$network[i], " network"),
@@ -402,7 +402,7 @@ for (i in seq_len(nrow(class_summary))) {
                  class_summary$median_abs_r_male[i]))
 }
 
-# ---------------------------- 8. (a) the Figure 6 networks are already within-sex
+# ---------------------------- 8. (a) the Figure 5 networks are already within-sex
 zonal_check <- local({
   z <- utils::read.csv(P_ZONAL, stringsAsFactors = FALSE)
   names(z) <- c("gene", "target", "weight")
@@ -442,7 +442,7 @@ zonal_check <- local({
                  "which is the design the code describes."),
     stringsAsFactors = FALSE)
 })
-cat("\n(a) the Figure 6 zonal networks are built inside one gonad type:\n")
+cat("\n(a) the Figure 5 zonal networks are built inside one gonad type:\n")
 print(zonal_check[, setdiff(names(zonal_check), "note")], row.names = FALSE, digits = 3)
 cat(strwrap(zonal_check$note, width = 78, prefix = "    "), sep = "\n")
 record("a_zonal", "cormat_ova_central: agreement between the recomputation and the published weights",
@@ -495,7 +495,7 @@ grDevices::dev.off()
 
 # ------------------------------------------------------------------ 10. outputs
 w(do.call(rbind, inventory), "input_inventory.csv")
-w(data.frame(check = c("Figure 3 edge coefficients", "Figure 4F / 3F matched-lipid ULM"),
+w(data.frame(check = c("Figure 3 edge coefficients", "Figure 3F matched-lipid ULM"),
              n_compared = c(nrow(edges), nrow(check)),
              max_abs_difference = c(repro_max, max(abs(check$ULM_score - check$ulm_score)))),
   "reproduction_check.csv")

@@ -3,7 +3,7 @@
 `ulm_score`, `ulm_p` and `ulm_q` are the **matched-lipid** ULM, and the
 `ulm_convention` column says so on every scored row. `decoupleR::run_ulm()` is run
 over only those lipids the in vivo network assigns to the knocked-down gene, each
-weighted by its in vivo correlation. This is the statistic Figure 4F (Cyp2c38) and
+weighted by its in vivo correlation. This is the statistic Figure 3F (Cyp2c38) and
 Figure S9C (Cyp2d9) plot. It is computed by `fig3fg_matched_ulm()` in
 `scripts/core/validation_fig3fg.R`, and extended to every arm of every lipidomics
 round, each against the network its round was drawn from, by
@@ -11,7 +11,7 @@ round, each against the network its round was drawn from, by
 
 The repository holds a second, equally live convention, the **whole-matrix** ULM:
 the same fit is run over the entire knockdown lipid matrix, with every lipid the
-network does not match carried at a weight of zero. Figure 6F prints a whole-matrix
+network does not match carried at a weight of zero. Figure 5F prints a whole-matrix
 score, and `TableS9_global_knockdown_ULM.csv` (Table S18) holds the whole-matrix
 scores for the April round.
 
@@ -21,7 +21,7 @@ For Mtmr11 in the 2025-04-23 round, against the stated male periportal network:
 | Convention | Lipids in the fit | Score | p |
 | --- | --- | --- | --- |
 | matched-lipid — this table | 325 matched lipids | −7.19 | 4.5e−12 |
-| whole-matrix — Figure 6F | the same 325, within a 554-lipid background at weight 0 | −6.65 | 7.2e−11 |
+| whole-matrix — Figure 5F | the same 325, within a 554-lipid background at weight 0 | −6.65 | 7.2e−11 |
 
 The whole-matrix pair is written by `scripts/core/zonation_update_fcg.R` to
 `results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg07/Mtmr11_male_PP_prespecified_ULM.csv`.

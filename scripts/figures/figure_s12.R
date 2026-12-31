@@ -34,7 +34,7 @@
 #   Mapk1 -> Pla2g4a -> LPC(18:0), LPC(18:0/0:0)  (the Gata6 -> Mapk1 prefix is
 #                         excluded by the source audit and not drawn)
 # The catalyst-specific reaction instances (MOON layer 1) are collapsed into the
-# enzyme -> lipid edges. Columns = MOON scoring layer. Node shapes as Fig. 3B
+# enzyme -> lipid edges. Columns = MOON scoring layer. Node shapes as Fig. 2G
 # (TF: ellipse with grey outline; gene: ellipse; lipid: rectangle). Colour: genes
 # and TFs = sign of the inferred MOON score (Factor 1 is oriented testes-positive,
 # so positive = testes-associated, blue); lipids = sign of the FCG gonadal t

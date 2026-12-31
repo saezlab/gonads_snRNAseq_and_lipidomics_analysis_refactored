@@ -124,8 +124,8 @@ Primary arm: `IS_global` (one median-of-standards offset per sample **per ion mo
 
 | Cohort | P1 (min r) | P2 | P3 | Survives |
 |---|---|---|---|---|
-| CF453 (Figure 7) | 0.887 | 1.00 | 0 | **no** |
-| Cyp2c38 KO (Figure 4) | 0.666 | 0.778 | 2 | **no** |
+| CF453 (Figure 6) | 0.887 | 1.00 | 0 | **no** |
+| Cyp2c38 KO (Figure 3) | 0.666 | 0.778 | 2 | **no** |
 | Lipid treatment Exp3 | 0.891 | 1.00 | 0 | **no** |
 | Enzyme knockdown Exp2 | 0.941 | 1.00 | 0 | yes |
 | Sorted hepatocytes Exp1 | 0.970 | 1.00 | 0 | yes |

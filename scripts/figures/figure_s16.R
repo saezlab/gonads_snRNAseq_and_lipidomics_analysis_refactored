@@ -198,7 +198,7 @@ ggsave(
 #
 # HISTORICAL (superseded 13 December 2026). This section renders the first
 # 53-record whole-cohort version and is not the canonical Figure S16B. The
-# canonical S16B shows the 32 omics mice of Figure 3H-K (8/8 females, 7/9
+# canonical S16B shows the 32 omics mice of old Figure 3H-K (8/8 females, 7/9
 # males): Workflow 19 --cohort=phenotype with the CSB327 key
 # (scripts/reports/cohort_panels_phenotype.R; selection rationale in
 # results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_organ_weights/README.md).

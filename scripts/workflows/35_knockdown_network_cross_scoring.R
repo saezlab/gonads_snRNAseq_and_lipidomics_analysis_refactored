@@ -30,13 +30,13 @@
 #    below 1e-6 or the run aborts).
 #
 # 2. Two networks, because the round-2 experiment was designed to follow up BOTH
-#    the Figure 4 network and the Figure 6 network. The split is the design, not
+#    the Figure 3 network and the Figure 5 network. The split is the design, not
 #    a gap: docs/workflow_plans/07_validation_experiments.md records it as
 #    "Global candidates are Cyp2d9/Cyp2b9/Cyp2c38; zonal adaptive candidates are
 #    Sult3a1/Mtmr11 when available."
-#    Global (Figure 4): hepatocyte gene-lipid network, 766 genes x 706 lipids.
+#    Global (Figure 3): hepatocyte gene-lipid network, 766 genes x 706 lipids.
 #      Design network for Cyp2b9, Cyp2c38 and Cyp2d9.
-#    Zonal (Figure 6): the 173 sex-polarised zonation-biased genes, each with its
+#    Zonal (Figure 5): the 173 sex-polarised zonation-biased genes, each with its
 #      complete 1,067-lipid correlation vector in its own gonad x zone context.
 #      Design network for Mtmr11 and Sult3a1.
 #    Each knockdown is scored against EVERY gene set in BOTH networks, so the
@@ -63,7 +63,7 @@
 #
 # 5. DECISION RULE, FIXED NOW. The direction is one-sided NEGATIVE: the paper's
 #    validation claim is that a knockdown reverses its gene's in vivo lipid
-#    associations (Figure S9C Cyp2d9 -0.37 and Figure 4F Cyp2c38 -4.27, Figure 6F
+#    associations (Figure S9C Cyp2d9 -0.37 and Figure 3F Cyp2c38 -4.27, Figure 5F
 #    Mtmr11 -6.79 are all stated as negative scores). A gene-lipid link counts
 #    as gene-specific if its own-gene residual has one-sided permutation
 #    p < 0.05 after Benjamini-Hochberg across the FIVE DESIGN ARMS. The

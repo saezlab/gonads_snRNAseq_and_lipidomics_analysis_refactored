@@ -27,7 +27,7 @@ On 20 November 2026, the verified current results were published under
 [the six Results sections](../results/README.md). The 16 November release remains
 the scientific baseline. The [promotion ledger](provenance/result_layout_20261120.csv)
 records each published path, original path, size and SHA-256. It also identifies
-the verified replay additions and the two Figure 6C tables exported with only
+the verified replay additions and the two Figure 5C tables exported with only
 the current rows. Preserved scientific files were copied byte for byte.
 
 The previous flat results, including the complete 16 November bundle, were
@@ -42,14 +42,14 @@ Recorded paths resolve to a byte-identical published artifact when present
 and to the legacy copy when a file was kept locally. Archived records and
 their embedded paths retain their original bytes.
 
-On 25 November 2026 the reviewed A4 layouts for Figure 6B and 6E were added under
+On 25 November 2026 the reviewed A4 layouts for Figure 5B and 5E were added under
 `results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/`.
 The maintained renderer reproduced the review PNGs and rendered PDFs pixel for
 pixel and the source CSVs byte for byte. The [panel manifest and input hashes](../results/current/06_western_diet_and_gene_lipid_circuitry/cf453_manuscript_panels/README.md)
 record the handoff. Previously published CF453 paths retain their native
 workflow numbers and supply the data for the revised panels. See the [current Figure 6 index](../results/current_panels.md#section-06) for the December layout.
 
-On 26 November 2026 the matched-lipid Figure 3F and 3G exports were added to the
+On 26 November 2026 the matched-lipid Figure 2I and old 3G exports were added to the
 [panel index](../results/current_panels.md). Each panel uses 210 matched lipids.
 The regenerated PDFs rendered identically to the review panels, and their source
 tables matched byte for byte. The [input hashes](../results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/input_sha256.csv)
@@ -128,7 +128,7 @@ now in `results/current/04_…/sorted_fractions/` (a byte-identical rerun).
 [Workflow 28](workflow_plans/28_zonation_sex_permutation.md) adds the sex-label
 permutation for the 173 sex-polarised zonation genes; its run is in
 `results/current/05_sex_polarised_zonation_gene_lipid_interactions/zonation_sex_permutation/`.
-[Workflow 29](workflow_plans/29_zonation_sex_neutral_markers.md) rescores the Figure 5A
+[Workflow 29](workflow_plans/29_zonation_sex_neutral_markers.md) rescores the Figure 4A
 hepatocyte zones without sex-biased markers; its run is in
 `results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/`.
 Workflow 19 reruns added tracked Tables S5, S7 and S23 to the section

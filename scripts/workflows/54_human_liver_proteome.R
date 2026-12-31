@@ -79,7 +79,7 @@ contrast <- function(k, covariates, v, strata, shuffles = B) {
     t
   }
   gene <- rownames(y); panel <- gene %in% map$human
-  drawn <- map$human[!is.na(map$mouse_t)]     # measured in both species: the points of Figure 3H
+  drawn <- map$human[!is.na(map$mouse_t)]     # measured in both species: the points of old Figure 3H
   S <- sapply(groups, function(g) gene %in% intersect(drawn, map$human[map$group == g])) * 1
   N <- nrow(S); cut <- stats::qt(.975, df)
   # Group score: the univariate linear model of Figure 1J, membership against the whole proteome.
@@ -151,5 +151,5 @@ w(enrichment, OUT, "enrichment.csv")
 full <- merge(sex$t, age$t[c("gene", "t", "p", "n")], by = "gene", all = TRUE, suffixes = c("_sex", "_women_age"))
 full$sex_q <- stats::p.adjust(full$p_sex, "BH"); full$in_panel <- full$gene %in% map$human
 w(full, OUT, "all_proteins.csv")
-w(drawn, SRC, "Figure3H_human_proteome_points.csv")
-w(tests, SRC, "Figure3H_human_proteome_group_tests.csv")
+w(drawn, SRC, "old_Figure3H_human_proteome_points.csv")
+w(tests, SRC, "old_Figure3H_human_proteome_group_tests.csv")

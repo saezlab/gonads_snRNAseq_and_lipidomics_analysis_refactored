@@ -390,7 +390,7 @@ run_gdx_hormone_zonation <- function(args = commandArgs(TRUE)) {
     !anyDuplicated(rest$contrast))
   amp <- hz_amplitude(f)
   fig5 <- hz_fig5(x, "hormone_38")
-  # Figure S17C is the zonation equivalent of Figures 1C and 2D, so its y axis is MALE GDX versus sham,
+  # Figure S17C is the zonation equivalent of Figures 1C and old 2D, so its y axis is MALE GDX versus sham,
   # and rule B puts that contrast in the vehicle fit. The Figure 5 gene set is therefore scored a
   # second time there; 153 of the 160 are testable in the vehicle fit's own expression filter.
   fig5v <- hz_fig5(xv, "vehicle_22")

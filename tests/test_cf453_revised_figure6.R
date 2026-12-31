@@ -27,7 +27,7 @@ stopifnot(nrow(c) == 40L, length(unique(c$gene)) == 35L,
   setequal(c$gene[c$labelled], c("Bmper", "Cyp17a1", "Tafa2", "Dpy19l3", "Sult1e1", "Slc4a10",
     "Clic5", "Meg3", "Cyp3a11", "Osbpl3")),
   all(c$arrow_style[c$threeway_q <= .05] == "solid"), all(c$arrow_style[c$threeway_q > .05] == "dashed"))
-# 6H draws and names every tracked gene once; bold type marks exactly the genes with a direct three-way q <= 0.05.
+# 5H draws and names every tracked gene once; bold type marks exactly the genes with a direct three-way q <= 0.05.
 tracked <- cf6_revised_genes(c)
 stopifnot(nrow(tracked) == 35L, !anyDuplicated(tracked$column), sum(tracked$labelled) == 10L)
 plot_h <- cf6_revised_plot_c(c)

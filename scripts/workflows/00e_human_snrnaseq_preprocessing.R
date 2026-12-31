@@ -156,8 +156,8 @@ S10_MAP <- list(
   sex_in_pp     = list(col = "portaltestes_vs_portalova",      sign =  1),
   interaction   = list(col = "testes_effect_zonation",         sign = -1))
 
-tableS8_file  <- file.path(out_dir, "TableS8.csv")    # Figure 4 network
-tableS14_file <- file.path(out_dir, "TableS14.csv")   # Figures 4-5 networks
+tableS8_file  <- file.path(out_dir, "TableS8.csv")    # Figure 3 network
+tableS14_file <- file.path(out_dir, "TableS14.csv")   # Figures 4-4 networks
 
 ## ---- shared helpers ---------------------------------------------------------
 # Sex-chromosome genes dominate any human sex contrast and are not what a
@@ -712,7 +712,7 @@ if (file.exists(tableS14_file)) {
   mouse_panel <- rbind(mouse_panel, data.frame(
     mouse = gn$gene,
     role  = ifelse(gn$type == "TF", "transcription factor", "lipid-associated gene"),
-    panel = "Figures 4-5 (Table S14)", stringsAsFactors = FALSE))
+    panel = "Figures 4-4 (Table S14)", stringsAsFactors = FALSE))
   ncat <- tapply(gn$category, gn$gene, function(x) length(unique(x)))
   cat("Table S14 genes in more than one sex x zone network: ", sum(ncat > 1),
       " of ", length(ncat), "\n", sep = "")
@@ -1053,8 +1053,8 @@ if (nrow(p3) > 0) {
   par(op)
 }
 
-## --- Figures 4-5 analogue: sex x zonation -----------------------------------
-p5 <- pan[pan$panel == "Figures 4-5 (Table S14)" & !is.na(pan$s14_network), ]
+## --- Figures 4-4 analogue: sex x zonation -----------------------------------
+p5 <- pan[pan$panel == "Figures 4-4 (Table S14)" & !is.na(pan$s14_network), ]
 if (nrow(p5) > 0) {
   cols <- c("t_sex_in_pc", "t_sex_in_pp", "t_interaction", "t_zonation")
   labs <- c("sex within\npericentral", "sex within\nperiportal",
@@ -1064,8 +1064,8 @@ if (nrow(p5) > 0) {
   op <- par(mar = c(7, 9, 4, 4))
   plot(NA, xlim = c(0.5, length(cols) + 0.5), ylim = c(0.5, nrow(p5) + 0.5),
        xaxt = "n", yaxt = "n", bty = "n", xlab = "", ylab = "",
-       main = sprintf("Figures 4-5 panel\n%d of %d genes with 1:1 orthologs",
-                      nrow(p5), sum(mouse_panel$panel == "Figures 4-5 (Table S14)")))
+       main = sprintf("Figures 4-4 panel\n%d of %d genes with 1:1 orthologs",
+                      nrow(p5), sum(mouse_panel$panel == "Figures 4-4 (Table S14)")))
   for (j in seq_along(cols)) for (i in seq_len(nrow(p5))) {
     rect(j - .5, i - .5, j + .5, i + .5, col = tcol(M[i, j], lim), border = "white")
     s <- star(p5[[sub("^t_", "q_", cols[j])]][i]); if (nzchar(s)) text(j, i, s, cex = 0.6)
@@ -1119,13 +1119,13 @@ if (nrow(p5) > 0) {
 # liver so that a sex difference in cell composition cannot masquerade as a
 # difference in hepatocyte state.
 #
-#   LEVEL A (Figure 4)  one score per donor over all hepatocytes; male vs female
-#   LEVEL B (Figure 5)  one score per donor x zone; male vs female WITHIN a zone
-#   LEVEL C (Figure 6)  the within-donor zone difference (PP - PC); male vs female
+#   LEVEL A (Figure 3)  one score per donor over all hepatocytes; male vs female
+#   LEVEL B (Figure 4)  one score per donor x zone; male vs female WITHIN a zone
+#   LEVEL C (Figure 5)  the within-donor zone difference (PP - PC); male vs female
 #
 # Level C is the one worth watching. The per-gene interaction contrast tends to
 # carry no signal at all, because moderation plus donor blocking shrink it below
-# the null, which leaves Figures 4-5 without a human verdict. The score is a
+# the null, which leaves Figures 4-4 without a human verdict. The score is a
 # different instrument: computed on log-CPM without shrinkage, pooling the whole
 # signature into one number per donor, with the zone difference taken WITHIN a
 # donor so donor-level effects cancel by construction.
@@ -1181,13 +1181,13 @@ if (!is.null(s10)) for (cn in c("sex_in_pc", "sex_in_pp", "zonation", "interacti
 })
 if (!is.finite(.chk) || .chk > 1e-8) stop("ULM does not match lm(): ", .chk)
 
-## ---- LEVEL A: all hepatocytes (Figure 4) ------------------------------------
+## ---- LEVEL A: all hepatocytes (Figure 3) ------------------------------------
 for (nm in names(SIGS)) dmeta[[nm]] <- ulm_score(lcpm_donor, SIGS[[nm]])
 lvlA <- do.call(rbind, lapply(names(SIGS), function(nm)
   cbind(level = "A all hepatocytes", signature = nm, n_genes = length(SIGS[[nm]]),
         group_test(dmeta[[nm]][dmeta$sex == "female"], dmeta[[nm]][dmeta$sex == "male"]))))
 
-## ---- LEVEL B: within each zone (Figure 5) -----------------------------------
+## ---- LEVEL B: within each zone (Figure 4) -----------------------------------
 zs <- data.frame(donor_id = md$donor_id, sex = md$sex, zn = md$zn, stringsAsFactors = FALSE)
 for (nm in names(SIGS)) zs[[nm]] <- ulm_score(lcpm_zone, SIGS[[nm]])
 # the sex_in_pc / sex_in_pp signatures are scored in their OWN zone only
@@ -1200,7 +1200,7 @@ lvlB <- do.call(rbind, lapply(c("PC", "PP"), function(z) {
           group_test(zs[[nm]][k & zs$sex == "female"], zs[[nm]][k & zs$sex == "male"]))))
 }))
 
-## ---- LEVEL C: the within-donor zone difference (Figure 6) -------------------
+## ---- LEVEL C: the within-donor zone difference (Figure 5) -------------------
 both <- names(which(table(zs$donor_id) == 2))
 lvlC <- NULL
 if (length(both) >= 6) {

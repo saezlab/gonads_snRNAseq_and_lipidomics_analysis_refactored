@@ -47,7 +47,7 @@
 #     [--source-data=results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data]
 #
 # --source-data names the folder that receives the panel source table
-# (Figure3_protein_vs_rna_enrichment_source.csv) so a main-figure panel has a
+# (Figure2_protein_vs_rna_enrichment_source.csv) so a main-figure panel has a
 # committed source; it defaults beside --output when --output is moved, exactly
 # as Workflow 46 handles --supptable. results/current is an approved release, so
 # the default is only written when the promoted layout is the target.
@@ -278,8 +278,8 @@ src$label <- c("rna_full_background" = "RNA, full transcriptome universe",
                "protein_shared_universe" = "Protein, shared universe",
                "rna_abundance_stratified" = "RNA, shared, abundance-matched",
                "protein_abundance_stratified" = "Protein, shared, abundance-matched")[src$id]
-utils::write.csv(src, file.path(SRC, "Figure3_protein_vs_rna_enrichment_source.csv"), row.names = FALSE)
-msg("wrote ", file.path(SRC, "Figure3_protein_vs_rna_enrichment_source.csv"))
+utils::write.csv(src, file.path(SRC, "Figure2_protein_vs_rna_enrichment_source.csv"), row.names = FALSE)
+msg("wrote ", file.path(SRC, "Figure2_protein_vs_rna_enrichment_source.csv"))
 
 # ---------------------------------------------------------------- 9. verdict --
 rna_sh <- st[st$id == "rna_shared_universe", ]

@@ -33,7 +33,7 @@ None of these four is in the `2_gdx_hormone_replacement/` handoff. The final eig
 
 ## Downstream use
 
-The gonadectomy validation contrasts in Figures 1C and 2D, and the GDX mode of Workflow 19.
+The gonadectomy validation contrasts in Figures 1C and old 2D, and the GDX mode of Workflow 19.
 
 ## Caveats
 

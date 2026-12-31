@@ -288,7 +288,7 @@ C["MALDI2"] = dict(ds="Wild-type liver whole sections, MALDI experiment 2 (negat
                    conf=V, ev="data/maldi_msi/expt2/sections.csv; data/maldi_msi/expt2/derived/expt2_analysed_extra_plot_var_20260518-1.csv")
 cores = rd("data/maldi_msi/expt4/samples.csv", "MALDI experiment 4 core -> sex map (one core per mouse)")
 cs = Counter(r["sex"].lower() for r in cores)
-with open(track("results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4H_points.csv", "Fig 5H ions (Workflow 24)"), encoding="utf-8") as fh:
+with open(track("results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4H_points.csv", "Fig 4H ions (Workflow 24)"), encoding="utf-8") as fh:
     nion4 = sum(1 for _ in fh) - 1
 C["MALDI4"] = dict(ds="Wild-type liver tissue microarray, MALDI experiment 4 (negative mode), FISH-registered zones",
                    pl="MALDI-TIMS-MSI (timsTOF flex), negative ion mode + Cyp2e1/Cyp2f2 RNA FISH",
@@ -300,7 +300,7 @@ C["MALDI24"] = dict(C["MALDI4"], ds="MALDI experiments 2 and 4 (ions matched by 
                     n=f"experiment 4: {C['MALDI4']['n'].split(';')[0]}; experiment 2: female {ss['female']}, male {ss['male']}; {mh[0]['n_ions']} matched ions",
                     total=f"{len(cores)} + {len(secs)} mice", ev=C["MALDI4"]["ev"] + "; data/maldi_msi/expt2/sections.csv; FigureS16C_summary.csv")
 msms = rd("data/maldi_msi/expt4/msms_identifications.csv", "on-tissue MS/MS identifications (S15D)")
-C["MSMS"] = dict(C["MALDI4"], ds="MALDI experiment 4, on-tissue iPRM-PASEF MS/MS of four Fig 5H lipids", pl="iPRM-PASEF MALDI-MS/MS (timsTOF flex)",
+C["MSMS"] = dict(C["MALDI4"], ds="MALDI experiment 4, on-tissue iPRM-PASEF MS/MS of four Fig 4H lipids", pl="iPRM-PASEF MALDI-MS/MS (timsTOF flex)",
                  unit="TMA cores", n="two TMA cores of Experiment 4; core identity not recorded", total="2 cores", ex="Not applicable (identification, not a group comparison).",
                  ev="data/maldi_msi/expt4/msms_identifications.csv; data/maldi_msi/expt4/msms_report/README.md")
 
@@ -326,7 +326,7 @@ C["PNPLA3KO"] = dict(ds="Pnpla3 heterozygous knockout (hetKO, +/-) and control (
 C["KO"] = dict(ds="Cyp2c38 heterozygous KO (+/-) and WT littermates, whole-liver lipidomics + DIA proteomics (P4562; csb327)",
                pl="LC-MS/MS lipidomics; DIA proteomics (Orbitrap Astral)", unit="mice",
                n=fmt(kc, KO).replace("_", " ").replace("KO", "hetKO"), total=str(len(pm)),
-               ex=f"No mouse excluded. CYP2C38 not detected in {len(miss)} male hetKO livers ({', '.join(miss)}): imputed, down-weighted (0.01), kept in test, drawn as open circles at zero in Fig 4E and left out of its boxes.",
+               ex=f"No mouse excluded. CYP2C38 not detected in {len(miss)} male hetKO livers ({', '.join(miss)}): imputed, down-weighted (0.01), kept in test, drawn as open circles at zero in Fig 3E and left out of its boxes.",
                conf=V, ev="results/current/03_*/cyp2c38_in_vivo/protein_lipid_pairing/sample_pairing_manifest.csv")
 org = rd("data/phenotyping/cyp2c38ko/Organ-collection-database---both-batches.csv", "hetKO organ-weight records")
 oc = Counter((r["Sex"], r["Genotype"]) for r in org)
@@ -510,7 +510,7 @@ NA = dict(ds="Schematic / method illustration", st="-", pl="-", unit="-", n="not
 # so a longer panel changes the two descriptions below without an edit here.
 EP = "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/"
 n_enzymes = len(rd(EP + "enzyme_sex_bias_by_group.csv", "Figure S7A: enzymes of the panel expressed in hepatocytes"))
-n_biased = len(rd(EP + "enzyme_gonadectomy_reversal.csv", "Figure 3A: sex-biased enzymes of the panel"))
+n_biased = len(rd(EP + "enzyme_gonadectomy_reversal.csv", "Figure 2E: sex-biased enzymes of the panel"))
 # (figure, panel, short description, cohort keys, legend n as written, index ref)
 PANELS = [
  ("1", "A", "FCG design schematic; lipidomics on all 4 genotypes", ["FCG_LIP"], "n = 43 mice", "Fig1A"),
@@ -524,70 +524,61 @@ PANELS = [
  ("1", "I", "Schematic: mouse liver vs human plasma lipid matching", ["FCG_LIP", "PLASMA"], "n = 305 matched species", "Fig1I"),
  ("1", "J", "Class-level mean effects, mouse vs human", ["FCG_LIP", "PLASMA"], "-", "Fig1J"),
  ("1", "K", "Sphingolipid sex bias by N-acyl chain length, mouse liver vs human plasma", ["FCG_LIP", "PLASMA"], "-", "Fig1K"),
- ("2", "A", "FCG + sci-RNA-seq design schematic", ["FCG_RNA"], "-", "Fig2A"),
- ("2", "B", "Chromosomal sex: cell-type PC1 ridgelines + hepatocyte XY vs XX volcano", ["FCG_RNA_CHR"], "-", "Fig2B"),
- ("2", "C", "Gonadal sex: cell-type PC1 ridgelines + hepatocyte volcano", ["FCG_RNA"], "-", "Fig2C"),
- ("2", "D", "FCG vs male-GDX hepatocyte t-statistics", ["FCG_RNA", "GDX_RNA_M"], "-", "Fig2D"),
- ("2", "E", "Xenium TMA design schematic", ["XEN"], "-", "Fig2E"),
- ("2", "F", "Xenium hepatocyte sex DE volcano (cell-level Wilcoxon)", ["XEN"], "no n stated", "Fig2F"),
- ("2", "G", "Representative Xenium images (Cyp2b9, Nipal1, C8a, Slco1a1)", ["XEN"], "representative; n not stated", "Fig2G"),
- ("2", "H", "Schematic: cross-species comparison with human snRNA-seq", ["HUMAN"], "12,421 orthologues", "Fig2H"),
- ("2", "I", "Spearman of human sex bias vs mouse gonadal/chromosomal contrasts, by donor age (<=50 y black, >50 y grey)", ["FCG_RNA", "HUMAN"], "no donor n in legend; Methods: <=50 9 women/4 men; >50 22 (11/11)", "Fig2I"),
- ("2", "J", "Human vs mouse gonadal contrast scatter by age group", ["FCG_RNA", "HUMAN"], "as 2I", "Fig2J"),
- ("3", "A", f"Male GDX effect on the {n_biased} sex-biased enzymes", ["FCG_RNA", "GDX_RNA_M"], "-", "Fig3A"),
- ("3", "B", "Enzyme-panel enrichment among sex-biased features: RNA, TMT proteome, Astral proteome", ["FCG_RNA", "PROT", "KO"], "43 pseudobulk profiles; 12 TMT channels; 8 female and 7 male WT of 32 KO-cohort mice", "Fig3B"),
- ("3", "C", "Panel enzymes gene by gene: TMT against Astral proteome sex bias", ["PROT", "KO"], "n = 209 enzymes quantified in both; 12 TMT channels; 8 female and 7 male WT", "Fig3C"),
- ("3", "D", "Design: primary hepatocyte siRNA transfection against five lipid enzymes", ["KD_CSB334"], "5 siRNA + control, 4 wells per arm", "Fig3D"),
- ("3", "E", "Knockdown efficiency: target RNA level, control vs knockdown, one row per arm", ["KD_CSB334"], "4 control and 4 target wells per arm; 24 wells, four replicate sets", "Fig3E"),
- ("3", "F", "Knockdown effect by N-acyl chain length, one row per arm", ["KD_CSB334", "FCG_LIP"], "as 3E; FCG n = 43", "Fig3F"),
- ("3", "G", "Knockdown effect on each stated lipid set, one row per arm", ["KD_CSB334", "FCG_LIP"], "as 3E; FCG n = 43", "Fig3G"),
- ("3", "H", "Lipid-enzyme sex bias by enzyme group: mouse and human liver proteomes, and women by age", ["PROT", "HUMPROT"], "190 enzymes in both species, 177 in the age column; 12 TMT channels; 89 men and 41 women", "Fig3H"),
- ("4", "A", "MOFA variance explained + gonadal factor enrichment", ["FCG_RNA", "FCG_LIP"], "-", "Fig4A"),
- ("4", "B", "Hepatocyte gene-lipid-TF network (MOFA factor)", ["FCG_RNA", "FCG_LIP"], "-", "Fig4B"),
- ("4", "C", "Cyp subnetwork", ["FCG_RNA", "FCG_LIP"], "-", "Fig4C"),
- ("4", "D", "Cyp2c38 knockdown RNA level", ["KD_APR_RNA"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig4D"),
- ("4", "E", "CYP2C38 protein (DIA proteomics)", ["KO"], "3 of 9 male hetKO not detected, drawn as open circles; 6 of 9 in the box and the test", "Fig4E"),
- ("4", "F", "Cyp2c38: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig4F"),
- ("4", "G", "Female and male: predicted Cyp2c38-lipid r vs hetKO lipid t", ["FCG_RNA", "FCG_LIP", "KO"], "21 gonadal female and 22 gonadal male FCG; female 8 v 8, male 7 v 9", "Fig4G"),
- ("4", "H", "Design: lipid treatment of primary hepatocytes", ["LIPTREAT"], "6 lipids + vehicle, 4 wells per arm", "Fig4H"),
- ("4", "I", "Abundance of each applied lipid in treated hepatocytes, fold change over vehicle", ["LIPTREAT"], "n = 4 wells per arm; single preparation pooled from 2 animals", "Fig4I"),
- ("4", "J", "Sphingolipid sex effect by N-acyl chain length, and genes changed by each applied chain", ["FCG_LIP", "LIPTREAT"], "FCG n = 43, 138 N-acyl-resolved sphingolipids; n = 4 wells per arm", "Fig4J"),
- ("4", "K", "Twelve sex-biased genes: FCG testes over ovaries, and C22:0 ceramide over vehicle", ["FCG_RNA", "LIPTREAT"], "FCG n = 43; n = 4 replicate blocks", "Fig4K"),
- ("5", "A", "PC/PP hepatocyte nucleus proportions per mouse", ["FCG_ZON"], "21 female, 22 male", "Fig5A"),
- ("5", "B", "Hepatocyte sex bias vs zonation bias (sci-RNA-seq)", ["FCG_ZON"], "-", "Fig5B"),
- ("5", "C", "All four sex-inverted zonation genes against the 20,123 genes tested", ["FCG_ZON"], "20,123 genes; 4 inverted, 2,017 concordant past |t| > 4", "Fig5C"),
- ("5", "D", "Sex bias vs zonation bias, 81 genes (Xenium)", ["XEN"], "-", "Fig5D"),
- ("5", "E", "Gls2 and Aox3 transcript density in Xenium images, one core per sex", ["XEN"], "one core per sex shown; Aox3 checked in all ten cores", "Fig5E"),
- ("5", "F", "Schematic: MALDI-MSI + RNA FISH on one section, and spatial sorting", ["MALDI4"], "one TMA core from each of three mice per sex (F, H, I)", "Fig5F"),
- ("5", "G", "MALDI-MSI zonation vs sorted-hepatocyte zonation, ion by ion", ["SORT", "MALDI4"], "126 sorted-to-MALDI matched ions; 5 + 5 sorted, 3 + 3 MALDI mice", "Fig5G"),
- ("5", "H", "MALDI lipid sex bias vs zonation bias, experiment 4", ["MALDI4"], "497 lipid ions; three mice per sex", "Fig5H"),
- ("5", "I", "MALDI + Cyp2e1/Cyp2f2 FISH images: SM 40:1;O2 and PI 36:2, experiment 4, one core per sex on shared scales", ["MALDI4"], "one core per sex shown (female core 05, male core 02) of three mice per sex", "Fig5I"),
- ("5", "J", "Sorted hepatocytes: pericentral level of SM 40:1;O2 and PC / PP ratio of PI 36:2 by sex, per mouse", ["SORT"], "5 female, 5 male; two fractions each", "Fig5J"),
- ("5", "K", "Pericentral level of Elovl3 and Cers6 and PC / PP ratio of Mtmr11 and Fads2 by gonadal sex, per mouse", ["FCG_ZON"], "21 gonadal female, 22 gonadal male", "Fig5K"),
- ("6", "A", "PP vs PC t in females vs males; 173 sex-polarised genes", ["FCG_ZON"], "-", "Fig6A"),
- ("6", "B", "Sex-polarised gene counts + gene-lipid correlation design", ["FCG_ZON", "FCG_LIP"], "21 female, 22 male", "Fig6B"),
- ("6", "C", "Zonal RNA associations by lipid class", ["FCG_ZON", "FCG_LIP"], "-", "Fig6C"),
- ("6", "D", "Four representative zonal gene-lipid subnetworks", ["FCG_ZON", "FCG_LIP"], "-", "Fig6D"),
- ("6", "E", "Mtmr11 knockdown RNA level", ["KD_MTMR11"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig6E"),
- ("6", "F", "Mtmr11: male PP in vivo r vs in vitro KD lipid t", ["FCG_ZON", "FCG_LIP", "KD_MTMR11_LIP"], "22 male FCG mice; n = 4 per group", "Fig6F"),
- ("6", "G", f"Zonation of the {n_enzymes} chain-length/saturation enzymes in each gonadal sex", ["FCG_ZON", "FCG_RNA"], "-", "Fig6G"),
- ("6", "H", "Cers6 by gonadal sex inside each hepatocyte zone", ["FCG_ZON"], "21 gonadal female, 22 gonadal male", "Fig6H"),
- # The spatial-sorting design cartoon was 6I until 28 December 2026, when it was folded into Figure 5F
- # and dropped from Figure 6; the chain panel that was 6J took the letter back.
- ("6", "I", "Sphingolipid abundance by N-acyl chain length in each gonadal sex and zone of sorted hepatocytes", ["SORT"], "n = 5 mice per sex", "Fig6I"),
- ("7", "A", "Western diet study design", ["WD"], "n = 7 per sex and diet", "Fig7A"),
- ("7", "B", "Body weight by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig7B"),
- ("7", "C", "Composite liver pathology score by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig7C"),
- ("7", "D", "Representative H&E sections by sex and diet", ["WD"], "representative", "Fig7D"),
- ("7", "E", "Diet x sex interaction, whole-liver lipids", ["WD"], "-", "Fig7E"),
- ("7", "F", "Gonadal sex differences in genes and lipids on each diet", ["WD", "FCG_RNA", "FCG_LIP"], "n = 7 mice per sex and diet", "Fig7F"),
- ("7", "G", "Stability of sex-polarised zonation across diets", ["WD"], "-", "Fig7G"),
- ("7", "H", "Sex bias by sphingolipid N-acyl chain length on each diet", ["WD"], "n = 7 mice per sex and diet", "Fig7H"),
- ("7", "I", "Cers6 expression by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig7I"),
- ("7", "J", "Scd1 expression by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig7J"),
- ("7", "K", "Glycerolipids with and without a 16:1 or 18:1 chain by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig7K"),
- ("7", "L", "Diet shift in lipid-class enrichment of zonal gene-lipid pairs", ["WD", "FCG_LIP"], "-", "Fig7L"),
- ("7", "M", "Stable and diet-sensitive gene-lipid links, by sex and zone", ["WD"], "n = 7 mice per sex and diet", "Fig7M"),
+ ("2", "A", "Xenium TMA design schematic", ["XEN"], "-", "Fig2A"),
+ ("2", "B", "Xenium hepatocyte sex DE volcano (cell-level Wilcoxon)", ["XEN"], "no n stated", "Fig2B"),
+ ("2", "C", "Representative Xenium images (Cyp2b9, Nipal1, C8a, Slco1a1)", ["XEN"], "representative; n not stated", "Fig2C"),
+ ("2", "D", "Lipid-enzyme sex bias by enzyme group in the mouse liver proteome", ["PROT"], "219 enzymes; 12 TMT channels", "Fig2D"),
+ ("2", "E", f"Male GDX effect on the {n_biased} sex-biased enzymes", ["FCG_RNA", "GDX_RNA_M"], "-", "Fig2E"),
+ ("2", "F", "Sex bias in hepatocyte RNA against sex bias in the liver proteome, enzyme panel on top", ["FCG_RNA", "PROT"], "6,490 genes, 216 enzymes; 43 pseudobulk profiles; 12 TMT channels", "Fig2F"),
+ ("2", "G", "Enzyme-panel enrichment among sex-biased features: RNA, TMT proteome, Astral proteome", ["FCG_RNA", "PROT", "KO"], "43 pseudobulk profiles; 12 TMT channels; 8 female and 7 male WT of 32 KO-cohort mice", "Fig2G"),
+ ("2", "H", "Knockdown efficiency: target RNA level, control vs knockdown, one row per arm", ["KD_CSB334"], "4 control and 4 target wells per arm; 24 wells, four replicate sets", "Fig2H"),
+ ("2", "I", "Knockdown effect by N-acyl chain length, one row per arm", ["KD_CSB334", "FCG_LIP"], "as 2H; FCG n = 43", "Fig2I"),
+ ("3", "A", "MOFA variance explained + gonadal factor enrichment", ["FCG_RNA", "FCG_LIP"], "-", "Fig3A"),
+ ("3", "B", "Hepatocyte gene-lipid-TF network (MOFA factor)", ["FCG_RNA", "FCG_LIP"], "-", "Fig3B"),
+ ("3", "C", "Cyp subnetwork", ["FCG_RNA", "FCG_LIP"], "-", "Fig3C"),
+ ("3", "D", "Cyp2c38 knockdown RNA level", ["KD_APR_RNA"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig3D"),
+ ("3", "E", "CYP2C38 protein (DIA proteomics)", ["KO"], "3 of 9 male hetKO not detected, drawn as open circles; 6 of 9 in the box and the test", "Fig3E"),
+ ("3", "F", "Cyp2c38: in vivo gene-lipid r vs in vitro KD lipid t", ["FCG_RNA", "FCG_LIP", "KD_APR_LIP"], "FCG n = 43; n = 4 per condition", "Fig3F"),
+ ("3", "G", "Female and male: predicted Cyp2c38-lipid r vs hetKO lipid t", ["FCG_RNA", "FCG_LIP", "KO"], "21 gonadal female and 22 gonadal male FCG; female 8 v 8, male 7 v 9", "Fig3G"),
+ ("3", "H", "Design: lipid treatment of primary hepatocytes", ["LIPTREAT"], "6 lipids + vehicle, 4 wells per arm", "Fig3H"),
+ ("3", "I", "Abundance of each applied lipid in treated hepatocytes, fold change over vehicle", ["LIPTREAT"], "n = 4 wells per arm; single preparation pooled from 2 animals", "Fig3I"),
+ ("3", "J", "Sphingolipid sex effect by N-acyl chain length, and genes changed by each applied chain", ["FCG_LIP", "LIPTREAT"], "FCG n = 43, 138 N-acyl-resolved sphingolipids; n = 4 wells per arm", "Fig3J"),
+ ("3", "K", "Twelve sex-biased genes: FCG testes over ovaries, and C22:0 ceramide over vehicle", ["FCG_RNA", "LIPTREAT"], "FCG n = 43; n = 4 replicate blocks", "Fig3K"),
+ ("4", "A", "PC/PP hepatocyte nucleus proportions per mouse", ["FCG_ZON"], "21 female, 22 male", "Fig4A"),
+ ("4", "B", "Hepatocyte sex bias vs zonation bias (sci-RNA-seq)", ["FCG_ZON"], "-", "Fig4B"),
+ ("4", "C", "All four sex-inverted zonation genes against the 20,123 genes tested", ["FCG_ZON"], "20,123 genes; 4 inverted, 2,017 concordant past |t| > 4", "Fig4C"),
+ ("4", "D", "Sex bias vs zonation bias, 81 genes (Xenium)", ["XEN"], "-", "Fig4D"),
+ ("4", "E", "Gls2 and Aox3 transcript density in Xenium images, one core per sex", ["XEN"], "one core per sex shown; Aox3 checked in all ten cores", "Fig4E"),
+ ("4", "F", "Schematic: MALDI-MSI + RNA FISH on one section, and spatial sorting", ["MALDI4"], "one TMA core from each of three mice per sex (F, H, I)", "Fig4F"),
+ ("4", "G", "MALDI-MSI zonation vs sorted-hepatocyte zonation, ion by ion", ["SORT", "MALDI4"], "126 sorted-to-MALDI matched ions; 5 + 5 sorted, 3 + 3 MALDI mice", "Fig4G"),
+ ("4", "H", "MALDI lipid sex bias vs zonation bias, experiment 4", ["MALDI4"], "497 lipid ions; three mice per sex", "Fig4H"),
+ ("4", "I", "MALDI + Cyp2e1/Cyp2f2 FISH images: SM 40:1;O2 and PI 36:2, experiment 4, one core per sex on shared scales", ["MALDI4"], "one core per sex shown (female core 05, male core 02) of three mice per sex", "Fig4I"),
+ ("4", "J", "Sorted hepatocytes: pericentral level of SM 40:1;O2 and PC / PP ratio of PI 36:2 by sex, per mouse", ["SORT"], "5 female, 5 male; two fractions each", "Fig4J"),
+ ("4", "K", "Pericentral level of Elovl3 and Cers6 and PC / PP ratio of Mtmr11 and Fads2 by gonadal sex, per mouse", ["FCG_ZON"], "21 gonadal female, 22 gonadal male", "Fig4K"),
+ ("5", "A", "PP vs PC t in females vs males; 173 sex-polarised genes", ["FCG_ZON"], "-", "Fig5A"),
+ ("5", "B", "Sex-polarised gene counts + gene-lipid correlation design", ["FCG_ZON", "FCG_LIP"], "21 female, 22 male", "Fig5B"),
+ ("5", "C", "Zonal RNA associations by lipid class", ["FCG_ZON", "FCG_LIP"], "-", "Fig5C"),
+ ("5", "D", "Four representative zonal gene-lipid subnetworks", ["FCG_ZON", "FCG_LIP"], "-", "Fig5D"),
+ ("5", "E", "Mtmr11 knockdown RNA level", ["KD_MTMR11"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig5E"),
+ ("5", "F", "Mtmr11: male PP in vivo r vs in vitro KD lipid t", ["FCG_ZON", "FCG_LIP", "KD_MTMR11_LIP"], "22 male FCG mice; n = 4 per group", "Fig5F"),
+ ("5", "G", f"Zonation of the {n_enzymes} chain-length/saturation enzymes in each gonadal sex", ["FCG_ZON", "FCG_RNA"], "-", "Fig5G"),
+ ("5", "H", "Cers6 by gonadal sex inside each hepatocyte zone", ["FCG_ZON"], "21 gonadal female, 22 gonadal male", "Fig5H"),
+ # The spatial-sorting design cartoon was 5I until 28 December 2026, when it was folded into Figure 4F
+ # and dropped from Figure 5; the chain panel that was J took the letter back.
+ ("5", "I", "Sphingolipid abundance by N-acyl chain length in each gonadal sex and zone of sorted hepatocytes", ["SORT"], "n = 5 mice per sex", "Fig5I"),
+ ("6", "A", "Western diet study design", ["WD"], "n = 7 per sex and diet", "Fig6A"),
+ ("6", "B", "Body weight by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig6B"),
+ ("6", "C", "Composite liver pathology score by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig6C"),
+ ("6", "D", "Representative H&E sections by sex and diet", ["WD"], "representative", "Fig6D"),
+ ("6", "E", "Diet x sex interaction, whole-liver lipids", ["WD"], "-", "Fig6E"),
+ ("6", "F", "Gonadal sex differences in genes and lipids on each diet", ["WD", "FCG_RNA", "FCG_LIP"], "n = 7 mice per sex and diet", "Fig6F"),
+ ("6", "G", "Stability of sex-polarised zonation across diets", ["WD"], "-", "Fig6G"),
+ ("6", "H", "Sex bias by sphingolipid N-acyl chain length on each diet", ["WD"], "n = 7 mice per sex and diet", "Fig6H"),
+ ("6", "I", "Cers6 expression by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig6I"),
+ ("6", "J", "Scd1 expression by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig6J"),
+ ("6", "K", "Glycerolipids with and without a 16:1 or 18:1 chain by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig6K"),
+ ("6", "L", "Diet shift in lipid-class enrichment of zonal gene-lipid pairs", ["WD", "FCG_LIP"], "-", "Fig6L"),
+ ("6", "M", "Stable and diet-sensitive gene-lipid links, by sex and zone", ["WD"], "n = 7 mice per sex and diet", "Fig6M"),
  ("S1", "A", "Lipid PCA by chromosomal sex", ["FCG_LIP_CHR"], "-", "FigS1A"),
  ("S1", "B", "Lipid DA, XY vs XX", ["FCG_LIP_CHR"], "-", "FigS1B"),
  ("S1", "C", "Male and female GDX lipid t vs FCG gonadal t", ["FCG_LIP", "GDX_LIP"], "-", "FigS1C"),
@@ -631,7 +622,7 @@ PANELS = [
  ("S6", "C", "Odds ratio for GH-pulse responsiveness by expression decile", ["FCG_RNA", "GHPUB"], "-", "FigS6C"),
  ("S6", "D", "Sex-biased genes responsive to STAT5ca", ["FCG_RNA", "GHPUB"], "-", "FigS6D"),
  ("S6", "E", "Spearman human vs mouse contrasts incl. chromosomal, <=50", ["FCG_RNA", "HUMAN"], "-", "FigS6E"),
- ("S6", "F", "Direction agreement of mouse sex-biased genes in human, by age group; McNemar test between ages", ["FCG_RNA", "HUMAN"], "as 2I", "FigS6F"),
+ ("S6", "F", "Direction agreement of mouse sex-biased genes in human, by age group; McNemar test between ages", ["FCG_RNA", "HUMAN"], "no donor n in legend; Methods: <=50 9 women/4 men; >50 22 (11/11)", "FigS6F"),
  ("S6", "G", "Human hepatocyte zonation assignment", ["HUMAN"], "-", "FigS6G"),
  ("S6", "H", "Zone-resolved human direction agreement by age", ["FCG_ZON", "HUMAN"], "-", "FigS6H"),
  ("S7", "A", f"Gonadal sex bias of {n_enzymes} chain-length/saturation enzymes", ["FCG_RNA"], "-", "FigS7A"),
@@ -648,7 +639,7 @@ PANELS = [
  ("S10", "B", "KD efficiency and lipid outcomes, all rounds", ["KD_ALL"], "no samples were excluded", "FigS10B"),
  ("S10", "C", "Gene expression checks of the prespecified enzyme designs", ["KD_CSB336"], "-", "FigS10C"),
  ("S10", "D", "Lipid response to each COSMOS+ knockdown by lipid class, ion modes merged (803 lipids)", ["KD_CSB336_LIP"], "-", "FigS10D"),
- ("S11", "A", "Liver and body weight, hetKO omics mice (Fig 4E, 4G)", ["KO_PHENO"], S11A_N, "FigS11A"),
+ ("S11", "A", "Liver and body weight, hetKO omics mice (Fig 3E, 3G)", ["KO_PHENO"], S11A_N, "FigS11A"),
  ("S11", "B", "Gene expression response to lipid treatment", ["LIPTREAT"], "-", "FigS11B"),
  ("S11", "C", "The Cyp2c family in lipid-treated hepatocytes", ["LIPTREAT"], "seven arms, n = 4 wells per arm", "FigS11C"),
  ("S11", "D", "Hallmark enrichment of the C22:0 ceramide response", ["LIPTREAT"], "-", "FigS11D"),
@@ -674,14 +665,14 @@ PANELS = [
  ("S15", "A", "Sorting check: zonal markers, Ben-Moshe comparison, metabolites", ["SORT", "BENMOSHE"], "n = 5 mice per sex", "FigS15A"),
  ("S15", "B", "Whole sections (FISH, CerP 40:1;O2, SM 40:1;O2)", ["MALDI2"], "-", "FigS15B"),
  ("S15", "C", "Whole sections (FISH, PI 36:2, PI 40:6)", ["MALDI2"], "-", "FigS15C"),
- ("S15", "D", "On-tissue iPRM-PASEF MS/MS of the four lipids named in Fig 5H", ["MSMS"], "two TMA cores of Experiment 4; core identity not recorded", "FigS15D"),
- ("S15", "E", "Sorted-fraction lipidomes: sex x zone of PI 36:2 and PI 40:6 and Fig 6C comparison", ["SORT", "FCG_ZON"], "n = 5 mice per sex", "FigS15E"),
+ ("S15", "D", "On-tissue iPRM-PASEF MS/MS of the four lipids named in Fig 4H", ["MSMS"], "two TMA cores of Experiment 4; core identity not recorded", "FigS15D"),
+ ("S15", "E", "Sorted-fraction lipidomes: sex x zone of PI 36:2 and PI 40:6 and Fig 5C comparison", ["SORT", "FCG_ZON"], "n = 5 mice per sex", "FigS15E"),
  ("S15", "F", "Sorted fractions vs MALDI-MSI: sex x zone interaction lipid by lipid (126 matched ions)", ["SORT", "MALDI4"], "n = 5 mice per sex (sorted); three mice per sex (MALDI)", "FigS15F"),
  ("S15", "G", "Sorted-fraction lipid species with opposite zonation in the two sexes (all 774 species)", ["SORT"], "774 species, n = 5 mice per sex; 41 opposite-sign species with nominal p < 0.05 in one sex, none surviving BH", "FigS15G"),
  ("S16", "A", "Experiment 4 cores zoned without Cyp2f2: taurocholate, FISH zones and lipid-only Leiden zones", ["MALDI4"], "three mice per sex", "FigS16A"),
  ("S16", "B", "Ion zonation and sex effects with FISH versus lipid-only Leiden zones", ["MALDI4"], "497 lipid ions; three mice per sex", "FigS16B"),
  ("S16", "C", "Agreement between MALDI experiments 2 and 4 (283 matched ions)", ["MALDI24"], "283 ions; three mice per sex vs one section per sex", "FigS16C"),
- ("S16", "D", "Per-mouse zonation of the four lipids named in Fig 5H", ["MALDI4"], "three mice per sex", "FigS16D"),
+ ("S16", "D", "Per-mouse zonation of the four lipids named in Fig 4H", ["MALDI4"], "three mice per sex", "FigS16D"),
  ("S17", "A", "FCG zonation and sex x zone interaction in independent adult cohorts, genes and lipids", ["FCG_ZON", "GDX_RNA", "SORT", "WD", "PNPLA3KO", "MALDI4"], "126 matched ions", "FigS17A"),
  ("S17", "B", "Entropy-optimised interaction threshold", ["FCG_ZON"], "-", "FigS17B"),
  ("S17", "C", "FCG sex x zone interaction vs zonation after GDX and GDX + T", ["FCG_ZON", "GDX_HR_ZON"], "-", "FigS17C"),
@@ -711,10 +702,9 @@ SPECIAL = {  # per-panel overrides on top of the cohort join
  ("S18", "B"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
  ("S5", "C"): dict(n_add=VEHICLE_22), ("S5", "D"): dict(n_add=VEHICLE_22),
 }
-# ("6", "I") was here while 6I was the spatial-sorting design cartoon; it left Figure 6 for Figure 5F on
-# 28 December 2026 and Figure 6I is now the N-acyl chain panel, which is not a schematic.
-SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "E"), ("2", "H"), ("4", "H"),
-         ("7", "A")}
+# ("5", "I") was here while 5I was the spatial-sorting design cartoon; it left Figure 5 for Figure 4F on
+# 28 December 2026 and Figure 5I is now the N-acyl chain panel, which is not a schematic.
+SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("3", "H"), ("6", "A")}
 
 idx = json.load(open(track("docs/manuscript_index.json", "panel -> workflow/asset map")))
 SRC = {}
@@ -776,25 +766,25 @@ DISC = []
 def disc(panel, quote, data_value, issue, sev):
     DISC.append([panel, quote, data_value, issue, sev])
 if veh_nopump:
-    disc("Fig 1C, 2D, 3A, S1C, S4D, Tables S2/S11 (GDX vehicle arms)", "leaving 38 mice (Table S10)",
+    disc("Fig 1C, 2E, S1C, S4D, Tables S2/S11 (GDX vehicle arms)", "leaving 38 mice (Table S10)",
          "Vehicle-only analyses use 22 mice",
          "Matches the stated rule: hormone-supplementation comparisons exclude every mouse without a pump (38 mice); sham versus gonadectomy among vehicle-treated mice uses all 22, since no hormone was intended for them. Methods state both.", "info")
 disc("Fig S13H", "6 female sham, 6 male sham and 5 male GDX mice", C["FISH"]["n"],
      "n matches. Legend does not mention the no-pump mice or the pump-only sensitivity test.", "low")
-disc("Fig 2F, 2G, 5D-E, S13C, S13D, S13E, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
+disc("Fig 2B, 2C, 4D-E, S13C, S13D, S13E, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
      "Legends give no sample n. Unit = TMA cores, one core per mouse, 10 mice; tests treat cells as replicates.", "medium")
-disc("Fig 3D-G, 4D, 4F, 4I-K, 6E-F, S8C, S9B, S17D", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
-     "n = 4 are technical wells from one preparation; the biological n is 1 preparation (pooled from 2 mice). Stated in the legends of Fig 4D, 4I, 6E and S8C; the legends of S9B and S17D give no n.", "low")
+disc("Fig 2H, 2I, 3D, 3F, 3I-K, 5E-F, S8C, S9B, S17D", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
+     "n = 4 are technical wells from one preparation; the biological n is 1 preparation (pooled from 2 mice). Stated in the legends of Fig 3D, 3I, 5E and S8C; the legends of S9B and S17D give no n.", "low")
 disc("Fig S10B / Table S19", "no samples were excluded", C["KD_ALL"]["n"],
      "Consistent (no exclusions). n differs between rounds; the panel prints it for every target, the legend does not.", "low")
-disc("Fig 2I-K, S6E-G, Table S14", "donors aged 50 years or younger (9 female, 4 male donors) or older than 50 years (22 donors", C["HUMAN"]["n"],
+disc("Fig S6E-G, Table S14", "donors aged 50 years or younger (9 female, 4 male donors) or older than 50 years (22 donors", C["HUMAN"]["n"],
      "Matches Methods. Figure legends state no donor n.", "low")
 disc("Methods: FCG roster", "10 XX-Ovaries, 11 XX-Testes, 11 XY-Ovaries and 11 XY-Testes", C["FCG_LIP"]["n"], "Matches data.", "info")
 disc("Fig S5C-D / Table S10", "leaving 38 mice (Table S10)", C["GDX_HR"]["n"], "Total matches; per-arm n not given in the legend.", "low")
 disc("Fig S18A", "One liver weight is missing (n = 6 female Western diet)", C["WD"]["n"], "Matches data/cohorts/cf453/Mouse_phenotypes.csv.", "info")
 disc("Fig 1I-K, S2D", "n = 1,920", "men vs women: AusDiab 5,110 men and 5,229 women (10,339); menopause contrast: 1,920 women",
      "Legends state only the menopause n. The AusDiab n of the men-versus-women contrast is in Results, not in the legends.", "low")
-disc("Fig S11A vs 4E", "females, 8 wild-type and 8 hetKO; males, 7 wild-type and 9 hetKO", C["KO_PHENO"]["n"],
+disc("Fig S11A vs 3E", "females, 8 wild-type and 8 hetKO; males, 7 wild-type and 9 hetKO", C["KO_PHENO"]["n"],
      "Matches data. The organ table's label and genotype errors are settled by the CSB327 sample sheet: row 4 is label 20; labels 23, 24 and 27 have the key's genotype.", "info")
 
 # ---------------------------------------------------------------- cohorts, datasets and panels (part a)
@@ -1027,19 +1017,24 @@ KEY_DS = {
  "HUMAN": ["pub_human"], "PLASMA": ["pub_plasma"], "HUMPROT": ["pub_humprot"], "PUBMOUSE": ["pub_soares", "pub_surma"], "CHIP": ["pub_chip"],
  "GHPUB": ["pub_hao", "pub_connerney", "pub_lau"], "BENMOSHE": ["pub_benmoshe"],
 }
+# The GTEx proteome is drawn only by old Figure 3H, which left the figures (results/figure_panels/orphaned_panels/).
+for k in ("HUMPROT",):
+    del C[k]
+    for d in KEY_DS.pop(k):
+        del COHORT[DATASET.pop(d)[0]]
 # Which panels use which dataset of a key that covers several. Figure S10B shows knockdown efficiency for
 # all five siRNA rounds and a lipid score for the three rounds of 2025; for CSB334 and CSB336 it only
 # points to the panels that show their lipids.
 PICK = {
  "GDX_HR": {"csb177_rna": "S5C S2F", "csb177_lip": "S5D"},
- "SORT": {"tfn29_lip": "5G 5J S1H S1I S17A 6I S15E S15F S15G", "tfn29_met": "S15A", "tfn29_rna": "S5F S7C S17A S15A S17E S13G"},
- "KO": {"csb327_lip": "4G S1I S2E S2B S2C", "csb327_prot": "3B 3C 4E S5F S7C"},
+ "SORT": {"tfn29_lip": "4G 4J S1H S1I S17A 5I S15E S15F S15G", "tfn29_met": "S15A", "tfn29_rna": "S5F S7C S17A S15A S17E S13G"},
+ "KO": {"csb327_lip": "3G S1I S2E S2B S2C", "csb327_prot": "2G 3E S5F S7C"},
  "PNPLA3KO": {"pnpla3_lip": "S1I S5H", "pnpla3_rna": "S5F S7C S13G S17A"},
- "KD_CSB334": {"k334_rna": "3D 3E", "k334_lip": "3D 3F 3G S8C"},
- "LIPTREAT": {"t335_rna": "4H 4J 4K S11D S11B S11C S17E", "t335_lip": "4H 4I S11E S11F"},
- "WD": {"cf453_lip": "7A 7E 7F 7H 7K 7L 7M S1I S2E S2B S2C S7D S18A S19C S19D S19E S19F S19G S19A S19B",
-        "cf453_rna": "7A 7F 7G 7I 7J 7L 7M S5F S7C S17A S18A S18D S18E S19F S19G",
-        "cf453_pheno": "7A 7B 7C 7D S18A S18B S18C S19D"},
+ "KD_CSB334": {"k334_rna": "2H", "k334_lip": "2I S8C"},
+ "LIPTREAT": {"t335_rna": "3H 3J 3K S11D S11B S11C S17E", "t335_lip": "3H 3I S11E S11F"},
+ "WD": {"cf453_lip": "6A 6E 6F 6H 6K 6L 6M S1I S2E S2B S2C S7D S18A S19C S19D S19E S19F S19G S19A S19B",
+        "cf453_rna": "6A 6F 6G 6I 6J 6L 6M S5F S7C S17A S18A S18D S18E S19F S19G",
+        "cf453_pheno": "6A 6B 6C 6D S18A S18B S18C S19D"},
  "KD_ALL": {**{d: "S10B S17E" for d in KD_RNA}, **{d: "S10B" for d in KD_LIP}},
  "GHPUB": {"pub_hao": "S6A S6B", "pub_connerney": "S6C", "pub_lau": "S6D"},
 }
@@ -1064,7 +1059,7 @@ assert all(by_ds.values()), f"Datasets without a panel: {[d for d, v in by_ds.it
 
 
 def panel_list(panels, supplementary):
-    """Panels in figure order, letters of one figure run together: 1A-K; 3A-C, G, H (with an en dash)."""
+    """Panels in figure order, letters of one figure run together: 1A-K; 2E, G, H (with an en dash)."""
     figs = {}
     for f, p in panels:
         if f.startswith("S") == supplementary:

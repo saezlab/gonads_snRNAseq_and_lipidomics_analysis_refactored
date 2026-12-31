@@ -33,7 +33,7 @@
 #    lipidomics control (luciferase on 19 March, where no Neg2 wells were
 #    measured; Neg2 on 25 March). The concordance score is then the MATCHED-LIPID
 #    ULM of the arm against its own gene's in vivo lipid set, computed by the same
-#    repository function that produces Figures 4F and 6F
+#    repository function that produces Figures 3F and 5F
 #    (fig3fg_matched_ulm in scripts/core/validation_fig3fg.R). The whole-matrix
 #    variant that Table S9 reports is computed alongside and written out, so the
 #    two are never mixed. Round-2 scores are recomputed here from the tracked
@@ -42,8 +42,8 @@
 #
 #    Which network supplies a gene's set is fixed by the round it was picked for:
 #    the 19 March P450s and the 23 April Figure 3 candidates are scored against
-#    the global (Figure 4) network, the 25 March zonation candidates and the
-#    23 April Figure 5 candidates against the zonal (Figure 6) network of their
+#    the global (Figure 3) network, the 25 March zonation candidates and the
+#    23 April Figure 5 candidates against the zonal (Figure 5) network of their
 #    own context. An arm whose gene carries lipid edges in neither network cannot
 #    be scored and is reported as such.
 #
@@ -149,8 +149,8 @@ for (r in names(P_RNA)) need(P_RNA[[r]], paste("round-1 RNA-seq counts,", r))
 for (r in names(P_MET)) need(P_MET[[r]], paste("round-1 sample sheet,", r))
 need(P_S19, "Table S19: control-well CPM and knockdown efficiency, every arm")
 need(P_KDT, "tracked round-2 lipid t-table")
-need(P_FIG, "tracked Figure 4F / 3F matched-lipid ULM, for reproduction")
-need(P_GLOB, "global (Figure 4) gene-lipid network")
+need(P_FIG, "tracked Figure 3F matched-lipid ULM, for reproduction")
+need(P_GLOB, "global (Figure 3) gene-lipid network")
 need(P_T13, "the sex-polarised zonation-biased genes and their contexts")
 need(P_PB, "FCG hepatocyte zonal pseudobulk counts, for in vivo CPM")
 need(P_SHARED, "tracked round-2 and CSB336 off-target burden")
@@ -190,11 +190,11 @@ design_network <- function(gene, which) {
     s <- zonal_sifs[[ctx]]
     s <- s[s$source == gene & grepl("[(]", s$target), ]
     if (!nrow(s)) return(list(net = NULL, label = NA_character_))
-    return(list(net = s, label = paste0("zonal, ", ctx, " (Figure 6)")))
+    return(list(net = s, label = paste0("zonal, ", ctx, " (Figure 5)")))
   }
   s <- sif_global[sif_global$source == gene & grepl("[(]", sif_global$target), ]
   if (!nrow(s)) return(list(net = NULL, label = NA_character_))
-  list(net = s, label = "global (Figure 4)")
+  list(net = s, label = "global (Figure 3)")
 }
 #' Whole-matrix ULM: the decoupleR convention Table S9 reports, in which every
 #' measured lipid enters the fit and those outside the gene's set carry weight 0.

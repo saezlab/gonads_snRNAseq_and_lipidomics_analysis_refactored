@@ -36,7 +36,7 @@ those comparisons from repository data, with the feature sets and thresholds fix
 | TMT | bulk liver proteome of wild-type mice, 6 M 6 F | - | protein | - |
 
 CF453 answers a question about background and diet, and is labelled so. Postnatal day 14 is
-not adult (Figure S5A). Xenium measured a panel chosen for FCG sex bias (Figure 2F-G). The
+not adult (Figure S5A). Xenium measured a panel chosen for FCG sex bias (Figure 2B-C). The
 published 3-month multiome is compared elsewhere (`ncb_young_multiome_crossval.R`).
 
 ## Methods

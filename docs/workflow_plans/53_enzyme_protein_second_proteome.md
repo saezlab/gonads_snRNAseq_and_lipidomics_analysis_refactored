@@ -24,7 +24,7 @@ This workflow asks the two questions James asked for on 29 December 2026:
 2. **Per-enzyme agreement.** Do the two proteomes agree *gene by gene* on which panel enzymes
    are sex-biased and in which direction?
 
-It is drawn as **two new main-figure panels** of Figure 3 (the protein row), so it is a
+It is drawn as **two new main-figure panels** of Figure 2 (the protein row), so it is a
 numbered workflow and not a loose report: the repository requires every canonical panel to
 name an indexed workflow that produces its data.
 
@@ -99,8 +99,8 @@ Written to `confounds.csv`, and a panel legend must quote them:
 
 Panel source data, committed beside the other Figure 3 sources:
 `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/`
-- `Figure3B_enzyme_enrichment_three_layers_source.csv`
-- `Figure3C_panel_enzyme_two_proteomes_source.csv`
+- `Figure2G_enzyme_enrichment_three_layers_source.csv`
+- `old_Figure3C_panel_enzyme_two_proteomes_source.csv`
 
 ## Decision rule, fixed before the P4562 numbers were computed
 

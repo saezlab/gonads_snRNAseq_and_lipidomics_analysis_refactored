@@ -177,7 +177,7 @@ ggsave(
 #   CSB334, 2026-10 (Neg2, Cers6, Elovl1, Elovl6, Scd1, Sgms1; n = 4)
 #   CSB336, 2026-11 (Neg2, Pld1, Pld1 + Pld2, Rxra, Cebpb, Pla2g4a; n = 4)
 # 2025 rounds: featureCounts integer counts (gene symbols); the 2025-04-23
-# matrix is parsed as in figure_3.R (Fig. 3E). CSB rounds: length-scaled salmon
+# matrix is parsed as in figure_3.R (Fig. 2H). CSB rounds: length-scaled salmon
 # counts, rounded. Each round: limma-voom, ~ 0 + condition + replicate block
 # (replicates are consecutive blocks of one well per condition), filterByExpr
 # + TMM + voom (target genes always kept), each siRNA vs Neg2 (luc in the
@@ -331,7 +331,7 @@ s7e_eff <- bind_rows(s7e_eff); s7e_pts <- bind_rows(s7e_pts)
 
 # lipid outcome: on-target matched-lipid ULM score, 2025-04-23 round. Taken from
 # Table S19 so that the panel, the table and the matched-lipid scatters report
-# the same statistic as Figures 4F and S9C (the fit restricted to the lipids
+# the same statistic as Figures 3F and S9C (the fit restricted to the lipids
 # the in vivo network assigns to the gene, not the whole-matrix fit in Table S9).
 s7e_ulm <- read.csv(file.path(FCGL_REPO, "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv")) %>%
   filter(!is.na(ulm_score)) %>%

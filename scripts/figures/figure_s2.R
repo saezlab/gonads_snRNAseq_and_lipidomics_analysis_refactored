@@ -331,10 +331,10 @@ ggsave(
 #    males vs females, 11 months, chow, LC-MS (HILIC). No numeric supplement
 #    exists; values are the bar heights of Fig. 5 read from the vector drawing
 #    of the publisher PDF (open copy on EPFL Infoscience), see
-#    soares_2017/derived/soares2017_fig5_digitised.csv. Fig. 5A = class
+#    soares_2017/derived/soares2017_fig5_digitised.csv. Fig. 4A = class
 #    "fold change in female relative to male" (F/M - 1; the text's "DAG in
 #    females about one-half of males" matches -0.49), converted to
-#    log2(M/F) = -log2(1 + value). Fig. 5B-F = % of class per species, male
+#    log2(M/F) = -log2(1 + value). Fig. 4B-F = % of class per species, male
 #    and female means; effect = log2(%M / %F).
 #  - Surma et al. 2021 Sci Rep 11:19364 (doi:10.1038/s41598-021-98702-5):
 #    young adult C57BL/6 (inbred) and CD-1 (outbred) mice, 2 chow diets,
@@ -557,9 +557,9 @@ nf_s1j <- fcg_sp_s1j %>% select(key, n_fcg_features)
 tab_s1j <- bind_rows(
   mk_s1j(soa_sp_s1j %>% mutate(pub_name = paste(class, label)), fcg_share_s1j %>% left_join(nf_s1j, by = "key"),
          "Soares 2017", "species", "log2FC Testes/Ovaries of % of class (limma)",
-         "log2(%M / %F) of % of class, Fig. 5B-F (digitised)"),
+         "log2(%M / %F) of % of class, Fig. 4B-F (digitised)"),
   mk_s1j(soa_cls_s1j, fcg_soa_cls_s1j, "Soares 2017", "class", "log2FC Testes/Ovaries of class total (limma)",
-         "-log2(1 + F/M fold change), Fig. 5A (digitised)"),
+         "-log2(1 + F/M fold change), Fig. 4A (digitised)"),
   mk_s1j(sur_sp_s1j, fcg_sp_s1j, "Surma 2021", "species", "log2FC Testes/Ovaries of species total (limma)",
          "log2 M/F of mol%, lm(~ sex + diet + genetics), Suppl. Data 1"),
   mk_s1j(sur_cls_s1j, fcg_cls_s1j, "Surma 2021", "class", "log2FC Testes/Ovaries of class total (limma)",

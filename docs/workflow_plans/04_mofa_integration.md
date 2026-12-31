@@ -6,7 +6,7 @@
 
 ## Current execution contract (audited 18 November 2026)
 
-The December Figure 4A–C presentation uses the retained 12-factor HDF5,
+The December Figure 3A–C presentation uses the retained 12-factor HDF5,
 gonadal enrichment statistics and sparse graph exports. The [saved-panel replay](saved_manuscript_panels.md)
 also renders the full 112-node, 267-edge species network for Figure S9A
 from the released edge and node tables and the full Cytoscape view.

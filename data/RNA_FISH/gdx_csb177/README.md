@@ -22,7 +22,7 @@ Cy3 surrounds portal tracts.
 The two pictures of the cartoon above Figure S13H. They are James's, from the
 manuscript artwork `FCGL_Fig4.ai`, where they were the embedded images of the
 heading row he had assembled by hand; the same two pictures also appear in the
-Figure 5G schematic. They were lifted out of that file unchanged on 23 December
+Figure 4G schematic. They were lifted out of that file unchanged on 23 December
 2026, at their own resolution, and their background was made transparent so that
 the panel's page stays transparent. `figure_4b_gdx.py` places them at the page
 points they occupied in the artwork, so Figure S13H can be linked into Illustrator

@@ -1,4 +1,4 @@
-"""Figures 2G, S13E and S13F: Xenium Explorer exports placed as in the artwork.
+"""Figures 2C, S13E and S13F: Xenium Explorer exports placed as in the artwork.
 
   python -s scripts/core/xenium/xenium_main_figure_panels.py                 writes the canonical panels
   python -s scripts/core/xenium/xenium_main_figure_panels.py --output=DIR    writes panels and log to DIR
@@ -14,7 +14,7 @@ pixels are the exports', at the exports' own resolution, and the scale bars foll
 burned into each export. The S13E and S13F male tile is the same export turned by 155.5 degrees; the PDF turns the image,
 so no pixel is resampled.
 Image changes, each applied to every pixel of all compared tiles:
-  2G      none
+  2C      none
   S13E, S13F inverted (255 - value), so transcripts are black on white. These exports carry a transparency channel that
           draws the soft edge of every dot. It has to be applied (pixels() below): without it the edges turn solid
           and the dots cover almost half as much area again.
@@ -43,27 +43,27 @@ RED, BLUE, INK = (.898, .255, .255), (.255, .451, .847), (.137, .122, .125)
 # left, bottom, right, top on the artboard. The page of each panel is exactly this region.
 # A window is NOT the panel's place on the page it is assembled into. Everything this script draws is placed in
 # the artwork's own coordinates, so moving a window moves the drawing WITHIN its page by the same amount and
-# clips it at the page edge. 2G's window was moved left 6.277 pt on 28 December 2026 with the right-edge
+# clips it at the page edge. 2C's window was moved left 6.277 pt on 28 December 2026 with the right-edge
 # alignment of the main figures; that pushed the drawing 6.277 pt right inside a page of unchanged width and
 # cut 6.14 pt of ink off its right edge, so the window is back at the region the artwork gave it. The 6.277 pt
 # move is in results/figure_panels/main_figure_layout.csv, which is where a panel's position belongs, and the
-# committed Figure2G.pdf is what this window draws.
+# committed Figure2C.pdf is what this window draws.
 #
 #
 # THE CYP2C38 IMAGES LEFT FIGURE 5 ON 29 DECEMBER 2026. James: "replace the Cyp2c38 Xenium image with a
 # panel on Aox3 sex inversion". They are not deleted, because they are the only in situ illustration of
 # Cyp2c38's sex and zonation bias: the same page, in the same artwork coordinates and with the same tiles,
 # is now the supplementary panel FigureS13F. Nothing about the drawing changed, only its name and figure.
-# Its rows of panel_data/main_figure_tiles.csv keep the panel name "5D", which is where those tiles were
+# Its rows of panel_data/main_figure_tiles.csv keep the panel name "4D", which is where those tiles were
 # measured; renaming them would invalidate the placement check in main_figure_check.csv for no gain.
-# Figure 5E is the Gls2 and Aox3 images, drawn by xenium_image_panels.py.
+# Figure 4E is the Gls2 and Aox3 images, drawn by xenium_image_panels.py.
 # These are windows on to the ARTWORK's coordinates, not where the panels sit today. On 28 December 2026 the
 # Xenium C9 images left Figure 5 for the supplement as Figure S13E and the Cyp2c38 images slid right into the
-# space C9 left. They are Figure 5E. A main panel is placed from results/figure_panels/main_figure_layout.csv; a
+# space C9 left. They are Figure 4E. A main panel is placed from results/figure_panels/main_figure_layout.csv; a
 # supplementary panel is packed into a row by assemble_supplementary_figures.py, which needs no artboard position.
 #
 # `tiles` names the rows of main_figure_tiles.csv that a panel draws.
-PAGES = {"Figure2G": (262.9, 240.7, 597.1, 417.0), "FigureS13F": (224.0, 369.9, 392.2, 536.0),
+PAGES = {"Figure2C": (262.9, 240.7, 597.1, 417.0), "FigureS13F": (224.0, 369.9, 392.2, 536.0),
          "FigureS13E": (423.024, 369.9, 591.224, 536.0)}
 
 # Closed Bezier outlines: start point, then three control points per segment relative to it.
@@ -117,7 +117,7 @@ V = 7.3424                                      # pt, vessel labels of S13E and 
 SPACE = 0.278 * V                               # an Arial space
 def stacked(x, y, dx):                          # the two letters of a narrow vessel stand one above the other
     return (x, y), (x + dx, y - V)
-G4 = {"FigureS13F": dict(gene="Cyp2c38", tiles="5D", title=(296.8335, 527.0117), colours=((.749, .18, .18), (.125, .361, .737)),
+G4 = {"FigureS13F": dict(gene="Cyp2c38", tiles="4D", title=(296.8335, 527.0117), colours=((.749, .18, .18), (.125, .361, .737)),
         female=((239.6514, 448.0987, 151.4841, 73.4649), (387.3628, 453.2116),
                 [("CV", (279.7892, 474.9215), CV_4_F, 2.018), ("PT", (358.7009, 490.4718), PT_4_F, 2.014)]),
         male=((239.5450, 370.1123, 151.5082, 73.6002), (387.3628, 374.6069),
@@ -145,7 +145,7 @@ def tile_row(panel, gene, sex):
 
 
 def tile_to_export(r):
-    """Tile pixels (origin top left) to export pixels: a crop, or for the 5D and S13E male tile a turn and a crop."""
+    """Tile pixels (origin top left) to export pixels: a crop, or for the 4D and S13E male tile a turn and a crop."""
     return Affine2D().scale(r.export_px_per_tile_px).rotate_deg(r.rotation_deg).translate(r.tile_corner_px_x, r.tile_corner_px_y)
 
 
@@ -219,7 +219,7 @@ def draw(panel, output, log):
     def tile(number, gene, sex, spec, colour, bar_pt):
         box, (bx, by), vessels = spec
         r = tile_row(number, gene, sex)
-        place(ax, r, box, invert=number != "2G")
+        place(ax, r, box, invert=number != "2C")
         um = r.scale_bar_px / r.scale_bar_um / r.export_px_per_tile_px * box[2] / r.tile_width      # points per um
         ax.add_patch(Rectangle((bx - BAR_UM * um, by), BAR_UM * um, bar_pt, color=colour, lw=0, zorder=5))
         assert 0 < bx - BAR_UM * um - box[0] and bx < box[0] + box[2], f"{panel}: scale bar leaves its tile"
@@ -231,11 +231,11 @@ def draw(panel, output, log):
             area = 0.5 * abs(np.dot(p[:-1, 0], p[1:, 1]) - np.dot(p[1:, 0], p[:-1, 1]))
             log.append({"panel": number, "gene": gene, "sex": sex, "item": f"{vessel} outline", "centre_x_um": round(p[:, 0].mean(), 1),
                         "centre_y_um": round(p[:, 1].mean(), 1), "area_um2": round(area)})
-    if panel == "Figure2G":
+    if panel == "Figure2C":
         for gene, g in G2.items():
             text(*g["title"][:2], gene, 9, g["title"][2], fontweight="bold", fontstyle="italic")
             for sex, label in zip(("female", "male"), g["labels"]):
-                tile("2G", gene, sex, g[sex], "white", 1.668)
+                tile("2C", gene, sex, g[sex], "white", 1.668)
                 text(*label, "CV", 8, "white")
     else:
         g = G4[panel]
@@ -278,7 +278,7 @@ def check(transcripts):
                      "value": round(dot[px[:, 1], px[:, 0]].mean(), 4), "control": round(dot[shifted[:, 1], shifted[:, 0]].mean(), 4)})
         assert rows[-1]["value"] > 0.99, f"{r.export}: transcripts off the dots"
     rng = np.random.default_rng(42)
-    specs = [("2G", "Nipal1", G2["Nipal1"]), ("5D", "Cyp2c38", G4["FigureS13F"])]   # one tile per field
+    specs = [("2C", "Nipal1", G2["Nipal1"]), ("4D", "Cyp2c38", G4["FigureS13F"])]   # one tile per field
     for number, gene, g in specs:
         for sex in ("female", "male"):
             r, (box, _, vessels) = tile_row(number, gene, sex), g[sex]

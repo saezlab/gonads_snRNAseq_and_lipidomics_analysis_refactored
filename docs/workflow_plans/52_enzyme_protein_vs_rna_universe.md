@@ -5,7 +5,7 @@
 The Results of the enzyme section, and the Discussion, state that the gonadal
 sex bias on the lipid-metabolic enzyme panel is carried more clearly by protein
 than by RNA: an enrichment among sex-biased proteins, none among sex-biased
-transcripts. James has asked for this as a main-figure panel (Figure 3), so it
+transcripts. James has asked for this as a main-figure panel (Figure 2), so it
 needs a committed source and a defence against the obvious objection.
 
 ## Why it could be an artefact

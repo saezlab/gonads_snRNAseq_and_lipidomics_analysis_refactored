@@ -1,4 +1,4 @@
-"""One-off preparation for Figure 5E: transcripts per 10 x 10 um bin in its two fields.
+"""One-off preparation for Figure 4E: transcripts per 10 x 10 um bin in its two fields.
 
   python -s scripts/core/xenium/xenium_marker_density.py TRANSCRIPTS OUTDIR
 

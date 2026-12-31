@@ -1,6 +1,6 @@
 # Workflow 34 · Acyl chain-length signature across cohorts
 
-Figures 1 and 3 and supplementary panels S8A/B report that the hepatic lipid
+Figures 1 and 2 and supplementary panels S8A/B report that the hepatic lipid
 sex bias is organised by acyl chain, that the signal sits in the sphingolipid
 N-acyl position, and that C22 is the one N-acyl length running male inside an
 otherwise female-biased sphingolipid class. All of that comes from the Four

@@ -19,7 +19,7 @@
 # WHAT IS NOT COVERED BY THE HELPER SWEEP, and how that is now answered. The sweep below reads
 # msp_arrow_pt() and msp_page_arrow() ONLY. Arrows drawn with ggplot2's own arrow() are invisible to
 # it, and that WAS a hole - an earlier version of this comment claimed otherwise, on the strength of
-# Figure 7A's own assertions, and was wrong about the rest of the repository. **The second half of
+# Figure 6A's own assertions, and was wrong about the rest of the repository. **The second half of
 # this file now covers ggplot's arrow() too**, keyed on file and layer rather than line number, and
 # shows the hole to be empty: of the 14 ggplot arrow layers in the repository, ten are label leader
 # lines (which the rule excludes in terms) and the four that carry a stroke of their own are all in
@@ -68,7 +68,7 @@ ARROW_SHAFT <- list(msp_arrow_pt = list(name = "pt", position = 5L, default = NA
 # paper's one connector weight. It may only shrink, so it can never be used again.
 ARROW_MIGRATION <- list()
 
-# Figures 1A and 2A pass their shaft as a field of a per-figure spec, so the call site reads
+# Figures 1A and old 2A pass their shaft as a field of a per-figure spec, so the call site reads
 # `spec$shaft` and no call-site rule can resolve it. The field is a named constant, and this is
 # where that constant is checked instead.
 ARROW_INDIRECT <- list(
@@ -79,7 +79,7 @@ stopifnot("No R scripts were found to check" = length(sources) > 50L)
 
 # Every top-level `NAME <- value` in the repository whose value is a number or another such name.
 # One table for all the scripts, because a schematic may deliberately read a sibling's constant
-# (Figure 3D takes the hepatocyte perturbation design's shaft and head at load time, so the two cannot drift apart).
+# (old Figure 3D takes the hepatocyte perturbation design's shaft and head at load time, so the two cannot drift apart).
 constants <- new.env(parent = emptyenv())
 for (path in sources) {
   for (expression in as.list(parse(path, keep.source = FALSE))) {
@@ -164,7 +164,7 @@ for (script in names(ARROW_MIGRATION)) {
   here <- sites[sites$script == script, ]
   listed <- ARROW_MIGRATION[[script]]
   shafts <- if (all(is.na(here$shaft))) {
-    # The one remaining unresolvable form is Figures 1A and 2A, whose two shafts are fields of a
+    # The one remaining unresolvable form is Figures 1A and old 2A, whose two shafts are fields of a
     # per-figure spec rather than constants. Read them from the spec itself.
     sort(unique(unlist(lapply(as.list(parse(script, keep.source = FALSE)), function(expression)
       as.numeric(unlist(regmatches(paste(deparse(expression), collapse = " "),
@@ -177,8 +177,8 @@ stopifnot("The arrow-weight migration list has grown; it is empty and may only s
   length(ARROW_MIGRATION) == 0L)
 
 # The two schematics swept on 27 December 2026, named so that a revert is caught by name and not
-# only by the sweep above: the spatial sorting schematic's own constant (it was Figure 6I until
-# 28 December 2026 and is now unplaced, bound for Figure 5E), and the hepatocyte perturbation design's pair, which 3D and 4H read.
+# only by the sweep above: the spatial sorting schematic's own constant (it was Figure 5I until
+# 28 December 2026 and is now unplaced, bound for Figure 4E), and the hepatocyte perturbation design's pair, which old 3D and 3H read.
 source("scripts/reports/manuscript_panel_io.R")
 stopifnot("msp_page_arrow()'s default shaft is no longer the paper's one connector weight" =
     formals(msp_page_arrow)$line == ARROW_PT,
@@ -186,7 +186,7 @@ stopifnot("msp_page_arrow()'s default shaft is no longer the paper's one connect
     formals(msp_page_arrow)$head == 2.76 && formals(msp_page_arrow)$half == 1.6,
   "The spatial sorting schematic no longer draws its arrows at the paper's one connector weight" =
     resolve("SSD_ARROW_PT") == ARROW_PT,
-  "Figures 3D and 4H no longer draw their arrows at the paper's one connector weight" =
+  "Figures old 3D and 3H no longer draw their arrows at the paper's one connector weight" =
     resolve("FIG3D_ARROW_PT") == ARROW_PT,
   # The four schematics swept on 28 December 2026, which emptied the migration list.
   "Figure 1I no longer draws its arrows at the paper's one connector weight" =
@@ -199,7 +199,7 @@ stopifnot("msp_page_arrow()'s default shaft is no longer the paper's one connect
   "Figure S10's boxes have been swept with its arrows" = resolve("S10_BOX_PT") == .3,
   # An equilateral side of 3.2 pt is msp_page_arrow()'s head to within 0.01 pt: depth 2.771 against
   # 2.76, half-width exactly 1.6. The two schematics draw their heads from a side, not from a depth.
-  "Figures 3D and 4H no longer draw msp_page_arrow()'s head" =
+  "Figures old 3D and 3H no longer draw msp_page_arrow()'s head" =
     abs(resolve("FIG3D_HEAD_PT") * sqrt(3) / 2 - 2.76) < .02 &&
     abs(resolve("FIG3D_HEAD_PT") / 2 - 1.6) < 1e-9)
 

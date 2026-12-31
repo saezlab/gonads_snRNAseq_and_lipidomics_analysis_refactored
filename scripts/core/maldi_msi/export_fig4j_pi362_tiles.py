@@ -1,6 +1,6 @@
-"""Figure 5I, PI 36:2 row: replacement tiles at the MS/MS-confirmed monoisotopic ion (m/z 861.55).
+"""Figure 4I, PI 36:2 row: replacement tiles at the MS/MS-confirmed monoisotopic ion (m/z 861.55).
 
-The hand-assembled 4J crops of PI 36:2 were exported from the 13C isotope (m/z 862.55). Their fields were located on
+The hand-assembled 3J crops of PI 36:2 were exported from the 13C isotope (m/z 862.55). Their fields were located on
 the 862.55 image of data/maldi_msi/expt2/pixels.csv.gz by normalised cross-correlation of the inverted crops in the
 manuscript figure of 18 December 2026 (female r = 0.87, male r = 0.97; 2.92 figure pixels per MALDI pixel; the figure
 shows the MALDI grid turned 90 degrees anticlockwise). Their inverted grey scale is reproduced as a monotone look-up from

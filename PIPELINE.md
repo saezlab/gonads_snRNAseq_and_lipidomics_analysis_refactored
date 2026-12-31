@@ -45,7 +45,7 @@ flowchart TD
   D14 --> D15[15 direct diet interactions]
   D14 --> D16[16 selected programmes and associations]
   D15 --> D16
-  D15 --> REVISED[Figure 7E and 7G]
+  D15 --> REVISED[Figure 6E and 6G]
   D16 --> REVISED
   W03 -->|6D display order| REVISED
   D16 --> LAYOUT[Two alternative anchor layouts]
@@ -195,7 +195,7 @@ Rscript scripts/reports/cf453_manuscript_panels.R --lipids=results/runs/diet_dir
 
 Adjacent parent provenance is required. Defaults15/16 point to the approved release, not whichever fresh sibling directory was most recently written. Ignored `.rds` caches are absent in a public checkout and must be regenerated or restored before cache-consuming modes. Workflow16 `--models-only` still performs its full numerical/resampling stage;14/15/16 have no `--validate-only` option.
 
-Render revised Figure 7E and 7G from the saved tables in the fresh 15 and 16 runs.
+Render revised Figure 6E and 6G from the saved tables in the fresh 15 and 16 runs.
 The class order defaults to the shipped Workflow 03 table.
 
 ```sh
@@ -215,7 +215,7 @@ Rscript scripts/reports/cf453_manuscript_panels.R \
 To render the shipped panel sources, pass only `--output` and `--full-edges`
 with a matching local or regenerated complete Workflow 16 ledger. The output
 includes 6B–D and the Network6E_reference graphic, their source CSVs and a verification summary. See the
-[revised Figure 7 contract](docs/workflow_plans/16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-7).
+[revised Figure 6 contract](docs/workflow_plans/16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-7).
 
 The correlation-by-diet renderer for 6E also accepts `--output` on its own to read its
 two shipped sources. The earlier example shows explicit paths for a fresh run.
@@ -233,7 +233,7 @@ Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,5C,5D --
 ```
 
 Use `--input-root=PATH` to read another manuscript-shaped result tree.
-Figure 4A uses `rhdf5` or a Python environment with `h5py`. Each run records
+Figure 3A uses `rhdf5` or a Python environment with `h5py`. Each run records
 its panel sources, upstream result files and their hashes. See the
 [saved-panel workflow plan](docs/workflow_plans/saved_manuscript_panels.md).
 
@@ -412,7 +412,7 @@ Figure S14E.
 ### Hormone replacement and zonation
 
 [Workflow 33](docs/workflow_plans/33_gdx_hormone_zonation.md) tests whether testosterone or estradiol restores the sex bias of
-zonation after gonadectomy (Figures 6G and 6H) and the gonadal regulatory programme (Figure S5E). It runs from tracked
+zonation after gonadectomy (Figures 5G and 5H) and the gonadal regulatory programme (Figure S5E). It runs from tracked
 pseudobulk counts in about 3 minutes.
 
 ```sh
@@ -423,7 +423,7 @@ Rscript scripts/workflows/33_gdx_hormone_zonation.R --output=results/runs/workfl
 
 [Workflow 24](docs/workflow_plans/24_maldi_msi.md) tests sex differences in lipid
 zonation by MALDI-MSI with same-section Cyp2f2 RNA FISH. Experiment 4 (3 mice per
-sex, one tissue-microarray core each) gives Figure 5H, S16D and Table S26;
+sex, one tissue-microarray core each) gives Figure 4H, S16D and Table S26;
 Experiment 2 (one whole section per sex) gives the whole-section images S15B–C;
 S16C compares the two. It reads only the derived tables in `data/maldi_msi/`
 and checks every statistic against the collaborator's notebook tables.
@@ -443,7 +443,7 @@ completed output directory. The example uses the five December cohort
 directories and the assay, binding and published lipidome runs for
 Workflow 19. Table S3a and S3b and Table S20a and S20b each have their own
 replay and source links. Table S15 has two components told apart by file name:
-S15a (enzyme panel, Workflow 26, Figures 3A and S7A) and S15b (enzyme knockdowns,
+S15a (enzyme panel, Workflow 26, Figures 2E and S7A) and S15b (enzyme knockdowns,
 Workflow 07, Figure S8C). Tables S18 and S29 are saved results that no run
 exports under those numbers (`"replay_export": false` in the manuscript index),
 so `--run 07` does not ask for them.
@@ -621,7 +621,7 @@ from the repository. Every position, scale and panel letter comes from
 `results/figure_panels/main_figure_layout.csv`, measured from those six files
 on 25 December 2026 -- the `%AI3_Cropmarks` artboard, the Illustrator link
 matrices and the text matrices of the letters. Each page is the artboard, 612 x
-792 pt, and carries the connector page of Figures 1 to 4 underneath, then the
+792 pt, and carries the connector page of Figures 1, 3 and 4 underneath, then the
 panels, then the letters in James's own Arial Bold 12 pt positions, which are
 not the supplementary convention. Panels 2G, 3D and 6D were still drawn
 by hand in the artwork; their scripts draw them on the artboard region they

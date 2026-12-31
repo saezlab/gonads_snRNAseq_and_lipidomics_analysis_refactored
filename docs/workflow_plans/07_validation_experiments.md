@@ -32,7 +32,7 @@ Workflow 17 offers a batch run. The independent in-vivo Cyp2c38 experiment is
 Workflow 11, including the former 07b and 07c compatibility phases.
 
 [Workflow 19's assay mode](19_manuscript_cohort_panels.md#local-assay-replay)
-renders the companion RNA-seq measurements in 3E, 5E, S9B, S10C, S10A and
+renders the companion RNA-seq measurements in 2H, 4E, S9B, S10C, S10A and
 S17D. S10A uses the April and CSB336 blocked fits to classify shared and
 target-specific responses. Table S20a exports the CSB334 contrasts and
 Table S20b exports the CSB336 contrasts.
@@ -254,13 +254,13 @@ transcriptional response (Figure S11B).
 `scripts/reports/sm_lipid_response_panel.R` draws the SM arm (Figure S11F): the eight lipids at BH q < 0.05 in
 Table S31, one point per treated well. It reads the fit and the wells and stops if they disagree.
 
-### Chain specificity of the C22:0 response (Figures 4J, S11D and S7D)
+### Chain specificity of the C22:0 response (Figures 3J, S11D and S7D)
 
 `scripts/reports/c22_ceramide_chain_specificity.R` (17 December 2026) reads the saved
 tables of this section together with the FCG lipid effect and the CF453 diet results, and
 refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
 
-- **4J.** Over the 138 N-acyl-resolved
+- **3J.** Over the 138 N-acyl-resolved
   sphingolipids of the FCG lipidome
   (chain rule as `saved_panels_lipids.R::msp_lipid_chains`, the rule behind Figure S8A–B),
   C22 is the only N-acyl length with a clear male bias (median gonadal t +4.93, n = 23);
@@ -279,7 +279,7 @@ refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
   (+2.37, +5.31, +4.57 and +2.64 log2; q <= 1.1e-4), and no off-diagonal ceramide effect
   exceeds 0.26 log2 or reaches significance (q >= 0.19). The applied SM is the one
   exception in the matrix: it rises in its own arm (+4.56 log2, q = 3.9e-21) and also
-  falls in the C22:0 arm (-0.37 log2, q = 0.0011). Figure 4I now draws the delivery of all
+  falls in the C22:0 arm (-0.37 log2, q = 0.0011). Figure 3I now draws the delivery of all
   four applied ceramides in a main figure and supersedes the panel, and the specificity
   sentence moves to its legend. The matrix is still computed over every applied species and
   every arm, written to `applied_species_loading_matrix.csv` and asserted on every run.
@@ -329,9 +329,9 @@ treatment. PC1 and PC2 (25% and 20% of variance; `sample_pca.csv`) are dominated
 arm, which separates from all others, and C22-Cer sits with vehicle on PC1 despite its 285
 changed lipids.
 
-## Figures 4F and S9C from saved inputs
+## Figures 3F and S9C from saved inputs
 
-The December layout reads the exported matched-lipid points and scores. The 5F
+The December layout reads the exported matched-lipid points and scores. The 4F
 renderer also reads the saved stated male-periportal Mtmr11 result. See
 the [saved-panel replay](saved_manuscript_panels.md).
 
@@ -381,7 +381,7 @@ Zonal outputs under `<ROOT>/fcg07/` include:
   `Mtmr11_male_PP_prespecified_source.csv`,
   `Mtmr11_male_PP_ULM_background_source.csv`,
   `Fig5F_Mtmr11_male_PP_prespecified.pdf`, and its `panel_manifest.csv`. A
-  same-root run also adds Figure 6F to the Workflow 05 panel manifest.
+  same-root run also adds Figure 5F to the Workflow 05 panel manifest.
 - `reference_provenance.csv` records the hashes of the selected checkpoint
   and networks and the saved knockdown t table.
 - `structural_consistency/[gene]_structural_consistency.pdf` and
@@ -392,7 +392,7 @@ Global-only outputs directly under its explicit fresh directory include:
 
 - `knockdown_PCA.pdf`, `knockdown_ttop_list.RData`, `knockdown_t_table.csv`,
   `knockdown_heatmap.pdf`, `global_network_validation_scores.csv`.
-- The matched exports of Figures 4F and S9C above and the Cyp2b9 scatter.
+- The matched exports of Figures 3F and S9C above and the Cyp2b9 scatter.
 - `validation_summary.csv`, global `structural_consistency/` plots/regressions,
   `warnings.csv`, `runtime/07_global_validation_versioned.R` and its section ledger.
 
@@ -410,7 +410,7 @@ Global candidates are Cyp2d9/Cyp2b9/Cyp2c38; zonal adaptive candidates are
 Sult3a1/Mtmr11 when available. Adaptive best-context scores remain distinct from
 stated Mtmr11 male-PP validation. Structural consistency is correlation times
 KD t-statistic times minus1, with SM/BMP/PG/TG focus classes. The original global
-score background and the matched-only score of Figures 4F and S9C have distinct feature
+score background and the matched-only score of Figures 3F and S9C have distinct feature
 counts. Zones are paired RNA
 profiles and lipids are measured at whole-liver level. Preserve lowercase gene
 matching and the exact network filenames. The original parenthesis-based target
@@ -444,7 +444,7 @@ toptables to numerical precision.
 The historical adaptive best-context plots/scores are preserved as a separate
 versioned branch. An additional stated **Mtmr11 male-periportal** result
 and panel prevent an adaptive context choice from changing the manuscript's
-stated validation target. All four historical Figure 6D genes continue to meet
+stated validation target. All four historical Figure 5D genes continue to meet
 the revised gene-selection rule, including Mtmr11.
 
 Native `decoupleR::run_ulm()` uses the full 554-feature knockdown matrix and

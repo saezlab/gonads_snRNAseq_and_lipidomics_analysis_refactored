@@ -1,4 +1,4 @@
-# Figures 7E and 7G, and the reference views of the class and network panels.
+# Figures 6E and 6G, and the reference views of the class and network panels.
 cf6_revised_font <- "Arial"
 # The type size of the names in the panels: the floor manuscript_panel_io.R holds every string to at save.
 cf6_revised_label_pt <- 7
@@ -6,7 +6,7 @@ cf6_revised_colours <- stats::setNames(
   unname(ZONATION_GONAD_COLORS[c("OPC", "OPP", "TPC", "TPP")]), cf6_revised_contexts
 )
 
-# msp_theme() with a 1 mm margin in place of its 2 mm: 7E is dense and needs the width.
+# msp_theme() with a 1 mm margin in place of its 2 mm: 6E is dense and needs the width.
 cf6_revised_theme <- function() {
   ggplot2::theme_classic(base_size = 7, base_family = cf6_revised_font) +
     ggplot2::theme(
@@ -44,8 +44,8 @@ cf6_revised_plot_b <- function(data) {
   # right margin, and PI(17:0_20:3). The topmost name leaves the panel if ylim falls below it. Fail here instead, so
   # that a change in the lipid data asks for the six positions to be tuned again rather than clipping the page.
   stopifnot(
-    "Figure 7E's right-hand lipid names no longer fit the page: re-tune the six hand-placed positions" = xlim >= 5.85,
-    "Figure 7E's topmost lipid name is outside the panel: re-tune the six hand-placed positions" = ylim >= max(place$y))
+    "Figure 6E's right-hand lipid names no longer fit the page: re-tune the six hand-placed positions" = xlim >= 5.85,
+    "Figure 6E's topmost lipid name is outside the panel: re-tune the six hand-placed positions" = ylim >= max(place$y))
   place <- merge(place, labels[labels$labelled, c("lipid_label", "diet_sex_male_minus_female", "minus_log10_q", "larger_diet_effect")])
   labels$plot_label[labels$lipid_label %in% place$lipid_label] <- ""
   count <- function(sex, symbol, x, hjust) ggplot2::annotation_custom(msp_sex_text(
@@ -80,7 +80,7 @@ cf6_revised_plot_b <- function(data) {
       plot.margin = ggplot2::margin(1, 1.5, 1, 1, "mm"))
 }
 
-# Figure 7G. One column per tracked gene, its PP-versus-PC t in females (top) and in males (bottom), standard diet
+# Figure 6G. One column per tracked gene, its PP-versus-PC t in females (top) and in males (bottom), standard diet
 # filled and Western diet open. All 35 genes of the 40 selections are named and drawn at full strength; the ones with a
 # direct diet x sex x zone interaction at q <= 0.05 have their name in bold and carry a black star in the gap between
 # the two panels. What the symbols and the bold type mean is in the legend.
@@ -109,11 +109,11 @@ cf6_revised_plot_c <- function(data) {
   points <- rbind(data.frame(lines, y = lines$WD, fill = "white"), data.frame(lines, y = lines$SD, fill = lines$colour))
   lines <- lines[order(lines$labelled), ]
   limits <- c(-23, 23)
-  stopifnot("A zonation t of Figure 7G is outside its axis" = max(abs(points$y)) < 22.5)
+  stopifnot("A zonation t of Figure 6G is outside its axis" = max(abs(points$y)) < 22.5)
   middle <- tapply(genes$column, factor(genes$context, cf6_revised_contexts), mean)
   # SYMBOLS, 28 December 2026 (James: "throughout all figures in the paper... use the male and
   # female symbols instead of writing Male and Female"). These column heads read "Female PC" ...
-  # "Male PP" until then, while the row labels below and 7J's own column heads already carried the
+  # "Male PP" until then, while the row labels below and 6J's own column heads already carried the
   # glyphs, so one figure printed both. The glyph is narrower than the word, so nothing widens.
   classes <- data.frame(column = as.numeric(middle), label = c("\u2640 PC", "\u2640 PP", "\u2642 PC", "\u2642 PP"),
     colour = unname(cf6_revised_colours[cf6_revised_contexts]), sex = factor("Female", sexes))
@@ -125,10 +125,10 @@ cf6_revised_plot_c <- function(data) {
   # its place in the gap whatever height the two panels end up with. An asterisk's ink sits at the top of its line
   # box, so vjust = 1 drops the ink just clear of the panel and leaves the baseline below it unused.
   stars <- data.frame(column = genes$column[genes$labelled], sex = factor("Female", sexes))
-  stopifnot("Figure 7G marks a number of genes other than the ten with a direct interaction" = nrow(stars) == 10L)
+  stopifnot("Figure 6G marks a number of genes other than the ten with a direct interaction" = nrow(stars) == 10L)
   # The row each gene is MEASURED in, named in the top left corner of that row. The columns are headed by the sex and
   # zone a gene was SELECTED in ("\u2640 PC" ... "\u2642 PP"), so without this the two readings of sex collide. The base
-  # sex red and blue of 7E, not one of the four class shades. The corner is empty in both rows, because the leftmost
+  # sex red and blue of 6E, not one of the four class shades. The corner is empty in both rows, because the leftmost
   # genes are the strongly pericentral ones and all of their points sit below zero. Placed in points
   # from the corner, so it does not widen the x range.
   rows <- data.frame(sex = factor(sexes, sexes), label = c("\u2640", "\u2642"),
@@ -166,7 +166,7 @@ cf6_revised_plot_c <- function(data) {
       panel.spacing.y = grid::unit(2.2, "mm"), plot.margin = ggplot2::margin(4.5, 1, 1, 1, "mm"))
 }
 
-# A two-block reference view of the class estimates, saved as Heatmap6J_two_blocks.pdf; no figure uses it. Figure 7L is
+# A two-block reference view of the class estimates, saved as Heatmap6J_two_blocks.pdf; no figure uses it. Figure 6L is
 # gls_panel_classes() in scripts/reports/cf453_gene_lipid_stability.R. The grey ramp is capped at 25 percentage points
 # here and at 15 in the published panel.
 cf6_revised_reference_6j <- function(data) {

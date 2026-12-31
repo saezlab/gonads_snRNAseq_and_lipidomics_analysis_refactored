@@ -1,4 +1,4 @@
-# Withheld-donor correlations (Figure 2J)
+# Withheld-donor correlations (old Figure 2J)
 
 One row per donor and donor-age run. `donor_left_out` names the donor withheld; the whole
 donor-by-zone fit of that run is repeated on the remaining `donors_remaining` donors and

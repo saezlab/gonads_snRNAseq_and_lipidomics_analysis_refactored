@@ -3,17 +3,17 @@
 # Called by scripts/workflows/33_gdx_hormone_zonation.R; see
 # docs/workflow_plans/33_gdx_hormone_zonation.md.
 #
-# Figure 5's bottom row was a restoration summary (5G) and a scatter (5H) before
-# it was rebuilt around GDX and GDX + GR as the zonation equivalent of 1C and 2D:
+# Figure 4's bottom row was a restoration summary (4G) and a scatter (4H) before
+# it was rebuilt around GDX and GDX + GR as the zonation equivalent of 1C and old 2D:
 # first as three panels (the GDX scatter, the GDX + T scatter and the summary),
 # then as one. The summary was dropped and the two scatters, which shared an x
 # axis, were rotated and stacked onto a single FCG axis as panel G.
 #
-# So the row is now ONE panel, 5G, and the restoration summary is gone from the
+# So the row is now ONE panel, 4G, and the restoration summary is gone from the
 # figure (its numbers stay in zonation_restoration.csv and Table S10c, and the
 # same statistic is drawn for the whole-hepatocyte and lipid arms in S5C-D).
 #
-# 5G is the zonation equivalent of Figures 1C and 2D, which are both titled "FCG
+# 4G is the zonation equivalent of Figures 1C and old 2D, which are both titled "FCG
 # versus male gonadectomy": one point per feature, the FCG gonadal sex effect
 # against the male gonadectomy effect, with the correlation in the empty corner.
 # Here it is drawn twice, because the cohort has a gonadectomy arm and a
@@ -21,7 +21,7 @@
 #
 #   left    zonation in gonadectomised versus sham MALES. Removing the testes
 #           reverses the FCG axis, so the cloud falls from upper left to lower
-#           right and rho is negative, exactly as in 1C and 2D.
+#           right and rho is negative, exactly as in 1C and old 2D.
 #   right   the same genes under testosterone replacement (GDX + T versus GDX).
 #
 # The redundancy was that both repeated the FCG axis. The variables are
@@ -46,17 +46,17 @@
 # the two clouds can be read against each other; only the contrast they measure
 # differs, which is the point of the pair.
 #
-# The panel keeps the four-class palette of 5A-B and D (ovaries red, testes blue;
+# The panel keeps the four-class palette of 4A-B and D (ovaries red, testes blue;
 # darker pericentral, lighter periportal), named once in its own colours.
 
 HZ_SEX_COLS <- c(male = "#4173d8", female = "#e54141")  # GONADAL_COLORS
 HZ_CLASS_COLS <- c(
   "Ovaries pericentral" = "#bf2e2e", "Ovaries periportal" = "#ff6969",
   "Testes pericentral" = "#205cbc", "Testes periportal" = "#7ba7ff")
-# 5G's page. The bottom row of FCGL_Fig5.ai runs from x = 14.41 pt to x = 598.92 pt on the artboard,
+# 4G's page. The bottom row of FCGL_Fig5.ai runs from x = 14.41 pt to x = 598.92 pt on the artboard,
 # 584.51 pt, measured from the placement matrices in the file's AIPrivateData stream on 24 December
 # 2026, and was 155 pt tall, from y = 434.622 to y = 589.622. The merged panel takes a little over
-# half the width; 6H and 6I are stacked in a 175 pt column in what is left, which is why the page
+# half the width; 5H and 5I are stacked in a 175 pt column in what is left, which is why the page
 # below cannot be narrowed to make room for them side by side. The colour key is 116 pt wide and is
 # set from the page's left edge, so it meets the centred x-axis title below about 291 pt of width -
 # the stopifnot() in hz_scatter() is the test - and the two scatters stop being square well before
@@ -72,7 +72,7 @@ HZ_CLASS_COLS <- c(
 # FCGL_Fig5.ai does not absorb, so that placement has to be repositioned. 186 pt still leaves 171 pt of artboard below the bottom row's top edge.
 #
 # 25 December 2026: the page is now FCGL_Fig5.ai's SLOT for this link, not a round number. The
-# artwork placed 5G at 96.417%, so the 340 x 186 pt page printed 327.82 x 179.34 pt and the 8 pt
+# artwork placed 4G at 96.417%, so the 340 x 186 pt page printed 327.82 x 179.34 pt and the 8 pt
 # type set below printed at 7.71 pt - above the 7 pt floor, but not the size this file asks for,
 # and the artwork, not the script, was deciding it. Rather than let the artwork scale the panel,
 # the page is drawn at the slot and placed at 100%, so the panel
@@ -86,24 +86,24 @@ HZ_PAGE_S17C_PT <- c(width = 328, height = 179)  # the page this panel is drawn 
 HZ_SUPP_USABLE_PT <- 612 - 2 * 6 / 25.4 * 72
 stopifnot("Figure S17C is wider than a supplementary row, so the assembler would scale it down" =
   HZ_PAGE_S17C_PT[["width"]] <= HZ_SUPP_USABLE_PT)
-HZ_CLAMP <- 15  # t values are drawn at +/- 15, as in 5A and 5F
+HZ_CLAMP <- 15  # t values are drawn at +/- 15, as in 4A and 4F
 # The corner of each plot reserved for its correlation label, as fractions of the drawn x and y
 # ranges. Measured off the panel, not guessed: see hz_scatter().
 HZ_CORNER <- c(width = 0.30, height = 0.16)
-# Type of 5G. Both sizes went up a step from the original, to 8 pt for labels and 9 pt for titles.
+# Type of 4G. Both sizes went up a step from the original, to 8 pt for labels and 9 pt for titles.
 # 9 pt is above the first-submission band for an axis title, which is 7-8 pt, so the titles come
 # back to 8 pt, the top of that band, and the labels stay at 8 pt. 7 pt is the floor for the
 # whole paper (MSP_TEXT_PT) and nothing here goes near it.
 #
 # The y-axis title also stops being a block of text. At 9 pt it needed three lines to clear a 98 pt
 # plot; at 8 pt against the taller page it measures 128.7 pt of a 145.5 pt axis and fits on ONE line,
-# which is what every other axis title in Figure 5 is. That is the larger part of what made it read
+# which is what every other axis title in Figure 4 is. That is the larger part of what made it read
 # big: the size came down one step, the block came down from three lines to one. The slot page of
 # 25 December takes the axis to about 138 pt, which still holds the 128.7 pt title on one line; the
 # assertion in hz_scatter() is what enforces it.
 HZ_TYPE_PT <- 8    # row labels, tick labels, in-panel labels, the colour key
-HZ_TITLE_PT <- 8   # axis titles and the strips of 5G
-# Furniture under the data of 5G: the page margins, the x ticks, the GDX / GDX + T strips and the
+HZ_TITLE_PT <- 8   # axis titles and the strips of 4G
+# Furniture under the data of 4G: the page margins, the x ticks, the GDX / GDX + T strips and the
 # zonation title. Measured off the render of 25 December 2026 as 38.4 pt and rounded UP to 44, which
 # is the conservative direction: it is used only to prove that the rotated y-axis title is shorter
 # than the axis it is rotated against, so a longer wording fails here instead of running off the top.
@@ -183,7 +183,7 @@ hz_scatter <- function(sides, breaks, labelled, font) {
       label = sprintf("\u03c1 = %s", sub("^-", "\u2212", sprintf("%.2f", z$rho))))
   }))
   labels$side <- factor(labels$side, levels = order)
-  # The four classes of 5A-B named in their colours, in place of a legend key (gonadal female and
+  # The four classes of 4A-B named in their colours, in place of a legend key (gonadal female and
   # male). The venus/mars spelling is Figure 6's for the same four contexts (cf453_revised_figure6_plots.R);
   # written out they are wider than the page, and this is less text besides. One key serves the pair
   # (a second key under H would only repeat it), and it sits in
@@ -210,11 +210,11 @@ hz_scatter <- function(sides, breaks, labelled, font) {
     "Figure S17C's y-axis title is longer than the axis it is rotated against" =
     wide(y_title, HZ_TITLE_PT) < HZ_PAGE_S17C_PT[["height"]] - HZ_FURNITURE_PT)
   # NO dashed zero lines in this panel. It is now the exception in the paper: dashed zero references are drawn in 57 panels,
-  # 5A, 5C and 5E among them, and msp_reference_lines_on_top() exists to keep them above dense
-  # points. 5G has been reviewed with them and without, and they are deliberately out; do not put
+  # 4A, 4C and 4E among them, and msp_reference_lines_on_top() exists to keep them above dense
+  # points. 4G has been reviewed with them and without, and they are deliberately out; do not put
   # them back to make the figure consistent; the two scatters carry their fitted lines and their rho instead.
   # The fitted line is set to the AXIS WEIGHT, 0.2 pt, as Figure 1C's is;
-  # 6G is the zonation equivalent of 1C and 2D and had been drawing it at 0.747 pt, three and a half
+  # 5G is the zonation equivalent of 1C and old 2D and had been drawing it at 0.747 pt, three and a half
   # times heavier than the panels it answers to. msp_linewidth() converts an exact printed weight,
   # which msp_type_rules() does not do for a data line.
   ggplot2::ggplot(d, ggplot2::aes(x, y)) +
@@ -271,7 +271,7 @@ hz_panels <- function(fig5, fig5v, prog, outdir) {
   font <- manuscript_panel_font
   minus <- function(x) sub("^-", "\u2212", format(x, trim = TRUE, drop0trailing = TRUE))
 
-  ## 5G - the zonation equivalent of Figures 1C and 2D, drawn for both arms of the cohort.
+  ## 4G - the zonation equivalent of Figures 1C and old 2D, drawn for both arms of the cohort.
   # Left, GDX versus sham in males, from the rule-B vehicle fit (22 mice); right, GDX + T versus GDX,
   # from the rule-A hormone fit (38 mice). 153 of the 173 Figure 5 genes are testable in the vehicle
   # fit and 160 in the hormone fit, so the two sides are drawn from their own tables and no gene is

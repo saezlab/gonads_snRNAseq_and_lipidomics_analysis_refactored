@@ -1,6 +1,6 @@
-"""Aox3 zonation in each Xenium core, the numbers beside the images of Figure 5E.
+"""Aox3 zonation in each Xenium core, the numbers beside the images of Figure 4E.
 
-Figure 5E shows that Aox3 is pericentral in females and periportal in males. This writes the same for all ten cores:
+Figure 4E shows that Aox3 is pericentral in females and periportal in males. This writes the same for all ten cores:
 
   results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/aox3_zonation_by_core.csv
       per core and zone: cells, mean log-normalised Aox3, and Portal minus Central
@@ -14,7 +14,7 @@ that the Wilcoxon Portal vs Central logFC it recomputes within each sex still ma
 xenium_manuscript_statistics.csv (female -1.729, male +0.651), and then writes per-core means.
 
 Environment: scripts/core/xenium/environment.yml. Runtime is a few minutes, almost all of it the
-nucleus-pair search; no panel draws the table; the legend of Figure 5E quotes it.
+nucleus-pair search; no panel draws the table; the legend of Figure 4E quotes it.
 """
 import argparse
 import importlib.util

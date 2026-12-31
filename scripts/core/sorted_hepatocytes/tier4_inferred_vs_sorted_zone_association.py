@@ -5,7 +5,7 @@ sex-polarised zonation gene whose expression it tracks) match the zone in
 which that lipid is MEASURED in magnetically sorted hepatocytes?
 
 Manuscript text being tested (Results, "Gene-lipid associations with gonadal
-sex-polarised zonation bias"; Figure 6B-C, Table S28):
+sex-polarised zonation bias"; Figure 5B-C, Table S28):
   "Correlating the expression of each of the 173 genes with the sex-matched
    abundances of 1,254 lipids ... we identified 580 associated lipid species
    (|r| >= 0.65) ... we refer to them as zone-associated to indicate the

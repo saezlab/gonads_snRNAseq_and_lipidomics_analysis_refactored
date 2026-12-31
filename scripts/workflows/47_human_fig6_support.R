@@ -3,7 +3,7 @@
 #
 # Question: does a comparable steatosis axis in human liver move the same genes
 # and the same lipid classes as the chronic Western diet does in the CF453 mouse
-# cohort (Figure 7)?
+# cohort (Figure 6)?
 #
 # Public data (downloaded separately, outside the repository):
 #   GSE202379  human liver single-nucleus RNA-seq across the NAFLD spectrum
@@ -227,9 +227,9 @@ inventory_rows <- function() {
     R("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/figure6_summary.csv",
       "Figure 6 reproduction counts", "yes", "cross-check of the anchor counts quoted here"),
     R("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6A_anchor_gene_shifts.csv",
-      "the 40 selections / 35 genes drawn in Figure 7G", "yes", "the narrower anchor set, reported alongside the full set"),
+      "the 40 selections / 35 genes drawn in Figure 6G", "yes", "the narrower anchor set, reported alongside the full set"),
     R("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/class_shift_rebuilt.csv",
-      "Figure 7L lipid-class association-enrichment shifts (120 estimates)", "yes",
+      "Figure 6L lipid-class association-enrichment shifts (120 estimates)", "yes",
       "secondary only: this is a shift in gene-lipid association enrichment, not in lipid abundance, so it is not commensurable with a human abundance shift"),
     R("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/Fig6B_lipid_class_shift.csv",
       "the same 6J estimates with their bootstrap intervals and contexts", "yes", "secondary"),
@@ -241,7 +241,7 @@ inventory_rows <- function() {
       "CF453 per-gene direct diet contrasts", "no",
       "holds only diet x sex, diet x zone and the three-way interaction. Workflow 15 deliberately saves no gene-level diet main effect, so the direction the Western diet moves a gene is refitted here from the tracked hepatocyte pseudobulk instead"),
     R("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/network_pairs_rebuilt.csv",
-      "the 24 Figure 7M gene-lipid pairs", "no",
+      "the 24 Figure 6M gene-lipid pairs", "no",
       "gene-lipid pairing cannot be reproduced in human: the transcriptome and the lipidome come from different cohorts, so no sample carries both"),
     R("results/current/05_sex_polarised_zonation_gene_lipid_interactions/supplementary_tables/TableS13_selected_zonation_genes.csv",
       "the 173 sex-polarised zonation genes (Table S27 in the revised numbering)", "yes",
@@ -575,7 +575,7 @@ stage_analysis <- function() {
   add_stat("A1", "anchors", "Figure 6 anchor selections", nrow(anchors), n = nrow(anchors),
            note = paste0(sum(anchors$retained), " of ", nrow(anchors), " retained"))
   add_stat("A2", "anchors", "unique Figure 6 anchor genes", length(anchor_genes), n = length(anchor_genes), note = "")
-  add_stat("A3", "anchors", "unique genes drawn in Figure 7G", length(panel_anchors), n = length(panel_anchors), note = "")
+  add_stat("A3", "anchors", "unique genes drawn in Figure 6G", length(panel_anchors), n = length(panel_anchors), note = "")
 
   mdm <- mouse[mouse$contrast == "diet_main", ]
   pair <- merge(o1, mdm[, c("gene", "log2FC", "t", "q")], by.x = "mouse", by.y = "gene")
@@ -594,7 +594,7 @@ stage_analysis <- function() {
   add_stat("O3", "orthologues", "Figure 6 anchor genes that map and are measured in both",
            sum(pair$is_anchor), n = length(anchor_genes),
            note = paste0(sum(pair$is_anchor), " of ", length(anchor_genes), " anchors"))
-  add_stat("O4", "orthologues", "Figure 7G panel genes that map and are measured in both",
+  add_stat("O4", "orthologues", "Figure 6G panel genes that map and are measured in both",
            sum(pair$is_panel_anchor), n = length(panel_anchors), note = "")
 
   ## ---- 3.4 P1 -------------------------------------------------------------
@@ -631,7 +631,7 @@ stage_analysis <- function() {
            P1_anchor$conc$est - P1_bg$conc$est, dq[[1]], dq[[2]], NA_real_,
            nrow(anc) + nrow(bgd), "bootstrap over genes in each group")
 
-  P1_panel <- p1(pair[pair$is_panel_anchor, ], "S4", "S4 Figure 7G panel anchors (secondary)")
+  P1_panel <- p1(pair[pair$is_panel_anchor, ], "S4", "S4 Figure 6G panel anchors (secondary)")
 
   ## ---- 3.5 P2 zonation ----------------------------------------------------
   zon <- utils::read.csv(file.path(repo_root,
@@ -824,7 +824,7 @@ stage_analysis <- function() {
   add_stat("S2_conc", "S2 disease ladder (secondary)", "sign concordance",
            cc$est, cc$low, cc$high, cc$p, cc$n, "")
 
-  ## ---- 3.10 S3 Figure 7L --------------------------------------------------
+  ## ---- 3.10 S3 Figure 6L --------------------------------------------------
   cs6j <- utils::read.csv(file.path(repo_root,
     "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_reprocessing/tables/class_shift_rebuilt.csv"))
   cs6j$class <- sub("^[a-z]+_[A-Z]+ ", "", cs6j$id)
@@ -834,8 +834,8 @@ stage_analysis <- function() {
   jj <- merge(j_cls, P3$table[, c("class", "human_estimate")], by = "class")
   ctj <- suppressWarnings(stats::cor.test(jj$delta_E_mean, jj$human_estimate, method = "spearman", exact = FALSE))
   cij <- boot_spearman(jj$delta_E_mean, jj$human_estimate)
-  add_stat("S3_rho", "S3 Figure 7L (secondary, different estimands)",
-           "Spearman rho, Figure 7L association-enrichment shift against human class abundance shift",
+  add_stat("S3_rho", "S3 Figure 6L (secondary, different estimands)",
+           "Spearman rho, Figure 6L association-enrichment shift against human class abundance shift",
            unname(ctj$estimate), cij[[1]], cij[[2]], ctj$p.value, nrow(jj),
            "the mouse quantity is a gene-lipid association enrichment, the human quantity an abundance change")
   utils::write.csv(jj, file.path(tab_dir, "fig6j_association_vs_human_abundance.csv"), row.names = FALSE)

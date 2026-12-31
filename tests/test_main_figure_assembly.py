@@ -48,7 +48,7 @@ class MainFigureLayoutTest(unittest.TestCase):
         index forgot.
         """
         expected = {f"Fig{figure}{letter}" for figure, letters in self.figures.items() for letter in letters}
-        expected |= {f"Fig{figure}_connectors" for figure in "1245"}
+        expected |= {f"Fig{figure}_connectors" for figure in "134"}
         lettered = [row["reference"] for row in self.rows if row["kind"] != "panel_continuation"]
         self.assertCountEqual(lettered, expected)
         seen = [row["reference"] for row in self.rows]
@@ -107,7 +107,7 @@ class MainFigureLayoutTest(unittest.TestCase):
 @unittest.skipUnless(ASSEMBLED.is_dir(), "the assembled main figures are not in this checkout")
 class AssembledMainFigureTest(unittest.TestCase):
     def test_one_artboard_sized_page_per_figure(self):
-        for figure in "1234567":
+        for figure in "123456":
             path = ASSEMBLED / f"Figure{figure}.pdf"
             with self.subTest(figure):
                 self.assertTrue(path.is_file())

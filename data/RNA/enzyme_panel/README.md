@@ -14,7 +14,7 @@ run whichever is scored.
 
 It was defined in December 2026, after the results of the original panel were known, to cover
 lipid-structure genes the 97 leave out — among them *Sgms1*, one of the five knockdown arms of
-Figure 3, which the original panel does not contain. It is therefore **not a stated list**,
+Figure 2, which the original panel does not contain. It is therefore **not a stated list**,
 and nothing in the repository, the tables or the manuscript may describe it as one. The
 `in_original_97` column separates the two halves, so any statistic can be read for the original
 panel, for the 269 genes added here, or for the union, and `enzyme_panel_statistics.csv` reports
@@ -74,7 +74,7 @@ The expanded panel adds three groups to the five of the original panel:
 | Phospholipid remodelling | 0 | 36 | 36 |
 | **Total** | **97** | **269** | **366** |
 
-All five knockdown arms of Figure 3 are in the expanded panel: *Sgms1* (head group and backbone),
+All five knockdown arms of Figure 2 are in the expanded panel: *Sgms1* (head group and backbone),
 *Cers6* (sphingoid base and N-acyl length), *Elovl1* and *Elovl6* (elongation cycle) and *Scd1*
 (desaturation). The rule readmits 80 of the 97 on its own evidence; the remaining 17 (*Aacs*,
 *Acot13*, *Acsf2*, *Acss3*, *Cbr4*, *Cln5*, *Cyb5a*, *Desi1*, *Desi2*, *Hibch*, *Mblac2*, *Oxsm*,

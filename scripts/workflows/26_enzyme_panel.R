@@ -1,12 +1,12 @@
 #!/usr/bin/env Rscript
-# Workflow 26: chain-length and saturation enzyme panel (Figures 3A, S7A, S7B and the
+# Workflow 26: chain-length and saturation enzyme panel (Figures 2E, S7A, S7B and the
 # panel component of Table S15).
 #
 # Two panels can be scored, and `--panel` chooses between them. `expanded` is
 # the 366-gene lipid-structure panel of
 # data/RNA/enzyme_panel/enzyme_panel_expanded_list.csv, drawn from Gene Ontology
 # (release 2026.1.Mm) and, since 28 December 2026, the panel the manuscript
-# reports: Figures 3A, S7A and S7B and Table S15 are all the expanded panel.
+# reports: Figures 2E, S7A and S7B and Table S15 are all the expanded panel.
 # `original`, still the function default so that the published 97-enzyme values
 # can be reproduced on demand, is the 97-gene list the November 2026 analysis
 # used; the expanded list marks which of its genes were among those 97 so that
@@ -47,7 +47,7 @@ EP_GROUPS_EXPANDED <- c(EP_GROUPS, "Head group and backbone", "Storage and mobil
 ep_groups_of <- function(panel_id) if (identical(panel_id, "expanded")) EP_GROUPS_EXPANDED else EP_GROUPS
 EP_CELL_TYPES <- c("Hepatocytes", "Endothelial cells", "Stellate cells", "Immune cells", "Cholangiocytes")
 # The enzymes named on the face of Figure S7A. Every one of them is sex-biased, because the two
-# scatters name only genes they draw as sex-biased. Figure 3A names FEWER than these - just the four
+# scatters name only genes they draw as sex-biased. Figure 2E names FEWER than these - just the four
 # genes the knockdown round follows (B_NAMED in sphingolipid_chain_length_panels.R) - because at 97
 # sex-biased markers a complete set of names cannot be placed clear of the markers, and James asked
 # on 28 December 2026 for "maybe even just the four genes of interest", each with a leader line.
@@ -577,7 +577,7 @@ run_enzyme_panel <- function(args = commandArgs(TRUE)) {
     file.path(staging, "input_provenance.csv"), row.names = FALSE)
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staging, "session_info.txt"))
   if (file.exists(output) || !file.rename(staging, output)) stop("Could not publish to fresh directory: ", output)
-  message("Wrote the enzyme panels (Figures 3A, S7A and S7B) and the Table S15 enzyme panel to ", output)
+  message("Wrote the enzyme panels (Figures 2E, S7A and S7B) and the Table S15 enzyme panel to ", output)
 }
 
 if (sys.nframe() == 0L) run_enzyme_panel()

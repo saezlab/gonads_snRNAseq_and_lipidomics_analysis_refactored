@@ -42,9 +42,9 @@ rna_direction <- groups(rna, hep$group, hep$sample)
 s7b <- msp_expression("xx_testes_vs_ovaries_hepatocyte_genes", io, paths)$data$points
 stopifnot(all(abs(s7b$plot_effect - rna_direction[s7b$ID]) < 1e-10), all(s7b$plot_effect == s7b$logFC))
 
-# Figures 2B-D are linked where the artwork was, so their pages keep its size in points. The PC1 axis of 2B and
-# 2C stops at the drawn range and both axes of 2D at the drawn caps; in_display_range marks what those cuts hide.
-fig2 <- lapply(c("2B", "2C", "2D"), msp_expression, io = io, paths = paths)
+# old Figures 2B-D are linked where the artwork was, so their pages keep its size in points. The PC1 axis of old 2B and
+# old 2C stops at the drawn range and both axes of old 2D at the drawn caps; in_display_range marks what those cuts hide.
+fig2 <- lapply(c("old_2B", "old_2C", "old_2D"), msp_expression, io = io, paths = paths)
 pages <- vapply(fig2, function(panel) floor(c(panel$width, panel$height) / 25.4 * 72), numeric(2L))
 stopifnot(identical(pages, cbind(c(156, 337), c(156, 337), c(197, 178))))
 two_b <- fig2[[1L]]$data$PC1
@@ -55,8 +55,8 @@ stopifnot(identical(two_b$in_display_range, abs(two_b$PC1) <= 134.5), sum(!two_b
   all(two_d$plot_x == pmax(-25, pmin(25, two_d$RNA))), all(two_d$plot_y == pmax(-10, pmin(10, two_d$reference))),
   all(two_d$in_display_range == (abs(two_d$RNA) <= 25)))
 
-two_f <- msp_expression("2F", io, paths)$data$points
-four_d <- msp_expression("5D", io, paths)$data$points
+two_f <- msp_expression("2B", io, paths)$data$points
+four_d <- msp_expression("4D", io, paths)$data$points
 stopifnot(nrow(two_f) == 81L, nrow(four_d) == 81L, setequal(two_f$gene, four_d$gene),
   all(four_d$sex_logfc == -two_f$logfoldchanges[match(four_d$gene, two_f$gene)]))
 
@@ -76,10 +76,10 @@ stopifnot(all(clear[upper.tri(clear)]), identical(floor(c(s12a_panel$width, s12a
   all(abs(ellipses$width - outline - 2 * 2 * .103 * 72) < 1e-8), all(abs(ellipses$height - outline - 2 * 2 * .057 * 72) < 1e-8),
   identical(!is.na(s12a$nodes$border), s12a$nodes$type == "TF"))
 
-# Figures 4A-C are linked at 100% where the artwork was, so their pages keep its size in points. Figure 4B
+# Figures 3A-C are linked at 100% where the artwork was, so their pages keep its size in points. Figure 3B
 # carries the network of S9A with its title and the two connecting arrows, as that artwork draws it; the figure
 # went back to that after a day on the network-only version, so the page is 199 pt wide.
-fig3 <- lapply(c("4A", "4B", "4C"), msp_networks, io = io, paths = paths)
+fig3 <- lapply(c("3A", "3B", "3C"), msp_networks, io = io, paths = paths)
 pages <- vapply(fig3, function(panel) floor(c(panel$width, panel$height) / 25.4 * 72), numeric(2L))
 stopifnot(identical(pages, cbind(c(249, 192), c(199, 55), c(289, 148))))
 network <- fig3[[2L]]$data
@@ -87,37 +87,37 @@ clear <- apart(network$nodes$x, network$nodes$width) | apart(network$nodes$y, ne
 stopifnot(setequal(network$nodes$node, s12a$nodes$node), nrow(network$edges) == 231L, all(clear[upper.tri(clear)]),
   sum(network$nodes$position == "artwork") == 91L, nrow(fig3[[3L]]$data$edges) == 25L)
 
-for (label in c("4F", "S9C", "4G", "4G_male", "6F")) {
+for (label in c("3F", "S9C", "3G", "3G_male", "5F")) {
   panel <- msp_networks(label, io, paths)
   validation <- panel$data
-  n <- switch(label, `4F` = 210L, `S9C` = 210L, `4G` = 755L, `4G_male` = 755L, `6F` = 325L)
-  # Figure 4F is the Cyp2c38 knockdown scatter and Figure 4G the in vivo pair, female then male. The
-  # Cyp2d9 scatter is Figure S9C, and the C22:0 ceramide chain panel is Figure 4J, not drawn here.
-  if (label %in% c("4F", "S9C")) stopifnot(all(validation$points$gene == c(`4F` = "Cyp2c38", `S9C` = "Cyp2d9")[[label]]))
+  n <- switch(label, `3F` = 210L, `S9C` = 210L, `3G` = 755L, `3G_male` = 755L, `5F` = 325L)
+  # Figure 3F is the Cyp2c38 knockdown scatter and Figure 3G the in vivo pair, female then male. The
+  # Cyp2d9 scatter is Figure S9C, and the C22:0 ceramide chain panel is Figure 3J, not drawn here.
+  if (label %in% c("3F", "S9C")) stopifnot(all(validation$points$gene == c(`3F` = "Cyp2c38", `S9C` = "Cyp2d9")[[label]]))
   stopifnot(nrow(validation$points) == n, !anyDuplicated(validation$points$lipid))
-  if (label == "6F") stopifnot(validation$ULM$n_KD_background == 554L, all(validation$points$n_animals == 22L))
-  # The three Figure 4 scatters are drawn at 156 x 218 pt and placed at
-  # 100%, so their 7 and 8 pt are printed points. 6F is drawn at 200 x 199 pt, the height of the rows of Figure 6. S9C keeps the
+  if (label == "5F") stopifnot(validation$ULM$n_KD_background == 554L, all(validation$points$n_animals == 22L))
+  # The three Figure 3 scatters are drawn at 156 x 218 pt and placed at
+  # 100%, so their 7 and 8 pt are printed points. 5F is drawn at 200 x 199 pt, the height of the rows of Figure 5. S9C keeps the
   # 167 x 189 pt page it had on 18 December: supplementary figures never go through Illustrator.
   stopifnot(identical(floor(c(panel$width, panel$height) / 25.4 * 72),
-    switch(label, `6F` = c(200, 199), `S9C` = c(167, 189), c(156, 218))))
+    switch(label, `5F` = c(200, 199), `S9C` = c(167, 189), c(156, 218))))
 }
-zone <- msp_zonation("5B", io, paths)$data$counts
+zone <- msp_zonation("4B", io, paths)$data$counts
 stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP == zone$dual_bias,
-  sum(msp_zonation("6B", io, paths)$data$points$n_genes) == 173L,
-  nrow(msp_zonation("6C", io, paths)$data$species) == 1048L,
-  nrow(msp_zonation("6D", io, paths)$data$pairs) == 24L,
+  sum(msp_zonation("5B", io, paths)$data$points$n_genes) == 173L,
+  nrow(msp_zonation("5C", io, paths)$data$species) == 1048L,
+  nrow(msp_zonation("5D", io, paths)$data$pairs) == 24L,
   msp_zonation("S17B", io, paths)$data$selected$threshold == 4.4)
 
-# Panels are PDF only; Figure 5E lost its SVG on 21 December 2026.
+# Panels are PDF only; Figure 4E lost its SVG on 21 December 2026.
 local({
   folder <- tempfile("panel_formats_")
   dir.create(folder)
   on.exit(unlink(folder, recursive = TRUE), add = TRUE)
   plot <- ggplot2::ggplot(data.frame(x = 1:2, y = 1:2, label = c("one\nlabel", "single"))) +
     ggplot2::geom_text(ggplot2::aes(x, y, label = label)) + ggplot2::theme_void()
-  for (name in c("Figure6D", "Figure6F")) manuscript_panel_graphics(plot, file.path(folder, name), 40, 40)
-  stopifnot(setequal(list.files(folder), c("Figure6D.pdf", "Figure6F.pdf")))
+  for (name in c("Figure5D", "Figure5F")) manuscript_panel_graphics(plot, file.path(folder, name), 40, 40)
+  stopifnot(setequal(list.files(folder), c("Figure5D.pdf", "Figure5F.pdf")))
 })
 
 args <- commandArgs(TRUE)

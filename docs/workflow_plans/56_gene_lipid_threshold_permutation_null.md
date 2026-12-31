@@ -32,7 +32,7 @@ from the repository root.
   gene in the one context that selected it. Two statistics are counted at a
   threshold *t*: the number of gene–lipid pairs with |r| ≥ *t*, summed over the
   four contexts, and the number of distinct lipid species with at least one
-  such pair in any context — the Figure 6C membership statistic.
+  such pair in any context — the Figure 5C membership statistic.
 - **Null.** The mouse labels of the lipid matrix are permuted against the RNA
   matrix independently within each context. Gene–gene and lipid–lipid
   correlation structure, the sample size and every marginal distribution are
@@ -51,7 +51,7 @@ Published run: 10,000 permutations, seed 20261230, 131 s
 `gene_lipid_threshold_permutation_draws.csv`).
 
 Observed at |r| ≥ 0.65: 1,176 pairs and 520 of 1,069 lipid species (48.6%),
-reproducing the manuscript's Figure 6B–C numbers exactly.
+reproducing the manuscript's Figure 5B–C numbers exactly.
 
 | Threshold | Statistic | Observed | Null mean | Null 95% interval | p | Empirical FDR |
 | --- | --- | --- | --- | --- | --- | --- |

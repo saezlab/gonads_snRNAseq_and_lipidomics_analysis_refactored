@@ -8,7 +8,7 @@
 # The 97-gene panel in enzyme_panel_97_list.csv is the panel the first submission reported.
 # The expanded panel written here was defined in December 2026, from a rule chosen in the
 # knowledge of the results, in order to cover lipid-structure genes the 97 leave
-# out - Sgms1, one of the five knockdown arms of Figure 3, among them. Every row carries
+# out - Sgms1, one of the five knockdown arms of Figure 2, among them. Every row carries
 # `in_original_97`, so any
 # statistic can be read for the original panel, for the genes added here, or for the union.
 #

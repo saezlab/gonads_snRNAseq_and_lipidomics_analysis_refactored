@@ -1,14 +1,14 @@
-"""Figure 5I: Experiment 4 cores, one per sex (female core 05, male core 02), on one slide and one scale.
+"""Figure 4I: Experiment 4 cores, one per sex (female core 05, male core 02), on one slide and one scale.
 
 A 3 (image) down x 2 (sex) across grid: RNA FISH of Cyp2e1 and Cyp2f2, SM 40:1;O2 and PI 36:2. The sorted-hepatocyte abundance of the
-same two lipids is Figure 5J, drawn beside it by scripts/reports/cohort_panels_sorted.R.
+same two lipids is Figure 4J, drawn beside it by scripts/reports/cohort_panels_sorted.R.
 
 EACH CORE IS CROPPED TO A RECTANGLE INSCRIBED IN IT, 181 x 193 MALDI pixels (2.715 x 2.895 mm) about the core's
 own centroid, asserted at run time to lie wholly inside that core's mask. One common crop is used for every tile
 so that the sexes keep one spatial scale. The tile has the crop's own shape, so the pixels stay square.
 
 The top row is the same-section RNA FISH: Cyp2e1 (pericentral) in the dark and Cyp2f2 (periportal)
-in the light zone colour of each sex (Figure 5 colours), added on black. The rows below are RMS-normalised lipid
+in the light zone colour of each sex (Figure 4 colours), added on black. The rows below are RMS-normalised lipid
 images in an inverted grey scale (black = high). The lipids are SM 40:1;O2 and PI 36:2.
 
 All six cores are on one slide and were imaged in one MALDI run and one FISH scan, so every scale is shared between
@@ -24,7 +24,7 @@ constant applied to BOTH sexes' channels in fish_tile() below, and the end point
 pixels of both cores together, so the female and the male tile are brightened by exactly the same transform. That
 symmetry is the panel's point: brightening one sex alone would manufacture a sex difference out of the display.
 Nothing quantitative is read off these images, so this is a display change and not a data change, and the gamma,
-the per-channel brightness and the crop are written into source_data/Figure5I_display.csv with the limits so the
+the per-channel brightness and the crop are written into source_data/Figure4I_display.csv with the limits so the
 record is what is drawn.
 
 The cores were chosen as those closest to their sex's mean per-mouse log2 PC / PP over the four lipids (female 05;
@@ -42,13 +42,13 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from sex_symbol import draw_sex_symbol  # noqa: E402
 
 NPZ, OUT = sys.argv[1:3]
-COLOURS = {"Female": ("#bf2e2e", "#ff6969"), "Male": ("#205cbc", "#7ba7ff")}   # pericentral, periportal (Figure 5)
+COLOURS = {"Female": ("#bf2e2e", "#ff6969"), "Male": ("#205cbc", "#7ba7ff")}   # pericentral, periportal (Figure 4)
 MZ = {"CerP 40:1;O2": "700.56", "SM 40:1;O2": "771.64", "PI 36:2": "861.55", "PI 40:6": "909.55"}
-# Only the two lipids whose sex-by-zone pattern the sorted hepatocytes reproduce (Figure 5J). James, 29 December 2026:
+# Only the two lipids whose sex-by-zone pattern the sorted hepatocytes reproduce (Figure 4J). James, 29 December 2026:
 # "here show only lipids with corroborating spatial sorting data as the highest confidence hits".
-PANELS = {"Figure5I": ["SM 40:1;O2", "PI 36:2"]}
+PANELS = {"Figure4I": ["SM 40:1;O2", "PI 36:2"]}
 # One row per image, one column per sex. The page is in points and is placed at 100%, so printed type is drawn type.
-#   down:   TILES_TOP_PT + 3 x TILE_H_PT + 2 x GAP_PT = 251.48, the x axis of Figures 5J and 5K; the key stands under it.
+#   down:   TILES_TOP_PT + 3 x TILE_H_PT + 2 x GAP_PT = 251.48, the x axis of Figures 4J and 4K; the key stands under it.
 #   across: LEFT_PT + 2 x TILE_W_PT + COLUMN_GAP_PT = PAGE_W.
 LEFT_PT = 15.0                       # the row-label column, left of the tiles
 CROP_W_PX, CROP_H_PX = 181, 193      # the crop, in MALDI pixels, across and down; both odd
@@ -156,10 +156,10 @@ for panel, lipids in PANELS.items():
     rows = ["FISH"] + lipids
     fig = plt.figure(figsize=(PAGE_W / 72, PAGE_H / 72))
     axes = [[tile_axes(fig, j, i) for j in range(len(cores))] for i in range(len(rows))]
-    for j, sex in enumerate(sexes):                      # under each column, level with the symbols of Figure 5J
+    for j, sex in enumerate(sexes):                      # under each column, level with the symbols of Figure 4J
         draw_sex_symbol(fig, sex.lower(), LEFT_PT + j * (TILE_W_PT + COLUMN_GAP_PT) + TILE_W_PT / 2,
                         PAGE_H - SYMBOL_MIDDLE_PT, SEX_COLOURS[sex])
-    # The m/z values are in the legend and in source_data/Figure5I_display.csv.
+    # The m/z values are in the legend and in source_data/Figure4I_display.csv.
     # The row of the RNA FISH names its two genes in the greys of the pericentral and periportal zones.
     labels = []
     for i, row in enumerate(rows):
@@ -205,6 +205,6 @@ for panel, lipids in PANELS.items():
     fig.savefig(os.path.join(OUT, "panels", f"{panel}.pdf"), transparent=True)   # never hides the panel letter
     plt.close(fig)
     print("wrote", panel)
-with open(os.path.join(OUT, "source_data", "Figure5I_display.csv"), "w", newline="") as f:
+with open(os.path.join(OUT, "source_data", "Figure4I_display.csv"), "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(log[0]), lineterminator="\n")
     w.writeheader(); w.writerows(log)

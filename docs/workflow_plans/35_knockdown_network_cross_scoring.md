@@ -44,7 +44,7 @@ difference 6.0 × 10⁻¹⁴; 3,845 global scores, 9.8 × 10⁻¹⁵.
 **Two ULM variants exist in the repository and must not be mixed.** Restricting
 the fit to the matched lipids instead of the whole matrix gives a different
 number — for the Mtmr11 set under the Cyp2d9 knockdown, −8.31 rather than
-−7.66. The matched-lipid variant is what Figures 4F and S9C report (Cyp2c38 −4.27,
+−7.66. The matched-lipid variant is what Figures 3F and S9C report (Cyp2c38 −4.27,
 Cyp2d9 −0.366); the whole-matrix variant is what the saved validation score
 tables carry (−4.00, −0.46). Both are correct for what they are.
 
@@ -106,7 +106,7 @@ independence of the arms; that is the separate shared-response control.
 
 Taken from the paper's own validation
 claim that a knockdown reverses its gene's in vivo lipid associations
-(Figure S9C Cyp2d9 −0.37, Figure 4F Cyp2c38 −4.27, Figure 6F Mtmr11 −6.79 are
+(Figure S9C Cyp2d9 −0.37, Figure 3F Cyp2c38 −4.27, Figure 5F Mtmr11 −6.79 are
 all stated as negative):
 
 > A gene–lipid link counts as gene-specific if its own-gene double-centred
@@ -196,7 +196,7 @@ REPORT.md, not from the sections above. What moved:
 
 The stated decision rule is unchanged and was not re-fixed; only the data under it
 moved. Two of its five verdicts swapped, which REPORT.md records in so many words. The
-rule's own preamble cites "Figure 4F Cyp2d9 −0.37 … all stated as negative" as the paper's
+rule's own preamble cites "Figure 3F Cyp2d9 −0.37 … all stated as negative" as the paper's
 validation claim; on the current panel that score is positive in both ULM conventions, so
 the preamble describes a claim the data no longer support. That is a manuscript question,
 not a plan question, and is left open here.

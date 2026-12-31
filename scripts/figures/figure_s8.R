@@ -59,7 +59,7 @@
 # would silently redefine the gene set this whole analysis rests on.
 #
 # Readout. Deliberately the same idiom as the human conservation analysis in
-# the paper (Figure 2I-K): direction agreement over a gene SET with a binomial
+# the paper (old Figure 2I-K): direction agreement over a gene SET with a binomial
 # test, plus Spearman rho, rather than per-gene significance. With 3 mice per
 # sex, per-gene power at P14 is poor and a count of "significant" genes would be
 # a statement about power. Direction agreement over thousands of genes is not.
@@ -218,7 +218,7 @@ write.csv(summ, file.path(out_dir, "agreement_summary.csv"), row.names = FALSE)
 markers <- c("Cux2", "Bcl6", "Stat5a", "Stat5b",      # GH-responsive TFs (S7F)
              "Cyp2b9", "Cyp2c38", "Cyp2d9", "Mtmr11", # validated / tested
              "Elovl3", "Scd1", "Cers6",               # chain-length enzymes (S10A)
-             "Slco1a1", "Mup20", "C8a", "Nipal1")     # Xenium sex markers (Fig 2G)
+             "Slco1a1", "Mup20", "C8a", "Nipal1")     # Xenium sex markers (Fig 2C)
 mk <- cmp[match(markers, cmp$gene), ]
 mk$gene <- markers
 print(mk[, c("gene", "fcg_t", "fcg_fdr", "gdx_t", "gonad_dependent", "p14_t", "p14_fdr", "agrees")],

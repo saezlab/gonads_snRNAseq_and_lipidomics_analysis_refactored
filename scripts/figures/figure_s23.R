@@ -32,7 +32,7 @@
 # (scripts/core/engines/05_zonation_analysis_legacy.R, fcg05 results;
 # threshold_sensitivity_total.csv behind lipid_zonation_threshold_sensitivity_total.pdf,
 # optimal_threshold_metrics.csv). The current optimum is 4.4 (the published
-# panel showed 5.4 from an earlier run); 4.4 is the threshold used in Fig. 5A-B.
+# panel showed 5.4 from an earlier run); 4.4 is the threshold used in Fig. 4A-B.
 
 ## ---- locate this script's own directory ------------------------------------
 ## Replaces a dead absolute path outside the repository (2026-12-08).

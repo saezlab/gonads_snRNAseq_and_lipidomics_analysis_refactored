@@ -121,9 +121,9 @@ match_mouse_lipidomes <- function(fcg, bars, surma) {
   }
   table <- dplyr::bind_rows(
     match_effects(soares$species, soares$fcg_species, "Soares 2017", "species",
-      "log2FC Testes/Ovaries of % of class (limma)", "log2(%M / %F) of % of class, Fig. 5B-F (digitised)"),
+      "log2FC Testes/Ovaries of % of class (limma)", "log2(%M / %F) of % of class, Fig. 4B-F (digitised)"),
     match_effects(soares$classes, soares$fcg_classes, "Soares 2017", "class",
-      "log2FC Testes/Ovaries of class total (limma)", "-log2(1 + F/M fold change), Fig. 5A (digitised)"),
+      "log2FC Testes/Ovaries of class total (limma)", "-log2(1 + F/M fold change), Fig. 4A (digitised)"),
     match_effects(surma$species, fcg$fit, "Surma 2021", "species",
       "log2FC Testes/Ovaries of species total (limma)", "log2 M/F of mol%, lm(~ sex + diet + genetics), Suppl. Data 1"),
     match_effects(surma$classes, fcg_classes, "Surma 2021", "class",

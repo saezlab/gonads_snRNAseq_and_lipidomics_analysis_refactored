@@ -2,7 +2,7 @@
 
 ## Authoritative execution contract (25 November 2026)
 
-The December Figure 5B, 6A–D, S14C, S14F and S17B layouts read the saved
+The December Figure 4B, 5A–D, S14C, S14F and S17B layouts read the saved
 expanded-marker contrasts, selected programmes, memberships and threshold
 tables. See the [saved-panel replay](saved_manuscript_panels.md).
 
@@ -17,7 +17,7 @@ registry root and the legacy archive are protected from writes.
 
 The FCG mode adapts the immutable engine in `scripts/core/engines/` through
 `scripts/core/zonation_update_fcg.R`. It fits the model, builds the networks, and
-generates the current Figure 6D and class panels in the same run. The resulting
+generates the current Figure 5D and class panels in the same run. The resulting
 checkpoint and networks feed zonal Workflow 07. Workflow 17 can run both entries
 together with the diet workflows.
 
@@ -45,7 +45,7 @@ lipid DE/enrichment products are being rebuilt. Paired RNA zones remain within
 mouse; the lipid vector is one whole-liver measurement per mouse.
 
 [Workflow 19's FCG mode](19_manuscript_cohort_panels.md#fcg-nuclei-and-executed-marker-sets)
-links the scored-nucleus handoff and marker QC to 4A, S13B, S13A, S14A
+links the scored-nucleus handoff and marker QC to 3A, S13B, S13A, S14A
 and Table S22. Aggregating the supplied nucleus counts reproduced the
 released FCG count transport for all 86 mouse-by-zone profiles. Workflow 19's
 human mode uses the Workflow 05 paired-zone contrast
@@ -89,7 +89,7 @@ The adapter replaces its `results/zonation/` prefix in memory.
 - `fcg05/networks/cormat_{testes_portal,testes_central,Ovaries_portal,ova_central}_{SIF,ATT}.csv`,
   the same four `_full_{SIF,ATT}.csv` pairs and `compressed_cormat_*_{SIF,ATT}.csv`.
 - Engine PCA, volcano, scatter, candidate, class and threshold PDFs under `fcg05/`.
-- Figure 6D and the explicit gene-context class panel under `fcg05/panels/`,
+- Figure 5D and the explicit gene-context class panel under `fcg05/panels/`,
   their plotted data under `fcg05/panel_source_data/`, and
   `fcg_panel_manifest.csv` at the run root.
 - `runtime/05_zonation_analysis_versioned.R` records the exact executed adaptation.
@@ -180,15 +180,15 @@ retaining CoQ8, CoQ9 and Uridine-5-diphosphoacetylglucosamine in the full
 1,254-feature universe.
 
 Panel paths and source tables are listed in `fcg_panel_manifest.csv`; numerical
-keys are in `fcg_metric_ledger.csv`. The adapter supplies Figure 5B, Figure
-5A/B-counts/C/D and the S17B threshold panel, with Figure 6F from the validation
+keys are in `fcg_metric_ledger.csv`. The adapter supplies Figure 4B, Figure
+4A/B-counts/C/D and the S17B threshold panel, with Figure 5F from the validation
 branch. It does not regenerate nucleus composition or marker-QC panels.
-The historical Figure 6C butterfly groups by lipid differential-abundance sex
+The historical Figure 5C butterfly groups by lipid differential-abundance sex
 direction and pooled PP/PC gene association. That calculation is retained and
 explicitly documented; an additional class-fraction heatmap uses the actual
 four gene-sex/zone contexts and has a separate source table/manifest entry.
 
-The Figure 5B manuscript claim is reproduced from the WF05 sex-FDR set:
+The Figure 4B manuscript claim is reproduced from the WF05 sex-FDR set:
 historical 2,783/4,276 (1,441 PC; 1,342 PP), revised 2,901/4,449
 (1,539 PC; 1,362 PP). A separate audit holds the unchanged WF02 whole-hepatocyte
 sex-FDR set fixed at 4,103 genes. Display colouring in the faithful WF05
@@ -206,7 +206,7 @@ audit refresh against saved models and archived references. It can rewrite
 presentation/audit outputs and must not be confused with read-only validation.
 Runtime adaptations, source/fit hashes, execution logs and warnings are retained.
 
-## Figure 6H: Cers6 by gonadal sex inside each zone
+## Figure 5H: Cers6 by gonadal sex inside each zone
 
 `scripts/reports/enzyme_zone_by_sex.R` reads the scaled expression this workflow's FCG model was
 fitted to (`data/RNA/zonation/current/fcg/`, one pericentral and one periportal profile for each of
@@ -227,14 +227,14 @@ Rscript scripts/reports/enzyme_zone_by_sex.R --validate-only
 Rscript scripts/reports/enzyme_zone_by_sex.R --output=results/runs/NEW_DIR
 ```
 
-## Figure 5K: four lipid enzymes beside the lipids of Figure 5J
+## Figure 4K: four lipid enzymes beside the lipids of Figure 4J
 
 `scripts/reports/figure_5k_lipid_enzymes.R` reads the counts of the FCG zonation pseudobulks
 (`data/RNA/pseudobulk_csv/current_fcg_zonation/`, 43 mice, 21 with ovaries and 22 with testes) and
-draws four genes on the y axes of Figure 5J. *Elovl3* and *Cers6*, beside SM 40:1;O2, are drawn as
+draws four genes on the y axes of Figure 4J. *Elovl3* and *Cers6*, beside SM 40:1;O2, are drawn as
 log2 pericentral expression in SD about the mean of all mice; *Mtmr11* and *Fads2*, beside PI 36:2,
 as the per-mouse log2(PC / PP). Expression is counts per million plus one. The tests are those of
-Figure 5J, two-sided equal-variance t tests on log2 values, BH-adjusted over the 11,510 genes with a
+Figure 4J, two-sided equal-variance t tests on log2 values, BH-adjusted over the 11,510 genes with a
 mean of at least 2 counts per million.
 
 Pericentrally, *Elovl3* is higher with testes (+5.21 log2, FDR 1.3 × 10−12) and *Cers6* lower (−1.58,
@@ -247,19 +247,19 @@ Rscript scripts/reports/figure_5k_lipid_enzymes.R --validate-only
 Rscript scripts/reports/figure_5k_lipid_enzymes.R --output=results/runs/NEW_DIR
 ```
 
-## Figure 6G: the chain-length enzyme panel, in zonation
+## Figure 5G: the chain-length enzyme panel, in zonation
 
-`scripts/reports/enzyme_panel_zonation.R` draws the first panel of Figure 6's bottom row, which puts
-Figure 3's question on this workflow's axes: every hepatocyte-expressed enzyme of the lipid-structure
+`scripts/reports/enzyme_panel_zonation.R` draws the first panel of Figure 5's bottom row, which puts
+Figure 2's question on this workflow's axes: every hepatocyte-expressed enzyme of the lipid-structure
 panel (Table S15, Workflow 26; 324 enzymes) is placed at its periportal minus pericentral t inside
 ovary-bearing mice (`portalova_vs_centralova`) against the same inside testis-bearing mice
 (`portaltestes_vs_centraltestes`), both read from `fcg05/t_table_zonation.csv`. An enzyme is coloured,
-in the four sex-and-zone classes of Figure 6A-B, when |t| > 4.4 in exactly one gonadal sex and the
-sex x zone interaction |t| > 4.4. Figure 6A also asks for |t| < 1 in the other sex, which is not
+in the four sex-and-zone classes of Figure 5A-B, when |t| > 4.4 in exactly one gonadal sex and the
+sex x zone interaction |t| > 4.4. Figure 5A also asks for |t| < 1 in the other sex, which is not
 applied here. Every point is one size and the grey ones are drawn first. The five coloured enzymes with
 the largest interaction |t| are named, with one enzyme of each class and *Cers6*. Nothing is refitted.
 
-The tables are read at run time, and the page size is read from the `Fig6G` row of
+The tables are read at run time, and the page size is read from the `Fig5G` row of
 `results/figure_panels/main_figure_layout.csv`.
 
 108 of the 324 enzymes reach |t| > 4.4 in at least one gonadal sex, and the two sexes agree (Pearson
@@ -267,7 +267,7 @@ r = 0.84 over all 324). Eleven are coloured: *Abca3* and *Pnpla3* (female peripo
 *Apoa2*, *Apoc1*, *Elovl3*, *Hexb*, *Pnpla2* and *Psap* (male pericentral); and *Serinc5* (male
 periportal). *Elovl3* and *Serinc5* are also among the 173 genes this workflow selects. *Cers6* is
 periportal in both gonadal sexes (t = +6.32 with ovaries, +9.87 with testes) and its interaction t of
-2.38 is below the threshold, so the chain-length result of Figure 3 is a gonadal result and not a
+2.38 is below the threshold, so the chain-length result of Figure 2 is a gonadal result and not a
 zonal one.
 
 ```sh

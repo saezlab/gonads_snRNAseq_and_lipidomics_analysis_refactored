@@ -12,7 +12,7 @@ writes <out_prefix>.pdf       full panel: heading row, black rectangle with a
        <out_prefix>_plot.pdf  dot plot only
        <out_prefix>_points.csv, <out_prefix>_summary.csv, <out_prefix>_fields.csv
 
-Same layout as the original 4B (segmented tissue on black above, one dot per
+Same layout as the original 3B (segmented tissue on black above, one dot per
 section below), now with female sham, male sham and male GDX. Every section is
 shown (ordered by animal number) as a 3 mm circular field, so the PC/PP pattern
 is visible; whole sections are in gdx_fish_segmentation_overview.jpg. The field

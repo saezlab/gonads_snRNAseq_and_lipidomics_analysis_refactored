@@ -422,7 +422,7 @@ print(zone_summary[c("cohort", "measure", "set", "n_set", "pct_same", "chance_lo
 
 # Lipid zonation. FCG has no zonal lipidome, so the comparison is between the two assays that do:
 # sorted fractions (5 M 5 F) against MALDI-MS imaging of liver cores (3 M 3 F), over the ions of
-# Figures 5G and S15F. The per-mouse sorted values are re-read, found by their saved zonation.
+# Figures 4G and S15F. The per-mouse sorted values are re-read, found by their saved zonation.
 ions <- utils::read.csv(section_path("zonation", "sorted_fractions/source_data/FigureS15F_sorted_maldi_ions.csv"))
 imaging <- utils::read.csv(section_path("zonation", "maldi_msi/tables/TableS26_expt4_ion_statistics.csv"))
 imaging <- imaging[match(ions$maldi_id, imaging$id), ]

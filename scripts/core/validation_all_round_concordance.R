@@ -1,13 +1,13 @@
 # Matched-lipid concordance for every siRNA round, for Table S19 and Figure S10B.
 #
 # Added 20 December 2026. Before this, Table S19 carried a matched-lipid ULM only
-# for the three 23 April targets that sit in the global (Figure 4) network: every
+# for the three 23 April targets that sit in the global (Figure 3) network: every
 # round-1 arm had an empty ulm_score and the label "not validated", and the two
-# 23 April targets drawn from the zonal (Figure 6) network were labelled "not in
+# 23 April targets drawn from the zonal (Figure 5) network were labelled "not in
 # network" even though they are in one. The reviewer letter quotes round-1 and
 # zonal round-2 scores, so the table has to carry them.
 #
-# The rule is the one Workflow 38 fixed and the one Figures 4F and 6F plot: a
+# The rule is the one Workflow 38 fixed and the one Figures 3F and 5F plot: a
 # gene is scored against the network its round was drawn from, over the lipids
 # that network assigns to it, using fig3fg_matched_ulm(). The 19 March and
 # 25 March candidates were picked from the global and zonal networks
@@ -106,18 +106,18 @@ allround_design_network <- function(gene, which, global_sif, zonal_sifs, gene_co
     s <- zonal_sifs[[ctx]]
     s <- s[s$source == gene & grepl("[(]", s$target), ]
     if (!nrow(s)) return(list(net = NULL, label = NA_character_))
-    return(list(net = s, label = paste0("zonal, ", ctx, " (Figure 6)")))
+    return(list(net = s, label = paste0("zonal, ", ctx, " (Figure 5)")))
   }
   s <- global_sif[global_sif$source == gene & grepl("[(]", global_sif$target), ]
   if (!nrow(s)) return(list(net = NULL, label = NA_character_))
-  list(net = s, label = "global (Figure 4)")
+  list(net = s, label = "global (Figure 3)")
 }
 
 #' Matched-lipid ULM for every scorable arm of every lipidomics round.
 #'
 #' @param t_tables named list, round -> lipid t-table (ID plus lowercase arms).
-#' @param global_sif the global (Figure 4) network, source/target/mor.
-#' @param zonal_sifs named list, context -> zonal (Figure 6) network.
+#' @param global_sif the global (Figure 3) network, source/target/mor.
+#' @param zonal_sifs named list, context -> zonal (Figure 5) network.
 #' @param gene_context named character vector, gene -> zonal context (Table S13).
 #' @param genes data.frame(round, gene), the arms to score.
 #' @return the same two columns plus network, n_matched_lipids, ulm_score, ulm_p

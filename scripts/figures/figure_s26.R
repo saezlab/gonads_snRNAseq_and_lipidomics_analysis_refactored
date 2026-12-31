@@ -186,7 +186,7 @@ if (!file.exists(s26a_path)) {
 
   fcgl_supp_save(p_s26a, "FigS26A_cf453_umap_cell_type.pdf", SUPP$half, 68)
 
-  ## The same embedding also appears in Figure 6A, at thumbnail size with
+  ## The same embedding also appears in Figure 5A, at thumbnail size with
   ## hepatocytes black and every other cell type one grey. It is drawn there by
   ## scripts/reports/cf453_study_design_panel.R (sdp_umap_raster), from these two
   ## same files, so the main and supplementary views cannot drift apart.

@@ -1,5 +1,5 @@
 "rule","statement","observed","passed"
-"R1","Every Figure 5H statistic takes one value per ion x mouse x zone, and the reproduction from core_zone_means.csv matches the published log2FC to < 1e-4","max |difference| from published log2FC = 4.66e-15; 0 of 497 categories changed",TRUE
+"R1","Every Figure 4H statistic takes one value per ion x mouse x zone, and the reproduction from core_zone_means.csv matches the published log2FC to < 1e-4","max |difference| from published log2FC = 4.66e-15; 0 of 497 categories changed",TRUE
 "R2a","At least 80 % of unflagged ions keep their published category in at least half of the bootstrap replicates","0.978",TRUE
 "R2b","Among ions in one of the four zoned-and-sex-biased quadrants, at least 80 % keep the sign of the combined zonation effect in at least 95 % of replicates","0.996 (235 quadrant ions)",TRUE
 "R3","Removing any one mouse changes none of the four category counts by more than 25 % of its published value","0.409",FALSE
