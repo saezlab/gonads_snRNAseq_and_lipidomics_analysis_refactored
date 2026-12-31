@@ -86,7 +86,8 @@ source("scripts/reports/saved_panels_networks.R")     # msp_artboard_panel, msp_
 source("scripts/reports/study_design_icons.R")        # sdi_liver, sdi_icon, sdi_fade, sdp_instrument
 suppressPackageStartupMessages(source("scripts/core/data_loading.R"))   # load_metadata
 
-FCG_TEXT_PT <- 8                # every label of the artwork, measured against the Arial metrics
+FCG_AXIS_TITLE_PT <- 8          # "Gonadal sex" and "Chromosomal sex"
+FCG_TEXT_PT <- 7                # every label of the artwork, measured against the Arial metrics
 FCG_TITLE_PT <- 9               # "Four Core Genotypes", bold, Figure 1A only
 # The artwork's superscript. msp_type_rules() clamps a text layer's size into MSP_TEXT_PT = c(7, 9)
 # unless the size is mapped rather than set, which is the escape it documents ("mapped sizes are left
@@ -112,12 +113,12 @@ FCG_ROW_TOP <- c(0, FCG_PITCH[["y"]])
 FCG_TITLE <- c(left = 1.089, baseline = -33.463)
 FCG_GONADAL <- c(left = 24.273, baseline = -18.518)                     # "Gonadal sex", italic
 FCG_GONADAL_RULE <- c(left = 12.375, right = 82.692, y = -15.207)
-FCG_COLUMN_HEAD <- c(baseline = -3.787, left_1 = 9.968, left_2 = 57.066,
-  super_1 = 27.308, super_2 = 74.406)
+FCG_COLUMN_HEAD <- c(baseline = -3.787, left_1 = 11.052, left_2 = 58.150,
+  super_1 = 26.225, super_2 = 73.323)
 FCG_CHROMOSOMAL_RULE <- c(x = -12.562, top = 6.769, bottom = 77.086)
 FCG_CHROMOSOMAL <- c(baseline = -15.840, start = 73.882)                # rotated 90 degrees, italic
 FCG_ROW_HEAD <- c(baseline = -2.577, super_baseline = -5.241,
-  start_1 = 27.210, start_2 = 73.258, super_2 = 62.587)
+  start_1 = 26.543, start_2 = 72.591, super_2 = 63.254)
 FCG_CELL_BASELINE <- c(11.427, 53.579)
 # One offset for all four livers: the mean of the four the artwork gives, which disagree by up to
 # 0.66 pt. Ink width 30.0 pt, measured off the bitmaps at 600 dpi in both files.
@@ -129,7 +130,7 @@ FCG_ARM <- c(centre = 137.242,            # the assay column, centred on x
   junction_y = 41.804)                    # where the stem leaves the grid
 FCG_ASSAY <- data.frame(
   arm = c("lipidomics", "sci_rna_seq"),
-  first_baseline = c(-23.316, 35.724), second_baseline = c(-13.716, NA),
+  first_baseline = c(-22.116, 35.724), second_baseline = c(-13.716, NA),
   icon_centre = c(6.365, 62.371), icon_width = c(36.48, 40.08), stringsAsFactors = FALSE)
 FCG_THUMBNAIL_HEIGHT <- 39.96             # the thumbnail's box; the discs are fitted into it
 
@@ -295,7 +296,14 @@ fcg_panel <- function(spec, design, rasters, centres) {
   top <- spec$origin[2L]
   at_x <- function(v) left + v
   at_y <- function(v) top + v
-  faded <- spec$black != "lipidomics"
+  page_at <- spec$page[1:2]; figure_at <- fig1_layout_at("Fig1A")   # the arms stand on the page grid of Figure 1
+  on_figure_1 <- spec$figure == "Figure1"
+  if (!on_figure_1) {   # old Figure 2A is in no figure and keeps the type and the lines it was last printed with
+    FCG_TEXT_PT <- 8
+    FCG_COLUMN_HEAD <- c(baseline = -3.787, left_1 = 9.968, left_2 = 57.066, super_1 = 27.308, super_2 = 74.406)
+    FCG_ROW_HEAD[c("start_1", "start_2", "super_2")] <- c(27.210, 73.258, 62.587)
+    FCG_ASSAY$first_baseline[1L] <- -23.316
+  }
 
   columns <- c("Ovaries", "Testes")
   rows <- c("XX", "XY")
@@ -324,7 +332,7 @@ fcg_panel <- function(spec, design, rasters, centres) {
     fcg_text(at_x(FCG_COLUMN_HEAD[["left_2"]]), at_y(FCG_COLUMN_HEAD[["baseline"]]), "Chr3", FCG_TEXT_PT),
     fcg_text(at_x(FCG_COLUMN_HEAD[["super_2"]]), at_y(FCG_COLUMN_HEAD[["baseline"]] - FCG_SUPER_RISE),
       sry[[columns[2L]]], FCG_SUPER_PT, face = "italic"),
-    fcg_text(at_x(FCG_GONADAL[["left"]]), at_y(FCG_GONADAL[["baseline"]]), "Gonadal sex", FCG_TEXT_PT,
+    fcg_text(at_x(FCG_GONADAL[["left"]]), at_y(FCG_GONADAL[["baseline"]]), "Gonadal sex", FCG_AXIS_TITLE_PT,
       face = "italic"),
     msp_line_pt(at_x(FCG_GONADAL_RULE[["left"]]), at_y(FCG_GONADAL_RULE[["y"]]),
       at_x(FCG_GONADAL_RULE[["right"]]), at_y(FCG_GONADAL_RULE[["y"]]), FCG_AXIS_PT),
@@ -333,7 +341,7 @@ fcg_panel <- function(spec, design, rasters, centres) {
     fcg_text(at_x(FCG_ROW_HEAD[["super_baseline"]]), at_y(FCG_ROW_HEAD[["super_2"]]), "Sry-",
       FCG_SUPER_PT, face = "italic", angle = 90),
     fcg_text(at_x(FCG_CHROMOSOMAL[["baseline"]]), at_y(FCG_CHROMOSOMAL[["start"]]), "Chromosomal sex",
-      FCG_TEXT_PT, face = "italic", angle = 90),
+      FCG_AXIS_TITLE_PT, face = "italic", angle = 90),
     msp_line_pt(at_x(FCG_CHROMOSOMAL_RULE[["x"]]), at_y(FCG_CHROMOSOMAL_RULE[["top"]]),
       at_x(FCG_CHROMOSOMAL_RULE[["x"]]), at_y(FCG_CHROMOSOMAL_RULE[["bottom"]]), FCG_AXIS_PT))
   if (spec$title) heads <- c(heads,
@@ -343,15 +351,18 @@ fcg_panel <- function(spec, design, rasters, centres) {
   # The two arms. One is black and one the artwork's grey; which is which is the panel's subject.
   colour_of <- function(arm) if (arm == spec$black) "black" else SDI_GREY
   arm_y <- stats::setNames(c(FCG_ARM[["top_y"]], FCG_ARM[["bottom_y"]]), FCG_ASSAY$arm)
+  snap_x <- function(v) if (!on_figure_1) at_x(v) else unname(fig1_snap(at_x(v) - page_at[1L] + figure_at[1L]) - figure_at[1L] + page_at[1L])
+  snap_y <- function(v) if (!on_figure_1) at_y(v) else unname(fig1_snap(at_y(v) - page_at[2L] + figure_at[2L]) - figure_at[2L] + page_at[2L])
+  overlap <- if (on_figure_1) .2 else 0   # closes the corners of the arms
   arms <- c(
-    list(msp_line_pt(at_x(FCG_ARM[["stem_left"]]), at_y(FCG_ARM[["junction_y"]]),
-      at_x(FCG_ARM[["stem_right"]]), at_y(FCG_ARM[["junction_y"]]), spec$shaft,
+    list(msp_line_pt(at_x(FCG_ARM[["stem_left"]]), snap_y(FCG_ARM[["junction_y"]]),
+      snap_x(FCG_ARM[["stem_right"]]) + overlap, snap_y(FCG_ARM[["junction_y"]]), spec$shaft,
       colour = colour_of(spec$black))),
     unlist(lapply(FCG_ASSAY$arm, function(arm) list(
-      msp_line_pt(at_x(FCG_ARM[["stem_right"]]), at_y(FCG_ARM[["junction_y"]]),
-        at_x(FCG_ARM[["stem_right"]]), at_y(arm_y[[arm]]), spec$shaft, colour = colour_of(arm)),
-      msp_arrow_pt(at_x(FCG_ARM[["stem_right"]]), at_y(arm_y[[arm]]), at_x(FCG_ARM[["tip"]]),
-        at_y(arm_y[[arm]]), spec$shaft, FCG_HEAD_PT, colour = colour_of(arm)))), recursive = FALSE))
+      msp_line_pt(snap_x(FCG_ARM[["stem_right"]]), snap_y(FCG_ARM[["junction_y"]]),
+        snap_x(FCG_ARM[["stem_right"]]), snap_y(arm_y[[arm]]), spec$shaft, colour = colour_of(arm)),
+      msp_arrow_pt(snap_x(FCG_ARM[["stem_right"]]) - overlap, snap_y(arm_y[[arm]]), at_x(FCG_ARM[["tip"]]),
+        snap_y(arm_y[[arm]]), spec$shaft, FCG_HEAD_PT, colour = colour_of(arm)))), recursive = FALSE))
 
   # The two assay icons and their labels.
   lipid_row <- FCG_ASSAY[FCG_ASSAY$arm == "lipidomics", ]

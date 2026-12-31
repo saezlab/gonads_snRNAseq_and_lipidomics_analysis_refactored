@@ -274,7 +274,8 @@ sclp_panels <- function(output, supp_output, figure1_output) {
   save_panel <- function(plot, reference, width_pt, height_pt) {
     directory <- if (startsWith(reference, "FigureS")) supp_output else
       if (startsWith(reference, "Figure1")) figure1_output else output
-    manuscript_panel_graphics(plot, file.path(directory, reference), width_pt * PT, height_pt * PT)
+    manuscript_panel_graphics(plot, file.path(directory, reference), if (reference == "Figure1K") msp_page_mm(width_pt) else width_pt * PT,
+      if (reference == "Figure1K") msp_page_mm(height_pt) else height_pt * PT)
     saved[[reference]] <<- c(w = width_pt, h = height_pt)
     message(sprintf("%s  %.0f x %.0f pt", reference, width_pt, height_pt))
   }
@@ -296,20 +297,21 @@ sclp_panels <- function(output, supp_output, figure1_output) {
   ## Values, breaks, jitter seed and colours are the producer's; only the type, the minus signs and
   ## the one-line x title are set here.
   A_X_TITLE <- "N-acyl chain length (carbons)"
-  ## Figure 1K: both species, at Figure 1's type (9 pt axis titles, 7 pt ticks, 7.5 pt headings, as
-  ## 1J beside it) and at 1J's page height, so the two x axes stand level.
-  ## 161 pt wide since 30 December 2026 (166 before), for the white space between 1J and 1K.
-  K_W <- 161; K_H <- 208
-  pK <- A$plot +
-    ggplot2::scale_y_continuous(n.breaks = 3, labels = msp_minus) +
+  ## Figure 1K: both species, at Figure 1's type (8 pt axis titles, 7 pt ticks, 9 pt bold headings, as
+  ## 1J beside it); its x axis stands level with 1J's. 138 pt wide since 31 December 2026 (161 before), so the
+  ## x title is wider than the plots and ends at their right edge.
+  K_W <- 138; K_H <- 208
+  pK <- A$plot + fig1k_symmetric(A$plot$data) +
+    ggplot2::scale_y_continuous(breaks = fig1k_breaks, labels = function(b) msp_minus(sprintf("%.1f", b))) +
     ggplot2::labs(x = A_X_TITLE) +
     ggplot2::theme(axis.text = ggplot2::element_text(size = 7),
-      axis.title.x = ggplot2::element_text(size = 9),
+      axis.title.x = ggplot2::element_text(size = 8, hjust = 1, margin = ggplot2::margin(t = FIG1_TITLE_DROP_K, unit = "bigpts")), axis.title.y = ggplot2::element_text(size = 8),
       plot.margin = ggplot2::margin(2, 2, 2, 1, "mm"))
   stopifnot("Figure 1K has lost one of the 70 matched compositions in a species" =
       identical(as.integer(table(pK$data$contrast)), c(70L, 70L)),
-    "Figure 1K's x title is wider than the panels it sits under" =
-      msp_width_pt(A_X_TITLE, 9) < plotting_width_pt(pK, K_W, K_H))
+    "Figure 1K's x title is more than 20 pt wider than its plots" =
+      msp_width_pt(A_X_TITLE, 8) < plotting_width_pt(pK, K_W, K_H) + 20)
+  pK <- fig1_pin(pK, "1K", c(K_W, K_H))
   save_panel(pK, "Figure1K", K_W, K_H)
 
   ## =====================================================================

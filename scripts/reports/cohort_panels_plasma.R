@@ -14,7 +14,7 @@ plasma_column_heading <- function(label, facet, size) {
   lines <- strsplit(label, "\n", fixed = TRUE)[[1L]]
   bold <- sub("^\\*\\*(.+)\\*\\*.*$", "\\1", lines[1L]); rest <- sub("^\\*\\*.+\\*\\*", "", lines[1L])
   rest <- trimws(rest)
-  y <- grid::unit(1, "npc") + grid::unit(4 + 1.25 * size, "bigpts")
+  y <- grid::unit(1, "npc") + grid::unit(4 + 1.25 * 7 + 4.5 + FIG1J_DOWN, "bigpts")
   word <- function(text, x, face) grid::textGrob(text, x, y, hjust = 0, vjust = 0,
     gp = grid::gpar(fontsize = size, fontfamily = manuscript_panel_font, fontface = face))
   # Widths are taken from the drawn words, bold as bold; .278 em is Arial's space.
@@ -24,7 +24,7 @@ plasma_column_heading <- function(label, facet, size) {
   space <- grid::unit(if (nzchar(rest)) .278 * size else 0, "bigpts")
   left <- grid::unit(.5, "npc") - .5 * (bold_width + space + rest_width)
   layer <- ggplot2::annotation_custom(grid::grobTree(word(bold, left, "bold"), word(rest, left + bold_width + space, "plain"),
-    msp_sex_text(lines[2L], grid::unit(.5, "npc"), grid::unit(1, "npc") + grid::unit(4, "bigpts"), size)))
+    if (length(lines) > 1L) msp_sex_text(lines[2L], grid::unit(.5, "npc"), grid::unit(1, "npc") + grid::unit(4, "bigpts"), 7)))
   layer$data <- facet
   layer
 }
@@ -102,7 +102,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE, p
     species <- species[grepl("^[A-Za-z0-9-]+ [0-9]+:1;O2$", species$lipid), ]   # one total double bond
     stopifnot(nrow(species) == 38L)
   } else {
-    contrasts <- c(mouse = "Mouse liver\n\u2642 / \u2640", sex = "Human plasma\n\u2642 / \u2640")
+    contrasts <- c(mouse = "Mouse liver", sex = "Human plasma")
   }
   # 20 December 2026: one point per matched species. A bar averaged 1-3 species and 4 of
   # the 11 bins held a single species, which the bar form hid. The bin means and the grey bands over
@@ -125,32 +125,27 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE, p
     ggplot2::geom_hline(yintercept = 0, linewidth = if (supplementary) .25 else msp_pt_to_linewidth(MSP_AXIS_PT)) +
     ggplot2::geom_point(ggplot2::aes(colour = ifelse(log2FC > 0, "positive", "negative")), size = point_size, stroke = 0,
       alpha = .9, position = ggplot2::position_jitter(width = .14, height = 0, seed = 1)) +
-    # In Figure 1K the strips only keep the room of the two-line headings, which are drawn below with the
-    # paper's sex symbols.
+    # In Figure 1K the strips only keep the room of the headings, which are drawn below (fig1_heading()).
     ggplot2::facet_wrap(~contrast, ncol = 1, scales = "free_y", labeller = ggplot2::as_labeller(
       if (supplementary) contrasts else stats::setNames(rep(" \n ", length(contrasts)), names(contrasts)))) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(14, 28, 2)) +  # every second bin, now that each point is a species
     ggplot2::scale_y_continuous(n.breaks = 3) +
-    # The same axis is titled the same way in Figures 2I and S7D (20 December 2026). In the default
-    # the same words are wrapped onto two lines: at the 9 pt title size they run 41 mm on one line,
-    # wider than the plotting area, so a single line would reach the page edge.
+    # The same axis is titled the same way in Figures 2I and S7D (20 December 2026). Figure 1K
+    # replaces the default's two-line x title by one line.
     ggplot2::labs(x = if (supplementary) "N-acyl chain length (carbons)" else "N-acyl chain length\n(carbons)",
-      y = if (supplementary) "log2 ratio" else msp_axis_title("Sphingolipid", "log2 ratio"),
+      y = if (supplementary) "log2 ratio" else msp_axis_title("Sphingolipid", "log2FC"),
       title = if (supplementary) "Sphingolipid chain length") +
-    # The font size matches the other panels. Base size 9 puts the
-    # axis titles at the 9 pt the rest of Figure 1 uses and the tick labels at 7.2 pt, inside the
-    # 21 December type rule's 7-9 pt band, so nothing is lifted by the clamp at save time any more.
-    # The supplementary form is untouched: every change here is gated on !supplementary.
+    # Figure 1K sets its own type, 8 pt axis titles and 7 pt ticks, in sphingolipid_chain_length_panels.R.
     msp_theme(if (supplementary) 7 else 9) +
     ggplot2::theme(strip.background = ggplot2::element_blank(),
-      strip.text = ggplot2::element_text(size = if (supplementary) 7 else 7.5, colour = "black", lineheight = .95),
+      strip.text = ggplot2::element_text(size = 7, colour = "black", lineheight = .95),
       plot.title = ggplot2::element_text(size = 8, hjust = .5), panel.spacing = grid::unit(2, "mm"))
   if (!supplementary) {
     species$human_meno_log2 <- NULL
     plot <- plot + ggplot2::coord_cartesian(clip = "off") + lapply(names(contrasts), function(k)
-      msp_sex_heading(contrasts[[k]], data.frame(contrast = factor(k, levels = names(contrasts))),
-        grid::unit(.5, "npc"), grid::unit(1, "npc") + grid::unit(5.2, "bigpts"), 7.5))
+      fig1_heading(contrasts[[k]], data.frame(contrast = factor(k, levels = names(contrasts))))) +
+      fig1_corner_sexes(names(contrasts))
   }
   # 1K was narrowed so that it and 1J could both be made bigger (68 -> 43 mm), then widened again
   # once the row had room: 146 pt, see 1J for how the row is shared.
@@ -209,10 +204,10 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # are ratios; writing "before / after" would invert what the points mean.
   #
   # HORIZONTAL AGAIN, 30 December 2026 (James: "1J: go back to horizontal, two line titles, with Mouse (first
-  # column), Human (second one), Menopause (third one) bolded"). The third column is the women of the human
+  # column), Human (second one), Menopause (third one) bolded"); all words bold since 31 December 2026 (James). The third column is the women of the human
   # study, which the legend says. ** marks the bold word, as in msp_axis_title().
-  contrasts <- c(fcg_log2FC = "**Mouse** liver\n\u2642 / \u2640", human_sex_log2 = "**Human** plasma\n\u2642 / \u2640",
-    human_meno_log2 = "**Menopause**\nafter / before")
+  contrasts <- c(fcg_log2FC = "**Mouse liver**", human_sex_log2 = "**Human plasma**",
+    human_meno_log2 = "**Menopause**")
   # Rows run from the most female-biased class in mouse liver (top) to the most male-biased (bottom). A
   # discrete y axis fills from the bottom, hence decreasing = TRUE.
   #
@@ -381,6 +376,7 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # In the menopause column a positive value means higher AFTER menopause,
   # which is still a female state and must not carry the male colour. Those points are dark red;
   # the pre-menopausal side keeps the female red, so the column reads as one sex throughout.
+  long$class <- factor(long$class, levels = rev(levels(long$class)))
   long$direction[long$contrast == "human_meno_log2" & long$direction == "positive"] <- "post_menopause"
   # The class means are not drawn. They stay in the panel's source data,
   # and Figure S2D still draws them as bars with the per-class counts and direction-agreement percentages.
@@ -392,17 +388,17 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # that has to be explained. A tint reaches half-way into the gap beside it; the first column's also
   # runs left under the class names, so a tinted row reads continuously from its label.
   tint <- function(colour) grDevices::colorRampPalette(c("white", colour))(100L)[16L]
-  cell <- function(class, facet, direction, left) ggplot2::layer(
+  cell <- function(class, facet, direction) ggplot2::layer(
     data = data.frame(contrast = factor(names(contrasts)[facet], levels = names(contrasts))),
     stat = ggplot2::StatIdentity, position = ggplot2::PositionIdentity, geom = ggplot2::GeomCustomAnn,
     inherit.aes = FALSE, params = list(xmin = -Inf, xmax = Inf,
       ymin = match(class, levels(long$class)) - .5, ymax = match(class, levels(long$class)) + .5,
-      grob = grid::rectGrob(x = grid::unit(-left, "mm"), width = grid::unit(1, "npc") + grid::unit(left + .7, "mm"),
+      grob = grid::rectGrob(x = grid::unit(if (direction < 0) 0 else .5, "npc"), width = grid::unit(.5, "npc"),
         just = "left", gp = grid::gpar(fill = tint(
           palette[[if (direction < 0) "negative" else if (facet == 3L) "post_menopause" else "positive"]]),
           col = NA))))
   bands <- unlist(lapply(rownames(moved), function(k) lapply(which(moved[k, ] != 0), function(j)
-    cell(k, j, moved[k, j], if (j == 1L) 13.6 else .7))), recursive = FALSE)
+    cell(k, j, moved[k, j]))), recursive = FALSE)
   # Every row label is regular weight: no class is set in bold (James, 27 December 2026).
   row_label <- function(x) sprintf("%s (%d)", x, n_species[x])
 
@@ -411,21 +407,17 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # placement scale is used to reach a width.
   #
   # Figure 1's bottom row holds 1I, 1J and the two-species chain-length panel 1K, and runs from the
-  # letter column of 1A to 1C to the right edge of the frames of 1E to 1H. 281 pt since 30 December 2026
-  # (James: "increase white space between three panels on bottom row by making J and K slightly narrower",
-  # from 300), which leaves equal white space on either side of 1J. The three facets share the width in their existing ratio;
-  # the y axis labels, the row tints and the margins are set in absolute millimetres.
-  slot <- c(width = 281, height = 208)        # main_figure_layout.csv, row Fig1J
+  # letter column of 1A to 1C to the right edge of the frames of 1E to 1H. 327 pt since 31 December 2026,
+  # taken from 1I and 1K, with equal white space on either side of 1J. The three facets are equally wide.
+  slot <- c(width = 327, height = 214)        # main_figure_layout.csv, row Fig1J
   page <- round(slot)
   stopifnot("Figure 1J's page is more than half a point from its slot in Figure 1" =
     all(abs(page - slot) < .5), page == floor(page))
 
   # Column geometry. The three facets share what is left of the page after the plot margins, the row
-  # labels and the two 1.4 mm gaps, in the ratio panel.widths gives them below; on the 281 pt page
-  # they print 67.1, 67.1 and 92.7 pt wide, measured on the rendered panel. The tick spacing is
-  # chosen against those widths, so the ratio is asserted here rather than assumed.
-  column_ratio <- c(23.5, 23.5, 32.5)
-  column_pt <- c(67.1, 67.1, 92.7)
+  # labels and the two 17 pt gaps, and print 82.07 pt wide each, measured on the rendered panel.
+  column_ratio <- c(1, 1, 1)
+  column_pt <- rep(82.07, 3L)
   stopifnot("Figure 1J's measured column widths no longer follow the ratio its facets are given" =
     max(abs(column_pt / sum(column_pt) - column_ratio / sum(column_ratio))) < .002,
     "Figure 1J's columns no longer fit its page" = sum(column_pt) < page[["width"]])
@@ -464,10 +456,20 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # A continuous axis is expanded by 5% of the data range at each end and breaks outside that are
   # dropped, so the ticks are chosen on the expanded range, which is the range drawn.
   axis_limits <- lapply(names(contrasts), function(k) {
-    r <- range(species[[k]])
+    r <- c(-1, 1) * max(abs(species[[k]]))
     r + c(-1, 1) * .05 * diff(r)
   })
+  axis_end <- c(3, .6, .3)
+  axis_limits <- lapply(axis_end, function(end) c(-end, end))
+  stopifnot("A point of Figure 1J reaches past its axis" = all(mapply(function(k, end, w) (end - max(abs(species[[k]]))) / (2 * end) * w,
+    names(contrasts), axis_end, column_pt) > 1.68))
+  symmetric <- do.call(rbind, lapply(seq_along(contrasts), function(i) data.frame(class = levels(long$class)[1L],
+    value = axis_limits[[i]], contrast = factor(names(contrasts)[i], levels = names(contrasts)))))
   ticks <- Map(column_ticks, axis_limits, column_pt)
+  ticks <- lapply(axis_end, function(end) list(breaks = end * c(-1, -.5, 0, .5, 1),
+    labels = c(msp_minus(-end), "", "0", "", format(end))))
+  stopifnot("Figure 1J's ticks are not the same on both sides of zero" = all(vapply(ticks, function(t)
+    isTRUE(all.equal(t$breaks, -rev(t$breaks))) && identical(nzchar(t$labels), rev(nzchar(t$labels))), TRUE)))
   # A column is recognised by the span of its own axis. The three spans differ by more than half
   # again, so no column can be served another's ticks however ggplot orders the panels.
   spans <- sort(vapply(axis_limits, diff, numeric(1L)))
@@ -504,22 +506,25 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     ggplot2::facet_grid(~contrast, scales = "free_x", labeller = ggplot2::as_labeller(
       stats::setNames(rep(" \n ", 3L), names(contrasts)))) +
     lapply(names(contrasts), function(k) plasma_column_heading(contrasts[[k]],
-      data.frame(contrast = factor(k, levels = names(contrasts))), 7.5)) +
+      data.frame(contrast = factor(k, levels = names(contrasts))), 9)) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
-    ggplot2::scale_x_continuous(breaks = column_breaks, labels = column_labels) +
+    ggplot2::geom_blank(data = symmetric) +
+    ggplot2::scale_x_continuous(breaks = column_breaks, labels = column_labels, expand = c(0, 0)) +
     ggplot2::scale_y_discrete(labels = row_label) + ggplot2::coord_cartesian(clip = "off") +
     # The font size matches the other panels. Base size 9 puts the
     # x axis title at the 9 pt Figures 1B-1D use; tick labels and strips are set at 7 and 7.5 pt here
     # rather than left to the save-time clamp.
     # The defining word of the axis is bold, as the first-submission axis titles set theirs.
-    ggplot2::labs(x = msp_axis_title("Species", "log2 ratio"), y = NULL) + msp_theme(9) +
+    ggplot2::labs(x = msp_axis_title("Lipid", "log2FC"), y = NULL) + fig1_top_ends(names(contrasts), palette) + msp_theme(8) +
     # The menopause column is the widest so that its title stands clear of the middle one while
     # staying centred over its own axis.
     ggplot2::theme(axis.text = ggplot2::element_text(size = 7), axis.text.y = ggtext::element_markdown(size = 7),
       strip.background = ggplot2::element_blank(), strip.clip = "off",
-      strip.text = ggplot2::element_text(size = 7.5, lineheight = 1.1),
-      panel.widths = grid::unit(column_ratio, "null"), panel.spacing.x = grid::unit(1.4, "mm"),
+      axis.title.x = ggplot2::element_text(margin = ggplot2::margin(t = FIG1_TITLE_DROP_J, unit = "bigpts")),
+      strip.text = ggplot2::element_text(size = 7, lineheight = 1.1),
+      panel.widths = grid::unit(column_ratio, "null"), panel.spacing.x = grid::unit(17, "bigpts"),
       plot.margin = ggplot2::margin(2, 2, 2, 1, "mm"))
+  plot <- fig1_pin(plot, "1J", page)
   msp_panel(plot, list(species = species, class_means = means, class_tests = class_tests),
     msp_page_mm(page[["width"]]), msp_page_mm(page[["height"]]))
 }
@@ -612,6 +617,8 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
   # and the C22 result it supports also sits in supplementary Figure S5. Figure S2D draws both scatters
   # through plasma_scatter_data()/plasma_scatter_plot(), and the bar form of the class panel with its
   # agreement text.
+  stopifnot("The mouse effects of Figure 1J are not Testes minus Ovaries" =
+    fig1_mouse_is_male_minus_female(paths[["lipids"]], paths[["overview"]], paths[["fcg-reference"]]))
   if ("1J" %in% panels) result$panels[["1J"]] <- plasma_class_species_panel(matched, palette, paths[["class-order"]])
   if ("S2D" %in% panels) {
     sex <- plasma_scatter_data(matched, "sex", supplementary = TRUE)

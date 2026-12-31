@@ -29,7 +29,7 @@
 #        smaller. Ceramides take two rows, N-acyl and sphingoid base: the sex effect is in the
 #        N-acyl chain, and the summed model of the other classes would hide it.
 #
-#   S2C  The exceptions of Figures 1E and 1H - SM with 39-41 carbons and TG with 48-54 - as one number
+#   S2C  The exceptions of Figures 1E and 1H - TG with 48-54 carbons and SM with 39-41 - as one number
 #        per mouse in six cohorts. A slope (S2B) cannot show a bounded pocket of species.
 #
 # Figure S2E replaces the panel that workflow 19 built as `plasma_ether_lipids` and that no figure

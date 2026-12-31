@@ -4,7 +4,7 @@
 #   Fig. 1 - Lipidomic PCA by gonadal sex (1B)
 #   Fig. 1 - FCG vs gonadectomy lipid gonadal sex bias (1C)
 #   Fig. 1 - Lipid class gonadal sex bias strip plot (1D)
-#   Fig. 1 - Carbon number vs double bonds logFC tiles for SM, BMP, PG, TG (1E-1H)
+#   Fig. 1 - Carbon number vs double bonds logFC tiles for TG, PG, BMP, SM (1E-1H)
 #   Fig. 1 - Human plasma lipidome comparison (1J-L)
 #
 # Panels 1A and 1I are schematics (not generated here); 1I is the cartoon of how
@@ -486,7 +486,7 @@ ggsave(
 )
 
 
-### Fig. 1 - Carbon number vs double bonds logFC tiles for SM, BMP, PG, TG (1E-1H) ###
+### Fig. 1 - Carbon number vs double bonds logFC tiles for TG, PG, BMP, SM (1E-1H) ###
 #
 # One tile per lipid at (total carbons, total double bonds), filled by the FCG
 # gonadal log2 fold change (limma, Testes vs Ovaries, 43 mice): blue = higher
@@ -498,7 +498,7 @@ ggsave(
 # last one in the table is drawn on top, as in his bubbles_DBC plots.
 # (His bubbles_DBC PDFs use the older data/metabolomics/for_bubbles tables,
 # whose LogFC is a different, ovary-positive fold change; not used here.)
-# Writes Fig1E (SM, with the colour legend), Fig1F (BMP), Fig1G (PG), Fig1H (TG).
+# Writes Fig1H (SM, with the colour legend), Fig1G (BMP), Fig1F (PG), Fig1E (TG).
 
 library(dplyr)
 library(ggplot2)
@@ -517,7 +517,7 @@ stopifnot(
 )
 
 panels_1eh <- data.frame(
-  panel = c("E", "F", "G", "H"),
+  panel = c("H", "G", "F", "E"),
   class = c("SM", "BMP", "PG", "TG"),
   n = c(35, 22, 48, 164) # all lipids of the class in the FCG table
 )

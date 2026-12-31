@@ -199,7 +199,7 @@
       "sections": [
         "01"
       ],
-      "title": "SM abundance by total chain length and double bonds",
+      "title": "TG abundance by total chain length and double bonds",
       "state": "output",
       "workflows": [
         "03",
@@ -219,7 +219,7 @@
       "sections": [
         "01"
       ],
-      "title": "BMP abundance by total chain length and double bonds",
+      "title": "PG abundance by total chain length and double bonds",
       "state": "output",
       "workflows": [
         "03",
@@ -239,7 +239,7 @@
       "sections": [
         "01"
       ],
-      "title": "PG abundance by total chain length and double bonds",
+      "title": "BMP abundance by total chain length and double bonds",
       "state": "output",
       "workflows": [
         "03",
@@ -259,7 +259,7 @@
       "sections": [
         "01"
       ],
-      "title": "TG abundance by total chain length and double bonds",
+      "title": "SM abundance by total chain length and double bonds",
       "state": "output",
       "workflows": [
         "03",
@@ -880,7 +880,7 @@
       "sections": [
         "01"
       ],
-      "title": "The SM and TG exceptions of Figures 1E and 1H in six cohorts",
+      "title": "The TG and SM exceptions of Figures 1E and 1H in six cohorts",
       "state": "output",
       "producer": "19",
       "workflows": [
@@ -5216,16 +5216,16 @@
       "15": "6fca8a5c9beb9bab529615bf8475c4db411c447ac140f17b59436f8a01ec13bd",
       "16": "284814cc21d090817c40425f760335981f6619b0c5a419b30dc3e7d714b98a4c",
       "17": "51fce90c864debb854137f3e0d997af338b58750272cd7a231f1e65a7f698556",
-      "18": "57adbadd596a22f02cbd08fb85fde832d5ebeab7d834b58b94cf50f65f842e5c",
-      "19": "33260b507e3030ad51945eb88c29704815541b25ef9b85788dbff5baac2159e3",
+      "18": "f99e14435d484c9f91da890cedfa9a12d64fee833b228b51b1522ffe907cab7a",
+      "19": "4e66485887e50ade6b18a78d13d58c11fb826d774d21834737531b9f2ed6a3c8",
       "23": "5703ff773d60a722005bf9d97a789ea0f9a1aef684f2ddc33dddc33f3084048f",
       "24": "81129b05bf561a453da4b7e712c46374229cd99b8cc60455f63e3e5bdd8fdac0",
       "25": "3232628295c3ee76d5d3d802e4ad6c7859c21879c3ae78c14e37d407e26ab708",
-      "26": "6c0540a3c67752769d54f0f39c3f7b6a3bdee1a3393a82129d074ce9a40a28a2",
+      "26": "ea796c670aaedfe4e97254af68ab7d28a8d46f4c42986f39e7beee025b940a6c",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "0cb828c17862176b4824609c09af1a3a78aaf99a1f4105254419a3725586bf0b",
       "29": "9c514f0c0c9628e659554e5a95215b60839b1fdf8b0428d6cb34865b2139e99f",
-      "30": "241d574d7193ea4dd80be7128693b39eecf09b2a0704eeb64af330565c08d993",
+      "30": "8a9103736984a53677617eb1d967c77b97b136051d961e4ccf9d782b6fd3fadf",
       "31": "14350126a3d59c006f5e9c2ee289839215dbef9b447943224b84c5017f4aab3a",
       "32": "17cd37d76b059b0fcfb07f48b4ddd69838a6b938885a1e3ac12f2c731c698db8",
       "33": "024bd0ff820bc119e916b637cfcdc028e981e003bc6ebc1ffa3356fad7c5d607",
@@ -5256,22 +5256,22 @@
       "56": "b09d0fa38b3f0edfdfd9fd0670a52504c1fc0d8e6e20957827e083d42a889366",
       "6A_layouts": "5b8968c5efd017e990f3bf0a70cae4ba67f97f86feac2ba28a30a4fbac4fb699",
       "6BE_manuscript": "a418774f8c9f731cd8d996ecf1792d2a29c5085251ff98d842fe299ae1dd0752",
-      "6BE_revised": "e4760dd22329a0729b4162dbe51186da688804cc2bf5288d2c83afdacde529d0",
+      "6BE_revised": "083ea38d458bbabaa93c588b39908a60a6711592d83ebb43035964f97df1b3a4",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "b3897d37ba79a548c0202d549ecbe3e4d8a350d0a6098fe15c3b2b60804364b7",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "8adf6a23475d3357a46f5c7146cf014f7471ccdcc8e18a7a9aef1848345871c9",
+      "MOON_MANUSCRIPT": "a7f0658c849c598caac45c263c45a4a524055c15d1e08e44c5e2317d7f7595f6",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "8549c694bc70b5975f9bef1c0c72aaa3f5c7bf1e2279e1c9f90a7567dc8bd364",
-      "enzyme_knockdown_arm_grid": "b547263093274a73807b8485348089ecf53a0d3859d86eebf166c4ab443e9add",
+      "enzyme_knockdown_arm_grid": "32cff4914605632f80f412c78ea5d55bf3bd39b8516d76e740f65dbbf469165b",
       "enzyme_knockdown_class_survey": "7cea74d1f7a0d7646163ff5cc25d9f69d1296ee968029812b7fa4fc844e1c55a",
       "enzyme_knockdown_design_schematic": "452d20239dbe8b1f95d17f80791a40d7054f716faec456883fd741ef6cc70b3e",
-      "enzyme_panel_zonation": "f8dbc199d98ac5a681024afb0fb73a0dafcec0884bcd8387c656e07400207a26",
-      "mouse_proteome_panels": "38595d703511a3e9a7c5a896f12ec7d7319778f2ff7635139b05166e2ee0a5dd",
-      "saved_manuscript_panels": "5f239e3b5bc34a4d5192688336c055c3a0ec0e53803819204ee0b5a1220ec3a8",
-      "spatial_sorting_design_schematic": "caac6b20c6da6b9967bed8a3f3c94f866147c27cfc1d2cd868d38a10a449356c",
-      "sphingolipid_chain_length_panels": "20fdc13f782eb9a1207c39d2d3d87845118a3f6afaf6628dc05d8940f7e02b0d"
+      "enzyme_panel_zonation": "9ba24640b3dbd7830d6bd74a0da7acadb524362b9a9578fb948d910eab18e32d",
+      "mouse_proteome_panels": "bc5795a8561976fa94ec5374cee47edcb1b17198721106471a84adb0de3d9d75",
+      "saved_manuscript_panels": "137de707f9b1637387ee5412f5db756be03686274573c35e14b8295f81e87fd3",
+      "spatial_sorting_design_schematic": "afb3db9848fdbb5cf21d34fd404e7c9be2eb3d01fce69ecb604a932931f655a0",
+      "sphingolipid_chain_length_panels": "c2ace2a3aaf96ee731e0d31c97efd32c6eb509e686cd1d5d7f65f2833e19877b"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -5281,18 +5281,18 @@
       "data/RNA/zonation/current/james_scripts_20261104": "1ce803358a30ad5b40280481a4051c64d23462f39667fd5ab5eb8179eba341e0",
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
       "scripts/config": "da66825fbf653a31be9078ec6aa8c568130fd2aca1cfa014a61feeb5d064c310",
-      "scripts/core": "53b0399f19747731dac0a8541ab71d5f77de9193e178e87bf49d08e80d82c225",
+      "scripts/core": "d56c1c7cee294a356290d39be1503cee58d5074cbb6850715ba2851d990d4de2",
       "scripts/core/maldi_msi": "00802107d408ea38e975e2c3f55d629c300347dbe72319489e95b6f4f1789d05",
       "scripts/core/maldi_msi/notebooks": "d19f66ee7819b1294a856e98741706c19d5c8a59217f1e009181f21c491d58da",
       "scripts/core/sorted_hepatocytes": "bb84462a3c9319843a061cc7e3da826d1da69d7ec2ed6afc443fb83d2cfee9e8",
       "scripts/core/xenium": "ae8a87956ec7767cd53c4c95c902341d4522f1fd0492d3423f4b0f5e2344c871",
-      "scripts/figures": "007b193bf2d7680498e29f1dd2872175698dc7e28ac0213de0b2c807e0e6dbf4",
+      "scripts/figures": "7c602a73092ddc8a8bca7e4d678059d5e7a8fba7812c6cb27301f508176c42d3",
       "scripts/figures/assemble": "9b80c26838cce7554ee11d5e6e49f557a185115af473d16b5816884be97cf237",
-      "scripts/maintenance": "10b5e393a1cfaa4c7a5bb7ec57391207ef9534a8794d0fcaf62c4b7af5e4b3b8",
+      "scripts/maintenance": "7dbcd94434644675ef6dcdd078ddf1ca18bd7f7e852b99088401600f1289e804",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "877da8923ec9b0ee8bfd911881889817afe678560df2489b4dc5d93faa94825c",
+      "scripts/reports": "4e243dd9b348ac2e9a1206980a6a61013de67fbf342922f85e5cc32f599a98bd",
       "scripts/runners": "dbc242ac2370edc17198f919dec763467c0fbeb1d54ee11e1a43780af0a8d9c5",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",

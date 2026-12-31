@@ -54,7 +54,7 @@ FIG1I_MARGIN_PT <- 2            # clear paper around the drawing, as in every ot
 # Where the drawing sits on the FCGL_Fig1.ai artboard: left, top, width and height in points, width
 # and height whole because cairo cuts a page down to whole points. The left and top put the centre
 # line back on x = 69.49 and the first box back on y = 591.86 once the 2 pt margin is added.
-FIG1I_PAGE <- c(14.99, 589.8568, 109, 163)
+FIG1I_PAGE <- c(14.99, 589.8568, 86, 176)
 
 ## ---- the numbers, and what must still be true of them -----------------------
 
@@ -182,14 +182,15 @@ fig1i_round_rect <- function(left, top, width, height, rx, ry) {
     corner(left + rx, bottom - ry, -1, 1, reverse = TRUE))       # bottom side to left side
 }
 
+# 31 December 2026: narrower boxes, equal gaps and longer arrows, and a line more in boxes 3 and 4; the rest is the artwork's.
 # Everything below is in artwork points at 6 pt, measured from the left edge of the boxes and the top
 # of the first box in FCGL_Fig1.ai; fig1i_panel() scales them to the 7 pt floor and places them on the
 # page. Keeping the measurements in the artwork's own units is what lets each be compared with the .ai.
-FIG1I_BOX_WIDTH <- 90
-FIG1I_CENTRE <- 44.9964                                      # x = 69.49 on the artboard
-FIG1I_BOXES <- data.frame(top = c(0, 39.9649, 82.1291, 113.594),
-  height = c(29.2, 30.835, 20.659, 22.672), ry = c(1.574, 1.852, 1.913, 1.614), rx = 2.836)
-FIG1I_ARROWS <- data.frame(from = c(33.2961, 74.4609, 106.9256), to = c(36.8711, 78.0359, 110.5006))
+FIG1I_BOX_WIDTH <- 70
+FIG1I_CENTRE <- 35                                      # half the box width; 90 pt wide boxes until 31 December 2026
+FIG1I_BOXES <- data.frame(top = c(0, 40.7, 83.035, 115.194),
+  height = c(29.2, 30.835, 20.659, 22.672 + 5.202 + 4), ry = c(1.574, 1.852, 1.913, 1.614), rx = 2.836)
+FIG1I_ARROWS <- data.frame(from = c(29.2, 71.535, 103.694) + 1.886, to = c(40.7, 83.035, 115.194) - 1.886)
 
 # label is filled in from the recomputed numbers; face and box are the artwork's. The baselines are
 # NOT taken one by one from the artwork any more: the text within each box of 1I and old 2H is spaced
@@ -205,16 +206,16 @@ FIG1I_GAP_HEAD <- 5.892                                      # bold heading to t
 FIG1I_GAP_LINE <- 5.202                                      # any other line to the line below it
 FIG1I_GAP_SEX <- 7.4                                         # above and below the line with the two sex symbols
 FIG1I_LINES <- data.frame(
-  box = c(1L, 1L, 1L, 1L, 2L, 2L, 2L, 2L, 3L, 3L, 4L, 4L, 4L),
-  face = c("bold", rep("plain", 3L), "bold", rep("plain", 3L), rep("plain", 2L), "bold", rep("plain", 2L)),
+  box = c(1L, 1L, 1L, 1L, 2L, 2L, 2L, 2L, 3L, 3L, 4L, 4L, 4L, 4L),
+  face = c("bold", rep("plain", 3L), "bold", rep("plain", 3L), rep("plain", 2L), "bold", rep("plain", 3L)),
   slot = c("mouse_head", "mouse_cohort", "mouse_mice", "mouse_species", "human_head", "human_source",
     "human_donors", "human_species", "match_first", "match_second", "contrast_head",
-    "contrast_sex", "contrast_menopause"), stringsAsFactors = FALSE)
+    "contrast_sex", "contrast_menopause", "contrast_menopause_2"), stringsAsFactors = FALSE)
 
 # The midpoint between a box's first and last baseline in FCGL_Fig1.ai, which the regularised block
 # keeps: box 1 (7.7985, 24.0945), box 2 (48.7633, 65.8273), box 3 (91.3375, 98.5375), box 4
 # (120.8468, 131.9408). This is the only thing the per-line artwork baselines are still used for.
-FIG1I_BOXES$centre <- c(15.9465, 57.2953, 94.9375, 126.3938)
+FIG1I_BOXES$centre <- c(15.9465, 57.2953 + .7351, 94.9375 + .9059, 126.3938 + 1.6 + 2.601 + 2)
 
 # The baselines, in artwork points, from the one spacing rule above.
 fig1i_baselines <- function(lines = FIG1I_LINES, boxes = FIG1I_BOXES) {
@@ -237,11 +238,11 @@ fig1i_labels <- function(numbers) {
     human_species = paste(count(numbers$human_lipid_species), "lipid species"),
     # The two lines of box 3 break between the clauses, not inside the second count: "match on 22
     # classes and" / "305 lipid species", so neither number is separated from the noun it counts.
-    match_first = sprintf("match on %s classes and", count(numbers$matched_classes)),
-    match_second = sprintf("%s lipid species", count(numbers$matched_sum_compositions)),
+    match_first = sprintf("match on %s classes", count(numbers$matched_classes)),
+    match_second = sprintf("and %s lipid species", count(numbers$matched_sum_compositions)),
     contrast_head = "Two comparisons",
     # Singular, as Figure 1J's column headings write the same two contrasts.
-    contrast_sex = "1) \u2642 vs \u2640", contrast_menopause = "2) after vs before menopause")
+    contrast_sex = "1) \u2642 vs \u2640", contrast_menopause = "2) after vs before", contrast_menopause_2 = "menopause")
 }
 
 fig1i_panel <- function(numbers) {
@@ -278,12 +279,16 @@ fig1i_panel <- function(numbers) {
     corners <- fig1i_round_rect(left, top + box$top * k, width, box$height * k, box$rx * k, box$ry * k)
     cbind(corners, box = i)
   }))
+  figure_left <- fig1_layout_at("Fig1I")[["left_pt"]]   # the arrows stand on the page grid of Figure 1
+  arrow_x <- fig1_snap(centre - FIG1I_PAGE[1L] + figure_left) - figure_left + FIG1I_PAGE[1L]
+  sexes <- lines$slot == "contrast_sex"
   layers <- list(
     ggplot2::geom_polygon(data = boxes, ggplot2::aes(x, y, group = box), fill = "white", colour = "black",
       linewidth = msp_pt_to_linewidth(FIG1I_RULE_PT)),
-    msp_arrow_pt(centre, top + FIG1I_ARROWS$from * k, centre, top + FIG1I_ARROWS$to * k,
+    msp_arrow_pt(arrow_x, top + FIG1I_ARROWS$from * k, arrow_x, top + FIG1I_ARROWS$to * k,
       FIG1I_ARROW_PT, FIG1I_HEAD_PT, colour = FIG1I_ARROW_GREY),
-    msp_text_pt(centre, top + lines$baseline * k, lines$label, FIG1I_TEXT_PT, fontface = lines$face))
+    msp_text_pt(centre, top + lines$baseline[!sexes] * k, lines$label[!sexes], FIG1I_TEXT_PT, fontface = lines$face[!sexes]))
+  layers <- c(layers, fig1_plain_sex_line(lines$label[sexes], centre, top + lines$baseline[sexes] * k, FIG1I_TEXT_PT))
   msp_artboard_panel(layers, list(numbers = numbers, lines = lines[c("slot", "label", "width")]), FIG1I_PAGE)
 }
 

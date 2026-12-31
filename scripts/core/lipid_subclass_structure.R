@@ -349,7 +349,7 @@ lss_human_ether_tests <- function(matched, pairs) {
 # The Figure 1E and 1H exceptions, tested in every cohort (Figure S2C, 28 December 2026).
 #
 # James rewrote the Results sentence himself: "...except for species with 48-54 carbons and up to
-# six double bonds, which were shifted toward females (Figure 1H), also in three other independent
+# six double bonds, which were shifted toward females (Figure 1E), also in three other independent
 # C57BL6/J cohorts (Supp)." The sentence it replaced said the replication cohorts do NOT reproduce
 # the exception and cited Figure S2B. That was wrong, and wrong for a structural reason: S2B fits a
 # linear slope of log2 abundance on chain length and on double bonds, and a POCKET of species - a
@@ -362,7 +362,7 @@ lss_human_ether_tests <- function(matched, pairs) {
 # level. In FCG the TG pocket is near zero in absolute terms (+0.18) and female-biased only
 # relative to the other triglycerides (+1.05); that is the claim, and this is the quantity for it.
 #
-# The pockets are defined in FCG, where Figure 1H found them, and tested unchanged elsewhere. FCG's
+# The pockets are defined in FCG, where Figures 1E and 1H found them, and tested unchanged elsewhere. FCG's
 # own p is therefore CIRCULAR for TG and is reported as such rather than dropped: the panel's
 # argument is the five other cohorts. Species are matched to FCG at the carbon:double-bond level
 # with isomers averaged on the log2 scale, because the replication cohorts resolve isomers

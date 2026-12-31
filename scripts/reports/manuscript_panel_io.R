@@ -990,3 +990,5 @@ msp_pc_pp_plot <- function(values, sex, row, left, p, name = NULL, axis = FALSE,
       lapply(scale$ticks, function(v) msp_page_line(left - c(0, 2.27), rep(y(v), 2L), .2)),
       lapply(scale$labelled, function(v) msp_page_text(sub("-", "\u2212", format(v)), left - 4, y(v) + 2.5, 7, hjust = 1))))
 }
+
+source("scripts/reports/figure_1_helpers.R", local = TRUE)   # the pieces only Figure 1 uses
