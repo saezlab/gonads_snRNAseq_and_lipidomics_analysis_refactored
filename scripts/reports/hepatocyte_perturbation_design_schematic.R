@@ -1,6 +1,6 @@
 # The primary-hepatocyte perturbation design, drawn from the repository. It is in no figure since
 # 30 December 2026: it was Figure 3D, whose siRNA arm old Figure 3D already shows and whose lipid arm became
-# Figure 3H (figure_4h_lipid_treatment_schematic.R). That script, old Figure 3D and the spatial sorting
+# Figure 3H (lipid_treatment_design_schematic.R). That script, old Figure 3D and the spatial sorting
 # schematic read their pictograms, icons and well counts from this file.
 #
 #   Rscript scripts/reports/hepatocyte_perturbation_design_schematic.R                 # to results/figure_panels/_candidates/
@@ -33,7 +33,7 @@
 # Illustrator.
 
 ## The repository root, from this script's own path when it is run as a script. When it is SOURCED -
-## figure_4h_lipid_treatment_schematic.R reads its lipid icon and its well counts from here - the
+## lipid_treatment_design_schematic.R reads its lipid icon and its well counts from here - the
 ## --file argument belongs to the caller, so the directory is only changed when it resolves to the
 ## repository and the caller's directory is kept otherwise.
 local({
@@ -84,8 +84,8 @@ FIG3D_LIPID_GAP <- 6             # the least a read-out arrow may pass from a li
 
 # Pictures by the top left corner and size of the whole image, transparent border included.
 FIG3D_PICTURES <- data.frame(
-  file = c("fig3d_perfusion.png", "fig3d_plate.png", rep("fig3d_hepatocyte.png", 3L),
-    "fig3h_lipidomics.png", "fig3d_sequencer.png"),
+  file = c("perfusion.png", "plate.png", rep("hepatocyte.png", 3L),
+    "lipidomics.png", "sequencer.png"),
   x = c(34.911, 53.939, 101.709, 109.185, 114.905, 157.702, 154.170),
   y = c(269.813, 265.180, 269.159, 274.728, 268.833, 252.624, 291.834),
   width = c(23.034, 18.982, 12.035, 12.035, 12.035, 21.807, 17.024),
@@ -185,7 +185,7 @@ fig3d_lipid_layers <- function(at) {
 # against the drawing rather than against the images' transparent frames. Each hepatocyte picture is
 # mostly empty border: its ink stops well inside the rectangle it is placed in.
 fig3d_cell_ink <- function(picture, threshold = .1) {
-  cells <- picture[picture$file == "fig3d_hepatocyte.png", ]
+  cells <- picture[picture$file == "hepatocyte.png", ]
   stopifnot("The perturbation design no longer draws three hepatocytes" = nrow(cells) == 3L)
   do.call(rbind, lapply(seq_len(nrow(cells)), function(i) {
     image <- png::readPNG(cells$path[i])

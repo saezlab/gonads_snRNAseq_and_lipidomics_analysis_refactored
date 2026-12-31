@@ -311,7 +311,7 @@ interaction p of `lm(value ~ diet * sex)` is in the stats tables: 9.6 × 10⁻�
 `FigureS18B` `_points.csv` and `_stats.csv` hold the plotted values, group medians and tests.
 Figure 6A (design cartoon) is drawn by `scripts/reports/cf453_study_design_panel.R`.
 Figure 6D (H&E per sex and diet) and Figure S18C (whole livers and Sirius Red) are laid out by
-`scripts/reports/figure_7d_histology_panel.R` from twelve images that the tiles
+`scripts/reports/cf453_histology_panel.R` from twelve images that the tiles
 script cuts unchanged from `data/cohorts/cf453/histology/cf453_histology_panel.png`;
 `crops.csv` records each box, row and checksum.
 

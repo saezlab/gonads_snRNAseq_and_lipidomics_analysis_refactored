@@ -1,7 +1,7 @@
 # Figure 2 knockdown block, candidate "sets": every arm against every named lipid set.
 #
-#   Rscript scripts/reports/figure3_knockdown_block_sets.R                 # to _candidates/
-#   Rscript scripts/reports/figure3_knockdown_block_sets.R --output=DIR    # to a scratch directory
+#   Rscript scripts/reports/knockdown_block_sets.R                 # to _candidates/
+#   Rscript scripts/reports/knockdown_block_sets.R --output=DIR    # to a scratch directory
 #
 # WHAT IT SHOWS. A five by five grid: one row per siRNA arm, one column per named lipid set,
 # and a fifth column holding every lipid in none of the sets. A cell carries the knockdown t of each
@@ -34,7 +34,7 @@ source("scripts/reports/manuscript_panel_io.R")
 source("scripts/reports/cohort_panel_io.R")
 source("scripts/reports/cohort_panels_assay_reference.R")
 source("scripts/reports/cohort_panels_assay_transcripts.R")
-source("scripts/reports/figure3_knockdown_block_common.R")
+source("scripts/reports/knockdown_block_common.R")
 
 FKS_OTHER <- FKB_POOLED
 FKS_WRAP <- c("C16:0 N-acyl sphingolipid" = "C16:0 N-acyl\nsphingolipid",
@@ -164,7 +164,7 @@ g_sets_p <- function(p) sub('^italic\\(p\\) == "(.*)"$', "p = \\1", msp_p_plotma
 fks_run <- function(args = commandArgs(TRUE)) {
   output <- fkb_output(args)
   panel <- fks_panel()
-  fkb_save(panel$plot, output, "fig3dg_sets", panel$width, panel$height)
+  fkb_save(panel$plot, output, "knockdown_block_sets", panel$width, panel$height)
 
   ## The block this candidate proposes, over the area Figure 2 gives D to G: the design schematic
   ## and the two read-out panels as the figure already carries them, with this grid in place of 2I.
@@ -182,8 +182,8 @@ fks_run <- function(args = commandArgs(TRUE)) {
     list(plot = fkb_chain_panel(arms), letter = "F", x = 382, y = 10, w = 194, h = 220),
     list(plot = panel$plot, letter = "G", x = 0, y = 10 + 220 + 18,
          w = panel$width, h = panel$height))
-  fkb_block(items, file.path(output, "fig3dg_sets_block.pdf"), block_w, block_h)
-  message(sprintf("fig3dg_sets_block  %d x %.0f pt", block_w, block_h))
+  fkb_block(items, file.path(output, "knockdown_block_sets_block.pdf"), block_w, block_h)
+  message(sprintf("knockdown_block_sets_block  %d x %.0f pt", block_w, block_h))
   invisible(panel)
 }
 

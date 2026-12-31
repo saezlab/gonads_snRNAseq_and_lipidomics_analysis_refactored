@@ -62,7 +62,7 @@ slide is re-segmented after three synthetic distortions: per-channel gain and
 offset, Cyp2f2 log-contrast halved, and noise added to Cyp2f2.
 
 Statistics (`fish_zone_segment_summary.py`): one section per mouse, two-sided Welch
-t-test, for all mice and for mice with a pump. `figure_4b_gdx.py` recomputes the
+t-test, for all mice and for mice with a pump. `gdx_zone_shares.py` recomputes the
 Figure S13H p value with SciPy and stops if it disagrees with `segment_tests.csv`; it
 and `fish_overview_figure.py` also check every map against `segment_per_slide.csv`.
 

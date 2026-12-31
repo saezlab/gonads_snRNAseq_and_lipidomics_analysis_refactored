@@ -1,7 +1,7 @@
 # Figure 4C: every gene whose zonation inverts between the gonadal sexes - four of 20,123.
 #
-#   Rscript scripts/reports/figure_5c_zonation_inversions.R                 # to results/figure_panels/Figure4/
-#   Rscript scripts/reports/figure_5c_zonation_inversions.R --output=DIR    # to a scratch directory
+#   Rscript scripts/reports/zonation_inversions.R                 # to results/figure_panels/Figure4/
+#   Rscript scripts/reports/zonation_inversions.R --output=DIR    # to a scratch directory
 #
 # A sex-inverted zonation bias is a gene zonated in BOTH gonadal sexes with OPPOSITE polarity. Table S10's all-gene t
 # statistics give the zonation t inside each gonadal sex - portalova_vs_centralova and portaltestes_vs_centraltestes,

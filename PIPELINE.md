@@ -215,7 +215,7 @@ Rscript scripts/reports/cf453_manuscript_panels.R \
 To render the shipped panel sources, pass only `--output` and `--full-edges`
 with a matching local or regenerated complete Workflow 16 ledger. The output
 includes 6B–D and the Network6E_reference graphic, their source CSVs and a verification summary. See the
-[revised Figure 6 contract](docs/workflow_plans/16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-7).
+[revised Figure 6 contract](docs/workflow_plans/16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-6).
 
 The correlation-by-diet renderer for 6E also accepts `--output` on its own to read its
 two shipped sources. The earlier example shows explicit paths for a fresh run.

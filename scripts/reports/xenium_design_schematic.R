@@ -1,7 +1,7 @@
 # Figure 2A: the tissue microarray and Xenium design, drawn from the repository.
 #
-#   Rscript scripts/reports/figure_2e_xenium_design_schematic.R                 # to results/figure_panels/Figure2/
-#   Rscript scripts/reports/figure_2e_xenium_design_schematic.R --output=DIR    # to a scratch directory
+#   Rscript scripts/reports/xenium_design_schematic.R                 # to results/figure_panels/Figure2/
+#   Rscript scripts/reports/xenium_design_schematic.R --output=DIR    # to a scratch directory
 #
 # 2A is three labels, two arrows and three icons: the wild-type livers, the microarray they were cored
 # into, and the instrument that read it. It was a hand-made panel with every icon placed as a bitmap
@@ -240,7 +240,7 @@ xen_panel <- function(design) {
 
 xen_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
-    stop("Usage: figure_2e_xenium_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
+    stop("Usage: xenium_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
   output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure2"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   design <- xen_design()

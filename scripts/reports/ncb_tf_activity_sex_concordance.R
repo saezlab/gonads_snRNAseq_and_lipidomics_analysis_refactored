@@ -294,7 +294,7 @@ enr <- do.call(rbind, c(
        enrich(f3_nodes, "Figure 3 network TF nodes (Figure 3B, S9A)")),
   lapply(names(net_tfs), function(n) enrich(net_tfs[[n]], paste("Figure 5 network:", n))),
   list(enrich(net_union, "Figure 5 networks, union"))))
-write.csv(enr, file.path(out_dir, "figure5_tf_layer_vs_ncb_eregulons.csv"), row.names = FALSE)
+write.csv(enr, file.path(out_dir, "tf_layer_vs_ncb_eregulons.csv"), row.names = FALSE)
 
 # target-set agreement for the Figure 5 network TFs that have an eRegulon
 expressed <- unique(tz$gene)
@@ -313,7 +313,7 @@ tg <- do.call(rbind, lapply(shared5, function(tf) {
 }))
 tg$fdr <- p.adjust(tg$p, "BH")
 tg <- tg[order(tg$p), ]
-write.csv(tg, file.path(out_dir, "figure5_shared_tf_target_overlap.csv"), row.names = FALSE)
+write.csv(tg, file.path(out_dir, "shared_tf_target_overlap.csv"), row.names = FALSE)
 
 # --- README ------------------------------------------------------------------------------------
 r <- function(lbl) concordance[grep(lbl, concordance$comparison, fixed = TRUE)[1], ]
@@ -386,7 +386,7 @@ writeLines(c(
   "",
   "## Files",
   "`tf_activity_sex_concordance.csv`, `tf_activity_sex_per_tf.csv`, `sign_convention_check.csv`,",
-  "`figure5_tf_layer_vs_ncb_eregulons.csv`, `figure5_shared_tf_target_overlap.csv`."
+  "`tf_layer_vs_ncb_eregulons.csv`, `shared_tf_target_overlap.csv`."
 ), file.path(out_dir, "README_tf_activity_sex_concordance.md"))
 
 writeLines(capture.output(sessionInfo()),

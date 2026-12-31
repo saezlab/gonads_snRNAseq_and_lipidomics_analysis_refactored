@@ -50,7 +50,7 @@ Run `Rscript scripts/reports/cf453_revised_figure6.R` from the repository root
 with a fresh `--output=PATH`; add `--full-edges=PATH` to verify against the complete ledger and draw the network reference. The renderer adapts the
 four diet sections of the original `figure_6.R` (now 6E, 6G, 6L and 6M; source SHA256
 `eacda6c1e51df01634456eccfa5bbf8a7fe6c4e8ce5cee8a3db4919c259e4249`). It reads
-saved tables and produces 6E and 6G, plus the Heatmap6J_two_blocks and Network6K_reference views when the full ledger is given. Figure 6A (study design) is drawn by `scripts/reports/cf453_study_design_panel.R`; 6D (H&E) and Figure S18C by `scripts/reports/figure_7d_histology_panel.R`; 6B, 6C and Figure S18B come from [Workflow 19](19_manuscript_cohort_panels.md).
+saved tables and produces 6E and 6G, plus the Heatmap6J_two_blocks and Network6K_reference views when the full ledger is given. Figure 6A (study design) is drawn by `scripts/reports/cf453_study_design_panel.R`; 6D (H&E) and Figure S18C by `scripts/reports/cf453_histology_panel.R`; 6B, 6C and Figure S18B come from [Workflow 19](19_manuscript_cohort_panels.md).
 See [the revised Figure 6 index](../../results/current_panels.md#section-06).
 
 | Panel | Saved input | Display |

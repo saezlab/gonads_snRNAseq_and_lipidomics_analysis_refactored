@@ -229,7 +229,7 @@ Rscript scripts/reports/enzyme_zone_by_sex.R --output=results/runs/NEW_DIR
 
 ## Figure 4K: four lipid enzymes beside the lipids of Figure 4J
 
-`scripts/reports/figure_5k_lipid_enzymes.R` reads the counts of the FCG zonation pseudobulks
+`scripts/reports/zonation_lipid_enzymes.R` reads the counts of the FCG zonation pseudobulks
 (`data/RNA/pseudobulk_csv/current_fcg_zonation/`, 43 mice, 21 with ovaries and 22 with testes) and
 draws four genes on the y axes of Figure 4J. *Elovl3* and *Cers6*, beside SM 40:1;O2, are drawn as
 log2 pericentral expression in SD about the mean of all mice; *Mtmr11* and *Fads2*, beside PI 36:2,
@@ -243,8 +243,8 @@ FDR 5.4 × 10−12). The ratio of *Mtmr11* is lower with testes (−1.05, FDR 1.
 zonation of Table S24 is a difference in SD of the scaled expression and does.
 
 ```sh
-Rscript scripts/reports/figure_5k_lipid_enzymes.R --validate-only
-Rscript scripts/reports/figure_5k_lipid_enzymes.R --output=results/runs/NEW_DIR
+Rscript scripts/reports/zonation_lipid_enzymes.R --validate-only
+Rscript scripts/reports/zonation_lipid_enzymes.R --output=results/runs/NEW_DIR
 ```
 
 ## Figure 5G: the chain-length enzyme panel, in zonation

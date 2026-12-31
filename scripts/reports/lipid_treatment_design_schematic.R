@@ -22,7 +22,7 @@ fig4h_lipid_panel <- function(numbers) {
 
 fig4h_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
-    stop("Usage: figure_4h_lipid_treatment_schematic.R [--output=DIRECTORY]", call. = FALSE)
+    stop("Usage: lipid_treatment_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
   output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure3"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   panel <- fig4h_lipid_panel(fig3d_numbers())

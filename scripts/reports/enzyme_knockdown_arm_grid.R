@@ -52,7 +52,7 @@ source("scripts/reports/saved_panels_networks.R")   # msp_artboard_panel, msp_te
 source("scripts/reports/cohort_panel_io.R")
 source("scripts/reports/cohort_panels_assay_reference.R")
 source("scripts/reports/cohort_panels_assay_transcripts.R")
-source("scripts/reports/figure3_knockdown_block_common.R")
+source("scripts/reports/knockdown_block_common.R")
 
 # The four genes the figure follows: female-biased in hepatocytes first, then male-biased.
 FKA_ARMS <- c("Cers6", "Sgms1", "Elovl1", "Scd1")

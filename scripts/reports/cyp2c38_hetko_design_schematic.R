@@ -101,7 +101,7 @@ FIG3I_D_INSTRUMENT_H <- 16.68   # the height of panel D's instruments, the size 
 FIG3I_PICTURE_GAP <- 6.2        # from the right of the longer read-out word to the left of the pictures
 FIG3I_PICTURE_SPLIT <- 3.6      # between the two pictures, which are a column centred on the grid's middle
 FIG3I_PICTURES <- local({
-  size <- data.frame(file = c("fig3h_lipidomics.png", "fig3h_proteomics.png"),
+  size <- data.frame(file = c("lipidomics.png", "proteomics.png"),
     readout = c("lipidomics", "proteomics"), width = c(21.60, 11.31),
     height = c(15.72, FIG3I_D_INSTRUMENT_H), above = c(TRUE, FALSE), stringsAsFactors = FALSE)
   stopifnot("A hetKO design instrument picture is missing from support/artwork/instruments" =

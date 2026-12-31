@@ -12,7 +12,7 @@
 # The ratio is relative, so it differs from the zonation of Table S24, which is a difference in SD of the scaled
 #   expression and grows with the level of the gene in each sex.
 #
-# Usage: Rscript scripts/reports/figure_5k_lipid_enzymes.R --output=FRESH_DIR | --validate-only
+# Usage: Rscript scripts/reports/zonation_lipid_enzymes.R --output=FRESH_DIR | --validate-only
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 source("scripts/config/analysis_release.R")
 source("scripts/config/plotting_themes.R")

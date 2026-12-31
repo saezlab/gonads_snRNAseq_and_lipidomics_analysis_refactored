@@ -46,4 +46,4 @@ in `README_atac_tf_activity.md` are for.
 
 ## Files
 `tf_activity_sex_concordance.csv`, `tf_activity_sex_per_tf.csv`, `sign_convention_check.csv`,
-`figure5_tf_layer_vs_ncb_eregulons.csv`, `figure5_shared_tf_target_overlap.csv`.
+`tf_layer_vs_ncb_eregulons.csv`, `shared_tf_target_overlap.csv`.

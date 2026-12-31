@@ -1,5 +1,5 @@
 source("scripts/config/analysis_release.R")
-# Figure 7A visual alternatives only. Read Workflow 16 layout-comparison section.
+# Figure 6A visual alternatives only. Read Workflow 16 layout-comparison section.
 cf6a_contexts <- c("female_PP","female_PC","male_PP","male_PC")
 cf6a_context_labels <- c(female_PP="Female periportal selection",female_PC="Female pericentral selection",
                          male_PP="Male periportal selection",male_PC="Male pericentral selection")
@@ -27,7 +27,7 @@ cf6a_prepare <- function(path=analysis_current("cf453_rewiring/rewiring_analysis
   stopifnot(nrow(d)==length(unique(x$gene)),!anyDuplicated(d$gene),
     sum(d$selection %in% c("SD","Both"))==sum(x$anchor_diet=="SD"),
     sum(d$selection %in% c("WD","Both"))==sum(x$anchor_diet=="WD"))
-  cat("Figure7A layout ledger:",nrow(d),"unique genes;",sum(d$direct_supported),"direct three-way q<=0.05\n")
+  cat("Figure6A layout ledger:",nrow(d),"unique genes;",sum(d$direct_supported),"direct three-way q<=0.05\n")
   print(table(d$context,d$selection))
   d
 }

@@ -1,10 +1,10 @@
-# Read-only layout alternative for the saved Workflow 16 Figure 7A effects.
+# Read-only layout alternative for the saved Workflow 16 Figure 6A effects.
 # The shared cf453_figure6a_layouts.R module supplies ordering and source data.
 cf6a_heatmap <- function(d) {
   required <- c("gene", "context", "selection", "display_rank", "global_rank",
     "effect_female_SD", "effect_female_WD", "effect_male_SD", "effect_male_WD",
     "threeway_q", "direct_supported")
-  if (!all(required %in% names(d))) stop("Missing Figure 7A heatmap fields.")
+  if (!all(required %in% names(d))) stop("Missing Figure 6A heatmap fields.")
   if (anyDuplicated(d$gene) || any(!d$context %in% cf6a_contexts) ||
       any(!d$selection %in% c("SD", "WD", "Both"))) {
     stop("The heatmap requires one row per gene and valid programme/selection labels.")

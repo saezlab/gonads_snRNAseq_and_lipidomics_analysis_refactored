@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figure S13H (GDX version): pericentral / periportal share of each csb177 section.
 
-usage: python -I figure_4b_gdx.py <parts_dir> <samples.csv> <segment_per_slide.csv> <segment_tests.csv> <out_prefix>
+usage: python -I gdx_zone_shares.py <parts_dir> <samples.csv> <segment_per_slide.csv> <segment_tests.csv> <out_prefix>
                                   [artwork_dir]
 reads  <parts_dir>/*.map.npz from fish_zone_segment.py (label 0 background,
        1 excluded tissue, 2 PC, 3 PP; 5.2 um/px)

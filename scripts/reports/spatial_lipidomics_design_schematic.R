@@ -1,7 +1,7 @@
 # Figure 4F: SPATIAL LIPIDOMICS - one cartoon for both spatial assays, drawn from the repository.
 #
-#   Rscript scripts/reports/figure_5f_design_schematic.R                 # to results/figure_panels/Figure4/
-#   Rscript scripts/reports/figure_5f_design_schematic.R --output=DIR    # to a scratch directory
+#   Rscript scripts/reports/spatial_lipidomics_design_schematic.R                 # to results/figure_panels/Figure4/
+#   Rscript scripts/reports/spatial_lipidomics_design_schematic.R --output=DIR    # to a scratch directory
 #
 # WHAT THIS PANEL BECAME, 28 DECEMBER 2026. James: "fig 5: can you pls fold key aspects of the fig6I
 # cartoon into 5E (which should become a dual maldi-msi + spatial sorting cartoon... perhaps you can
@@ -150,7 +150,7 @@ FIG5F_READOUT_Y <- c(7, 15)
 # it is used from there rather than copied into a second place.
 FIG5F_PICTURES <- data.frame(
   step = c("MALDI", "RNA"),
-  file = c("support/artwork/instruments/fig4g_maldi_source.png",
+  file = c("support/artwork/instruments/maldi_source.png",
     "data/RNA_FISH/gdx_csb177/artwork/slide_scanner.png"),
   x = c(60.54, 88.82), y = c(1.5, 2.5), width = c(8.74, 12.64),
   height = c(15.5, 13.5), stringsAsFactors = FALSE)
@@ -402,7 +402,7 @@ fig5f_panel <- function(sections, cohort) {
     # The isolation stage IS the hepatocyte perturbation design's cluster, not one of this panel's own.
     "The isolation stage of Figure 4F is not the cluster the hepatocyte perturbation design draws" =
       file.exists(hepatocyte_path) && nrow(isolation) == 3L &&
-      identical(SSD_ISOLATION$file, "fig3d_hepatocyte.png") &&
+      identical(SSD_ISOLATION$file, "hepatocyte.png") &&
       max(abs(c(SSD_ISOLATION$width, SSD_ISOLATION$height) - c(12.035, 11.796))) < 1e-9,
     "The three hepatocytes of Figure 4F no longer overlap as the hepatocyte perturbation design's do" =
       all(diff(isolation$x) < SSD_ISOLATION$width),
@@ -504,7 +504,7 @@ fig5f_panel <- function(sections, cohort) {
 
 fig5f_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
-    stop("Usage: figure_5f_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
+    stop("Usage: spatial_lipidomics_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
   output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure4"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   sections <- fig5f_sections()

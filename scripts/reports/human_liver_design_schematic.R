@@ -1,7 +1,7 @@
 # old Figure 2H: the mouse-liver-to-human-liver single-nucleus schematic, drawn from the repository.
 #
-#   Rscript scripts/reports/figure_2h_design_schematic.R                 # to results/figure_panels/orphaned_panels/
-#   Rscript scripts/reports/figure_2h_design_schematic.R --output=DIR    # to a scratch directory
+#   Rscript scripts/reports/human_liver_design_schematic.R                 # to results/figure_panels/orphaned_panels/
+#   Rscript scripts/reports/human_liver_design_schematic.R --output=DIR    # to a scratch directory
 #
 # old 2H was the last hand-made panel of Figure 2, and it is the single-nucleus counterpart of Figure 1I:
 # four boxes of text joined by three arrows, on exactly the same grid. Every number in it comes from
@@ -355,7 +355,7 @@ fig2h_panel <- function(numbers) {
 
 fig2h_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
-    stop("Usage: figure_2h_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
+    stop("Usage: human_liver_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
   output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/orphaned_panels"
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   computed <- fig2h_numbers()

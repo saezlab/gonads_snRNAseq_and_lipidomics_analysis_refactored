@@ -24,7 +24,7 @@ manuscript artwork `FCGL_Fig4.ai`, where they were the embedded images of the
 heading row he had assembled by hand; the same two pictures also appear in the
 Figure 4G schematic. They were lifted out of that file unchanged on 23 December
 2026, at their own resolution, and their background was made transparent so that
-the panel's page stays transparent. `figure_4b_gdx.py` places them at the page
+the panel's page stays transparent. `gdx_zone_shares.py` places them at the page
 points they occupied in the artwork, so Figure S13H can be linked into Illustrator
 whole instead of being finished there. No pixel of either picture was redrawn.
 Their style is that of a drawing library; **confirm the publication licence with

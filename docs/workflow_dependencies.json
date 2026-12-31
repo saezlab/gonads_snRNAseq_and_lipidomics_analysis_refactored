@@ -1293,7 +1293,7 @@
      "registry_keys": [
       "current_root"
      ],
-     "mode": "scripts/reports/figure_5k_lipid_enzymes.R --output=FRESH_DIR; reads the FCG zonation pseudobulk counts"
+     "mode": "scripts/reports/zonation_lipid_enzymes.R --output=FRESH_DIR; reads the FCG zonation pseudobulk counts"
     }
    ],
    "calls": [],
@@ -1326,7 +1326,7 @@
     "scripts/core/lipid_classes.R",
     "scripts/core/zonation_update_gdx.R",
     "scripts/reports/enzyme_zone_by_sex.R",
-    "scripts/reports/figure_5k_lipid_enzymes.R"
+    "scripts/reports/zonation_lipid_enzymes.R"
    ]
   },
   {
@@ -3727,7 +3727,7 @@
     "scripts/reports/cohort_panels_assays.R",
     "scripts/reports/cohort_panels_assay_reference.R",
     "scripts/reports/cohort_panels_flat_box.R",
-    "scripts/reports/figure_4h_lipid_treatment_schematic.R",
+    "scripts/reports/lipid_treatment_design_schematic.R",
     "scripts/reports/cohort_panels_assay_responses.R",
     "scripts/reports/cohort_panels_assay_transcripts.R",
     "scripts/reports/cohort_panels_binding.R",
@@ -3843,7 +3843,7 @@
     }
    ],
    "calls": [],
-   "validation": "--validate-only checks the metadata, the 17-section slide list, the Python environment and either the raw slides with bftools, the level-13 TIFFs or a saved segmentation, and writes nothing. figure_4b_gdx.py recomputes the Figure S13H Welch p with SciPy and stops on disagreement; both figure scripts check every map against segment_per_slide.csv.",
+   "validation": "--validate-only checks the metadata, the 17-section slide list, the Python environment and either the raw slides with bftools, the level-13 TIFFs or a saved segmentation, and writes nothing. gdx_zone_shares.py recomputes the Figure S13H Welch p with SciPy and stops on disagreement; both figure scripts check every map against segment_per_slide.csv.",
    "overwrite": "Refuses an existing output directory and any path under results/current, results/figure_panels, data or scripts. Writes only inside --output; LSF jobs run the code copy in <output>/code.",
    "commands": [
     {
@@ -3877,7 +3877,7 @@
     "scripts/core/gdx_rna_fish/fish_zone_segment.py",
     "scripts/core/gdx_rna_fish/fish_zone_segment_summary.py",
     "scripts/core/gdx_rna_fish/fish_overview_figure.py",
-    "scripts/core/gdx_rna_fish/figure_4b_gdx.py",
+    "scripts/core/gdx_rna_fish/gdx_zone_shares.py",
     "scripts/core/gdx_rna_fish/stats_util.py",
     "scripts/core/gdx_rna_fish/environment.yml",
     "scripts/core/gdx_rna_fish/hetko_zone_summary.py",
@@ -6074,11 +6074,11 @@
     {
      "name": "Instrument and cell pictograms",
      "paths": [
-      "support/artwork/instruments/fig3d_perfusion.png",
-      "support/artwork/instruments/fig3d_plate.png",
-      "support/artwork/instruments/fig3d_hepatocyte.png",
-      "support/artwork/instruments/fig3h_lipidomics.png",
-      "support/artwork/instruments/fig3d_sequencer.png"
+      "support/artwork/instruments/perfusion.png",
+      "support/artwork/instruments/plate.png",
+      "support/artwork/instruments/hepatocyte.png",
+      "support/artwork/instruments/lipidomics.png",
+      "support/artwork/instruments/sequencer.png"
      ],
      "producer": "curated",
      "mode": "plot-only",
@@ -6198,7 +6198,7 @@
    ],
    "evidence": [
     "scripts/reports/enzyme_knockdown_arm_grid.R",
-    "scripts/reports/figure3_knockdown_block_common.R",
+    "scripts/reports/knockdown_block_common.R",
     "scripts/core/validation_enzyme_kd.R",
     "scripts/reports/saved_panels_networks.R",
     "scripts/reports/cohort_panels_assay_transcripts.R",
@@ -6261,7 +6261,7 @@
    ],
    "evidence": [
     "scripts/reports/enzyme_knockdown_class_survey.R",
-    "scripts/reports/figure3_knockdown_block_common.R",
+    "scripts/reports/knockdown_block_common.R",
     "scripts/core/validation_enzyme_kd.R"
    ]
   },

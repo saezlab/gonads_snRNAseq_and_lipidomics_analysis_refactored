@@ -9,7 +9,7 @@ writes tables/segment_tests.csv, segment_tile_summary.csv
        source_data/FigureS14E_{points,summary,fields}.csv
 
 Tests: two-sided Welch t, one section per mouse. The 3 mm field is chosen by the rule of
-figure_4b_gdx.py: most analysed tissue, ties (within 1%) to the tissue centroid.
+gdx_zone_shares.py: most analysed tissue, ties (within 1%) to the tissue centroid.
 """
 import os
 import sys

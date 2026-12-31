@@ -1,6 +1,6 @@
 # Figures 6D and S18C: representative livers per sex and diet, laid out from the tracked tiles.
 #
-#   Rscript scripts/reports/figure_7d_histology_panel.R --output=DIR
+#   Rscript scripts/reports/cf453_histology_panel.R --output=DIR
 #
 # 6D: H&E, females over males, standard beside Western diet. S18C: the whole-liver photographs over the Sirius Red
 # fields of the same four groups.
@@ -87,7 +87,7 @@ histology_s18c <- function(tiles) {
 }
 
 histology_run <- function(args = commandArgs(TRUE)) {
-  if (length(args) != 1L || !startsWith(args, "--output=")) stop("Usage: figure_7d_histology_panel.R --output=DIRECTORY", call. = FALSE)
+  if (length(args) != 1L || !startsWith(args, "--output=")) stop("Usage: cf453_histology_panel.R --output=DIRECTORY", call. = FALSE)
   output <- sub("^--output=", "", args)
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   tiles <- histology_tiles()

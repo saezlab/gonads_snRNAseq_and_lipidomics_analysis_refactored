@@ -72,7 +72,7 @@ ARROW_MIGRATION <- list()
 # `spec$shaft` and no call-site rule can resolve it. The field is a named constant, and this is
 # where that constant is checked instead.
 ARROW_INDIRECT <- list(
-  "scripts/reports/figures_1a_2a_fcg_design_schematic.R" = "FCG_ARROW_PT")
+  "scripts/reports/fcg_design_schematic.R" = "FCG_ARROW_PT")
 
 sources <- sort(list.files("scripts", pattern = "\\.R$", recursive = TRUE, full.names = TRUE))
 stopifnot("No R scripts were found to check" = length(sources) > 50L)

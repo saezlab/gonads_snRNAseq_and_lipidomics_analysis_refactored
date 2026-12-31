@@ -1,7 +1,7 @@
 # Figure 2 knockdown block, candidate "matrix": every arm against every lipid class and every set.
 #
-#   Rscript scripts/reports/figure3_knockdown_block_matrix.R                 # to _candidates/
-#   Rscript scripts/reports/figure3_knockdown_block_matrix.R --output=DIR    # to a scratch directory
+#   Rscript scripts/reports/knockdown_block_matrix.R                 # to _candidates/
+#   Rscript scripts/reports/knockdown_block_matrix.R --output=DIR    # to a scratch directory
 #
 # WHAT IT SHOWS. Five rows, one per siRNA arm, over twenty-two columns: the eighteen lipid classes
 # the knockdown lipidomics measured, then the four named sets. A cell is one marker whose
@@ -33,7 +33,7 @@ source("scripts/reports/manuscript_panel_io.R")
 source("scripts/reports/cohort_panel_io.R")
 source("scripts/reports/cohort_panels_assay_reference.R")
 source("scripts/reports/cohort_panels_assay_transcripts.R")
-source("scripts/reports/figure3_knockdown_block_common.R")
+source("scripts/reports/knockdown_block_common.R")
 
 FKM_GAP <- 1.6          # columns of empty space between the classes and the sets
 FKM_REF_T <- 12         # the median the key's largest marker stands for
@@ -185,7 +185,7 @@ fkm_panel <- function(width_pt = 576, height_pt = 196) {
 fkm_run <- function(args = commandArgs(TRUE)) {
   output <- fkb_output(args)
   panel <- fkm_panel()
-  fkb_save(panel$plot, output, "fig3dg_matrix", panel$width, panel$height)
+  fkb_save(panel$plot, output, "knockdown_block_matrix", panel$width, panel$height)
 
   source("scripts/reports/enzyme_knockdown_design_schematic.R")
   arms <- fkb_arms()
@@ -198,8 +198,8 @@ fkm_run <- function(args = commandArgs(TRUE)) {
     list(plot = fkb_chain_panel(arms), letter = "F", x = 382, y = 10, w = 194, h = 220),
     list(plot = panel$plot, letter = "G", x = 0, y = 10 + 220 + 18,
          w = panel$width, h = panel$height))
-  fkb_block(items, file.path(output, "fig3dg_matrix_block.pdf"), 576, block_h)
-  message(sprintf("fig3dg_matrix_block  576 x %.0f pt", block_h))
+  fkb_block(items, file.path(output, "knockdown_block_matrix_block.pdf"), 576, block_h)
+  message(sprintf("knockdown_block_matrix_block  576 x %.0f pt", block_h))
   invisible(panel)
 }
 

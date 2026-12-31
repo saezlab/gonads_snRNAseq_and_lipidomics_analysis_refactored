@@ -1,6 +1,6 @@
 # Elovl3, Cers6, Mtmr11 and Fads2 in FCG hepatocytes (Figure 4K)
 
-Written by `scripts/reports/figure_5k_lipid_enzymes.R`. Method:
+Written by `scripts/reports/zonation_lipid_enzymes.R`. Method:
 [workflow 05 plan](../../../../docs/workflow_plans/05_zonation_analysis.md#figure-4k-four-lipid-enzymes-beside-the-lipids-of-figure-4j).
 
 | File | Content |

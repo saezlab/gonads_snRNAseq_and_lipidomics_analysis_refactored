@@ -1,8 +1,8 @@
 # Figure 2 knockdown block, candidate "forest": the size of each knockdown's own effect, with
 # its interval, against the same four sets scored in every arm.
 #
-#   Rscript scripts/reports/figure3_knockdown_block_forest.R                 # to _candidates/
-#   Rscript scripts/reports/figure3_knockdown_block_forest.R --output=DIR    # to a scratch directory
+#   Rscript scripts/reports/knockdown_block_forest.R                 # to _candidates/
+#   Rscript scripts/reports/knockdown_block_forest.R --output=DIR    # to a scratch directory
 #
 # WHAT IT SHOWS. Four blocks, one per named lipid set, each holding the five siRNA arms. A
 # row is the Hodges-Lehmann shift of that arm's knockdown t for that set against the reference the
@@ -33,7 +33,7 @@ source("scripts/reports/manuscript_panel_io.R")
 source("scripts/reports/cohort_panel_io.R")
 source("scripts/reports/cohort_panels_assay_reference.R")
 source("scripts/reports/cohort_panels_assay_transcripts.R")
-source("scripts/reports/figure3_knockdown_block_common.R")
+source("scripts/reports/knockdown_block_common.R")
 
 FKF_CONF <- .95
 FKF_SET_WRAP <- c("C16:0 N-acyl sphingolipid" = "**C16:0** N-acyl sphingolipids",
@@ -130,7 +130,7 @@ fkf_panel <- function(width_pt = 236, height_pt = 212) {
 fkf_run <- function(args = commandArgs(TRUE)) {
   output <- fkb_output(args)
   panel <- fkf_panel()
-  fkb_save(panel$plot, output, "fig3dg_forest", panel$width, panel$height)
+  fkb_save(panel$plot, output, "knockdown_block_forest", panel$width, panel$height)
 
   ## The block this candidate proposes: the whole knockdown story in two rows, the forest taking
   ## the class survey's argument into the space beside the design schematic.
@@ -145,8 +145,8 @@ fkf_run <- function(args = commandArgs(TRUE)) {
     list(plot = panel$plot, letter = "G", x = 340, y = 10, w = panel$width, h = panel$height),
     list(plot = fkb_efficiency_panel(four), letter = "E", x = 0, y = 10 + 220 + 18,
          w = 231, h = 190))
-  fkb_block(items, file.path(output, "fig3dg_forest_block.pdf"), 576, block_h)
-  message(sprintf("fig3dg_forest_block  576 x %.0f pt", block_h))
+  fkb_block(items, file.path(output, "knockdown_block_forest_block.pdf"), 576, block_h)
+  message(sprintf("knockdown_block_forest_block  576 x %.0f pt", block_h))
   invisible(panel)
 }
 

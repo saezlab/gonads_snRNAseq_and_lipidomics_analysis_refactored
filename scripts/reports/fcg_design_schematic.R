@@ -1,7 +1,7 @@
 # Figures 1A and old 2A: the Four Core Genotypes design, drawn from the repository.
 #
-#   Rscript scripts/reports/figures_1a_2a_fcg_design_schematic.R                 # to results/figure_panels/
-#   Rscript scripts/reports/figures_1a_2a_fcg_design_schematic.R --output=DIR    # to a scratch directory
+#   Rscript scripts/reports/fcg_design_schematic.R                 # to results/figure_panels/
+#   Rscript scripts/reports/fcg_design_schematic.R --output=DIR    # to a scratch directory
 #
 # 1A and old 2A are the same drawing: the 2 x 2 Four Core Genotypes grid, a liver in each cell, and an arm
 # to each of the two assays. Figure 1A is about the bulk lipidome, so its lipidomics arm is black and
@@ -408,7 +408,7 @@ fcg_panel <- function(spec, design, rasters, centres) {
 
 fcg_run <- function(args = commandArgs(TRUE)) {
   if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
-    stop("Usage: figures_1a_2a_fcg_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
+    stop("Usage: fcg_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
   output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels"
   design <- fcg_design()
   thumbnail <- fcg_thumbnail()

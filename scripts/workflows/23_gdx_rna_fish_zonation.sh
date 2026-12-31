@@ -36,7 +36,7 @@ COHORT=gdx
 for arg in "$@"; do case $arg in --cohort=*) COHORT=${arg#*=} ;; esac; done
 ART=
 case $COHORT in
-  # ART: the slide and scanner pictures of the Figure S13H heading row, which figure_4b_gdx.py draws.
+  # ART: the slide and scanner pictures of the Figure S13H heading row, which gdx_zone_shares.py draws.
   gdx) DATA=data/RNA_FISH/gdx_csb177; SAMPLES=$DATA/csb177_fish_samples.csv; NEXP=17
        ART="$DATA/artwork/rna_fish_slide.png $DATA/artwork/slide_scanner.png" ;;
   cyp2c38ko) DATA=data/RNA_FISH/cyp2c38ko_csb327; SAMPLES=$DATA/csb327_fish_samples.csv; NEXP=12 ;;
@@ -169,7 +169,7 @@ else
   $RUNPY code/fish_overview_figure.py segment_maps "$ROOT/$SAMPLES" tables/segment_per_slide.csv \
     figures/gdx_fish_segmentation_overview.jpg > logs/overview_stdout.txt
   mkdir -p work/figure_s13h
-  $RUNPY code/figure_4b_gdx.py segment_maps "$ROOT/$SAMPLES" tables/segment_per_slide.csv \
+  $RUNPY code/gdx_zone_shares.py segment_maps "$ROOT/$SAMPLES" tables/segment_per_slide.csv \
     tables/segment_tests.csv work/figure_s13h/FigureS13H "$ROOT/$DATA/artwork" > logs/figure4b_stdout.txt
   mv work/figure_s13h/FigureS13H.pdf panels/
   mv work/figure_s13h/FigureS13H_plot.pdf figures/FigureS13H_dotplot_only.pdf

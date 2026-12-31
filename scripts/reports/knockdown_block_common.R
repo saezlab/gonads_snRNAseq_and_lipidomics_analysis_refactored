@@ -1,6 +1,6 @@
 # Shared readers and the block preview page for the Figure 3 knockdown-block candidates.
 #
-# The candidate scripts figure3_knockdown_block_*.R each draw one alternative arrangement of the
+# The candidate scripts knockdown_block_*.R each draw one alternative arrangement of the
 # material Figure 2 carries in panels D, E, F and G. They are candidates: nothing here is referenced
 # by the manuscript index or by the main-figure layout, and the live Figure 2 panels are untouched.
 #

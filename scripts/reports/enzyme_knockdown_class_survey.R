@@ -34,7 +34,7 @@ source("scripts/reports/manuscript_panel_io.R")
 source("scripts/reports/cohort_panel_io.R")
 source("scripts/reports/cohort_panels_assay_reference.R")
 source("scripts/reports/cohort_panels_assay_transcripts.R")
-source("scripts/reports/figure3_knockdown_block_common.R")
+source("scripts/reports/knockdown_block_common.R")
 
 EKCS_SPAN  <- 1000        # arbitrary units; the panel's x limits
 EKCS_GAP   <- 10          # a constant gap between classes

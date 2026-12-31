@@ -53,7 +53,7 @@
 # perfusion device and the text next to it with the same 3 cartoon hepatocytes as in 4D". Two changes:
 #
 #   EVERY CELL IS NOW A HEPATOCYTE, NOT A DISC. The cells were plain filled circles. They are now the
-#   six-sided cell the paper's hepatocyte cartoon draws (support/artwork/instruments/fig3d_hepatocyte.png),
+#   six-sided cell the paper's hepatocyte cartoon draws (support/artwork/instruments/hepatocyte.png),
 #   as a VECTOR in the zone's own grey rather than as the artwork's red raster - see THE COLOURS SAY THE
 #   ZONE below, which this does not get to break. The shape is measured off that file: its ink is 66 x 59
 #   px, which is a hexagon of circumradius r with vertices at 0, 60 ... 300 degrees (width 2r, height
@@ -72,7 +72,7 @@
 #   arrows above and below it did not have to move again.
 #   THE PANEL NO LONGER SAYS "Hepatocyte isolation" ANYWHERE. Two of the five strings went with this
 #   change and three are left. **Figure 6's legend has to name the isolation step instead.**
-#   fig3d_perfusion.png is NOT orphaned and is not removed: The hepatocyte perturbation design still places it.
+#   perfusion.png is NOT orphaned and is not removed: The hepatocyte perturbation design still places it.
 #
 # The sort is NOT symmetric, and the drawing must not suggest that it is. E-cadherin is a periportal
 # surface marker, so the beads are on the PERIPORTAL cells only: the bead-bound cells held on the
@@ -85,7 +85,7 @@
 # written on a filled shape follows the fill: white on the dark pericentral grey, BLACK on the light
 # periportal grey, because white on grey62 is about 1.9:1 and unreadable at print size. The greys
 # themselves are settled and are not to change. THIS IS WHY THE CELLS TAKE THE CARTOON'S SHAPE AND NOT
-# ITS COLOUR: fig3d_hepatocyte.png is red, red means ovaries everywhere else in the paper, and two
+# ITS COLOUR: hepatocyte.png is red, red means ovaries everywhere else in the paper, and two
 # identical red cells at the foot of the column would end the zone thread that the whole drawing is.
 # The three cells of the isolation stage ARE the red artwork, because that stage claims no zone.
 #
@@ -98,7 +98,7 @@
 #
 # DRAWN AND PLACED. The lobule slice is msp_lobule_wedge(), the cartoon Figures 4A, 5A, 5D and 6F
 # all carry, laid on its side with the central vein at the left. The isolation stage is three copies of
-# the tracked illustration support/artwork/instruments/fig3d_hepatocyte.png, at the size and in the cluster
+# the tracked illustration support/artwork/instruments/hepatocyte.png, at the size and in the cluster
 # the hepatocyte perturbation design places them, so the two schematics draw the same isolation step. Everything else - cells,
 # antibody, bead, tube, magnet, fractions - is a vector shape drawn here.
 #
@@ -140,26 +140,26 @@ SSD_AXIS_PT <- 52         # the column's axis, a little right of centre: the mag
 # FLUORO GREEN SINCE 28 DECEMBER 2026, when this cartoon became the bottom row of Figure 4F. James,
 # answer 21: "a fluoro green for the E-cadherin beads, chosen to read clearly on the zone greys". The
 # bead colour and the magnet's body were ONE constant until then, which is why the magnet now has its
-# own: a magnet is not a bead and must not turn green with them. figure_5f_design_schematic.R asserts
+# own: a magnet is not a bead and must not turn green with them. spatial_lipidomics_design_schematic.R asserts
 # that this green stands clear of the cartoon cell it is drawn on, which is what "reads on it" has to
 # mean at print size; it was asserted against the two zone greys until that panel stopped using them.
 # #39FF14 until the evening of 28 December 2026, when James named the green he wanted: "5E: change
 # green to #37e616". It is a little deeper and reads the same way on the cartoon cell.
 SSD_BEAD_COLOUR <- "#37e616"
 SSD_MAGNET_COLOUR <- "grey15"
-# THE CARTOON HEPATOCYTE'S OWN TWO COLOURS, measured from support/artwork/instruments/fig3d_hepatocyte.png
+# THE CARTOON HEPATOCYTE'S OWN TWO COLOURS, measured from support/artwork/instruments/hepatocyte.png
 # as the modal opaque pixel of its body and of its nucleus. They exist because James asked on
 # 28 December 2026 that Figure 4F "use the same hepatocyte cartoon throughout the bottom row instead
 # of the grey and black hexagons... the green dots are the distinguishing feature between PC and PP".
 # A cell drawn in these colours is the cartoon that the isolation stage places as a picture, drawn as
-# a vector at whatever size the stage needs; figure_5f_design_schematic.R asserts that the two
+# a vector at whatever size the stage needs; spatial_lipidomics_design_schematic.R asserts that the two
 # numbers below are still the PNG's own, so the vector and the picture cannot drift apart.
 SSD_CELL_FILL <- "#B04545"
 SSD_CELL_NUCLEUS <- "#942C2C"
 SSD_BEAD_PT <- .9         # a bead on a cell in the tube
 SSD_FRACTION_BEAD_PT <- 1.6
 SSD_CELL_PT <- 2.6        # a cell in the tube
-# The hepatocyte cartoon, measured off support/artwork/instruments/fig3d_hepatocyte.png: its ink is a
+# The hepatocyte cartoon, measured off support/artwork/instruments/hepatocyte.png: its ink is a
 # hexagon 66 px wide and 59 px tall, which is circumradius r with vertices at 0, 60 ... 300 degrees
 # (2r by 1.732r), and its nucleus is a disc of 0.32 r drawn at 0.72 of the cell's own luminance.
 SSD_NUCLEUS_SHARE <- .32
@@ -169,7 +169,7 @@ SSD_NUCLEUS_MIN_PT <- 4   # below this a nucleus prints as a smudge, so the cell
 # cluster. Taken from FIG3D_PICTURES in scripts/reports/hepatocyte_perturbation_design_schematic.R, as offsets from
 # the cluster's top left corner - that file cannot be sourced here, because it setwd()s at load - and
 # asserted against those numbers below so the two schematics cannot drift apart.
-SSD_ISOLATION <- list(file = "fig3d_hepatocyte.png", width = 12.035, height = 11.796,
+SSD_ISOLATION <- list(file = "hepatocyte.png", width = 12.035, height = 11.796,
   dx = c(0, 7.476, 13.196), dy = c(.326, 5.895, 0))
 
 # The head msp_page_arrow() takes, from the equilateral side old Figure 3D draws.
@@ -511,7 +511,7 @@ sorting_design_panel <- function(cohort) {
     # with it, which is the point of asserting the numbers rather than trusting the comment.
     "The isolation stage of Figure 5I is not the cluster the hepatocyte perturbation design draws" =
       file.exists(hepatocyte_path) && nrow(isolation) == 3L &&
-      identical(SSD_ISOLATION$file, "fig3d_hepatocyte.png") &&
+      identical(SSD_ISOLATION$file, "hepatocyte.png") &&
       max(abs(c(SSD_ISOLATION$width, SSD_ISOLATION$height) - c(12.035, 11.796))) < 1e-9 &&
       max(abs(SSD_ISOLATION$dx - (c(101.709, 109.185, 114.905) - 101.709))) < 1e-9 &&
       max(abs(SSD_ISOLATION$dy - (c(269.159, 274.728, 268.833) - 268.833))) < 1e-9,
