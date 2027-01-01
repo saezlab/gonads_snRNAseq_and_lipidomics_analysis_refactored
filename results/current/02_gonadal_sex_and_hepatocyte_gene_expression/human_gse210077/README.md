@@ -22,5 +22,8 @@ call pins `adaptive.span = FALSE` (d5b2dae9; see the Workflow 19 plan and
 | `human_rahman_mousehuman_sex_in_{pc,pp}_age_{le50,gt50}_min20.csv` | S6H |
 | `human_rahman_mouse_human_sexbias_age_le50_min20.csv` | consistency check in `figure_s9.R` |
 
+`human_donor_permutation_summary.csv` and `human_donor_permutation_draws.csv` are the donor-level test of
+Figures S6E, S6F and S6H on the Workflow 19 fit ([Workflow 57](../../../../docs/workflow_plans/57_human_donor_permutation.md)).
+
 The ≥50-nuclei and all-ages variants of the same run are not used by any figure
 and are not copied.

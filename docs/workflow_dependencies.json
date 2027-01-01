@@ -3505,6 +3505,16 @@
      "mode": "cohort-specific",
      "role": "Pseudobulk modelling, optional nucleus rescoring, input and panel export.",
      "availability_note": "See the workflow plan for dependencies and the versions used in the production fits."
+    },
+    {
+     "name": "Donor-level test of the human agreement",
+     "paths": [
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_donor_permutation_summary.csv"
+     ],
+     "producer": "57",
+     "mode": "human",
+     "role": "The p values and null ranges printed in Figures S6F and S6H.",
+     "availability_note": "Tracked."
     }
    ],
    "outputs": [
@@ -4311,7 +4321,7 @@
    ],
    "notes": [
     "The GO-module figures in the documents (2,391 modules, median r -0.78, 12 above -0.4) do not reproduce; GOBP with at least 15 sex-biased genes gives 1,855 modules, median -0.769, 8 above -0.4.",
-    "Fills the letter's DBP placeholder: male-gonadectomy score +3.38, FDR 0.038."
+    "DBP: male-gonadectomy score +3.38, FDR 0.038."
    ],
    "evidence": [
     "scripts/workflows/27_gonadectomy_reversal.R",
@@ -8072,7 +8082,7 @@
     "scripts/workflows/37_within_arm_dose_response.R"
    ],
    "plan": "docs/workflow_plans/37_within_arm_dose_response.md",
-   "purpose": "Test whether a well's own residual target expression predicts the size of its lipid change, within a knockdown arm. CSB334 is the only round whose RNA-seq and lipidomics come from the same wells, so it is the only cohort that can carry the test; four stated enzyme-to-lipid pairings are taken from the repository's own chain tests and Elovl6 is skipped because it has none. Answers the dose-response question in the reviewer letter.",
+   "purpose": "Test whether a well's own residual target expression predicts the size of its lipid change, within a knockdown arm. CSB334 is the only round whose RNA-seq and lipidomics come from the same wells, so it is the only cohort that can carry the test; four stated enzyme-to-lipid pairings are taken from the repository's own chain tests and Elovl6 is skipped because it has none.",
    "status": "Executable; verified run 19 December 2026 (results/revision_controls/task03_within_arm_dose_response). The result is a negative.",
    "inputs": [
     {
@@ -8340,8 +8350,8 @@
    ],
    "notes": [
     "The 19 March lipid contrasts use luciferase as the control because that round ran no Neg2 lipid wells. Its RNA contrasts and its Table S19 CPM use Neg2, as every other round does, and the luciferase arm is reported in the burden table but kept out of the shared-component mean.",
-    "Abcb1a carries lipid edges in neither network, so no ULM of either kind exists for it and none is invented. The +4.42 the reviewer letter quotes for it is not reproducible from any tracked file.",
-    "The round-1 values the letter quotes (-3.45, -2.93, -2.89) agree in sign and ordering with the scores recomputed here but not in magnitude, so the letter's numbers come from a pipeline that is not in the repository. That is recorded as an open item for the letter, not reconciled here.",
+    "Abcb1a carries lipid edges in neither network, so no ULM of either kind exists for it and none is invented. An earlier +4.42 is not reproducible from any tracked file.",
+    "The round-1 scores are the ones recomputed here from the tracked lipidomics; earlier values (-3.45, -2.93, -2.89) agree in sign and order but not in magnitude.",
     "The March rounds have two replicates per arm; their FDR counts are compared within a round, never across rounds on absolute scale.",
     "The off-target burden now covers all 27 RNA-seq arms in the paper: the three 2025 transfections, refitted here for round 1, and the two later enzyme cohorts CSB334 and CSB336, whose tracked limma-versus-Neg2 tables are reused rather than refitted. The burden ranking is reproducible: the five genes transfected in both round 1 and round 2 keep the identical rank order of target-specific genes across the two independent transfections (Spearman rho = 1.00), Cyp2c38 lowest in both (72 and 96) and Mtmr11 next (159 and 170). Counts depend on replicate number, which differs between experiments, so they are comparable within an experiment and the ranking is the stronger evidence."
    ],
@@ -9617,7 +9627,7 @@
     "The zonation specificity control is not clean and is reported as such: the sex-free portal-versus-central t correlates with the chromatin sex score at rho 0.039 (0.022-0.056, p = 1.5e-06). Tiny, and six times smaller than the sex axis, but not zero, so part of the zonation association may be a general property of zonated loci.",
     "R4 supported. On the identical universe and rule, sex-biased DHS enrich at our 4,042 sex-biased genes 2.21-fold (2.04-2.41) against AR 1.37 and ERalpha 1.30, with non-overlapping intervals on the odds-ratio scale too (2.48 against 1.51 and 1.71).",
     "The sex-independent DHS control row must not be read as 'AR is no better than nothing': its 1.31-fold sits against an arithmetic ceiling of 1.385 at a 72.2 per cent baseline, so the odds-ratio column is the scale-free comparison.",
-    "Claim gate. The letter may say the gonadal-sex programme, and the sex-polarised zonation programme beyond its own sex bias, sits at sex-biased liver chromatin, far more strongly than at the AR or ERalpha cistromes. It may not say the GH-pulse-responsive fraction carries it. A draft sentence saying exactly that is in SECTION.md.",
+    "Claim gate. The data support that the gonadal-sex programme, and the sex-polarised zonation programme beyond its own sex bias, sits at sex-biased liver chromatin, far more strongly than at the AR or ERalpha cistromes. They do not support that the GH-pulse-responsive fraction carries it.",
     "Could not be checked, each stated rather than worked around: whether these DHS are sex-biased in CAST (GSE130912 carries presence/absence only; of male-biased DHS detected in B6, 74.5 per cent are detectable in CAST, female 57.8 per cent, and nothing in R1-R4 depends on it because Table S13 is the FCG cohort, not the F1 Western-diet cohort); chromatin in our own animals (no ATAC or DNase in either cohort); and which gene each DHS actually regulates (no contact data in the repository).",
     "Of 28 inventoried files, 17 were inventoried and not used, each with its reason recorded: eLife supplementary files 2-10 and the eight GSE131848 / GSE131852 per-sample workbooks are the raw or per-sample forms of annotations sheet 1A already carries, summary tables, a gene-list comparison rather than the chromatin question, or a different mechanism. Nothing needed was missing, and no proxy, simulation or reconstruction was used anywhere."
    ],
@@ -9721,7 +9731,7 @@
     }
    ],
    "notes": [
-    "Reported in the reviewer letter only, as a volunteered negative in the Reviewer 1 point 9 response. No manuscript text rests on it. Old Figure 6L is association-enrichment, not abundance; the lipid-class comparison is read accordingly."
+    "A negative result; no manuscript text rests on it. Old Figure 6L is association-enrichment, not abundance; the lipid-class comparison is read accordingly."
    ],
    "evidence": [
     "results/revision_controls/task14_human_fig6/SECTION.md",
@@ -10679,6 +10689,95 @@
     "The empirical FDR falls monotonically with the threshold (38.5% at 0.5, 26.3% at 0.6, 19.4% at 0.65, 12.6% at 0.7, 5.1% at 0.8 on pairs), so 0.65 is not the lowest-FDR cut. It balances specificity against coverage: at 0.5 permuted data already recruit 938 of 1,069 lipids against 1,027 observed, whereas at 0.65 the observed 520 is 3.1x the null mean and above all 10,000 permutations (as is the 748 at 0.6, at an FDR of 51.8%), and at 0.8 only 42 species remain.",
     "The null counts are strongly over-dispersed because lipid-lipid correlation is preserved; the 0.65 pair count's null ranges from 102 to 2,204 across permutations.",
     "The threshold is not re-optimised within each permutation."
+   ]
+  },
+  {
+   "id": "57",
+   "name": "Donor-level test of the human-mouse agreement in hepatocyte sex bias",
+   "entrypoints": [
+    "scripts/workflows/57_human_donor_permutation.R"
+   ],
+   "plan": "docs/workflow_plans/57_human_donor_permutation.md",
+   "purpose": "Tests the direction agreement and correlation of Figures S6E, S6F and S6H by permuting the sex labels between whole donors and repeating the complete Workflow 19 fit. Genes are co-regulated, so the gene-level binomial test of Table S14 overstates the evidence.",
+   "status": "Executable; run 1 January 2027. Donors aged 50 or younger, all 715 relabellings: 59.1% agreement against 35.7-62.3% in relabelled donors (two-sided p = 0.28); pericentral 65.2%, p = 0.15. Not significant at the level of the donor.",
+   "validation": "Stops unless the donor groups are 13 (4 male) and 22 (11 male), the observed fit reproduces Table S14, every relabelling was fitted and none failed.",
+   "overwrite": "Writes only its two CSVs; --output= redirects them.",
+   "calls": [],
+   "evidence": [
+    "scripts/workflows/57_human_donor_permutation.R",
+    "scripts/reports/cohort_panels_human.R"
+   ],
+   "inputs": [
+    {
+     "name": "Human donor-by-zone counts, orthologues and donors",
+     "paths": [
+      "data/external/GSE210077/zone_pseudobulk/counts.csv",
+      "data/external/GSE210077/zone_pseudobulk/profiles.csv",
+      "data/external/GSE210077/human_rahman_orthologs_resolved.csv",
+      "support/human_gse210077_donors.csv"
+     ],
+     "registry_keys": [],
+     "producer": "00e",
+     "mode": "all",
+     "role": "The counts, matching and donor ages of Workflow 19 --cohort=human.",
+     "availability_note": "Public tracked/nonignored files with the required software environment."
+    },
+    {
+     "name": "Mouse whole-hepatocyte effects",
+     "paths": [
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv"
+     ],
+     "registry_keys": [],
+     "producer": "02",
+     "mode": "all",
+     "role": "Gonadal and chromosomal t-statistics.",
+     "availability_note": "Public tracked/nonignored files with the required software environment."
+    },
+    {
+     "name": "Mouse zonation effects",
+     "paths": [
+      "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv"
+     ],
+     "registry_keys": [],
+     "producer": "05",
+     "mode": "all",
+     "role": "Overall and zone-specific sex t-statistics.",
+     "availability_note": "Public tracked/nonignored files with the required software environment."
+    },
+    {
+     "name": "Table S14 agreement",
+     "paths": [
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_concordance_summary.csv"
+     ],
+     "registry_keys": [],
+     "producer": "19",
+     "mode": "all",
+     "role": "The observed values that the refit has to reproduce.",
+     "availability_note": "Public tracked/nonignored files with the required software environment."
+    }
+   ],
+   "outputs": [
+    {
+     "name": "Donor permutation summary and draws",
+     "paths": [
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_donor_permutation_summary.csv",
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_donor_permutation_draws.csv"
+     ],
+     "mode": "--output"
+    }
+   ],
+   "commands": [
+    {
+     "command": "Rscript scripts/workflows/57_human_donor_permutation.R --part=1/12 --draws=DRAWS --cores=15",
+     "effect": "One of twelve parts of the 2,715 refits; run all twelve, for example as an LSF array."
+    },
+    {
+     "command": "Rscript scripts/workflows/57_human_donor_permutation.R --summarise --draws=DRAWS",
+     "effect": "Checks that the parts are complete and writes the two CSVs."
+    }
+   ],
+   "notes": [
+    "The gene-level binomial p values stay in TableS14_concordance_summary.csv as descriptive output. Figures S6F and S6H print the two-sided donor-level p."
    ]
   }
  ]

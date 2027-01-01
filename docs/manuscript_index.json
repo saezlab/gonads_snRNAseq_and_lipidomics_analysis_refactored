@@ -1567,7 +1567,8 @@
       "producer": "19",
       "workflows": [
         "02",
-        "05"
+        "05",
+        "57"
       ],
       "assets": [
         "docs/provenance/human_gse210077_snapshot.json",
@@ -1580,7 +1581,8 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/README.md",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_le50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_gt50_min20.csv",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_donor_jackknife_correlations.csv"
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_donor_jackknife_correlations.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_donor_permutation_summary.csv"
       ],
       "note": "Uses the same human donor-zone fit and separately labelled mouse contrasts as Figures old 2J, S6F and Table S14. Left, human against mouse sex effects in donors aged 50 years or younger, for the gonadal and the chromosomal contrast. Right, old Figure 2I in place of the bars that showed the same four coefficients: one point is the correlation with that donor withheld (TableS14_donor_jackknife_correlations.csv), the line is the correlation of all donors, black is up to 50 years and gray is over 50. Its y axis title is \"Mouse–human correlation (ρ)\"; ρ is Spearman. The page is 430 x 183 pt, 8 pt higher than before, so that both x axes are level."
     },
@@ -1596,7 +1598,8 @@
       "producer": "19",
       "workflows": [
         "02",
-        "05"
+        "05",
+        "57"
       ],
       "assets": [
         "docs/provenance/human_gse210077_snapshot.json",
@@ -1608,9 +1611,10 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mouse_human_sexbias_age_le50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/README.md",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_le50_min20.csv",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_gt50_min20.csv"
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_gt50_min20.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_donor_permutation_summary.csv"
       ],
-      "note": "One point is one mouse sex-biased gene at its human sex t re-signed by the mouse direction, with the share above zero printed over each cloud and an exact McNemar test between the age groups. Formerly old Figure 2J. The current 05 reference supplies it."
+      "note": "One point is one mouse sex-biased gene at its human sex t re-signed by the mouse direction, with the share above zero over each cloud and the two-sided p of a permutation of the sex labels between donors (Workflow 57). Formerly old Figure 2J. The current 05 reference supplies it."
     },
     {
       "refs": [
@@ -1626,7 +1630,8 @@
       "producer": "19",
       "workflows": [
         "02",
-        "05"
+        "05",
+        "57"
       ],
       "assets": [
         "docs/provenance/human_gse210077_snapshot.json",
@@ -1635,9 +1640,10 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_in_pc_age_le50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_in_pc_age_gt50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_in_pp_age_le50_min20.csv",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_in_pp_age_gt50_min20.csv"
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_in_pp_age_gt50_min20.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_donor_permutation_summary.csv"
       ],
-      "note": "S6G uses the human nucleus assignments. S6H uses the donor-zone sex contrasts and paired mouse zonal reference. Both use deposited age intervals."
+      "note": "S6G uses the human nucleus assignments. S6H uses the donor-zone sex contrasts and paired mouse zonal reference. Both use deposited age intervals. The bars of S6H are the 95% range of relabelled donors, not confidence intervals, and its p values are two-sided donor permutations (Workflow 57)."
     },
     {
       "refs": [
@@ -4508,7 +4514,8 @@
       "producer": "19",
       "workflows": [
         "02",
-        "05"
+        "05",
+        "57"
       ],
       "assets": [
         "docs/provenance/human_gse210077_snapshot.json",
@@ -4523,9 +4530,10 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_donor_zone_roster.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_public_donor_ledger.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_fit_audit.csv",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_age_comparison.csv"
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_age_comparison.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_donor_permutation_summary.csv"
       ],
-      "note": "Tracked Table S14 comes from Workflow 19 --cohort=human with limma 3.68.5, re-exported on 24 December 2026 from the current code: 505/855 (59.1%, p = 1.3e-7, ≤50 y) and 485/845 (>50 y), the values the canonical panel prints. TableS14_age_comparison.csv holds the exact McNemar test between age groups shown in old Fig. 2J (845 genes mouse-biased in both runs; 185 agree only in ≤50 y, 168 only in >50 y; p = 0.39). The 12 December export of the same table read 508/855 (p = 4.1e-8), 484/845 and p = 0.29; it used the same package set but predates the voom adaptive.span pin of d5b2dae9, so the code and not the limma version moved it. The public metadata roster has 36 eligible donors. The fitted roster has 35 after Liver-9 failed nucleus QC. The donor ledger and matched t-statistics trace both mouse reference analyses."
+      "note": "Tracked Table S14 comes from Workflow 19 --cohort=human with limma 3.68.5, re-exported on 24 December 2026 from the current code: 505/855 (59.1%, p = 1.3e-7, ≤50 y) and 485/845 (>50 y), the values the canonical panel prints. TableS14_age_comparison.csv holds the exact McNemar test between age groups shown in old Fig. 2J (845 genes mouse-biased in both runs; 185 agree only in ≤50 y, 168 only in >50 y; p = 0.39). The 12 December export of the same table read 508/855 (p = 4.1e-8), 484/845 and p = 0.29; it used the same package set but predates the voom adaptive.span pin of d5b2dae9, so the code and not the limma version moved it. The public metadata roster has 36 eligible donors. The fitted roster has 35 after Liver-9 failed nucleus QC. The donor ledger and matched t-statistics trace both mouse reference analyses. The donor-level test is human_donor_permutation_summary.csv (Workflow 57); the gene-level binomial and McNemar p values are descriptive only."
     },
     {
       "refs": [
@@ -5810,7 +5818,7 @@
       "07c": "48e80c6b04299c9655dd6cd7d409d38900b44ad9cd884a75b112086b3ff24c05",
       "08": "2db173f3a950c8b2b10b6558ce9587abdffe0b71f6fa2b79ef34c1197f3d53f9",
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
-      "10": "148e8550547a17049594a588bd1edc636802ba1dee7ed390da1666baeeb76578",
+      "10": "f6ee632b240ad80faaf5a37c4704f13d82b296225270c072fe5072aa18747dcf",
       "11": "c1eacc77f15ef8c5f49f8cf861fdf36d440e1ecef7862544f13b6634598b502e",
       "12": "4bd57568e3f8c024b2f558ccf867b64cbbfa9eb24f4457080a270fb258cea587",
       "14": "fa4a38d889b3703013c99c8da4aaf756b21e96de4804d2dee76393626f40177d",
@@ -5818,7 +5826,7 @@
       "16": "bb229f98e78102096b4e8e03b5e61fa4ecc5da29c06aea87c81d13a74fabba68",
       "17": "51fce90c864debb854137f3e0d997af338b58750272cd7a231f1e65a7f698556",
       "18": "01a2763d60e421518caacff2de2f0a9bc24fcb9ed9fda79da2ff6957a1264931",
-      "19": "34ad94f2abff886afd162bb2481542c9e40c9ed0c1e83fcc7573e624a51254e4",
+      "19": "f68a817c5007bd5763d304530d34f4e16d452d49fe7ffb5ce64f3ea07a53cc5d",
       "23": "9c8679f62c27a7e31b7bcea223ebe56cdd8bc14ad280bb45022f02bc26a0c567",
       "24": "0933fa48250644139069d4850d50f31c5fa46242120accd3a8d5ec88df4fb308",
       "25": "3232628295c3ee76d5d3d802e4ad6c7859c21879c3ae78c14e37d407e26ab708",
@@ -5826,7 +5834,7 @@
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "0cb828c17862176b4824609c09af1a3a78aaf99a1f4105254419a3725586bf0b",
       "29": "000e0679c526987c40580e7630a2ea3dec82362ba149b67437ee20ca6e42b15d",
-      "30": "3e2897dead960ba8554661a37773211831d79465a8aa7cd17d78dfd93b47e03a",
+      "30": "4a2555e49414592405a6823fcfdf1cde00e4de9202130e9cb4fb1e75ab1393ae",
       "31": "e5929a5edfd643253ba26533ba748fc7c73a1650743b00483ce86a43b2fca6fc",
       "32": "96f456fd9cb50499655f001c83bef8cd006dd18601c42bc0a3d8c05d571661f3",
       "33": "b862ed9495d943421b779a11137e2ac9dafa42df57561abe2f6d7f65a3d774a2",
@@ -5841,7 +5849,7 @@
       "40": "d2bb2acdb133a41fbc5d6806e6ff8c213a5e7b32dda69faa673e7291ddf51a73",
       "41": "8e53761ec67028bec3d0ec7c27ff43a8a10fa8cf7bff1df1eb3d7792ab81cc19",
       "42": "140b03527cad44519333519ddad684c6b3db42ed1a0e8bb1deb53b75aabc7cd9",
-      "43": "be54b0b0543dbc1371a61ad2511e2ec24b38b3ec35720d874f6dbecf812aab15",
+      "43": "9001fff25387ba68a6158165e64716583dbb172aea5898f9cf4a3d6711ce63cd",
       "44": "45db46cdcec0f431c110fd33cb6edcbdfd60d5d3f97da71bcb1863b3c453dada",
       "45": "244fe54feba569e7c5b0ac958e076c8841fc561afe6c5a556bb29de9a0d43fc9",
       "46": "59497c45d7b559f10fbd7fab7b139825dd3545e6c369884eda6c92d054fce285",
@@ -5855,6 +5863,7 @@
       "54": "496fbb15f921bcf3ab6d2ad4716efa1e697add4e5287a373d55c8b2a53a14fff",
       "55": "8c01448c3291dba82f1a176a8c2862a8f101ef76baae961f87493e1984545c5c",
       "56": "b09d0fa38b3f0edfdfd9fd0670a52504c1fc0d8e6e20957827e083d42a889366",
+      "57": "acc1e3e44d333a199abd36c4c602852f73a0697e155e33e4845f5b472b79f701",
       "6A_layouts": "5b8968c5efd017e990f3bf0a70cae4ba67f97f86feac2ba28a30a4fbac4fb699",
       "6BE_manuscript": "8b7e81ac33d95dd6130d8c4ea9feed464400612e2f5533f7da2c631906151971",
       "6BE_revised": "7218cc063e43139bcfa860f614583e8c8fea4c7f5b0d38510dadff73c59040c4",
@@ -5870,7 +5879,7 @@
       "enzyme_knockdown_arm_grid": "96129415029233b0df4b55c53d78310d06c24ad39602eeaf66fd9da21e8583fa",
       "enzyme_knockdown_class_survey": "8c29dcc56a70510f04f2b0bd1f01d382f125a59f7f05a3e6b58fe7dd505f4258",
       "enzyme_knockdown_design_schematic": "c79b13578bed8f66f6f7d37d243f3c65c9ad4498ab5145d14b49c665a6b0767d",
-      "enzyme_panel_zonation": "58ee10ac16cce36ec1717f75a5a28e7d0e4609c9c2037e6e8759439bebaab638",
+      "enzyme_panel_zonation": "2ac5d01378a2923411018a3c277dc3cc150c5a7064b839cad44cc4bf0be93ad1",
       "mouse_proteome_panels": "3c962ecd4ce092908065b1ab4b11767defc6a166e8937309aa0c0b7b3599cb32",
       "saved_manuscript_panels": "6c81311d1bfb6259ee96c941877d23e3165c89e9b62da9ccbe86b6848284c74a",
       "spatial_sorting_design_schematic": "0495cb5f9cc6962c2314ad2df7d0d23984c64db607e31c15d6e59476e21c38c6",
@@ -5888,18 +5897,18 @@
       "scripts/core/maldi_msi": "7b2be025abc5674f6907f9a839eb40e3c5f5da0148b5c7ab4299abc8ed428239",
       "scripts/core/maldi_msi/notebooks": "d19f66ee7819b1294a856e98741706c19d5c8a59217f1e009181f21c491d58da",
       "scripts/core/sorted_hepatocytes": "3753e6dff20425051a7d2d1478e6ef0e46852ee8257ab0fcda1b41e5e74cb2f6",
-      "scripts/core/xenium": "ae8a87956ec7767cd53c4c95c902341d4522f1fd0492d3423f4b0f5e2344c871",
+      "scripts/core/xenium": "f0674e192d6fdfb3adc248d1cbe2854ac9bd14b5de7605bc3dcdda30d4b65cdb",
       "scripts/figures": "5e2d1fa0d0c62926a26bc407154de34aa161b5f6b5ed677d8973c223672b2fbf",
       "scripts/figures/assemble": "0244d36ff46d913568e789d80cea8786cf5998ca41dc693070fe55029496aafd",
       "scripts/maintenance": "a066f65a9a92fbe9d356a2d57d40bac67fa4d2ced1db9cd2cae1e77aa40db9c4",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "b3d791b0340e05d5ece595c9cafb9deb65316f2f5003bdaa8b37d50433b57602",
-      "scripts/reports": "17f7b939a3ffbfdd21dd7389bac367ccf36a9adc4383f243f67573ea804c492c",
+      "scripts/reports": "5b96bcbb951eac0bd0aa0b91221ab3e496417a90f735247fd37d4011f2682989",
       "scripts/runners": "dbc242ac2370edc17198f919dec763467c0fbeb1d54ee11e1a43780af0a8d9c5",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "88d2d7f05cbee6fc8ef403a01d85d128502f449a9c648cb752cbf48fb2647023"
+      "tests": "09a544e0ef764e2e22c283611b72a301a59d0cbf984eb827f8fa9adc9726ec67"
     }
   }
 }

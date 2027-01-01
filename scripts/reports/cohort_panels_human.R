@@ -200,20 +200,39 @@ human_age_difference <- function(pairs, contrasts = c("sex_overall", "sex_in_pc"
   }))
 }
 
+# The p values of Figures S6F and S6H are Workflow 57's: the sex labels permuted between whole donors
+# and the complete fit repeated. The gene-level binomial p of Table S14 treats co-regulated genes as
+# independent observations and is far too small, so no panel prints it.
+HUMAN_DONOR_TEST <- "02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_donor_permutation_summary.csv"
+human_add_donor_test <- function(summary, donor_test) {
+  t <- donor_test[donor_test$test == "sex" & donor_test$statistic == "agreement", ]
+  i <- match(paste(summary$run, summary$contrast), paste(t$run, t$contrast))
+  k <- !is.na(i)
+  stopifnot("Workflow 57 tested another agreement than the one drawn; run it again" =
+    sum(k) == nrow(t) && all(abs(summary$agreement[k] - t$observed[i[k]]) < 1e-9))
+  summary$p_donor <- t$p_two_sided[i]
+  summary$null_low <- t$null_q025[i]
+  summary$null_high <- t$null_q975[i]
+  summary
+}
+
 human_agreement_plot <- function(summary, zonal = FALSE) {
   d <- summary[summary$run != "all_ages" & summary$contrast %in%
     (if (zonal) c("sex_in_pc", "sex_in_pp") else "sex_overall"), ]
   d$age <- factor(human_age_runs[d$run], levels = unname(human_age_runs[1:2]))
   d$zone <- factor(d$contrast, levels = c("sex_overall", "sex_in_pc", "sex_in_pp"),
     labels = c("Overall", "Pericentral", "Periportal"))
-  d$p_label <- msp_p_plotmath(d$p_binomial)
-  pd <- ggplot2::position_dodge(width = .48)
+  stopifnot(!anyNA(d$p_donor))
+  d$p_label <- msp_p_plotmath(d$p_donor)
+  pd <- ggplot2::position_dodge(width = .68)
   colours <- stats::setNames(c("black", "grey62"), levels(d$age))
   plot <- ggplot2::ggplot(d, ggplot2::aes(x = if (zonal) zone else age, y = agreement, colour = age)) +
     ggplot2::geom_hline(yintercept = .5, linetype = "dashed", linewidth = .3, colour = "grey55") +
-    ggplot2::geom_errorbar(ggplot2::aes(ymin = conf_low, ymax = conf_high), width = .12, position = pd) +
+    # The bar is the range that relabelled donors give (95% of Workflow 57's relabellings), not an
+    # interval around the point: a point inside its bar is no more than chance gives.
+    ggplot2::geom_errorbar(ggplot2::aes(ymin = null_low, ymax = null_high), width = .12, position = pd) +
     ggplot2::geom_point(size = 1.7, position = pd) +
-    ggplot2::geom_text(ggplot2::aes(y = conf_high, label = p_label), position = pd, vjust = -.62, parse = TRUE,
+    ggplot2::geom_text(ggplot2::aes(y = pmax(null_high, agreement), label = p_label), position = pd, vjust = -.62, parse = TRUE,
       family = manuscript_panel_font, size = 7 / ggplot2::.pt, show.legend = FALSE) +
     ggplot2::scale_colour_manual(values = colours, name = "Donor age", guide = if (zonal) "legend" else "none") +
     ggplot2::scale_y_continuous(labels = scales::label_percent(), expand = ggplot2::expansion(mult = c(.06, .2))) +
@@ -259,7 +278,7 @@ human_cloud_offset <- function(y, width = .34, bins = 46L) {
 # point above the dashed zero line is a gene that keeps its direction in human liver and the share
 # of each cloud above that line IS the percentage printed over it. The points carry old Figure 2J's
 # colours for the mouse direction and, as in old 2J, no legend: the figure legend names them.
-human_agreement_cloud <- function(pairs, summary, age_test) {
+human_agreement_cloud <- function(pairs, summary) {
   d <- pairs[pairs$run != "all_ages" & pairs$contrast == "sex_overall" & abs(pairs$mouse_t) > 5.4, ]
   d$age <- factor(human_age_runs[d$run], levels = unname(human_age_runs[1:2]))
   d <- d[order(d$age), ]
@@ -268,8 +287,7 @@ human_agreement_cloud <- function(pairs, summary, age_test) {
   s <- summary[summary$run != "all_ages" & summary$contrast == "sex_overall", ]
   s$age <- factor(human_age_runs[s$run], levels = levels(d$age))
   s <- s[order(s$age), ]
-  test <- age_test[age_test$contrast == "sex_overall", ]
-  stopifnot(nrow(s) == 2L, nrow(test) == 1L)
+  stopifnot(nrow(s) == 2L, !anyNA(s$p_donor))
   # The cloud has to be the percentage, not an illustration of it: the drawn points and the points
   # above zero must be the denominator and numerator of the agreement the panel prints.
   counted <- vapply(levels(d$age), function(a) {
@@ -281,7 +299,7 @@ human_agreement_cloud <- function(pairs, summary, age_test) {
     "A gene of Figure S6F sits exactly on the zero line, so the cloud and the count disagree" =
       all(d$matched_human_t != 0))
   d$x <- as.integer(d$age) + stats::ave(d$matched_human_t, d$age, FUN = human_cloud_offset)
-  s$p_label <- msp_p_plotmath(s$p_binomial)
+  s$p_label <- msp_p_plotmath(s$p_donor)
   s$percent <- sprintf("%.0f%%", 100 * s$agreement)
   s$x <- seq_len(nrow(s))
   # The same clearance the error-bar panel had: a p label is centred on its category and the page
@@ -291,11 +309,8 @@ human_agreement_cloud <- function(pairs, summary, age_test) {
     max(msp_width_pt(sub("^italic\\(p\\) == \"(.*)\"$", "p = \\1", s$p_label), 7)) < 37.2)
   span <- diff(range(d$matched_human_t))
   top <- max(d$matched_human_t)
-  # "p = 1.3e-07" prints wider than half the plotting region of a 126 pt page, so the two p labels
-  # cannot share a baseline: each sits on its own, over its own cloud, as they did when the panel
-  # drew error bars. The two percentages are narrow enough to share the baseline nearest the data.
-  at <- c(percent = top + .07 * span, bracket = top + .45 * span)
-  s$p_y <- top + c(.31, .19) * span
+  at <- c(percent = top + .07 * span)
+  s$p_y <- top + .19 * span
   plot <- ggplot2::ggplot(d, ggplot2::aes(x, matched_human_t, colour = bias)) +
     # .5 and not .45,
     # because this panel's PDF is byte-identical at .35, .4 and .45: below .5 the marker lands on the
@@ -308,10 +323,6 @@ human_agreement_cloud <- function(pairs, summary, age_test) {
       family = manuscript_panel_font, size = 7 / ggplot2::.pt) +
     ggplot2::geom_text(data = s, ggplot2::aes(x, p_y, label = p_label), inherit.aes = FALSE, parse = TRUE,
       family = manuscript_panel_font, size = 7 / ggplot2::.pt) +
-    ggplot2::annotate("segment", x = c(1, 1, 2), xend = c(2, 1, 2), y = at[["bracket"]],
-      yend = at[["bracket"]] - c(0, .035, .035) * span, linewidth = .3, colour = "black") +
-    ggplot2::annotate("text", x = 1.5, y = at[["bracket"]], vjust = -.5, parse = TRUE,
-      label = msp_p_plotmath(test$p_mcnemar_exact), family = manuscript_panel_font, size = 7 / ggplot2::.pt) +
     ggplot2::scale_colour_manual(values = get_color_palette("gonadal"), guide = "none") +
     # Fixed limits, not an expansion of the drawn range: labels and brackets are data on a
     # continuous x scale, and letting them set the range would pull the two clouds together.
@@ -321,7 +332,7 @@ human_agreement_cloud <- function(pairs, summary, age_test) {
       expand = ggplot2::expansion(mult = c(.04, .10))) +
     ggplot2::labs(x = "Donor age", y = "Human sex bias (t-statistic)<br>in the mouse direction") +
     msp_theme() + msp_markdown_titles("y")
-  msp_panel(plot, list(points = d, agreement = s, age_difference = test),
+  msp_panel(plot, list(points = d, agreement = s),
     msp_page_mm(HUMAN_PAGE_CLOUD_PT[["width"]]), msp_page_mm(HUMAN_PAGE_CLOUD_PT[["height"]]))
 }
 
@@ -548,7 +559,9 @@ human_cohort_panels <- function(input, panels, overrides = character()) {
   geo <- "support/human_gse210077_donors.csv"
   whole <- analysis_current("02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv")
   zones <- analysis_current("04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv")
-  provenance <- analysis_provenance(c(paths, geo, if (need_model) c(whole, zones)))
+  need_test <- any(c("S6F", "S6H", "human_direction_agreement") %in% panels)
+  donor_test <- if (need_test) analysis_current(HUMAN_DONOR_TEST)
+  provenance <- analysis_provenance(c(paths, geo, if (need_model) c(whole, zones), donor_test))
   roster <- cohort_csv(geo)
   check_handoff <- "donors" %in% names(paths)
   if (check_handoff) roster <- human_add_handoff_roster(roster, cohort_csv(paths[["donors"]]))
@@ -601,10 +614,11 @@ human_cohort_panels <- function(input, panels, overrides = character()) {
         "the same matched orthologues as TableS14_concordance_summary.csv. The correlation with",
         "nobody withheld is the `spearman_rho` of that table.")
     }
+    if (need_test) tested <- human_add_donor_test(summary, cohort_csv(donor_test))
     for (p in setdiff(panels, "S6G")) out$panels[[p]] <- switch(p,
-      `S6F` = human_agreement_cloud(pairs, summary, age_test),
-      `old_2J` = human_scatter_plot(pairs, summary, "old_2J"), human_direction_agreement = human_agreement_plot(summary),
-      S6E = human_scatter_plot(pairs, summary, "S6E", jackknife), S6H = human_agreement_plot(summary, zonal = TRUE))
+      `S6F` = human_agreement_cloud(pairs, tested),
+      `old_2J` = human_scatter_plot(pairs, summary, "old_2J"), human_direction_agreement = human_agreement_plot(tested),
+      S6E = human_scatter_plot(pairs, summary, "S6E", jackknife), S6H = human_agreement_plot(tested, zonal = TRUE))
   }
   out
 }

@@ -56,6 +56,10 @@ installed limma version: since `adaptive.span = FALSE` was pinned at every `voom
 [the Workflow 19 plan](workflow_plans/19_manuscript_cohort_panels.md#tracked-supplementary-tables-and-limma-versions-12-december-2026)
 and [`envs/R_limma_edger.txt`](../envs/R_limma_edger.txt)).
 
+The evidence for the human agreement is the donor-level permutation test of
+[Workflow 57](workflow_plans/57_human_donor_permutation.md),
+`02_…/human_gse210077/human_donor_permutation_summary.csv`; the gene-level p values below are descriptive.
+
 Table S14 is tracked as `02_…/supplementary_tables/TableS14_*.csv` from a Workflow 19
 `--cohort=human` run with limma 3.68.5, re-exported on 24 December 2026 so that the table
 agrees with the panels: 505/855 = 59.1% (p = 1.3 × 10⁻⁷, ≤50 y) and 485/845 (>50 y), plus
