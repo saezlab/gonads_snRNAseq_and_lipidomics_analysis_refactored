@@ -20,14 +20,14 @@
 
 The on-tissue MS/MS identifications (Figure S15D) were acquired on two tissue-microarray cores of Experiment 4; core identity not recorded. See [On-tissue MS/MS (Figure S15D)](#on-tissue-msms-figure-s15d). Both experiments were analysed by the MALDI imaging collaborator; this workflow reproduces those analyses from their outputs and adds the tests below.
 
-Experiment 4 leads the Figure 4H counts because it has the mouse as the unit of replication and because its sexes share one slide. In Experiment 2 every sex comparison is also a comparison between two slides. Figure 4I shows one Experiment 4 core per sex on shared scales (since 19 December 2026; before that, zoomed crops of the Experiment 2 sections); S15B–C show the whole Experiment 2 sections.
+Experiment 4 leads the Figure 4E counts because it has the mouse as the unit of replication and because its sexes share one slide. In Experiment 2 every sex comparison is also a comparison between two slides. Figures 4F and 4G show one Experiment 4 core per sex on shared scales (since 19 December 2026; before that, zoomed crops of the Experiment 2 sections); S15B–C show the whole Experiment 2 sections.
 
 ## Manuscript
 
 | Reference | Role |
 | --- | --- |
-| [Figure 4H](../../results/current_panels.md#fig4h) | Producer. Experiment 4 zonation × sex scatter of the 497 unflagged ions; 115 / 57 / 22 / 41 female-pericentral / female-periportal / male-pericentral / male-periportal ions (mouse-level bootstrap 95% intervals 104-126 / 41-78 / 15-34 / 30-62; see [Workflow 42](42_maldi_resampled_contrasts.md)). |
-| [Figure 4I](../../results/current_panels.md#fig4i) | Producer (19 December 2026). Female core 05 and male core 02 of Experiment 4: same-section Cyp2e1/Cyp2f2 RNA FISH, then SM 40:1;O2 and PI 36:2, every scale shared between the sexes. See [Figure 4I](#figure-4i). |
+| [Figure 4E](../../results/current_panels.md#fig4e) (4H until 1 January 2027) | Producer. Experiment 4 zonation × sex scatter of the 497 unflagged ions; 115 / 57 / 22 / 41 female-pericentral / female-periportal / male-pericentral / male-periportal ions (mouse-level bootstrap 95% intervals 104-126 / 41-78 / 15-34 / 30-62; see [Workflow 42](42_maldi_resampled_contrasts.md)). |
+| [Figures 4F](../../results/current_panels.md#fig4f) and [4G](../../results/current_panels.md#fig4g) (4I until 1 January 2027) | Producer (19 December 2026; the ions shown changed on 1 January 2027: PE 38:6, SM 40:1;O2 and CerP 40:1;O2 in 4F, PI 36:2 and PI 34:2 in 4G). Female core 05 and male core 02 of Experiment 4: same-section Cyp2e1/Cyp2f2 RNA FISH, then SM 40:1;O2 and PI 36:2, every scale shared between the sexes. See [Figure 4I](#figure-4i). |
 | [Figure S15B–C](../../results/current_panels.md#figs15b) | Producer. Entire Experiment 2 sections: registered Cyp2f2 FISH and ion images, female and male section. S15B: CerP 40:1;O2 (m/z 700.56) and SM 40:1;O2 (771.64). S15C: PI 36:2 (861.55) and PI 40:6 (909.55). |
 | [Figure S16A–B](../../results/current_panels.md#figs16a) | Producer (18 December 2026). Experiment 4 zoned without Cyp2f2: zone maps (A), ion effects under both zonings (B). The bile-duct orientation and per-mouse FISH–Leiden agreement are drawn in `maldi_zoning_agreement`, which is in no figure, and saved in `S16A_taurocholate_orientation.csv` and `maldi_zoning_agreement_by_zone.csv`. See [Cyp2f2-free zoning check](#cyp2f2-free-zoning-check). |
 | `maldi_whole_section_zones` | Producer, in no figure. Experiment 2 FISH zone assignment and Leiden zones on both sections. |
@@ -36,7 +36,7 @@ Experiment 4 leads the Figure 4H counts because it has the mouse as the unit of 
 | Figure S16C | Producer (new panel). Agreement between the experiments on 283 one-to-one matched, unflagged ions. |
 | [Table S26](../../results/current_panels.md#tables26) | Producer. Ion statistics for both experiments, with MS1 candidate annotations, MS/MS status and the cross-experiment match. |
 | [Table S26](../../results/current_panels.md#tables26) (MS/MS) | Producer. `msms_identifications_linked.csv`: each fragment with its Experiment 4 ion and matched Experiment 2 ion. |
-| Figure S15D | Producer (24 December 2026). On-tissue iPRM-PASEF MS/MS of the four lipids named in Figure 4H, set from the validation report's own images because no raw export exists. See [On-tissue MS/MS (Figure S15D)](#on-tissue-msms-figure-s15d). The positive-ion panel was dropped on 15 December 2026 because zones cannot be assigned by FISH/IF after positive-mode MALDI-MSI. |
+| Figure S15D | Producer (24 December 2026). On-tissue iPRM-PASEF MS/MS of CerP 40:1;O2, SM 40:1;O2, PI 36:2 and PI 40:6, set from the validation report's own images because no raw export exists. See [On-tissue MS/MS (Figure S15D)](#on-tissue-msms-figure-s15d). The positive-ion panel was dropped on 15 December 2026 because zones cannot be assigned by FISH/IF after positive-mode MALDI-MSI. |
 
 ## Statistics
 

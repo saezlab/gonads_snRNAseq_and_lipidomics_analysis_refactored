@@ -3047,7 +3047,7 @@
       "title": "Xenium sex bias against zonation bias, gene by gene",
       "state": "output",
       "workflows": [
-        "10"
+        "saved_manuscript_panels"
       ],
       "assets": [
         "scripts/reports/figure_4_helpers.R",
@@ -3056,8 +3056,8 @@
         "support/FCGL_Xenium_Panel.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx"
       ],
-      "note": "Figure 4 was rebuilt on 1 January 2027 as three unframed sections - XENIUM, MALDI-MSI and SPATIAL SORTING - each a row of panels with equal white space between and around them and the right edge of all three rows flush. The page geometry is computed from the panels themselves by scripts/reports/figure_4_page.py, not measured from FCGL_Fig4.ai, which is archive. This is Figure 4A since 1 January 2027 (it was Figure 4D). Redrawn by scripts/reports/figure_4_panels.R from msp_xenium()'s own data, with the names chosen by rule rather than by hand: the example gene of each image panel beside it, then the strongest genes of that quadrant, two names to a quadrant, with Aox3 in addition; the examples are bold. Gls2, the periportal reference of 4C, is a cell type marker of the Xenium panel and not one of the 81 sex-biased genes plotted here, so it has no point. The axis limits are 15% beyond the outermost gene, to leave room for the names, which scripts/reports/figure_4_helpers.R places automatically clear of the points, the dashed lines and one another. The sex symbols stand at the ends of the y axis, as the 31 December 2026 brief asks. The retained Portal_vs_Central and All_Hepatocytes_Sex sheets are joined by gene. The colours use the display cutoff |logFC| > 0.5 on each axis. Workflow 10 rebuilds both sheets from BioImage Archive S-BIAD3448, and the saved-panel renderer draws 4D from that run with --input-root: 41 of the 81 gdg genes pass the cutoff on both axes.",
-      "producer": "saved_manuscript_panels"
+      "note": "Figure 4 was rebuilt on 1 January 2027 as three unframed sections - XENIUM, MALDI-MSI and SPATIAL SORTING - each a row of panels with equal white space between and around them and the right edge of all three rows flush. The page geometry is computed from the panels themselves by scripts/reports/figure_4_page.py, not measured from FCGL_Fig4.ai, which is archive. This is Figure 4A since 1 January 2027 (it was Figure 4D). Redrawn by scripts/reports/figure_4_panels.R from msp_xenium()'s own data, with the names chosen by rule rather than by hand: the example gene of each image panel beside it, then the strongest genes of that quadrant, two names to a quadrant, with Aox3 in addition; the examples are bold. Gls2, the periportal reference of 4C, is a cell type marker of the Xenium panel and not one of the 81 sex-biased genes plotted here, so it has no point. The axis limits are 15% beyond the outermost gene, to leave room for the names, which scripts/reports/figure_4_helpers.R places automatically clear of the points, the dashed lines and one another. The sex symbols stand at the ends of the y axis, as the 31 December 2026 brief asks. The retained Portal_vs_Central and All_Hepatocytes_Sex sheets are joined by gene. The colours use the display cutoff |logFC| > 0.5 on each axis. Workflow 10 rebuilds both sheets from BioImage Archive S-BIAD3448, and the saved-panel renderer draws the same points from that run with --input-root (xenium_sex_against_zonation): 41 of the 81 gdg genes pass the cutoff on both axes.",
+      "producer": "10"
     },
     {
       "refs": [
@@ -5457,7 +5457,7 @@
       "07c": "48e80c6b04299c9655dd6cd7d409d38900b44ad9cd884a75b112086b3ff24c05",
       "08": "2db173f3a950c8b2b10b6558ce9587abdffe0b71f6fa2b79ef34c1197f3d53f9",
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
-      "10": "c17a40f2685afb700b741e7cab9e61417dfc1768ff42cecc1d549189edb73538",
+      "10": "470f605f88bcff70a8317c2c21950a342c5bc5f83ba506cdc90f1e5f66011647",
       "11": "901e2d969fb8e36fefef1b7ac31eeae2203816e5745017cdb63c9dc8e8c0b255",
       "12": "03600e1c5102ac1109978493564ade83dcfff7340e4ee7b43265bc7009fd7d89",
       "14": "520cdf347ba88985f8b05b5f7f42f9e15990bde468bb6642c42bb7448933ab18",
@@ -5473,7 +5473,7 @@
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "0cb828c17862176b4824609c09af1a3a78aaf99a1f4105254419a3725586bf0b",
       "29": "9c514f0c0c9628e659554e5a95215b60839b1fdf8b0428d6cb34865b2139e99f",
-      "30": "087a351f9099453aaa540b79716659d94aec05d73c924c6deba2de6c8ee09dca",
+      "30": "504ac677287e0815be79d227e9723a52f559994ad20745241bcd9836ee9c7fea",
       "31": "14350126a3d59c006f5e9c2ee289839215dbef9b447943224b84c5017f4aab3a",
       "32": "17cd37d76b059b0fcfb07f48b4ddd69838a6b938885a1e3ac12f2c731c698db8",
       "33": "024bd0ff820bc119e916b637cfcdc028e981e003bc6ebc1ffa3356fad7c5d607",
@@ -5517,7 +5517,7 @@
       "enzyme_knockdown_design_schematic": "b401c2c1179facc590076089744568cd8841f1860212dabe249c051a9ab8d91b",
       "enzyme_panel_zonation": "a330b4df42e9e388844a7010d9aa5e880f789ae28a8c3d440ef8c763a2b42a03",
       "mouse_proteome_panels": "17e38c34af742f216d5353d9ddf9ef415daefc775c99ae9f57c9a2ed37daf8e4",
-      "saved_manuscript_panels": "f9760bcc4427651a21c5775598b0db49a5f0c8220906807d7c7408b3cef25873",
+      "saved_manuscript_panels": "b078fb7fddbab8b647f7a27a903087003658586acf1eaecc874f270da1abc852",
       "spatial_sorting_design_schematic": "ecfdedc7e17edc0e6782c3800721e1c5b94404062b06b661c74d1c3fa637fdbe",
       "sphingolipid_chain_length_panels": "9064c8e561857e9a69a60cec1af325c33e4f6bf147eb2e2aeec3eb629e25651f"
     },

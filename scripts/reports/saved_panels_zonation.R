@@ -12,7 +12,7 @@ msp_selected_threshold <- function(metrics, threshold = 4.4) {
 }
 
 msp_zone_scatter <- function(panel, io, paths) {
-  if (panel == "4B") {
+  if (panel == "old_4B") {
     contrasts <- msp_zonation_contrasts(io, paths)
     x <- subset(contrasts, contrast == "portal_vs_Central")
     y <- subset(contrasts, contrast == "testes_vs_ova")
@@ -86,20 +86,20 @@ msp_zone_scatter <- function(panel, io, paths) {
     ggplot2::geom_point(data = bg, colour = "#CECECE", size = if (panel == "5A") .7 else .51, stroke = 0) + annotations +
     ggplot2::geom_point(data = foreground, ggplot2::aes(colour = category), size = if (panel == "5A") 1.05 else .65, stroke = 0) +
     msp_placed_labels(d, placement, "gene", "plot_x", "plot_y", c(msp_zonal_colours, Other = "grey60"), gap = .25, size = 7, face = "italic",
-      line = if (panel == "4B") msp_linewidth(.2) else msp_pt_to_linewidth(.258)) +  # 5A: the leader weight of Figure 1C
+      line = if (panel == "old_4B") msp_linewidth(.2) else msp_pt_to_linewidth(.258)) +  # 5A: the leader weight of Figure 1C
     ggplot2::scale_colour_manual(values = c(msp_zonal_colours, Other = "#666666"), guide = "none") +
     ggplot2::scale_x_continuous(breaks = c(-1, -.5, 0, .5, 1) * low, labels = msp_sparse_labels(c(-low, 0, low))) +
     ggplot2::scale_y_continuous(breaks = c(-1, -.5, 0, .5, 1) * low, labels = msp_sparse_labels(c(-low, 0, low))) +
-    ggplot2::coord_fixed(xlim = bounds, ylim = if (panel == "4B") c(-21.8, 22.9) else bounds, expand = FALSE) +
+    ggplot2::coord_fixed(xlim = bounds, ylim = if (panel == "old_4B") c(-21.8, 22.9) else bounds, expand = FALSE) +
     ggplot2::labs(x = axis_names[[1L]], y = axis_names[[2L]]) + msp_theme() +
-    # 4A only, where the y-axis title sat too far out and has to match the x axis: the y-axis
+    # old 4B only, where the y-axis title sat too far out and has to match the x axis: the y-axis
     # title sat ~0.25 mm further from its tick labels than the x-axis title does, because the
     # rotated glyph box clears the widest label. Trim the right margin so the two gaps match.
     (if (panel == "5A") msp_markdown_titles() + ggplot2::theme(axis.title.y = ggtext::element_markdown(
       angle = 90, margin = ggplot2::margin(r = 1.3))) else NULL)
   tables <- c(list(points = d), output_tables)
-  if (panel == "4B") {
-    # No lobule of its own: the one of Figure 4A stands beside it, its gap level with zero on this y axis. The page is
+  if (panel == "old_4B") {
+    # No lobule of its own: the one of old Figure 4A stood beside it, its gap level with zero on this y axis. The page is
     # that of Figure 4C, so the two plots have one size and one level.
     return(msp_panel(msp_page(194, 206, list(msp_page_text("", 0, 0)), plot, c(0, 0, 194, 206)), tables,
       msp_page_mm(194), msp_page_mm(206), "transparent"))
@@ -441,7 +441,7 @@ msp_zone_threshold <- function(io, paths) {
 
 msp_zonation <- function(panel, io, paths) {
   switch(panel,
-    `4B` = msp_zone_scatter(panel, io, paths), `5A` = msp_zone_scatter(panel, io, paths),
+    `old_4B` = msp_zone_scatter(panel, io, paths), `5A` = msp_zone_scatter(panel, io, paths),
     `5B` = msp_zone_counts(io, paths), `5C` = msp_zone_classes(io, paths), `5D` = msp_zonal_boxes(io, paths),
     S14C = msp_zonal_heatmap(panel, io, paths), S14F = msp_zonal_heatmap(panel, io, paths), S17B = msp_zone_threshold(io, paths))
 }

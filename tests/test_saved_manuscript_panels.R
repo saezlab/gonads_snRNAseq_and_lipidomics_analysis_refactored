@@ -61,7 +61,7 @@ stopifnot(identical(two_b$in_display_range, abs(two_b$PC1) <= 134.5), sum(!two_b
   all(two_d$in_display_range == (abs(two_d$RNA) <= 25)))
 
 two_f <- msp_expression("2D", io, paths)$data$points
-four_d <- msp_expression("4D", io, paths)$data$points
+four_d <- msp_expression("xenium_sex_against_zonation", io, paths)$data$points
 stopifnot(nrow(two_f) == 81L, nrow(four_d) == 81L, setequal(two_f$gene, four_d$gene),
   all(four_d$sex_logfc == -two_f$logfoldchanges[match(four_d$gene, two_f$gene)]))
 
@@ -107,7 +107,7 @@ for (label in c("3F", "S9C", "3G", "3G_male", "5F")) {
   stopifnot(identical(floor(c(panel$width, panel$height) / 25.4 * 72),
     switch(label, `5F` = c(200, 199), `S9C` = c(167, 189), c(156, 218))))
 }
-zone <- msp_zonation("4B", io, paths)$data$counts
+zone <- msp_zonation("old_4B", io, paths)$data$counts
 stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP == zone$dual_bias,
   sum(msp_zonation("5B", io, paths)$data$points$n_genes) == 173L,
   nrow(msp_zonation("5C", io, paths)$data$species) == 1048L,

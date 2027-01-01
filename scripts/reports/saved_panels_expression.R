@@ -486,9 +486,9 @@ msp_xenium <- function(panel, io, paths) {
     hjust = c(1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1),
     lead_x = c(NA, NA, NA, NA, NA, 2.3, NA, NA, NA, NA, NA, NA), lead_y = c(NA, NA, NA, NA, NA, 2.9, NA, NA, NA, NA, NA, NA))
   stopifnot(setequal(placement$gene, d$gene[d$labelled]))
-  # Aox3, the gene of the images in Figure 4E, passes the sex threshold only and is named in black.
+  # Aox3, the gene of the images in Figure 4C, passes the sex threshold only and is named in black.
   aox3 <- data.frame(gene = "Aox3", label_x = .72, label_y = -3.75, hjust = 0)
-  stopifnot("Aox3 of Figure 4D has left its group" = identical(d$category[d$gene == "Aox3"], "Testes only"))
+  stopifnot("Aox3 of Figure 4A has left its group" = identical(d$category[d$gene == "Aox3"], "Testes only"))
   colours <- c(Other = "#DEDEDE", `PP only` = "#D3D3D3", `PC only` = "#C3C3C3",
     `Ovaries only` = "#EABDB9", `Testes only` = "#BBCAF0", msp_zonal_colours)
   d <- d[order(match(d$category, names(colours))), ]
@@ -519,7 +519,7 @@ msp_xenium <- function(panel, io, paths) {
 msp_expression <- function(panel, io, paths) {
   if (panel %in% c("2B", "old_2B", "old_2C", "cell_type_pseudobulk_pca")) return(msp_expression_pca(panel, io, paths))
   if (panel %in% c("old_2D", "S4E")) return(msp_expression_agreement(panel, io, paths))
-  if (panel %in% c("2D", "4D")) return(msp_xenium(panel, io, paths))
+  if (panel %in% c("2D", "xenium_sex_against_zonation")) return(msp_xenium(panel, io, paths))
   if (panel == "S3I") return(msp_pathway_heatmap(io, paths))
   if (panel == "xx_testes_vs_ovaries_hepatocyte_genes") {
     result <- msp_volcano(msp_rna_effects(io, paths, "XXT vs XXO"), "Difference, XXT vs XXO (SD)",

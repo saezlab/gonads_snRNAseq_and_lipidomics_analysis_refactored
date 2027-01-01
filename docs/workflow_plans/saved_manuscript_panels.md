@@ -4,7 +4,7 @@ Run the plot-only entry from the repository root with a fresh destination.
 
 ```sh
 Rscript scripts/reports/render_saved_manuscript_panels.R --output=results/runs/revised_saved_panels
-Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2D,3C,4D --output=results/runs/selected_manuscript_panels
+Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2D,3C,xenium_sex_against_zonation --output=results/runs/selected_manuscript_panels
 ```
 
 The default renders all 44 labels below using the selected release. `--panels`
@@ -32,7 +32,7 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
 | S8A–B, S19C | 03, 06, 15. Chain parsing and summaries of saved FCG effects, and exact species matches to the saved within-sex diet effects. | `figure_s11.R`, `figure_s24.R` |
 | old 2B–D, S3I, S4E, `cell_type_pseudobulk_pca`, `xx_testes_vs_ovaries_hepatocyte_genes` | 01 and 02. Centred PCA from the released scaled pseudobulks, followed by saved effect, enrichment and concordance tables. | `figure_2.R`, `figure_s5.R`, `figure_s6.R`, `figure_s7.R` |
 | 2B | 01. The PC1 ridges of old 2C on a page of their own, with the separation of the sexes per cell type written beside it. | `figure_2.R` |
-| 2D, 4D | 10. Use the retained `All_Hepatocytes_Sex` and `Portal_vs_Central` workbook sheets and the `gdg` genes from the Xenium panel. `--input-root` pointed at a Workflow 10 run draws them from the rebuilt workbooks. | `figure_2.R`, `figure_4.R` |
+| 2D, `xenium_sex_against_zonation` (the data of 4A) | 10. Use the retained `All_Hepatocytes_Sex` and `Portal_vs_Central` workbook sheets and the `gdg` genes from the Xenium panel. `--input-root` pointed at a Workflow 10 run draws them from the rebuilt workbooks. | `figure_2.R`, `figure_4.R` |
 | 3A–C | 03 and 04. The selected HDF5 model, enrichment fit, sparse graph and lipid contrast determine the quantitative Figure 3 components. 3B also reads its node positions from `support/Fig3B_network_layout.csv`. | `figure_3.R` and the artwork in `FCGL_Fig3.ai` |
 | S9A | 03 and 04. The full 98-node, 231-edge sparse network, released edge table, lipid contrast and full Cytoscape view. | Released Workflow 04 network and `cor_networks_MOFA.cys` |
 | 3F, 3G (two pages), S9C, 5F | 04, 05, 07 and 11. Use the matched-lipid siRNA results, sex-matched full KO references and the stated male-periportal result. | `figure_3.R`, `figure_5.R` |
@@ -80,7 +80,7 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
   none. Lipid tiles are 61.1 x 19.9 pt, twice their earlier area, because 54 tiles of twice the width and height leave no
   room for the TFs and genes on a sheet shared with S12A (James, 24 December 2026).
   The node CSV keeps both the saved and displayed coordinates.
-- Figure 4B validates dual-bias counts from the two saved BH families. Figure
+- Old Figure 4B validates dual-bias counts from the two saved BH families. Figure
   4A and S17B use the published cutoff of 4.4 and check that it scores within 1% of
   the maximum in the saved threshold table. Figure 5C assigns lipid sex-bias
   groups by the sign of the lipid effect. Its PC/PP summaries use pooled
@@ -132,7 +132,7 @@ are in the [workflow reference](../WORKFLOW_REFERENCE.md#workflow-saved_manuscri
 
 ## Pending source files
 
-The renderer produces Figures 3A–C and 4B whole. Microscopy and design
+The renderer produces Figures 3A–C and old Figure 4B whole. Microscopy and design
 drawings are assembly assets. [Workflow 19's plasma mode](19_manuscript_cohort_panels.md#published-human-plasma-lipid-comparison)
 rebuilds Figures 1J–L, S2D and Table S3b from the published workbooks; `--cohort=subclass` rebuilds Figures S2E and S2B.
 [Workflow 19's assignment comparison](19_manuscript_cohort_panels.md#score-based-and-two-marker-zonation)

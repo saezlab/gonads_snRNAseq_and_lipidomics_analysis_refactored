@@ -2,7 +2,7 @@
 
 ## Authoritative execution contract (25 November 2026)
 
-The December Figure 4B, 5A–D, S14C, S14F and S17B layouts read the saved
+The December old Figure 4B, 5A–D, S14C, S14F and S17B layouts read the saved
 expanded-marker contrasts, selected programmes, memberships and threshold
 tables. See the [saved-panel replay](saved_manuscript_panels.md).
 
@@ -180,7 +180,7 @@ retaining CoQ8, CoQ9 and Uridine-5-diphosphoacetylglucosamine in the full
 1,254-feature universe.
 
 Panel paths and source tables are listed in `fcg_panel_manifest.csv`; numerical
-keys are in `fcg_metric_ledger.csv`. The adapter supplies Figure 4B, Figure
+keys are in `fcg_metric_ledger.csv`. The adapter supplies old Figure 4B, Figure
 4A/B-counts/C/D and the S17B threshold panel, with Figure 5F from the validation
 branch. It does not regenerate nucleus composition or marker-QC panels.
 The historical Figure 5C butterfly groups by lipid differential-abundance sex
@@ -188,7 +188,7 @@ direction and pooled PP/PC gene association. That calculation is retained and
 explicitly documented; an additional class-fraction heatmap uses the actual
 four gene-sex/zone contexts and has a separate source table/manifest entry.
 
-The Figure 4B manuscript claim is reproduced from the WF05 sex-FDR set:
+The old Figure 4B manuscript claim is reproduced from the WF05 sex-FDR set:
 historical 2,783/4,276 (1,441 PC; 1,342 PP), revised 2,901/4,449
 (1,539 PC; 1,362 PP). A separate audit holds the unchanged WF02 whole-hepatocyte
 sex-FDR set fixed at 4,103 genes. Display colouring in the faithful WF05

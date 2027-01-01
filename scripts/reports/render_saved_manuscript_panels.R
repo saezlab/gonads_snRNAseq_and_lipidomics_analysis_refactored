@@ -16,10 +16,10 @@ source("scripts/reports/saved_panels_zonation.R")
 # drill-downs; they are drawn by scripts/reports/cohort_panels_subclass.R under Workflow 19.
 saved_panel_groups <- list(lipids = c("1B", "1C", "1D", "1E", "1F", "1G", "1H", "S1A", "S1B", "S1C", "S1D", "S1E",
   "S8A", "S8B", "S19C", "lipid_classes_below_enrichment_threshold"),
-  expression = c("old_2B", "old_2C", "old_2D", "2B", "2D", "4D", "S3I", "S4E", "cell_type_pseudobulk_pca",
-    "xx_testes_vs_ovaries_hepatocyte_genes", "xenium_panel_gene_selection"),
+  expression = c("old_2B", "old_2C", "old_2D", "2B", "2D", "S3I", "S4E", "cell_type_pseudobulk_pca",
+    "xx_testes_vs_ovaries_hepatocyte_genes", "xenium_panel_gene_selection", "xenium_sex_against_zonation"),
   networks = c("3A", "3B", "3C", "3F", "3G", "3G_male", "5F", "S9C", "S9A"),
-  zonation = c("4B", "5A", "5B", "5C", "5D", "S14C", "S14F", "S17B"))
+  zonation = c("old_4B", "5A", "5B", "5C", "5D", "S14C", "S14F", "S17B"))
 
 # Panels that are in no figure have no entry in the manuscript index.
 saved_unplaced_panels <- list(
@@ -30,7 +30,10 @@ saved_unplaced_panels <- list(
   xx_testes_vs_ovaries_hepatocyte_genes = list(sections = list("02"), workflows = list("02"),
     title = "XX-testes versus XX-ovaries in hepatocytes"),
   xenium_panel_gene_selection = list(sections = list("02"), workflows = list("02"),
-    title = "FCG hepatocyte expression of Xenium panel genes"))
+    title = "FCG hepatocyte expression of Xenium panel genes"),
+  # The data and the first layout of Figure 4A, which scripts/reports/figure_4_panels.R draws from the same function.
+  xenium_sex_against_zonation = list(sections = list("04"), workflows = list("10"),
+    title = "Xenium sex bias against zonation bias, first layout"))
 
 saved_panel_usage <- function() {
   paste0("Rscript scripts/reports/render_saved_manuscript_panels.R --output=FRESH_DIR",
