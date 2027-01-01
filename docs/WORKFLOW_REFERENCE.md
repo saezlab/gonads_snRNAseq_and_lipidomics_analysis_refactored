@@ -378,7 +378,7 @@ Import the two sci-RNA-seq alignment runs of the csb264 Pnpla3-knockout liver co
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Pnpla3 alignments, workbook and annotation<br>Raw counts for both runs, the recorded sex and genotype of each animal, and the shared GTF. | `/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20261127_42888/42888/alignment`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20261127_44767/44767/alignment`<br>`<FCGL_MISC_ROOT>/pnpla3ko_sci/metadata_pnpla3ko_sci.xlsx`<br>`<FCGL_GTF_VM34>` | external<br>import | External / runtime-supplied<br>External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT, FCGL_MISC_ROOT and FCGL_GTF_VM34 to point at copies. |
+| Pnpla3 alignments, workbook and annotation<br>Raw counts for both runs, the recorded sex and genotype of each animal, and the shared GTF. | `/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20270101_42888/42888/alignment`<br>`/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20270101_44767/44767/alignment`<br>`<FCGL_MISC_ROOT>/pnpla3ko_sci/metadata_pnpla3ko_sci.xlsx`<br>`<FCGL_GTF_VM34>` | external<br>import | External / runtime-supplied<br>External DKFZ/HPC input, not a public-clone prerequisite. Override DO_ROOT, FCGL_MISC_ROOT and FCGL_GTF_VM34 to point at copies. |
 | Published zonation marker list<br>The same published markers Figure S14G uses. | `data/RNA/zonation/current/Zonation_Genes.csv` | curated<br>zonation | Shipped in Git<br>Shipped in Git; the script resolves it relative to the repository root, so run from there. |
 
 | Output | Location | Mode |

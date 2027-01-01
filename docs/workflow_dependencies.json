@@ -521,8 +521,8 @@
     {
      "name": "Pnpla3 alignments, workbook and annotation",
      "paths": [
-      "/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20261127_42888/42888/alignment",
-      "/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20261127_44767/44767/alignment",
+      "/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20270101_42888/42888/alignment",
+      "/omics/odcf/analysis/OE0538_projects/DO-0012/processed_sci-seq_data/20270101_44767/44767/alignment",
       "<FCGL_MISC_ROOT>/pnpla3ko_sci/metadata_pnpla3ko_sci.xlsx",
       "<FCGL_GTF_VM34>"
      ],

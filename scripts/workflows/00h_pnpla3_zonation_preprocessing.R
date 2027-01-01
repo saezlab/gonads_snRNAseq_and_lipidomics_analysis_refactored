@@ -57,23 +57,25 @@
 #
 ################################################################################
 #
-# DEVIATION 1 - the two runs are INCOMPLETELY ALIGNED, and the gaps are
-# complementary. Both STAR runs were interrupted on 2026-11-27: each wrote
-# GeneFull_Ex50pAS output for only 17 of the 21 libraries and left a bare
-# `__STARtmp` directory for the other four.
-#   20261127_42888 is missing csb264-6, -15, -18, -29
-#   20261127_44767 is missing csb264-11, -17, -19, -22
-# The union covers all 21 libraries, so no animal is lost, but 13 animals are
-# represented by nuclei from both runs and 8 by one run only. Per-animal nucleus
-# yield therefore carries a technical, run-driven component that no other cohort
-# in this paper has, and the gap is not balanced across groups: it removes one
-# run from two of the five male controls (csb264-11, -15) and from one of the
-# seven female controls (csb264-22), which is exactly the contrast this cohort
-# exists to make. `n_runs` is carried per sample and written to qc_summary.csv,
-# and the zone proportions are reported with it, so the imbalance can be judged.
-# It is NOT corrected for: correcting it would mean either discarding the second
-# run for all animals (losing ~40% of the nuclei) or downsampling, neither of
-# which any other cohort does. See the report accompanying this script.
+# DEVIATION 1 - RESOLVED on 2027-01-01 by realigning both runs from the FASTQs.
+# Both runs now carry GeneFull_Ex50pAS output for all 21 libraries (21/21 STAR
+# alignments finished successfully in each), so every animal is represented by
+# nuclei from BOTH runs and `n_runs` is 2 throughout. The imbalance described
+# below no longer applies and nothing is left to judge or correct for.
+#
+# The history, kept because it explains earlier numbers: both STAR runs were
+# interrupted on 2026-11-27, each writing output for only 17 of the 21 libraries
+# and leaving a bare `__STARtmp` directory for the other four.
+#   20261127_42888 was missing csb264-6, -15, -18, -29
+#   20261127_44767 was missing csb264-11, -17, -19, -22
+# The union covered all 21 libraries, so no animal was lost, but 13 animals had
+# nuclei from both runs and 8 from one run only, and the gap was not balanced
+# across groups: it removed one run from two of the five male controls
+# (csb264-11, -15) and from one of the seven female controls (csb264-22), which
+# is exactly the contrast this cohort exists to make. Per-animal nucleus yield
+# therefore carried a technical, run-driven component. The two 20261127_*
+# folders were deleted on 2027-01-01 once the new alignments were verified;
+# `n_runs` is still carried per sample and written to qc_summary.csv.
 #
 # DEVIATION 2 - none in the merge RULE, but the reason it is the right one had
 # to be established rather than assumed. The two runs were sequenced on
@@ -157,8 +159,8 @@ gtf_pn <- Sys.getenv("FCGL_GTF_VM34", "annotations/gencode.vM34.basic.annotation
 
 # the two alignment runs, in the order they are merged
 runs_pn <- c(
-  b42888 = file.path(DO_ROOT, "processed_sci-seq_data/20261127_42888/42888/alignment"),
-  b44767 = file.path(DO_ROOT, "processed_sci-seq_data/20261127_44767/44767/alignment")
+  b42888 = file.path(DO_ROOT, "processed_sci-seq_data/20270101_42888/42888/alignment"),
+  b44767 = file.path(DO_ROOT, "processed_sci-seq_data/20270101_44767/44767/alignment")
 )
 
 stage <- Sys.getenv("PNPLA3_STAGE", "all")   # all | import | main | zonation
