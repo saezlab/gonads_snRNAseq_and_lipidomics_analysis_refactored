@@ -52,7 +52,7 @@ names(FKB_SET_SHORT) <- FKB_TEST
 ## ---- the arms ---------------------------------------------------------------
 
 # The gonadal colour of an arm is the sign of the depleted gene's own hepatocyte gonadal logFC, read
-# from the saved fit, as Figures 2G to old 3G read it. A gene with no significant bias is drawn grey.
+# from the saved fit, as Figures 2G, 2H and S8D read it. A gene with no significant bias is drawn grey.
 fkb_arms <- function(arms = FKB_ARMS, dir_S02 = FKB_S02) {
   ttop <- utils::read.csv(file.path(dir_S02, "pseudobulk/ttop_full_long.csv"),
                           stringsAsFactors = FALSE)

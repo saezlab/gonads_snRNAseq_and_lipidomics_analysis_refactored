@@ -261,7 +261,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg \
 Use `--cohort=cf453`, `gdx`, `p14` or `human` for the independent
 follow-ups. The [Workflow 19 plan](docs/workflow_plans/19_manuscript_cohort_panels.md)
 lists the five supplied inputs, manuscript outputs and verified comparisons.
-Use `--panels=4A,S13B` for the compact FCG replay. The full FCG replay also
+Use `--panels=S14G,S13B` for the compact FCG replay. The full FCG replay also
 uses the marker counts and ranks of each nucleus. Human fitting starts
 at the donor-zone pseudobulks and checks the supplied fitted roster.
 

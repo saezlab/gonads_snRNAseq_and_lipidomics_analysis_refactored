@@ -27,7 +27,7 @@ msp_rna_pca <- function(io, paths, pooled) {
   }, if (pooled) "pooled FCG pseudobulk PCA" else "per-cell-type FCG pseudobulk PCA")
 }
 
-# old Figures 2B and 2C as they were assembled in FCGL_Fig2.ai: the per-cell-type ridges of the PC1 score at the top,
+# Figure S4F and old Figure 2C as they were assembled in FCGL_Fig2.ai: the per-cell-type ridges of the PC1 score at the top,
 # the hepatocyte volcano of the same contrast framed below, and a bracket from the hepatocyte row to that frame.
 # Until 23 December 2026 the two were simply stacked by patchwork and the assembly was hand-made in Illustrator.
 # Everything below is points from the top left corner of the page, as Illustrator counts them, measured off the
@@ -47,11 +47,25 @@ MSP_PCA_VOLCANO <- c(left = 20.36, top = 186.49, right = 150.07, bottom = 308.62
 # axes, ticks, ridge baselines, the gate and the frame. The bracket was .5 pt, the baselines and the frame .3.
 MSP_PCA_CONNECTOR <- .4
 MSP_PCA_RULE <- .2
+# Where Figure S4F stands on the assembled page of Figure S4 and its scale there, in points from the top left corner. The
+# bracket and its line go on the page's line grid at that place, so they have one rendered thickness; a change of the row
+# A, F moves the panel and tests/test_figure_s4_page.py then fails until these three numbers follow.
+MSP_S4F_PLACE <- c(left = 442.797, top = 22.766, scale = .97561)
+msp_s4f_grid <- function(v, axis) {
+  from <- MSP_S4F_PLACE[[axis]]; k <- MSP_S4F_PLACE[["scale"]]
+  ((round((from + v * k - .24) / .72) * .72 + .24) - from) / k
+}
 msp_pca_furniture <- function(chromosome, colour) {
   left <- MSP_PCA_RIDGE[[if (chromosome) "left_2B" else "left_2C"]]
   legend_x <- if (chromosome) c(67.02, 116.39) else c(38.61, 97.47)
   bracket <- if (chromosome) c(x = 145.01, top = 8.91, bottom = 23.40, stem = 14.42, out = 151.37) else
     c(x = 137.56, top = 4.11, bottom = 23.23, stem = 13.67, out = 151.43)
+  connector <- MSP_PCA_CONNECTOR
+  if (chromosome) {
+    bracket[c("x", "out")] <- msp_s4f_grid(bracket[c("x", "out")], "left")
+    bracket[c("top", "bottom", "stem")] <- msp_s4f_grid(bracket[c("top", "bottom", "stem")], "top")
+    connector <- connector / MSP_S4F_PLACE[["scale"]]
+  }
   rows <- lapply(seq_along(MSP_PCA_ROWS), function(i) {
     name <- unname(msp_cell_types)[i]
     grid::grobTree(
@@ -66,9 +80,9 @@ msp_pca_furniture <- function(chromosome, colour) {
     msp_page_text(names(colour)[2L], MSP_PCA_VOLCANO[["right"]], 325.25, 7.5, colour = unname(colour[2L]), hjust = 1),
     msp_page_line(MSP_PCA_FRAME[c("left", "right", "right", "left", "left")],
       MSP_PCA_FRAME[c("top", "top", "bottom", "bottom", "top")], MSP_PCA_RULE),
-    msp_page_bracket(bracket[["x"]], bracket[c("top", "bottom")], arm = -2.81, line = MSP_PCA_CONNECTOR),
+    msp_page_bracket(bracket[["x"]], bracket[c("top", "bottom")], arm = -2.81, line = connector),
     msp_page_line(c(bracket[["x"]], rep(bracket[["out"]], 2L)),
-      c(rep(bracket[["stem"]], 2L), MSP_PCA_FRAME[["top"]]), MSP_PCA_CONNECTOR)),
+      c(rep(bracket[["stem"]], 2L), MSP_PCA_FRAME[["top"]]), connector)),
     if (chromosome) NULL else list(msp_page_text("Density per cell type", 139.15, 75.21, 9, hjust = .5, rot = -90)))
 }
 
@@ -102,7 +116,7 @@ msp_pca_regions <- function(chromosome) {
     region(unname(MSP_PCA_VOLCANO[c("left", "top", "right", "bottom")]), volcano))
 }
 
-# Figure 2B: the PC1 ridges alone, on a page of their own. Old Figures 2B and 2C carried the ridges above a
+# Figure 2B: the PC1 ridges alone, on a page of their own. Figure S4F and old Figure 2C carried the ridges above a
 # volcano; Figure 2B is the ridge half only, 16 pt wider than the artwork's and with its own words. Data,
 # density and colours are the ones msp_expression_pca() draws for old 2C; the page and the labels are new.
 MSP_2B_PAGE <- c(width = 137, height = 154)
@@ -179,7 +193,7 @@ msp_expression_pca <- function(panel, io, paths) {
         y = sprintf("PC2 (%.0f%%)", fit$variance$percent[2L])) + msp_theme()
     return(msp_panel(p, list(points = points, variance = fit$variance), 88, 62))
   }
-  chromosome <- panel == "old_2B"
+  chromosome <- panel == "S4F"
   colour <- if (chromosome) ALLOSOME_COLORS else GONADAL_COLORS
   contrast <- if (chromosome) "XY vs XX" else "Testes vs Ovaries"
   d <- msp_rna_pca(io, paths, pooled = FALSE)
@@ -189,13 +203,13 @@ msp_expression_pca <- function(panel, io, paths) {
   d$in_display_range <- abs(d$PC1) <= MSP_PCA_PC1
   # Ridge height as a share of the row spacing. old 2C's ridges are the shorter ones: at .9 the top row would
   # reach the group names and, because it would then set the top of the plot, push the five rows of old 2C out of
-  # line with those of old 2B. .808 is the height in the artwork, and leaves the rows of the two panels level.
+  # line with those of S4F. .808 is the height in the artwork, and leaves the rows of the two panels level.
   ridges <- ggplot2::ggplot(d, ggplot2::aes(PC1, cell, fill = group)) +
     ggridges::geom_density_ridges(scale = if (chromosome) .9 else .808, alpha = .7, colour = NA) +
     ggplot2::scale_fill_manual(values = colour, guide = "none") + ggplot2::labs(x = "PC1 score", y = NULL) +
     ggplot2::scale_x_continuous(breaks = c(-100, 0, 100), labels = msp_sparse_labels(c(-100, 0, 100)),
       expand = c(0, 0)) +
-    # The bottom row sits on the x axis and the headroom above the top one is fixed, so that the five rows of old 2B
+    # The bottom row sits on the x axis and the headroom above the top one is fixed, so that the five rows of S4F
     # and old 2C stand at the same heights, 27.28 pt apart, as they do in the artwork.
     ggplot2::scale_y_discrete(expand = ggplot2::expansion(add = c(0, .838))) +
     ggplot2::coord_cartesian(xlim = c(-1, 1) * MSP_PCA_PC1) +
@@ -404,10 +418,10 @@ msp_xenium <- function(panel, io, paths) {
   if (panel == "2D") {
     d$plot_effect <- pmax(-5, pmin(5, d$logfoldchanges))
     d$plot_logq <- pmin(200, -log10(pmax(d$pvals_adj, .Machine$double.xmin)))
-    # 2D carries the same curved threshold lines as the old 2B-2C volcanoes.
+    # 2D carries the same curved threshold lines as the S4F and old 2C volcanoes.
     # msp_volcano()'s gate, in this panel's own rotated axes: the significance axis runs across and the
     # fold change up, so the curve is read as x = gate(y) rather than y = gate(x). The function is the
-    # one volcano_nice() uses and old 2B and old 2C draw, with the same two constants - the 0.05 significance
+    # one volcano_nice() uses and S4F and old 2C draw, with the same two constants - the 0.05 significance
     # line and an asymptote at the fold-change cut-off. In msp_volcano that asymptote is a tenth of the
     # effect axis, which here is 5, so it is 0.5: the same number this panel already used as its
     # straight cut-off, and the curve is therefore a tightening of the old rule rather than a different
@@ -446,7 +460,7 @@ msp_xenium <- function(panel, io, paths) {
     # Bold: the genes whose Xenium images are shown in Figure 2E.
     examples$face <- ifelse(examples$gene %in% c("Cyp2b9", "C8a"), "bold.italic", "italic")
     p <- ggplot2::ggplot(d, ggplot2::aes(plot_logq, plot_effect, colour = group)) +
-      # The curved gate, in the weight and colour old Figures 2B and 2C draw theirs (msp_volcano's
+      # The curved gate, in the weight and colour Figure S4F and old Figure 2C draw theirs (msp_volcano's
       # first_submission branch: solid black at 70 per cent, and 0.2 pt since 28 December 2026),
       # so the three volcanoes of Figure 2 carry one line at the house rule weight.
       ggplot2::geom_line(data = gate_curve, ggplot2::aes(x, y, group = side), inherit.aes = FALSE,
@@ -517,7 +531,7 @@ msp_xenium <- function(panel, io, paths) {
 }
 
 msp_expression <- function(panel, io, paths) {
-  if (panel %in% c("2B", "old_2B", "old_2C", "cell_type_pseudobulk_pca")) return(msp_expression_pca(panel, io, paths))
+  if (panel %in% c("2B", "S4F", "old_2C", "cell_type_pseudobulk_pca")) return(msp_expression_pca(panel, io, paths))
   if (panel %in% c("old_2D", "S4E")) return(msp_expression_agreement(panel, io, paths))
   if (panel %in% c("2D", "xenium_sex_against_zonation")) return(msp_xenium(panel, io, paths))
   if (panel == "S3I") return(msp_pathway_heatmap(io, paths))

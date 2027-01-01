@@ -499,7 +499,7 @@ sclp_panels <- function(output, supp_output, figure1_output,
   stopifnot("old Figure 2E's gonadectomy axis no longer reads sham minus GDX" = r$estimate > 0)
   cat(sprintf("old 2E: Pearson r %+.4f (p = %.3g) over all %d drawn enzymes; %+.4f (p = %.3g) over the %d sex-biased alone\n",
               r$estimate, r$p.value, nrow(sb), r_biased$estimate, r_biased$p.value, sum(sb$sex_biased)))
-  ## The p value is set as the Results text sets it, which is how old Figure 3G sets its four
+  ## The p value is set as the Results text sets it, which is how Figure S8D sets its four
   ## (James, 28 December 2026: "show the pvalues with the same format as in the results text").
   ## One figure carries one convention, so this subtitle follows even though the request named 2H.
   ## James, 30 December 2026: the correlation keeps its r; the p value and the grey zero lines go.

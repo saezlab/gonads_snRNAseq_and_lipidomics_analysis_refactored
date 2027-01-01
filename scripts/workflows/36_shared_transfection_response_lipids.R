@@ -23,7 +23,7 @@
 #              (knockdown_t_table.csv; the readout Task 1 and Figures S9E/5F use).
 #    Enzymes:  890 lipids x 5 siRNAs, limma moderated t versus Neg2, blocked on
 #              replicate set (TableS15_enzyme_knockdown_lipid_effects.csv, column
-#              t; the readout Figures old 3G and S8C and Table S15 use).
+#              t; the readout Figures S8C and S8D and Table S15 use).
 #              [Note added 24 Dec 2026, plan text left as written: that table now
 #              holds 744 lipids x 5 siRNAs. The count fell from 890 when Workflow 49
 #              took over the ion-mode merge (22 Dec 2026); the matrix read here is the

@@ -95,7 +95,7 @@ The saved-panel renderer reproduces the indexed layouts from the released data a
 The [current figure panels](results/figure_panels/README.md) are grouped by figure and available as PDF for manual assembly. The [refresh procedure](PIPELINE.md#refresh-the-current-figure-panels-and-catalog) updates these files and the local catalog of panels, source data and remaining gaps. Use `--promote-only` to update selected artwork while retaining other reviewed files.
 
 Workflow 19 has been run on all five cohort handoffs from 4 December. Its FCG
-outputs include Figure 4A, Figures S13B, S13A and S14A, Table S22 and the
+outputs include Figure S14G, Figures S13B, S13A and S14A, Table S22 and the
 executed marker ledger. The [pipeline](PIPELINE.md#consolidated-manuscript-replay-index)
 shows how to index the revised panels, supplementary tables and source data
 across the Figure 6 replay, saved panels, factorial fits, MOON and the cohorts.
@@ -124,7 +124,7 @@ The gonadectomy reversal of the hepatocyte programme (85.0% of genes, GO modules
 TF activity) is [Workflow 27](docs/workflow_plans/27_gonadectomy_reversal.md).
 The sex-label permutation behind the empirical FDR of the 173 sex-polarised zonation
 genes is [Workflow 28](docs/workflow_plans/28_zonation_sex_permutation.md).
-The Figure 4A composition rescored without sex-biased zonation markers is
+The Figure S14G composition rescored without sex-biased zonation markers is
 [Workflow 29](docs/workflow_plans/29_zonation_sex_neutral_markers.md).
 [Supplementary table files](docs/SUPPLEMENTARY_TABLE_FILES.md) lists the tracked file
 for each supplementary table.

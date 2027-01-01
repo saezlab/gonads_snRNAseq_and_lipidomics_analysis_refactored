@@ -26,9 +26,9 @@ audit, answers a different and sharper question, and it does not go our way** �
 ## Cohort
 
 The 10 wild-type C57BL/6J mice of the S-BIAD3448 tissue microarray, one liver core per
-mouse, five female and five male. **This is not the 43 Four Core Genotypes mice of Figure 4A**,
+mouse, five female and five male. **This is not the 43 Four Core Genotypes mice of Figure S14G**,
 and sex here confounds gonadal with chromosomal sex. Nothing in this workflow is a
-re-analysis of Figure 4A, and it must never be presented as one.
+re-analysis of Figure S14G, and it must never be presented as one.
 
 **The replicate unit is the mouse, never the cell.** Treating nuclei as replicates is the
 flaw this workflow exists to test, so every contrast is computed per core first and compared
@@ -70,7 +70,7 @@ imported from `scripts/workflows/10_xenium_analysis.py`, so the two workflows ca
    published merge pairs two nuclei of one type, so 0.5 + 0.5 is one vote for that type and
    the scheme reduces to counting the merged cell once.
 4. **Measures,** per core: the pericentral share of all hepatocytes (`Central` over all four
-   hepatocyte classes, the denominator Figure 4A leads with), the portal share, and
+   hepatocyte classes, the denominator Figure S14G leads with), the portal share, and
    `Central / (Central + Portal)` (the assigned-only denominator of Table S22).
 5. **Inflation** = the nucleus-counted value minus the cell-counted value, within core. This
    is the number the workflow exists to produce, and it is far better determined than the
@@ -115,7 +115,7 @@ All values are percentage points, female minus male, with 95% confidence interva
 **The sign is negative under every definition: counting nuclei instead of cells makes
 females look *less* pericentral, not more.** Pooled over both sexes the within-core shift is
 −0.75 pp (CI −0.91 to −0.60) under `published` and −0.57 pp (−0.73 to −0.41) under
-`candidate`. The magnitude is under one point against the 8.2-point gap Figure 4A reports
+`candidate`. The magnitude is under one point against the 8.2-point gap Figure S14G reports
 (median pericentral fraction 0.4793 female against 0.3974 male, Workflow 29).
 
 ### Goldfarb's two premises
@@ -134,7 +134,7 @@ inflates the **periportal** share (+0.66 pp, CI +0.23 to +1.10), not the pericen
 ### What this cohort cannot do
 
 5 against 5 gives 80% power at 6.60 pp on the pericentral share of hepatocytes and 9.30 pp
-on `Central / (Central + Portal)`. **This cohort cannot test a sex difference of Figure 4A's
+on `Central / (Central + Portal)`. **This cohort cannot test a sex difference of Figure S14G's
 size and must not be offered as if it could.** Its pericentral share is flat (+0.17 pp, CI
 −4.59 to +4.93); its portal share is not (−7.42 pp, CI −11.11 to −3.73, Welch p = 0.0017).
 The hepatocyte classes themselves differ strongly between the sexes (`Other_hep` 33.4%
@@ -145,7 +145,7 @@ cancels.
 
 ## Second step · the Xenium zonation call is not free of the marker problem
 
-Figure 4A's pericentral fraction "depends in part on zonal markers that are themselves
+Figure S14G's pericentral fraction "depends in part on zonal markers that are themselves
 sex-biased", which is why the paper does not interpret those proportions as a difference in
 compartment size. Xenium counts cells, so it is free of binucleation. It is **not** free of
 the marker problem.
@@ -172,7 +172,7 @@ the zones.
 Two things follow, and both are uncomfortable.
 
 1. **Cyp2e1, Glul, Cyp2f2 and Sds are, by name, four of the eleven `published30` markers
-   Workflow 29 identified as the sex-biased markers that compromised the Figure 4A score.**
+   Workflow 29 identified as the sex-biased markers that compromised the Figure S14G score.**
    This is not an analogous fault in a different medium; it is the same genes. The
    proportion is worse here, 4 of 7 against 11 of 30, because the panel carries so few
    zonation genes.

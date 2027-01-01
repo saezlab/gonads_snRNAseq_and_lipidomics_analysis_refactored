@@ -17,8 +17,8 @@ CANON = "results/figure_panels"
 SUPERSEDED = "_illustrator_superseded/"
 # Panels offered for a figure the manuscript does not yet carry; not canonical until taken up.
 CANDIDATES = "_candidates/"
-# Panels that left the main figures. They keep the label they had, as old_Fig2B in the file
-# old_Figure2B.pdf, and are indexed under orphaned_panels in the spec. To move one here: git mv its
+# Panels that left the main figures. They keep the label they had, as old_Fig2C in the file
+# old_Figure2C.pdf, and are indexed under orphaned_panels in the spec. To move one here: git mv its
 # files, move its entry there, drop its letter from "figures" and its rows from the manifest and the
 # main-figure layout, and add its row to the README of the folder.
 ORPHANED = "orphaned_panels/"

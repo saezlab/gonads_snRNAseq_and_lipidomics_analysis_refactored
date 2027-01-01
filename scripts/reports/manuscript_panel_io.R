@@ -2,7 +2,7 @@
 manuscript_panel_font <- "Arial"
 
 # Files of a manuscript panel are named by its label; a panel that is in no figure keeps its descriptive name.
-# A panel that left the main figures keeps the label it had, as old_2B, and its file is old_Figure2B
+# A panel that left the main figures keeps the label it had, as old_2C, and its file is old_Figure2C
 # (results/figure_panels/orphaned_panels/); its entry in the index is under orphaned_panels.
 manuscript_panel_stem <- function(panel) {
   sub("^((?:old_)?)(S?[0-9]+[A-Z](?:_[a-z]+)?)$", "\\1Figure\\2", panel, perl = TRUE)
@@ -363,7 +363,7 @@ msp_zone_corner_labels <- function(size = 7) {
 # Labels at fixed positions, each joined to its point by a straight leader line. placement needs the key
 # column, label_x, label_y and hjust (0 = text starts at label_x, 1 = text ends there). The line starts beside
 # the text, or at lead_x, lead_y where those are given, and a FALSE in a lead column leaves it out for a label
-# that already sits beside its point (old Figure 2B).
+# that already sits beside its point (Figure S4F).
 msp_placed_labels <- function(points, placement, key, x, y, colour, gap, size = 7, face = "plain", line = .2) {
   d <- merge(points, placement, by = key)
   stopifnot(nrow(d) == nrow(placement))
@@ -860,7 +860,7 @@ msp_page_matrix_icon <- function(x, y, width, height, columns, rows, line = .2, 
 # A page of width x height points holding furniture (a list of the grobs above) and, if given, a plot in the region
 # c(left, top, width, height). The plot is drawn exactly as it would be on a page of its own of that size. Without a
 # plot, layers can be added to the page itself: its data units are the same points, y counted down from the top.
-# Several plots are placed by passing a list of plots and the matching list of regions (old Figures 2B and 2C put the
+# Several plots are placed by passing a list of plots and the matching list of regions (Figure S4F and old Figure 2C put the
 # ridges and the volcano on one page). Save with msp_page_mm() of the same width and height and a transparent
 # background.
 msp_page <- function(width, height, furniture = list(), plot = NULL, region = NULL) {
@@ -945,10 +945,11 @@ msp_p_expression <- function(p) {
 
 # One plot in the box style of Figures 5E and S17G: a box a sex in its colour, females left and males right, a black point a
 # mouse, a dashed line at zero, behind them, and the bracket of the sex comparison. p is written over the bracket.
-msp_pc_pp_plot <- function(values, sex, row, left, p, name = NULL, axis = FALSE, radius = 1.42) {
+msp_pc_pp_plot <- function(values, sex, row, left, p, name = NULL, axis = FALSE, radius = 1.42, p_size = 6.2,
+                           width = MSP_PC_PP_PLOT[["width"]]) {
   scale <- MSP_PC_PP_ROWS[[row]]
   top <- MSP_PC_PP_TOP[[match(row, names(MSP_PC_PP_ROWS))]]
-  width <- MSP_PC_PP_PLOT[["width"]]; height <- MSP_PC_PP_PLOT[["height"]]
+  height <- MSP_PC_PP_PLOT[["height"]]
   stopifnot("A mouse lies outside the shared axis of Figures 4J and 4K" =
       all(values >= scale$limits[1L] & values < scale$limits[2L]),
     setequal(sex, c("female", "male")))
@@ -977,8 +978,11 @@ msp_pc_pp_plot <- function(values, sex, row, left, p, name = NULL, axis = FALSE,
   # The bracket stands within the height of the axis, its arms clear of the highest point of either panel.
   bar <- top + c(19.5, 16.5)[[match(row, names(MSP_PC_PP_ROWS))]]
   stopifnot("A mouse reaches the bracket of Figure 4J or 4K" = min(y(values)) - radius > bar + 3)
-  text <- grid::textGrob(msp_p_expression(p), msp_x(left + width / 2), msp_y(bar - 3), hjust = .5, vjust = 0,
-    gp = grid::gpar(fontsize = 6.2, fontfamily = manuscript_panel_font))
+  # At 7 pt the exponent is set by gridtext, at .8 of the line; plotmath would print it at .7, under 5 pt on Figure S15.
+  text <- if (p_size == 7) gridtext::richtext_grob(msp_p_markdown(p), msp_x(left + width / 2), msp_y(bar - 1.4), hjust = .5, vjust = 0,
+      padding = grid::unit(rep(0, 4L), "pt"), gp = grid::gpar(fontsize = 7, fontfamily = manuscript_panel_font))
+    else grid::textGrob(msp_p_expression(p), msp_x(left + width / 2), msp_y(bar - 3), hjust = .5, vjust = 0,
+      gp = grid::gpar(fontsize = p_size, fontfamily = manuscript_panel_font))
   symbols <- lapply(c("female", "male"), function(s) msp_sex_symbol(s,
     msp_x(centre[[s]] - if (s == "male") .5 * .72 * 72 / 25.4 else 0),
     msp_y(foot + 9) + grid::unit((if (s == "female") .95 else -.5) * .72, "mm"), MSP_SEX_COLORS[[s]])$geom_params$grob)

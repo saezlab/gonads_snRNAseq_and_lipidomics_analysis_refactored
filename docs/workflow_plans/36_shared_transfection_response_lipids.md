@@ -29,7 +29,7 @@ Both are tracked and neither is recomputed here:
 | Matrix | Shape | Source |
 |---|---|---|
 | Round 2 | 554 lipids x 5 knockdowns | `knockdown_t_table.csv`, the readout Workflow 35 and Figures S9E/5F use |
-| Five-enzyme panel | 758 lipids x 5 siRNAs | `TableS15_enzyme_knockdown_lipid_effects.csv`, column `t`, the readout Figures old 3G and S8C use |
+| Five-enzyme panel | 758 lipids x 5 siRNAs | `TableS15_enzyme_knockdown_lipid_effects.csv`, column `t`, the readout Figures S8C and S8D use |
 
 The five-enzyme panel was 744 lipids when this task was fixed and run
 (19-20 December 2026) and again on 23 December. It became 758 on 24 December,

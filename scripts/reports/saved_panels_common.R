@@ -89,7 +89,7 @@ msp_format_p <- function(x, digits = 2) formatC(x, digits = digits, format = "g"
 # The curved display gate is the one used by volcano_nice(). The input p or
 # q family stays as saved, including for plots restricted to an assay panel.
 #
-# first_submission draws the volcano as it was assembled under old Figures 2B and 2C in FCGL_Fig2.ai: no headroom
+# first_submission draws the volcano as it was assembled under Figure S4F and old Figure 2C in FCGL_Fig2.ai: no headroom
 # above the highest point, ticks every five with only nought and the top labelled, the gate solid instead of
 # dashed, larger points on a slightly darker grey, a plain "\u2212log10(p-value)" y title and no legend (the two
 # group names are set beside the x title on the page). It changes nothing for any other panel. placement is the
@@ -123,7 +123,7 @@ msp_volcano <- function(data, x_title, colours, probability = "adj.P.Val", direc
   # Illustrator also opens plotmath as loose pieces rather than one text object. Neither p nor q is set
   # italic here, because neither 5F nor figure_s1.R italicises it and plain text cannot carry one.
   y_title <- if (probability == "P.Value") "\u2212log10(p)" else "\u2212log10(BH q)"
-  # old 2B, old 2C and cell_type_pseudobulk_pca keep the wording of the first submission, with the same true minus.
+  # S4F, old 2C and cell_type_pseudobulk_pca keep the wording of the first submission, with the same true minus.
   if (first_submission) y_title <- if (probability == "P.Value") "\u2212log10(p-value)" else "\u2212log10(BH q-value)"
   p <- ggplot2::ggplot(data, ggplot2::aes(plot_effect, plot_logp))
   if (curved) {
@@ -135,7 +135,7 @@ msp_volcano <- function(data, x_title, colours, probability = "adj.P.Val", direc
     curves <- data.frame(x = c(-rev(xs), xs), y = c(gate(rev(xs)), gate(xs)), side = rep(c("left", "right"), each = length(xs)))
     # The gate is a reference line, so it takes the house rule weight, 0.2 pt (28 December 2026).
     # It was 0.6 pt, a weight the artwork left behind and that this paper uses nowhere else; the
-    # eight distinct stroke widths on old Figure 2B's page were how that showed. old 2C and
+    # eight distinct stroke widths on Figure S4F's page were how that showed. old 2C and
     # cell_type_pseudobulk_pca are the only other panels that take this branch and move with it.
     gate_line <- if (first_submission) list(linetype = "solid", colour = "black", alpha = .7, linewidth = msp_pt_to_linewidth(.2)) else
       list(linetype = "dashed", colour = "grey46", alpha = 1, linewidth = .22)
@@ -170,7 +170,7 @@ msp_volcano <- function(data, x_title, colours, probability = "adj.P.Val", direc
       # (28 December 2026). It was 0.359 pt, which matched nothing else on the page.
       face = if (italic) "italic" else "plain", line = msp_pt_to_linewidth(.4))
   }
-  # Gene names above the top of the plot are part of the design of old 2B and old 2C, so nothing is cut there.
+  # Gene names above the top of the plot are part of the design of S4F and old 2C, so nothing is cut there.
   clip <- if (first_submission) "off" else "on"
   limits <- if (rotated) ggplot2::coord_flip(xlim = c(-x_limit, x_limit), ylim = c(0, y_limit), clip = clip) else
     ggplot2::coord_cartesian(xlim = c(-x_limit, x_limit), ylim = c(0, y_limit), clip = clip)

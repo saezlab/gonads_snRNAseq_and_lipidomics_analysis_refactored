@@ -20,7 +20,7 @@
 # new analysis, written for the revision, of data that had not previously been
 # processed through the paper's pipeline. It deliberately follows
 # 00f_p14_preprocessing.R step for step so that its pericentral calls are
-# commensurable with Figure 4A's; every departure is marked DEVIATION below and
+# commensurable with Figure S14G's; every departure is marked DEVIATION below and
 # listed in docs/workflow_plans/00g_ploidy_sorted_preprocessing.md.
 #
 # Runtime status. As 00B-00F: written for the original HPC environment, expects
@@ -46,13 +46,13 @@
 # ploidy. A binucleated hepatocyte contributes TWO 2n nuclei; a mononuclear
 # polyploid hepatocyte contributes ONE 4n nucleus. The two are therefore NOT
 # distinguished here, and nothing in this script measures binucleation. What it
-# does measure is whether the zonation call of Figure 4A is itself
+# does measure is whether the zonation call of Figure S14G is itself
 # ploidy-dependent, whether the female pericentral bias survives within each
 # ploidy fraction, and how large a ploidy-composition difference between the
 # sexes would have to be to manufacture the reported difference. Nuclear ploidy
 # is a second, independent reason the nucleus-based proportion could be
 # unreliable, alongside the sex-biased-marker problem already reported for
-# Figure 4A; it is not a test of the binucleation hypothesis.
+# Figure S14G; it is not a test of the binucleation hypothesis.
 #
 # TOTALS ARE NOT COMPARABLE BETWEEN MICE; THE 2n:4n PROPORTION IS A SEPARATE POINT.
 # Sorting was stopped by hand per sample, so the total number of nuclei (2n + 4n)
@@ -66,7 +66,7 @@
 #
 # THESE ARE NOT THE FIGURE 4A MICE. Eight separate animals (four female, four
 # male by the sorting record), not the 43 FCG animals. This is supporting
-# evidence about the behaviour of the measure, never a re-analysis of Figure 4A.
+# evidence about the behaviour of the measure, never a re-analysis of Figure S14G.
 #
 ################################################################################
 #
@@ -114,7 +114,7 @@
 # every other cohort takes that default. At a 4n median UMI of up to 6676, that
 # ceiling removes a large and ploidy-dependent share of the 4n fraction. The
 # default is KEPT for the primary analysis, because changing it would make these
-# numbers incomparable with Figure 4A's; Part 2 quantifies what it removes and
+# numbers incomparable with Figure S14G's; Part 2 quantifies what it removes and
 # repeats the assignment without it.
 #
 # Needs scir, Seurat, scDblFinder, SCpubr, UCell, dplyr, ggplot2, Matrix.
@@ -604,7 +604,7 @@ cat(sprintf("\nPART 0 DONE: %d nuclei, %d libraries, %d animals, %d runs -> %s\n
 
 
 ################################################################################
-## PART 1: hepatocyte zonation (score-based), the Figure 4A assignment
+## PART 1: hepatocyte zonation (score-based), the Figure S14G assignment
 ################################################################################
 #
 # The block below is 00b_fcg_zonation_preprocessing.R lines 225-414 with the
@@ -824,7 +824,7 @@ rm(cm_ds); invisible(gc())
 ## (c) what the importer's 10000 UMI ceiling removes, by ploidy and by sex
 #
 # The ceiling is the house default and is KEPT in the primary path, because
-# changing it would make these numbers incomparable with Figure 4A's. What it
+# changing it would make these numbers incomparable with Figure S14G's. What it
 # removes is reported here because it is strongly ploidy-dependent: it is a
 # ploidy filter that no cohort in this paper was designed to apply. The
 # assignment is NOT re-run without it - doing so would need the whole
@@ -880,7 +880,7 @@ write.csv(dec, file.path(diag_dir, "umi_decile_assignability.csv"), row.names = 
 # number per animal x ploidy before anything is tested. Treating the nucleus as
 # the replicate is precisely the flaw this analysis exists to examine.
 #
-# pc_all is the Figure 4A metric: pericentral nuclei divided by ALL hepatocyte
+# pc_all is the Figure S14G metric: pericentral nuclei divided by ALL hepatocyte
 # nuclei of that animal, with unassignable nuclei in the denominator.
 
 per_mouse <- function(d, zcol, space) {
@@ -1009,10 +1009,10 @@ print(sens, digits = 4, row.names = FALSE)
 write.csv(sens, file.path(dir_pl, "sensitivity_composition_needed.csv"), row.names = FALSE)
 
 cat("\nHow to read PART 3.\n")
-cat("* pc_all within each ploidy fraction is the Figure 4A metric computed on\n")
+cat("* pc_all within each ploidy fraction is the Figure S14G metric computed on\n")
 cat("  nuclei of a single, known nuclear ploidy. If the female bias holds in\n")
 cat("  both fractions, ploidy composition is not what produces it.\n")
-cat("* The sex-biased-marker problem reported for Figure 4A is untouched by any\n")
+cat("* The sex-biased-marker problem reported for Figure S14G is untouched by any\n")
 cat("  of this: these are the same markers. Nothing here reinstates a\n")
 cat("  compartment-size interpretation of the proportions.\n")
 cat("* 4 animals per sex. The published per-animal pericentral difference is a\n")

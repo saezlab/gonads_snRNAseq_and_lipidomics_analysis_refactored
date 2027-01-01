@@ -117,7 +117,7 @@ must be regenerated into a fresh run or restored before saved-result modes.
 The original report and numerical replacement ledger are kept in the local archive. `--report-only` requires `--output` pointing to a complete writable saved run outside the published tree and legacy archive.
 Current source tables exist independently of the optional formal-copy step.
 
-Figure 4A, Figures S13B and S14A, and Table S22 require per-nucleus QC and
+Figure S14G, Figures S13B and S14A, and Table S22 require per-nucleus QC and
 confirmation of the executed retained markers from James. Current diet association panels remain exploratory, with paired RNA
 zones and whole-liver lipid measurements.
 
@@ -259,7 +259,7 @@ Main report outputs are report/zonation_update_report.pdf and.html, the
 additional24 historical pictured-edge coefficients. Panel/source navigation
 uses report/panel_trace.csv and fcg_panel_manifest.csv. Source tablesS10,
 S13,S14,S15 are copied under tables/ with hashes; S11/S12 remain unchanged.
-The November draft deferred Figure 4A and Figures S3B–C composition statements
+The November draft deferred Figure S14G and Figures S3B–C composition statements
 to James, along with the executed retained-marker lists for Methods.
 
 The original production entry validated setup without writing. That approved

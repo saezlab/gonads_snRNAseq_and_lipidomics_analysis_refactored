@@ -86,7 +86,8 @@ INK_SPACED = {"S2", "S3", "S9", "S12", "S13", "S15", "S17", "S18", "S20"}
 INK_GAP = 19.5
 # Figures whose panels all go in at one scale below 100%, so that a page with a further row stays one page of the manuscript.
 # S17 took the bottom row of Figure 5 on 31 December 2026 (James: all panels smaller together, no new figure).
-FIGURE_SCALE = {"S17": 0.88}
+# S7 took three panels of Figures 2 and 3 on 1 January 2027: B and D share a row only at .82, which prints 7 pt type at 5.74 pt.
+FIGURE_SCALE = {"S7": 0.82, "S17": 0.88}
 # Points, at 100%, a panel stands below the top of its row, so that the x axes of a row are level: S17F, G and H.
 PANEL_DROP = {"FigS17F": 3.73, "FigS17G": 0.52}
 

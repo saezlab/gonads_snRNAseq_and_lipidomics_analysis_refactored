@@ -110,6 +110,7 @@ artwork's own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig
 | [S4C](../current_panels.md#figs4c) | [PDF](FigureS4/FigureS4C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S4D](../current_panels.md#figs4d) | [PDF](FigureS4/FigureS4D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S4E](../current_panels.md#figs4e) | [PDF](FigureS4/FigureS4E.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S4F](../current_panels.md#figs4f) | [PDF](FigureS4/FigureS4F.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S5A](../current_panels.md#figs5a) | [PDF](FigureS5/FigureS5A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S5B](../current_panels.md#figs5b) | [PDF](FigureS5/FigureS5B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S5C](../current_panels.md#figs5c) | [PDF](FigureS5/FigureS5C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
@@ -131,9 +132,13 @@ artwork's own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig
 | [S7B](../current_panels.md#figs7b) | [PDF](FigureS7/FigureS7B.pdf) | [26](../../docs/WORKFLOW_REFERENCE.md#workflow-26) |
 | [S7C](../current_panels.md#figs7c) | [PDF](FigureS7/FigureS7C.pdf) | [55](../../docs/WORKFLOW_REFERENCE.md#workflow-55) |
 | [S7D](../current_panels.md#figs7d) | [PDF](FigureS7/FigureS7D.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
+| [S7E](../current_panels.md#figs7e) | [PDF](FigureS7/FigureS7E.pdf) | [53](../../docs/WORKFLOW_REFERENCE.md#workflow-53) |
+| [S7F](../current_panels.md#figs7f) | [PDF](FigureS7/FigureS7F.pdf) | [53](../../docs/WORKFLOW_REFERENCE.md#workflow-53) |
+| [S7G](../current_panels.md#figs7g) | [PDF](FigureS7/FigureS7G.pdf) | [54](../../docs/WORKFLOW_REFERENCE.md#workflow-54) |
 | [S8A](../current_panels.md#figs8a) | [PDF](FigureS8/FigureS8A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S8B](../current_panels.md#figs8b) | [PDF](FigureS8/FigureS8B.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S8C](../current_panels.md#figs8c) | [PDF](FigureS8/FigureS8C.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
+| [S8D](../current_panels.md#figs8d) | [PDF](FigureS8/FigureS8D.pdf) | [enzyme_knockdown_arm_grid](../../docs/WORKFLOW_REFERENCE.md#workflow-enzyme_knockdown_arm_grid) |
 | [S9A](../current_panels.md#figs9a) | [PDF](FigureS9/FigureS9A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S9B](../current_panels.md#figs9b) | [PDF](FigureS9/FigureS9B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S9C](../current_panels.md#figs9c) | [PDF](FigureS9/FigureS9C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
@@ -166,6 +171,7 @@ artwork's own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig
 | [S14D](../current_panels.md#figs14d) | [PDF](FigureS14/FigureS14D.pdf) | [29](../../docs/WORKFLOW_REFERENCE.md#workflow-29) |
 | [S14E](../current_panels.md#figs14e) | [PDF](FigureS14/FigureS14E.pdf) | [23](../../docs/WORKFLOW_REFERENCE.md#workflow-23) |
 | [S14F](../current_panels.md#figs14f) | [PDF](FigureS14/FigureS14F.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S14G](../current_panels.md#figs14g) | [PDF](FigureS14/FigureS14G.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S15A](../current_panels.md#figs15a) | [PDF](FigureS15/FigureS15A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S15B](../current_panels.md#figs15b) | [PDF](FigureS15/FigureS15B.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [S15C](../current_panels.md#figs15c) | [PDF](FigureS15/FigureS15C.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
@@ -173,6 +179,7 @@ artwork's own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig
 | [S15E](../current_panels.md#figs15e) | [PDF](FigureS15/FigureS15E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S15F](../current_panels.md#figs15f) | [PDF](FigureS15/FigureS15F.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S15G](../current_panels.md#figs15g) | [PDF](FigureS15/FigureS15G.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S15H](../current_panels.md#figs15h) | [PDF](FigureS15/FigureS15H.pdf) | [05](../../docs/WORKFLOW_REFERENCE.md#workflow-05) |
 | [S16A](../current_panels.md#figs16a) | [PDF](FigureS16/FigureS16A.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [S16B](../current_panels.md#figs16b) | [PDF](FigureS16/FigureS16B.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |
 | [S16C](../current_panels.md#figs16c) | [PDF](FigureS16/FigureS16C.pdf) | [24](../../docs/WORKFLOW_REFERENCE.md#workflow-24) |

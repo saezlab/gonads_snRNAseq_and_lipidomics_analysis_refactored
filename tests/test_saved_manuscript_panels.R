@@ -43,9 +43,9 @@ rna_direction <- groups(rna, hep$group, hep$sample)
 s7b <- msp_expression("xx_testes_vs_ovaries_hepatocyte_genes", io, paths)$data$points
 stopifnot(all(abs(s7b$plot_effect - rna_direction[s7b$ID]) < 1e-10), all(s7b$plot_effect == s7b$logFC))
 
-# old Figures 2B-D are linked where the artwork was, so their pages keep its size in points. The PC1 axis of old 2B and
+# Figure S4F (old 2B) and old Figures 2C and 2D are pages of the size they had in the artwork. The PC1 axis of S4F and
 # old 2C stops at the drawn range and both axes of old 2D at the drawn caps; in_display_range marks what those cuts hide.
-fig2 <- lapply(c("old_2B", "old_2C", "old_2D"), msp_expression, io = io, paths = paths)
+fig2 <- lapply(c("S4F", "old_2C", "old_2D"), msp_expression, io = io, paths = paths)
 pages <- vapply(fig2, function(panel) floor(c(panel$width, panel$height) / 25.4 * 72), numeric(2L))
 stopifnot(identical(pages, cbind(c(156, 337), c(156, 337), c(197, 178))))
 two_b <- fig2[[1L]]$data$PC1

@@ -11,7 +11,7 @@
 # exactly the kind P3225 is, on different animals, a different instrument and a different
 # quantification method.
 #
-# Two questions, two panels (old Figure 2G and old Figure 3C, both parked):
+# Two questions, two panels (Figures S7E and S7F):
 #   1. ENRICHMENT. Does the panel's sex bias enrich among sex-biased proteins in P4562 too,
 #      on a universe shared by all three layers, while the RNA arm still does not?
 #   2. AGREEMENT. Do the two proteomes agree gene by gene on which panel enzymes are
@@ -323,7 +323,7 @@ confounds <- data.frame(
 w(confounds, "confounds.csv")
 
 # ------------------------------------------------------------- 8. panel sources --
-# old Figure 2G: nine odds ratios with their intervals - three arms x three universes.
+# Figure S7E: nine odds ratios with their intervals - three arms x three universes.
 g_src <- st[st$id %in% c("rna_full_background", "protein_tmt_full", "protein_astral_full",
                          "rna_shared", "protein_tmt_shared", "protein_astral_shared",
                          "rna_abundance_matched", "protein_tmt_abundance_matched",
@@ -340,13 +340,13 @@ g_src$universe_label <- c(rna_full_background = "Own universe", protein_tmt_full
                           protein_tmt_abundance_matched = "Abundance-matched",
                           protein_astral_abundance_matched = "Abundance-matched")[g_src$id]
 rownames(g_src) <- NULL
-utils::write.csv(g_src, file.path(SRC, "old_Figure2G_enzyme_enrichment_three_layers_source.csv"),
+utils::write.csv(g_src, file.path(SRC, "FigureS7E_enzyme_enrichment_three_layers_source.csv"),
                  row.names = FALSE)
-msg("wrote ", file.path(SRC, "old_Figure2G_enzyme_enrichment_three_layers_source.csv"))
+msg("wrote ", file.path(SRC, "FigureS7E_enzyme_enrichment_three_layers_source.csv"))
 
-utils::write.csv(gene_tab, file.path(SRC, "old_Figure3C_panel_enzyme_two_proteomes_source.csv"),
+utils::write.csv(gene_tab, file.path(SRC, "FigureS7F_panel_enzyme_two_proteomes_source.csv"),
                  row.names = FALSE)
-msg("wrote ", file.path(SRC, "old_Figure3C_panel_enzyme_two_proteomes_source.csv"))
+msg("wrote ", file.path(SRC, "FigureS7F_panel_enzyme_two_proteomes_source.csv"))
 
 # -------------------------------------------------------------- 9. the verdict --
 ast <- st[st$id == "protein_astral_shared", ]

@@ -169,7 +169,7 @@ in the full five-cell-type `enzyme_hepatocyte_expression.csv` and in Table S15. 
 panel the page is 508 × 460 pt in seven columns, with 176 of the 324 genes
 marked as highest elsewhere. The script stops rather than drop below the 7 pt
 type floor, overflow the page or spill onto a second one. Figures old 2E
-and old 3C are redrawn at their main-figure size by
+and S7F are redrawn at their main-figure size by
 `scripts/reports/sphingolipid_chain_length_panels.R`, which calls this
 workflow's own fit rather than a stored copy
 (see [Figure 2](figure_2_sphingolipid_chain_length.md)). Deterministic jitter

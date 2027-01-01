@@ -1,13 +1,12 @@
-# old Figure 3H: the lipid-enzyme panel's sex bias in the mouse and the human liver proteome.
+# Figure S7G: the lipid-enzyme panel's sex bias in the mouse and the human liver proteome.
 #
 #   Rscript scripts/reports/human_proteome_panel.R [--output=DIR] [--source-data=DIR]
 #
 # Laid out as Figure 1J: one row per enzyme group, one point per enzyme, one column per
 # comparison. Nothing is fitted here: every value is read from the source tables written by
 # scripts/workflows/54_human_liver_proteome.R. A row is tinted where its group score passes
-# q <= 0.10 within the column, the cut-off of Figure 1J. The panel left the main figures: old Figure 2D draws the
-# mouse proteome alone (scripts/reports/mouse_proteome_panels.R). It is drawn whole, as it stood, and
-# its human column on a page of its own.
+# q <= 0.10 within the column, the cut-off of Figure 1J. Old Figure 2D draws the mouse proteome alone
+# (scripts/reports/mouse_proteome_panels.R). The human column is also drawn on a page of its own, which is in no figure.
 args <- commandArgs(TRUE)
 opt <- function(key, default) {
   hit <- grep(paste0("^--", key, "="), args, value = TRUE)
@@ -21,26 +20,26 @@ source("scripts/config/plotting_themes.R")
 source("scripts/reports/manuscript_panel_io.R")
 SRC <- opt("source-data", paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/",
                                  "enzyme_panel/source_data"))
-OUT <- opt("output", "results/figure_panels/orphaned_panels")
+OUT <- opt("output", "results/figure_panels")
 Q <- .10
-LIMIT <- 10     # as old Figure 3C: an enzyme beyond +/-10 t is drawn on the limit
+LIMIT <- 10     # as Figure S7F: an enzyme beyond +/-10 t is drawn on the limit
 PALETTE <- c(negative = unname(GONADAL_COLORS[["Ovaries"]]), positive = unname(GONADAL_COLORS[["Testes"]]),
              older = "#8c1c1c")   # Figure 1J's darker red: older women are not male
 
-d <- utils::read.csv(file.path(SRC, "old_Figure3H_human_proteome_points.csv"))
-tests <- utils::read.csv(file.path(SRC, "old_Figure3H_human_proteome_group_tests.csv"))
+d <- utils::read.csv(file.path(SRC, "FigureS7G_human_proteome_points.csv"))
+tests <- utils::read.csv(file.path(SRC, "FigureS7G_human_proteome_group_tests.csv"))
 # The sex symbols of the headings are drawn below, in the gaps left for them here, in the colour of their points.
 columns <- c(mouse = "Mouse\n ", human_sex = "Human\n ")
-stopifnot("old Figure 3H lists an enzyme twice" = !anyDuplicated(d$human),
-          "old Figure 3H has lost a column of tests" = all(names(columns) %in% tests$contrast))
+stopifnot("Figure S7G lists an enzyme twice" = !anyDuplicated(d$human),
+          "Figure S7G has lost a column of tests" = all(names(columns) %in% tests$contrast))
 n <- table(d$group)
 rows <- names(sort(tapply(d$human_sex_t, d$group, mean), decreasing = TRUE))   # most male-biased at the foot
 long <- do.call(rbind, Map(function(k, v) data.frame(contrast = factor(k, names(columns)),
   group = factor(d$group, rows), t = d[[v]]), names(columns), c("mouse_t", "human_sex_t")))
 long <- long[!is.na(long$t), ]
-cat(sprintf("old 3H: %d enzymes, %d in the age column, %d drawn on the +/-%g limit\n", nrow(d),
+cat(sprintf("S7G: %d enzymes, %d in the age column, %d drawn on the +/-%g limit\n", nrow(d),
             sum(!is.na(d$human_women_age_t)), sum(abs(long$t) > LIMIT), LIMIT))
-stopifnot("too many enzymes of old Figure 3H are held at its axis limit" = mean(abs(long$t) > LIMIT) < .05)
+stopifnot("too many enzymes of Figure S7G are held at its axis limit" = mean(abs(long$t) > LIMIT) < .05)
 long$t <- pmax(pmin(long$t, LIMIT), -LIMIT)
 long$side <- ifelse(long$t < 0, "negative", ifelse(long$contrast == "human_women_age", "older", "positive"))
 
@@ -83,6 +82,6 @@ draw <- function(keep, stem, height_pt) {
     lapply(keep, function(k) list(symbol(k, "male", -5.6), symbol(k, "female", 5.6)))
   manuscript_panel_graphics(panel, file.path(OUT, stem), 203 * 25.4 / 72, height_pt * 25.4 / 72)
 }
-dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
-draw(names(columns), "old_Figure3H", 330)
-draw("human_sex", "old_Figure3H_human", 180)
+for (d in file.path(OUT, c("FigureS7", "orphaned_panels"))) dir.create(d, recursive = TRUE, showWarnings = FALSE)
+draw(names(columns), "FigureS7/FigureS7G", 330)
+draw("human_sex", "orphaned_panels/old_Figure3H_human", 180)

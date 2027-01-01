@@ -227,14 +227,14 @@ Rscript scripts/reports/enzyme_zone_by_sex.R --validate-only
 Rscript scripts/reports/enzyme_zone_by_sex.R --output=results/runs/NEW_DIR
 ```
 
-## Figure 4K: four lipid enzymes beside the lipids of Figure 4J
+## Figure S15H: four lipid enzymes beside the lipids of old Figure 4J
 
 `scripts/reports/zonation_lipid_enzymes.R` reads the counts of the FCG zonation pseudobulks
 (`data/RNA/pseudobulk_csv/current_fcg_zonation/`, 43 mice, 21 with ovaries and 22 with testes) and
-draws four genes on the y axes of Figure 4J. *Elovl3* and *Cers6*, beside SM 40:1;O2, are drawn as
+draws four genes on the y axes of old Figure 4J. *Elovl3* and *Cers6*, beside SM 40:1;O2, are drawn as
 log2 pericentral expression in SD about the mean of all mice; *Mtmr11* and *Fads2*, beside PI 36:2,
 as the per-mouse log2(PC / PP). Expression is counts per million plus one. The tests are those of
-Figure 4J, two-sided equal-variance t tests on log2 values, BH-adjusted over the 11,510 genes with a
+old Figure 4J, two-sided equal-variance t tests on log2 values, BH-adjusted over the 11,510 genes with a
 mean of at least 2 counts per million.
 
 Pericentrally, *Elovl3* is higher with testes (+5.21 log2, FDR 1.3 × 10−12) and *Cers6* lower (−1.58,

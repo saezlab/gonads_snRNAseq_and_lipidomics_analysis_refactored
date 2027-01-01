@@ -11,7 +11,7 @@
 #
 #   Figure1_connectors.pdf   gonadal sex columns of 1A to the labels of 1B; the class brackets of 1D, their
 #                            lines, the frames of 1E to 1H and their one color key
-#   old_Figure2_connectors.pdf   the sci-RNA-seq arm of old 2A to the five cell types of old 2B; it left the figure with
+#   old_Figure2_connectors.pdf   the sci-RNA-seq arm of old 2A to the five cell types of S4F; it left the figure with
 #                            them and is kept in results/figure_panels/orphaned_panels/
 #   Figure3_connectors.pdf   3A to the network of 3B, 3B to 3C, the frame of 3C and its two side lines
 #
@@ -22,7 +22,7 @@
 # WHAT THE DATA DECIDE. The rows of 1D are the lipid classes in the order of their enrichment score, so the
 # four brackets are placed from the panel itself: its plot is rebuilt and the rows of SM, BMP, PG and TG are
 # read from its layout. The hand-drawn brackets had drifted up to 1.3 pt from their rows. The five arrows of
-# Figure 2 need the five cell types of old 2B in the order the panel draws them, which is asserted.
+# Figure 2 need the five cell types of S4F in the order the panel draws them, which is asserted.
 #
 # WHAT THE ARTWORK'S LAYOUT DECIDES. Everything else is geometry from FCGL_Fig1.ai to FCGL_Fig4.ai (saved 25
 # December 2026), in artboard points. If a panel is moved in Illustrator, its position below has to follow.
@@ -241,7 +241,7 @@ FIG2_ROWS <- c(Hep = 32.610, End = 59.823, Imm = 87.037, Ste = 114.250, Cho = 14
 FIG2_TRUNK <- "Ste"          # the sci-RNA-seq pictogram of old 2A stands at the height of this row
 
 connectors_2 <- function() {
-  stopifnot("old Figure 2B does not draw the five cell types in the order its arrows expect" =
+  stopifnot("Figure S4F does not draw the five cell types in the order its arrows expect" =
     identical(unname(msp_cell_types), names(FIG2_ROWS)),
     # These five are built from a line and a polygon rather than from msp_page_arrow(), so
     # tests/test_panel_arrow_weight.R, which reads the arrow helpers' arguments, cannot see them.

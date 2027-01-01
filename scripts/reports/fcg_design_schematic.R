@@ -42,7 +42,7 @@
 #
 # Colour is CELLTYPE_COLORS, the five cell-type colours Figure S3F labels, not Figure 6A's one class
 # black and the rest grey. Figure 6A is grey because the rest of Figure 6 uses hepatocytes only;
-# old Figures 2B and 2C use all five cell types, and at the 40 pt the artwork gives the thumbnail the five
+# Figure S4F and old Figure 2C use all five cell types, and at the 40 pt the artwork gives the thumbnail the five
 # clusters are far enough apart that colour alone separates them, with no room for a 7 pt label. In
 # Figure 1A, where sci-RNA-seq is the arm that is not the subject, the same colours are paled towards
 # white by sdi_pale(), as the discs were.
@@ -73,7 +73,7 @@
 # column and row heads, which the artwork sets as a 5.302 pt superscript; see FCG_SUPER_PT.
 #
 # THE PAGE IS TRANSPARENT. Figure 1A has the two leader lines to Figure 1B starting 0.37 pt below the
-# bottom box, and old Figure 2A has the connector to old Figure 2B starting 0.7 pt right of the drawing, both
+# bottom box, and old Figure 2A has the connector to Figure S4F starting 0.7 pt right of the drawing, both
 # of which a white page would cover. Those lines run between panels and stay in Illustrator, so the
 # page behind these two panels is transparent and the old artwork underneath has to be deleted rather
 # than covered. Panel letters stay in Illustrator too.

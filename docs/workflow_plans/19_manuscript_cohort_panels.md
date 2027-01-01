@@ -89,7 +89,7 @@ Rendering needs no Seurat and under 1 GB of memory.
 
 ## FCG nuclei and executed marker sets
 
-[4A](../../results/current_panels.md#fig4a),
+[S14G](../../results/current_panels.md#figs14g),
 [S13B](../../results/current_panels.md#figs13b),
 [S13A](../../results/current_panels.md#figs13a),
 [S14A](../../results/current_panels.md#figs14a) and
@@ -108,7 +108,7 @@ scored profiles are checked against the paired mouse roster used by
 | `zonation_score_marker_detection.csv` | `--markers` | Detection fractions and executed marker-retention flags for the same FCG scoring run |
 | `zonation_marker_counts_per_nucleus.csv.gz`, `zonation_marker_ranks_per_nucleus.csv.gz` | none | Counts of the 35 candidate markers and their ranks within each nucleus, for S13A and the marker-removal case in S14A |
 
-- 3A divides each zone's count by **all** hepatocyte nuclei from that mouse.
+- S14G divides each zone's count by **all** hepatocyte nuclei from that mouse.
   The exported tests compare gonadal groups per zone with two-sided
   Wilcoxon rank-sum tests. The lobule wedges that name the four rows were drawn in
   Illustrator until 23 December 2026 and are now part of the panel.
@@ -144,7 +144,7 @@ zonal fits.
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg \
-  --input=FCG_HANDOFF --panels=4A,S13B --output=results/runs/fcg_nuclei
+  --input=FCG_HANDOFF --panels=S14G,S13B --output=results/runs/fcg_nuclei
 ```
 
 Omit `--panels` for the additional scored-object panels and Table S22.
@@ -1217,7 +1217,7 @@ limma and edgeR, and the human blocking fit uses statmod through limma.
 The CF453 and GDX workbook inputs use readxl. The production replay used
 UCell 2.16.0, edgeR 4.10.7 and limma 3.68.5. The complete FCG mode loads the
 2.5 GiB compressed scored object and holds its sparse RNA layer in memory
-for the marker-removal check. The 3A/S13B subset uses the compact exports.
+for the marker-removal check. The S14G/S13B subset uses the compact exports.
 The assay mode uses limma, edgeR and SeuratObject. The two published lipid
 modes use readxl, readr and limma, and the mouse replay also uses pdfplumber.
 Each mode records the actual R environment in

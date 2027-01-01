@@ -32,8 +32,8 @@ mouse, so the core is the replicate: five female and five male wild-type C57BL/6
 Treating nuclei as replicates is the flaw this workflow exists to test, so every contrast
 is computed per core first and compared across the ten cores.
 
-COHORT. These are 10 wild-type mice, NOT the 43 Four Core Genotypes mice of Figure 4A, and
-sex here confounds gonadal with chromosomal sex. Nothing here is a re-analysis of Figure 4A.
+COHORT. These are 10 wild-type mice, NOT the 43 Four Core Genotypes mice of Figure S14G, and
+sex here confounds gonadal with chromosomal sex. Nothing here is a re-analysis of Figure S14G.
 
 Second step, written to the same place: an audit of the genes the Xenium zonation call
 rests on. The call is a Leiden clustering of the panel genes that are neither gonad-biased
@@ -384,7 +384,7 @@ def manuscript_statistics(counts: dict, tests: pd.DataFrame, infl: pd.DataFrame,
         return r.iloc[0]
 
     rows = [("cohort", "mice (liver cores)", 10, "five female and five male wild-type C57BL/6J; "
-             "a different cohort from the 43 Four Core Genotypes mice of Figure 4A"),
+             "a different cohort from the 43 Four Core Genotypes mice of Figure S14G"),
             ("cohort", "hepatocyte cells", counts["hepatocyte_cells"], ""),
             ("binucleation", "candidate binucleated cells (components of two touching nuclei)",
              counts["components_of_two"], "38,003 with both nuclei kept"),
@@ -428,7 +428,7 @@ def manuscript_statistics(counts: dict, tests: pd.DataFrame, infl: pd.DataFrame,
              ("marker audit", "those also in the published30 snRNA-seq zonation score",
               int(biased["in_published30_score"].sum()),
               ", ".join(sorted(biased.loc[biased["in_published30_score"], "gene"]))
-              + " - the same genes that compromised the Figure 4A score, not an analogous fault"),
+              + " - the same genes that compromised the Figure S14G score, not an analogous fault"),
              ("marker audit", "Central-high zonation markers on the panel", len(central),
               ", ".join(sorted(central["gene"]))),
              ("marker audit", "Central-high zonation markers that are NOT sex-biased",

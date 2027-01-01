@@ -30,7 +30,7 @@
 # sample-to-animal mapping was read from that script.
 #
 # It deliberately follows 00f_p14_preprocessing.R and 00g_ploidy_sorted_preprocessing.R
-# step for step, so that its pericentral calls are commensurable with Figure 4A's;
+# step for step, so that its pericentral calls are commensurable with Figure S14G's;
 # every departure is marked DEVIATION below.
 #
 # Runtime status. As 00B-00G: written for the original HPC environment, expects
@@ -693,7 +693,7 @@ if (!run_stage("zonation")) { message("stage=", stage, ": stopping after Part 0"
 
 
 ################################################################################
-## PART 1: hepatocyte zonation (score-based), the Figure 4A assignment
+## PART 1: hepatocyte zonation (score-based), the Figure S14G assignment
 ################################################################################
 #
 # 00c_gdx_zonation_preprocessing.R's score-based block with the cohort constants
@@ -848,7 +848,7 @@ rm(heps_score_zoned); invisible(gc())
 ## PART 2: per-animal zonation composition
 ################################################################################
 #
-# THE REPLICATE UNIT IS THE ANIMAL. pc_all is the Figure 4A metric: pericentral
+# THE REPLICATE UNIT IS THE ANIMAL. pc_all is the Figure S14G metric: pericentral
 # nuclei divided by ALL hepatocyte nuclei of that animal, with unassignable
 # nuclei in the denominator.
 
