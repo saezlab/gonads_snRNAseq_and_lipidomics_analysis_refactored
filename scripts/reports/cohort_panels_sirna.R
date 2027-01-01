@@ -230,10 +230,12 @@ sirna_efficiency_table <- function(summary, inputs) {
       table$adj.P.Val[elovl1] < .05)
   reference[elovl1, ] <- table[elovl1, ]
   # CSB334 lipidomics arrived after the handoff (Workflow 07 --enzyme-kd-only;
-  # Figure S8C, Table S15). The handoff check skips this one column for these rows
+  # Figures S8C and S8D, Table S15). The handoff check skips this one column for these rows
   # and for the CSB336 rows below.
   csb334 <- table$round == "CSB334 (2026-10)"
-  table$lipid_outcome[csb334] <- "Table S15; Fig. S8C"
+  # S8C leaves out Elovl1 and S8D leaves out Elovl6.
+  table$lipid_outcome[csb334] <- paste0("Table S15; Fig. ", dplyr::case_when(
+    table$sirna[csb334] == "Elovl1" ~ "S8D", table$sirna[csb334] == "Elovl6" ~ "S8C", TRUE ~ "S8C-D"))
   # So did the CSB336 lipidomics (scripts/reports/csb336_lipidomics_fit.R; Figure S10D).
   csb336 <- table$round == "CSB336 (2026-11)"
   table$lipid_outcome[csb336] <- "Fig. S10D"
