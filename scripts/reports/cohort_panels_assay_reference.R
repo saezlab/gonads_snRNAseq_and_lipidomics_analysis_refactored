@@ -101,7 +101,7 @@ assay_ko_proteomics_panel <- function(path) {
     "A measured CYP2C38 animal sits on the zero line" = min(points$scaled[points$measured]) > .05)
   result <- assay_scaled_box(points[points$measured, ], tests,
     stats::setNames(unname(get_color_palette("gonadal")[c("Ovaries", "Testes")]), names(comparisons)),
-    # This upright form is what Figure 3E is redrawn from, lying on its side, by assay_protein_flat()
+    # Figure 3E is redrawn from this panel's points and tests by assay_protein_upright()
     # in cohort_panels_flat_box.R.
     "**CYP2C38** protein<br>(max-normalised)", msp_page_mm(FIG4_PROTEIN_PAGE_PT[[1L]]),
     msp_page_mm(FIG4_PROTEIN_PAGE_PT[[2L]]),

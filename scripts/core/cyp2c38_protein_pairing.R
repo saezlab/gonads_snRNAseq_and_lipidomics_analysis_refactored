@@ -79,7 +79,7 @@ wp1_pairing_join <- function(meta, protein) {
 
 #' CYP2C38 protein by group, and the cross-sex comparisons.
 #'
-#' The manuscript's reading of Figures 3E and 3G is that a female liver keeps enough
+#' The manuscript's reading of Figures 3E to 3G is that a female liver keeps enough
 #' CYP2C38 after losing one allele to stay above the level a normal male liver
 #' carries, so the lipid phenotype appears only in males. That premise is a
 #' statement about protein amount, and the pairing lets it be measured. The
@@ -293,7 +293,7 @@ wp1_pairing_plot <- function(file, d, scores, palette) {
 #' CYP2C38 protein per mouse, by group, against the wild-type male range.
 #'
 #' The shaded band is the range measured in wild-type males. The saturation
-#' reading of Figures 3E and 3G predicts that female hetKO mice sit above it.
+#' reading of Figures 3E to 3G predicts that female hetKO mice sit above it.
 wp1_pairing_levels_plot <- function(file, d, palette) {
   groups <- wp1_group_levels()
   grDevices::cairo_pdf(file, width = 4.6, height = 3.8, family = "Arial")
@@ -371,7 +371,7 @@ wp1_pairing_readme <- function(out, d, protein, ulm, concordance, score_cor, dis
     "",
     "## How much CYP2C38 each group carries",
     "",
-    "The manuscript reads Figures 3E and 3G as saturation: a female liver that loses one allele still holds more CYP2C38 than a normal male liver, so only males cross into a lipid phenotype. That premise is about protein amount, and the pairing measures it. Undetected values are left out here, so the male hetKO mean is an upper bound.",
+    "The manuscript reads Figures 3E to 3G as saturation: a female liver that loses one allele still holds more CYP2C38 than a normal male liver, so only males cross into a lipid phenotype. That premise is about protein amount, and the pairing measures it. Undetected values are left out here, so the male hetKO mean is an upper bound.",
     "",
     "| group | mice | detected | mean log2 | sd | range |",
     "|---|---:|---:|---:|---:|---|",

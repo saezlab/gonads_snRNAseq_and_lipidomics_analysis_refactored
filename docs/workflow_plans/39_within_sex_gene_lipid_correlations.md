@@ -8,7 +8,7 @@ and a lipid high in males will correlate strongly whether or not they have
 anything to do with each other. This workflow recomputes all 540,796 edges
 within each sex and as a partial correlation adjusting for gonadal sex, splits
 each edge's covariance into between-sex and within-sex parts, and rescores the
-Figure 3F and 5F validations against each version of the network.
+Figure S9E and 5F validations against each version of the network.
 
 It changes no manuscript panel and no supplementary table.
 

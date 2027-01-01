@@ -92,20 +92,20 @@ clear <- apart(network$nodes$x, network$nodes$width) | apart(network$nodes$y, ne
 stopifnot(setequal(network$nodes$node, s12a$nodes$node), nrow(network$edges) == 231L, all(clear[upper.tri(clear)]),
   sum(network$nodes$position == "artwork") == 91L, nrow(fig3[[3L]]$data$edges) == 25L)
 
-for (label in c("3F", "S9C", "3G", "3G_male", "5F")) {
+for (label in c("S9E", "S9C", "3F", "3G", "5F")) {
   panel <- msp_networks(label, io, paths)
   validation <- panel$data
-  n <- switch(label, `3F` = 210L, `S9C` = 210L, `3G` = 755L, `3G_male` = 755L, `5F` = 325L)
-  # Figure 3F is the Cyp2c38 knockdown scatter and Figure 3G the in vivo pair, female then male. The
+  n <- switch(label, `S9E` = 210L, `S9C` = 210L, `3F` = 755L, `3G` = 755L, `5F` = 325L)
+  # Figure S9E is the Cyp2c38 knockdown scatter, Figures 3F and 3G are the in vivo pair, female and male. The
   # Cyp2d9 scatter is Figure S9C, and the C22:0 ceramide chain panel is Figure 3J, not drawn here.
-  if (label %in% c("3F", "S9C")) stopifnot(all(validation$points$gene == c(`3F` = "Cyp2c38", `S9C` = "Cyp2d9")[[label]]))
+  if (label %in% c("S9E", "S9C")) stopifnot(all(validation$points$gene == c(`S9E` = "Cyp2c38", `S9C` = "Cyp2d9")[[label]]))
   stopifnot(nrow(validation$points) == n, !anyDuplicated(validation$points$lipid))
   if (label == "5F") stopifnot(validation$ULM$n_KD_background == 554L, all(validation$points$n_animals == 22L))
-  # The three Figure 3 scatters are drawn at 156 x 218 pt and placed at
-  # 100%, so their 7 and 8 pt are printed points. 5F is drawn at 200 x 199 pt, the height of the rows of Figure 5. S9C keeps the
+  # The two Figure 3 scatters are drawn at 170 x 218 pt and placed at
+  # 100%, so their 7 and 8 pt are printed points. S9E keeps the 156 x 218 pt it had in the main figure. 5F is drawn at 200 x 199 pt, the height of the rows of Figure 5. S9C keeps the
   # 167 x 189 pt page it had on 18 December: supplementary figures never go through Illustrator.
   stopifnot(identical(floor(c(panel$width, panel$height) / 25.4 * 72),
-    switch(label, `5F` = c(200, 199), `S9C` = c(167, 189), c(156, 218))))
+    switch(label, `5F` = c(200, 199), `S9C` = c(167, 189), `S9E` = c(156, 218), c(170, 218))))
 }
 zone <- msp_zonation("old_4B", io, paths)$data$counts
 stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP == zone$dual_bias,

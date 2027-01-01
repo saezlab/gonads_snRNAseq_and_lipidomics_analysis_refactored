@@ -12,7 +12,7 @@
 # (25 December 2026), so the panel can be a link like the rest of Figure 3.
 #
 # WHAT IT SAYS. One preparation of primary hepatocytes, two perturbations of it, two read-outs: siRNA
-# transfection (the April round behind Figures 3D and 3F) and lipid treatment (the CSB335 round behind
+# transfection (the April round behind Figures S9D and S9E) and lipid treatment (the CSB335 round behind
 # Figures 3I to 3K), each read out by lipidomics and by RNA-seq.
 #
 # THE NUMBERS. None is printed, as in the artwork; the Figure 3 legend and the Methods carry them. They
@@ -111,8 +111,8 @@ FIG3D_LIPID_WEIGHT <- 23
 
 ## ---- the numbers, and what must still be true of them -----------------------
 
-# The siRNA arm: the April 2025 primary-hepatocyte round, which is the round behind Figures 3D and
-# 3F. Its arms are the contrasts of Table S20c, each fitted against the negative-control siRNA, and
+# The siRNA arm: the April 2025 primary-hepatocyte round, which is the round behind Figures S9D and
+# S9E. Its arms are the contrasts of Table S20c, each fitted against the negative-control siRNA, and
 # its well count is Table S19's for the same round. Both are tracked outputs, so this schematic does
 # not need the external count matrix that Workflow 19 reads.
 fig3d_sirna <- function(
@@ -262,7 +262,7 @@ fig3d_panel <- function(numbers) {
   msp_artboard_panel(unname(layers), list(numbers = as.data.frame(numbers)), FIG3D_PAGE, bg = "transparent")
 }
 
-## ---- the compact column that Figures old 3D and 3H share --------------------------
+## ---- the compact column of old Figure 3D --------------------------
 
 # One treatment of the hepatocytes as a short column: isolation, one arrow, the treatment line over the
 # cells with its icons on either side of them, and one arrow that branches to the two instruments, with

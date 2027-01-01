@@ -98,7 +98,7 @@ Judgements, none of which breaks the rule:
   (2025-03-19, 2025-03-25, 2025-04-23, CSB334, CSB335, CSB336) are six cohort
   rows. CSB334 has a record of its own, one preparation pooled from two female
   mice (`data/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md`). For the 2025-04-23 round
-  and CSB335 the same is stated in this script and in the legends of Figures 3D,
+  and CSB335 the same is stated in this script and in the legends of Figures S9D,
   3I and 5E. For the two March rounds and CSB336 the repository has no statement
   of their own; the entry rests on the Methods, which say it of every experiment.
   CSB334 and CSB335 were sequenced in one run (`coldata_JC_20261024.csv`); whether

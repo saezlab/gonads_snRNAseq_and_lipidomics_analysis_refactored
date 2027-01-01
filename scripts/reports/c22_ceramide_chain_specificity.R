@@ -387,19 +387,14 @@ stopifnot("Figure 3J expects the four ceramide arms" = nrow(applied) == 4L,
           "Two Figure 3J arms are too close for their gene counts" =
             min(diff(applied$C)) >= 2)
 
+stopifnot("Positive t is not male in Figure 3J" = all((chain$bias == "Male") == (chain$median_t > 0)))
 p_top <- ggplot(chain, aes(C, median_t)) +
   geom_hline(yintercept = 0, linewidth = 0.25, colour = "grey50") +
   geom_line(linewidth = 0.35, colour = "grey45") +
   geom_point(aes(colour = bias), shape = 16, size = 1.4) +
   scale_colour_manual(values = c(Male = MALE, Female = FEMALE), guide = "none") +
-  ## The key stands in the top right corner, placed in points from the corner of the plot.
-  annotation_custom(grid::textGrob("-biased", grid::unit(1, "npc") + grid::unit(3, "bigpts"),
-    grid::unit(1, "npc") - grid::unit(c(2.5, 11.5), "bigpts"), hjust = 1,
-    gp = grid::gpar(col = c(MALE, FEMALE), fontsize = 7, fontfamily = manuscript_panel_font))) +
-  msp_sex_symbol("male", grid::unit(1, "npc") - grid::unit(24.5, "bigpts"),
-    grid::unit(1, "npc") - grid::unit(2.5, "bigpts"), MALE) +
-  msp_sex_symbol("female", grid::unit(1, "npc") - grid::unit(23.6, "bigpts"),
-    grid::unit(1, "npc") - grid::unit(12.5, "bigpts"), FEMALE) +
+  ## Positive t is male-biased, asserted above.
+  msp_y_end_symbols("male", "female", left = 22.6) +
   coord_cartesian(clip = "off") +
   scale_x_continuous(limits = x_lim, breaks = x_brk) +
   scale_y_continuous(limits = c(-18, 8), breaks = c(-15, -10, -5, 0, 5),

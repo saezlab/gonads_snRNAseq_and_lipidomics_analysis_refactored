@@ -51,7 +51,6 @@ artwork's own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig
 | [3E](../current_panels.md#fig3e) | [PDF](Figure3/Figure3E.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [3F](../current_panels.md#fig3f) | [PDF](Figure3/Figure3F.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [3G](../current_panels.md#fig3g) | [PDF](Figure3/Figure3G.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
-| [3G_male](../current_panels.md#fig3g_male) | [PDF](Figure3/Figure3G_male.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [3H](../current_panels.md#fig3h) | [PDF](Figure3/Figure3H.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [3I](../current_panels.md#fig3i) | [PDF](Figure3/Figure3I.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [3J](../current_panels.md#fig3j) | [PDF](Figure3/Figure3J.pdf) | [07](../../docs/WORKFLOW_REFERENCE.md#workflow-07) |
@@ -138,6 +137,8 @@ artwork's own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig
 | [S9A](../current_panels.md#figs9a) | [PDF](FigureS9/FigureS9A.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S9B](../current_panels.md#figs9b) | [PDF](FigureS9/FigureS9B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S9C](../current_panels.md#figs9c) | [PDF](FigureS9/FigureS9C.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
+| [S9D](../current_panels.md#figs9d) | [PDF](FigureS9/FigureS9D.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S9E](../current_panels.md#figs9e) | [PDF](FigureS9/FigureS9E.pdf) | [saved_manuscript_panels](../../docs/WORKFLOW_REFERENCE.md#workflow-saved_manuscript_panels) |
 | [S10A](../current_panels.md#figs10a) | [PDF](FigureS10/FigureS10A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S10B](../current_panels.md#figs10b) | [PDF](FigureS10/FigureS10B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S10C](../current_panels.md#figs10c) | [PDF](FigureS10/FigureS10C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |

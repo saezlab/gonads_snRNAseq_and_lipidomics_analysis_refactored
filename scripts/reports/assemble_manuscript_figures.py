@@ -24,6 +24,8 @@ from index_manuscript_replays import INDEX, ROOT, RUNS
 
 
 ROWS = {
+    # Figure S9: the two in vitro checks of Cyp2c38, D and E, stand side by side under the older three.
+    "S9": ("A", "BC", "DE"),
     "S17": ("AB", "C", "DE", "FGH"),
     # The panels that left Figure 6 on 1 January 2027, in the order they had there.
     "S20": ("AB", "C", "DE", "FG"),

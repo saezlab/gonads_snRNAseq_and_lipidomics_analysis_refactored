@@ -31,7 +31,6 @@ are current: their producers still draw them, from the same data as the figures.
 | `human_direction_agreement.pdf` | Share of mouse sex-biased genes with the same direction in human hepatocytes. Old Figure 2I gives the same shares and p value. | Workflow 19, `--cohort=human` |
 | `pnpla3_hetko_design.pdf` | Design of the *Pnpla3* hetKO lipidomics shown in Figure S5H. | `scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R` |
 | `hepatocyte_perturbation_design.pdf` | Design of the siRNA transfection and the lipid treatment of primary hepatocytes. Old Figure 3D shows the first and Figure 3H the second. | `scripts/reports/hepatocyte_perturbation_design_schematic.R` |
-| `cyp2c38_hetko_design.pdf` | Design of the *Cyp2c38* hetKO cohort shown in Figures 3E and 3G. | `scripts/reports/cyp2c38_hetko_design_schematic.R` |
 | `lipid_treatment_design.pdf` | Design of the lipid treatment of primary hepatocytes shown in Figures 3I to 3K and S11B, S11D and S11E. | `scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R` |
 | `cers6_elovl1_sex_bias.pdf` | Sex bias of *Cers6* and *Elovl1* in hepatocytes. Both genes are named in Figure S7A. | `scripts/reports/pnpla3_candidate_panels.R` |
 | `c22_lipidome_response_by_class.pdf` | Response of each lipid class to C22:0 ceramide. The values per lipid are in Table S31. | `scripts/reports/c22_ceramide_chain_specificity.R` |

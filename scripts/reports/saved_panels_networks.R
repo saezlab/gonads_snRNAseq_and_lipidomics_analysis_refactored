@@ -1,12 +1,10 @@
-# Figure 3 scatter pages, set by the reorder of 30 December 2026 (see msp_lipid_validation below).
-# The in vitro scatter is Figure 3F and the two in vivo scatters are the two pages of Figure 3G:
-# "3G" is the female page, which carries the letter, and "3G_male" its continuation. All three
-# are drawn on one page size, so the three plots of the row are the same width and height
-# (James, 30 December 2026: "make the three scatter plots on the 2nd row the same width").
+# Scatter pages (see msp_lipid_validation below). The two in vivo scatters are Figure 3F (females) and
+# Figure 3G (males), two panels with a y axis each since 1 January 2027; the in vitro scatter moved to
+# Figure S9E that day and keeps its page.
 if (!exists("MSP_FIG4_SCATTER_PAGE")) MSP_FIG4_SCATTER_PAGE <- list(
-  "3F" = c(156, 218), "3G" = c(156, 218), "3G_male" = c(156, 218))
+  "S9E" = c(156, 218), "3F" = c(170, 218), "3G" = c(170, 218))
 if (!exists("MSP_FIG4_SCATTER_YPAD")) MSP_FIG4_SCATTER_YPAD <- list(
-  "3F" = -2, "3G" = 0, "3G_male" = 0)
+  "S9E" = -2, "3F" = 3.5, "3G" = 3.5)   # 3F and 3G: y axis titles 3.5 pt further left (James, 1 January 2027)
 # December MOFA and validation panels from Workflow 04, Workflow 07 and Workflow 11.
 msp_mofa_variance <- function(model) {
   if (requireNamespace("rhdf5", quietly = TRUE)) {
@@ -185,14 +183,14 @@ msp_mofa_factors <- function(io, paths) {
   # the end of "Correlation" while the other seven are hidden. Drawn again here, so the link matches the artwork.
   over_box <- 232.45 + 4.81 * c(3, 4)
   layers <- list(
-    msp_text_pt(152.65, 25.05, "MULTICELLULAR FACTOR ANALYSIS", 9),
+    msp_text_pt(152.65, 25.05, "MULTICELLULAR FACTOR ANALYSIS", 9, fontface = "bold"),
     # Variance explained per view and factor
     ggplot2::geom_tile(data = heat, ggplot2::aes(x, y, fill = fill), width = tile[1L], height = tile[2L],
       colour = "black", linewidth = msp_pt_to_linewidth(.2)),
-    msp_text_pt(column_x + 2.42, 70.62, views, hjust = 0, angle = 90, fontface = c("bold", rep("plain", 4L), "bold")),
+    msp_text_pt(column_x + 2.06, 70.62, views, 7, hjust = 0, angle = 90, fontface = c("bold", rep("plain", 4L), "bold")),
     ggplot2::geom_rect(data = key, ggplot2::aes(xmin = 28.08, xmax = 35.91, ymin = top, ymax = 206.06, fill = fill)),
-    msp_text_pt(28.08, 163.2, "R\u00b2", hjust = 0),
-    msp_text_pt(26.53, c(171.97, 208.51), c(key_top, 0), hjust = 1),
+    msp_text_pt(28.08, 163.2, "R\u00b2", 7, hjust = 0),
+    msp_text_pt(26.53, c(171.61, 208.15), c(key_top, 0), 7, hjust = 1),
     # Factor numbers
     # In the artwork these arrows are black under one 70% group opacity, which is grey30 on white. Drawn as grey30,
     # so that the short overlap where the shaft runs into the head does not darken, as it would with a per-object alpha.
@@ -200,11 +198,11 @@ msp_mofa_factors <- function(io, paths) {
     msp_text_pt(174.84, 70.63, "Factor", hjust = 0, angle = 90),
     ggplot2::annotate("rect", xmin = 166.64, xmax = 177.32, ymin = box_y - 5.795, ymax = box_y + 5.795, fill = NA,
       colour = "black", linewidth = msp_pt_to_linewidth(.5)),
-    msp_text_pt(171.98, number_y, 1:10),
+    msp_text_pt(171.98, number_y - .36, 1:10, 7),
     # Gonadal enrichment: the two indicators share one |t|, ovaries above testes
     bar("Ovaries", -5.635), bar("Testes", 1.135),
     msp_line_pt(180.78, 71.83, 264.04, 71.83, .305),
-    msp_line_pt(tick_x, 71.83, tick_x, 70.33, .305), msp_text_pt(tick_x, 68.58, ticks),
+    msp_line_pt(tick_x, 71.83, tick_x, 70.33, .305), msp_text_pt(tick_x, 68.58, ticks, 7),
     msp_text_pt(222.4, 58.2, "Gonad enrichment"),
     msp_gonad_symbol("Ovaries", 218.34, 44.69), msp_gonad_symbol("Testes", 225.3, 48.56),
     # How the network of Figure 3B is made from the correlations. The two shafts were 0.6 pt, measured
@@ -212,13 +210,13 @@ msp_mofa_factors <- function(io, paths) {
     # across every figure; they are 0.4 pt now, as every other flow arrow in the paper is. Only the
     # shaft changed - these two keep the artwork's own 5.98 pt arrowhead, which is not a flow head.
     msp_arrow_pt(232.45, 89.64, 232.45, 104.5, .4, 5.98),
-    msp_text_pt(232.45, 112.8, "gene"), msp_text_pt(203.36, 141.08, "lipid", angle = 90),
+    msp_text_pt(232.45, 112.8, "gene", 7), msp_text_pt(203.36, 141.08, "lipid", 7, angle = 90),
     ggplot2::annotation_custom(matrix_icon),
     ggplot2::annotate("rect", xmin = 212.05, xmax = 252.74, ymin = 127.98, ymax = 153.19, fill = "white", alpha = .8),
     msp_line_pt(over_box, 118.145, over_box, 163.015, .313),
-    msp_text_pt(232.45, c(137.95, 147.55), c("Correlation", "matrix")),
+    msp_text_pt(232.45, c(138.19, 146.59), c("Correlation", "matrix"), 7),
     msp_arrow_pt(232.45, 165.94, 232.45, 180.96, .4, 5.98),
-    msp_text_pt(232.45, c(189.86, 199.46), c("Top 3 correlated", "genes per lipid")))
+    msp_text_pt(232.45, c(190.1, 198.5), c("Top 3 correlated", "genes per lipid"), 7))
   msp_artboard_panel(layers, list(variance = d, gonadal_enrichment = enrichment), page)
 }
 
@@ -353,12 +351,9 @@ msp_species_network <- function(io, paths) {
     ggplot2::geom_polygon(data = shapes, ggplot2::aes(x, y, group = node), fill = NA, colour = "#666666",
       linewidth = thin),
     ggplot2::geom_polygon(data = shapes, ggplot2::aes(x, y, group = node, fill = fill)),
-    msp_text_pt(477.56, c(20.59, 31.39), c("FULL SPECIES-LEVEL", "NETWORK"), 9),
-    # The end of the line from Figure 3A, and the line on to the frame of Figure 3C
-    msp_arrow_pt(288.78, 39.68, 354.17, 39.68, .4, 3.98),
-    ggplot2::annotate("path", x = c(418.86, 524.83, 524.83), y = c(39.68, 39.68, 61.42),
-      linewidth = msp_pt_to_linewidth(.4), linejoin = "mitre"))
-  msp_artboard_panel(layers, list(nodes = nodes, edges = edges), page)
+    msp_text_pt(476.5, c(20.59, 31.39), c("FULL SPECIES-LEVEL", "NETWORK"), 9, fontface = "bold"),
+    NULL)
+  msp_artboard_panel(layers, list(nodes = nodes, edges = edges), page, bg = "transparent")
 }
 
 # The yellow of the sphingolipid border in Figure 3C, which marks the ceramides more plainly than the
@@ -436,15 +431,13 @@ msp_cyp_subnetwork <- function(io, paths) {
     abs(lipid_nodes$y[neighbours$marked] - lipid_nodes$y[neighbours$other]) - tile[["height"]])
   stopifnot("A Figure 3C sphingolipid border would reach a neighbouring tile" = min(clear) > border / 2)
   lines <- strsplit(lipid_nodes$label, "\n", fixed = TRUE)
-  baseline <- lapply(lengths(lines), function(n) if (n == 1L) 2.13 else c(-2.66, 6.94))
+  baseline <- lapply(lengths(lines), function(n) if (n == 1L) 1.77 else c(-2.42, 5.98))
   lipid_names <- data.frame(x = rep(lipid_nodes$x, lengths(lines)), y = rep(lipid_nodes$y, lengths(lines)) + unlist(baseline),
     label = unlist(lines))
   layers <- list(
     # 0.2 pt, the house weight for a rule, since 25 December 2026: it was 0.3 pt and read heavy beside
     # the 0.2 pt tile outlines inside it, the same fault as in Figures 4I and 4J.
-    ggplot2::annotate("polygon", x = c(310.13, 310.13, 451.3, 451.3, 598.36, 598.36), fill = NA, colour = "black",
-      y = c(208.73, 74.15, 74.15, 61.42, 61.42, 208.73), linewidth = msp_pt_to_linewidth(.2), linejoin = "mitre"),
-    msp_text_pt(524.84, 72.84, "CYP SUBNETWORK", 9),
+    msp_text_pt(524.84, 72.84, "CYP SUBNETWORK", 9, fontface = "bold"),
     ggplot2::geom_segment(data = edges, ggplot2::aes(x, y, xend = xend, yend = yend, alpha = opacity),
       linewidth = msp_pt_to_linewidth(.8)),
     ggplot2::geom_polygon(data = msp_ellipse(gene_nodes, 23.52, 10.45), ggplot2::aes(x, y, group = node, fill = fill)),
@@ -460,14 +453,13 @@ msp_cyp_subnetwork <- function(io, paths) {
     ggplot2::geom_polygon(data = msp_round_box(lipid_nodes[sphingo, ], tile[["width"]], tile[["height"]],
       tile[["radius"]]), ggplot2::aes(x, y, group = node), fill = NA,
       colour = MSP_SPHINGOLIPID_BORDER, linewidth = msp_pt_to_linewidth(border)),
-    msp_text_pt(gene_nodes$x, gene_nodes$y + 2.14, gene_nodes$node, colour = "white", fontface = "italic"),
-    msp_text_pt(lipid_names$x, lipid_names$y, lipid_names$label, colour = "white"),
-    msp_line_pt(583.39, c(92.69, 133.1), 583.39, c(120.87, 202.01), 1),
-    msp_text_pt(587.21, c(106.78, 167.55), c("Genes", "Lipids"), angle = 270),
-    msp_gonad_symbol("Testes", 335, 193.66), msp_text_pt(338.19, 195.29, "-biased", 9, hjust = 0),
-    msp_gonad_symbol("Ovaries", 528.36, 190.05), msp_text_pt(531.59, 195.29, "-biased", 9, hjust = 0))
+    msp_text_pt(gene_nodes$x, gene_nodes$y + 1.78, gene_nodes$node, 7, colour = "white", fontface = "italic"),
+    msp_text_pt(lipid_names$x, lipid_names$y, lipid_names$label, 7, colour = "white"),
+    msp_text_pt(587.21, c(106.78, 167.55), c("Genes", "Lipids"), 7, angle = 270),
+    msp_gonad_symbol("Testes", 338, 193.66), msp_text_pt(341.19, 194.57, "-biased", 7, hjust = 0),
+    msp_gonad_symbol("Ovaries", 531.36, 190.05), msp_text_pt(534.59, 194.57, "-biased", 7, hjust = 0))
   nodes$sphingolipid_border <- c(rep(FALSE, length(genes)), sphingo)
-  msp_artboard_panel(layers, list(nodes = nodes, edges = edges), c(309.7, 61.2, 289, 148))
+  msp_artboard_panel(layers, list(nodes = nodes, edges = edges), c(309.7, 61.2, 289, 148), bg = "transparent")
 }
 
 # Printed width of each label, in inches, measured with the panel's own font on a cairo device, as
@@ -673,13 +665,13 @@ msp_full_network <- function(io, paths) {
 }
 
 msp_lipid_validation <- function(panel, io, paths) {
-  if (panel %in% c("3F", "S9C")) {
+  if (panel %in% c("S9E", "S9C")) {
     # Workflow 07 labels the knockdown rows by panel letter, and those letters are the data's, not the
-    # figure's: F = Cyp2d9, G = Cyp2c38. In the paper the Cyp2c38 scatter is Figure 3F and the Cyp2d9
+    # figure's: F = Cyp2d9, G = Cyp2c38. In the paper the Cyp2c38 scatter is Figure S9E and the Cyp2d9
     # scatter Figure S9C: that knockdown is null on its own network set -- ULM +0.72, p = 0.47 on the
-    # deduplicated lipid panel -- so it earns a supplementary panel and not a main one. The map is kept
+    # deduplicated lipid panel. The map is kept
     # because everything below keys off the data letter, whatever the figure does next.
-    letter <- c("3F" = "G", "S9C" = "F")[[panel]]
+    letter <- c("S9E" = "G", "S9C" = "F")[[panel]]
     data <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_lipids.csv")), panel == letter)
     stats <- subset(io$csv(file.path(paths$global, "Fig3FG_matched_ULM.csv")), panel == letter)
     points <- transform(data, x = pearson_r, t = knockdown_t, plot_t = display_t)
@@ -690,7 +682,7 @@ msp_lipid_validation <- function(panel, io, paths) {
     # Headroom keeps S9C's score box off the points capped at 10. The Cyp2c38 scatter stops just above 10
     # (James, 30 December 2026); its box stands clear to the right of the named species.
     limits <- c(-1, 1, -10.7, if (letter == "G") 10.8 else 14.8)
-    stopifnot("A point of Figure 3F lies above its axis" = max(points$plot_t) <= limits[4L])
+    stopifnot("A point of Figure S9E lies above its axis" = max(points$plot_t) <= limits[4L])
     ticks <- list(x = c(-1, 0, 1), y = c(-10, 0, 10))
     stopifnot(nrow(points) == stats$n_matched_lipids,
       all(abs(pmax(-10, pmin(10, points$t)) - points$plot_t) < 1e-12),
@@ -701,8 +693,8 @@ msp_lipid_validation <- function(panel, io, paths) {
     placement <- if (letter == "G") data.frame(lipid = labels, label_x = c(-.60, -.50, -.50, .22, .06, .06),
       label_y = c(10.7, 9.1, 7.8, -7.6, -9.0, -10.4), hjust = c(0, 0, 0, 1, 1, 1)) else
       data.frame(lipid = labels, label_x = -.66, label_y = 11.2, hjust = 0)
-  } else if (panel %in% c("3G", "3G_male")) {
-    sex <- if (panel == "3G") "female" else "male"
+  } else if (panel %in% c("3F", "3G")) {
+    sex <- if (panel == "3F") "female" else "male"
     comparison <- paste0(sex, "_KO_vs_WT")
     data <- subset(io$csv(file.path(paths$vivo, "ULM_matched_lipid_edges.csv")),
       reference_universe == "full" & contrast == comparison & reference_set == sex)
@@ -714,7 +706,7 @@ msp_lipid_validation <- function(panel, io, paths) {
     gene <- "Cyp2c38"
     colour <- GONADAL_COLORS[[if (sex == "female") "Ovaries" else "Testes"]]
     limits <- c(-1, 1, -5.4, 4.8)
-    stopifnot("A point of Figure 3G lies outside the y axis its two pages share" =
+    stopifnot("A point of Figures 3F and 3G lies outside the y axis the two share" =
       min(points$t) >= limits[3L] && max(points$t) <= limits[4L])
     ticks <- list(x = c(-1, 0, 1), y = c(-4, 0, 4))
     # Male page: the KO run calls the SM 39:1;O2 peak SM 18:1;O2/21:0; the RT-checked crosswalk (Workflow 50)
@@ -762,13 +754,13 @@ msp_lipid_validation <- function(panel, io, paths) {
   # only the end and zero ticks are labelled, and the score box is centred text.
   name <- msp_gene_markdown(gene, colour)
   box_x <- limits[2L] - .16 * diff(limits[1:2])
-  # Main-figure scatters: 67 mm tall to fill the Figure 3 rows. The C22:0 ceramide panel left this
-  # set on 24 December 2026, when it took the letter the Cyp2c38 scatter had held.
-  fig3 <- panel %in% c("3F", "3G", "3G_male")
+  # The three Cyp2c38 scatters, drawn in one style.
+  fig3 <- panel %in% c("S9E", "3F", "3G")
   # Black and regular on the three Figure 3 scatters (James, 30 December 2026); italic because it is a gene.
   if (fig3) name <- paste0("*", gene, "*")
   # The setting is written above each plot (fig4_heading); the in vivo pair is a heterozygous knockout.
-  fig4_y <- list("3F" = "*Cyp2c38* depletion effect (t-statistic)", "3G" = NULL, "3G_male" = NULL)
+  fig4_y <- list("S9E" = "*Cyp2c38* depletion effect (t-statistic)", "3F" = "*Cyp2c38* hetKO effect (t-statistic)",
+    "3G" = "*Cyp2c38* hetKO effect (t-statistic)")
   # Scores to two significant figures on the Figure 3 scatters and on the Cyp2d9 scatter that
   # left Figure 3 for the supplement the same day, so the two Cyp knockdowns stay readable
   # against each other wherever they are printed.
@@ -793,15 +785,11 @@ msp_lipid_validation <- function(panel, io, paths) {
     ggplot2::labs(x = paste0(name, " FCG correlation<br>(Pearson coefficient)"),
       y = if (fig3) fig4_y[[panel]] else paste0(name, " ", y_axis[1L], "<br>", y_axis[2L])) + msp_theme() + msp_markdown_titles()
   # The page is 14 pt taller than the plot needs, which is the room of the heading.
-  if (fig3) p <- p + fig4_heading(c("3F" = "IN VITRO", "3G" = "IN VIVO", "3G_male" = "IN VIVO")[[panel]], colour,
-      c("3F" = NA, "3G" = "female", "3G_male" = "male")[[panel]]) +
+  if (fig3) p <- p + fig4_heading(c("S9E" = "IN VITRO", "3F" = "", "3G" = "")[[panel]], colour,
+      c("S9E" = NA, "3F" = "female", "3G" = "male")[[panel]]) +
     ggplot2::theme(plot.margin = ggplot2::margin(2 + 14 / 72 * 25.4, 2, 2, 2, "mm"))
   # The male scatter shares the y axis of the female one beside it and draws none of its own (James, 30 December
   # 2026), so the two keep the same limits and stand level.
-  if (panel == "3G_male") {
-    p <- p + ggplot2::theme(axis.title.y = ggplot2::element_blank(), axis.text.y = ggplot2::element_blank(),
-      axis.ticks.y = ggplot2::element_blank(), axis.line.y = ggplot2::element_blank())
-  }
   # The no-relationship line: no effect of the perturbation on the lipid, in the paper's dashed zero-line style.
   # It is the first layer and msp_reference_lines_under() keeps it there, behind the points, the fit and the labels.
   zero <- ggplot2::geom_hline(yintercept = 0, linetype = "dashed", colour = "grey32", linewidth = .24)
@@ -825,7 +813,7 @@ msp_lipid_validation <- function(panel, io, paths) {
   # 199 pt tall since 29 December 2026, when Figure 5's three rows were set to one height; 200 pt wide since
   # 30 December 2026, with the 22 pt that 5E gave up.
   if (!fig3) return(msp_panel(msp_reference_lines_under(p), tables, msp_page_mm(200), msp_page_mm(199)))
-  # Figure 3's three scatters stand side by side in row 2 on one 156 x 218 pt page.
+  # One page height for the three, so the plots of 3F and 3G stand level.
   # MSP_FIG4_SCATTER_YPAD is a right-hand margin on the rotated y-axis title, which moves the title
   # against the plot without moving the panel's ink edge. msp_assert_labels_clear() below reads each
   # species name's printed rectangle off the drawn panel and stops if two of them crowd.
@@ -840,19 +828,22 @@ msp_lipid_validation <- function(panel, io, paths) {
 }
 
 # The setting of a Figure 3 scatter, written above its plot in bold in the colour of its points, after the
-# sex symbol of the in vivo pair: msp_sex_symbol() at the size of Figure 3E.
+# sex symbol. An empty label draws the sex symbol alone, 1.5 times the size (James, 1 January 2027: "drop IN VIVO",
+# "make the sex symbols above the plots bigger").
 fig4_heading <- function(label, colour, sex = NA, size = .72) {
   mm <- function(v) grid::unit(v * size, "mm")
   pt <- function(v) grid::unit(v, "bigpts")
   top <- grid::unit(1, "npc") + pt(3)
   text <- function(x, hjust) grid::textGrob(label, x, top + pt(6), hjust = hjust, vjust = .5,
-    gp = grid::gpar(col = colour, fontsize = 8, fontface = "bold", fontfamily = manuscript_panel_font))
+    gp = grid::gpar(col = colour, fontsize = 7, fontface = "bold", fontfamily = manuscript_panel_font))
   middle <- grid::unit(.5, "npc")
   if (is.na(sex)) return(ggplot2::annotation_custom(grid::grobTree(text(middle, .5))))
-  x <- middle - pt(18)
+  if (!nzchar(label)) return(ggplot2::annotation_custom(grid::grobTree(msp_sex_symbol(sex, middle,
+    top + pt(7.5) + mm(1.5 * c(female = .95, male = -.5)[[sex]]), colour, 1.5 * size)$geom_params$grob)))   # 1.5 times: James, 1 January 2027, "make the sex symbols above the plots bigger"
+  x <- middle - pt(16)
   y <- top + pt(6) + mm(c(female = .95, male = -.5)[[sex]])   # the middle of the symbol on the middle of the words
   ggplot2::annotation_custom(grid::grobTree(msp_sex_symbol(sex, x, y, colour, size)$geom_params$grob,
-    text(middle - pt(10), 0)))
+    text(middle - pt(8.5), 0)))
 }
 
 msp_networks <- function(panel, io, paths) {

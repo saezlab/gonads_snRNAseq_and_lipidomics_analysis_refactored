@@ -448,7 +448,7 @@ The manuscript index determines the output section for each panel and table.
 
 | Panels | Related workflows | Input and calculation |
 | --- | --- | --- |
-| 3D, 5E | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. Scale by the maximum raw count for the target gene across the displayed wells. The two-sided Wilcoxon tests compare four controls and four target wells per gene. |
+| S9D, 5E | [07](07_validation_experiments.md) | April primary-hepatocyte RNA counts. Scale by the maximum raw count for the target gene across the displayed wells. The two-sided Wilcoxon tests compare four controls and four target wells per gene. |
 | 3E | [11](11_cyp2c38_in_vivo_validation.md) | P4562 normalised intensities and the facility's saved weighted limma contrasts within each sex. Scale measured intensities to the common maximum. The plot uses the 29 measured values and the nominal p values for the stated protein. The sample ledger identifies the three missing male hetKO measurements. |
 | 3I | [07](07_validation_experiments.md) | Deduplicated CSB335 lipidomics intake and its sample sheet. Each treated well is drawn as log2 fold change over the mean of the four vehicle wells; the stars are the saved blocked-limma FDR. |
 | S1H | [03](03_fcg_lipidomic_analysis.md) | Negative-ion raw areas from the sorted-hepatocyte archive and the saved FCG Testes vs Ovaries lipid fit. Keep the negative-mode features [Workflow 49](49_lipid_feature_dedup.md) kept and name them through the [Workflow 50](50_lipid_crosswalk.md) crosswalk, log-transform and centre by sample median, then average the paired PC and PP fractions per mouse. Fit male minus female on these pooled profiles. The matched plot and the 460-feature fit supply the sorted component of Table S3. |
@@ -528,7 +528,7 @@ omics sample key.
 **Gonadal sex-biased gene-lipid associations in hepatocytes** and relates
 to [Workflow 11](11_cyp2c38_in_vivo_validation.md). Since 13 December 2026 the
 figure shows only the 32 mice whose liver went to the lipidomics and
-proteomics of Figures 3E and 3G: 8 wild-type and 8 heterozygote females, 7 wild-type
+proteomics of Figures 3E to 3G: 8 wild-type and 8 heterozygote females, 7 wild-type
 and 9 heterozygote males. These are the 32 batch-1 organ records. Rows 4 and 8
 both carry label 19 (label 20 is absent); both are male heterozygotes, and row 4
 is label 20 by the CSB327 sample sheet. Labels 23, 24 and 27 have opposite genotypes in the organ
@@ -592,7 +592,7 @@ was below `2.5e-14`. The verified summary is the
 
 Since 19 December 2026 the `lipid_outcome` of the three on-target April targets
 is the **matched-lipid** ULM, the statistic
-[Figure 3F](../../results/current_panels.md#fig3f) and
+[Figure S9E](../../results/current_panels.md#figs9e) and
 [Figure S9C](../../results/current_panels.md#figs9c) plot: the univariate fit
 is restricted to the 210 lipids the in vivo network assigns to the gene, rather
 than run across all 554 measured lipids with a weight of zero outside the set.

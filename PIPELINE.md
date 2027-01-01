@@ -623,9 +623,8 @@ on 25 December 2026 -- the `%AI3_Cropmarks` artboard, the Illustrator link
 matrices and the text matrices of the letters. Each page is the artboard, 612 x
 792 pt, and carries the connector page of Figures 1, 3 and 4 underneath, then the
 panels, then the letters in James's own Arial Bold 12 pt positions, which are
-not the supplementary convention. Panels 2G, 3D and 6D were still drawn
-by hand in the artwork; their scripts draw them on the artboard region they
-occupy, so the assembled page already carries the repository's version.
+not the supplementary convention. Every panel is drawn by a
+script of this repository.
 
 Every panel goes in at 100% (James, 25 December 2026: "the key is to have >7pt
 font and sufficient white space between panels"), because scaling at placement

@@ -1,6 +1,7 @@
-# The lines, frames and heading that lie between the linked panels of Figures 1, 3 and 4, and of the old Figure 2.
+# The lines and frames that lie between the panels of Figures 1 and 3, and of the old Figure 2. The page of Figure 4 is
+# drawn by figure_4_page.py.
 #
-#   Rscript scripts/reports/figure_connectors.R                 # to Figure1/, Figure3/, Figure4/ and orphaned_panels/
+#   Rscript scripts/reports/figure_connectors.R                 # to Figure1/, Figure3/ and orphaned_panels/
 #   Rscript scripts/reports/figure_connectors.R --output=DIR    # to a scratch directory
 #
 # Until 25 December 2026 these were the last hand-drawn parts of the main figures apart from the panel
@@ -12,10 +13,7 @@
 #                            lines, the frames of 1E to 1H and their one color key
 #   old_Figure2_connectors.pdf   the sci-RNA-seq arm of old 2A to the five cell types of old 2B; it left the figure with
 #                            them and is kept in results/figure_panels/orphaned_panels/
-#   Figure3_connectors.pdf   "Top 3 correlated genes per lipid" of 3A to the network of 3B
-#   Figure4_connectors.pdf   the box and heading SCI-RNA-SEQ of 4A to 4C; the headings XENIUM over 4D and 4E and SPATIAL LIPIDOMICS over 4F; the box
-#                            round the Xenium panels 4D and 4E and the L round 4F to 4K; the
-#                            lines from the two lipid rows of 4I to the axis titles of their plots in 4J
+#   Figure3_connectors.pdf   3A to the network of 3B, 3B to 3C, the frame of 3C and its two side lines
 #
 # They are not manuscript panels, so they have no entry in docs/manuscript_index.json. Their checksums are in
 # results/figure_panels/connector_manifest.csv, which this script writes and
@@ -264,198 +262,34 @@ connectors_2 <- function() {
     bg = "transparent")
 }
 
-## ---- Figures 3 and 4 ---------------------------------------------------------
+## ---- Figure 3 ---------------------------------------------------------
 
-connectors_3 <- function() {
-  # Its last stretch, with the arrowhead, is drawn inside Figure 3B, 33.48 pt below the top of its page. Each segment
-  # sits in the middle of a band of the 0.72 pt lattice shared by 200 and 300 dpi where a 0.4 pt line is always 1 px
-  # and 2 px wide (0.18 to 0.30 or 0.42 to 0.54 pt), so the whole arrow rasterises to one weight.
-  line <- data.frame(x = c(266.27, 288.96, 288.96, 329.18), y = c(186.96, 186.96, 50.88, 50.88))
-  msp_artboard_panel(list(connector_path(line$x, line$y, .4)), list(line = line), CONNECTOR_PAGE, bg = "transparent")
-}
-
-# FIGURE 4'S TWO BOXES, 28 December 2026. James: "put a box (theme-wise the same as the ones around I
-# and J) around F-G; put a box around D-J (get rid of the ones currently around I and J)" - in the letters
-# of that morning, which the relettering of the same day turned into the merged Xenium panel D and the whole
-# of D to I. The boxes the theme is copied from were drawn inside the two MALDI image panels by
-# scripts/core/maldi_msi/figure_4ij_expt4.py and are gone from there; a box that spans several panels cannot
-# live in one panel's page, so both are drawn here, on the whole-artboard connector page. Theme: no fill,
-# black, 0.2 pt, mitred corners - the frames of Figures 1E to 1H above, and as near as this page can come to
-# the 0.24 pt (one 300 dpi pixel) the removed frames were drawn at.
-#
-# WHAT THE NUMBERS ARE. The ink extent of every panel inside each box, measured with
-# gs -sDEVICE=bbox on the committed panel PDFs and offset by that panel's place in
-# results/figure_panels/main_figure_layout.csv, together with the panel letters and the two 12 pt assay
-# headings, which the boxes have to enclose as well. On 28 December 2026 those extents were:
-#
-#   inner, round the Xenium panels D and E     x 233.579 (letter D) to 590.640 (the scatter)
-#                                              y 256.110 (the cap of letter D) to 443.738 (the scatter)
-#   outer, round F to L                        x  12.157 (letter F) to 590.572
-#                                              y 256.110 to 738.662 (the two MALDI image panels)
-#
-# THE OUTER BOX IS AN L SINCE 28 DECEMBER 2026. James: "fig5: i dont want a rectangle around the entire
-# E-I... i want one around D (leave as is) and a second, L-shaped one curving around the left side of D".
-# So the outer ring is the same rectangle with its top-right corner cut away where D sits: it runs down the
-# left column, turns under D and carries on along the foot of the figure, and D is outside it. The Xenium
-# pair is no longer boxed twice; it stands in the notch, with the two rules 5 pt apart on both of the
-# notch's edges, which is the clearance they already keep elsewhere on this page.
-#
-# The notch is DERIVED from the Xenium box rather than written down, so that moving Figure 4D moves the
-# notch with it and the 5 pt clearance cannot go stale: FIG5_NOTCH_CLEARANCE_PT out from the padded Xenium
-# box on its left and its underside. The Xenium box itself moved on the same day - James, answer 17: "move
-# Figure 5D right into the white space ... and loosen the Xenium box, which is too tight around its content
-# today" - so its left edge follows 4D's letter from 213.579 to 233.579 and its pad goes from 2 pt to 6 pt.
-# Its top and right edges, padding included, are level with those of the L.
-#
-# The padding is 6 pt on the inner box and 7 pt on the outer. The outer box reaches 597.57 pt, past the
-# 590.64 pt that Figure 4's panel ink shares with the other main figures; Figure 1's frames already run to
-# 601.35 pt, so a frame is allowed out there where a panel is not, and the artboard's art span ends at
-# 598.92 pt.
-FIG5_BOXES <- data.frame(
-  box = c("xenium", "outer"),
-  left = c(233.579, 12.157), top = c(255.110, 256.110),
-  right = c(591.572, 590.572), bottom = c(443.738, 738.662),
-  pad = c(6, 7), stringsAsFactors = FALSE)
-
-# What a heading is centred on, in points from the left of the panel's own page: the middle of the plot of 4D, and
-# the middle of the ink of 4F (gs -sDEVICE=bbox).
-FIG5_INK_CENTRE_PT <- c(Fig4D = 102.30, Fig4F = 78.30)
-
-# The lines from 4I to 4J, in points on the page of each panel: the right edge of the male images and the middles of the
-# two lipid rows of 4I, and where the lines end on 4J's page, just before the y axis title.
-FIG5_I_TO_J <- list(image_right = 164.44, row_middle = c(130.16, 214.04), end = 2.6)
-
-# How far the L's notch stands off the Xenium box, on both of the notch's edges.
-FIG5_NOTCH_CLEARANCE_PT <- 5
-
-# Ray casting on the ring itself, so that the test and the drawn path can never drift apart: a letter is
-# inside the L if the polygon actually drawn encloses it. x and y are the ring's vertices, open (the drawing
-# closes it); the ring is rectilinear here but nothing below assumes that.
-fig5_point_in_ring <- function(px, py, x, y) {
-  vapply(seq_along(px), function(k) {
-    j <- length(x); inside <- FALSE
-    for (i in seq_along(x)) {
-      if ((y[i] > py[k]) != (y[j] > py[k]) &&
-          px[k] < (x[j] - x[i]) * (py[k] - y[i]) / (y[j] - y[i]) + x[i])
-        inside <- !inside
-      j <- i
-    }
-    inside
-  }, logical(1L))
-}
-
-connectors_4 <- function(layout = "results/figure_panels/main_figure_layout.csv") {
-  # The two assay headings, 12 pt Arial Bold on one baseline, each centred on what stands under it (James, 29 December
-  # 2026): SPATIAL LIPIDOMICS on the left arm of the L, which 4F is centred in, and XENIUM on 4D's plot. XENIUM was in the scatter's own page until 29 December 2026, when the Cyp2c38 images became panel D and
-  # took the left of the box: a heading that names both panels stands at the start of their row. SCI-RNA-SEQ is
-  # centred on the box of the top row, whose three panels it names. Drawn as grobs because the 7 to 9 pt rule for panel text applies to text layers.
-  letters <- utils::read.csv(layout)
-  letters <- letters[letters$figure == "4" & nzchar(trimws(letters$letter)), ]
-  pages <- utils::read.csv(layout)
-  images <- pages[pages$reference == "Fig4E", ]
-  plot_top <- pages$top_pt[pages$reference == "Fig4D"] + 27.5   # the ink of the scatter (gs -sDEVICE=bbox)
-  centre_of <- function(reference) pages$left_pt[pages$reference == reference] + FIG5_INK_CENTRE_PT[[reference]]
-  boxes <- FIG5_BOXES
-  boxes$left <- connector_snap_pt(boxes$left - boxes$pad)
-  boxes$top <- connector_snap_pt(boxes$top - boxes$pad)
-  boxes$right <- connector_snap_pt(boxes$right + boxes$pad)
-  boxes$bottom <- connector_snap_pt(boxes$bottom + boxes$pad)
-  xenium <- which(boxes$box == "xenium")
-  outer <- which(boxes$box == "outer")
-
-  # The L, clockwise from its top left corner, open; connector_path() closes it. The notch's two edges are
-  # the Xenium box's left edge and underside, each moved FIG5_NOTCH_CLEARANCE_PT out, and the corner between
-  # them is square and mitred - answer 14, matching the box round D and every other rule in the paper.
-  notch_x <- connector_snap_pt(boxes$left[xenium] - FIG5_NOTCH_CLEARANCE_PT)
-  notch_y <- connector_snap_pt(boxes$bottom[xenium] + FIG5_NOTCH_CLEARANCE_PT)
-  # The box of the top row spans the two below it and stands off them by the clearance of the notch.
-  top_row <- c(left = boxes$left[outer], top = connector_snap_pt(4.4), right = boxes$right[outer],
-    bottom = connector_snap_pt(boxes$top[outer] - FIG5_NOTCH_CLEARANCE_PT))
-  heading <- data.frame(
-    centre = c((boxes$left[outer] + notch_x) / 2, centre_of("Fig4D"), (top_row[["left"]] + top_row[["right"]]) / 2),
-    baseline = c(267.61, 267.61, 22.9), label = c("SPATIAL LIPIDOMICS", "XENIUM", "SCI-RNA-SEQ"))
-  heading_widths <- vapply(heading$label, msp_width_pt, numeric(1L), size = 12, face = "bold")
-  heading$x <- heading$centre - heading_widths / 2
-  heading_width <- heading_widths[[1L]]
-  text <- msp_page_text(heading$label, heading$x, heading$baseline, 12, face = "bold")
-  ring_x <- c(boxes$left[outer], notch_x, notch_x, boxes$right[outer], boxes$right[outer], boxes$left[outer])
-  ring_y <- c(boxes$top[outer], boxes$top[outer], notch_y, notch_y, boxes$bottom[outer], boxes$bottom[outer])
-
-  # A letter counts as held by the L when both the foot and the cap top of its first glyph are inside the
-  # ring; the letters are set in their own sizes, so the cap line is taken from the layout.
-  cap <- .716 * letters$letter_size_pt
-  held <- fig5_point_in_ring(letters$letter_x_pt, letters$letter_baseline_pt, ring_x, ring_y) &
-    fig5_point_in_ring(letters$letter_x_pt, letters$letter_baseline_pt - cap, ring_x, ring_y)
-  stopifnot(
-    "Figure 4F is not centred in the left arm of the L" = abs(centre_of("Fig4F") - heading$centre[1L]) < .3,
-    "A box of Figure 4 is wider than the artboard's art span" = all(boxes$right < 598.92),
-    "A box of Figure 4 runs off the page" = all(boxes$left > 0 & boxes$top > 0 & boxes$bottom < 792),
-    # The notch is cut out of the ring, so the Xenium box now stands OUTSIDE the L, in the cut-out, and the
-    # two rules run alongside each other only on the notch's two edges. 5 pt there, as everywhere else on
-    # this page, and the Xenium box must not reach past the cut-out into the L's own ground.
-    "The Figure 4 notch does not clear the Xenium box by 5 pt on both edges" =
-      isTRUE(all.equal(boxes$left[xenium] - notch_x, FIG5_NOTCH_CLEARANCE_PT, tolerance = .2)) &&
-      isTRUE(all.equal(notch_y - boxes$bottom[xenium], FIG5_NOTCH_CLEARANCE_PT, tolerance = .2)),
-    "The Xenium box of Figure 4 leaves the notch the L cuts for it" =
-      boxes$top[xenium] == boxes$top[outer] & boxes$right[xenium] == boxes$right[outer],
-    "A box of Figure 4 clips the SPATIAL LIPIDOMICS heading" =
-      all(fig5_point_in_ring(heading$x[1L] + c(0, heading_width), rep(heading$baseline[1L], 2L), ring_x, ring_y)) &&
-      all(fig5_point_in_ring(heading$x[1L] + c(0, heading_width), rep(heading$baseline[1L] - .716 * 12, 2L),
-        ring_x, ring_y)),
-    # The boxes are drawn from measurements, so the thing that moves them is a panel moving in the layout.
-    # F to K must all be inside the L and D and E outside it, and it fails here if a letter is added, moved or
-    # relettered without the boxes being measured again.
-    "The L of Figure 4 does not hold exactly F to K" =
-      identical(sort(letters$letter[held]), c("F", "G", "H", "I", "J", "K")),
-    "Figure 4E's images hang below the L's underside" =
-      nrow(images) == 1L && images$top_pt + images$height_pt < notch_y,
-    "The top row of Figure 4 does not hold exactly A to C" = identical(sort(letters$letter[
-      letters$letter_baseline_pt < top_row[["bottom"]] & letters$letter_baseline_pt - cap > top_row[["top"]]]), c("A", "B", "C")),
-    "The XENIUM heading of Figure 4 runs into the plot under it" =
-      heading$baseline[2L] + 2 < plot_top)
-  # THE SAME CHECK FIGURE 1 HAS, extended to Figure 4 on 28 December 2026, because Figure 4 had the
-  # same fault and nobody was looking: the L's bottom rule at 745.66 pt sits inside Figure 4H's page
-  # (571.024 to 746.02) and 4H's opaque white page painted it out, which is exactly what James saw
-  # ("4G: the box is cropped below the plot"). 4H's page is transparent now (24_maldi_msi.R), so it
-  # is exempt by name as Figure 1D is; every other panel of the figure must keep clear of the rules.
-  # The ring and the Xenium box are sampled on a fine grid, as Figure 1's brackets are.
-  edge <- function(x0, y0, x1, y1) {
-    n <- max(2L, ceiling(max(abs(x1 - x0), abs(y1 - y0))))
-    data.frame(x = seq(x0, x1, length.out = n), y = seq(y0, y1, length.out = n))
-  }
-  closed_x <- c(ring_x, ring_x[1L]); closed_y <- c(ring_y, ring_y[1L])
-  box_x <- boxes[xenium, c("left", "right", "right", "left", "left")]
-  box_y <- boxes[xenium, c("top", "top", "bottom", "bottom", "top")]
-  at <- function(reference) unlist(pages[pages$reference == reference, c("left_pt", "top_pt")])
-  top_x <- unname(top_row[c("left", "right", "right", "left", "left")])
-  top_y <- unname(top_row[c("top", "top", "bottom", "bottom", "top")])
-  link <- FIG5_I_TO_J
-  start_x <- at("Fig4I")[[1L]] + link$image_right
-  end_x <- connector_snap_pt(at("Fig4J")[[1L]] + link$end)
-  bus_x <- connector_snap_pt((start_x + end_x) / 2)
-  row_y <- connector_snap_pt(at("Fig4I")[[2L]] + link$row_middle)
-  plot_y <- connector_snap_pt(at("Fig4J")[[2L]] + MSP_PC_PP_TOP + unname(MSP_PC_PP_ZERO))
-  stopifnot("The lines from Figure 4I to 4J have no room between the panels" = end_x - start_x > 12)
-  links <- lapply(1:2, function(i)
-    connector_path(c(start_x, bus_x, bus_x, end_x), c(row_y[i], row_y[i], plot_y[i], plot_y[i])))
-  link_ink <- do.call(rbind, lapply(1:2, function(i) rbind(edge(start_x + .1, row_y[i], bus_x, row_y[i]),
-    edge(bus_x, row_y[i], bus_x, plot_y[i]), edge(bus_x, plot_y[i], end_x, plot_y[i]))))
-  ink <- do.call(rbind, c(list(link_ink),
-    lapply(seq_len(length(closed_x) - 1L), function(i)
-      edge(closed_x[i], closed_y[i], closed_x[i + 1L], closed_y[i + 1L])),
-    lapply(1:4, function(i)
-      edge(box_x[[i]], box_y[[i]], box_x[[i + 1L]], box_y[[i + 1L]])),
-    lapply(1:4, function(i) edge(top_x[i], top_y[i], top_x[i + 1L], top_y[i + 1L]))))
-  connector_assert_not_painted_over(ink, figure = 4L, exempt = c("4D", "4H", "4I", "4J"))
-  rect <- ggplot2::annotate("rect", xmin = boxes$left[xenium], xmax = boxes$right[xenium],
-    ymin = boxes$top[xenium], ymax = boxes$bottom[xenium], fill = NA, colour = "black",
-    linewidth = msp_linewidth(.2), linejoin = "mitre")
-  msp_artboard_panel(list(ggplot2::annotation_custom(text), rect,
-      connector_path(c(ring_x, ring_x[1L]), c(ring_y, ring_y[1L]), .2),
-      connector_path(top_x, top_y, .2), links),
-    list(heading = heading, boxes = boxes,
-      ring = data.frame(x = ring_x, y = ring_y)),
-    CONNECTOR_PAGE, bg = "transparent")
+# Every connector of Figure 3 in final page coordinates: the line from 3A to 3B with its arrowhead, the line from 3B to
+# the frame of 3C, that frame, and the two side lines of 3C ("Genes", "Lipids"). Connectors and side lines 0.4 pt, frame
+# 0.2 pt. Every horizontal y and vertical x is a multiple of 0.72 pt plus 0.24 pt, where a 0.4 pt line covers 1 px at 200 dpi
+# and 2 px at 300 dpi (tests/test_figure_3_page.py). 3B and 3C have transparent pages above it.
+connectors_3 <- function(pt = .4, frame_pt = .2, head = 3.98) {
+  g <- function(v) round((v - .24) / .72) * .72 + .24
+  line <- function(x, y) ggplot2::annotate("path", x = x, y = y, linewidth = msp_linewidth(pt), linejoin = "mitre", lineend = "butt")
+  y_in <- g(50.879)
+  x_c <- g(527.739)
+  top <- g(72.705)
+  step <- g(85.435)
+  tip <- 357.079
+  depth <- head * sqrt(3) / 2
+  left <- g(302.355)
+  notch <- g(443.525)
+  right <- g(590.585)
+  bottom <- g(219.6)
+  side <- g(575.28)
+  msp_artboard_panel(list(
+    line(c(266.27, g(288.961), g(288.961), tip - depth * 5 / 6), c(g(186.961), g(186.961), y_in, y_in)),
+    ggplot2::annotate("polygon", x = c(tip, tip - depth, tip - depth), y = y_in + c(0, -head / 2, head / 2), fill = "black"),
+    line(c(421.769, x_c, x_c), c(y_in, y_in, top)),
+    ggplot2::annotate("polygon", x = c(left, left, notch, notch, right, right), y = c(bottom, step, step, top, top, bottom), fill = NA,
+      colour = "black", linewidth = msp_linewidth(frame_pt), linejoin = "mitre", lineend = "butt"),
+    line(c(side, side), c(103.975, 132.155)), line(c(side, side), c(144.385, 213.295))),
+    list(), CONNECTOR_PAGE, bg = "transparent")
 }
 
 ## ---- run ----------------------------------------------------------------------
@@ -468,11 +302,11 @@ connectors_run <- function(args = commandArgs(TRUE)) {
   sections <- stats::setNames(vapply(index$sections, `[[`, character(1L), "folder"),
     vapply(index$sections, `[[`, character(1L), "id"))
   pages <- list(connectors_1(msp_readers(), msp_file_paths(analysis_current(), sections)),
-    connectors_2(), connectors_3(), connectors_4())
+    connectors_2(), connectors_3())
   # The figure each page belongs to. The second page left the figures with the panels it linked; the
   # merged Figure 2 has no connector page.
-  belongs_to <- c("Figure1", "orphaned_panels", "Figure3", "Figure4")
-  stems <- c("Figure1_connectors", "old_Figure2_connectors", "Figure3_connectors", "Figure4_connectors")
+  belongs_to <- c("Figure1", "orphaned_panels", "Figure3")
+  stems <- c("Figure1_connectors", "old_Figure2_connectors", "Figure3_connectors")
   stopifnot(length(belongs_to) == length(pages), length(stems) == length(pages))
   for (i in seq_along(pages)) {
     folder <- if (length(args)) output else file.path(output, belongs_to[i])
@@ -481,13 +315,14 @@ connectors_run <- function(args = commandArgs(TRUE)) {
       pages[[i]]$width, pages[[i]]$height, pages[[i]]$bg)
   }
   if (!length(args)) {
-    files <- file.path(belongs_to, paste0(stems, ".pdf"))[belongs_to != "orphaned_panels"]
+    # The ledger also lists the page of Figure 4, which figure_4_page.py draws.
+    files <- c(file.path(belongs_to, paste0(stems, ".pdf"))[belongs_to != "orphaned_panels"], "Figure4/Figure4_connectors.pdf")
     utils::write.csv(data.frame(file = files, sha256 = vapply(file.path(output, files),
       function(file) digest::digest(file = file, algo = "sha256"), character(1L))),
       file.path(output, "connector_manifest.csv"), row.names = FALSE, quote = FALSE)
   }
   print(pages[[1L]]$data$brackets)
-  message("Four connector pages, for Figures 1, 3 and 4 and the old Figure 2, 612 x 792 pt, top left 0, 0 on each artboard")
+  message("Three connector pages, for Figures 1 and 3 and the old Figure 2, 612 x 792 pt, top left 0, 0 on each artboard")
   invisible(pages)
 }
 

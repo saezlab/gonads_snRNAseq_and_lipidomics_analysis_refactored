@@ -17,7 +17,7 @@ assay_april_counts <- function(path) {
 
 # Figure 5E's page width, in points. It was 85 pt until 28 December 2026, when the lobule cartoon was dropped
 # from Figure 5D and the 24 pt it freed in that row went to this panel, which James asked to be bigger. The
-# width is carried here rather than changed in assay_scaled_box()'s default because Figure 3D and the Cyp2d9
+# width is carried here rather than changed in assay_scaled_box()'s default because Figure S9D and the Cyp2d9
 # efficiency panel are drawn by the same function and keep the 30 mm the three of them shared.
 # 87 pt since 30 December 2026 (James: "make E 20% smaller overall"); the 22 pt it frees went to 5F.
 ASSAY_FIG6E_WIDTH_PT <- 87
@@ -307,7 +307,7 @@ assay_csb_knockdown_panel <- function(fit, efficiency) {
       ggplot2::geom_text(data = stats, ggplot2::aes(y = max(points$fraction) + .12, label = label),
         family = manuscript_panel_font, size = 6.2 / ggplot2::.pt, vjust = 0) +
       ggplot2::facet_grid(cols = ggplot2::vars(gene), scales = "free_x", space = "free_x") +
-      # The groups are named by their siRNA, as in Figure 3D; the facet titles are the transcripts measured.
+      # The groups are named by their siRNA, as in Figure S9D; the facet titles are the transcripts measured.
       ggplot2::scale_x_discrete(labels = function(x) paste0("si", ifelse(x == "Neg2", "Ctrl", x))) +
       ggplot2::labs(x = "siRNA", subtitle = "Labels show log2FC and BH FDR\nversus siCtrl")
   }

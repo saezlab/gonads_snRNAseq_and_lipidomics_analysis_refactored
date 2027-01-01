@@ -259,9 +259,8 @@ c22k_panel <- function(effects = c22k_effects()) {
         plot.margin = margin(1.6, 1.5, .8, 1, "mm"))
   }
 
-  plot <- (block_plot("a", sprintf(paste0("<b>FCG</b> <b style='color:%s;font-size:9.5pt'>\u2642</b>",
-      " vs <b style='color:%s;font-size:9.5pt'>\u2640</b><br>(log2 ratio)"), MALE, FEMALE),
-      c(-6, -3, 0, 3), FALSE)) /
+  plot <- (block_plot("a", "**FCG**<br>(log2 ratio)",
+      c(-6, -3, 0, 3), FALSE) + msp_y_end_symbols("male", "female", left = 18.5)) /
     block_plot("b", "**C22** vs **Ctrl**<br>(log2 ratio)", c(-1, 0, 1), TRUE)
 
   msp_panel(plot, list(genes = genes, points = drawn, means = means),

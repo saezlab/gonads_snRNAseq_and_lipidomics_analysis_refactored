@@ -25,7 +25,7 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     # manuscript-index entry.
     "lipid-treatment-samples" = "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv")
   paths[names(overrides)] <- unname(overrides)
-  required <- list("3D" = "april", "3I" = "lipid-treatment-samples",
+  required <- list("S9D" = "april", "3I" = "lipid-treatment-samples",
     "cyp2d9_knockdown_efficiency" = "april", "3E" = "ko-proteome", "5E" = "april",
     S1H = c("sorted-lipids", "fcg-lipids"), S4C = "fcg", S4D = c("fcg", "gdx"),
     S9B = "april", prespecified_knockdown_efficiency = "csb336", S10C = "csb336", S10A = c("april", "csb336"),
@@ -70,9 +70,9 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
       TableS21_csb335_lipid_treatments_limma = section_for("TableS21")), title = "Manuscript panels from local assays")
   if ("april" %in% names(paths)) {
     counts <- assay_april_counts(paths[["april"]])
-    # Figure 3D is the Cyp2c38 knockdown alone. The Cyp2d9 knockdown is in Figure S10B and Table S19,
+    # Figure S9D is the Cyp2c38 knockdown alone. The Cyp2d9 knockdown is in Figure S10B and Table S19,
     # and is drawn by itself as cyp2d9_knockdown_efficiency.
-    if ("3D" %in% panels) result$panels[["3D"]] <- assay_knockdown_flat(assay_april_efficiency(counts, "Cyp2c38"))
+    if ("S9D" %in% panels) result$panels[["S9D"]] <- assay_knockdown_flat(assay_april_efficiency(counts, "Cyp2c38"))
     if ("cyp2d9_knockdown_efficiency" %in% panels) result$panels[["cyp2d9_knockdown_efficiency"]] <- assay_april_efficiency(counts, "Cyp2d9")
     if ("5E" %in% panels) result$panels[["5E"]] <- assay_mtmr11_efficiency(counts)
     if ("S9B" %in% panels) result$panels[["S9B"]] <- assay_april_markers(counts)
@@ -84,7 +84,7 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
   # sample sheet, the saved uptake table and the saved FCG chain axis -- so it needs no delivery
   # path and sits outside the April block.
   if ("3I" %in% panels) result$panels[["3I"]] <- assay_applied_loading_panel()
-  if ("3E" %in% panels) result$panels[["3E"]] <- assay_protein_flat(assay_ko_proteomics_panel(paths[["ko-proteome"]]))
+  if ("3E" %in% panels) result$panels[["3E"]] <- assay_protein_upright(assay_ko_proteomics_panel(paths[["ko-proteome"]]))
   if ("S1H" %in% panels) {
     result$panels[["S1H"]] <- assay_sorted_lipid_panel(paths[["sorted-lipids"]], paths[["fcg-lipids"]])
     # Table S3c is the full sorted-hepatocyte fit behind this panel, matched feature by feature to

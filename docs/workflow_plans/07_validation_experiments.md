@@ -329,7 +329,7 @@ treatment. PC1 and PC2 (25% and 20% of variance; `sample_pca.csv`) are dominated
 arm, which separates from all others, and C22-Cer sits with vehicle on PC1 despite its 285
 changed lipids.
 
-## Figures 3F and S9C from saved inputs
+## Figures S9C and S9E from saved inputs
 
 The December layout reads the exported matched-lipid points and scores. The 4F
 renderer also reads the saved stated male-periportal Mtmr11 result. See
@@ -392,7 +392,7 @@ Global-only outputs directly under its explicit fresh directory include:
 
 - `knockdown_PCA.pdf`, `knockdown_ttop_list.RData`, `knockdown_t_table.csv`,
   `knockdown_heatmap.pdf`, `global_network_validation_scores.csv`.
-- The matched exports of Figures 3F and S9C above and the Cyp2b9 scatter.
+- The matched exports of Figures S9C and S9E above and the Cyp2b9 scatter.
 - `validation_summary.csv`, global `structural_consistency/` plots/regressions,
   `warnings.csv`, `runtime/07_global_validation_versioned.R` and its section ledger.
 
@@ -410,7 +410,7 @@ Global candidates are Cyp2d9/Cyp2b9/Cyp2c38; zonal adaptive candidates are
 Sult3a1/Mtmr11 when available. Adaptive best-context scores remain distinct from
 stated Mtmr11 male-PP validation. Structural consistency is correlation times
 KD t-statistic times minus1, with SM/BMP/PG/TG focus classes. The original global
-score background and the matched-only score of Figures 3F and S9C have distinct feature
+score background and the matched-only score of Figures S9C and S9E have distinct feature
 counts. Zones are paired RNA
 profiles and lipids are measured at whole-liver level. Preserve lowercase gene
 matching and the exact network filenames. The original parenthesis-based target

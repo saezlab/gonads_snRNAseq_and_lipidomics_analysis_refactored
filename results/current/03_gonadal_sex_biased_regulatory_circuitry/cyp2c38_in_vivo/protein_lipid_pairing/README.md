@@ -13,7 +13,7 @@ Within each sex, every one of the 1,055 primary KO lipids is regressed on the mo
 
 ## How much CYP2C38 each group carries
 
-The manuscript reads Figures 3E and 3G as saturation: a female liver that loses one allele still holds more CYP2C38 than a normal male liver, so only males cross into a lipid phenotype. That premise is about protein amount, and the pairing measures it. Undetected values are left out here, so the male hetKO mean is an upper bound.
+The manuscript reads Figures 3E to 3G as saturation: a female liver that loses one allele still holds more CYP2C38 than a normal male liver, so only males cross into a lipid phenotype. That premise is about protein amount, and the pairing measures it. Undetected values are left out here, so the male hetKO mean is an upper bound.
 
 | group | mice | detected | mean log2 | sd | range |
 |---|---:|---:|---:|---:|---|

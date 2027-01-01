@@ -51,7 +51,7 @@ LOADING_UPTAKE <- file.path("results/current/03_gonadal_sex_biased_regulatory_ci
 # (results/figure_panels/main_figure_layout.csv). It is drawn at that size and placed at 100%, so
 # its 7 and 8 pt type prints at 7 and 8 pt. The y axis is as tall as the two plots of Figure 3J
 # beside it, 124 pt, so both ends of the two panels are level; the names hang below, as in 3K.
-if (!exists("LOADING_PAGE_PT")) LOADING_PAGE_PT <- c(150, 174)
+if (!exists("LOADING_PAGE_PT")) LOADING_PAGE_PT <- c(136, 174)   # 150 wide until 1 January 2027
 LOADING_PAGE_MM <- LOADING_PAGE_PT / 72 * 25.4
 
 # N-acyl carbons of a sphingolipid written as class(backbone/N-acyl), by the rule the published
@@ -160,7 +160,7 @@ assay_applied_loading <- function(arms = LOADING_ARMS) {
     ggplot2::geom_point(position = ggplot2::position_jitter(width = .12, height = 0, seed = 1L),
       shape = 16, size = 1) +
     ggplot2::geom_text(data = tests, ggplot2::aes(species, at, label = text), inherit.aes = FALSE,
-      hjust = .5, vjust = .6, size = 9, size.unit = "pt", family = manuscript_panel_font) +
+      hjust = .5, vjust = .6, size = 7, size.unit = "pt", family = manuscript_panel_font) +
     ggplot2::scale_fill_manual(values = colours, guide = "none") +
     ggplot2::scale_x_discrete(labels = lipid_label, expand = ggplot2::expansion(add = .5)) +
     ggplot2::scale_y_continuous(breaks = breaks, expand = ggplot2::expansion(0)) +

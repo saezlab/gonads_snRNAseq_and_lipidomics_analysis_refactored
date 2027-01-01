@@ -15,7 +15,7 @@
     "S6": "ABCDEFGH",
     "S7": "ABCD",
     "S8": "ABC",
-    "S9": "ABC",
+    "S9": "ABCDE",
     "S10": "ABCD",
     "S11": "ABCDEF",
     "S12": "ABC",
@@ -28,9 +28,7 @@
     "S19": "ABCDEFG",
     "S20": "ABCDEFG"
   },
-  "continuation_panels": [
-    "Fig3G_male"
-  ],
+  "continuation_panels": [],
   "table_count": 33,
   "sections": [
     {
@@ -581,7 +579,7 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_TF_gene_lipid_network_full_ATT.csv",
         "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
       ],
-      "note": "The sparse graph uses the retained edge and attribute tables. Lipid colour follows the Workflow 03 gonadal t statistic and RNA and TF colour follow the Factor 1 direction. From 24 December 2026 the sphingolipids among its ten lipids -- Cer(18:0;O2/24:4), HexCer(18:1;O2/18:0) and SHexCer(34:2;O2) -- are marked, so the class is findable at a glance when a reader looks from here to the two perturbations of the hepatocytes, the Cyp2c38 knockdown (Figures 3D and 3F) and the applied lipids (Figures 3H to 3K), of which the first is obvious from this panel but the second is not. The mark was a second 0.2 pt black outline 1.6 pt inside the tile, which printed too faint to see. It became yellow on 25 December 2026, in three steps, each because the mark was still too subtle: first a yellow border outside each node, then a heavier and more obvious one, then a lighter shade of yellow replacing the thin black border rather than ringing it. It was first a 1 pt band outside the tile and then a 1.5 pt one, both drawn under the network edges and both in addition to the thin black outline every tile carries. It is now the OUTLINE of the three marked tiles instead: the same rounded rectangle the tile itself is drawn on, stroked 1.4 pt in #FFBC00 after the tile layer, so the yellow buries the 0.2 pt black those three wore with every other tile. A tile with a yellow border reads as one of a kind; a tile with a black border and a yellow ring around it read as two things. Nothing was ever transparent -- there is no alpha on the mark anywhere. What read as transparency was the band being crossed by the 0.8 pt network edges, which it had to be drawn beneath so that they were not cut by it; the tiles already sit above the edges, so on the tile's own edge nothing crosses the yellow. #FFBC00 is one step lighter than the #E0A500 drawn first: the same hue (H 44) at the same full saturation, taken to full value. The earlier reasoning against a lighter yellow -- that it loses weight against white paper -- held while the band sat outside the tile with white on both sides of it; on the tile edge it has saturated red or blue inside it, and at print size #FFBC00 separates cleanly from the red fill where #E0A500 muddies into it. Yellow appears nowhere else in Figure 3, which is drawn in the gonadal red and blue, grey, black and white, so the border cannot be mistaken for a value on either scale. It is presentation only: no node, edge, fill colour or coordinate changes, the page stays 289 x 148 pt and the link updates in place. The script asserts both that the bordered nodes are exactly the sphingolipids of this excerpt and that the border clears the neighbouring tiles -- now on half the stroke width, because it is centred on the tile edge, against the 1.69 pt the artwork leaves between rows and the 1.91 pt between columns. It marks a class, not a chain. Three of the ten lipids here are sphingolipids, a minority of the excerpt; ceramide is nevertheless the largest lipid class in the whole sparse network (16 of 54 lipid nodes) and the largest group among Cyp2c38's own 15 lipid partners (7, 47%, against 8 of 30 for Cyp2d9, 12 of 46 for Cyp2b9 and 7 of 32 for Cyp2b13; odds ratio 2.9, one-sided Fisher p = 0.088, a trend and not an enrichment). No C22 ceramide edges Cyp2c38 anywhere in the network -- its ceramides are 17:0, 18:0, 24:4, 24:5, 26:4 and 26:5 -- so nothing here points at the C22 chain, which comes from the FCG mice (Figures 3J and S7D). Figure 3B is left alone: it is the same network drawn sparsely, and bordering 22 of its 54 lipid nodes would turn a cue into a claim about the whole network.",
+      "note": "The sparse graph uses the retained edge and attribute tables. Lipid colour follows the Workflow 03 gonadal t statistic and RNA and TF colour follow the Factor 1 direction. From 24 December 2026 the sphingolipids among its ten lipids -- Cer(18:0;O2/24:4), HexCer(18:1;O2/18:0) and SHexCer(34:2;O2) -- are marked, so the class is findable at a glance when a reader looks from here to the two perturbations of the hepatocytes, the loss of Cyp2c38 (Figures 3D to 3G, S9D and S9E) and the applied lipids (Figures 3H to 3K), of which the first is obvious from this panel but the second is not. The mark was a second 0.2 pt black outline 1.6 pt inside the tile, which printed too faint to see. It became yellow on 25 December 2026, in three steps, each because the mark was still too subtle: first a yellow border outside each node, then a heavier and more obvious one, then a lighter shade of yellow replacing the thin black border rather than ringing it. It was first a 1 pt band outside the tile and then a 1.5 pt one, both drawn under the network edges and both in addition to the thin black outline every tile carries. It is now the OUTLINE of the three marked tiles instead: the same rounded rectangle the tile itself is drawn on, stroked 1.4 pt in #FFBC00 after the tile layer, so the yellow buries the 0.2 pt black those three wore with every other tile. A tile with a yellow border reads as one of a kind; a tile with a black border and a yellow ring around it read as two things. Nothing was ever transparent -- there is no alpha on the mark anywhere. What read as transparency was the band being crossed by the 0.8 pt network edges, which it had to be drawn beneath so that they were not cut by it; the tiles already sit above the edges, so on the tile's own edge nothing crosses the yellow. #FFBC00 is one step lighter than the #E0A500 drawn first: the same hue (H 44) at the same full saturation, taken to full value. The earlier reasoning against a lighter yellow -- that it loses weight against white paper -- held while the band sat outside the tile with white on both sides of it; on the tile edge it has saturated red or blue inside it, and at print size #FFBC00 separates cleanly from the red fill where #E0A500 muddies into it. Yellow appears nowhere else in Figure 3, which is drawn in the gonadal red and blue, grey, black and white, so the border cannot be mistaken for a value on either scale. It is presentation only: no node, edge, fill colour or coordinate changes, the page stays 289 x 148 pt and the link updates in place. The script asserts both that the bordered nodes are exactly the sphingolipids of this excerpt and that the border clears the neighbouring tiles -- now on half the stroke width, because it is centred on the tile edge, against the 1.69 pt the artwork leaves between rows and the 1.91 pt between columns. It marks a class, not a chain. Three of the ten lipids here are sphingolipids, a minority of the excerpt; ceramide is nevertheless the largest lipid class in the whole sparse network (16 of 54 lipid nodes) and the largest group among Cyp2c38's own 15 lipid partners (7, 47%, against 8 of 30 for Cyp2d9, 12 of 46 for Cyp2b9 and 7 of 32 for Cyp2b13; odds ratio 2.9, one-sided Fisher p = 0.088, a trend and not an enrichment). No C22 ceramide edges Cyp2c38 anywhere in the network -- its ceramides are 17:0, 18:0, 24:4, 24:5, 26:4 and 26:5 -- so nothing here points at the C22 chain, which comes from the FCG mice (Figures 3J and S7D). Figure 3B is left alone: it is the same network drawn sparsely, and bordering 22 of its 54 lipid nodes would turn a cue into a claim about the whole network.",
       "producer": "saved_manuscript_panels"
     },
     {
@@ -591,18 +589,19 @@
       "sections": [
         "03b"
       ],
-      "title": "The Cyp2c38 knockdown took the transcript down",
+      "title": "Cyp2c38 heterozygous knockout: design",
       "state": "output",
-      "producer": "19",
       "workflows": [
-        "07"
+        "11"
       ],
+      "note": "The cohort of Figures 3E to 3G: females and males, wild type (+/+) and heterozygous (+/-), one liver each to lipidomics and proteomics. The group sizes, 8, 8, 7 and 9 mice, are counted on every run from the sample lists of the two deliveries, which have to agree mouse for mouse; they are in the legend, not on the panel. Transparent page, 91 x 135 pt, arrow lines on the grid of tests/test_figure_3_page.py. Lying flat, the cartoon was Figure 3I until 30 December 2026.",
       "assets": [
-        "scripts/reports/cohort_panels_assay_transcripts.R",
-        "scripts/reports/cohort_panels_flat_box.R",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20c_april_round_knockdowns_limma_vs_Neg2.csv"
+        "scripts/reports/cyp2c38_hetko_design_schematic.R",
+        "data/metabolomics/cyp2c38ko_liver_20260609/cyp2c38ko_liver_20260609_samples.csv",
+        "data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv",
+        "support/artwork/instruments/"
       ],
-      "note": "Four control and four target wells of the April primary-hepatocyte count matrix, raw counts scaled by the gene's maximum well, two-sided Wilcoxon, every well a point. The boxes lie on their side since 30 December 2026, on a 106 x 88 pt page, and the p value is a star whose exact value is in the legend. The Cyp2d9 knockdown is kept outside the figures as cyp2d9_knockdown_efficiency."
+      "producer": "19"
     },
     {
       "refs": [
@@ -622,7 +621,7 @@
         "scripts/reports/cohort_panels_flat_box.R",
         "data/proteomics/cyp2c38ko_liver_proteomics.csv"
       ],
-      "note": "Local P4562 intensities and the saved weighted limma contrasts supply the panel. CYP2C38 was not quantified in three of the nine male +/- animals (Cyp-16, Cyp-28 and Cyp-32). They are drawn as three open circles on the zero line and nowhere else: the boxes and the p value are the six measured male +/- animals, the set the limma contrast was fitted on. The panel asserts on every run that there are exactly three such animals and that all three are male +/-, and lists them in Figure3E_below_limit_of_detection.csv. The boxes lie on their side since 30 December 2026, on a 106 x 124 pt page under Figure 3D, with their x axes level."
+      "note": "Local P4562 intensities and the saved weighted limma contrasts supply the panel. CYP2C38 was not quantified in three of the nine male +/- animals (Cyp-16, Cyp-28 and Cyp-32). They are drawn as three open circles on the zero line and nowhere else: the boxes and the p value are the six measured male +/- animals, the set the limma contrast was fitted on. The panel asserts on every run that there are exactly three such animals and that all three are male +/-, and lists them in Figure3E_below_limit_of_detection.csv. The boxes stand upright since 1 January 2027, females left and males right, on a 117 x 160 pt page, and the nominal p value of each limma contrast stands over its comparison, in place of stars."
     },
     {
       "refs": [
@@ -631,28 +630,7 @@
       "sections": [
         "03b"
       ],
-      "title": "Cyp2c38 in vitro lipid concordance",
-      "state": "output",
-      "workflows": [
-        "04",
-        "07"
-      ],
-      "assets": [
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_lipids.csv",
-        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
-      ],
-      "note": "The scatter uses Workflow 07's one-row-per-lipid table and matched-only ULM; original t statistics determine the trend and score. ULM −3.39, nominal p = 8.3e-4 over 210 matched lipids. Drawn at 156 x 218 pt, the page all three scatters of the row share.",
-      "producer": "saved_manuscript_panels"
-    },
-    {
-      "refs": [
-        "Fig3G",
-        "Fig3G_male"
-      ],
-      "sections": [
-        "03b"
-      ],
-      "title": "Female and male Cyp2c38 in vivo lipid concordance",
+      "title": "Female Cyp2c38 in vivo lipid concordance",
       "state": "output",
       "workflows": [
         "04",
@@ -662,7 +640,27 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/ULM_matched_lipid_edges.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/ULM_summary.csv"
       ],
-      "note": "One panel on two pages: Figure3G.pdf is the female half and carries the letter, Figure3G_male.pdf the male half, which stands close beside it and shares its y axis. The renderer uses the full-universe sex-matched reference and preserves both the nominal ULM and animal-level bootstrap fields.",
+      "note": "The heterozygous knockout's effect on each lipid in females against the lipid's correlation with Cyp2c38 in the female FCG mice, 755 matched lipids, on a 170 x 218 pt page. Until 1 January 2027 the two sexes were one panel on two pages, Figure 3G, with one y axis; each has its own axis now, with the same limits. The sex symbol stands above the plot. The renderer uses the full-universe sex-matched reference and preserves both the nominal ULM and animal-level bootstrap fields.",
+      "producer": "saved_manuscript_panels"
+    },
+    {
+      "refs": [
+        "Fig3G"
+      ],
+      "sections": [
+        "03b"
+      ],
+      "title": "Male Cyp2c38 in vivo lipid concordance",
+      "state": "output",
+      "workflows": [
+        "04",
+        "11"
+      ],
+      "assets": [
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/ULM_matched_lipid_edges.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/ULM_summary.csv"
+      ],
+      "note": "The heterozygous knockout's effect on each lipid in males against the lipid's correlation with Cyp2c38 in the male FCG mice, 755 matched lipids, on a 170 x 218 pt page. Until 1 January 2027 the two sexes were one panel on two pages, Figure 3G, with one y axis; each has its own axis now, with the same limits. The sex symbol stands above the plot. The renderer uses the full-universe sex-matched reference and preserves both the nominal ULM and animal-level bootstrap fields.",
       "producer": "saved_manuscript_panels"
     },
     {
@@ -675,7 +673,7 @@
       "title": "Lipid treatment of primary hepatocytes: design",
       "state": "output",
       "workflows": [],
-      "note": "Hepatocyte isolation, the applied lipids on the cells, 48 h of treatment and the two read-outs. The pictures, the applied-lipid icon and the well counts are read from hepatocyte_perturbation_design_schematic.R, which recomputes and asserts the design on every run: six applied lipids against vehicle from the lipid-treatment sample sheet, four wells per arm. The page is transparent, 68 x 110 pt.",
+      "note": "Hepatocyte isolation, the applied lipids on the cells, 48 h of treatment and the two read-outs. The pictures, the applied-lipid icon and the well counts are read from hepatocyte_perturbation_design_schematic.R, which recomputes and asserts the design on every run: six applied lipids against vehicle from the lipid-treatment sample sheet, four wells per arm. Everything stands on one vertical axis since 1 January 2027, with a forked arrow like that of Figure 3D and the heading IN VITRO LIPID LOADING. The page is transparent, 80 x 150 pt.",
       "assets": [
         "scripts/reports/lipid_treatment_design_schematic.R",
         "scripts/reports/hepatocyte_perturbation_design_schematic.R",
@@ -1794,7 +1792,47 @@
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_lipids.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
       ],
-      "note": "On 24 December 2026 panel G moved to F, the C22 ceramide data became the new G, and the Cyp2d9 arm left panel E to make space for a new panel to the right carrying the C22 ceramide loading. That restores the arrangement of 18 December 2026 (commit d4553ec, \"Reorganise Figure 2 around the C22 ceramide result\"), which stood until the lipid-figure split and reversal of 20 December put the Cyp2d9 arm back in the main figure. This panel is the Cyp2d9 arm and it leaves the main figure: the knockdown is null on its own network set, ULM +0.72 with nominal p = 0.47 on the deduplicated lipid panel, against −3.39 and p = 8.3e-4 for Cyp2c38 beside it. It was in the supplement under these same letters between 18 and 20 December (S12E, then S9C after the renumber) and returns to them. Drawn 59 x 67 mm, the page it had on 18 December: supplementary figures are assembled by script and never placed in Illustrator, so it does not need the 1.162 x frame the Figure 3 scatters take. The scatter uses Workflow 07's one-row-per-lipid table and matched-only ULM; original t statistics determine the trend and score.",
+      "note": "On 24 December 2026 panel G moved to F, the C22 ceramide data became the new G, and the Cyp2d9 arm left panel E to make space for a new panel to the right carrying the C22 ceramide loading. That restores the arrangement of 18 December 2026 (commit d4553ec, \"Reorganise Figure 2 around the C22 ceramide result\"), which stood until the lipid-figure split and reversal of 20 December put the Cyp2d9 arm back in the main figure. This panel is the Cyp2d9 arm and it leaves the main figure: the knockdown is null on its own network set, ULM +0.72 with nominal p = 0.47 on the deduplicated lipid panel, against −3.39 and p = 8.3e-4 for Cyp2c38 (Figure S9E). It was in the supplement under these same letters between 18 and 20 December (S12E, then S9C after the renumber) and returns to them. Drawn 59 x 67 mm, the page it had on 18 December: supplementary figures are assembled by script and never placed in Illustrator, so it does not need the 1.162 x frame the Figure 3 scatters take. The scatter uses Workflow 07's one-row-per-lipid table and matched-only ULM; original t statistics determine the trend and score.",
+      "producer": "saved_manuscript_panels"
+    },
+    {
+      "refs": [
+        "FigS9D"
+      ],
+      "sections": [
+        "03b"
+      ],
+      "title": "The Cyp2c38 knockdown took the transcript down",
+      "state": "output",
+      "producer": "19",
+      "workflows": [
+        "07"
+      ],
+      "assets": [
+        "scripts/reports/cohort_panels_assay_transcripts.R",
+        "scripts/reports/cohort_panels_flat_box.R",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20c_april_round_knockdowns_limma_vs_Neg2.csv"
+      ],
+      "note": "Four control and four target wells of the April primary-hepatocyte count matrix, raw counts scaled by the gene's maximum well, two-sided Wilcoxon, every well a point. The boxes lie on their side since 30 December 2026, on a 106 x 88 pt page, and the p value is a star whose exact value is in the legend. The Cyp2d9 knockdown is kept outside the figures as cyp2d9_knockdown_efficiency. It was Figure 3D until 1 January 2027, when the in vitro checks of Cyp2c38 moved to this supplement."
+    },
+    {
+      "refs": [
+        "FigS9E"
+      ],
+      "sections": [
+        "03b"
+      ],
+      "title": "Cyp2c38 in vitro lipid concordance",
+      "state": "output",
+      "workflows": [
+        "04",
+        "07"
+      ],
+      "assets": [
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_lipids.csv",
+        "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"
+      ],
+      "note": "The scatter uses Workflow 07's one-row-per-lipid table and matched-only ULM; original t statistics determine the trend and score. ULM −3.39, nominal p = 8.3e-4 over 210 matched lipids. Drawn at 156 x 218 pt under the heading IN VITRO. It was Figure 3F until 1 January 2027.",
       "producer": "saved_manuscript_panels"
     },
     {
@@ -3549,7 +3587,7 @@
         "data/RNA/primary_hepatocytes/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv",
         "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS20c_april_round_knockdowns_limma_vs_Neg2.csv"
       ],
-      "note": "Four control and four Mtmr11 wells from the April RNA-seq batch supply the max-scaled expression and two-sided Wilcoxon test. Workflow 07 supplies the lipid arm. The groups are named siCtrl and siMtmr11. The page is 87 x 146 pt from 30 December 2026, so that its x axis stands level with that of 5F; width and height are carried as ASSAY_FIG6E_WIDTH_PT and ASSAY_FIG6E_HEIGHT_PT, so Figure 3D and the Cyp2d9 efficiency panel keep their own pages."
+      "note": "Four control and four Mtmr11 wells from the April RNA-seq batch supply the max-scaled expression and two-sided Wilcoxon test. Workflow 07 supplies the lipid arm. The groups are named siCtrl and siMtmr11. The page is 87 x 146 pt from 30 December 2026, so that its x axis stands level with that of 5F; width and height are carried as ASSAY_FIG6E_WIDTH_PT and ASSAY_FIG6E_HEIGHT_PT, so Figure S9D and the Cyp2d9 efficiency panel keep their own pages."
     },
     {
       "refs": [
@@ -5323,7 +5361,7 @@
       "sections": [
         "03"
       ],
-      "role": "Per-mouse P4562 protein-lipid pairing for Figures 3E and 3G. Each CSB327 mouse's own CYP2C38 protein is regressed against its KO lipidome, and the slopes are scored on the FCG Cyp2c38 network with an animal-level permutation null. Also measures the CYP2C38 level of each group and screens an arachidonate-pathway protein panel, which together test the saturation premise stated in the text on Figures 3E and 3G: female heterozygotes stay above the wild-type male level and nothing compensates. Supporting analysis; no panel."
+      "role": "Per-mouse P4562 protein-lipid pairing for Figures 3E to 3G. Each CSB327 mouse's own CYP2C38 protein is regressed against its KO lipidome, and the slopes are scored on the FCG Cyp2c38 network with an animal-level permutation null. Also measures the CYP2C38 level of each group and screens an arachidonate-pathway protein panel, which together test the saturation premise stated in the text on Figures 3E and 3G: female heterozygotes stay above the wild-type male level and nothing compensates. Supporting analysis; no panel."
     },
     {
       "workflows": [
@@ -5410,7 +5448,7 @@
         "03",
         "05"
       ],
-      "role": "Revision control, Task 5: whether the Figure 3 gene-lipid coefficients describe coupling within an animal or shared gonadal-sex bias. All 540,796 edges are recomputed within each sex and adjusted for sex, each edge's covariance is split into between-sex and within-sex parts, and the Figure 3F and S9C validations are rescored against each version of the network. On the edges the published network displays, 0.92% survive in both sexes and the median coefficient falls from 0.71 to 0.24; the Cyp2c38 validation is null against every within-sex network. The Figure 5 zonal networks are within-sex by construction and are checked rather than recomputed. No panel or supplementary table of its own; outputs in results/revision_controls/task05_within_sex_correlations with the Task 5 section of results/revision_controls/REPORT.md."
+      "role": "Revision control, Task 5: whether the Figure 3 gene-lipid coefficients describe coupling within an animal or shared gonadal-sex bias. All 540,796 edges are recomputed within each sex and adjusted for sex, each edge's covariance is split into between-sex and within-sex parts, and the Figure S9C and S9E validations are rescored against each version of the network. On the edges the published network displays, 0.92% survive in both sexes and the median coefficient falls from 0.71 to 0.24; the Cyp2c38 validation is null against every within-sex network. The Figure 5 zonal networks are within-sex by construction and are checked rather than recomputed. No panel or supplementary table of its own; outputs in results/revision_controls/task05_within_sex_correlations with the Task 5 section of results/revision_controls/REPORT.md."
     },
     {
       "workflows": [
@@ -5566,38 +5604,38 @@
       "05b": "3dcb9134d13369b22598ada8db3833194adf5af2098923239cc7f30fd6de09ba",
       "05c": "833ac8fda403b276f7e79e474aaa1ce174edcfad0be446c3e0bc4b8510de12a7",
       "06": "688028fd9d479d95b2c49adf11f4fbac05550ae226c974676e970f5e566e51b0",
-      "07": "d4891c285fd3e9aa682668779b94837f17119d5b44f745c51ab991501c298bd9",
+      "07": "958c7abba15a0a72dcb927e173beb6afdb53c4c49ccfd09f6d1f6d21f9375947",
       "07b": "70ea0b04d2a4a78626528e8e12765dfc4288da51391e5690c85c40af2478f896",
       "07c": "48e80c6b04299c9655dd6cd7d409d38900b44ad9cd884a75b112086b3ff24c05",
       "08": "2db173f3a950c8b2b10b6558ce9587abdffe0b71f6fa2b79ef34c1197f3d53f9",
       "09": "8db637f634e38cfdaf80e9369a32f024c60a81fd4d6a88d784b95093cb10cd3f",
       "10": "470f605f88bcff70a8317c2c21950a342c5bc5f83ba506cdc90f1e5f66011647",
-      "11": "901e2d969fb8e36fefef1b7ac31eeae2203816e5745017cdb63c9dc8e8c0b255",
+      "11": "c1eacc77f15ef8c5f49f8cf861fdf36d440e1ecef7862544f13b6634598b502e",
       "12": "03600e1c5102ac1109978493564ade83dcfff7340e4ee7b43265bc7009fd7d89",
       "14": "520cdf347ba88985f8b05b5f7f42f9e15990bde468bb6642c42bb7448933ab18",
       "15": "3628a7d61b87531ba6eaa11b146c64651e93f89c0c862e80c00758c2b9239fe8",
       "16": "66e5dfd5f58927c28edd686f58e1eff000f325f69fbad970ac5e91068a0c15e4",
       "17": "51fce90c864debb854137f3e0d997af338b58750272cd7a231f1e65a7f698556",
-      "18": "8cc53ffb018404f1780088b5bff1c4ecbdf23c7f92f00ad93905e02e133e973d",
-      "19": "42c348f189ea91d7a2d4505d206a5d3e719c6c308f0856b6f624f11ad6ef8b7e",
+      "18": "7d0bb4ca73d3694cd0abd63ffda87598cdbf92681115e1eb0dc652c62ba4fd08",
+      "19": "bdfbbdc969d2cb6e6a8c3ac274d404ab9e439afa7fcfdf4c5626b60308ec9db4",
       "23": "5703ff773d60a722005bf9d97a789ea0f9a1aef684f2ddc33dddc33f3084048f",
       "24": "d2b8fc6ac6497bc3ebed6a1b8713eee3ba1ba35288911d62b667b822180f8d58",
       "25": "3232628295c3ee76d5d3d802e4ad6c7859c21879c3ae78c14e37d407e26ab708",
-      "26": "17497f7d518db6e468e66cb1ade5a62bc04965bd8832141ffae62c46e46a609d",
+      "26": "2fdb5c9288fe109e8770334ff65601524615d43113ee7bf6c6f0f15ef477e068",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "0cb828c17862176b4824609c09af1a3a78aaf99a1f4105254419a3725586bf0b",
       "29": "9c514f0c0c9628e659554e5a95215b60839b1fdf8b0428d6cb34865b2139e99f",
-      "30": "a11ac8e78430a33e95139f9780313e063f8052293581a940cebb48490993c13c",
+      "30": "8fce374950473e41a71e4b8f940d5da7f16100fb051762977b574512209669b7",
       "31": "14350126a3d59c006f5e9c2ee289839215dbef9b447943224b84c5017f4aab3a",
       "32": "96f456fd9cb50499655f001c83bef8cd006dd18601c42bc0a3d8c05d571661f3",
       "33": "024bd0ff820bc119e916b637cfcdc028e981e003bc6ebc1ffa3356fad7c5d607",
       "34": "58a08bec38e3305dde28d2e6ffb45c5efe751d54013043406675574b0943f36b",
-      "35": "bcf17bb2de84b08d0d64888695d067aa5e0af5f29024dd4a17380b9ac8d6c2a8",
+      "35": "41a4493a42461e39b4710902d9b718fea51966747e43423fc6deccefd418cec6",
       "35b": "cd16914ae48788abe4ee6ae9100bef27d085c9e5baa7e3231b5ef8636db8c6f2",
-      "36": "ab14b65433fb4cd8102ff9d3237dadfff0de362b0b300a0830d3bf7025aa9ca0",
+      "36": "00cac12aace2c77d277f94280043b9ab6c6f28bbbe9f7ce334fae5bd67bf0a68",
       "37": "a0506c4ea3156de5e403fe9f67da4d9020c5ec833ae49022bdbeb3b1982c67e3",
-      "38": "8be438fb685fb9857102ab1b48227f0bb41a19fe3cc3059a471f6e5946fd4470",
-      "39": "b3501feef0be49834ef17df40c694ce89a2bb8354bfb2b89bcd24d5e7144aeb9",
+      "38": "4d1e88cf34626ad939bc69093a54a780875823e166989fc991fd4eb2c57e0f3a",
+      "39": "0460774c57e583df562016e03fc54e94a10e0c3941817871f762dabacc85dfd8",
       "39b": "3558389b6d3bf6a7a687c3515a3a8432f541554e01c58bbcdd0376c52ddf2599",
       "40": "d2bb2acdb133a41fbc5d6806e6ff8c213a5e7b32dda69faa673e7291ddf51a73",
       "41": "313a4a5dc854f3d3c821648a830932e53d07ca5e960525b9d6d2cbdea21013b5",
@@ -5614,27 +5652,27 @@
       "52": "9197c865930c2501e978b0f90176cf9b8fd28fa34dfba41b6c0457388ed92f30",
       "53": "7fe2b2d108c3760284779f170c544974db4c72c965c13c7596f6e3051f78b4ee",
       "54": "b6ef14c3dcf41c47f5ebfe6c83e4e39f800538499ac4f1e1b80bf29bf6a340a4",
-      "55": "357228fc2e1eff4aac985620d629aeb24cf73bdd9991500990c1d443ee2c2f36",
+      "55": "8c01448c3291dba82f1a176a8c2862a8f101ef76baae961f87493e1984545c5c",
       "56": "b09d0fa38b3f0edfdfd9fd0670a52504c1fc0d8e6e20957827e083d42a889366",
       "6A_layouts": "5b8968c5efd017e990f3bf0a70cae4ba67f97f86feac2ba28a30a4fbac4fb699",
       "6BE_manuscript": "1744125a40c75be63dc6b711b0b681a8ae4b295a5f0c60e3a72cfa602e6160cc",
-      "6BE_revised": "1323b810929592e09621191a26019d01daf658c615d5bcf0f9f2ed5d4fea462d",
+      "6BE_revised": "53c5516032aacd10cbece8cc60372d8f443a2610d25b9afe87c0740722d61ddf",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "b3897d37ba79a548c0202d549ecbe3e4d8a350d0a6098fe15c3b2b60804364b7",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "41ce723954fd115e5c209a1ea87fe806998dc61d4c07da2c3da1d4ab7955cb31",
+      "MOON_MANUSCRIPT": "27e0a50a9ee40cb872ca41273041ec6fdb652efb1693249f564147fff82b4050",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "8549c694bc70b5975f9bef1c0c72aaa3f5c7bf1e2279e1c9f90a7567dc8bd364",
-      "cf453_gene_lipid_by_diet": "8fe83b00d0426876a208eafea4aebbd2566ce85c64a05fd0590c2f50dccdd7c2",
-      "enzyme_knockdown_arm_grid": "280c6a0d38bd4c2bfd9d95ad51cc488b6152cb489d3882a348e8d647807564ee",
+      "cf453_gene_lipid_by_diet": "822a4a4a7be9f3da9ab9a11758d7f85afe1742502b620d9345fc86f6786708b1",
+      "enzyme_knockdown_arm_grid": "d872e9d8f4dacfe9424f8021aba66f9e82d31a712b8ec3ca8c095d924399550c",
       "enzyme_knockdown_class_survey": "a5547ad68459f146fcf0b16b5936a3eebb40989d9f6fcc483bdef845f79ffbe8",
-      "enzyme_knockdown_design_schematic": "b401c2c1179facc590076089744568cd8841f1860212dabe249c051a9ab8d91b",
-      "enzyme_panel_zonation": "5b7a67616d21f53bcd9be6ab90ac63bd9fff0b6c4d5bcd00dad7ba5434f59c10",
-      "mouse_proteome_panels": "84db3b50006e4b80737b89ec106f69ae934742255233865e5144d3a7dfdbe4c4",
-      "saved_manuscript_panels": "a555de049878d16f894b1c8c77fd34c0c7a2978f7ab51eae355166c312b3e5fe",
-      "spatial_sorting_design_schematic": "2fde2ddd3c336f2ead6cb74819bf20d41a442a0c35e6881b198874c07be28cd7",
-      "sphingolipid_chain_length_panels": "c6e8fc6246851db808fee9f68a44269a09869b26d89ffb328224052e4ba8003b"
+      "enzyme_knockdown_design_schematic": "6e212fbeb93863ed8dbf9b061b99bbcaa1e058067b3355fe5085d72af8604ba8",
+      "enzyme_panel_zonation": "1d439d1ade4a10ce50b3635cc79caca6a9c470417613079e5b5d113862ecf754",
+      "mouse_proteome_panels": "84ed7b83f749fa49dae3b989696e9e00e023c30c113e1ec07b5506363fb7bac1",
+      "saved_manuscript_panels": "19869ade5aea6e02e02036217dd8a2495e17193e86b5062404e92636d97e853f",
+      "spatial_sorting_design_schematic": "3956aa78186f2c972b8a87c9e36613582dd94b304a6b9f4abb30c82d8609b821",
+      "sphingolipid_chain_length_panels": "b20447f80d33f8ab045b90d1ecd6cd4d524120f71e6c509c7c4a76f8df10617a"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -5644,7 +5682,7 @@
       "data/RNA/zonation/current/james_scripts_20261104": "1ce803358a30ad5b40280481a4051c64d23462f39667fd5ab5eb8179eba341e0",
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
       "scripts/config": "da66825fbf653a31be9078ec6aa8c568130fd2aca1cfa014a61feeb5d064c310",
-      "scripts/core": "d56c1c7cee294a356290d39be1503cee58d5074cbb6850715ba2851d990d4de2",
+      "scripts/core": "210efda55d98fdd87c7f171ffb6f37fa159d396201bf581719316a9175e150b7",
       "scripts/core/maldi_msi": "7b2be025abc5674f6907f9a839eb40e3c5f5da0148b5c7ab4299abc8ed428239",
       "scripts/core/maldi_msi/notebooks": "d19f66ee7819b1294a856e98741706c19d5c8a59217f1e009181f21c491d58da",
       "scripts/core/sorted_hepatocytes": "bb84462a3c9319843a061cc7e3da826d1da69d7ec2ed6afc443fb83d2cfee9e8",
@@ -5655,11 +5693,11 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "ac5129a144300e58abb999bc9ca2c26a39a650b8f5b1e3c4d8097224b55aa156",
+      "scripts/reports": "ff2c268a3163351c3d7d57ff9950ed2fd7392f5f7083885dd0029602ec07672f",
       "scripts/runners": "dbc242ac2370edc17198f919dec763467c0fbeb1d54ee11e1a43780af0a8d9c5",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "4d965426beea0af0cecc15f6b4108193f6d14a48faa72455e094711cd90d9c39"
+      "tests": "746d8f84c299ac29c411b5545f2bda7cad0275cc177e650ca357d229d682af45"
     }
   }
 }

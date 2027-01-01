@@ -192,7 +192,7 @@ stopifnot("msp_page_arrow()'s default shaft is no longer the paper's one connect
   "Figure 1I no longer draws its arrows at the paper's one connector weight" =
     resolve("FIG1I_ARROW_PT") == ARROW_PT,
   "The Cyp2c38 hetKO design no longer draws its arrows at the paper's one connector weight" =
-    resolve("FIG3I_ARROW_PT") == ARROW_PT,
+    resolve("HETKO_ARROW_PT") == ARROW_PT,
   "Figure S10's schematics no longer draw their arrows at the paper's one connector weight" =
     resolve("S10_ARROW_PT") == ARROW_PT,
   # Figure S10's boxes, circles and bracket are NOT arrows and keep the artwork's 0.3 pt.

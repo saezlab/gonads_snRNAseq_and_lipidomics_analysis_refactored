@@ -2,8 +2,8 @@
 
 ## Release routing - 16 November 2026
 
-The December Figure 3G layout reads the saved full-universe, sex-matched
-ULM exports and retains the animal-level bootstrap results in its source table.
+Figures 3F (females) and 3G (males) read the saved full-universe, sex-matched
+ULM exports and retain the animal-level bootstrap results in their source tables.
 See the [saved-panel replay](saved_manuscript_panels.md).
 
 This independent whole-hepatocyte/KO workflow retains its inputs and statistical
@@ -100,7 +100,7 @@ absence of Cyp2c38 regulation or negate independent experimental evidence.
 ## Phase 4: P4562 protein-lipid pairing
 
 **Question.** Figure 3E shows lower CYP2C38 protein in hetKO livers, and
-Figure 3G tests whether the KO lipid response aligns with the FCG Cyp2c38
+Figures 3F and 3G test whether the KO lipid response aligns with the FCG Cyp2c38
 network. Phase 4 asks the same question per mouse. Does a mouse's own CYP2C38
 protein level predict its lipid profile, and is that dose-response aligned with
 the network? It also tests the premise the Results paragraph rests on: that a

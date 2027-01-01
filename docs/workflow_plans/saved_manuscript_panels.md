@@ -35,7 +35,7 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
 | 2D, `xenium_sex_against_zonation` (the data of 4A) | 10. Use the retained `All_Hepatocytes_Sex` and `Portal_vs_Central` workbook sheets and the `gdg` genes from the Xenium panel. `--input-root` pointed at a Workflow 10 run draws them from the rebuilt workbooks. | `figure_2.R`, `figure_4.R` |
 | 3A–C | 03 and 04. The selected HDF5 model, enrichment fit, sparse graph and lipid contrast determine the quantitative Figure 3 components. 3B also reads its node positions from `support/Fig3B_network_layout.csv`. | `figure_3.R` and the artwork in `FCGL_Fig3.ai` |
 | S9A | 03 and 04. The full 98-node, 231-edge sparse network, released edge table, lipid contrast and full Cytoscape view. | Released Workflow 04 network and `cor_networks_MOFA.cys` |
-| 3F, 3G (two pages), S9C, 5F | 04, 05, 07 and 11. Use the matched-lipid siRNA results, sex-matched full KO references and the stated male-periportal result. | `figure_3.R`, `figure_5.R` |
+| 3F, 3G, S9C, S9E, 5F | 04, 05, 07 and 11. Use the matched-lipid siRNA results, sex-matched full KO references and the stated male-periportal result. | `figure_3.R`, `figure_5.R` |
 | 3C, 4A–D, S14C, S14F, S17B | 02, 03, 05 and 17. Use the expanded-marker contrasts, selection, lipid-class membership, four selected subnetworks and threshold sweep. | `figure_4.R`, `figure_5.R`, `figure_s19.R`, `figure_s20.R`, `figure_s23.R` |
 
 ## Display and inference
@@ -49,23 +49,18 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
   above 0.5. Xenium 3D uses the absolute logFC cutoff on both axes for its
   descriptive classes. `xenium_panel_gene_selection` uses the separate FCG sci-RNA-seq contrast.
 - Figure 3A reconstructs the absolute binary-enrichment t statistic from the
-  saved R² and the HDF5 mouse count. For 3F–G, 210 unique matched lipids per
-  gene determine the plotted fit and native ULM. The 3J–K source exports keep
+  saved R² and the HDF5 mouse count. For S9C and S9E, 210 unique matched lipids per
+  gene determine the plotted fit and native ULM. The 3F–G source exports keep
   the animal-level KO bootstrap p value alongside the nominal ULM p value.
   Figure 5F uses the saved ULM against the full 554-lipid KD background and
   displays 325 matched lipid points. The Mtmr11 reference is the male PP network.
 - Figures 3A–C are drawn in the layout of James's artwork since 23 December 2026, so that they can be linked at
-  100% like the other panels. Their code works in points from the top left of the Figure 3 artboard. The links sit
-  at (16, 17.5), (326.3, 6.2) and (309.7, 61.2) pt and measure 249 x 192, 199 x 55 and 289 x 148 pt. The 3C page
-  covers the panel letter C, so its link lies behind the letters. The panel letters and the line from 3A to 3B are
-  drawn in Illustrator.
-- The 3B page draws its own furniture, on white: the title FULL SPECIES-LEVEL NETWORK (Arial 9 pt, centred on
-  x 477.56, baselines 20.59 and 31.39), the end of the 0.4 pt arrow from Figure 3A, and the 0.4 pt line on to the
-  Figure 3C frame, (418.86, 39.68) to (524.83, 39.68) and down to y 61.42. New nodes are kept clear of the arrow. The
-  3C frame is a six-point polygon: its top edge is at y 61.42 on the right and steps down to 74.15 over the left half,
-  up to x 451.3, where the network of Figure 3B ends. James asked for a bare 3B page, 90 pt wide, and a straight 3C
-  frame on 23 December 2026 (acf330c) and went back to this version on 24 December (d743a59), so FCGL_Fig3.ai must not
-  hold a second copy of the title, the arrow or the line.
+  100% like the other panels. Their code works in points from the top left of the Figure 3 artboard. They
+  measure 249 x 192, 199 x 55 and 289 x 148 pt and are placed by `results/figure_panels/main_figure_layout.csv`.
+- The 3B page draws its own title (Arial Bold 9 pt) on a transparent page. Since 1 January 2027 the arrow from 3A to
+  3B, the line on to 3C, the frame of 3C and the side lines beside "Genes" and "Lipids" are all on the connector page,
+  `Figure3_connectors.pdf` (`connectors_3()` in `scripts/reports/figure_connectors.R`), on one line grid. New nodes are
+  kept clear of the arrow.
 - The node positions of Figure 3B were read off the artwork, because no saved Cytoscape session holds that view.
   `support/Fig3B_network_layout.csv` gives the node centres in the same points. Seven nodes of the current network
   were not in the artwork (Ahr, Hnf4a, Nr1i2, Echdc2, Pon1, St3gal6 and FA(28:5;O)). The script places such nodes

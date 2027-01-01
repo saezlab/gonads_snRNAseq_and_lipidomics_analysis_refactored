@@ -52,8 +52,8 @@ manuscript_panel_merge_svg_labels <- function(file) {
 }
 
 # A panel that must keep its dashed reference line under the data, against the rule below. These
-# are Figure 1D, whose zero line separates the two gonadal sexes, and the knockdown scatters 3F, 3G, 5F
-# and S9C: the line is drawn under the cloud, so the species nearest zero stay visible.
+# are Figure 1D, whose zero line separates the two gonadal sexes, and the knockdown scatters 3F, 3G, 5F,
+# S9C and S9E: the line is drawn under the cloud, so the species nearest zero stay visible.
 # Mark the finished plot with this and msp_reference_lines_on_top() leaves the line where it is;
 # the type and axis rules, and the band rule, still apply. Remove the call to put 1D back under the
 # paper-wide rule - it changes 466 of the panel's 644,000 pixels, all in the zero line.
