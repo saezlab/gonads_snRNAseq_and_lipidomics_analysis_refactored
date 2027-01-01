@@ -4,10 +4,10 @@ Run the plot-only entry from the repository root with a fresh destination.
 
 ```sh
 Rscript scripts/reports/render_saved_manuscript_panels.R --output=results/runs/revised_saved_panels
-Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,3C,4C,4D --output=results/runs/selected_manuscript_panels
+Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2D,3C,4D --output=results/runs/selected_manuscript_panels
 ```
 
-The default renders all 47 labels below using the selected release. `--panels`
+The default renders all 44 labels below using the selected release. `--panels`
 takes comma-separated manuscript labels and `--input-root` selects a different
 result tree with the same section folders. The input tree must contain the
 saved results needed by the requested panels. Curated inputs such as the mouse
@@ -31,7 +31,8 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
 | 1E–H | 03 and 06. Structural positions, saved effect sizes and saved fitted class statistics. | `figure_1.R` |
 | S8A–B, S19C | 03, 06, 15. Chain parsing and summaries of saved FCG effects, and exact species matches to the saved within-sex diet effects. | `figure_s11.R`, `figure_s24.R` |
 | old 2B–D, S3I, S4E, `cell_type_pseudobulk_pca`, `xx_testes_vs_ovaries_hepatocyte_genes` | 01 and 02. Centred PCA from the released scaled pseudobulks, followed by saved effect, enrichment and concordance tables. | `figure_2.R`, `figure_s5.R`, `figure_s6.R`, `figure_s7.R` |
-| 2B, 4D | 10. Use the retained `All_Hepatocytes_Sex` and `Portal_vs_Central` workbook sheets and the `gdg` genes from the Xenium panel. `--input-root` pointed at a Workflow 10 run draws them from the rebuilt workbooks. | `figure_2.R`, `figure_4.R` |
+| 2B | 01. The PC1 ridges of old 2C on a page of their own, with the separation of the sexes per cell type written beside it. | `figure_2.R` |
+| 2D, 4D | 10. Use the retained `All_Hepatocytes_Sex` and `Portal_vs_Central` workbook sheets and the `gdg` genes from the Xenium panel. `--input-root` pointed at a Workflow 10 run draws them from the rebuilt workbooks. | `figure_2.R`, `figure_4.R` |
 | 3A–C | 03 and 04. The selected HDF5 model, enrichment fit, sparse graph and lipid contrast determine the quantitative Figure 3 components. 3B also reads its node positions from `support/Fig3B_network_layout.csv`. | `figure_3.R` and the artwork in `FCGL_Fig3.ai` |
 | S9A | 03 and 04. The full 98-node, 231-edge sparse network, released edge table, lipid contrast and full Cytoscape view. | Released Workflow 04 network and `cor_networks_MOFA.cys` |
 | 3F, 3G (two pages), S9C, 5F | 04, 05, 07 and 11. Use the matched-lipid siRNA results, sex-matched full KO references and the stated male-periportal result. | `figure_3.R`, `figure_5.R` |
@@ -44,7 +45,7 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
   fix). The source tables preserve the stored effects and p values. S1B and the RNA volcanoes use nominal p values. The other lipid
   volcanoes use the saved BH values. The curved display gate is separate from
   a test threshold and the source data preserve any cap applied to the display.
-- Xenium 2B uses the existing adjusted p values and an absolute logFC cutoff
+- Xenium 2D uses the existing adjusted p values and an absolute logFC cutoff
   above 0.5. Xenium 3D uses the absolute logFC cutoff on both axes for its
   descriptive classes. `xenium_panel_gene_selection` uses the separate FCG sci-RNA-seq contrast.
 - Figure 3A reconstructs the absolute binary-enrichment t statistic from the

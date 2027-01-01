@@ -722,7 +722,7 @@ sbd_panel_s19e <- function(result) {
     ggplot2::scale_y_continuous(labels = scales::label_number(style_negative = "minus")) +
     ggplot2::coord_fixed(xlim = c(-limit, limit), ylim = c(-limit, limit)) +
     # The BOLD STAYS HERE, and in this figure only. James narrowed the rule on 28 December 2026 -
-    # bold "should only be done for plots like 2G and old 2D which show two similar measures and
+    # bold "should only be done for plots like old 2E and old 2D which show two similar measures and
     # bolding one word helps to distinguish them" - and this panel is exactly that case: both axes
     # are the same diet x sex effect in the same log2 units, on a coord_fixed square against the
     # identity line, and only "Diet x sex effect" against "Adjusted for body weight" tells the

@@ -116,7 +116,7 @@ MSP_AXIS_PT <- 0.2
 # The neutral emphasis colour for the enzyme this paper follows, Cers6, wherever a panel marks it apart from
 # the colour scheme it is drawn in rather than inside it. Figure S17F drew that marker in black until
 # 28 December 2026, when James asked for a dark grey instead; it is named here rather than written into one
-# script because Cers6 is marked out in Figure 2E and in the knockdown read-outs too, and the three must not
+# script because Cers6 is marked out in old Figure 2E and in the knockdown read-outs too, and the three must not
 # drift apart. It is deliberately not one of the gonadal or zonation colours, and not black: a panel that
 # needs "this is the gene the figure is about" and nothing else uses this.
 MSP_LEAD_ENZYME_GREY <- "grey25"
@@ -989,6 +989,34 @@ msp_pc_pp_plot <- function(values, sex, row, left, p, name = NULL, axis = FALSE,
     if (axis) c(list(msp_page_line(rep(left, 2L), c(y(scale$limits[2L]), foot), .2)),
       lapply(scale$ticks, function(v) msp_page_line(left - c(0, 2.27), rep(y(v), 2L), .2)),
       lapply(scale$labelled, function(v) msp_page_text(sub("-", "\u2212", format(v)), left - 4, y(v) + 2.5, 7, hjust = 1))))
+}
+
+# Sex symbols at the two ends of a y axis. top, bottom: "male" or "female". `left` is the distance of their middle from
+# the axis line in points. Same drawing and size (9.5 pt) as the symbols written in type. annotation_custom() replaces
+# the viewport of the grob it is given, so the placed symbol sits one grobTree() down.
+msp_y_end_symbols <- function(top, bottom, left, size = MSP_INLINE_SEX_PT) {
+  # Extents of the glyphs of msp_inline_symbol() in units of 2,048 to the em: lowest and highest point.
+  low <- c(male = -262, female = -439); high <- c(male = 1500, female = 1507)
+  one <- function(sex, at_top) {
+    y <- if (at_top) grid::unit(1, "npc") - grid::unit(high[[sex]] / 2048 * size, "bigpts") else
+      grid::unit(-low[[sex]] / 2048 * size, "bigpts")
+    symbol <- msp_inline_symbol(sex, 0, 0, MSP_SEX_COLORS[[sex]], size)
+    ggplot2::annotation_custom(grid::grobTree(grid::grobTree(symbol, vp = grid::viewport(x = grid::unit(-left - 768 / 2048 * size, "bigpts"), y = y,
+      width = grid::unit(1, "bigpts"), height = grid::unit(1, "bigpts"), just = c("left", "bottom"), clip = "off"))))
+  }
+  stopifnot(setequal(c(top, bottom), c("male", "female")))
+  list(one(top, TRUE), one(bottom, FALSE))
+}
+
+# The same for an x axis: `at` = the two x positions in npc of the panel, `below` = distance of the symbols' middle under the axis line.
+msp_x_end_symbols <- function(left, right, below, at = c(0, 1), size = MSP_INLINE_SEX_PT) {
+  middle <- c(male = 619, female = 534)            # middle height of the two glyphs, units of 2,048 to the em
+  one <- function(sex, x) ggplot2::annotation_custom(grid::grobTree(grid::grobTree(msp_inline_symbol(sex, 0, 0, MSP_SEX_COLORS[[sex]], size),
+    vp = grid::viewport(x = grid::unit(x, "npc") - grid::unit(768 / 2048 * size, "bigpts"),
+      y = grid::unit(-below - middle[[sex]] / 2048 * size, "bigpts"),
+      width = grid::unit(1, "bigpts"), height = grid::unit(1, "bigpts"), just = c("left", "bottom"), clip = "off"))))
+  stopifnot(setequal(c(left, right), c("male", "female")))
+  list(one(left, at[1L]), one(right, at[2L]))
 }
 
 source("scripts/reports/figure_1_helpers.R", local = TRUE)   # the pieces only Figure 1 uses

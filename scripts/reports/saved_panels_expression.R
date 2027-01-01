@@ -102,7 +102,71 @@ msp_pca_regions <- function(chromosome) {
     region(unname(MSP_PCA_VOLCANO[c("left", "top", "right", "bottom")]), volcano))
 }
 
+# Figure 2B: the PC1 ridges alone, on a page of their own. Old Figures 2B and 2C carried the ridges above a
+# volcano; Figure 2B is the ridge half only, 16 pt wider than the artwork's and with its own words. Data,
+# density and colours are the ones msp_expression_pca() draws for old 2C; the page and the labels are new.
+MSP_2B_PAGE <- c(width = 137, height = 154)
+MSP_2B_LEFT <- 32; MSP_2B_RIGHT <- 134        # the ends of the x axis on that page
+MSP_2B_PITCH <- 22.6                          # row to row
+MSP_2B_ROWS <- 122 - MSP_2B_PITCH * (4:0)     # the five row baselines
+# James, 1 January 2027: the x axis title is one PLAIN line, "PC1 score". That is a deliberate exception to
+# msp_theme's habit of a bold keyword in an axis title; the assay is named in Figure 2A and in the legend.
+MSP_2B_TITLE_BASELINE <- 142.0
+
+msp_figure_2b_pca <- function(io, paths) {
+  d <- msp_rna_pca(io, paths, pooled = FALSE)
+  d$group <- d$gonadal_type
+  stopifnot(setequal(d$group, c("Ovaries", "Testes")), !anyDuplicated(d$sample))
+  d$cell <- factor(msp_cell_types[d$cell_type], levels = rev(msp_cell_types))
+  d$in_display_range <- abs(d$PC1) <= MSP_PCA_PC1
+  # How far apart the two gonadal sexes stand per cell type, over mice: the panel shows densities, so the
+  # separation is written out beside it rather than read off the picture.
+  stats <- do.call(rbind, lapply(names(msp_cell_types), function(ct) {
+    x <- d$PC1[d$cell_type == ct & d$group == "Testes"]; y <- d$PC1[d$cell_type == ct & d$group == "Ovaries"]
+    w <- stats::wilcox.test(x, y, exact = TRUE); auc <- unname(w$statistic) / length(x) / length(y)
+    sp <- sqrt(((length(x) - 1) * stats::var(x) + (length(y) - 1) * stats::var(y)) / (length(x) + length(y) - 2))
+    data.frame(cell_type = ct, n_ovaries = length(y), n_testes = length(x), mean_ovaries = mean(y), mean_testes = mean(x),
+      cohens_d = (mean(x) - mean(y)) / sp, auc_testes_above_ovaries = auc, wilcoxon_p = w$p.value,
+      outside_axis = sum(d$cell_type == ct & !d$in_display_range))
+  }))
+  stats$wilcoxon_q <- stats::p.adjust(stats$wilcoxon_p, "BH")
+  print(stats, digits = 3, row.names = FALSE)
+  pitch <- MSP_2B_PITCH
+  ridges <- ggplot2::ggplot(d, ggplot2::aes(PC1, cell, fill = group)) +
+    ggridges::geom_density_ridges(scale = .808, alpha = .7, colour = NA) +
+    ggplot2::scale_fill_manual(values = GONADAL_COLORS, guide = "none") + ggplot2::labs(x = NULL, y = NULL) +
+    ggplot2::scale_x_continuous(breaks = c(-100, 0, 100), labels = msp_minus, expand = c(0, 0)) +
+    ggplot2::scale_y_discrete(expand = ggplot2::expansion(add = c(0, .838))) +
+    ggplot2::coord_cartesian(xlim = c(-1, 1) * MSP_PCA_PC1) +
+    msp_theme(8) + ggplot2::theme(legend.position = "none", plot.margin = ggplot2::margin(),
+      axis.text = ggplot2::element_text(size = 7), axis.text.y = ggplot2::element_blank(), axis.ticks.y = ggplot2::element_blank(),
+      axis.ticks.length = grid::unit(2.27, "bigpts"), panel.background = ggplot2::element_blank(),
+      panel.grid.major.y = ggplot2::element_line(linewidth = msp_pt_to_linewidth(MSP_PCA_RULE)))
+  # the room the plot keeps under its panel for ticks and tick labels
+  grDevices::cairo_pdf(tempfile(fileext = ".pdf", tmpdir = tempdir()), family = manuscript_panel_font)
+  g <- ggplot2::ggplotGrob(ridges); at <- g$layout[g$layout$name == "panel", ]
+  h <- grid::convertHeight(g$heights, "bigpts", valueOnly = TRUE); w <- grid::convertWidth(g$widths, "bigpts", valueOnly = TRUE)
+  grDevices::dev.off()
+  below <- sum(h[-seq_len(at$b)]); beside <- sum(w[seq_len(at$l - 1L)])
+  names_pt <- vapply(GONADAL_LABELS[c("Ovaries", "Testes")], function(label)
+    attr(msp_sex_text(label, grid::unit(0, "npc"), grid::unit(0, "npc"), 7), "width_pt"), 0)
+  mid <- (MSP_2B_LEFT + MSP_2B_RIGHT) / 2; start <- mid - (sum(names_pt) + 7) / 2 + c(0, names_pt[[1L]] + 7)
+  furniture <- c(lapply(seq_along(MSP_2B_ROWS), function(i) grid::grobTree(
+      msp_page_text(unname(msp_cell_types)[i], MSP_2B_LEFT - 4.67, MSP_2B_ROWS[i] - MSP_PCA_LIFT + .358 * 7, 7,
+        colour = unname(CELLTYPE_COLORS[names(msp_cell_types)[i]]), hjust = 1),
+      msp_page_line(c(MSP_2B_LEFT - 2.27, MSP_2B_LEFT), rep(MSP_2B_ROWS[i] - MSP_PCA_LIFT, 2L), MSP_PCA_RULE))),
+    lapply(1:2, function(i) msp_sex_text(GONADAL_LABELS[[c("Ovaries", "Testes")[i]]], msp_x(start[i]), msp_y(7.7), 7,
+      GONADAL_COLORS[[c("Ovaries", "Testes")[i]]], hjust = 0)),
+    list(msp_page_text("Density per cell type", 7, (MSP_2B_ROWS[1L] + MSP_2B_ROWS[5L]) / 2 - 10, 8, hjust = .5, rot = 90),
+      msp_page_text("PC1 score", mid, MSP_2B_TITLE_BASELINE, 8, hjust = .5)))
+  top <- MSP_2B_ROWS[1L] - .838 * pitch
+  p <- msp_page(MSP_2B_PAGE[["width"]], MSP_2B_PAGE[["height"]], furniture, ridges,
+    c(MSP_2B_LEFT - beside, top, MSP_2B_RIGHT - MSP_2B_LEFT + beside, MSP_2B_ROWS[5L] - top + below))
+  msp_panel(p, list(PC1 = d, separation = stats), msp_page_mm(MSP_2B_PAGE[["width"]]), msp_page_mm(MSP_2B_PAGE[["height"]]), "transparent")
+}
+
 msp_expression_pca <- function(panel, io, paths) {
+  if (panel == "2B") return(msp_figure_2b_pca(io, paths))
   if (panel == "cell_type_pseudobulk_pca") {
     fit <- msp_rna_pca(io, paths, pooled = TRUE)
     points <- fit$points
@@ -337,10 +401,10 @@ msp_xenium <- function(panel, io, paths) {
   msp_require(d, "logfoldchanges", "gene")
   stopifnot(all(is.finite(d$logfoldchanges)), all(is.finite(d$pvals_adj) & d$pvals_adj >= 0 & d$pvals_adj <= 1))
   threshold <- .5
-  if (panel == "2B") {
+  if (panel == "2D") {
     d$plot_effect <- pmax(-5, pmin(5, d$logfoldchanges))
     d$plot_logq <- pmin(200, -log10(pmax(d$pvals_adj, .Machine$double.xmin)))
-    # 2B carries the same curved threshold lines as the 2B-2C volcanoes.
+    # 2D carries the same curved threshold lines as the old 2B-2C volcanoes.
     # msp_volcano()'s gate, in this panel's own rotated axes: the significance axis runs across and the
     # fold change up, so the curve is read as x = gate(y) rather than y = gate(x). The function is the
     # one volcano_nice() uses and old 2B and old 2C draw, with the same two constants - the 0.05 significance
@@ -358,7 +422,7 @@ msp_xenium <- function(panel, io, paths) {
       examples <- do.call(rbind, lapply(split(examples, examples$group), function(x) {
         x <- head(x[order(-abs(x$logfoldchanges)), ], 5L)
         x <- x[order(x$logfoldchanges), ]
-        limits <- if (x$group[1L] == "Ovaries") c(-4.85, -2.6) else c(1.85, 4)
+        limits <- if (x$group[1L] == "Ovaries") c(-4.75, -2.2) else c(1.75, 4.5)
         x$label_effect <- seq(limits[1L], limits[2L], length.out = nrow(x))
         x
       }))
@@ -373,14 +437,14 @@ msp_xenium <- function(panel, io, paths) {
     gate_curve <- data.frame(x = c(gate(rev(fold)), gate(fold)), y = c(-rev(fold), fold),
       side = rep(c("Ovaries", "Testes"), each = length(fold)))
     stopifnot(
-      "Figure 2B's gate starts at the right-hand edge the old square gate started at" =
+      "Figure 2D's gate starts at the right-hand edge the old square gate started at" =
         abs(max(gate_curve$x) - 206) < .5,
-      "Every gene Figure 2B colours is on the significant side of its own gate" =
+      "Every gene Figure 2D colours is on the significant side of its own gate" =
         all(d$plot_logq[d$group != "Other"] > gate(d$logfoldchanges[d$group != "Other"])),
-      "Figure 2B's curved gate admits no gene the straight cut-offs rejected" =
+      "Figure 2D's curved gate admits no gene the straight cut-offs rejected" =
         all(d$pvals_adj[d$group != "Other"] < .05))
-    # Bold: the genes whose Xenium images are shown in Figure 2C.
-    examples$face <- ifelse(examples$gene %in% c("Cyp2b9", "Nipal1", "C8a", "Slco1a1"), "bold.italic", "italic")
+    # Bold: the genes whose Xenium images are shown in Figure 2E.
+    examples$face <- ifelse(examples$gene %in% c("Cyp2b9", "C8a"), "bold.italic", "italic")
     p <- ggplot2::ggplot(d, ggplot2::aes(plot_logq, plot_effect, colour = group)) +
       # The curved gate, in the weight and colour old Figures 2B and 2C draw theirs (msp_volcano's
       # first_submission branch: solid black at 70 per cent, and 0.2 pt since 28 December 2026),
@@ -388,18 +452,17 @@ msp_xenium <- function(panel, io, paths) {
       ggplot2::geom_line(data = gate_curve, ggplot2::aes(x, y, group = side), inherit.aes = FALSE,
         colour = "black", alpha = .7, linewidth = msp_pt_to_linewidth(.2)) +
       ggplot2::geom_point(size = 1.1) +
-      ggplot2::geom_segment(data = examples, ggplot2::aes(x = 145, y = label_effect, xend = plot_logq, yend = plot_effect), linewidth = .23) +
-      ggplot2::geom_text(data = examples, ggplot2::aes(x = 141, y = label_effect, label = gene, fontface = face), size = 7,
+      ggplot2::geom_segment(data = examples, ggplot2::aes(x = 154, y = label_effect, xend = plot_logq, yend = plot_effect), linewidth = .23) +
+      ggplot2::geom_text(data = examples, ggplot2::aes(x = 149, y = label_effect, label = gene, fontface = face), size = 7,
         size.unit = "pt", hjust = 1, family = manuscript_panel_font, show.legend = FALSE) +
       ggplot2::scale_colour_manual(values = c(GONADAL_COLORS, Other = "grey60"), guide = "none") +
-      msp_sex_symbol("female", grid::unit(-7.5, "mm"), grid::unit(.80, "npc"), GONADAL_COLORS[["Ovaries"]]) +
-      msp_sex_symbol("male", grid::unit(-7.5, "mm"), grid::unit(.20, "npc"), GONADAL_COLORS[["Testes"]]) +
+      msp_y_end_symbols("female", "male", left = 7.5 * 72 / 25.4) +
       ggplot2::scale_x_continuous(position = "top", breaks = seq(0, 200, 50), labels = msp_sparse_labels(c(0, 100, 200))) +
       ggplot2::scale_y_reverse(breaks = seq(-5, 5, 2.5), labels = msp_sparse_labels(c(-5, 0, 5))) +
       ggplot2::coord_cartesian(xlim = c(-5, 210), ylim = c(5.1, -5.1), expand = FALSE, clip = "off") +
       ggplot2::labs(x = "\u2212log10(adjusted p)", y = "logFC") +
-      msp_theme() + ggplot2::theme(plot.margin = ggplot2::margin(2, 2, 2, 2, "mm"))
-    return(msp_panel(p, list(points = d, labels = examples[names(examples) != "face"]), 42, 62))
+      msp_theme() + ggplot2::theme(plot.margin = ggplot2::margin(2, 2, 2, 2, "mm"), axis.title.x.top = ggplot2::element_text(hjust = 1))
+    return(msp_panel(p, list(points = d, labels = examples[names(examples) != "face"]), msp_page_mm(101), 53.5))
   }
   zone <- io$sheet(paths$xenium, "Portal_vs_Central")
   msp_require(zone, c("logfoldchanges", "pvals_adj"), "names")
@@ -454,9 +517,9 @@ msp_xenium <- function(panel, io, paths) {
 }
 
 msp_expression <- function(panel, io, paths) {
-  if (panel %in% c("old_2B", "old_2C", "cell_type_pseudobulk_pca")) return(msp_expression_pca(panel, io, paths))
+  if (panel %in% c("2B", "old_2B", "old_2C", "cell_type_pseudobulk_pca")) return(msp_expression_pca(panel, io, paths))
   if (panel %in% c("old_2D", "S4E")) return(msp_expression_agreement(panel, io, paths))
-  if (panel %in% c("2B", "4D")) return(msp_xenium(panel, io, paths))
+  if (panel %in% c("2D", "4D")) return(msp_xenium(panel, io, paths))
   if (panel == "S3I") return(msp_pathway_heatmap(io, paths))
   if (panel == "xx_testes_vs_ovaries_hepatocyte_genes") {
     result <- msp_volcano(msp_rna_effects(io, paths, "XXT vs XXO"), "Difference, XXT vs XXO (SD)",

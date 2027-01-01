@@ -1,4 +1,4 @@
-"""Figures 2C, S13E and S13F: Xenium Explorer exports placed as in the artwork.
+"""Figures 2E, S13E and S13F: Xenium Explorer exports placed as in the artwork.
 
   python -s scripts/core/xenium/xenium_main_figure_panels.py                 writes the canonical panels
   python -s scripts/core/xenium/xenium_main_figure_panels.py --output=DIR    writes panels and log to DIR
@@ -14,7 +14,7 @@ pixels are the exports', at the exports' own resolution, and the scale bars foll
 burned into each export. The S13E and S13F male tile is the same export turned by 155.5 degrees; the PDF turns the image,
 so no pixel is resampled.
 Image changes, each applied to every pixel of all compared tiles:
-  2C      none
+  2E      none
   S13E, S13F inverted (255 - value), so transcripts are black on white. These exports carry a transparency channel that
           draws the soft edge of every dot. It has to be applied (pixels() below): without it the edges turn solid
           and the dots cover almost half as much area again.
@@ -43,19 +43,19 @@ RED, BLUE, INK = (.898, .255, .255), (.255, .451, .847), (.137, .122, .125)
 # left, bottom, right, top on the artboard. The page of each panel is exactly this region.
 # A window is NOT the panel's place on the page it is assembled into. Everything this script draws is placed in
 # the artwork's own coordinates, so moving a window moves the drawing WITHIN its page by the same amount and
-# clips it at the page edge. 2C's window was moved left 6.277 pt on 28 December 2026 with the right-edge
+# clips it at the page edge. The window was moved left 6.277 pt on 28 December 2026 with the right-edge
 # alignment of the main figures; that pushed the drawing 6.277 pt right inside a page of unchanged width and
 # cut 6.14 pt of ink off its right edge, so the window is back at the region the artwork gave it. The 6.277 pt
 # move is in results/figure_panels/main_figure_layout.csv, which is where a panel's position belongs, and the
-# committed Figure2C.pdf is what this window draws.
-#
+# committed Figure2E.pdf is what this window draws. The panel was Figure 2C, with four genes, until 1 January 2027;
+# it now draws two of them on upright windows, and the full fields of all four stay below for check().
 #
 # THE CYP2C38 IMAGES LEFT FIGURE 5 ON 29 DECEMBER 2026. James: "replace the Cyp2c38 Xenium image with a
 # panel on Aox3 sex inversion". They are not deleted, because they are the only in situ illustration of
 # Cyp2c38's sex and zonation bias: the same page, in the same artwork coordinates and with the same tiles,
 # is now the supplementary panel FigureS13F. Nothing about the drawing changed, only its name and figure.
-# Its rows of panel_data/main_figure_tiles.csv keep the panel name "4D", which is where those tiles were
-# measured; renaming them would invalidate the placement check in main_figure_check.csv for no gain.
+# The rows of panel_data/main_figure_tiles.csv and main_figure_check.csv carry the names the panels have now
+# (renamed on 1 January 2027; the placement and the check values are unchanged).
 # Figure 4E is the Gls2 and Aox3 images, drawn by xenium_image_panels.py.
 # These are windows on to the ARTWORK's coordinates, not where the panels sit today. On 28 December 2026 the
 # Xenium C9 images left Figure 5 for the supplement as Figure S13E and the Cyp2c38 images slid right into the
@@ -63,7 +63,7 @@ RED, BLUE, INK = (.898, .255, .255), (.255, .451, .847), (.137, .122, .125)
 # supplementary panel is packed into a row by assemble_supplementary_figures.py, which needs no artboard position.
 #
 # `tiles` names the rows of main_figure_tiles.csv that a panel draws.
-PAGES = {"Figure2C": (262.9, 240.7, 597.1, 417.0), "FigureS13F": (224.0, 369.9, 392.2, 536.0),
+PAGES = {"Figure2E": (250.9, 268.0, 347.7, 417.0), "FigureS13F": (224.0, 369.9, 392.2, 536.0),
          "FigureS13E": (423.024, 369.9, 591.224, 536.0)}
 
 # Closed Bezier outlines: start point, then three control points per segment relative to it.
@@ -113,11 +113,30 @@ G2 = {"Cyp2b9": dict(female=((263.1519, 324.9279, 79.778, 79.778), (339.002, 329
       "Slco1a1": dict(female=((517.1827, 324.9279, 79.778, 79.778), (593.564, 329.927), [("CV", (569.5525, 369.8419), CV_2G_F, 2.002)]),
                       male=((517.1152, 240.9121, 79.8455, 79.8455), (593.499, 245.476), [("CV", (564.0542, 278.8432), CV_2G_M, 2.048)]),
                       title=(542.6138, 409.1602, BLUE), labels=[(556.0151, 361.7061), (552.6802, 278.624)])}
+# Upright windows on the same fields, all four 713 x 1177 export pixels at one scale (the male tiles stood 2% smaller), centred on the
+# central vein; the outline moves and scales with the picture, the scale bar goes to the new corner.
+WINDOW, SCALE, GAP = (713, 1177), 66 / 1177, 4
+def upright(gene, sex, column):
+    r = TILES[(TILES.panel == "2E") & (TILES.gene == gene) & (TILES.sex == sex)].iloc[0]
+    assert r.rotation_deg == 0 and r.export_px_per_tile_px == 1
+    box, _, ((vessel, start, segments, dash),) = G2[gene][sex]
+    k = r.tile_width / box[2]                                      # export pixels per point of the wide tile
+    v = flatten(outline(start, segments)); cx = ((v[:, 0].min() + v[:, 0].max()) / 2 - box[0]) * k
+    dx = int(round(min(max(cx - WINDOW[0] / 2, 0), r.tile_width - WINDOW[0]))); dy = int((r.tile_height - WINDOW[1]) // 2)
+    x, y = 263.1519 + column * (WINDOW[0] * SCALE + GAP), 404.7059 - 66 - (sex == "male") * (WINDOW[1] * SCALE + GAP)
+    at = (x + ((start[0] - box[0]) * k - dx) * SCALE, y + ((start[1] - box[1]) * k - (r.tile_height - WINDOW[1] - dy)) * SCALE)
+    segments = [tuple(p * k * SCALE for p in s) for s in segments]
+    CROP[gene, sex] = (dx, dy); w, h = WINDOW[0] * SCALE, WINDOW[1] * SCALE
+    return (x, y, w, h), (x + w - 3, y + 4), [(vessel, at, segments, dash)]
+def windowed(r, gene, sex):
+    r = r.copy(); dx, dy = CROP[gene, sex]
+    r["tile_corner_px_x"] += dx; r["tile_corner_px_y"] += dy; r["tile_width"], r["tile_height"] = WINDOW
+    return r
 V = 7.3424                                      # pt, vessel labels of S13E and S13F
 SPACE = 0.278 * V                               # an Arial space
 def stacked(x, y, dx):                          # the two letters of a narrow vessel stand one above the other
     return (x, y), (x + dx, y - V)
-G4 = {"FigureS13F": dict(gene="Cyp2c38", tiles="4D", title=(296.8335, 527.0117), colours=((.749, .18, .18), (.125, .361, .737)),
+G4 = {"FigureS13F": dict(gene="Cyp2c38", tiles="S13F", title=(296.8335, 527.0117), colours=((.749, .18, .18), (.125, .361, .737)),
         female=((239.6514, 448.0987, 151.4841, 73.4649), (387.3628, 453.2116),
                 [("CV", (279.7892, 474.9215), CV_4_F, 2.018), ("PT", (358.7009, 490.4718), PT_4_F, 2.014)]),
         male=((239.5450, 370.1123, 151.5082, 73.6002), (387.3628, 374.6069),
@@ -145,7 +164,7 @@ def tile_row(panel, gene, sex):
 
 
 def tile_to_export(r):
-    """Tile pixels (origin top left) to export pixels: a crop, or for the 4D and S13E male tile a turn and a crop."""
+    """Tile pixels (origin top left) to export pixels: a crop, or for the S13F and S13E male tile a turn and a crop."""
     return Affine2D().scale(r.export_px_per_tile_px).rotate_deg(r.rotation_deg).translate(r.tile_corner_px_x, r.tile_corner_px_y)
 
 
@@ -198,6 +217,24 @@ def symbol(operators, at):
     return Outline(np.array(points) + at, codes)
 
 
+def row_symbol(ax, sex, x, y, colour, size=9.5, line=296 / 2048 * 8):
+    """The sex symbol of manuscript_panel_io.R (msp_inline_symbol), its middle at x, y in points."""
+    em = size / 2048; radius = 523.5 - line / em / 2
+    if sex == "male":
+        ring, tip = np.array([634.5, 261.5]), np.array([1157, 1441])
+        strokes = [[(tip - ring) / np.hypot(*(tip - ring)) * radius + ring, tip], [(652, 1215), tip, (1292, 954)]]
+        middle = np.array([768, 619])
+    else:
+        ring = np.array([767.5, 983.5])
+        strokes = [[(767, ring[1] - radius), (767, -439)], [(277, 29.5), (1255, 29.5)]]
+        middle = np.array([767.5, 534])
+    at = lambda p: (np.array(p, float) - middle) * em + (x, y)
+    style = dict(fill=False, ec=colour, lw=line, capstyle="butt", joinstyle="miter", zorder=6)
+    ax.add_patch(PathPatch(Outline.circle(at(ring), radius * em), **style))
+    for s in strokes:
+        ax.add_patch(PathPatch(Outline(at(s)), **style))
+
+
 def slide_outline(r, box, start, segments):
     """An outline of the artwork in slide micrometres."""
     px = (tile_to_page(r, box).inverted() + tile_to_export(r)).transform(flatten(outline(start, segments)))
@@ -210,16 +247,23 @@ def flatten(path, n=40):
                       for i in range(0, len(p) - 1, 3)])
 
 
+CROP = {}
+# The two genes Figure 2E draws, each on its upright window; the full G2 above is kept for check().
+G2_DRAWN = {g: {**G2[g], **{sex: upright(g, sex, i) for sex in ("female", "male")}} for i, g in enumerate(("Cyp2b9", "C8a"))}
+
+
 def draw(panel, output, log):
     x0, y0, x1, y1 = PAGES[panel]
     fig = plt.figure(figsize=((x1 - x0) / 72, (y1 - y0) / 72))
     ax = fig.add_axes([0, 0, 1, 1])
     def text(x, y, s, size, colour, **style):
-        ax.text(x, y, s, fontsize=size, color=colour, ha="left", va="baseline", zorder=4, **style)
+        ax.text(x, y, s, fontsize=size, color=colour, **{"ha": "left", "va": "baseline", "zorder": 4, **style})
     def tile(number, gene, sex, spec, colour, bar_pt):
         box, (bx, by), vessels = spec
         r = tile_row(number, gene, sex)
-        place(ax, r, box, invert=number != "2C")
+        if number == "2E":
+            r = windowed(r, gene, sex)
+        place(ax, r, box, invert=number != "2E")
         um = r.scale_bar_px / r.scale_bar_um / r.export_px_per_tile_px * box[2] / r.tile_width      # points per um
         ax.add_patch(Rectangle((bx - BAR_UM * um, by), BAR_UM * um, bar_pt, color=colour, lw=0, zorder=5))
         assert 0 < bx - BAR_UM * um - box[0] and bx < box[0] + box[2], f"{panel}: scale bar leaves its tile"
@@ -231,12 +275,16 @@ def draw(panel, output, log):
             area = 0.5 * abs(np.dot(p[:-1, 0], p[1:, 1]) - np.dot(p[1:, 0], p[:-1, 1]))
             log.append({"panel": number, "gene": gene, "sex": sex, "item": f"{vessel} outline", "centre_x_um": round(p[:, 0].mean(), 1),
                         "centre_y_um": round(p[:, 1].mean(), 1), "area_um2": round(area)})
-    if panel == "Figure2C":
-        for gene, g in G2.items():
-            text(*g["title"][:2], gene, 9, g["title"][2], fontweight="bold", fontstyle="italic")
+    if panel == "Figure2E":
+        for sex, colour in (("female", "#e54141"), ("male", "#4173d8")):      # tile_row() checks the sex of every tile below
+            boxes = [g[sex][0] for g in G2_DRAWN.values()]
+            row_symbol(ax, sex, min(b[0] for b in boxes) - 7, np.mean([b[1] + b[3] / 2 for b in boxes]), colour)
+        for gene, g in G2_DRAWN.items():
+            text(g["female"][0][0] + g["female"][0][2] / 2, 409.2852, gene, 7, g["title"][2], fontweight="bold", fontstyle="italic", ha="center")
             for sex, label in zip(("female", "male"), g["labels"]):
-                tile("2C", gene, sex, g[sex], "white", 1.668)
-                text(*label, "CV", 8, "white")
+                tile("2E", gene, sex, g[sex], "white", 1.668)
+                v = flatten(outline(*g[sex][2][0][1:3])); mid = (v.min(0) + v.max(0)) / 2
+                text(mid[0], mid[1] - .358 * 7, "CV", 7, "white", ha="center")
     else:
         g = G4[panel]
         text(*g["title"], g["gene"], 9, INK, fontweight="bold", fontstyle="italic")
@@ -278,7 +326,7 @@ def check(transcripts):
                      "value": round(dot[px[:, 1], px[:, 0]].mean(), 4), "control": round(dot[shifted[:, 1], shifted[:, 0]].mean(), 4)})
         assert rows[-1]["value"] > 0.99, f"{r.export}: transcripts off the dots"
     rng = np.random.default_rng(42)
-    specs = [("2C", "Nipal1", G2["Nipal1"]), ("4D", "Cyp2c38", G4["FigureS13F"])]   # one tile per field
+    specs = [("2E", "Nipal1", G2["Nipal1"]), ("S13F", "Cyp2c38", G4["FigureS13F"])]   # one tile per field
     for number, gene, g in specs:
         for sex in ("female", "male"):
             r, (box, _, vessels) = tile_row(number, gene, sex), g[sex]

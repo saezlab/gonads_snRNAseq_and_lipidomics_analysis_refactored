@@ -2,7 +2,7 @@
 
 The manuscript ("Gonadal sex shapes a coordinated gene-lipid programme in
 hepatocytes") and the reviewer letter (major point 5; R1.12) score apanel of 97 enzymes that set acyl-chain length and saturation. Workflow 26
-produces [Figure 2E](../../results/current_panels.md#fig2e) and
+produces [old Figure 2E](../../results/current_panels.md#old_fig2e) and
 [Figure S7A](../../results/current_panels.md#figs7a), and the panel
 component of Table S15; the knockdown component of Table S15 is
 [Workflow 07](07_validation_experiments.md#enzyme-knockdown-lipidomics-figure-s8c)
@@ -26,6 +26,18 @@ under section 03 is a verification input. Match the 97 genes by name and check
 all supplied columns after rounding t, logFC and mean expression to three decimal
 places and FDR to three significant figures. Preserve full precision in the output.
 Use a fixed voom span of 0.5 in both fits and disable adaptive span where supported.
+
+## Figure 2F: the eight classes in RNA and protein
+
+`scripts/reports/figure_2_enzyme_class_tests.R` refits the hepatocyte RNA t of the expanded panel, requires it to equal
+the saved one, takes the protein t Workflow 02 saved for the TMT proteome, and writes
+`source_data/Figure2F_enzyme_class_points.csv` (324 enzymes in RNA, 219 in protein) and
+`source_data/Figure2F_enzyme_class_tests.csv`. It asks two different questions per class: is the class different from
+the other genes of the layer (camera, correlation estimated per class), and is its mean t different from zero (roast,
+99,999 rotations). BH runs over the eight classes within a layer. No class differs from the other genes; against zero,
+five classes lean female in RNA, and in protein desaturation leans female and storage and mobilization male. So "no
+class stands out" holds and "no sex difference in any class" does not. `scripts/reports/figure_2_class_panel.R` draws
+Figure 2F from the points.
 
 ## Fits
 
@@ -102,7 +114,7 @@ OR 2.84, p = 0.109 on the 97-enzyme panel.
 
 The expanded run is published at
 `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel_expanded/`.
-Figures 2E and S7A and the mediation, chromatin and zonation analyses still read
+Figures old 2E and S7A and the mediation, chromatin and zonation analyses still read
 the 97-enzyme panel; only Figure S7B is drawn from the expanded one.
 
 ## Vulnerabilities and notes for the text
@@ -156,7 +168,7 @@ its tile, and the cell type itself stays in `enzyme_hepatocyte_expression_highes
 in the full five-cell-type `enzyme_hepatocyte_expression.csv` and in Table S15. On the expanded
 panel the page is 508 × 460 pt in seven columns, with 176 of the 324 genes
 marked as highest elsewhere. The script stops rather than drop below the 7 pt
-type floor, overflow the page or spill onto a second one. Figures 2E
+type floor, overflow the page or spill onto a second one. Figures old 2E
 and old 3C are redrawn at their main-figure size by
 `scripts/reports/sphingolipid_chain_length_panels.R`, which calls this
 workflow's own fit rather than a stored copy

@@ -9,7 +9,7 @@ io <- msp_readers()
 expected <- unlist(saved_panel_groups, use.names = FALSE)
 linked <- Filter(function(entry) identical(entry$producer, "saved_manuscript_panels"),
   c(index$entries, index$orphaned_panels))
-stopifnot(length(expected) == 43L, !anyDuplicated(expected),
+stopifnot(length(expected) == 44L, !anyDuplicated(expected),
   all(names(saved_unplaced_panels) %in% expected),
   setequal(manuscript_panel_reference(setdiff(expected, names(saved_unplaced_panels))), unlist(lapply(linked, `[[`, "refs"))))
 
@@ -49,6 +49,10 @@ fig2 <- lapply(c("old_2B", "old_2C", "old_2D"), msp_expression, io = io, paths =
 pages <- vapply(fig2, function(panel) floor(c(panel$width, panel$height) / 25.4 * 72), numeric(2L))
 stopifnot(identical(pages, cbind(c(156, 337), c(156, 337), c(197, 178))))
 two_b <- fig2[[1L]]$data$PC1
+# Figure 2B is the ridge half of old 2C on a page of its own: the same scores, with the sexes apart in hepatocytes only.
+ridges <- msp_expression("2B", io, paths)
+stopifnot(identical(ridges$data$PC1$PC1, two_b$PC1), identical(floor(c(ridges$width, ridges$height) / 25.4 * 72), c(137, 154)),
+  with(ridges$data$separation, all(n_ovaries == 21L & n_testes == 22L) && identical(cell_type[wilcoxon_q < .05], "Hepatocytes")))
 two_d <- fig2[[3L]]$data$points
 stopifnot(identical(two_b$in_display_range, abs(two_b$PC1) <= 134.5), sum(!two_b$in_display_range) == 1L,
   identical(fig2[[2L]]$data$PC1$PC1, two_b$PC1), sum(!two_d$in_display_range) == 4L,
@@ -56,7 +60,7 @@ stopifnot(identical(two_b$in_display_range, abs(two_b$PC1) <= 134.5), sum(!two_b
   all(two_d$plot_x == pmax(-25, pmin(25, two_d$RNA))), all(two_d$plot_y == pmax(-10, pmin(10, two_d$reference))),
   all(two_d$in_display_range == (abs(two_d$RNA) <= 25)))
 
-two_f <- msp_expression("2B", io, paths)$data$points
+two_f <- msp_expression("2D", io, paths)$data$points
 four_d <- msp_expression("4D", io, paths)$data$points
 stopifnot(nrow(two_f) == 81L, nrow(four_d) == 81L, setequal(two_f$gene, four_d$gene),
   all(four_d$sex_logfc == -two_f$logfoldchanges[match(four_d$gene, two_f$gene)]))

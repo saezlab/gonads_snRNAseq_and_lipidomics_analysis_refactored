@@ -301,7 +301,7 @@ p_fig4j <- ggplot(kd_chain, aes(C, median_t)) +
   labs(x = "N-acyl chain length (carbons)", y = "Knockdown effect (median t)") +
   msp_theme()
 
-## The chain curve is now drawn into main Figure 2I by scripts/reports/enzyme_knockdown_arm_grid.R,
+## The chain curve is now drawn into main Figure 2H by scripts/reports/enzyme_knockdown_arm_grid.R,
 ## from the same saved tables; it is kept here as the source of those tables and of the guards above.
 
 ## ---- The loading matrix: the evidence, no longer a panel --------------------
@@ -405,7 +405,7 @@ p_top <- ggplot(chain, aes(C, median_t)) +
   scale_y_continuous(limits = c(-18, 8), breaks = c(-15, -10, -5, 0, 5),
                      labels = sparse(c(-15, 0, 5))) +
   ## PLAIN since 28 December 2026. Both titles of this panel carried a bold defining word, as
-  ## Figure 2I's chain titles did. James narrowed the rule that day: bold "should only be done
+  ## Figure 2H's chain titles did. James narrowed the rule that day: bold "should only be done
   ## for plots like 3B and 2D which show two similar measures and bolding one word helps to
   ## distinguish them". This panel's two blocks set a median t against a gene count - different
   ## quantities in different units, which no reader can confuse - so neither needs the bold.

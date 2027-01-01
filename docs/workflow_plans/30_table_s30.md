@@ -56,7 +56,7 @@ the panel list of part (b), so the two parts cannot disagree:
 
 Panel lists are written in figure order with the letters of one figure run
 together, `1A–K; 3A–C, G, H`. A panel that combines datasets is listed under each.
-The design schematics (1A, 1I, old 2A, 2A, old 2H, 3H, 4F and 6A) are
+The design schematics (1A, 1I, 2A, 2C, 3H, 4F and 6A) are
 listed under the datasets they depict. Supplementary tables are not listed in part
 (a); part (b) has a row for each.
 
@@ -149,7 +149,7 @@ Left empty or unstated in part (a), not filled in:
 | Human snRNA-seq (35 donors) | `data/external/GSE210077/human_rahman_fitted_donors.csv`, `support/human_gse210077_donors.csv` |
 | *Pnpla3* hetKO lipidomics (21) | `data/metabolomics/pnpla3ko_liver_20250424/raw/samples.csv`; ages from the laboratory notebook (below) |
 | Published data (plasma, mouse lipidomes, ChIP-seq, Ben-Moshe, GH/STAT5) | legend, Methods or workflow plan; n not re-derived |
-| Enzyme counts in the descriptions of Figures 2E and S7A | rows of Workflow 26 `enzyme_panel/source_data/enzyme_sex_bias_by_group.csv` and `enzyme_gonadectomy_reversal.csv` |
+| Enzyme count in the descriptions of Figures S7A and S17F | rows of Workflow 26 `enzyme_panel/source_data/enzyme_sex_bias_by_group.csv` |
 | Part (a): samples of each lipidomics dataset | `data/metabolomics/manifest.csv` and each experiment's `<experiment>_samples.csv` (Workflow 49) |
 | Part (a): sci-RNA-seq libraries of the FCG and csb177 cohorts | `data/cohorts/fcg/sci_metadata.csv`, `data/cohorts/gdx/sci_metadata.csv` |
 | Part (a): sorted-hepatocyte fractions (20 per assay) | the lipidomics sample sheet, the header of the negative-mode metabolomics export and the header of `data/RNA/sorted_hepatocytes/tfn29/salmon.merged.gene_counts_length_scaled.tsv` |

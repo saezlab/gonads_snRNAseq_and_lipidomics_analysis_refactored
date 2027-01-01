@@ -71,7 +71,7 @@ sdp_instrument <- function() {
 # 10x Xenium analyser. Corners in a 1000 x 598 box, y downwards, the proportions of the icon in
 # FCGL_Fig2.ai (ink 39.12 x 23.40 pt, measured 24 December 2026). Like sdp_instrument() this is a
 # drawing and nothing else: no file in this repository says what the machine looks like. It is written
-# out here so that Figure 2A can be a link instead of embedded artwork.
+# out here so that Figure 2C can be a link instead of embedded artwork.
 sdi_xenium <- function() {
   shape <- function(fill, ...) list(fill = fill, xy = matrix(c(...), ncol = 2L, byrow = TRUE))
   box <- function(fill, x0, y0, x1, y1) shape(fill, x0, y0, x1, y0, x1, y1, x0, y1)

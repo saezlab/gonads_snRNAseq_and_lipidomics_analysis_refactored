@@ -5,7 +5,7 @@
 # Laid out as Figure 1J: one row per enzyme group, one point per enzyme, one column per
 # comparison. Nothing is fitted here: every value is read from the source tables written by
 # scripts/workflows/54_human_liver_proteome.R. A row is tinted where its group score passes
-# q <= 0.10 within the column, the cut-off of Figure 1J. The panel left the main figures: Figure 2D draws the
+# q <= 0.10 within the column, the cut-off of Figure 1J. The panel left the main figures: old Figure 2D draws the
 # mouse proteome alone (scripts/reports/mouse_proteome_panels.R). It is drawn whole, as it stood, and
 # its human column on a page of its own.
 args <- commandArgs(TRUE)

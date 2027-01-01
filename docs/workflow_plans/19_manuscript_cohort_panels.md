@@ -368,7 +368,7 @@ direction agreement and zero genes meeting P14 BH q < 0.05 in that set.
 
 ## Human liver snRNA-seq
 
-[old 2I–J](../../results/current_panels.md#fig2i),
+[old 2I–J](../../results/current_panels.md#old_fig2i),
 [S6E–F](../../results/current_panels.md#figs6e) and
 [Table S14](../../results/current_panels.md#tables14) connect to the
 hepatocyte gene-expression section. [S6G–H](../../results/current_panels.md#figs6g)

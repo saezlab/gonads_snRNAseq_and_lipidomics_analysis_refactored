@@ -167,7 +167,7 @@ fks_run <- function(args = commandArgs(TRUE)) {
   fkb_save(panel$plot, output, "knockdown_block_sets", panel$width, panel$height)
 
   ## The block this candidate proposes, over the area Figure 2 gives D to G: the design schematic
-  ## and the two read-out panels as the figure already carries them, with this grid in place of 2I.
+  ## and the two read-out panels as the figure already carries them, with this grid in place of 2H.
   ## E and F are rebuilt from the same tables rather than lifted from the live panels, so the
   ## preview is one script's output; their content is unchanged.
   source("scripts/reports/enzyme_knockdown_design_schematic.R")

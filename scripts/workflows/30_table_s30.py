@@ -507,10 +507,9 @@ NA = dict(ds="Schematic / method illustration", st="-", pl="-", unit="-", n="not
 
 # ---------------------------------------------------------------- panels
 # The enzyme panel of Figure S7 and Table S15 is counted from the Workflow 26 source data,
-# so a longer panel changes the two descriptions below without an edit here.
+# so a longer panel changes the descriptions below without an edit here.
 EP = "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/"
 n_enzymes = len(rd(EP + "enzyme_sex_bias_by_group.csv", "Figure S7A: enzymes of the panel expressed in hepatocytes"))
-n_biased = len(rd(EP + "enzyme_gonadectomy_reversal.csv", "Figure 2E: sex-biased enzymes of the panel"))
 # (figure, panel, short description, cohort keys, legend n as written, index ref)
 PANELS = [
  ("1", "A", "FCG design schematic; lipidomics on all 4 genotypes", ["FCG_LIP"], "n = 43 mice", "Fig1A"),
@@ -524,15 +523,14 @@ PANELS = [
  ("1", "I", "Schematic: mouse liver vs human plasma lipid matching", ["FCG_LIP", "PLASMA"], "n = 305 matched species", "Fig1I"),
  ("1", "J", "Class-level mean effects, mouse vs human", ["FCG_LIP", "PLASMA"], "-", "Fig1J"),
  ("1", "K", "Sphingolipid sex bias by N-acyl chain length, mouse liver vs human plasma", ["FCG_LIP", "PLASMA"], "-", "Fig1K"),
- ("2", "A", "Xenium TMA design schematic", ["XEN"], "-", "Fig2A"),
- ("2", "B", "Xenium hepatocyte sex DE volcano (cell-level Wilcoxon)", ["XEN"], "no n stated", "Fig2B"),
- ("2", "C", "Representative Xenium images (Cyp2b9, Nipal1, C8a, Slco1a1)", ["XEN"], "representative; n not stated", "Fig2C"),
- ("2", "D", "Lipid-enzyme sex bias by enzyme group in the mouse liver proteome", ["PROT"], "219 enzymes; 12 TMT channels", "Fig2D"),
- ("2", "E", f"Male GDX effect on the {n_biased} sex-biased enzymes", ["FCG_RNA", "GDX_RNA_M"], "-", "Fig2E"),
- ("2", "F", "Sex bias in hepatocyte RNA against sex bias in the liver proteome, enzyme panel on top", ["FCG_RNA", "PROT"], "6,490 genes, 216 enzymes; 43 pseudobulk profiles; 12 TMT channels", "Fig2F"),
- ("2", "G", "Enzyme-panel enrichment among sex-biased features: RNA, TMT proteome, Astral proteome", ["FCG_RNA", "PROT", "KO"], "43 pseudobulk profiles; 12 TMT channels; 8 female and 7 male WT of 32 KO-cohort mice", "Fig2G"),
- ("2", "H", "Knockdown efficiency: target RNA level, control vs knockdown, one row per arm", ["KD_CSB334"], "4 control and 4 target wells per arm; 24 wells, four replicate sets", "Fig2H"),
- ("2", "I", "Knockdown effect by N-acyl chain length, one row per arm", ["KD_CSB334", "FCG_LIP"], "as 2H; FCG n = 43", "Fig2I"),
+ ("2", "A", "FCG design schematic; sci-RNA-seq on all 4 genotypes", ["FCG_RNA"], "n = 43 mice, 419,906 nuclei", "Fig2A"),
+ ("2", "B", "sci-RNA-seq PC1 per cell type, by gonadal sex", ["FCG_RNA"], "43 mice", "Fig2B"),
+ ("2", "C", "Xenium TMA design schematic", ["XEN"], "-", "Fig2C"),
+ ("2", "D", "Xenium hepatocyte sex DE volcano (cell-level Wilcoxon)", ["XEN"], "no n stated", "Fig2D"),
+ ("2", "E", "Representative Xenium images (Cyp2b9, C8a)", ["XEN"], "representative; n not stated", "Fig2E"),
+ ("2", "F", "Sex bias of the eight lipid-enzyme classes in hepatocyte RNA and in the liver proteome", ["FCG_RNA", "PROT"], "324 enzymes in RNA, 219 in protein; 43 pseudobulk profiles; 12 TMT channels", "Fig2F"),
+ ("2", "G", "Knockdown efficiency: target RNA level, control vs knockdown, one row per arm", ["KD_CSB334"], "4 control and 4 target wells per arm; 24 wells, four replicate sets", "Fig2G"),
+ ("2", "H", "Knockdown effect by N-acyl chain length, one row per arm", ["KD_CSB334", "FCG_LIP"], "as 2G; FCG n = 43", "Fig2H"),
  ("3", "A", "MOFA variance explained + gonadal factor enrichment", ["FCG_RNA", "FCG_LIP"], "-", "Fig3A"),
  ("3", "B", "Hepatocyte gene-lipid-TF network (MOFA factor)", ["FCG_RNA", "FCG_LIP"], "-", "Fig3B"),
  ("3", "C", "Cyp subnetwork", ["FCG_RNA", "FCG_LIP"], "-", "Fig3C"),
@@ -766,14 +764,14 @@ DISC = []
 def disc(panel, quote, data_value, issue, sev):
     DISC.append([panel, quote, data_value, issue, sev])
 if veh_nopump:
-    disc("Fig 1C, 2E, S1C, S4D, Tables S2/S11 (GDX vehicle arms)", "leaving 38 mice (Table S10)",
+    disc("Fig 1C, S1C, S4D, Tables S2/S11 (GDX vehicle arms)", "leaving 38 mice (Table S10)",
          "Vehicle-only analyses use 22 mice",
          "Matches the stated rule: hormone-supplementation comparisons exclude every mouse without a pump (38 mice); sham versus gonadectomy among vehicle-treated mice uses all 22, since no hormone was intended for them. Methods state both.", "info")
 disc("Fig S13H", "6 female sham, 6 male sham and 5 male GDX mice", C["FISH"]["n"],
      "n matches. Legend does not mention the no-pump mice or the pump-only sensitivity test.", "low")
-disc("Fig 2B, 2C, 4D-E, S13C, S13D, S13E, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
+disc("Fig 2D, 2E, 4D-E, S13C, S13D, S13E, Tables S13/S25", "cell-level two-sided Wilcoxon rank-sum test", C["XEN"]["n"],
      "Legends give no sample n. Unit = TMA cores, one core per mouse, 10 mice; tests treat cells as replicates.", "medium")
-disc("Fig 2H, 2I, 3D, 3F, 3I-K, 5E-F, S8C, S9B, S17D", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
+disc("Fig 2G, 2H, 3D, 3F, 3I-K, 5E-F, S8C, S9B, S17D", "single hepatocyte preparation pooled from two animals", "4 wells per arm",
      "n = 4 are technical wells from one preparation; the biological n is 1 preparation (pooled from 2 mice). Stated in the legends of Fig 3D, 3I, 5E and S8C; the legends of S9B and S17D give no n.", "low")
 disc("Fig S10B / Table S19", "no samples were excluded", C["KD_ALL"]["n"],
      "Consistent (no exclusions). n differs between rounds; the panel prints it for every target, the legend does not.", "low")
@@ -1028,9 +1026,9 @@ for k in ("HUMPROT",):
 PICK = {
  "GDX_HR": {"csb177_rna": "S5C S2F", "csb177_lip": "S5D"},
  "SORT": {"tfn29_lip": "4G 4J S1H S1I S17A S17H S15E S15F S15G", "tfn29_met": "S15A", "tfn29_rna": "S5F S7C S17A S15A S17E S13G"},
- "KO": {"csb327_lip": "3G S1I S2E S2B S2C", "csb327_prot": "2G 3E S5F S7C"},
+ "KO": {"csb327_lip": "3G S1I S2E S2B S2C", "csb327_prot": "3E S5F S7C"},
  "PNPLA3KO": {"pnpla3_lip": "S1I S5H", "pnpla3_rna": "S5F S7C S13G S17A"},
- "KD_CSB334": {"k334_rna": "2H", "k334_lip": "2I S8C"},
+ "KD_CSB334": {"k334_rna": "2G", "k334_lip": "2H S8C"},
  "LIPTREAT": {"t335_rna": "3H 3J 3K S11D S11B S11C S17E", "t335_lip": "3H 3I S11E S11F"},
  "WD": {"cf453_lip": "6A 6E 6F 6H 6K 6L 6M S1I S2E S2B S2C S7D S18A S19C S19D S19E S19F S19G S19A S19B",
         "cf453_rna": "6A 6F 6G 6I 6J 6L 6M S5F S7C S17A S18A S18D S18E S19F S19G",

@@ -17,7 +17,7 @@ python3 scripts/reports/assemble_main_figures.py
 | Figure | Panels | Connector page | Page (pt) |
 | --- | --- | --- | --- |
 | [Figure 1](Figure1.pdf) | ABCDEFGHIJK | yes | 612 × 792 |
-| [Figure 2](Figure2.pdf) | ABCDEFGHI | — | 612 × 792 |
+| [Figure 2](Figure2.pdf) | ABCDEFGH | — | 612 × 792 |
 | [Figure 3](Figure3.pdf) | ABCDEFGHIJK | yes | 612 × 792 |
 | [Figure 4](Figure4.pdf) | ABCDEFGHIJK | yes | 612 × 792 |
 | [Figure 5](Figure5.pdf) | ACBDEF | — | 612 × 792 |
@@ -30,7 +30,6 @@ the assembly below is already the repository's version.
 
 | Panel | Top left (pt) | Size (pt) |
 | --- | --- | --- |
-| 2C | 256.6, 25.9 | 334.2 × 176.3 |
 
 ## Links the artwork does not place at 100%
 

@@ -1,11 +1,11 @@
-# Figure 2G and old Figure 3C: the lipid-enzyme sex bias carried by PROTEIN, in two independent
+# old Figure 2G and old Figure 3C: the lipid-enzyme sex bias carried by PROTEIN, in two independent
 # liver proteomes.
 #
 #   Rscript scripts/reports/enzyme_protein_layers_panels.R                 # to results/figure_panels/
 #   Rscript scripts/reports/enzyme_protein_layers_panels.R --output=DIR    # to a scratch directory
 #
 # WHAT THE PANELS SAY.
-#   Fig 2G  The enzyme panel's enrichment among sex-biased features, as an odds ratio with its
+#   old Fig 2G  The enzyme panel's enrichment among sex-biased features, as an odds ratio with its
 #           95% interval, for all three layers (hepatocyte RNA, the TMT proteome P3225, the
 #           Astral proteome P4562's wild-type arm) on each of three universes: each arm's own,
 #           the 6,008 genes detected in all three, and that universe matched on protein
@@ -18,9 +18,9 @@
 #
 # THE GEOMETRY HELPERS ARE SHARED, NOT COPIED. panel_geometry(), place_labels(),
 # label_overlaps(), label_layers(), dot_r() and msp_title_line_pt() are sourced from
-# scripts/reports/sphingolipid_chain_length_panels.R, which draws Figures 1K and 2E. One
+# scripts/reports/sphingolipid_chain_length_panels.R, which draws Figures 1K and old 2E. One
 # copy of the measured-placement rules serves the whole figure, so a gene name in old 3C is placed
-# and asserted by exactly the machinery that places 2E's.
+# and asserted by exactly the machinery that places old 2E's.
 
 setwd(dirname(dirname(dirname(normalizePath(sub("^--file=", "",
   grep("^--file=", commandArgs(FALSE), value = TRUE)[1L]))))))
@@ -35,7 +35,7 @@ EPL_SRC <- paste0("results/current/03_gonadal_sex_biased_regulatory_circuitry/en
 FEMALE <- unname(GONADAL_COLORS[["Ovaries"]])
 MALE   <- unname(GONADAL_COLORS[["Testes"]])
 
-## The four enzymes the knockdown read-outs follow, as Figures 2E and S7A name them. Cers6 and
+## The four enzymes the knockdown read-outs follow, as Figures old 2E and S7A name them. Cers6 and
 ## Sgms1 are NOT quantified in the TMT proteome, so old 3C can only name the two that both
 ## proteomes measure; the legend says which two are missing and why, rather than letting a
 ## reader infer that they disagreed.
@@ -55,12 +55,12 @@ epl_panels <- function(output, orphaned) {
   ## =====================================================================
   ## B - the enrichment, three layers x three universes
   ## =====================================================================
-  g <- utils::read.csv(file.path(EPL_SRC, "Figure2G_enzyme_enrichment_three_layers_source.csv"))
-  stopifnot("Figure 2G's source is no longer the nine three-layer enrichment rows" = nrow(g) == 9L,
-            "Figure 2G's source has lost a layer or a universe" =
+  g <- utils::read.csv(file.path(EPL_SRC, "old_Figure2G_enzyme_enrichment_three_layers_source.csv"))
+  stopifnot("old Figure 2G's source is no longer the nine three-layer enrichment rows" = nrow(g) == 9L,
+            "old Figure 2G's source has lost a layer or a universe" =
               setequal(g$layer, c("RNA", "Protein (TMT)", "Protein (Astral)")) &&
               setequal(g$universe_label, c("Own universe", "Shared universe", "Abundance-matched")),
-            "an odds ratio of Figure 2G has no interval" =
+            "an odds ratio of old Figure 2G has no interval" =
               !anyNA(g$ci_low) && !anyNA(g$ci_high) && all(g$ci_low > 0))
   ## RNA at the top of each block, then the two proteomes, so the eye runs down the layers in
   ## the order the figure argues them. Reversed because a discrete y axis counts upwards.
@@ -74,12 +74,12 @@ epl_panels <- function(output, orphaned) {
   ## distance either side of 1.
   B_BREAKS <- c(0.5, 1, 2, 4)
   B_LIMITS <- c(min(g$ci_low) / 1.12, max(g$ci_high) * 1.12)
-  stopifnot("an interval of Figure 2G runs outside the axis it is drawn on" =
+  stopifnot("an interval of old Figure 2G runs outside the axis it is drawn on" =
               all(g$ci_low >= B_LIMITS[1L]) && all(g$ci_high <= B_LIMITS[2L]),
-            "the Figure 2G axis no longer carries its reference at 1" =
+            "the old Figure 2G axis no longer carries its reference at 1" =
               B_LIMITS[1L] < 1 && B_LIMITS[2L] > 1)
   ## The protein arms are set in the gonadal palette's weight-free greys rather than in red and
-  ## blue: red and blue mean a SEX everywhere else in this figure, and nothing in 2G is one sex
+  ## blue: red and blue mean a SEX everywhere else in this figure, and nothing in old 2G is one sex
   ## or the other. The two proteomes are told apart by marker shape, which is scale-free.
   B_X_TITLE <- "**Sex-bias** enrichment<br>(odds ratio)"
   pB <- ggplot2::ggplot(g, ggplot2::aes(or_conditional, layer)) +
@@ -104,12 +104,15 @@ epl_panels <- function(output, orphaned) {
   ## Three facets, so the single-panel geometry helper does not apply: the width of the
   ## plotting area is taken by plotting_width_pt(), which answers for a faceted plot.
   g_plot_w <- plotting_width_pt(pB, B_W, B_H)
-  stopifnot("a line of Figure 2G's x axis title is wider than the plotting area it sits under" =
+  stopifnot("a line of old Figure 2G's x axis title is wider than the plotting area it sits under" =
               all(msp_title_line_pt(B_X_TITLE) <= g_plot_w))
-  cat(sprintf("2G: %d rows, odds ratios %.2f-%.2f, axis %.2f-%.2f, plotting area %.1f pt wide\n",
+  cat(sprintf("old 2G: %d rows, odds ratios %.2f-%.2f, axis %.2f-%.2f, plotting area %.1f pt wide\n",
               nrow(g), min(g$or_conditional), max(g$or_conditional), B_LIMITS[1L], B_LIMITS[2L],
               g_plot_w))
-  save_panel(pB, "Figure2G", B_W, B_H)
+  ## Parked on 1 January 2027, when Figure 2 was rebuilt: the enrichment ignores direction, and the two
+  ## directions cancel in the class means the new Figure 2F draws. save_panel() sends an old_ reference
+  ## to the orphaned-panel folder.
+  save_panel(pB, "old_Figure2G", B_W, B_H)
 
   ## =====================================================================
   ## C - the two proteomes, enzyme by enzyme
@@ -179,12 +182,12 @@ epl_panels <- function(output, orphaned) {
             "a line of old Figure 3C's y axis title is longer than the plotting area it stands beside" =
               all(msp_title_line_pt(C_Y_TITLE) <= geo_C$h))
   ## The genes of interest that BOTH proteomes quantify, named with unconditional leaders, as
-  ## Figure 2E names its four. Cers6 and Sgms1 are absent from the TMT proteome and so cannot
+  ## old Figure 2E names its four. Cers6 and Sgms1 are absent from the TMT proteome and so cannot
   ## appear; the legend states that rather than leaving it to be inferred.
   named <- h[h$gene %in% EPL_FOLLOWED, ]
   stopifnot("neither gene of interest is quantified in both proteomes, so old Figure 3C can name nothing" =
               nrow(named) >= 1L,
-            "a gene has appeared in old Figure 3C that Figure 2E does not follow" =
+            "a gene has appeared in old Figure 3C that old Figure 2E does not follow" =
               all(named$gene %in% EPL_FOLLOWED))
   h_obs <- data.frame(x = h$x, y = h$y, r = C_DOT_R)
   h_soft <- data.frame(x = h_line$tmt_t, y = h_line$astral_t, r = 0.8)

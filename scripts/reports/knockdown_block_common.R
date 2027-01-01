@@ -52,7 +52,7 @@ names(FKB_SET_SHORT) <- FKB_TEST
 ## ---- the arms ---------------------------------------------------------------
 
 # The gonadal colour of an arm is the sign of the depleted gene's own hepatocyte gonadal logFC, read
-# from the saved fit, as Figures 2H to old 3G read it. A gene with no significant bias is drawn grey.
+# from the saved fit, as Figures 2G to old 3G read it. A gene with no significant bias is drawn grey.
 fkb_arms <- function(arms = FKB_ARMS, dir_S02 = FKB_S02) {
   ttop <- utils::read.csv(file.path(dir_S02, "pseudobulk/ttop_full_long.csv"),
                           stringsAsFactors = FALSE)
@@ -217,7 +217,7 @@ fkb_set_long <- function(effects = fkb_effects(), order = c(unname(FKB_SET_SHORT
 
 ## ---- the other two read-outs -------------------------------------------------
 
-# Target expression per arm, max-normalised, as Figure 2H reads it.
+# Target expression per arm, max-normalised, as Figure 2G reads it.
 fkb_efficiency <- function(arms = FKB_ARMS) {
   rna <- assay_csb_counts(
     "data/RNA/primary_hepatocytes/salmon/salmon.merged.gene_counts_length_scaled_csb334.tsv",
@@ -349,7 +349,7 @@ fkb_design_panel <- function() {
   ekds_panel(ekds_numbers())$plot
 }
 
-# The knockdown efficiency read-out, in the box idiom Figures 2H and 5E share. Rebuilt here from the
+# The knockdown efficiency read-out, in the box idiom Figures 2G and 5E share. Rebuilt here from the
 # same counts and the same shared helper rather than taken from the live panel, so that a candidate
 # preview can show the whole block without reaching into another producer's script.
 fkb_efficiency_panel <- function(arms = fkb_arms(), efficiency = fkb_efficiency()) {

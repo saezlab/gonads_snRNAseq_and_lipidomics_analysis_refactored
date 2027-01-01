@@ -1,26 +1,18 @@
 panel,gene,sex,item,length_pt,centre_x_um,centre_y_um,area_um2
-2G,Cyp2b9,female,50 um scale bar,24.503,,,
-2G,Cyp2b9,female,CV outline,,9340.1,1531.5,2211
-2G,Cyp2b9,male,50 um scale bar,24.013,,,
-2G,Cyp2b9,male,CV outline,,3396.3,2102.6,1462
-2G,Nipal1,female,50 um scale bar,24.503,,,
-2G,Nipal1,female,CV outline,,9340.0,1531.5,2211
-2G,Nipal1,male,50 um scale bar,23.993,,,
-2G,Nipal1,male,CV outline,,3396.3,2102.6,1463
-2G,C8a,female,50 um scale bar,24.503,,,
-2G,C8a,female,CV outline,,9340.0,1531.5,2211
-2G,C8a,male,50 um scale bar,24.013,,,
-2G,C8a,male,CV outline,,3396.3,2102.6,1462
-2G,Slco1a1,female,50 um scale bar,24.503,,,
-2G,Slco1a1,female,CV outline,,9340.0,1531.5,2211
-2G,Slco1a1,male,50 um scale bar,24.013,,,
-2G,Slco1a1,male,CV outline,,3396.3,2102.6,1462
-5D,Cyp2c38,female,50 um scale bar,18.069,,,
-5D,Cyp2c38,female,CV outline,,8878.3,1451.5,1025
-5D,Cyp2c38,female,PT outline,,9093.4,1403.6,1974
-5D,Cyp2c38,male,50 um scale bar,19.034,,,
-5D,Cyp2c38,male,PT outline,,2487.0,2208.5,2060
-5D,Cyp2c38,male,CV outline,,2804.7,2335.3,1768
+2E,Cyp2b9,female,50 um scale bar,20.271,,,
+2E,Cyp2b9,female,CV outline,,9340.1,1531.5,2211
+2E,Cyp2b9,male,50 um scale bar,20.271,,,
+2E,Cyp2b9,male,CV outline,,3396.3,2102.6,1462
+2E,C8a,female,50 um scale bar,20.271,,,
+2E,C8a,female,CV outline,,9340.0,1531.5,2211
+2E,C8a,male,50 um scale bar,20.271,,,
+2E,C8a,male,CV outline,,3396.3,2102.6,1462
+S13F,Cyp2c38,female,50 um scale bar,18.069,,,
+S13F,Cyp2c38,female,CV outline,,8878.3,1451.5,1025
+S13F,Cyp2c38,female,PT outline,,9093.4,1403.6,1974
+S13F,Cyp2c38,male,50 um scale bar,19.034,,,
+S13F,Cyp2c38,male,PT outline,,2487.0,2208.5,2060
+S13F,Cyp2c38,male,CV outline,,2804.7,2335.3,1768
 S13E,C9,female,50 um scale bar,18.069,,,
 S13E,C9,female,CV outline,,8879.3,1451.5,1025
 S13E,C9,female,PT outline,,9093.7,1403.6,1974

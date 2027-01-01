@@ -2,8 +2,8 @@
 #
 #   Rscript scripts/reports/mouse_proteome_panels.R [--output=DIR] [--source-data=DIR]
 #
-#   2D  one row per enzyme group, one point per enzyme, male minus female t-statistic
-#   2F  RNA against protein: gonadal sex bias in FCG hepatocytes against sex bias in the proteome
+#   old 2D  one row per enzyme group, one point per enzyme, male minus female t-statistic
+#   old 2F  RNA against protein: gonadal sex bias in FCG hepatocytes against sex bias in the proteome
 #
 # Both panels read the 6,490 genes measured in FCG hepatocyte RNA and in the TMT proteome
 # (proteomics_rna_concordance.csv, Workflow 02) and the enzyme panel of Workflow 26. D draws every enzyme of the
@@ -24,11 +24,17 @@ source("scripts/reports/manuscript_panel_io.R")
 source("scripts/reports/sphingolipid_chain_length_panels.R")   # panel_geometry, place_labels, label_layers
 source("scripts/workflows/26_enzyme_panel.R")                  # ep_fits, ep_table
 OUT <- opt("output", "results/figure_panels/Figure2")
+# Both panels of this script left Figure 2 on 1 January 2027, when the figure was rebuilt: the class
+# means of the new Figure 2F carry the proteome, and the RNA-against-protein cloud is not in the figure.
+# They keep the letters they had, with the enzyme-class one qualified because old_Figure2D.pdf was
+# already taken by the first-generation Figure 2D.
+ORPHANED <- opt("output", "results/figure_panels/orphaned_panels")
 SRC <- opt("source-data", if (any(grepl("^--output=", args))) OUT else
   "results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data")
 LIMIT <- 10     # an enzyme or gene beyond +/-10 t is drawn on the limit
 Q <- .10
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
+dir.create(ORPHANED, recursive = TRUE, showWarnings = FALSE)
 
 genes <- utils::read.csv(paste0("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/",
                                 "pseudobulk/proteomics_rna_concordance.csv"))
@@ -58,10 +64,10 @@ print(tests, digits = 3, row.names = FALSE)
 rows <- names(sort(tapply(d$tmt_t, d$group, mean), decreasing = TRUE))   # most male-biased at the foot
 long <- data.frame(group = factor(d$group, rows), t = clip(d$tmt_t))
 long$side <- ifelse(long$t < 0, "female", "male")
-cat(sprintf("2D: %d enzymes in %d groups, %d drawn on the +/-%g limit, %d rows tinted\n", nrow(d),
+cat(sprintf("old 2D: %d enzymes in %d groups, %d drawn on the +/-%g limit, %d rows tinted\n", nrow(d),
             length(rows), sum(abs(d$tmt_t) > LIMIT), LIMIT, sum(tests$group_q <= Q)))
-stopifnot("too many enzymes of Figure 2D are held at its axis limit" = mean(abs(d$tmt_t) > LIMIT) < .05,
-          "an enzyme group of Figure 2D has no label" = all(rows %in% unique(panel$group)))
+stopifnot("too many enzymes of old Figure 2D are held at its axis limit" = mean(abs(d$tmt_t) > LIMIT) < .05,
+          "an enzyme group of old Figure 2D has no label" = all(rows %in% unique(panel$group)))
 hit <- tests[tests$group_q <= Q, ]
 hit$y <- match(hit$group, rows)
 hit$fill <- vapply(hit$group_score, function(s)
@@ -70,7 +76,7 @@ names_of <- c("Head group and backbone" = "Head group/\nbackbone",
               "Storage and mobilisation" = "Storage/\nmobilization",
               "Sphingoid base and N-acyl length" = "Sphingoid base/\nN-acyl",
               "Phospholipid remodelling" = "Phospholipid\nremodeling")
-stopifnot("a group renamed for Figure 2D is no longer in the panel" = all(names(names_of) %in% rows))
+stopifnot("a group renamed for old Figure 2D is no longer in the panel" = all(names(names_of) %in% rows))
 label <- function(x) sprintf("%s (%d)", ifelse(x %in% names(names_of), names_of[x], x), n[x])
 pD <- ggplot(long, aes(t, group)) +
   geom_rect(data = hit, aes(xmin = -Inf, xmax = Inf, ymin = y - .5, ymax = y + .5), fill = hit$fill,
@@ -85,9 +91,9 @@ pD <- ggplot(long, aes(t, group)) +
   msp_theme(8) + msp_markdown_titles("x") +
   theme(axis.text = element_text(size = 7), axis.text.y = element_text(lineheight = .85),
         plot.margin = margins)
-manuscript_panel_graphics(pD, file.path(OUT, "Figure2D"), 146 * 25.4 / 72, 196 * 25.4 / 72)
+manuscript_panel_graphics(pD, file.path(ORPHANED, "old_Figure2D_enzymes"), 146 * 25.4 / 72, 196 * 25.4 / 72)
 utils::write.csv(cbind(d, tests[match(d$group, tests$group), -(1:2)]),
-                 file.path(SRC, "Figure2D_mouse_proteome_by_group.csv"), row.names = FALSE)
+                 file.path(SRC, "old_Figure2D_mouse_proteome_by_group.csv"), row.names = FALSE)
 
 ## ---- F: RNA against protein -----------------------------------------------------
 enzymes <- panel[panel$expressed_hepatocytes, ]
@@ -100,14 +106,14 @@ r_all <- stats::cor.test(genes$RNA, genes$proteo)
 r_enzymes <- stats::cor.test(drawn$RNA, drawn$proteo)
 r_biased <- stats::cor.test(biased$RNA, biased$proteo)
 held <- abs(genes$RNA) > LIMIT | abs(genes$proteo) > LIMIT
-cat(sprintf(paste0("2F: %d genes r = %.3f (p = %.2g); %d enzymes r = %.3f (p = %.2g); %d sex-biased ",
+cat(sprintf(paste0("old 2F: %d genes r = %.3f (p = %.2g); %d enzymes r = %.3f (p = %.2g); %d sex-biased ",
                    "enzymes r = %.3f, %d with the same sign; %d genes on the +/-%g limit, %d of them enzymes\n"),
             nrow(genes), r_all$estimate, r_all$p.value, nrow(drawn), r_enzymes$estimate, r_enzymes$p.value,
             nrow(biased), r_biased$estimate, sum(biased$RNA * biased$proteo > 0), sum(held), LIMIT,
             sum(held & genes$kind != "gene")))
-stopifnot("too many genes of Figure 2F are held at its axis limits" = mean(held) < .05)
+stopifnot("too many genes of old Figure 2F are held at its axis limits" = mean(held) < .05)
 utils::write.csv(genes[c("ID", "RNA", "proteo", "kind")],
-                 file.path(SRC, "Figure2F_rna_protein_source.csv"), row.names = FALSE)
+                 file.path(SRC, "old_Figure2F_rna_protein_source.csv"), row.names = FALSE)
 
 g <- genes[order(match(genes$kind, c("gene", "not biased", "female-biased", "male-biased"))), ]
 g$x <- clip(g$RNA)
@@ -133,10 +139,10 @@ pF_base <- ggplot(g, aes(x, y)) +
   msp_theme(8) + msp_markdown_titles(c("x", "y")) +
   theme(plot.subtitle = ggtext::element_markdown(size = 7, hjust = .5), plot.margin = margins)
 geo <- panel_geometry(pF_base, F_W, F_H)
-stopifnot("an axis title of Figure 2F is longer than its axis" =
+stopifnot("an axis title of old Figure 2F is longer than its axis" =
             all(msp_title_line_pt(F_X_TITLE) <= geo$w) && all(msp_title_line_pt(F_Y_TITLE) <= geo$h))
 named <- g[g$ID %in% c("Elovl1", "Scd1"), ]
-stopifnot("Figure 2F has lost one of its named enzymes" = nrow(named) == 2L)
+stopifnot("old Figure 2F has lost one of its named enzymes" = nrow(named) == 2L)
 named$label <- named$ID
 named$face <- "bold.italic"
 named$own_r <- dot_r(1)
@@ -145,5 +151,5 @@ points <- g[g$kind != "gene", ]
 named <- place_labels(geo, named, hard = data.frame(x = points$x, y = points$y, r = dot_r(1)),
                       soft = data.frame(x = line$x, y = line$y, r = .8), min_leader = 3)
 pF <- Reduce(`+`, label_layers(geo, named), pF_base)
-check_geometry(pF, geo, F_W, F_H, "placing Figure 2F's names moved its panel")
-manuscript_panel_graphics(pF, file.path(OUT, "Figure2F"), F_W * 25.4 / 72, F_H * 25.4 / 72)
+check_geometry(pF, geo, F_W, F_H, "placing old Figure 2F's names moved its panel")
+manuscript_panel_graphics(pF, file.path(ORPHANED, "old_Figure2F"), F_W * 25.4 / 72, F_H * 25.4 / 72)

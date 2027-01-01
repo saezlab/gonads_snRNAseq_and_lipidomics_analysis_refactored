@@ -1,9 +1,9 @@
-# Figure 2A: the tissue microarray and Xenium design, drawn from the repository.
+# Figure 2C: the tissue microarray and Xenium design, drawn from the repository.
 #
 #   Rscript scripts/reports/xenium_design_schematic.R                 # to results/figure_panels/Figure2/
 #   Rscript scripts/reports/xenium_design_schematic.R --output=DIR    # to a scratch directory
 #
-# 2A is three labels, two arrows and three icons: the wild-type livers, the microarray they were cored
+# 2C is three labels, two arrows and three icons: the wild-type livers, the microarray they were cored
 # into, and the instrument that read it. It was a hand-made panel with every icon placed as a bitmap
 # until 24 December 2026, so the paper's hard rule applies to it like any other panel: derived from
 # scripts and data here, written to results/figure_panels/, linked into Illustrator and never embedded
@@ -47,7 +47,7 @@ source("scripts/reports/manuscript_panel_io.R")       # msp_width_pt, manuscript
 source("scripts/reports/saved_panels_networks.R")     # msp_artboard_panel, msp_text_pt, msp_arrow_pt
 source("scripts/reports/study_design_icons.R")        # sdi_liver, sdi_icon, sdi_xenium
 
-XEN_TEXT_PT <- 8
+XEN_TEXT_PT <- 7
 XEN_SHAFT_PT <- .4              # arrow shaft, measured in FCGL_Fig2.ai
 XEN_HEAD_PT <- 3.99             # arrowhead side; the head is equilateral
 XEN_MARGIN_PT <- 2
@@ -89,6 +89,16 @@ xen_core_diameter <- function(design) {
 
 XEN_INSTRUMENT <- c(centre_x = 58.08, centre_y = 531.26, width = 39.12)
 
+SHRINK <- .88
+down <- function(y) 392.71 + SHRINK * (y - 392.71); across <- function(x) 58.461 + SHRINK * (x - 58.461)
+XEN_PAGE <- c(58.461 - 22, 392.71, 44, 135)
+XEN_LABELS$baseline <- down(XEN_LABELS$baseline)
+XEN_ARROWS[] <- lapply(XEN_ARROWS, down)
+XEN_LIVER <- c(XEN_LIVER[1:3] * SHRINK, down(XEN_LIVER[4L]))
+XEN_SLIDE <- c(across(XEN_SLIDE[1L]), down(XEN_SLIDE[2L]), XEN_SLIDE[3:5] * SHRINK)
+XEN_CORES <- c(across(XEN_CORES[1:2]), XEN_CORES[3L] * SHRINK, down(XEN_CORES[4:5]))
+XEN_INSTRUMENT <- c(across(XEN_INSTRUMENT[1L]), down(XEN_INSTRUMENT[2L]), XEN_INSTRUMENT[3L] * SHRINK)
+
 ## ---- the cohort and the microarray, and what must still be true of them -----
 
 # The ten cores, as Workflow 10 settled them. The sex of each core is the one Xist supports, and the
@@ -103,7 +113,7 @@ xen_cores <- function(path = analysis_current(paste0("02_gonadal_sex_and_hepatoc
   rownames(d) <- NULL
   female <- d$sex == "female"
   stopifnot(
-    "Figure 2A is drawn for the ten cores of one tissue microarray" = nrow(d) == 10L,
+    "Figure 2C is drawn for the ten cores of one tissue microarray" = nrow(d) == 10L,
     "The microarray holds five female and five male cores" = sum(female) == 5L && sum(!female) == 5L,
     "Every core carries hepatocytes" = all(d$hepatocytes > 0L),
     "Xist separates the female cores from the male cores" =
@@ -195,7 +205,8 @@ xen_livers <- function(design) {
 
 xen_panel <- function(design) {
   labels <- lapply(seq_len(nrow(XEN_LABELS)), function(i)
-    msp_text_pt(XEN_CENTRE, XEN_LABELS$baseline[i], XEN_LABELS$label[i], XEN_TEXT_PT))
+    msp_text_pt(XEN_CENTRE, XEN_LABELS$baseline[i], XEN_LABELS$label[i], XEN_TEXT_PT,
+      fontface = if (XEN_LABELS$stage[i] == "assay") "bold" else "plain"))
   arrows <- unlist(lapply(seq_len(nrow(XEN_ARROWS)), function(i)
     msp_arrow_pt(XEN_CENTRE, XEN_ARROWS$from[i], XEN_CENTRE, XEN_ARROWS$to[i], XEN_SHAFT_PT,
       XEN_HEAD_PT)), recursive = FALSE)
@@ -209,7 +220,7 @@ xen_panel <- function(design) {
   per_row <- table(design$sex)
   row_span <- (max(per_row) - 1L) * XEN_LIVER[["pitch"]] + XEN_LIVER[["width"]]
   stopifnot(
-    "Every label of Figure 2A fits its page" =
+    "Every label of Figure 2C fits its page" =
       XEN_CENTRE + max(widths) / 2 + XEN_MARGIN_PT <= XEN_PAGE[1L] + XEN_PAGE[3L] &&
       XEN_CENTRE - max(widths) / 2 - XEN_MARGIN_PT >= XEN_PAGE[1L],
     "The liver row fits its page" =
@@ -245,8 +256,8 @@ xen_run <- function(args = commandArgs(TRUE)) {
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   design <- xen_design()
   panel <- xen_panel(design)
-  manuscript_panel_graphics(panel$plot, file.path(output, "Figure2A"), panel$width, panel$height, panel$bg)
-  message(sprintf("Figure2A  %.2f x %.2f mm (%g x %g pt) at (%.3f, %.3f) on the artboard",
+  manuscript_panel_graphics(panel$plot, file.path(output, "Figure2C"), panel$width, panel$height, panel$bg)
+  message(sprintf("Figure2C  %.2f x %.2f mm (%g x %g pt) at (%.3f, %.3f) on the artboard",
     panel$width, panel$height, XEN_PAGE[3L], XEN_PAGE[4L], XEN_PAGE[1L], XEN_PAGE[2L]))
   print(design[c("core", "column", "row", "sex", "x_um", "y_um", "hepatocytes")])
   invisible(panel)

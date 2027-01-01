@@ -118,7 +118,7 @@ panels (Figure 4H–I, S15B–D and S16) and Table S26 are produced by
 perturbations (Stat5a/b knockout, GH pulse, STAT5ca) is
 [Workflow 25](docs/workflow_plans/25_gh_stat5_public_reanalysis.md); its GEO inputs are
 fetched with `--fetch` and are not shipped. The chain-length enzyme panel
-(Figures 2E and S7A and the panel part of Table S15) is
+(Figures old 2E and S7A and the panel part of Table S15) is
 [Workflow 26](docs/workflow_plans/26_enzyme_panel.md), on counts-only cell-type exports. Workflow 07 supplies the knockdown component of Table S15 for S8C.
 The gonadectomy reversal of the hepatocyte programme (85.0% of genes, GO modules,
 TF activity) is [Workflow 27](docs/workflow_plans/27_gonadectomy_reversal.md).

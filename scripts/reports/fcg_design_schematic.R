@@ -1,4 +1,5 @@
-# Figures 1A and old 2A: the Four Core Genotypes design, drawn from the repository.
+# Figures 1A, 2A and old 2A: the Four Core Genotypes design, drawn from the repository. 2A is old 2A condensed in x;
+# it has its own section, fcg_condensed_panel(), and everything above that section is about 1A and old 2A.
 #
 #   Rscript scripts/reports/fcg_design_schematic.R                 # to results/figure_panels/
 #   Rscript scripts/reports/fcg_design_schematic.R --output=DIR    # to a scratch directory
@@ -415,6 +416,77 @@ fcg_panel <- function(spec, design, rasters, centres) {
   msp_artboard_panel(layers, list(design = design, thumbnail = centres), page, bg = "transparent")
 }
 
+## ---- Figure 2A: the same design condensed -----------------------------------
+
+# Figure 2A is this drawing again, condensed in x so that it sits beside Figure 2B: the structure, the
+# type and the line weights of Figure 1A are kept and only the geometry is squeezed, where the words allow
+# it. The layout is placed in absolute page points rather than through fcg_panel(), because every piece is
+# condensed by a different amount and each amount has its own floor, written beside it. The panel carries no
+# heading: James deleted "Four Core Genotypes" from it on 1 January 2027, so Figure 2 has no 9 pt text at all.
+FCG2_S <- .795            # Figure 1A's scale everywhere the panel is not condensed further; heights are untouched
+FCG2_BOX_W <- 28.5        # box width; 36.43 at FCG2_S. Floor: the liver icon (23.85) and the "Chr3 Sry" column head (26.2 at 7/5.3 pt)
+FCG2_A <- .59             # the assay arm and its column, condensed harder than the grid; floor: the arrowhead must still reach the icon
+FCG2_ICON <- 24.5         # instrument and thumbnail width; 29.0 and 31.9 at FCG2_S
+FCG2_CHROM_BASE <- -14.04; FCG2_CHROM_RULE <- -11.54   # the left apparatus, 1.8 and 1.0 pt tighter than Figure 1A (-15.840, -12.562)
+FCG2_PAGE <- c(0, 0, 125, 114); FCG2_GRID <- c(22, 42.5)
+FCG2_GREY_UP <- 3.6       # the gray bulk-lipidomics branch, lifted to make room for the two-line "sci-RNA-seq" under it
+FCG2_GREY_DOWN <- 3.0     # its two words alone, back down again now that the heading above them is gone (James, 1 January 2027)
+
+fcg_condensed_panel <- function(design, raster) {
+  S <- FCG2_S; BOX_W <- FCG2_BOX_W; A <- FCG2_A; ICON <- FCG2_ICON
+  CHROM_BASE <- FCG2_CHROM_BASE; CHROM_RULE <- FCG2_CHROM_RULE
+  PAGE <- FCG2_PAGE; GRID <- FCG2_GRID; GREY_UP <- FCG2_GREY_UP; GREY_DOWN <- FCG2_GREY_DOWN
+  BOX <- c(BOX_W, unname(FCG_BOX[["height"]]) * S); PITCH <- BOX + unname(FCG_PITCH - FCG_BOX); LIVER <- FCG_LIVER[["width"]] * S
+  GR <- (PITCH[1L] + BOX[1L]) / (FCG_PITCH[["x"]] + FCG_BOX[["width"]])   # how wide the grid is against Figure 1A's, for the rule under "Gonadal sex"
+  columns <- c("Ovaries", "Testes"); rows <- c("XX", "XY"); sry <- c("Sry-", "Sry+")
+  left <- GRID[1L] + c(0, PITCH[1L]); top <- GRID[2L] + c(0, PITCH[2L]); cx <- left + BOX[1L] / 2; cy <- top + BOX[2L] / 2
+  mid <- mean(cx); foot <- top[2L] + BOX[2L]
+  cells <- expand.grid(c = 1:2, r = 1:2)
+  cells$group <- mapply(function(c, r) design$group[design$allosome_type == rows[r] & design$gonadal_type == columns[c]], cells$c, cells$r)
+  stopifnot(!anyDuplicated(cells$group), nrow(cells) == 4L)
+  boxes <- do.call(rbind, lapply(1:4, function(i) cbind(fcg_rect(left[cells$c[i]], top[cells$r[i]], BOX[1L], BOX[2L]), cell = i)))
+  w <- msp_width_pt("Chr3", FCG_TEXT_PT); s <- msp_width_pt("Sry+", FCG_SUPER_PT)
+  xy <- msp_width_pt("XY", FCG_TEXT_PT); m <- msp_width_pt("Sry-", FCG_SUPER_PT)
+  right <- left[2L] + BOX[1L]; x0 <- GRID[1L]; y0 <- GRID[2L]
+  from_grid <- function(v) right + A * (v - (FCG_PITCH[["x"]] + FCG_BOX[["width"]]))
+  # The arm lines stand whole steps of .72 pt from each other; the page assembly sets them on the page grid.
+  JUNCTION <- top[2L] - (PITCH[2L] - BOX[2L]) / 2; STEM <- from_grid(FCG_ARM[["stem_right"]])
+  TIP <- from_grid(FCG_ARM[["tip"]]); ARM_X <- from_grid(FCG_ARM[["centre"]])
+  ARM_Y <- JUNCTION + .72 * round(S * (FCG_ARM[c("top_y", "bottom_y")] - FCG_ARM[["junction_y"]]) / .72)
+  arm <- function(y, colour) c(list(msp_line_pt(STEM, JUNCTION, STEM, y, FCG_ARROW_PT, colour = colour)),
+    msp_arrow_pt(STEM - .2, y, TIP, y, FCG_ARROW_PT, FCG_HEAD_PT, colour = colour))
+  stopifnot(
+    "The condensed Figure 2A box no longer holds its liver or its column head" =
+      BOX_W >= FCG_LIVER[["width"]] * S && BOX_W >= w + s,
+    "Figure 2A runs off its page" = foot <= PAGE[4L] && right <= PAGE[3L])
+  layers <- c(
+    list(ggplot2::geom_polygon(data = boxes, ggplot2::aes(x, y, group = cell), fill = "white", colour = "black", linewidth = msp_pt_to_linewidth(FCG_RULE_PT))),
+    unlist(lapply(1:4, function(i) sdi_liver(cx[cells$c[i]], top[cells$r[i]] + S * FCG_LIVER[["below_box_top"]], LIVER, GONADAL_COLORS[[columns[cells$c[i]]]])), recursive = FALSE),
+    lapply(1:4, function(i) fcg_text(cx[cells$c[i]], top[cells$r[i]] + S * FCG_CELL_BASELINE[1L], cells$group[i], FCG_TEXT_PT, hjust = .5)),
+    unlist(lapply(1:2, function(i) list(fcg_text(cx[i] - (w + s) / 2, y0 + FCG_COLUMN_HEAD[["baseline"]], "Chr3", FCG_TEXT_PT),
+      fcg_text(cx[i] - (w + s) / 2 + w, y0 + FCG_COLUMN_HEAD[["baseline"]] - FCG_SUPER_RISE, sry[i], FCG_SUPER_PT, face = "italic"))), recursive = FALSE),
+    # no "Four Core Genotypes" heading: James deleted it on 1 January 2027, so this panel carries no 9 pt heading at all
+    list(fcg_text(mid, y0 + FCG_GONADAL[["baseline"]], "Gonadal sex", FCG_AXIS_TITLE_PT, face = "italic", hjust = .5),
+      msp_line_pt(x0 + GR * FCG_GONADAL_RULE[["left"]], y0 + FCG_GONADAL_RULE[["y"]], right - GR * (FCG_PITCH[["x"]] + FCG_BOX[["width"]] - FCG_GONADAL_RULE[["right"]]), y0 + FCG_GONADAL_RULE[["y"]], FCG_AXIS_PT),
+      fcg_text(x0 + CHROM_BASE, mean(c(GRID[2L], foot)), "Chromosomal sex", FCG_AXIS_TITLE_PT, face = "italic", angle = 90, hjust = .5),
+      msp_line_pt(x0 + CHROM_RULE, y0 + S * FCG_CHROMOSOMAL_RULE[["top"]], x0 + CHROM_RULE, foot - S * 5.613, FCG_AXIS_PT),
+      fcg_text(x0 + FCG_ROW_HEAD[["baseline"]], cy[1L], "XX", FCG_TEXT_PT, angle = 90, hjust = .5),
+      fcg_text(x0 + FCG_ROW_HEAD[["baseline"]], cy[2L] + (xy + m) / 2, "XY", FCG_TEXT_PT, angle = 90),
+      fcg_text(x0 + FCG_ROW_HEAD[["super_baseline"]], cy[2L] + (xy + m) / 2 - xy, "Sry-", FCG_SUPER_PT, face = "italic", angle = 90)),
+    # as in Figure 1A with the two arms exchanged: sci-RNA-seq black and in color, lipidomics in the gray and the faded ink of that figure
+    arm(ARM_Y[1L], SDI_GREY), list(msp_line_pt(from_grid(FCG_ARM[["stem_left"]]), JUNCTION, STEM + .2, JUNCTION, FCG_ARROW_PT)), arm(ARM_Y[2L], "black"),
+    sdi_icon(sdp_instrument(), ARM_X, y0 + S * FCG_ASSAY$icon_centre[1L] - GREY_UP, ICON, colour = sdi_fade),
+    list(fcg_text(ARM_X, y0 - 20.9 - GREY_UP + GREY_DOWN, "bulk", FCG_TEXT_PT, colour = SDI_GREY, hjust = .5),
+      fcg_text(ARM_X, y0 - 12.5 - GREY_UP + GREY_DOWN, "lipidomics", FCG_TEXT_PT, colour = SDI_GREY, hjust = .5),
+      # "sci-RNA-seq" over two lines, the 8.4 pt of the gray branch apart, centred where the one line stood
+      fcg_text(ARM_X, y0 + S * FCG_ASSAY$first_baseline[2L] - 4.2, "sci-RNA-", FCG_TEXT_PT, hjust = .5),
+      fcg_text(ARM_X, y0 + S * FCG_ASSAY$first_baseline[2L] + 4.2, "seq", FCG_TEXT_PT, hjust = .5),
+      fcg_umap(raster, ARM_X, y0 + S * FCG_ASSAY$icon_centre[2L], ICON, ICON * FCG_THUMBNAIL_HEIGHT / FCG_ASSAY$icon_width[2L]),
+      ggplot2::scale_size_identity()))
+  message(sprintf("Figure2A  condensed arm x %.3f y %.3f", STEM, JUNCTION))
+  msp_artboard_panel(layers, list(design = design), PAGE, bg = "transparent")
+}
+
 ## ---- run --------------------------------------------------------------------
 
 fcg_run <- function(args = commandArgs(TRUE)) {
@@ -442,6 +514,12 @@ fcg_run <- function(args = commandArgs(TRUE)) {
     message(sprintf("%s  %.2f x %.2f mm (%g x %g pt) at (%.3f, %.3f) on the artboard", name,
       panel$width, panel$height, spec$page[3L], spec$page[4L], spec$page[1L], spec$page[2L]))
   }
+  # The third drawing: Figure 2A, the same design condensed in x. It is laid out in absolute page
+  # points rather than through FCG_PAGES, so it is drawn here on its own.
+  condensed <- fcg_condensed_panel(design, rasters$full)
+  dir.create(file.path(output, "Figure2"), recursive = TRUE, showWarnings = FALSE)
+  manuscript_panel_graphics(condensed$plot, file.path(output, "Figure2", "Figure2A"),
+    condensed$width, condensed$height, condensed$bg)
   invisible(NULL)
 }
 

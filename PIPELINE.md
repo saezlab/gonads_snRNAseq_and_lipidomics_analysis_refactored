@@ -229,7 +229,7 @@ saved differential and association results for the other panels.
 
 ```sh
 Rscript scripts/reports/render_saved_manuscript_panels.R --output=results/runs/revised_saved_panels
-Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2F,4C,5C,5D --output=results/runs/selected_manuscript_panels
+Rscript scripts/reports/render_saved_manuscript_panels.R --panels=2D,4D,5C,5D --output=results/runs/selected_manuscript_panels
 ```
 
 Use `--input-root=PATH` to read another manuscript-shaped result tree.
@@ -443,7 +443,7 @@ completed output directory. The example uses the five December cohort
 directories and the assay, binding and published lipidome runs for
 Workflow 19. Table S3a and S3b and Table S20a and S20b each have their own
 replay and source links. Table S15 has two components told apart by file name:
-S15a (enzyme panel, Workflow 26, Figures 2E and S7A) and S15b (enzyme knockdowns,
+S15a (enzyme panel, Workflow 26, Figures old 2E and S7A) and S15b (enzyme knockdowns,
 Workflow 07, Figure S8C). Tables S18 and S29 are saved results that no run
 exports under those numbers (`"replay_export": false` in the manuscript index),
 so `--run 07` does not ask for them.

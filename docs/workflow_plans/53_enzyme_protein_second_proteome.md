@@ -99,7 +99,7 @@ Written to `confounds.csv`, and a panel legend must quote them:
 
 Panel source data, committed beside the other Figure 3 sources:
 `results/current/03_gonadal_sex_biased_regulatory_circuitry/enzyme_panel/source_data/`
-- `Figure2G_enzyme_enrichment_three_layers_source.csv`
+- `old_Figure2G_enzyme_enrichment_three_layers_source.csv`
 - `old_Figure3C_panel_enzyme_two_proteomes_source.csv`
 
 ## Decision rule, fixed before the P4562 numbers were computed
