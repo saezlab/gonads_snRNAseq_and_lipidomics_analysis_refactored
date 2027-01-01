@@ -2,6 +2,8 @@
 cf6_revised_font <- "Arial"
 # The type size of the names in the panels: the floor manuscript_panel_io.R holds every string to at save.
 cf6_revised_label_pt <- 7
+# The axis titles of 6D and 6E, as in every other figure.
+cf6_revised_title_pt <- 8
 cf6_revised_colours <- stats::setNames(
   unname(ZONATION_GONAD_COLORS[c("OPC", "OPP", "TPC", "TPP")]), cf6_revised_contexts
 )
@@ -60,7 +62,7 @@ cf6_revised_plot_b <- function(data) {
     # The sex in which the diet effect is more positive, under each end of the axis. The counts are in the legend.
     msp_x_end_symbols("female", "male", below = 20) +
     ggplot2::annotation_custom(msp_sex_text("Diet effect difference\n(log2 WD/SD)", grid::unit(.5, "npc"),
-      grid::unit(-24.2, "bigpts"), cf6_revised_label_pt, lineheight = .872)) +
+      grid::unit(-25.3, "bigpts"), cf6_revised_title_pt, lineheight = .872)) +
     ggrepel::geom_text_repel(data = labels, ggplot2::aes(label = plot_label, colour = larger_diet_effect),
       size = cf6_revised_label_pt / ggplot2::.pt, family = cf6_revised_font, seed = 1606, point.size = .53,
       point.padding = grid::unit(.35, "mm"), box.padding = grid::unit(.75, "mm"), segment.size = .22,
@@ -73,6 +75,7 @@ cf6_revised_plot_b <- function(data) {
       y = "Lipid significance (\u2212log10 q)") +  # plain text: plotmath subscripts split apart in Illustrator
     # The right margin holds the rightmost x tick label, which overhangs the axis end by about 2.5 pt.
     cf6_revised_theme() + ggplot2::theme(axis.title.x = ggtext::element_markdown(lineheight = 1.05),
+      axis.title.y = ggplot2::element_text(size = cf6_revised_title_pt),
       plot.margin = ggplot2::margin(1, 1.5, 1, 1, "mm"))
 }
 
@@ -89,7 +92,7 @@ cf6_revised_plot_genes <- function(data) {
     ggplot2::geom_point(ggplot2::aes(colour = larger_diet_effect), shape = 16, size = .8) +
     msp_x_end_symbols("female", "male", below = 20) +
     ggplot2::annotation_custom(msp_sex_text("Diet effect difference\n(log2 WD/SD)", grid::unit(.5, "npc"),
-      grid::unit(-24.2, "bigpts"), cf6_revised_label_pt, lineheight = .872)) +
+      grid::unit(-25.3, "bigpts"), cf6_revised_title_pt, lineheight = .872)) +
     ggrepel::geom_text_repel(data = labels, ggplot2::aes(label = gene, colour = larger_diet_effect),
       size = cf6_revised_label_pt / ggplot2::.pt, family = cf6_revised_font, fontface = "italic", seed = 1606, point.size = .53,
       point.padding = grid::unit(.35, "mm"), box.padding = grid::unit(.6, "mm"), segment.size = .22, min.segment.length = 0,
@@ -101,6 +104,7 @@ cf6_revised_plot_genes <- function(data) {
     ggplot2::labs(x = "\u00a0<br>\u00a0",  # two empty lines: the title is drawn above
       y = "Gene significance (\u2212log10 q)") +
     cf6_revised_theme() + ggplot2::theme(axis.title.x = ggtext::element_markdown(lineheight = 1.05),
+      axis.title.y = ggplot2::element_text(size = cf6_revised_title_pt),
       plot.margin = ggplot2::margin(1, 1.5, 1, 1, "mm"))
 }
 
