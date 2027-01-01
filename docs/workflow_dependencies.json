@@ -4088,7 +4088,7 @@
    "notes": [
     "Port of tier1_gh_relay.py, tier1b_gh_specificity.py and the 5 December 2026 selection and expression-matching diagnostics behind the letter.",
     "The 88.9% agreement and rho 0.856 select on the FCG effect above 1 SD, not on intact-liver |log2FC| > 1 (85.3%, rho 0.714): the FCG column is a difference of mean per-gene z-scores, not a log2 fold change.",
-    "Expression-matched GH-pulse OR is 1.74 as a geometric mean of decile ORs and 1.50 by Mantel-Haenszel.",
+    "Expression-matched GH-pulse OR is 1.50 by Mantel-Haenszel, the reported value since 1 January 2027, and 1.74 as a geometric mean of decile ORs (sensitivity).",
     "Panel-level enzyme enrichment (letter p = 0.109) is computed by Workflow 26 from this workflow's gene table; the Tier 2 GTEx and ST000915 analyses are not cited and not ported."
    ],
    "evidence": [

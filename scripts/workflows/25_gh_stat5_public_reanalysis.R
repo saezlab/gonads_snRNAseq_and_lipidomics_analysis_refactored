@@ -279,10 +279,10 @@ gh_analyse <- function(fcg, pub) {
   ge <- g[is.finite(g$wx_expression_fpkm) & g$wx_expression_fpkm > 0, ]
   ge$expr_decile <- gh_deciles(ge$wx_expression_fpkm)
   matched <- gh_geomean_or(ge$fcg_sig, ge$gh_any_fdr < GH_FDR, ge$expr_decile)
-  add("gh_pulse_or_expression_matched", "gh_pulse_enrichment", "geometric mean of expression-decile odds ratios",
+  add("gh_pulse_or_expression_matched", "gh_pulse_enrichment", "unweighted geometric mean of expression-decile odds ratios (sensitivity)",
     nrow(ge), matched[["odds_ratio"]], "odds_ratio")
   mh <- gh_mantel_haenszel(ge$fcg_sig, ge$gh_any_fdr < GH_FDR, ge$expr_decile)
-  add("gh_pulse_or_mantel_haenszel", "gh_pulse_enrichment", "Mantel-Haenszel over expression deciles (sensitivity)",
+  add("gh_pulse_or_mantel_haenszel", "gh_pulse_enrichment", "Mantel-Haenszel over expression deciles (the value reported)",
     nrow(ge), mh[["odds_ratio"]], "odds_ratio", mh[["p"]])
   gh_by_decile <- do.call(rbind, lapply(split(ge, ge$expr_decile), function(d) {
     f <- gh_2x2(d$fcg_sig, d$gh_any_fdr < GH_FDR)
@@ -391,7 +391,7 @@ GH_EXPECTED <- c(
   axis_agreement_intact_abs_log2fc_gt1 = 85.3,
   attenuation_fcg_significant = 32.3, attenuation_fcg_and_intact_abs_log2fc_gt1 = 58.7,
   attenuation_fcg_and_intact_fdr = 57.9, attenuation_swapped_roles = -20.8,
-  gh_pulse_or_unmatched = 2.56, gh_pulse_or_expression_matched = 1.74,
+  gh_pulse_or_unmatched = 2.56, gh_pulse_or_mantel_haenszel = 1.50, gh_pulse_or_expression_matched = 1.74,
   gh_gradient_Q4_observed = 19.4, gh_gradient_Q5_observed = 24.7,
   gh_gradient_Q4_expected = 11.5, gh_gradient_Q5_expected = 11.5,
   stat5ca_or_unmatched = 13.97, stat5ca_or_expression_matched = 15.68)
@@ -463,10 +463,10 @@ gh_panels <- function(res, stem) {
   d <- res$gh_by_decile
   pI <- ggplot2::ggplot(d, ggplot2::aes(factor(expression_decile), odds_ratio)) +
     ggplot2::geom_hline(yintercept = 1, linewidth = .25, colour = "grey60") +
-    ggplot2::geom_hline(yintercept = stat("gh_pulse_or_expression_matched"), linewidth = .3, linetype = 2, colour = "grey30") +
+    ggplot2::geom_hline(yintercept = stat("gh_pulse_or_mantel_haenszel"), linewidth = .3, linetype = 2, colour = "grey30") +
     ggplot2::geom_col(fill = "grey55", width = .7) + ggplot2::scale_y_log10() +
     ggplot2::labs(x = "Expression decile (intact liver)", y = "Odds ratio, GH-pulse responsive\n(gonadal sex-biased vs other genes)",
-      subtitle = sprintf("Expression-matched OR = %.2f (dashed)\nUnmatched OR = %.2f", stat("gh_pulse_or_expression_matched"),
+      subtitle = sprintf("Expression-matched OR = %.2f (dashed)\nUnmatched OR = %.2f", stat("gh_pulse_or_mantel_haenszel"),
         stat("gh_pulse_or_unmatched"))) + msp_theme()
   f <- res$feminisation
   fl <- rbind(data.frame(bias = f$fcg_bias, response = "Repressed by STAT5ca", n = f$n_repressed),

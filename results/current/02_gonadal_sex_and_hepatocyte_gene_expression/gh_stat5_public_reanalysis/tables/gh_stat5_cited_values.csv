@@ -9,6 +9,7 @@
 "attenuation_fcg_and_intact_fdr",57.9,57.948766383448,TRUE
 "attenuation_swapped_roles",-20.8,-20.779103655387,TRUE
 "gh_pulse_or_unmatched",2.56,2.5603255621465,TRUE
+"gh_pulse_or_mantel_haenszel",1.5,1.4999450206503,TRUE
 "gh_pulse_or_expression_matched",1.74,1.73720664585075,TRUE
 "gh_gradient_Q4_observed",19.4,19.3850267379679,TRUE
 "gh_gradient_Q5_observed",24.7,24.6995994659546,TRUE
