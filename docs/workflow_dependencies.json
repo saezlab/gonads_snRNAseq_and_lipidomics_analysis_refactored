@@ -10779,6 +10779,189 @@
    "notes": [
     "The gene-level binomial p values stay in TableS14_concordance_summary.csv as descriptive output. Figures S6F and S6H print the two-sided donor-level p."
    ]
+  },
+  {
+   "id": "58",
+   "name": "Plasma steroid LC-MS/MS workbooks, turned into tracked tables",
+   "entrypoints": [
+    "scripts/workflows/58_plasma_steroid_extraction.py"
+   ],
+   "plan": "docs/workflow_plans/58_plasma_steroid_extraction.md",
+   "purpose": "The only script that reads a steroid .xlsx. Parses the six EMBL Metabolomics Core workbooks (FCG runs 1 and 2, CF453, CF459, GDXHR/CSB177) into a long per-animal table, a GDXHR table carrying peak areas, internal-standard areas and inferred detection limits, and a workbook inventory recording each analyte's value basis and QC CVs.",
+   "status": "Executable; run 2 January 2027. 1,525 long rows over 155 animals; 264 GDXHR rows; 40 inventory rows. The 2023-05-21 duplicate pair is identical in 6,881 compared cells. Hydroxyprogesterone is detected in 0 of 155 animals in every workbook.",
+   "validation": "Stops on any unexpected text in a value cell, on a sheet without a Sample header, and if a concentration column ever appears in the uncalibrated GDXHR run. --check rebuilds in memory and exits non-zero if a tracked table would change. tests/test_plasma_steroids.R asserts the counts.",
+   "overwrite": "Rewrites its three tracked tables in data/metabolomics/plasma_steroids_lcms/ in place; --check writes nothing.",
+   "calls": [],
+   "evidence": [
+    "scripts/workflows/58_plasma_steroid_extraction.py"
+   ],
+   "inputs": [
+    {
+     "name": "Plasma steroid workbooks",
+     "paths": [
+      "data/metabolomics/plasma_steroids_lcms/raw/20230521_James_Steroids_Plasma_1.xlsx",
+      "data/metabolomics/plasma_steroids_lcms/raw/20230521_James_Steroids_Plasma_1_JC.xlsx",
+      "data/metabolomics/plasma_steroids_lcms/raw/20230525_James_Steroids_Plasma_2_JC.xlsx",
+      "data/metabolomics/plasma_steroids_lcms/raw/20231124_James_Steroids_Plasma_JC.xlsx",
+      "data/metabolomics/plasma_steroids_lcms/raw/20240716_EMBL_James_Steroids_Plasma.xlsx",
+      "data/metabolomics/plasma_steroids_lcms/raw/20250727_EMBL_James_Steroids_Plasma_JPC.xlsx"
+     ],
+     "registry_keys": [],
+     "producer": "curated",
+     "mode": "all",
+     "role": "The delivered LC-MS/MS workbooks, as received. The GDXHR run carries no external calibration, so its values are area ratios and never concentrations.",
+     "availability_note": "Public tracked/nonignored files with the required software environment."
+    },
+    {
+     "name": "GDXHR roster and recorded pump status",
+     "paths": [
+      "data/cohorts/gdx_hormone_replacement/gdx_hormone_roster_44mice_pump_status.csv"
+     ],
+     "registry_keys": [],
+     "producer": "curated",
+     "mode": "all",
+     "role": "Arm, sex and pump status for each CSB177 animal, joined to every GDXHR steroid row.",
+     "availability_note": "Public tracked/nonignored files with the required software environment."
+    }
+   ],
+   "outputs": [
+    {
+     "name": "Tracked plasma steroid tables",
+     "paths": [
+      "data/metabolomics/plasma_steroids_lcms/steroids_per_mouse_long.csv",
+      "data/metabolomics/plasma_steroids_lcms/gdxhr_steroids_area_ratio.csv",
+      "data/metabolomics/plasma_steroids_lcms/plasma_steroid_workbooks.csv"
+     ],
+     "mode": "all"
+    }
+   ],
+   "commands": [
+    {
+     "command": "python3 scripts/workflows/58_plasma_steroid_extraction.py",
+     "effect": "Rewrites the three tracked tables and prints the duplicate-pair comparison."
+    },
+    {
+     "command": "python3 scripts/workflows/58_plasma_steroid_extraction.py --check",
+     "effect": "Rebuilds in memory and fails if a tracked table is out of date."
+    }
+   ],
+   "notes": [
+    "No workbook reports a numeric limit of detection; only 'n.d. = not detected'. The GDXHR table's limit is the lowest detected peak area of the analyte, an upper bound on the true one.",
+    "CF459 left the paper on 22 December 2026. Its rows are extracted for the record and read by nothing."
+   ]
+  },
+  {
+   "id": "59",
+   "name": "GDXHR plasma steroids: the size of the hormonal perturbation against the size of the hepatic response",
+   "entrypoints": [
+    "scripts/workflows/59_gdxhr_steroid_response.R"
+   ],
+   "plan": "docs/workflow_plans/59_gdxhr_steroid_response.md",
+   "purpose": "Asks whether the small female response to gonadectomy reflects a weak liver or a weak perturbation, by measuring the perturbation. Also validates the hormone pumps, which every activational claim in the reviewer responses (points 1.7, 7, 8, 1.5, 1.14) has so far assumed from the surgery design alone.",
+   "status": "Executable; run 2 January 2027. Castration removes 30.1-fold of plasma testosterone (95% CI 8.1-112) and moves hepatocyte expression 0.706 of the sham span (0.587-0.821); ovariectomy removes 1.71-fold of estradiol (0.62-4.72) and moves it 0.093 (-0.006-0.177). At male sensitivity the female arm should have moved 0.111 (-0.103-0.370), so observed minus predicted is -0.018 (-0.296-0.213), p = 0.88. Every pump raised its own hormone and left the other unchanged.",
+   "validation": "gs_assert_exclusion() stops unless the pumpless set is exactly csb177_19, _26, _29, _31, _35 and _37 and both rules' arm sizes match gdx_hormone_group_sizes and gdx_vehicle_group_sizes. GS_EXPECTED stops if any cited value moves by more than 2%. tests/test_plasma_steroids.R additionally permutes every hormone value and checks that neither rule's membership moves.",
+   "overwrite": "Writes only into --output= (a fresh directory, staged and renamed); --panels additionally writes three candidate panels.",
+   "calls": [],
+   "evidence": [
+    "scripts/workflows/59_gdxhr_steroid_response.R",
+    "scripts/reports/cohort_panels_gdx.R"
+   ],
+   "inputs": [
+    {
+     "name": "GDXHR plasma steroids",
+     "paths": [
+      "data/metabolomics/plasma_steroids_lcms/gdxhr_steroids_area_ratio.csv"
+     ],
+     "registry_keys": [],
+     "producer": "58",
+     "mode": "all",
+     "role": "Area ratios, censoring flags and per-animal detection limits for the 44 CSB177 animals.",
+     "availability_note": "Public tracked/nonignored files with the required software environment."
+    },
+    {
+     "name": "GDXHR lipid matrix",
+     "paths": [
+      "data/metabolomics/gdx_hormone_csb177_merged.csv"
+     ],
+     "registry_keys": [],
+     "producer": "49",
+     "mode": "all",
+     "role": "The lipid axis of the response.",
+     "availability_note": "Public tracked/nonignored files with the required software environment."
+    },
+    {
+     "name": "GDXHR hepatocyte counts, both alignments",
+     "paths": [
+      "data/RNA/cell_type_counts/gdx_hormone_cell_types/counts.csv",
+      "data/RNA/cell_type_counts/gdx_hormone_cell_types/profiles.csv",
+      "data/RNA/cell_type_counts/gdx_cell_types/counts.csv",
+      "data/RNA/cell_type_counts/gdx_cell_types/profiles.csv"
+     ],
+     "registry_keys": [],
+     "producer": "00c",
+     "mode": "all",
+     "role": "The 38-mouse eight-group transport for rule A and the 22-mouse vehicle transport for rule B, as in gdx_vehicle_gene_fit().",
+     "availability_note": "Public tracked/nonignored files with the required software environment."
+    },
+    {
+     "name": "FCG sex-bias weights",
+     "paths": [
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv",
+      "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
+     ],
+     "registry_keys": [],
+     "producer": "02",
+     "mode": "all",
+     "role": "Testes-vs-Ovaries t-statistics, which weight the gene and lipid axes from OUTSIDE the GDXHR cohort so that the scaling test is not circular.",
+     "availability_note": "Public tracked/nonignored files with the required software environment."
+    }
+   ],
+   "outputs": [
+    {
+     "name": "GDXHR steroid response tables",
+     "paths": [
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/hormone_censored_estimates.csv",
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/response_vs_perturbation.csv",
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/per_sex_response_power.csv",
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/arm_level_hormone_regression.csv",
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/gdxhr_steroid_statistics.csv"
+     ],
+     "mode": "--output"
+    },
+    {
+     "name": "Candidate panels, not yet placed in a figure",
+     "paths": [
+      "results/figure_panels/_candidates/gdxhr_plasma_steroids_by_arm.pdf",
+      "results/figure_panels/_candidates/gdxhr_hormone_perturbation.pdf",
+      "results/figure_panels/_candidates/gdxhr_response_vs_perturbation.pdf"
+     ],
+     "mode": "--panels"
+    }
+   ],
+   "commands": [
+    {
+     "command": "Rscript scripts/workflows/59_gdxhr_steroid_response.R --validate-only",
+     "effect": "Recomputes everything and fails if a cited value has moved; writes nothing."
+    },
+    {
+     "command": "Rscript scripts/workflows/59_gdxhr_steroid_response.R --output=FRESH_DIR --panels",
+     "effect": "Writes the eleven tables and the three candidate panels."
+    },
+    {
+     "command": "Rscript scripts/workflows/59_gdxhr_steroid_response.R --output=FRESH_DIR --all-animals",
+     "effect": "Sensitivity: ignores the pump exclusion, reproducing the superseded 44-animal numbers."
+    },
+    {
+     "command": "Rscript scripts/workflows/59_gdxhr_steroid_response.R --output=FRESH_DIR --half-limit",
+     "effect": "Sensitivity: halves every inferred detection limit."
+    }
+   ],
+   "notes": [
+    "Rule A is the 38 pump-retaining mice, for the four replacement contrasts; rule B is all 22 vehicle mice, for sham-versus-gonadectomy and sham male versus sham female. The two are never compared, and every output row carries rule and n_mice.",
+    "The test is one-directional: it shows the female null is CONSISTENT with a weak perturbation and cannot exclude that murine ovarian estradiol contributes little. Intact males and females do not differ measurably in plasma estradiol in this assay (1.20x, 95% CI 0.47-3.07), so the ovariectomy contrast may be bounded by the instrument rather than by biology.",
+    "Gonadectomy at 6 weeks cannot speak to organisational effects laid down earlier. The GDX estradiol dose null must never be written as evidence that estradiol does not matter: its bound admits 50.9% of the ovaries-to-testes span.",
+    "See docs/corrections/2027-01-02_gdxhr_steroids_38_not_44.md: every steroid number previously computed on all 44 animals is superseded."
+   ]
   }
  ]
 }

@@ -1,0 +1,14 @@
+"id","value","expected","matches"
+"n_mice_rule_a",38,38,TRUE
+"n_mice_rule_b",22,22,TRUE
+"n_excluded_no_pump",6,6,TRUE
+"castration_testosterone_fold",30.0910133200173,30.3,TRUE
+"ovariectomy_estradiol_fold",1.71150627097348,1.71,TRUE
+"sham_sex_testosterone_fold",25.5430637919384,25.5,TRUE
+"sham_sex_estradiol_fold",1.20470662354077,1.21,TRUE
+"testosterone_pump_fold",13.5887828847554,13.6,TRUE
+"estradiol_pump_fold",12.9467954366034,13,TRUE
+"male_expression_response_span",0.705953867550515,0.706,TRUE
+"female_expression_response_span",0.0930024759120091,0.093,TRUE
+"male_sensitivity_span_per_log2",0.143741881850827,0.144,TRUE
+"predicted_female_expression_span",0.111438276915884,0.111,TRUE

@@ -99,6 +99,8 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [55](#workflow-55) | Executable; run 30 December 2026 from committed inputs and the Workflow 50 crosswalk. Direction agreement with FCG: lipids 74-90% in seven cohorts, genes 73-93% and transcription factors 89-100% in seven, zonation 71-92% and its sex dependence 70-77%. Enzyme enrichment is significant in both proteomes and in one of six transcriptomes on the shared universe. | [55_cross_cohort_conservation.R](../scripts/workflows/55_cross_cohort_conservation.R) | [55_cross_cohort_conservation.md](workflow_plans/55_cross_cohort_conservation.md) |
 | [56](#workflow-56) | Executable; run 30 December 2026. Observed at \|r\| >= 0.65: 1,176 gene-lipid pairs and 520 of 1,069 lipid species, reproducing the manuscript exactly. 10,000 permutations in 131 s: null mean 227.8 pairs (95% interval 102-511, p = 1.0e-3) and 166.8 lipids (88-278, p < 1e-4); empirical FDR 19.4% on pairs and 32.1% on lipid membership. | [56_gene_lipid_threshold_permutation_null.R](../scripts/workflows/56_gene_lipid_threshold_permutation_null.R) | [56_gene_lipid_threshold_permutation_null.md](workflow_plans/56_gene_lipid_threshold_permutation_null.md) |
 | [57](#workflow-57) | Executable; run 1 January 2027. Donors aged 50 or younger, all 715 relabellings: 59.1% agreement against 35.7-62.3% in relabelled donors (two-sided p = 0.28); pericentral 65.2%, p = 0.15. Not significant at the level of the donor. | [57_human_donor_permutation.R](../scripts/workflows/57_human_donor_permutation.R) | [57_human_donor_permutation.md](workflow_plans/57_human_donor_permutation.md) |
+| [58](#workflow-58) | Executable; run 2 January 2027. 1,525 long rows over 155 animals; 264 GDXHR rows; 40 inventory rows. The 2023-05-21 duplicate pair is identical in 6,881 compared cells. Hydroxyprogesterone is detected in 0 of 155 animals in every workbook. | [58_plasma_steroid_extraction.py](../scripts/workflows/58_plasma_steroid_extraction.py) | [58_plasma_steroid_extraction.md](workflow_plans/58_plasma_steroid_extraction.md) |
+| [59](#workflow-59) | Executable; run 2 January 2027. Castration removes 30.1-fold of plasma testosterone (95% CI 8.1-112) and moves hepatocyte expression 0.706 of the sham span (0.587-0.821); ovariectomy removes 1.71-fold of estradiol (0.62-4.72) and moves it 0.093 (-0.006-0.177). At male sensitivity the female arm should have moved 0.111 (-0.103-0.370), so observed minus predicted is -0.018 (-0.296-0.213), p = 0.88. Every pump raised its own hormone and left the other unchanged. | [59_gdxhr_steroid_response.R](../scripts/workflows/59_gdxhr_steroid_response.R) | [59_gdxhr_steroid_response.md](workflow_plans/59_gdxhr_steroid_response.md) |
 
 ## Workflow 00
 
@@ -4692,3 +4694,114 @@ Rscript scripts/workflows/57_human_donor_permutation.R --summarise --draws=DRAWS
 - The gene-level binomial p values stay in TableS14_concordance_summary.csv as descriptive output. Figures S6F and S6H print the two-sided donor-level p.
 
 **Code checked:** [scripts/workflows/57_human_donor_permutation.R](../scripts/workflows/57_human_donor_permutation.R), [scripts/reports/cohort_panels_human.R](../scripts/reports/cohort_panels_human.R).
+
+
+## Workflow 58
+
+**Plasma steroid LC-MS/MS workbooks, turned into tracked tables — Executable; run 2 January 2027. 1,525 long rows over 155 animals; 264 GDXHR rows; 40 inventory rows. The 2023-05-21 duplicate pair is identical in 6,881 compared cells. Hydroxyprogesterone is detected in 0 of 155 animals in every workbook.**
+
+The only script that reads a steroid .xlsx. Parses the six EMBL Metabolomics Core workbooks (FCG runs 1 and 2, CF453, CF459, GDXHR/CSB177) into a long per-animal table, a GDXHR table carrying peak areas, internal-standard areas and inferred detection limits, and a workbook inventory recording each analyte's value basis and QC CVs.
+
+**Entry:** `scripts/workflows/58_plasma_steroid_extraction.py`
+
+**Manuscript sections** — [Gonadal hormones shape sex differences in hepatocyte gene expression](../results/current_panels.md#section-02)
+
+**Supporting role** — Parses the six plasma steroid LC-MS/MS workbooks into the repository's tracked steroid tables. It draws no panel; it is the raw-data half of the requirement that every analysis in the paper be reproducible from the repository, and everything Workflow 59 reports comes from it. See [section 02](../results/current_panels.md#section-02).
+
+**Validation:** Stops on any unexpected text in a value cell, on a sheet without a Sample header, and if a concentration column ever appears in the uncalibrated GDXHR run. --check rebuilds in memory and exits non-zero if a tracked table would change. tests/test_plasma_steroids.R asserts the counts.
+
+**Writes / overwrite behavior:** Rewrites its three tracked tables in data/metabolomics/plasma_steroids_lcms/ in place; --check writes nothing.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Plasma steroid workbooks<br>The delivered LC-MS/MS workbooks, as received. The GDXHR run carries no external calibration, so its values are area ratios and never concentrations. | `data/metabolomics/plasma_steroids_lcms/raw/20230521_James_Steroids_Plasma_1.xlsx`<br>`data/metabolomics/plasma_steroids_lcms/raw/20230521_James_Steroids_Plasma_1_JC.xlsx`<br>`data/metabolomics/plasma_steroids_lcms/raw/20230525_James_Steroids_Plasma_2_JC.xlsx`<br>`data/metabolomics/plasma_steroids_lcms/raw/20231124_James_Steroids_Plasma_JC.xlsx`<br>`data/metabolomics/plasma_steroids_lcms/raw/20240716_EMBL_James_Steroids_Plasma.xlsx`<br>`data/metabolomics/plasma_steroids_lcms/raw/20250727_EMBL_James_Steroids_Plasma_JPC.xlsx` | curated<br>all | Local-only; restore or regenerate<br>Public tracked/nonignored files with the required software environment. |
+| GDXHR roster and recorded pump status<br>Arm, sex and pump status for each CSB177 animal, joined to every GDXHR steroid row. | `data/cohorts/gdx_hormone_replacement/gdx_hormone_roster_44mice_pump_status.csv` | curated<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| Tracked plasma steroid tables | `data/metabolomics/plasma_steroids_lcms/steroids_per_mouse_long.csv`<br>`data/metabolomics/plasma_steroids_lcms/gdxhr_steroids_area_ratio.csv`<br>`data/metabolomics/plasma_steroids_lcms/plasma_steroid_workbooks.csv` | all |
+
+**Command examples** (not executed by this documentation audit):
+
+Rewrites the three tracked tables and prints the duplicate-pair comparison.
+
+```sh
+python3 scripts/workflows/58_plasma_steroid_extraction.py
+```
+
+Rebuilds in memory and fails if a tracked table is out of date.
+
+```sh
+python3 scripts/workflows/58_plasma_steroid_extraction.py --check
+```
+
+**Important distinctions:**
+
+- No workbook reports a numeric limit of detection; only 'n.d. = not detected'. The GDXHR table's limit is the lowest detected peak area of the analyte, an upper bound on the true one.
+- CF459 left the paper on 22 December 2026. Its rows are extracted for the record and read by nothing.
+
+**Code checked:** [scripts/workflows/58_plasma_steroid_extraction.py](../scripts/workflows/58_plasma_steroid_extraction.py).
+
+
+## Workflow 59
+
+**GDXHR plasma steroids: the size of the hormonal perturbation against the size of the hepatic response — Executable; run 2 January 2027. Castration removes 30.1-fold of plasma testosterone (95% CI 8.1-112) and moves hepatocyte expression 0.706 of the sham span (0.587-0.821); ovariectomy removes 1.71-fold of estradiol (0.62-4.72) and moves it 0.093 (-0.006-0.177). At male sensitivity the female arm should have moved 0.111 (-0.103-0.370), so observed minus predicted is -0.018 (-0.296-0.213), p = 0.88. Every pump raised its own hormone and left the other unchanged.**
+
+Asks whether the small female response to gonadectomy reflects a weak liver or a weak perturbation, by measuring the perturbation. Also validates the hormone pumps, which every activational claim in the reviewer responses (points 1.7, 7, 8, 1.5, 1.14) has so far assumed from the surgery design alone.
+
+**Entry:** `scripts/workflows/59_gdxhr_steroid_response.R`
+
+**Manuscript sections** — [Gonadal hormones shape sex differences in hepatocyte gene expression](../results/current_panels.md#section-02)
+
+**Supporting role** — Measures the hormonal perturbation that gonadectomy and each hormone pump actually delivered, and asks whether the small female hepatic response is small given that perturbation. It supports the Results statement that the female gonadectomy effect is weak, the Methods paragraph on the steroid assay and its censoring, and the reviewer responses on activational versus organisational hormone action (points 1.7, 7, 8, 1.5 and 1.14), which until now argued activational from the surgery design without showing that the intended exposure was achieved. Its three panels are in results/figure_panels/_candidates and are in no figure yet. See [section 02](../results/current_panels.md#section-02).
+
+**Validation:** gs_assert_exclusion() stops unless the pumpless set is exactly csb177_19, _26, _29, _31, _35 and _37 and both rules' arm sizes match gdx_hormone_group_sizes and gdx_vehicle_group_sizes. GS_EXPECTED stops if any cited value moves by more than 2%. tests/test_plasma_steroids.R additionally permutes every hormone value and checks that neither rule's membership moves.
+
+**Writes / overwrite behavior:** Writes only into --output= (a fresh directory, staged and renamed); --panels additionally writes three candidate panels.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| GDXHR plasma steroids<br>Area ratios, censoring flags and per-animal detection limits for the 44 CSB177 animals. | `data/metabolomics/plasma_steroids_lcms/gdxhr_steroids_area_ratio.csv` | 58<br>all | Local-only; restore or regenerate<br>Public tracked/nonignored files with the required software environment. |
+| GDXHR lipid matrix<br>The lipid axis of the response. | `data/metabolomics/gdx_hormone_csb177_merged.csv` | 49<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| GDXHR hepatocyte counts, both alignments<br>The 38-mouse eight-group transport for rule A and the 22-mouse vehicle transport for rule B, as in gdx_vehicle_gene_fit(). | `data/RNA/cell_type_counts/gdx_hormone_cell_types/counts.csv`<br>`data/RNA/cell_type_counts/gdx_hormone_cell_types/profiles.csv`<br>`data/RNA/cell_type_counts/gdx_cell_types/counts.csv`<br>`data/RNA/cell_type_counts/gdx_cell_types/profiles.csv` | 00c<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| FCG sex-bias weights<br>Testes-vs-Ovaries t-statistics, which weight the gene and lipid axes from OUTSIDE the GDXHR cohort so that the scaling test is not circular. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv` | 02<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| GDXHR steroid response tables | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/hormone_censored_estimates.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/response_vs_perturbation.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/per_sex_response_power.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/arm_level_hormone_regression.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/gdxhr_steroid_statistics.csv` | --output |
+| Candidate panels, not yet placed in a figure | `results/figure_panels/_candidates/gdxhr_plasma_steroids_by_arm.pdf`<br>`results/figure_panels/_candidates/gdxhr_hormone_perturbation.pdf`<br>`results/figure_panels/_candidates/gdxhr_response_vs_perturbation.pdf` | --panels |
+
+**Command examples** (not executed by this documentation audit):
+
+Recomputes everything and fails if a cited value has moved; writes nothing.
+
+```sh
+Rscript scripts/workflows/59_gdxhr_steroid_response.R --validate-only
+```
+
+Writes the eleven tables and the three candidate panels.
+
+```sh
+Rscript scripts/workflows/59_gdxhr_steroid_response.R --output=FRESH_DIR --panels
+```
+
+Sensitivity: ignores the pump exclusion, reproducing the superseded 44-animal numbers.
+
+```sh
+Rscript scripts/workflows/59_gdxhr_steroid_response.R --output=FRESH_DIR --all-animals
+```
+
+Sensitivity: halves every inferred detection limit.
+
+```sh
+Rscript scripts/workflows/59_gdxhr_steroid_response.R --output=FRESH_DIR --half-limit
+```
+
+**Important distinctions:**
+
+- Rule A is the 38 pump-retaining mice, for the four replacement contrasts; rule B is all 22 vehicle mice, for sham-versus-gonadectomy and sham male versus sham female. The two are never compared, and every output row carries rule and n_mice.
+- The test is one-directional: it shows the female null is CONSISTENT with a weak perturbation and cannot exclude that murine ovarian estradiol contributes little. Intact males and females do not differ measurably in plasma estradiol in this assay (1.20x, 95% CI 0.47-3.07), so the ovariectomy contrast may be bounded by the instrument rather than by biology.
+- Gonadectomy at 6 weeks cannot speak to organisational effects laid down earlier. The GDX estradiol dose null must never be written as evidence that estradiol does not matter: its bound admits 50.9% of the ovaries-to-testes span.
+- See docs/corrections/2027-01-02_gdxhr_steroids_38_not_44.md: every steroid number previously computed on all 44 animals is superseded.
+
+**Code checked:** [scripts/workflows/59_gdxhr_steroid_response.R](../scripts/workflows/59_gdxhr_steroid_response.R), [scripts/reports/cohort_panels_gdx.R](../scripts/reports/cohort_panels_gdx.R).

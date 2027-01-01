@@ -5793,6 +5793,24 @@
         "03"
       ],
       "role": "The design schematic of the enzyme knockdowns, old Figure 3D, kept in results/figure_panels/orphaned_panels/."
+    },
+    {
+      "workflows": [
+        "58"
+      ],
+      "sections": [
+        "02"
+      ],
+      "role": "Parses the six plasma steroid LC-MS/MS workbooks into the repository's tracked steroid tables. It draws no panel; it is the raw-data half of the requirement that every analysis in the paper be reproducible from the repository, and everything Workflow 59 reports comes from it."
+    },
+    {
+      "workflows": [
+        "59"
+      ],
+      "sections": [
+        "02"
+      ],
+      "role": "Measures the hormonal perturbation that gonadectomy and each hormone pump actually delivered, and asks whether the small female hepatic response is small given that perturbation. It supports the Results statement that the female gonadectomy effect is weak, the Methods paragraph on the steroid assay and its censoring, and the reviewer responses on activational versus organisational hormone action (points 1.7, 7, 8, 1.5 and 1.14), which until now argued activational from the surgery design without showing that the intended exposure was achieved. Its three panels are in results/figure_panels/_candidates and are in no figure yet."
     }
   ],
   "code_snapshot": {
@@ -5804,8 +5822,8 @@
       "00e": "a4da9b21176cf955dc7b556190110bb75d63d715458a6e5ef5689154935cbf58",
       "00f": "f40e5faa3fc9abd409941d609c204f2ec3e4906b24bcf8a7cf2674a75885a9f9",
       "00g": "4e9e06ede4a14ad5bcedf3bcfa8f14589fdbd366ba8535e683f6498a49922f3f",
-      "00h": "d4178bc252b36d1c4ec4cf153a3b8bd3709406391ef8dd6fcf5cba4c68596214",
-      "01": "753edd01229f9a172472cb80bf0c4ba72186160a206715d70f99b5746d719930",
+      "00h": "ee2b121dd98cd96c4a47c9fc5691f13b4049f4eccfb46c5d0043e103144d7e71",
+      "01": "4da60394548805a96b7c49bfb17550a135670a77b9b7ced03dc1e82874580680",
       "02": "2e13bb0e80a5963ab9b79d894f0980f91c9f5425a6741f589bf4e4d06c3ad276",
       "03": "0aed8b3347623af86f7065f1a9a77fe6c74927cc05d530ee38ff47211abfc757",
       "04": "5e0c7a0dd572e08929bac628eab68f4348cf85ad050628b7376fc6937fe108d6",
@@ -5864,6 +5882,8 @@
       "55": "8c01448c3291dba82f1a176a8c2862a8f101ef76baae961f87493e1984545c5c",
       "56": "b09d0fa38b3f0edfdfd9fd0670a52504c1fc0d8e6e20957827e083d42a889366",
       "57": "acc1e3e44d333a199abd36c4c602852f73a0697e155e33e4845f5b472b79f701",
+      "58": "19edda7a82e46648b8d6c05086ec0ed0ce81e5b027cccef30e21236d61423b45",
+      "59": "d96f32fbef40472e02efca0230d6c3b7542233d6f3758effd7413d4e39596cf9",
       "6A_layouts": "5b8968c5efd017e990f3bf0a70cae4ba67f97f86feac2ba28a30a4fbac4fb699",
       "6BE_manuscript": "8b7e81ac33d95dd6130d8c4ea9feed464400612e2f5533f7da2c631906151971",
       "6BE_revised": "7218cc063e43139bcfa860f614583e8c8fea4c7f5b0d38510dadff73c59040c4",
@@ -5908,7 +5928,7 @@
       "scripts/runners": "dbc242ac2370edc17198f919dec763467c0fbeb1d54ee11e1a43780af0a8d9c5",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "09a544e0ef764e2e22c283611b72a301a59d0cbf984eb827f8fa9adc9726ec67"
+      "tests": "bc2fcb17d7eff8c473162f6a600ea52434d59617992b8d5d4b885c3443d79f93"
     }
   }
 }
