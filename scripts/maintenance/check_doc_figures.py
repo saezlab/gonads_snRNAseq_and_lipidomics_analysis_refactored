@@ -118,7 +118,7 @@ ROOT = refresh.ROOT
 MAIN_PDFS = ROOT / "results" / "figure_panels" / "full_main_figures"
 SUPP_PDFS = ROOT / "results" / "figure_panels" / "full_supp_figures"
 
-# Every figure the manuscript carries: seven main, nineteen supplementary.
+# Every figure the manuscript carries: six main, twenty supplementary.
 ALL_FIGURES = [str(n) for n in refresh.FIGURES] + [f"S{n}" for n in refresh.SUPP_FIGURES]
 
 # Rendering. 200 dpi on a 612 pt page is 1700 px, which is what the export

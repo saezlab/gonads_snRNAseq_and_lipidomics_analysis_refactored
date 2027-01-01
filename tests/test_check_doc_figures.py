@@ -97,11 +97,11 @@ class Identification(unittest.TestCase):
         self.assertEqual(unidentified, [])
 
     def test_a_half_accepted_renumbering_reads_as_the_new_number(self):
-        # The whole reason this tool does not reuse refresh_doc_figures'
-        # legend reader: inline, this paragraph is "Figure 4Figure 3: ..." and
-        # no figure pattern matches it.
+        # Inline, this paragraph is "Figure 4Figure 3: ...". Both tools read it
+        # with the suggestions accepted (refresh_doc_figures since 1 January
+        # 2027); only this one also reports the renumbering.
         doc = document([("kix.a", RENUMBERED)])
-        self.assertIsNone(refresh.legend_figure(refresh.body(doc)[2]))
+        self.assertEqual(refresh.legend_figure(refresh.body(doc)[2]), "4")
         located, unidentified, notes = monitor.locate(doc)
         self.assertEqual(list(located), ["4"])
         self.assertEqual(located["4"]["objectId"], "kix.a")

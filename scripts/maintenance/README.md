@@ -13,7 +13,7 @@ Run from the repository root. None of these tools stages, commits or pushes.
 | `export_pseudobulk_csv.R` | Export or verify the five declared local pseudobulks as CSV parts under 50 MB; source RDS stays local |
 | `build_pseudobulk_input_index.py` | Rebuild the public CSV/JSON input hash index; never includes RDS objects |
 | `build_proteomics_inputs.py` | Build the two protein tables under `data/proteomics/` from the facility reports of P3225 and P4562, which are not in the repository |
-| `refresh_doc_figures.py check / plan / verify` | Push the seven main-figure and nineteen supplementary PNGs from Dropbox into the manuscript Google Doc (`--figure 2`, `S14`, `all`, `allsupp`, `everything`); refuses an aspect-ratio mismatch. See `REFRESH_DOC_FIGURES.md` |
+| `refresh_doc_figures.py check / plan / verify` | Push the six main-figure and twenty supplementary PNGs from Dropbox into the manuscript Google Doc (`--figure 2`, `S14`, `all`, `allsupp`, `everything`); refuses an aspect-ratio mismatch. See `REFRESH_DOC_FIGURES.md` |
 | `check_doc_figures.py check --doc DOC.json` | Compare the pictures the manuscript Google Doc shows with the figures the repository assembles, reading the Doc's own images and the committed PDFs and nothing else; no Dropbox, no push record. Writes nothing; non-zero exit if anything is stale, missing or unidentified. `calibrate` re-measures its thresholds. See `CHECK_DOC_FIGURES.md` |
 | `publish_supp_figure_pngs.py render / check / publish --yes` | Render `full_supp_figures/FigureS<N>.pdf` to the PNGs the Doc uses and report which are stale in Dropbox; uploads only with `--yes` |
 | `repository_paths.py` | Shared Python resolver for original paths in immutable provenance |

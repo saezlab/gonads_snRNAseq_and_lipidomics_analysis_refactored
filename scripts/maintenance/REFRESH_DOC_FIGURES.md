@@ -1,14 +1,14 @@
 # Refreshing the figures in the manuscript Google Doc
 
 `refresh_doc_figures.py` pushes the figure PNGs from Dropbox into the
-manuscript Google Doc, so nobody has to paste them by hand — seven main
-figures and nineteen supplementary ones.
+manuscript Google Doc, so nobody has to paste them by hand — six main
+figures and twenty supplementary ones.
 
 It exists to serve one request: a revised figure PNG has been dropped into that
 folder, push it to the Doc.
 
 `publish_supp_figure_pngs.py` is the other half, and only the supplementary
-figures have one: it makes those nineteen PNGs from the repository's own
+figures have one: it makes those twenty PNGs from the repository's own
 assembled PDFs, so nobody exports them by hand either. See
 [The supplementary chain](#the-supplementary-chain) below.
 
@@ -43,9 +43,9 @@ rather than kept in step with the repository.
 
 So `Figures/` now holds two subfolders and nothing else:
 
-- **`script_png/`** — all 26 PNGs the Doc shows: `FCGL_Fig1.png` … `FCGL_Fig7.png`
+- **`script_png/`** — all 26 PNGs the Doc shows: `FCGL_Fig1.png` … `FCGL_Fig6.png`
   from `full_main_figures/`, kept current by the Stop hook via
-  `push_main_figures_dropbox.sh`, and `FigureS1.png` … `FigureS19.png` from
+  `push_main_figures_dropbox.sh`, and `FigureS1.png` … `FigureS20.png` from
   `full_supp_figures/`, written by `publish_supp_figure_pngs.py`. The two sets
   of names cannot collide, and both come out of the repository by script, which
   is what the folder's name says.
@@ -88,8 +88,8 @@ python3 scripts/maintenance/refresh_doc_figures.py verify \
 | --- | --- |
 | `3` | main Figure 3 |
 | `S14` | supplementary Figure S14 |
-| `all` | the seven main figures — **unchanged**, so every command already in use still means what it did |
-| `allsupp` | S1–S19 |
+| `all` | the six main figures — **unchanged**, so every command already in use still means what it did |
+| `allsupp` | S1–S20 |
 | `everything` | all twenty-five |
 | `S4-S9`, `3,S14,S17` | a range or a list |
 
@@ -99,7 +99,7 @@ current bytes is skipped.
 `check` without `--doc` answers from the record alone and says so plainly
 rather than pretending to have looked.
 
-One `plan --figure allsupp` is one `update_doc` call with up to nineteen
+One `plan --figure allsupp` is one `update_doc` call with up to twenty
 requests in it. That is safe even when some of them are `--resize`, because an
 inline image is exactly one character: the delete and the insert cancel out, so
 every later figure's index is still true when its turn comes. `plan` asserts
@@ -326,7 +326,7 @@ matching the supplementary legend whole is what keeps `plotted as in Figure
 S1F-H.` in the prose from being mistaken for one.
 
 **A renumbering must not pass silently.** The supplement has been renumbered
-three times. `check` reports any `Figure SN` legend in the Doc outside S1–S19,
+three times. `check` reports any `Figure SN` legend in the Doc outside S1–S20,
 and `publish_supp_figure_pngs.py` reads the figures it works on from the folder
 rather than carrying its own count, so a nineteenth figure shows up as work
 to do instead of being skipped. If the supplement does grow, `SUPP_FIGURES` in
@@ -382,7 +382,7 @@ reports anything else that moved.
 ## Records
 
 `docs/doc_main_figure_images.json` keeps the main figures, one key per
-line, as it always has. The nineteen supplementary ones are in
+line, as it always has. The twenty supplementary ones are in
 `docs/doc_supp_figure_images.json` instead, and written **one line per
 figure**: in the main record's spread-out form they would be hundreds of lines
 nobody would read. Both are ordinary JSON and both are the live record — the
@@ -413,7 +413,7 @@ it only takes effect where the frame's proportions are already outside
 `geometry_ok` and swaps them with `replaceImage`, which keeps the existing
 frame. `--force` does not change that either — it only stops `plan` skipping a
 figure that already looks current. So `plan --figure all --resize --force`
-re-plans all seven main figures and leaves every frame exactly as it is. Even
+re-plans all six main figures and leaves every frame exactly as it is. Even
 where `--resize` does fire, it keeps the frame's width and corrects the height
 alone; it never resets a frame to the PNG's proportions from scratch. Making
 those five exact would mean deleting and re-inserting each image by hand.

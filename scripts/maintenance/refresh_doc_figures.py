@@ -2,9 +2,9 @@
 """Refresh the figure images in the manuscript Google Doc from the Dropbox PNGs.
 
 All 26 PNGs sit together in ``.../resubmission/Figures/script_png``:
-``FCGL_Fig1.png`` ... ``FCGL_Fig7.png``, rendered by the Stop hook from
+``FCGL_Fig1.png`` ... ``FCGL_Fig6.png``, rendered by the Stop hook from
 ``results/figure_panels/full_main_figures/Figure<N>.pdf``, and
-``FigureS1.png`` ... ``FigureS19.png``, rendered by
+``FigureS1.png`` ... ``FigureS20.png``, rendered by
 ``publish_supp_figure_pngs.py`` from ``full_supp_figures/FigureS<N>.pdf``.
 They were in two folders until 25 December 2026, when the supplementary PNGs
 were folded in with the main ones: both sets come out of the repository by
@@ -12,8 +12,8 @@ script, so one folder says so. This tool pushes those PNGs into the manuscript
 Google Doc so that none of the 26 has to be pasted by hand.
 
 Figures are named the way the Doc names them: ``--figure 3`` for a main figure,
-``--figure S14`` for a supplementary one. ``all`` still means the seven main
-figures and nothing else; ``allsupp`` means S1-S19 and ``everything`` means
+``--figure S14`` for a supplementary one. ``all`` still means the six main
+figures and nothing else; ``allsupp`` means S1-S20 and ``everything`` means
 both. A list or a range works anywhere one figure does: ``--figure S4-S9``,
 ``--figure 3,S14,S17``.
 
@@ -98,12 +98,12 @@ DROPBOX_DIR = (
     "fcgl_firstsubmission/resubmission/Figures"
 )
 PNG_NAME = "FCGL_Fig{n}.png"
-FIGURES = (1, 2, 3, 4, 5, 6, 7)
+FIGURES = (1, 2, 3, 4, 5, 6)
 
 # The supplementary PNGs sit in script_png with the six main ones, rendered
 # from the repository by publish_supp_figure_pngs.py. They had their own
 # supp_png/ folder until 25 December 2026, when they were folded into
-# script_png; the 19 names cannot collide with the seven FCGL_Fig<N>.png. The
+# script_png; the 20 names cannot collide with the six FCGL_Fig<N>.png. The
 # panels/ subfolder was deleted earlier that day, when whole main figures began
 # to be assembled from the repository and the per-panel copies the .ai files
 # linked stopped being part of any chain.
@@ -127,7 +127,7 @@ SUPP_DROPBOX_DIR = f"{DROPBOX_DIR}/script_png"
 MAIN_SOURCES = ("script_png", "graveyard/illustrator_png", "")
 _MAIN_SOURCE = "script_png"
 SUPP_PNG_NAME = "FigureS{n}.png"
-SUPP_FIGURES = tuple(range(1, 20))
+SUPP_FIGURES = tuple(range(1, 21))
 
 ROOT = Path(__file__).resolve().parents[2]
 RECORD = ROOT / "docs" / "doc_main_figure_images.json"
@@ -342,12 +342,18 @@ def all_images(doc: dict) -> list[dict]:
 
 
 def paragraph_text(element: dict) -> str:
+    """The paragraph as it reads with every suggestion accepted.
+
+    A renumbering is a tracked suggestion, so the raw runs of a legend hold the
+    old and the new number side by side ("Figure 43:"). Runs marked for
+    deletion are therefore left out, and the figure is found by its new number.
+    """
     if "paragraph" not in element:
         return ""
     return "".join(
         piece["textRun"]["content"]
         for piece in element["paragraph"].get("elements", [])
-        if "textRun" in piece
+        if "textRun" in piece and not piece["textRun"].get("suggestedDeletionIds")
     )
 
 
@@ -584,7 +590,7 @@ def assess(fig: str, image: dict | None, png: Path, record: dict) -> dict:
 ALL_MAIN = [str(n) for n in FIGURES]
 ALL_SUPP = [f"S{n}" for n in SUPP_FIGURES]
 FIGURE_WORDS = {
-    None: ALL_MAIN,          # the old default: the seven main figures
+    None: ALL_MAIN,          # the old default: the six main figures
     "all": ALL_MAIN,         # unchanged, deliberately -- scripts and habits rely on it
     "allmain": ALL_MAIN,
     "allsupp": ALL_SUPP,
@@ -611,7 +617,7 @@ def one_figure(token: str) -> str:
 def chosen(args) -> list[str]:
     """Figure ids to act on, in document order, from --figure.
 
-    ``all`` still means exactly the seven main figures: changing that would
+    ``all`` still means exactly the six main figures: changing that would
     silently widen every command anybody has already typed. The supplement has
     its own word.
     """
@@ -672,7 +678,7 @@ def cmd_check(args) -> int:
     cache = Path(args.cache)
     prefetch(figures, cache)
     # Pad the id to the widest in this run, so "S1" and "S19" line up. With the
-    # seven main figures the width is 1 and the layout is the one it always was.
+    # six main figures the width is 1 and the layout is the one it always was.
     pad = max(len(fig) for fig in figures)
     for fig in figures:
         record = records[is_supp(fig)]
@@ -948,7 +954,7 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     cache_default = str(Path.home() / ".cache" / "fcgl_main_png")
     figure_help = ("3, S14, a list (3,S14), a range (S4-S9), or one of "
-                   "all (the seven main figures), allsupp (S1-S19), everything")
+                   "all (the six main figures), allsupp (S1-S20), everything")
 
     p = sub.add_parser("check", help="report which Doc figures are stale; writes nothing")
     p.add_argument("--doc", help="read_doc JSON, SUGGESTIONS_INLINE")

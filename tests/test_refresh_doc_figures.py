@@ -76,13 +76,13 @@ SAMPLE = [
 
 
 class FigureNames(unittest.TestCase):
-    def test_all_still_means_the_seven_main_figures(self):
+    def test_all_still_means_the_six_main_figures(self):
         # Widening "all" would silently change every command already in use.
-        self.assertEqual(refresh.chosen(mock.Mock(figure="all")), ["1", "2", "3", "4", "5", "6", "7"])
-        self.assertEqual(refresh.chosen(mock.Mock(figure=None)), ["1", "2", "3", "4", "5", "6", "7"])
+        self.assertEqual(refresh.chosen(mock.Mock(figure="all")), ["1", "2", "3", "4", "5", "6"])
+        self.assertEqual(refresh.chosen(mock.Mock(figure=None)), ["1", "2", "3", "4", "5", "6"])
 
     def test_supplement_has_its_own_words(self):
-        self.assertEqual(len(refresh.chosen(mock.Mock(figure="allsupp"))), 19)
+        self.assertEqual(len(refresh.chosen(mock.Mock(figure="allsupp"))), 20)
         self.assertEqual(len(refresh.chosen(mock.Mock(figure="everything"))), 26)
 
     def test_lists_ranges_and_case(self):
@@ -228,7 +228,7 @@ class TheRecords(unittest.TestCase):
     def test_the_supplementary_record_is_one_readable_line_per_figure(self):
         record = {"document": refresh.DOC_ID, "dropbox": refresh.SUPP_DROPBOX_DIR,
                   "figures": {f"S{n}": {"objectId": f"kix.{n}", "png": f"FigureS{n}.png"}
-                              for n in range(1, 20)}}
+                              for n in range(1, 21)}}
         with tempfile.TemporaryDirectory(prefix="refresh_doc_records_") as folder:
             path = Path(folder) / "supp.json"
             with mock.patch.object(refresh, "SUPP_RECORD", path):
@@ -236,11 +236,11 @@ class TheRecords(unittest.TestCase):
                 written = path.read_text()
                 self.assertEqual(json.loads(written), record)
             lines = written.splitlines()
-            self.assertEqual(len(lines), 19 + 6)  # 19 figures, braces and two fields
+            self.assertEqual(len(lines), 20 + 6)  # 20 figures, braces and two fields
             # Figure order, not lexicographic: S9 comes before S10.
             keys = [line.strip().split('"')[1] for line in lines
                     if line.startswith('  "S')]
-            self.assertEqual(keys, [f"S{n}" for n in range(1, 20)])
+            self.assertEqual(keys, [f"S{n}" for n in range(1, 21)])
 
 
 class TheSupplementaryExport(unittest.TestCase):
