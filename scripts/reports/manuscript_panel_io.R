@@ -992,3 +992,4 @@ msp_pc_pp_plot <- function(values, sex, row, left, p, name = NULL, axis = FALSE,
 }
 
 source("scripts/reports/figure_1_helpers.R", local = TRUE)   # the pieces only Figure 1 uses
+source("scripts/reports/figure_4_helpers.R", local = TRUE)   # the pieces only Figure 4 uses

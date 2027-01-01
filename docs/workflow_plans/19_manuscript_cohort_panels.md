@@ -867,15 +867,20 @@ does:
 All three, the match count and the envelope the points were laid out for are asserted, so
 a change in the matching or in the source table fails the render rather than printing a
 new number. Both axes are log2 pericentral over periportal as the saved table holds them:
-neither is negated as Figure 4H negates its zonation axis, and neither is taken as male
+neither is negated as Figure 4E (the MALDI-MSI scatter, Figure 4H until 1 January 2027) negates its zonation axis, and neither is taken as male
 minus female as S15F draws its interaction, because the panel is read as an agreement
 plot between two measurements of one quantity. The caveats of S15F apply unchanged: the
 cohorts are wild-type, matching is by m/z alone and a match is a candidate, not an
 identification.
 
-The panel names three ions in each quadrant where the assays agree, those with the largest
-smaller of the two |log2 PC / PP|: PE 40:3, FA 20:3 and PI 40:4 pericentrally, FA 16:1,
-CL 74:8 and PE 38:7 periportally.
+Until 1 January 2027 the panel named three ions in each quadrant where the assays agree,
+those with the largest smaller of the two |log2 PC / PP|: PE 40:3, FA 20:3 and PI 40:4
+pericentrally, FA 16:1, CL 74:8 and PE 38:7 periportally. Figure 4I is drawn by
+scripts/reports/figure_4_panels.R now, and it names two lipids in each zone corner plus the
+two PIs of 4G, under the isotope rule of scripts/reports/figure_4_helpers.R: an ion that may
+carry more than a quarter of its signal as the M+2 peak of a lipid 2 Da lighter is not named.
+That rule removed PE 40:3 (53%), FA 20:3 (28%), PI 40:4 (22%) and CL 74:8 (117%) from the
+labels. The points themselves are unchanged and are neither corrected nor removed.
 
 ```sh
 Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels=5G \

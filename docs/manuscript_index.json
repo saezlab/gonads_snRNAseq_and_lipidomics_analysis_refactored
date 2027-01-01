@@ -2936,22 +2936,20 @@
       "sections": [
         "04"
       ],
-      "title": "Per-mouse hepatocyte nucleus composition from score-based zones",
+      "title": "Xenium sex bias against zonation bias, gene by gene",
       "state": "output",
-      "producer": "19",
       "workflows": [
-        "05",
-        "29"
+        "10"
       ],
       "assets": [
-        "data/RNA/zonation/current/james_scripts_20261104/preprocessing_02_fcg.R",
-        "docs/workflow_plans/19_manuscript_cohort_panels.md",
-        "data/cohorts/fcg/zonation_score_per_nucleus.csv.gz",
-        "data/cohorts/fcg/zonation_proportions_score_per_animal.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/rescore_summary.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/per_mouse_composition.csv"
+        "scripts/reports/figure_4_helpers.R",
+        "scripts/reports/figure_4_panels.R",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx",
+        "support/FCGL_Xenium_Panel.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx"
       ],
-      "note": "The scored-nucleus handoff covers 280,620 hepatocyte nuclei across 43 FCG mice. The per-zone Wilcoxon tests use each mouse's total hepatocyte nuclei as the denominator. Workflow 29 rescores all nuclei without sex-biased markers (reviewer response): with 19 sex-neutral markers the pericentral fraction is 0.43 versus 0.39 (p = 0.32), and 0.53 versus 0.52 of assigned nuclei (p = 0.91). Each bracket prints the two-sided Wilcoxon p; the Hodges-Lehmann shifts, their 95% intervals and the tests on assigned and unassigned nuclei are in the source tables."
+      "note": "Figure 4 was rebuilt on 1 January 2027 as three unframed sections - XENIUM, MALDI-MSI and SPATIAL SORTING - each a row of panels with equal white space between and around them and the right edge of all three rows flush. The page geometry is computed from the panels themselves by scripts/reports/figure_4_page.py, not measured from FCGL_Fig4.ai, which is archive. This is Figure 4A since 1 January 2027 (it was Figure 4D). Redrawn by scripts/reports/figure_4_panels.R from msp_xenium()'s own data, with the names chosen by rule rather than by hand: the example gene of each image panel beside it, then the strongest genes of that quadrant, two names to a quadrant, with Aox3 in addition; the examples are bold. Gls2, the periportal reference of 4C, is a cell type marker of the Xenium panel and not one of the 81 sex-biased genes plotted here, so it has no point. The axis limits are 15% beyond the outermost gene, to leave room for the names, which scripts/reports/figure_4_helpers.R places automatically clear of the points, the dashed lines and one another. The sex symbols stand at the ends of the y axis, as the 31 December 2026 brief asks. The retained Portal_vs_Central and All_Hepatocytes_Sex sheets are joined by gene. The colours use the display cutoff |logFC| > 0.5 on each axis. Workflow 10 rebuilds both sheets from BioImage Archive S-BIAD3448, and the saved-panel renderer draws 4D from that run with --input-root: 41 of the 81 gdg genes pass the cutoff on both axes.",
+      "producer": "saved_manuscript_panels"
     },
     {
       "refs": [
@@ -2960,18 +2958,18 @@
       "sections": [
         "04"
       ],
-      "title": "Hepatocyte zonation bias versus gonadal sex bias in FCG",
+      "title": "Cyp2c38 and C9 in the Xenium sections, by sex",
       "state": "output",
-      "workflows": [
-        "05",
-        "17"
-      ],
+      "workflows": [],
+      "producer": "10",
       "assets": [
-        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/fcg_zonation/Figure4C_gene_counts.csv"
+        "scripts/reports/figure_4_image_panels.py",
+        "scripts/core/xenium/xenium_main_figure_panels.py",
+        "scripts/core/sex_symbol.py",
+        "data/Xenium/image_panels/README.md",
+        "data/Xenium/image_panels/panel_data/panel_log.csv"
       ],
-      "note": "The two contrast tables supply independent BH classifications for zonation and gonadal sex. The renderer verifies the four counts against the saved summary.",
-      "producer": "saved_manuscript_panels"
+      "note": "Figure 4 was rebuilt on 1 January 2027 as three unframed sections - XENIUM, MALDI-MSI and SPATIAL SORTING - each a row of panels with equal white space between and around them and the right edge of all three rows flush. The page geometry is computed from the panels themselves by scripts/reports/figure_4_page.py, not measured from FCGL_Fig4.ai, which is archive. The two Xenium tiles of Figures S13F (Cyp2c38) and S13E (C9), female over male, redrawn at Figure 4's size by scripts/reports/figure_4_image_panels.py from the same tile table and vessel outlines as the supplement, so the main figure and the supplement cannot drift apart. The central vein (CV) and portal tract (PT) outlines are the supplement's; scale bars 50 um. Every image of 4B, 4C, 4F and 4G carries the same 0.35 pt black border on its edge. The caption SEX AND ZONATION BIAS under the pair is drawn by scripts/reports/figure_4_page.py on a 0.4 pt rule as wide as the images."
     },
     {
       "refs": [
@@ -2980,48 +2978,12 @@
       "sections": [
         "04"
       ],
-      "title": "Every gene whose hepatocyte zonation inverts between the gonadal sexes, against all 20,123 genes tested",
-      "state": "output",
-      "producer": "05",
-      "workflows": [],
-      "assets": [
-        "scripts/reports/zonation_inversions.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv"
-      ],
-      "note": "Each point is one gene: its zonation t in gonadal females against the same statistic in gonadal males, both periportal minus pericentral, so negative is pericentral. The dashed lines are the criterion, |t| > 4 in both sexes with opposite signs. Of 20,123 genes four qualify: Aox3 (-11.52 / +14.72, interaction 18.52) and Spred1 (-5.30 / +6.53, 8.36) are pericentral in gonadal females and periportal in gonadal males; Gstt3 (+5.23 / -5.88, -7.85) and Eda (+4.63 / -4.13, -6.20) are the reverse. 2,017 genes pass the same threshold in both sexes with the same sign. The four are not among the 173 sex-polarised zonation genes. The criterion is stricter than the 5% FDR of Figure 4B because a gene zonated in one sex only can cross a looser threshold in the other by chance. Each marked point shows the zone in females on its left half and in males on its right half. Values beyond +/- 20 t are drawn on the border."
-    },
-    {
-      "refs": [
-        "Fig4D"
-      ],
-      "sections": [
-        "04"
-      ],
-      "title": "Hepatocyte zonation bias versus sex bias in Xenium",
-      "state": "output",
-      "workflows": [
-        "10"
-      ],
-      "assets": [
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx",
-        "support/FCGL_Xenium_Panel.csv",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/liver4g_Xenium_DGE_results_2024_08_06/DGE_hepatocytes_results.xlsx"
-      ],
-      "note": "The retained Portal_vs_Central and All_Hepatocytes_Sex sheets are joined by gene. The colours use the display cutoff |logFC| > 0.5 on each axis. Workflow 10 rebuilds both sheets from BioImage Archive S-BIAD3448, and the saved-panel renderer draws 4D from that run with --input-root: 41 of the 81 gdg genes pass the cutoff on both axes.",
-      "producer": "saved_manuscript_panels"
-    },
-    {
-      "refs": [
-        "Fig4E"
-      ],
-      "sections": [
-        "04"
-      ],
-      "title": "Xenium tissue images of Gls2 and Aox3 in a female and a male core",
+      "title": "Aox3 and Gls2 transcript density, one field per sex",
       "state": "output",
       "producer": "10",
       "workflows": [],
       "assets": [
+        "scripts/reports/figure_4_image_panels.py",
         "scripts/core/sex_symbol.py",
         "scripts/core/xenium/xenium_image_panels.py",
         "data/Xenium/image_panels/README.md",
@@ -3033,7 +2995,53 @@
         "scripts/core/xenium/aox3_panel_sources.py",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/aox3_zonation_by_core.csv"
       ],
-      "note": "Transcript density of Gls2 (periportal, without a sex bias) and Aox3 in one female and one male core, one 994 x 1131 um field a sex, in 10 um bins of the S-BIAD3448 run, white (<= 1 transcript per bin) to black (>= 22); 200 um scale bars. The bins were counted from the deposit's transcripts. aox3_zonation_by_core.csv holds the periportal minus pericentral difference of Aox3 in all ten cores."
+      "note": "Figure 4 was rebuilt on 1 January 2027 as three unframed sections - XENIUM, MALDI-MSI and SPATIAL SORTING - each a row of panels with equal white space between and around them and the right edge of all three rows flush. The page geometry is computed from the panels themselves by scripts/reports/figure_4_page.py, not measured from FCGL_Fig4.ai, which is archive. This is Figure 4C since 1 January 2027 (it was Figure 4E), and it now shows Gls2 beside Aox3. Redrawn by scripts/reports/figure_4_image_panels.py from the Xenium image panels' own density fields, rows and columns swapped so that the two genes stand side by side and the sexes run down the page, as in 4B. The inversion the panel shows is Aox3's: pericentral in all five female and periportal in all five male cores (aox3_zonation_by_core.csv). Gls2 is the periportal reference without a sex bias, not a second inverted gene. One field a sex (994 x 1131 um) and one grey scale (<= 1 to >= 22 transcripts per 10 um bin) for both genes; the key stands to the left of the images, as in 4F and 4G. Scale bars 200 um. Transcript density of Gls2 (periportal, without a sex bias) and Aox3 in one female and one male core, one 994 x 1131 um field a sex, in 10 um bins of the S-BIAD3448 run, white (<= 1 transcript per bin) to black (>= 22); 200 um scale bars. The bins were counted from the deposit's transcripts. aox3_zonation_by_core.csv holds the periportal minus pericentral difference of Aox3 in all ten cores."
+    },
+    {
+      "refs": [
+        "Fig4D"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Spatial lipidomics design: MALDI-MSI of the six tissue cores",
+      "state": "output",
+      "workflows": [
+        "24",
+        "04"
+      ],
+      "note": "Figure 4 was rebuilt on 1 January 2027 as three unframed sections - XENIUM, MALDI-MSI and SPATIAL SORTING - each a row of panels with equal white space between and around them and the right edge of all three rows flush. The page geometry is computed from the panels themselves by scripts/reports/figure_4_page.py, not measured from FCGL_Fig4.ai, which is archive. This is Figure 4D since 1 January 2027 (it was Figure 4F). Redrawn by scripts/reports/figure_4_panels.R at 81% of the previous version (121.5 x 35.2 pt) with the instrument icons and the slide of six cores, 7 pt type and 0.4 pt arrows on the page grid. It is centred on the plot of 4E and halfway between the top of the MALDI-MSI row and 4E, so the white above and below it is equal. Drawn by hand in Illustrator until 24 December 2026, when it was redrawn as a script, scripts/reports/spatial_lipidomics_design_schematic.R, which borrows the geometry of that artwork. The slide is Experiment 4: six tissue-microarray cores, one per mouse, three mice per sex, each measured for lipids by MALDI and then for Cyp2e1 and Cyp2f2 by RNA FISH on the same section. The six sections are drawn one per core from the roster and coloured by that core's sex. No n is printed: a \"6 cores, 3 mice per sex\" line was written under the slide on 25 December 2026 and removed the same day, the artwork having printed no n either, and the Figure 3G legend already carries it (\"MALDI-MS imaging was analyzed on one tissue-microarray core from each of three mice per sex (H-J)\"). fig4g_sections() still asserts six cores, one per mouse, three mice per sex, so a changed delivery fails even though the panel no longer says the number. The two read-outs are the two FISH zones the Experiment 4 zone means are summarised over, read from that table rather than typed. Nothing is scaled: every label is 7 pt, the paper's floor, so the 143 x 52 pt link keeps the artwork's own coordinates - its drawing window is still the artwork's 45.2, 490.9, and the page now goes at 36.1716, 286.9537 - and is placed at 100%. The two instrument pictures are drawn inside the panel since 25 December 2026, the earlier script version having been incomplete without them. They had been left to Illustrator on the assumption that they would keep showing through the transparent page, which is wrong: they go the moment the embedded group under the link is deleted, exactly as Figure 3I's spectrometers did the same night. They are drawings of particular machines that no script or data here can produce, so they are the artwork's own rasters rather than a redrawing or a re-render - lifted from the .ai's image objects with their soft masks, at native resolution, and placed at the positions its placement matrices give them (the MALDI source 16.129 x 28.617 pt at 79.260, 503.508; the imager 17.345 x 18.530 pt at 121.630, 508.557). The MALDI source is tracked at support/artwork/instruments/maldi_source.png; the imager is the slide scanner already tracked for Figure 3B's heading row, the same drawing to the byte in RGB, so it is used from there rather than copied into a second place. Both fall inside the existing page, so it stays 143 x 52 pt and the link updates in place without a re-placement. The slide is a raster in the artwork too, but it is a plain shape and stays drawn in vector. The page is still transparent, and the panel letter and the 12 pt MALDI-MS IMAGING banner, which heads the whole MALDI block, now D, E, I and J, rather than this panel, are all that is still manual. See Figure 3H for historical MALDI source code. Relettered on 28 December 2026, when Figure 4F (the Xenium C9 images) went to the supplement as Figure S13E: the Xenium pair slid right into the space it left, the MALDI workflow schematic and scatter rose into the left of the same band, and a new three-way panel took the bottom left. Only letters and placements changed; every panel is the page its own script already drew. This panel was Figure 4G. Relettered on 28 December 2026, when James asked that the Xenium scatter and the Cyp2c38 images become one panel D and the rest of Figure 4 follow in the order the page is read: \"leave panels where they are, combine f and g into d, d-->e, e-->f, h-->g, i-->h, j-->i\". No panel moved and none was redrawn for it. This panel was Figure 4G, then Figure 4D. MERGED WITH THE SORTING CARTOON, 28 December 2026. James: \"fig 5: can you pls fold key aspects of the fig6I cartoon into 5E ... and then drop 6I, of course\", and \"perhaps you can write SPATIAL LIPIDOMICS above it to cover both\". The panel is now one cartoon with two left-to-right chains, and the 12 pt heading on the connector page changed from MALDI-MS IMAGING to SPATIAL LIPIDOMICS to match. The top chain is the MALDI-MSI design that was here already - the slide with its six cores, the MALDI source, the slide scanner, and pericentral and periportal lipids as the read-out, with \"lipids\" and \"RNA\" naming the two measurements made on the same section. The bottom chain is what Figure 5I used to draw: primary hepatocytes, labelled \"1 degree hepatocytes\" and taken from Figure 3D's own three-cell cluster, into a tube where an E-cadherin antibody on magnetic beads holds the periportal cells against the magnet while the pericentral cells stay free, then the two fractions, each going to Lipidomics and to RNA-seq. The wild-type liver row that opened the old 5I is gone (answer 23), so the cartoon opens on the hepatocytes themselves, and RNA-seq is named beside Lipidomics (answer 22) because both read-outs are made from the sorted fractions. The beads are fluoro green, #39FF14 (answer 21), which is asserted to be at least 1.9 times the relative luminance of both zone greys - 2.0 is unreachable by any true green - while the magnet keeps its own near-black. The page grew from 143 x 52 pt to 156 x 74 pt: the 29 pt of height came from squaring Figure 4F to 175 x 175, the width from Figure 4D moving 20 pt right and from the panel taking the left column's own left edge. It is a REDRAW at the new size, not a rescale, and it no longer borrows the artwork's coordinates. The cells, beads, tube and magnet are sourced from scripts/reports/spatial_sorting_design_schematic.R so that the merged cartoon and the sorted cohort it describes can never diverge, and the roster checks of both experiments are kept: six cores, three mice per sex for MALDI, and ten sorted mice, five per gonadal sex, two fractions each. No number is printed anywhere on the panel. 29 December 2026: this cartoon was Figure 4E and is Figure 4F. The top row reads MALDI-MSI and RNA FISH, the labels under the hepatocytes and the magnet are gone from the page and belong to the legend, and the riser from Lipidomics to PP lipids is 14 pt shorter; the page is 156 x 74 pt.",
+      "producer": "19",
+      "assets": [
+        "scripts/reports/figure_4_panels.R",
+        "scripts/reports/spatial_lipidomics_design_schematic.R",
+        "data/maldi_msi/expt4/samples.csv",
+        "data/maldi_msi/expt4/core_zone_means.csv"
+      ]
+    },
+    {
+      "refs": [
+        "Fig4E"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "MALDI-MSI sex bias against zonation bias, ion by ion",
+      "state": "output",
+      "producer": "24",
+      "workflows": [],
+      "assets": [
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure4E_lipid_search.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4E_isotope_overlap.csv",
+        "scripts/reports/figure_4_helpers.R",
+        "scripts/core/maldi_msi/maldi_isotope_overlap.py",
+        "scripts/reports/figure_4_lipid_search.R",
+        "scripts/reports/figure_4_panels.R",
+        "scripts/workflows/24_maldi_msi.R",
+        "scripts/core/maldi_msi/maldi_msi_analysis.R",
+        "data/maldi_msi/README.md"
+      ],
+      "note": "Figure 4 was rebuilt on 1 January 2027 as three unframed sections - XENIUM, MALDI-MSI and SPATIAL SORTING - each a row of panels with equal white space between and around them and the right edge of all three rows flush. The page geometry is computed from the panels themselves by scripts/reports/figure_4_page.py, not measured from FCGL_Fig4.ai, which is archive. This is Figure 4E since 1 January 2027 (it was Figure 4H). Redrawn by scripts/reports/figure_4_panels.R in the format of 4A: the same plot size, corner labels, one-digit axis labels and sex symbols at the ends of the y axis, with its y axis under 4A's and its x axis on the foot of the lower images of 4F and 4G. Two lipids are named in each quadrant and the two PIs of 4G in addition; the five lipids the images show are bold. A name is allowed only if the ion clears both thresholds, has the same zonation in all six mice, is within 5 ppm, has no stronger lipid of the same mass (scripts/reports/figure_4_lipid_search.R) and carries no more than a quarter of its signal as the M+2 isotope peak of a lighter lipid (scripts/core/maldi_msi/maldi_isotope_overlap.py). That rule removed CL 74:8 (117%), PI 40:4 (22%) and PE 38:7 from the earlier labels; PE 38:6 replaced CL 74:8. The male periportal quadrant carries one name because no second ion passes. Signals are neither corrected nor removed for isotope overlap. Workflow 24 plots the 497 unflagged ions of Experiment 4 (3 mice per sex; per-mouse means, FISH zones): combined zonation against combined sex log2 F / M, with the text thresholds |zonation| > 0.05 and |sex| > 0.2. Counts 115 / 57 / 22 / 41 (F-PC / F-PP / M-PC / M-PP). Formatted like Figure 3D (13 December 2026): the x axis is PP vs PC (pericentral on the left), so the quadrant colours match 3C-D; the saved zonation_log2fc_combined column remains log2 PC / PP. Relettered on 28 December 2026, when Figure 4F (the Xenium C9 images) went to the supplement as Figure S13E: the Xenium pair slid right into the space it left, the MALDI workflow schematic and scatter rose into the left of the same band, and a new three-way panel took the bottom left. Only letters and placements changed; every panel is the page its own script already drew. This panel was Figure 4H. Relettered on 28 December 2026, when James asked that the Xenium scatter and the Cyp2c38 images become one panel D and the rest of Figure 4 follow in the order the page is read: \"leave panels where they are, combine f and g into d, d-->e, e-->f, h-->g, i-->h, j-->i\". No panel moved and none was redrawn for it. This panel was Figure 4H, then Figure 4E. SWAPPED WITH THE CROSS-ASSAY PANEL ON 28 DECEMBER 2026. James: \"swap f and g, because sex-agnostic (g) should come before sex-biased (f)\". This sex-biased scatter is Figure 4G now and sits at the foot of the left column; the sex-agnostic cross-assay panel that was 4G is Figure 4F and sits above it. Nothing was redrawn: the page is the one Workflow 24 already wrote, under its new name. 29 December 2026: this scatter was Figure 4G and is Figure 4H. Every ion name stands inside the plotting area, clear of both axes. 30 December 2026: PE 40:3, CL 74:8 and PS 38:6 are named beside the four confirmed ions, by the rule of Figure 4G."
     },
     {
       "refs": [
@@ -3042,19 +3050,22 @@
       "sections": [
         "04"
       ],
-      "title": "Spatial lipidomics: MALDI-MSI on tissue microarray cores and magnetic sorting of zonated hepatocytes",
+      "title": "RNA FISH and three lipids with a sex and zonation bias, by sex",
       "state": "output",
-      "workflows": [
-        "24",
-        "04"
-      ],
-      "note": "Drawn by hand in Illustrator until 24 December 2026, when it was redrawn as a script, scripts/reports/spatial_lipidomics_design_schematic.R, which borrows the geometry of that artwork. The slide is Experiment 4: six tissue-microarray cores, one per mouse, three mice per sex, each measured for lipids by MALDI and then for Cyp2e1 and Cyp2f2 by RNA FISH on the same section. The six sections are drawn one per core from the roster and coloured by that core's sex. No n is printed: a \"6 cores, 3 mice per sex\" line was written under the slide on 25 December 2026 and removed the same day, the artwork having printed no n either, and the Figure 3G legend already carries it (\"MALDI-MS imaging was analyzed on one tissue-microarray core from each of three mice per sex (H-J)\"). fig4g_sections() still asserts six cores, one per mouse, three mice per sex, so a changed delivery fails even though the panel no longer says the number. The two read-outs are the two FISH zones the Experiment 4 zone means are summarised over, read from that table rather than typed. Nothing is scaled: every label is 7 pt, the paper's floor, so the 143 x 52 pt link keeps the artwork's own coordinates - its drawing window is still the artwork's 45.2, 490.9, and the page now goes at 36.1716, 286.9537 - and is placed at 100%. The two instrument pictures are drawn inside the panel since 25 December 2026, the earlier script version having been incomplete without them. They had been left to Illustrator on the assumption that they would keep showing through the transparent page, which is wrong: they go the moment the embedded group under the link is deleted, exactly as Figure 3I's spectrometers did the same night. They are drawings of particular machines that no script or data here can produce, so they are the artwork's own rasters rather than a redrawing or a re-render - lifted from the .ai's image objects with their soft masks, at native resolution, and placed at the positions its placement matrices give them (the MALDI source 16.129 x 28.617 pt at 79.260, 503.508; the imager 17.345 x 18.530 pt at 121.630, 508.557). The MALDI source is tracked at support/artwork/instruments/maldi_source.png; the imager is the slide scanner already tracked for Figure 3B's heading row, the same drawing to the byte in RGB, so it is used from there rather than copied into a second place. Both fall inside the existing page, so it stays 143 x 52 pt and the link updates in place without a re-placement. The slide is a raster in the artwork too, but it is a plain shape and stays drawn in vector. The page is still transparent, and the panel letter and the 12 pt MALDI-MS IMAGING banner, which heads the whole MALDI block, now D, E, I and J, rather than this panel, are all that is still manual. See Figure 3H for historical MALDI source code. Relettered on 28 December 2026, when Figure 4F (the Xenium C9 images) went to the supplement as Figure S13E: the Xenium pair slid right into the space it left, the MALDI workflow schematic and scatter rose into the left of the same band, and a new three-way panel took the bottom left. Only letters and placements changed; every panel is the page its own script already drew. This panel was Figure 4G. Relettered on 28 December 2026, when James asked that the Xenium scatter and the Cyp2c38 images become one panel D and the rest of Figure 4 follow in the order the page is read: \"leave panels where they are, combine f and g into d, d-->e, e-->f, h-->g, i-->h, j-->i\". No panel moved and none was redrawn for it. This panel was Figure 4G, then Figure 4D. MERGED WITH THE SORTING CARTOON, 28 December 2026. James: \"fig 5: can you pls fold key aspects of the fig6I cartoon into 5E ... and then drop 6I, of course\", and \"perhaps you can write SPATIAL LIPIDOMICS above it to cover both\". The panel is now one cartoon with two left-to-right chains, and the 12 pt heading on the connector page changed from MALDI-MS IMAGING to SPATIAL LIPIDOMICS to match. The top chain is the MALDI-MSI design that was here already - the slide with its six cores, the MALDI source, the slide scanner, and pericentral and periportal lipids as the read-out, with \"lipids\" and \"RNA\" naming the two measurements made on the same section. The bottom chain is what Figure 5I used to draw: primary hepatocytes, labelled \"1 degree hepatocytes\" and taken from Figure 3D's own three-cell cluster, into a tube where an E-cadherin antibody on magnetic beads holds the periportal cells against the magnet while the pericentral cells stay free, then the two fractions, each going to Lipidomics and to RNA-seq. The wild-type liver row that opened the old 5I is gone (answer 23), so the cartoon opens on the hepatocytes themselves, and RNA-seq is named beside Lipidomics (answer 22) because both read-outs are made from the sorted fractions. The beads are fluoro green, #39FF14 (answer 21), which is asserted to be at least 1.9 times the relative luminance of both zone greys - 2.0 is unreachable by any true green - while the magnet keeps its own near-black. The page grew from 143 x 52 pt to 156 x 74 pt: the 29 pt of height came from squaring Figure 4F to 175 x 175, the width from Figure 4D moving 20 pt right and from the panel taking the left column's own left edge. It is a REDRAW at the new size, not a rescale, and it no longer borrows the artwork's coordinates. The cells, beads, tube and magnet are sourced from scripts/reports/spatial_sorting_design_schematic.R so that the merged cartoon and the sorted cohort it describes can never diverge, and the roster checks of both experiments are kept: six cores, three mice per sex for MALDI, and ten sorted mice, five per gonadal sex, two fractions each. No number is printed anywhere on the panel. 29 December 2026: this cartoon was Figure 4E and is Figure 4F. The top row reads MALDI-MSI and RNA FISH, the labels under the hepatocytes and the magnet are gone from the page and belong to the legend, and the riser from Lipidomics to PP lipids is 14 pt shorter; the page is 156 x 74 pt.",
-      "producer": "19",
+      "producer": "24",
+      "workflows": [],
       "assets": [
-        "scripts/reports/spatial_lipidomics_design_schematic.R",
-        "data/maldi_msi/expt4/samples.csv",
-        "data/maldi_msi/expt4/core_zone_means.csv"
-      ]
+        "scripts/reports/figure_4_helpers.R",
+        "scripts/reports/figure_4_lipid_search.R",
+        "scripts/reports/figure_4_image_panels.py",
+        "scripts/core/sex_symbol.py",
+        "scripts/workflows/24_maldi_msi.R",
+        "scripts/core/maldi_msi/figure_4ij_expt4.py",
+        "scripts/core/maldi_msi/derive_expt4_fig4ij.py",
+        "data/maldi_msi/expt4/figure4ij_cores.npz",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4I_display.csv"
+      ],
+      "note": "This is Figure 4F since 1 January 2027 (it was Figure 4I). Figure 4 was rebuilt on 1 January 2027 as three unframed sections - XENIUM, MALDI-MSI and SPATIAL SORTING - each a row of panels with equal white space between and around them and the right edge of all three rows flush. The page geometry is computed from the panels themselves by scripts/reports/figure_4_page.py, not measured from FCGL_Fig4.ai, which is archive. The two Experiment 4 cores shown are female core 05 and male core 02, cut to one field of 112 x 206 MALDI pixels of 15 um (1.68 x 3.09 mm) at one magnification, from data/maldi_msi/expt4/figure4ij_cores.npz. Every display scale is shared between the sexes: the RNA FISH runs from the 90th percentile of the other zone to that of its own, and each lipid from 0 to the 99.5th percentile over the pixels of both cores together. Scale bars 500 um; image borders 0.35 pt. The ion images are in an inverted grey scale with the key to the left. MS/MS confirms SM 40:1;O2, CerP 40:1;O2 and PI 36:2; PI 34:2 (-1 ppm) and PE 38:6 (2 ppm) are m/z matches without MS/MS. CerP 40:1;O2 was not measured in sorted hepatocytes. Drawn by scripts/reports/figure_4_image_panels.py; the captions by scripts/reports/figure_4_page.py. 4F carries the Cyp2e1/Cyp2f2 FISH pair, which is the zonation reference for 4G as well, then PE 38:6, SM 40:1;O2 and CerP 40:1;O2. PE 38:6 is new: it was chosen by the fixed criteria of scripts/reports/figure_4_lipid_search.R over every lipid measured by both methods, after PE 40:4 was ruled out (the sorted cells and the whole liver have it 11 to 16 times higher in males while MALDI-MSI has it higher in females, and PC 38:4 less a methyl group has the same mass and about 22 times its area). Female core 05 and male core 02 of Experiment 4, the cores closest to their sex's mean per-mouse log2 PC / PP over the four lipids of Figure 4H. Same-section RNA FISH with Cyp2e1 (pericentral) in the dark and Cyp2f2 (periportal) in the light zone colour of each sex, then the two lipids whose sex-by-zone pattern the sorted hepatocytes reproduce, SM 40:1;O2 (m/z 771.64) and PI 36:2 (m/z 861.55), in an inverted grey scale. The cores share one slide, MALDI run and FISH scan, and every scale is shared between the sexes; the display limits, gamma and crop are in Figure4I_display.csv. Scale bars 500 um. Scale bars are white on the male tiles and on the FISH row, black on the female lipid tiles."
     },
     {
       "refs": [
@@ -3063,16 +3074,22 @@
       "sections": [
         "04"
       ],
-      "title": "MALDI-MSI zonation versus sorted-hepatocyte zonation, ion by ion",
+      "title": "The two sex-inverted PI species, by sex",
       "state": "output",
-      "producer": "19",
+      "producer": "24",
       "workflows": [],
       "assets": [
-        "scripts/reports/cohort_panels_sorted_maldi.R",
-        "docs/workflow_plans/19_manuscript_cohort_panels.md",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS15F_sorted_maldi_ions.csv"
+        "scripts/reports/figure_4_helpers.R",
+        "scripts/reports/figure_4_lipid_search.R",
+        "scripts/reports/figure_4_image_panels.py",
+        "scripts/core/sex_symbol.py",
+        "scripts/workflows/24_maldi_msi.R",
+        "scripts/core/maldi_msi/figure_4ij_expt4.py",
+        "scripts/core/maldi_msi/derive_expt4_fig4ij.py",
+        "data/maldi_msi/expt4/figure4ij_cores.npz",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4I_display.csv"
       ],
-      "note": "New on 28 December 2026, in the corner the three-way comparison held for a day, which went to the supplement as Figure S15G. James: \"replace the new 5H with a plot showing MALDI-MSI zonation bias vs spatial sorting zonation bias for all matched lipids; theme-wise as close as possible to E\". The prior question to Figure S15F's: before the sex x zone interaction is believed to replicate between the two spatial assays, do they agree about zonation itself? One point per matched ion over the same 126 sorted-to-MALDI matches that S15F draws, read from the committed FigureS15F_sorted_maldi_ions.csv so the two panels cannot drift apart; nothing is recomputed from the deliveries. The plotted value is the mean of the female and the male log2 PC / PP in each assay, so the panel is about zonation and not about sex, and the two sexes' correlations are printed as well because a mean can agree while neither sex does: Spearman rho +0.299 (p 6.8e-4), 79 of 126 ions agreeing in sign, +0.251 in females and +0.324 in males. Both axes are log2 pericentral over periportal as the saved table holds them, neither negated as Figure 4H negates its zonation axis nor taken as male minus female as S15F draws its interaction, because the panel is read as an agreement plot between two measurements of one quantity. The three correlations, the match count and the envelope the points were laid out for are asserted, so a change in the matching or the source table fails the render instead of printing a new number. Themed on the MALDI scatter beside it (Figure 4F): the same msp_theme sizes, the same 0.24 pt dashed zero lines and 1.05 pt points, no legend box, the agreeing ions in black over the rest in grey. It was drawn at 176 x 204 pt for one day so that its ink ended level with the two MALDI image panels at 738.66 pt. SWAPPED WITH THE MALDI SEX-BIAS SCATTER ON 28 DECEMBER 2026 and SQUARED TO 175 x 175 pt. James: \"swap f and g, because sex-agnostic (g) should come before sex-biased (f)\", \"5g: can you make it format-wise as close as possible to 5f\", \"5g: label the four specific points that will be shown in h-i\", and answer 18, \"4G becomes shorter, like 4F\". So this panel is Figure 4F, it has moved up into the middle of the left column, and it is redrawn at the square of the panel it is matched to rather than scaled to it; the 29 pt of height that frees is what pays for the merged Figure 4E cartoon. Brought into line with Figure 4G: one-line bold-keyword axis titles (\"Sorted hepatocytes (log2 PC / PP)\", \"MALDI-MSI (log2 PC / PP)\") in place of the two-line markdown ones, and the Figure 4 ions named on their points in 7 pt bold with a leader, by hand-placed spots, exactly as maldi_scatter_labels() names them in 4G. ONLY THREE OF THE FOUR NAMES CAN BE DRAWN: CerP 40:1;O2 has no sorted measurement at all - the sorted lipidome holds no ceramide-phosphate species - so it is not one of the 126 matched ions and has no point to label, for the same reason its facet left the Figure 4H zonation plot. PI 40:4, PE 40:3 and FA 20:3 (pericentral) and CL 74:8, FA 16:1 and PE 38:7 (periportal) are named, and the producer asserts both the set and that no name is set on top of a marker. The statistics block stays in the top left corner, where its widest line (86 pt against a 140 pt plotting area) is the only place it fits, and the head room went from 0.20 to 0.30 of the data range because at 175 pt the topmost ion (0.226, 0.431) printed through its third line. Page 175 x 175 pt, placed at 100%. 29 December 2026: this panel was Figure 4F and is Figure 4G, redrawn in the format of the MALDI scatter below it (Figure 4H): symmetric axes, and no coefficient on the page. The least-squares line stays; its Pearson r is 0.25 and belongs to the legend. Dashed lines mark |log2 PC / PP| = 0.05 on both axes, the zonation cutoff of Figure 4H. Points are grey and the labelled ones black, because a point averages both sexes (30 December 2026). The names are sum compositions: in each quadrant where the assays agree, the three ions with the largest smaller of the two |log2 PC / PP|."
+      "note": "This is Figure 4G since 1 January 2027; it is the right-hand pair of the old Figure 4I, now a panel of its own under the caption SEX-INVERTED ZONATION BIAS. Figure 4 was rebuilt on 1 January 2027 as three unframed sections - XENIUM, MALDI-MSI and SPATIAL SORTING - each a row of panels with equal white space between and around them and the right edge of all three rows flush. The page geometry is computed from the panels themselves by scripts/reports/figure_4_page.py, not measured from FCGL_Fig4.ai, which is archive. The two Experiment 4 cores shown are female core 05 and male core 02, cut to one field of 112 x 206 MALDI pixels of 15 um (1.68 x 3.09 mm) at one magnification, from data/maldi_msi/expt4/figure4ij_cores.npz. Every display scale is shared between the sexes: the RNA FISH runs from the 90th percentile of the other zone to that of its own, and each lipid from 0 to the 99.5th percentile over the pixels of both cores together. Scale bars 500 um; image borders 0.35 pt. The ion images are in an inverted grey scale with the key to the left. MS/MS confirms SM 40:1;O2, CerP 40:1;O2 and PI 36:2; PI 34:2 (-1 ppm) and PE 38:6 (2 ppm) are m/z matches without MS/MS. CerP 40:1;O2 was not measured in sorted hepatocytes. Drawn by scripts/reports/figure_4_image_panels.py; the captions by scripts/reports/figure_4_page.py. 4G shows PI 36:2 and PI 34:2, whose zonation runs the opposite way in the two sexes; the FISH pair of 4F is its zonation reference. PI 36:2 keeps 15% of its signal as possible M+2 overlap and is still inverted after subtraction; PI 34:2 has no MS/MS."
     },
     {
       "refs": [
@@ -3081,16 +3098,20 @@
       "sections": [
         "04"
       ],
-      "title": "MALDI lipid zonation and sex-bias scatter",
+      "title": "Spatial sorting design: anti-E-cadherin separation of PC and PP hepatocytes",
       "state": "output",
-      "producer": "24",
-      "workflows": [],
-      "assets": [
-        "scripts/workflows/24_maldi_msi.R",
-        "scripts/core/maldi_msi/maldi_msi_analysis.R",
-        "data/maldi_msi/README.md"
+      "workflows": [
+        "24"
       ],
-      "note": "Workflow 24 plots the 497 unflagged ions of Experiment 4 (3 mice per sex; per-mouse means, FISH zones): combined zonation against combined sex log2 F / M, with the text thresholds |zonation| > 0.05 and |sex| > 0.2. Counts 115 / 57 / 22 / 41 (F-PC / F-PP / M-PC / M-PP). Formatted like Figure 3D (13 December 2026): the x axis is PP vs PC (pericentral on the left), so the quadrant colours match 3C-D; the saved zonation_log2fc_combined column remains log2 PC / PP. Relettered on 28 December 2026, when Figure 4F (the Xenium C9 images) went to the supplement as Figure S13E: the Xenium pair slid right into the space it left, the MALDI workflow schematic and scatter rose into the left of the same band, and a new three-way panel took the bottom left. Only letters and placements changed; every panel is the page its own script already drew. This panel was Figure 4H. Relettered on 28 December 2026, when James asked that the Xenium scatter and the Cyp2c38 images become one panel D and the rest of Figure 4 follow in the order the page is read: \"leave panels where they are, combine f and g into d, d-->e, e-->f, h-->g, i-->h, j-->i\". No panel moved and none was redrawn for it. This panel was Figure 4H, then Figure 4E. SWAPPED WITH THE CROSS-ASSAY PANEL ON 28 DECEMBER 2026. James: \"swap f and g, because sex-agnostic (g) should come before sex-biased (f)\". This sex-biased scatter is Figure 4G now and sits at the foot of the left column; the sex-agnostic cross-assay panel that was 4G is Figure 4F and sits above it. Nothing was redrawn: the page is the one Workflow 24 already wrote, under its new name. 29 December 2026: this scatter was Figure 4G and is Figure 4H. Every ion name stands inside the plotting area, clear of both axes. 30 December 2026: PE 40:3, CL 74:8 and PS 38:6 are named beside the four confirmed ions, by the rule of Figure 4G."
+      "producer": "19",
+      "assets": [
+        "scripts/reports/figure_4_panels.R",
+        "scripts/reports/spatial_lipidomics_design_schematic.R",
+        "scripts/reports/study_design_icons.R",
+        "scripts/reports/spatial_sorting_design_schematic.R",
+        "data/metabolomics/sorted_hepatocytes_exp1_20261106/sorted_hepatocytes_exp1_20261106_samples.csv"
+      ],
+      "note": "Figure 4 was rebuilt on 1 January 2027 as three unframed sections - XENIUM, MALDI-MSI and SPATIAL SORTING - each a row of panels with equal white space between and around them and the right edge of all three rows flush. The page geometry is computed from the panels themselves by scripts/reports/figure_4_page.py, not measured from FCGL_Fig4.ai, which is archive. The sorting cartoon, read from top to bottom, drawn by scripts/reports/figure_4_panels.R on the scale of 4D (the tube is as wide as its instruments) from the parts of scripts/reports/spatial_lipidomics_design_schematic.R. Its left edge stands on the ink of 4A and 4E and its foot on the foot of the row; its vertical arrows stand on the page grid."
     },
     {
       "refs": [
@@ -3099,19 +3120,19 @@
       "sections": [
         "04"
       ],
-      "title": "Experiment 4 cores, one per sex: Cyp2e1/Cyp2f2 RNA FISH, SM 40:1;O2 and PI 36:2",
+      "title": "Sorted-hepatocyte zonation against MALDI-MSI zonation, ion by ion",
       "state": "output",
-      "producer": "24",
+      "producer": "19",
       "workflows": [],
       "assets": [
-        "scripts/core/sex_symbol.py",
-        "scripts/workflows/24_maldi_msi.R",
-        "scripts/core/maldi_msi/figure_4ij_expt4.py",
-        "scripts/core/maldi_msi/derive_expt4_fig4ij.py",
-        "data/maldi_msi/expt4/figure4ij_cores.npz",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/source_data/Figure4I_display.csv"
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure4I_points.csv",
+        "scripts/reports/figure_4_helpers.R",
+        "scripts/reports/figure_4_panels.R",
+        "scripts/reports/cohort_panels_sorted_maldi.R",
+        "docs/workflow_plans/19_manuscript_cohort_panels.md",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/FigureS15F_sorted_maldi_ions.csv"
       ],
-      "note": "Female core 05 and male core 02 of Experiment 4, the cores closest to their sex's mean per-mouse log2 PC / PP over the four lipids of Figure 4H. Same-section RNA FISH with Cyp2e1 (pericentral) in the dark and Cyp2f2 (periportal) in the light zone colour of each sex, then the two lipids whose sex-by-zone pattern the sorted hepatocytes reproduce, SM 40:1;O2 (m/z 771.64) and PI 36:2 (m/z 861.55), in an inverted grey scale. The cores share one slide, MALDI run and FISH scan, and every scale is shared between the sexes; the display limits, gamma and crop are in Figure4I_display.csv. Scale bars 500 um. Scale bars are white on the male tiles and on the FISH row, black on the female lipid tiles."
+      "note": "Figure 4 was rebuilt on 1 January 2027 as three unframed sections - XENIUM, MALDI-MSI and SPATIAL SORTING - each a row of panels with equal white space between and around them and the right edge of all three rows flush. The page geometry is computed from the panels themselves by scripts/reports/figure_4_page.py, not measured from FCGL_Fig4.ai, which is archive. This is Figure 4I since 1 January 2027 (it was Figure 4G). Redrawn by scripts/reports/figure_4_panels.R in the format of 4A and 4E, as log2 periportal / pericentral with periportal to the right and up, over the 126 matched ions, the two sexes pooled (the mean of the female and the male value). It is the same quantity as Figure4G_sorted_maldi_zonation_ions.csv with the sign flipped. 29 ions are pericentral by both methods (dark grey), 26 periportal by both (mid grey) and 71 neither (light grey). Because the sexes are pooled, PI 36:2 and PI 34:2, whose zonation differs between them, lie near the centre. Two lipids are named in each zone corner and the two PIs in addition; the four lipids of 4J and 4K are bold. Points are shown per ion in Figure4I_points.csv. New on 28 December 2026, in the corner the three-way comparison held for a day, which went to the supplement as Figure S15G. James: \"replace the new 5H with a plot showing MALDI-MSI zonation bias vs spatial sorting zonation bias for all matched lipids; theme-wise as close as possible to E\". The prior question to Figure S15F's: before the sex x zone interaction is believed to replicate between the two spatial assays, do they agree about zonation itself? One point per matched ion over the same 126 sorted-to-MALDI matches that S15F draws, read from the committed FigureS15F_sorted_maldi_ions.csv so the two panels cannot drift apart; nothing is recomputed from the deliveries. The plotted value is the mean of the female and the male log2 PC / PP in each assay, so the panel is about zonation and not about sex, and the two sexes' correlations are printed as well because a mean can agree while neither sex does: Spearman rho +0.299 (p 6.8e-4), 79 of 126 ions agreeing in sign, +0.251 in females and +0.324 in males. Both axes are log2 pericentral over periportal as the saved table holds them, neither negated as Figure 4H negates its zonation axis nor taken as male minus female as S15F draws its interaction, because the panel is read as an agreement plot between two measurements of one quantity. The three correlations, the match count and the envelope the points were laid out for are asserted, so a change in the matching or the source table fails the render instead of printing a new number. Themed on the MALDI scatter beside it (Figure 4F): the same msp_theme sizes, the same 0.24 pt dashed zero lines and 1.05 pt points, no legend box, the agreeing ions in black over the rest in grey. It was drawn at 176 x 204 pt for one day so that its ink ended level with the two MALDI image panels at 738.66 pt. SWAPPED WITH THE MALDI SEX-BIAS SCATTER ON 28 DECEMBER 2026 and SQUARED TO 175 x 175 pt. James: \"swap f and g, because sex-agnostic (g) should come before sex-biased (f)\", \"5g: can you make it format-wise as close as possible to 5f\", \"5g: label the four specific points that will be shown in h-i\", and answer 18, \"4G becomes shorter, like 4F\". So this panel is Figure 4F, it has moved up into the middle of the left column, and it is redrawn at the square of the panel it is matched to rather than scaled to it; the 29 pt of height that frees is what pays for the merged Figure 4E cartoon. Brought into line with Figure 4G: one-line bold-keyword axis titles (\"Sorted hepatocytes (log2 PC / PP)\", \"MALDI-MSI (log2 PC / PP)\") in place of the two-line markdown ones, and the Figure 4 ions named on their points in 7 pt bold with a leader, by hand-placed spots, exactly as maldi_scatter_labels() names them in 4G. ONLY THREE OF THE FOUR NAMES CAN BE DRAWN: CerP 40:1;O2 has no sorted measurement at all - the sorted lipidome holds no ceramide-phosphate species - so it is not one of the 126 matched ions and has no point to label, for the same reason its facet left the Figure 4H zonation plot. PI 40:4, PE 40:3 and FA 20:3 (pericentral) and CL 74:8, FA 16:1 and PE 38:7 (periportal) are named, and the producer asserts both the set and that no name is set on top of a marker. The statistics block stays in the top left corner, where its widest line (86 pt against a 140 pt plotting area) is the only place it fits, and the head room went from 0.20 to 0.30 of the data range because at 175 pt the topmost ion (0.226, 0.431) printed through its third line. Page 175 x 175 pt, placed at 100%. 29 December 2026: this panel was Figure 4F and is Figure 4G, redrawn in the format of the MALDI scatter below it (Figure 4H): symmetric axes, and no coefficient on the page. The least-squares line stays; its Pearson r is 0.25 and belongs to the legend. Dashed lines mark |log2 PC / PP| = 0.05 on both axes, the zonation cutoff of Figure 4H. Points are grey and the labelled ones black, because a point averages both sexes (30 December 2026). The names are sum compositions: in each quadrant where the assays agree, the three ions with the largest smaller of the two |log2 PC / PP|."
     },
     {
       "refs": [
@@ -3120,17 +3141,21 @@
       "sections": [
         "04"
       ],
-      "title": "SM 40:1;O2 and PI 36:2 in sorted hepatocytes, by sex",
+      "title": "SM 40:1;O2 and PE 38:6 levels in their own zone, by sex and method",
       "state": "output",
-      "producer": "19",
-      "workflows": [],
-      "assets": [
-        "scripts/reports/cohort_panels_sorted.R",
-        "docs/workflow_plans/19_manuscript_cohort_panels.md",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure4J_zonation_points.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure4J_zonation_stats.csv"
+      "workflows": [
+        "24"
       ],
-      "note": "Negative-ion TIC-normalised abundance in magnetically sorted hepatocytes of five female and five male mice, joined to the rows of Figure 4I, on y axes shared with Figure 4K. SM 40:1;O2: log2 abundance in the pericentral fraction, in SD about the mean of all mice (two-sided t test on log2 abundance, p = 1.0 x 10^-6; male minus female +1.26). PI 36:2: per-mouse log2(PC / PP); the sex x zone p compares the ratios of the two sexes (two-sided t test, 0.0022). The sex x zone p of SM 40:1;O2 is 0.016. The zonation means are checked against the Figure S15F species table."
+      "producer": "19",
+      "assets": [
+        "scripts/reports/figure_4_jk_panels.R",
+        "scripts/reports/figure_4_helpers.R",
+        "scripts/reports/figure_4_lipid_search.R",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure4JK_tests.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure4JK_points.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure4E_lipid_search.csv"
+      ],
+      "note": "Figure 4 was rebuilt on 1 January 2027 as three unframed sections - XENIUM, MALDI-MSI and SPATIAL SORTING - each a row of panels with equal white space between and around them and the right edge of all three rows flush. The page geometry is computed from the panels themselves by scripts/reports/figure_4_page.py, not measured from FCGL_Fig4.ai, which is archive. Boxes are the median and quartiles, whiskers reach the last mouse within 1.5 interquartile ranges, and each point is a mouse, filled for sorted hepatocytes and open for MALDI-MSI; with n = 3 a box is only the range and interpolated quartiles. n is five a sex for the sorted hepatocytes and three a sex for MALDI-MSI. \"Sorted\" is sorted hepatocytes (spatial sorting) and \"MSI\" is MALDI mass spectrometry imaging. Every q comes from a pooled two-sided t test between the sexes on log2 values, recomputed here by scripts/reports/figure_4_jk_panels.R and checked against the published tests before anything is drawn. Sorted values are TIC-normalised, so they are a share of the lipid signal and not an amount per cell; MALDI-MSI values are the mean raw intensity of the pixels of a zone. Table S26 tests the same levels by Welch's test on raw intensities, so its q differ. 4J shows each lipid in the zone in which it is higher - SM 40:1;O2 pericentral, PE 38:6 periportal - relative to the mean of all mice of that method, so the two y axes share one scale and 0 is that mean. The BH family is the 124 searched lipids for the sorted cells and the 497 unflagged ions for MALDI-MSI, a family a zone."
     },
     {
       "refs": [
@@ -3139,17 +3164,19 @@
       "sections": [
         "04"
       ],
-      "title": "Elovl3, Cers6, Mtmr11 and Fads2 in FCG hepatocytes, by gonadal sex",
+      "title": "Pericentral / periportal ratio of PI 36:2 and PI 34:2, by sex and method",
       "state": "output",
-      "producer": "05",
-      "workflows": [],
-      "assets": [
-        "scripts/reports/zonation_lipid_enzymes.R",
-        "docs/workflow_plans/05_zonation_analysis.md",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/lipid_enzyme_zonation/tables/lipid_enzyme_zonation_stats.csv",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/lipid_enzyme_zonation/tables/lipid_enzyme_zonation_points.csv"
+      "workflows": [
+        "24"
       ],
-      "note": "Pericentral and periportal pseudobulk profile of 43 FCG mice (21 with ovaries, 22 with testes), counts per million plus one, on the y axes of Figure 4J. Elovl3 and Cers6: log2 pericentral expression, in SD about the mean of all mice. Mtmr11 and Fads2: per-mouse log2(PC / PP). Two-sided t tests on log2 values, BH-adjusted over the 11,510 genes with a mean of at least 2 counts per million. Pericentrally, Elovl3 is higher and Cers6 lower with testes; Mtmr11 and Fads2 lean periportal with testes, as PI 36:2 does."
+      "producer": "19",
+      "assets": [
+        "scripts/reports/figure_4_jk_panels.R",
+        "scripts/reports/figure_4_helpers.R",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure4JK_tests.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure4JK_points.csv"
+      ],
+      "note": "Figure 4 was rebuilt on 1 January 2027 as three unframed sections - XENIUM, MALDI-MSI and SPATIAL SORTING - each a row of panels with equal white space between and around them and the right edge of all three rows flush. The page geometry is computed from the panels themselves by scripts/reports/figure_4_page.py, not measured from FCGL_Fig4.ai, which is archive. Boxes are the median and quartiles, whiskers reach the last mouse within 1.5 interquartile ranges, and each point is a mouse, filled for sorted hepatocytes and open for MALDI-MSI; with n = 3 a box is only the range and interpolated quartiles. n is five a sex for the sorted hepatocytes and three a sex for MALDI-MSI. \"Sorted\" is sorted hepatocytes (spatial sorting) and \"MSI\" is MALDI mass spectrometry imaging. Every q comes from a pooled two-sided t test between the sexes on log2 values, recomputed here by scripts/reports/figure_4_jk_panels.R and checked against the published tests before anything is drawn. Sorted values are TIC-normalised, so they are a share of the lipid signal and not an amount per cell; MALDI-MSI values are the mean raw intensity of the pixels of a zone. Table S26 tests the same levels by Welch's test on raw intensities, so its q differ. 4K shows log2 pericentral / periportal, so pericentral is up - the opposite direction to 4I. The BH family is PI 36:2, PI 34:2 and SM 40:1;O2 for the sorted cells and the unflagged ions for MALDI-MSI. The sorted cells show the sex difference rather than a significant inversion: sorted PI 36:2 in females (0.08, p 0.40) and PI 34:2 in males (-0.03, p 0.31) are not different from zero, so the inversion itself rests on MALDI-MSI."
     },
     {
       "refs": [
@@ -4729,6 +4756,105 @@
         "results/revision_controls/human_liver_proteome/all_proteins.csv"
       ],
       "note": "The men against women column of old Figure 3H, drawn by the same script from the same source tables. Figure 2D carries the mouse proteome."
+    },
+    {
+      "refs": [
+        "old_Fig4A"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Per-mouse hepatocyte nucleus composition from score-based zones",
+      "state": "output",
+      "producer": "19",
+      "workflows": [
+        "05",
+        "29"
+      ],
+      "assets": [
+        "data/RNA/zonation/current/james_scripts_20261104/preprocessing_02_fcg.R",
+        "docs/workflow_plans/19_manuscript_cohort_panels.md",
+        "data/cohorts/fcg/zonation_score_per_nucleus.csv.gz",
+        "data/cohorts/fcg/zonation_proportions_score_per_animal.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/rescore_summary.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/zonation_sex_neutral_markers/tables/per_mouse_composition.csv"
+      ],
+      "note": "Left Figure 4 on 1 January 2027, when the figure was rebuilt around the spatial assays; where it goes is not decided yet. Its script still draws it. The scored-nucleus handoff covers 280,620 hepatocyte nuclei across 43 FCG mice. The per-zone Wilcoxon tests use each mouse's total hepatocyte nuclei as the denominator. Workflow 29 rescores all nuclei without sex-biased markers (reviewer response): with 19 sex-neutral markers the pericentral fraction is 0.43 versus 0.39 (p = 0.32), and 0.53 versus 0.52 of assigned nuclei (p = 0.91). Each bracket prints the two-sided Wilcoxon p; the Hodges-Lehmann shifts, their 95% intervals and the tests on assigned and unassigned nuclei are in the source tables."
+    },
+    {
+      "refs": [
+        "old_Fig4B"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Hepatocyte zonation bias versus gonadal sex bias in FCG",
+      "state": "output",
+      "workflows": [
+        "05",
+        "17"
+      ],
+      "assets": [
+        "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/ttop_full_long.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/fcg_zonation/Figure4C_gene_counts.csv"
+      ],
+      "note": "Left Figure 4 on 1 January 2027, when the figure was rebuilt around the spatial assays; where it goes is not decided yet. Its script still draws it. The two contrast tables supply independent BH classifications for zonation and gonadal sex. The renderer verifies the four counts against the saved summary.",
+      "producer": "saved_manuscript_panels"
+    },
+    {
+      "refs": [
+        "old_Fig4C"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Every gene whose hepatocyte zonation inverts between the gonadal sexes, against all 20,123 genes tested",
+      "state": "output",
+      "producer": "05",
+      "workflows": [],
+      "assets": [
+        "scripts/reports/zonation_inversions.R",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv"
+      ],
+      "note": "Left Figure 4 on 1 January 2027, when the figure was rebuilt around the spatial assays; where it goes is not decided yet. Its script still draws it. Each point is one gene: its zonation t in gonadal females against the same statistic in gonadal males, both periportal minus pericentral, so negative is pericentral. The dashed lines are the criterion, |t| > 4 in both sexes with opposite signs. Of 20,123 genes four qualify: Aox3 (-11.52 / +14.72, interaction 18.52) and Spred1 (-5.30 / +6.53, 8.36) are pericentral in gonadal females and periportal in gonadal males; Gstt3 (+5.23 / -5.88, -7.85) and Eda (+4.63 / -4.13, -6.20) are the reverse. 2,017 genes pass the same threshold in both sexes with the same sign. The four are not among the 173 sex-polarised zonation genes. The criterion is stricter than the 5% FDR of Figure 4B because a gene zonated in one sex only can cross a looser threshold in the other by chance. Each marked point shows the zone in females on its left half and in males on its right half. Values beyond +/- 20 t are drawn on the border."
+    },
+    {
+      "refs": [
+        "old_Fig4J"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "SM 40:1;O2 and PI 36:2 in sorted hepatocytes, by sex",
+      "state": "output",
+      "producer": "19",
+      "workflows": [],
+      "assets": [
+        "scripts/reports/cohort_panels_sorted.R",
+        "docs/workflow_plans/19_manuscript_cohort_panels.md",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure4J_zonation_points.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/sorted_fractions/source_data/Figure4J_zonation_stats.csv"
+      ],
+      "note": "Left Figure 4 on 1 January 2027, when the figure was rebuilt around the spatial assays; where it goes is not decided yet. Its script still draws it. Negative-ion TIC-normalised abundance in magnetically sorted hepatocytes of five female and five male mice, joined to the rows of Figure 4I, on y axes shared with Figure 4K. SM 40:1;O2: log2 abundance in the pericentral fraction, in SD about the mean of all mice (two-sided t test on log2 abundance, p = 1.0 x 10^-6; male minus female +1.26). PI 36:2: per-mouse log2(PC / PP); the sex x zone p compares the ratios of the two sexes (two-sided t test, 0.0022). The sex x zone p of SM 40:1;O2 is 0.016. The zonation means are checked against the Figure S15F species table."
+    },
+    {
+      "refs": [
+        "old_Fig4K"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Elovl3, Cers6, Mtmr11 and Fads2 in FCG hepatocytes, by gonadal sex",
+      "state": "output",
+      "producer": "05",
+      "workflows": [],
+      "assets": [
+        "scripts/reports/zonation_lipid_enzymes.R",
+        "docs/workflow_plans/05_zonation_analysis.md",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/lipid_enzyme_zonation/tables/lipid_enzyme_zonation_stats.csv",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/lipid_enzyme_zonation/tables/lipid_enzyme_zonation_points.csv"
+      ],
+      "note": "Left Figure 4 on 1 January 2027, when the figure was rebuilt around the spatial assays; where it goes is not decided yet. Its script still draws it. Pericentral and periportal pseudobulk profile of 43 FCG mice (21 with ovaries, 22 with testes), counts per million plus one, on the y axes of Figure 4J. Elovl3 and Cers6: log2 pericentral expression, in SD about the mean of all mice. Mtmr11 and Fads2: per-mouse log2(PC / PP). Two-sided t tests on log2 values, BH-adjusted over the 11,510 genes with a mean of at least 2 counts per million. Pericentrally, Elovl3 is higher and Cers6 lower with testes; Mtmr11 and Fads2 lean periportal with testes, as PI 36:2 does."
     }
   ],
   "support": [
@@ -5216,12 +5342,12 @@
       "15": "6fca8a5c9beb9bab529615bf8475c4db411c447ac140f17b59436f8a01ec13bd",
       "16": "284814cc21d090817c40425f760335981f6619b0c5a419b30dc3e7d714b98a4c",
       "17": "51fce90c864debb854137f3e0d997af338b58750272cd7a231f1e65a7f698556",
-      "18": "f867b95226cd8dfcccf21ec6ad2cd3ca34a230b40b26f2f59d35b614d0437d9f",
-      "19": "86d71be72ce75317fd23edcbd5a6f56b4d724c153fcda681e128d07451b46ce4",
+      "18": "8ea4e885a7e4e5082010dea93849889d6a9f992f248847958ea3b36772d006ab",
+      "19": "53df8caca0d1a30f963c0bd71bf664f9c612c93d2c4e28f6dac3861f10107265",
       "23": "5703ff773d60a722005bf9d97a789ea0f9a1aef684f2ddc33dddc33f3084048f",
-      "24": "81129b05bf561a453da4b7e712c46374229cd99b8cc60455f63e3e5bdd8fdac0",
+      "24": "d2b8fc6ac6497bc3ebed6a1b8713eee3ba1ba35288911d62b667b822180f8d58",
       "25": "3232628295c3ee76d5d3d802e4ad6c7859c21879c3ae78c14e37d407e26ab708",
-      "26": "ce7e5cd3d20f4763b14b2f4d0c5dc8f937bb2680d01a2cd360602cffc2166cf2",
+      "26": "8aca2c00ab9bd702cdc2b3e98ea4535b6e4c9e56fcec5f6cc54e441d3f6b9f8e",
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "0cb828c17862176b4824609c09af1a3a78aaf99a1f4105254419a3725586bf0b",
       "29": "9c514f0c0c9628e659554e5a95215b60839b1fdf8b0428d6cb34865b2139e99f",
@@ -5256,22 +5382,22 @@
       "56": "b09d0fa38b3f0edfdfd9fd0670a52504c1fc0d8e6e20957827e083d42a889366",
       "6A_layouts": "5b8968c5efd017e990f3bf0a70cae4ba67f97f86feac2ba28a30a4fbac4fb699",
       "6BE_manuscript": "a418774f8c9f731cd8d996ecf1792d2a29c5085251ff98d842fe299ae1dd0752",
-      "6BE_revised": "c39a6ac14976681040cc541f2b9e4c01a5214c33406e0644f3cd1ee0218815db",
+      "6BE_revised": "6b132add90d976b33188898ecd9898d489dd4e94ffe3edb09c7e7d128b138a77",
       "MOON_EXPANDED": "2b25d9e0b1ee3ba6194eb20e9396e1549368f66739e28b34e124121fd5b119b4",
       "MOON_KO": "b3897d37ba79a548c0202d549ecbe3e4d8a350d0a6098fe15c3b2b60804364b7",
       "MOON_LIPID_TO_TF": "2c43acd653489516c972bc0a9a99cc3cf4d946019c438763351e0fc02ad73a9f",
-      "MOON_MANUSCRIPT": "8f0ac0654ab8791bc204d158d6203adc9588d211648849a16a33f5d8987b6b2a",
+      "MOON_MANUSCRIPT": "85b3bea5c7aaa4cc08718d7992c4c4fc31f6b494c891c375826e111838636b7c",
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "8549c694bc70b5975f9bef1c0c72aaa3f5c7bf1e2279e1c9f90a7567dc8bd364",
-      "enzyme_knockdown_arm_grid": "7bd30e9c39298f2105eb29d545a15fb093b3c617e92b139d33f52cdeb43cb73b",
+      "enzyme_knockdown_arm_grid": "60ce94d53563f204c251016fa5f28a328106b9a44ae046d882ef5d3c327fe8a2",
       "enzyme_knockdown_class_survey": "7cea74d1f7a0d7646163ff5cc25d9f69d1296ee968029812b7fa4fc844e1c55a",
       "enzyme_knockdown_design_schematic": "b401c2c1179facc590076089744568cd8841f1860212dabe249c051a9ab8d91b",
-      "enzyme_panel_zonation": "2387d2b80d4fa640c616131591a6fb8db576b48c06504670bb0b6fb69b79fce9",
-      "mouse_proteome_panels": "b36f79477b7d427d54b0972084578974a5d2147dd39c94ca498f28d8ff50f197",
-      "saved_manuscript_panels": "8eb82b6a2bb24cb61edfd2b74f3777c7b9639e00167508aa924525e44178d661",
-      "spatial_sorting_design_schematic": "3c9eb40e2aab6b45c75375fa190abfdbe49f578078d1128f4f5d1ccaf87da19e",
-      "sphingolipid_chain_length_panels": "8f5737e7394066773c354c56efcd549606e58636e296950e976c10bf8623fb36"
+      "enzyme_panel_zonation": "8f05dea0732df20db152ae6fee95087623fe86d6603300f2130f463aab98f837",
+      "mouse_proteome_panels": "2e51305c25e23d71954af87564cb59dd502562a0a76464fe52a6dc1f6ef923e5",
+      "saved_manuscript_panels": "019c4a09b7d1f31b9686218d932736e3a2a6a7a2fe62ac2a2ca75f8b0f8fdcb6",
+      "spatial_sorting_design_schematic": "fbf6537097937b630c5ec29bd39500a7b9da368165f8cbcbc332031e2ddbd9c3",
+      "sphingolipid_chain_length_panels": "4929a83e4ec96961397dbc021bbecd6a5725f24eb095e4c9898f4e6a45fe3334"
     },
     "shared_directories": {
       ".github/workflows": "ff89d5b05fa5c64faf7ff34c3cd6bab16a0291e34d769671fa5a9a65f820d804",
@@ -5282,7 +5408,7 @@
       "scripts": "3128d9d5f8cae22fc587ce1157e84603c028882cb221da9ae3a481f0ad77a247",
       "scripts/config": "da66825fbf653a31be9078ec6aa8c568130fd2aca1cfa014a61feeb5d064c310",
       "scripts/core": "d56c1c7cee294a356290d39be1503cee58d5074cbb6850715ba2851d990d4de2",
-      "scripts/core/maldi_msi": "00802107d408ea38e975e2c3f55d629c300347dbe72319489e95b6f4f1789d05",
+      "scripts/core/maldi_msi": "7b2be025abc5674f6907f9a839eb40e3c5f5da0148b5c7ab4299abc8ed428239",
       "scripts/core/maldi_msi/notebooks": "d19f66ee7819b1294a856e98741706c19d5c8a59217f1e009181f21c491d58da",
       "scripts/core/sorted_hepatocytes": "bb84462a3c9319843a061cc7e3da826d1da69d7ec2ed6afc443fb83d2cfee9e8",
       "scripts/core/xenium": "ae8a87956ec7767cd53c4c95c902341d4522f1fd0492d3423f4b0f5e2344c871",
@@ -5292,11 +5418,11 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "72b34b88e58e0d50950092a1499e4dbeb2648d385d2d24c1e0f9f1c0972a5c62",
+      "scripts/reports": "6ad80bb72b745d297cb835a325ce972950e8f9d34234b9336055f0d38d4bc999",
       "scripts/runners": "dbc242ac2370edc17198f919dec763467c0fbeb1d54ee11e1a43780af0a8d9c5",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "a88ee75f69a05f3ba25f0c95f4807beb3c64c64895da6315bf5e3e1142474e8a"
+      "tests": "5d2d3e835429becfadd70965a43b673b95cceb100fce579587b2dc7680f400c1"
     }
   }
 }

@@ -26,7 +26,12 @@ from scipy.ndimage import affine_transform, map_coordinates
 H5, TIFF, AFFINE, OUT = sys.argv[1:5]
 CORES = {"05": "Female", "02": "Male"}
 ALL_CORES = ["01", "02", "03", "04", "05", "06"]
-IONS = {"3653": "CerP 40:1;O2", "3735": "SM 40:1;O2", "3827": "PI 36:2", "3936": "PI 40:6"}
+# The ions the figure draws. The first four are the ones Figure 4 carried until 1 January 2027; PI 34:2 and
+# PE 38:6 joined them when Figure 4F and 4G became five imaged lipids (PI 40:6 is no longer drawn but is kept
+# here, because Figure S16 and the zone-pixel checks read it). New ions go on the end, so that the plane order
+# of ions_<core> stays the order of ion_ids and an older reader keeps finding the first four where they were.
+IONS = {"3653": "CerP 40:1;O2", "3735": "SM 40:1;O2", "3827": "PI 36:2", "3936": "PI 40:6",
+        "3801": "PI 34:2", "3723": "PE 38:6"}
 SQUARE, UPSAMPLE, DOWNSAMPLE = 400, 4, 4      # MALDI pixels per side; FISH output pixels per MALDI pixel; notebook FISH_DS
 CH_CYP2E1, CH_CYP2F2 = 2, 1                    # notebook: 0 Hoechst, 1 Cyp2f2 (periportal), 2 Cyp2e1 (pericentral)
 
