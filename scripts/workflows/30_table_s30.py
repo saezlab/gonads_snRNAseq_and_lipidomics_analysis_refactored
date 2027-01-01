@@ -681,6 +681,7 @@ PANELS = [
  ("S17", "F", f"Zonation of the {n_enzymes} chain-length/saturation enzymes in each gonadal sex", ["FCG_ZON", "FCG_RNA"], "-", "FigS17F"),
  ("S17", "G", "Cers6 by gonadal sex inside each hepatocyte zone", ["FCG_ZON"], "21 gonadal female, 22 gonadal male", "FigS17G"),
  ("S17", "H", "Sphingolipid abundance by N-acyl chain length in each gonadal sex and zone of sorted hepatocytes", ["SORT"], "n = 5 mice per sex", "FigS17H"),
+ ("S17", "I", "Zonation of 20,123 genes in gonadal females against males; the four genes with opposite zonation", ["FCG_ZON"], "21 gonadal female, 22 gonadal male", "FigS17I"),
  ("S18", "A", "WD cohort QC: liver-to-body weight, sci-RNA-seq and lipid metrics", ["WD"], "one liver weight missing (n = 6 female WD)", "FigS18A"),
  ("S18", "B", "Liver weight by sex and diet", ["WD"], "n = 7 mice per sex and diet; n = 6 for female WD", "FigS18B"),
  ("S18", "C", "Representative whole livers and Sirius Red staining by sex and diet", ["WD"], "representative", "FigS18C"),

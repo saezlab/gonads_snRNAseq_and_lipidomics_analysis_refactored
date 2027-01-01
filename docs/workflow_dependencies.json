@@ -1294,6 +1294,14 @@
       "current_root"
      ],
      "mode": "scripts/reports/zonation_lipid_enzymes.R --output=FRESH_DIR; reads the FCG zonation pseudobulk counts"
+    },
+    {
+     "name": "Figure S17I: every gene zonated in opposite directions in the two gonadal sexes",
+     "paths": [
+      "results/figure_panels/FigureS17/FigureS17I.pdf"
+     ],
+     "registry_keys": [],
+     "mode": "scripts/reports/zonation_inversions.R [--output=DIR]; reads the published all-gene zonation t statistics and refits nothing"
     }
    ],
    "calls": [],
@@ -1326,7 +1334,8 @@
     "scripts/core/lipid_classes.R",
     "scripts/core/zonation_update_gdx.R",
     "scripts/reports/enzyme_zone_by_sex.R",
-    "scripts/reports/zonation_lipid_enzymes.R"
+    "scripts/reports/zonation_lipid_enzymes.R",
+    "scripts/reports/zonation_inversions.R"
    ]
   },
   {

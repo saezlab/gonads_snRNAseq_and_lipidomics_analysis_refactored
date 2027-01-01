@@ -26,7 +26,7 @@ from index_manuscript_replays import INDEX, ROOT, RUNS
 ROWS = {
     # Figure S9: the two in vitro checks of Cyp2c38, D and E, stand side by side under the older three.
     "S9": ("A", "BC", "DE"),
-    "S17": ("AB", "C", "DE", "FGH"),
+    "S17": ("AB", "CI", "DE", "FGH"),
     # Seven panels that left the main figures came to S4, S7, S8, S14 and S15 on 1 January 2027, with the next free letters.
     # Each stands in the row where the page grows least; tests/test_supplementary_figure_pages.py checks the heights.
     "S4": ("AF", "B", "C", "DE"),

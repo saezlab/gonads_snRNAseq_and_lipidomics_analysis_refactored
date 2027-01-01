@@ -192,6 +192,7 @@ artwork's own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig
 | [S17F](../current_panels.md#figs17f) | [PDF](FigureS17/FigureS17F.pdf) | [enzyme_panel_zonation](../../docs/WORKFLOW_REFERENCE.md#workflow-enzyme_panel_zonation) |
 | [S17G](../current_panels.md#figs17g) | [PDF](FigureS17/FigureS17G.pdf) | [05](../../docs/WORKFLOW_REFERENCE.md#workflow-05) |
 | [S17H](../current_panels.md#figs17h) | [PDF](FigureS17/FigureS17H.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
+| [S17I](../current_panels.md#figs17i) | [PDF](FigureS17/FigureS17I.pdf) | [05](../../docs/WORKFLOW_REFERENCE.md#workflow-05) |
 | [S18A](../current_panels.md#figs18a) | [PDF](FigureS18/FigureS18A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S18B](../current_panels.md#figs18b) | [PDF](FigureS18/FigureS18B.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S18C](../current_panels.md#figs18c) | [PDF](FigureS18/FigureS18C.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |

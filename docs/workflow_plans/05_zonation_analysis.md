@@ -247,6 +247,18 @@ Rscript scripts/reports/zonation_lipid_enzymes.R --validate-only
 Rscript scripts/reports/zonation_lipid_enzymes.R --output=results/runs/NEW_DIR
 ```
 
+## Figure S17I: the genes with opposite zonation in the two gonadal sexes
+
+`scripts/reports/zonation_inversions.R` draws the zonation t statistic of all 20,123 genes in gonadal
+females against that in gonadal males (periportal minus pericentral, so negative is pericentral) from
+`TableS10_zonation_all_gene_t_statistics.csv`. Four genes pass |t| > 4 in both sexes with opposite
+signs: *Aox3* (−11.52 / +14.72), *Spred1* (−5.30 / +6.53), *Gstt3* (+5.23 / −5.88) and *Eda* (+4.63 /
+−4.13); 2,017 pass it with the same sign. The script stops if the four, their values or the count change.
+
+```sh
+Rscript scripts/reports/zonation_inversions.R
+```
+
 ## Figure S17F: the chain-length enzyme panel, in zonation
 
 `scripts/reports/enzyme_panel_zonation.R` draws the first panel of the bottom row of Figure S17, which puts

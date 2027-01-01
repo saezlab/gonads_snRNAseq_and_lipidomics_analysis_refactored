@@ -23,7 +23,7 @@
     "S14": "ABCDEFG",
     "S15": "ABCDEFGH",
     "S16": "ABCD",
-    "S17": "ABCDEFGH",
+    "S17": "ABCDEFGHI",
     "S18": "ABCDE",
     "S19": "ABCDEFGHIJKLMNOP",
     "S20": "ABCDEFG"
@@ -2916,6 +2916,23 @@
     },
     {
       "refs": [
+        "FigS17I"
+      ],
+      "sections": [
+        "04"
+      ],
+      "title": "Every gene whose hepatocyte zonation inverts between the gonadal sexes, against all 20,123 genes tested",
+      "state": "output",
+      "producer": "05",
+      "workflows": [],
+      "assets": [
+        "scripts/reports/zonation_inversions.R",
+        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv"
+      ],
+      "note": "Stood in Figure 4 until 1 January 2027. Each point is one gene: its zonation t in gonadal females against the same statistic in gonadal males, both periportal minus pericentral, so negative is pericentral. The dashed lines are the criterion, |t| > 4 in both sexes with opposite signs. Of 20,123 genes four qualify: Aox3 (-11.52 / +14.72, interaction 18.52) and Spred1 (-5.30 / +6.53, 8.36) are pericentral in gonadal females and periportal in gonadal males; Gstt3 (+5.23 / -5.88, -7.85) and Eda (+4.63 / -4.13, -6.20) are the reverse. 2,017 genes pass the same threshold in both sexes with the same sign. The four are not among the 173 sex-polarised zonation genes. The criterion is stricter than a 5% FDR because a gene zonated in one sex only can cross a looser threshold in the other by chance. Each marked point shows the zone in females on its left half and in males on its right half. Values beyond +/- 20 t are drawn on the border."
+    },
+    {
+      "refs": [
         "FigS18A"
       ],
       "sections": [
@@ -5225,23 +5242,6 @@
     },
     {
       "refs": [
-        "old_Fig4C"
-      ],
-      "sections": [
-        "04"
-      ],
-      "title": "Every gene whose hepatocyte zonation inverts between the gonadal sexes, against all 20,123 genes tested",
-      "state": "output",
-      "producer": "05",
-      "workflows": [],
-      "assets": [
-        "scripts/reports/zonation_inversions.R",
-        "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_all_gene_t_statistics.csv"
-      ],
-      "note": "Left Figure 4 on 1 January 2027, when the figure was rebuilt around the spatial assays; where it goes is not decided yet. Its script still draws it. Each point is one gene: its zonation t in gonadal females against the same statistic in gonadal males, both periportal minus pericentral, so negative is pericentral. The dashed lines are the criterion, |t| > 4 in both sexes with opposite signs. Of 20,123 genes four qualify: Aox3 (-11.52 / +14.72, interaction 18.52) and Spred1 (-5.30 / +6.53, 8.36) are pericentral in gonadal females and periportal in gonadal males; Gstt3 (+5.23 / -5.88, -7.85) and Eda (+4.63 / -4.13, -6.20) are the reverse. 2,017 genes pass the same threshold in both sexes with the same sign. The four are not among the 173 sex-polarised zonation genes. The criterion is stricter than the 5% FDR of Figure 4B because a gene zonated in one sex only can cross a looser threshold in the other by chance. Each marked point shows the zone in females on its left half and in males on its right half. Values beyond +/- 20 t are drawn on the border."
-    },
-    {
-      "refs": [
         "old_Fig4J"
       ],
       "sections": [
@@ -5801,7 +5801,7 @@
       "02": "2e13bb0e80a5963ab9b79d894f0980f91c9f5425a6741f589bf4e4d06c3ad276",
       "03": "e530abef2d1e90c8748cc86339c2f8790ac949015dde3d4f5ab02a54a53f26b3",
       "04": "4a71874b5a4fc74f8a330fc8f60565ec26ed2e050592206bbbfd217f51962567",
-      "05": "039db6121dd81c85f2c4e0bd5da5430e945a9bdc8500dbc0781481668c1a0a69",
+      "05": "267e787820eadd1e4ff4a8ea6791400558e0107ba16867e521aed7818a4e51f7",
       "05b": "3dcb9134d13369b22598ada8db3833194adf5af2098923239cc7f30fd6de09ba",
       "05c": "833ac8fda403b276f7e79e474aaa1ce174edcfad0be446c3e0bc4b8510de12a7",
       "06": "688028fd9d479d95b2c49adf11f4fbac05550ae226c974676e970f5e566e51b0",
@@ -5826,7 +5826,7 @@
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "0cb828c17862176b4824609c09af1a3a78aaf99a1f4105254419a3725586bf0b",
       "29": "000e0679c526987c40580e7630a2ea3dec82362ba149b67437ee20ca6e42b15d",
-      "30": "e660f7ad46eeedc6a953fea05d327f17bb34e2e57b43b9b11a4bd4a95ef33ad5",
+      "30": "9c13f615373cd777918221fe0e102dfb017d5a0378c6e9b03e0106accf4d0952",
       "31": "14350126a3d59c006f5e9c2ee289839215dbef9b447943224b84c5017f4aab3a",
       "32": "96f456fd9cb50499655f001c83bef8cd006dd18601c42bc0a3d8c05d571661f3",
       "33": "024bd0ff820bc119e916b637cfcdc028e981e003bc6ebc1ffa3356fad7c5d607",
@@ -5895,11 +5895,11 @@
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "bca0f5f4979621cbfb694c23c81f53f2cfdec4a6593f2d55af0cdfd9534f3555",
+      "scripts/reports": "9fb28f8c99229fa5e2dd1f5abe6e03e5833d66a178d59a75942d1056d51f6f7f",
       "scripts/runners": "dbc242ac2370edc17198f919dec763467c0fbeb1d54ee11e1a43780af0a8d9c5",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "4299101aec8555d47a9420473478633218d9d9c78e2c69ca26b61c78a44330aa"
+      "tests": "595807dcfc8b047b41cdfc190106fecb219421134e2a1ec96b78f2f02a7b257d"
     }
   }
 }
