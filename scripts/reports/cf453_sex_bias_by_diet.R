@@ -700,8 +700,8 @@ sbd_panel_s19f <- function(result) {
       guide = ggplot2::guide_legend(override.aes = list(colour = "black", fill = c("black", "white")))) +
     ggplot2::scale_x_continuous(breaks = d$x, labels = sprintf("%s (%d)", d$lipid_class, d$lipids), expand = ggplot2::expansion(add = .6)) +
     ggplot2::scale_y_continuous(labels = scales::label_number(style_negative = "minus")) +
-    ggplot2::labs(x = NULL, y = "Male − female<br>(log2)") + msp_theme(7) + msp_markdown_titles("y") +
-    ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1, vjust = 1, size = 6.5),
+    ggplot2::labs(x = NULL, y = "Log2 ratio") + ggplot2::coord_cartesian(clip = "off") + msp_y_end_symbols("male", "female", left = 19) + msp_theme(8) +
+    ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1, vjust = 1, size = 7),
       legend.position = "top", legend.margin = ggplot2::margin(0, 0, 0, 0), legend.box.spacing = grid::unit(.5, "mm"))
 }
 
@@ -720,7 +720,10 @@ sbd_panel_s19e <- function(result) {
     # Typographic minus, as in S20B and S19E.
     ggplot2::scale_x_continuous(labels = scales::label_number(style_negative = "minus")) +
     ggplot2::scale_y_continuous(labels = scales::label_number(style_negative = "minus")) +
-    ggplot2::coord_fixed(xlim = c(-limit, limit), ylim = c(-limit, limit)) +
+    ggplot2::coord_fixed(xlim = c(-limit, limit), ylim = c(-limit, limit), clip = "off") +
+    # The symbols mark the direction of the diet effect on the sex difference: positive = the male-minus-female
+    # difference is larger on Western diet.
+    msp_x_end_symbols("female", "male", below = 15.5) + msp_y_end_symbols("male", "female", left = 20) +
     # The BOLD STAYS HERE, and in this figure only. James narrowed the rule on 28 December 2026 -
     # bold "should only be done for plots like old 2E and old 2D which show two similar measures and
     # bolding one word helps to distinguish them" - and this panel is exactly that case: both axes

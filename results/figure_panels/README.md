@@ -204,6 +204,15 @@ artwork's own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig
 | [S19E](../current_panels.md#figs19e) | [PDF](FigureS19/FigureS19E.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
 | [S19F](../current_panels.md#figs19f) | [PDF](FigureS19/FigureS19F.pdf) | [16](../../docs/WORKFLOW_REFERENCE.md#workflow-16) |
 | [S19G](../current_panels.md#figs19g) | [PDF](FigureS19/FigureS19G.pdf) | [16](../../docs/WORKFLOW_REFERENCE.md#workflow-16) |
+| [S19H](../current_panels.md#figs19h) | [PDF](FigureS19/FigureS19H.pdf) | [cf453_fcg_networks](../../docs/WORKFLOW_REFERENCE.md#workflow-cf453_fcg_networks) |
+| [S19I](../current_panels.md#figs19i) | [PDF](FigureS19/FigureS19I.pdf) | [cf453_fcg_networks](../../docs/WORKFLOW_REFERENCE.md#workflow-cf453_fcg_networks) |
+| [S19J](../current_panels.md#figs19j) | [PDF](FigureS19/FigureS19J.pdf) | [cf453_fcg_networks](../../docs/WORKFLOW_REFERENCE.md#workflow-cf453_fcg_networks) |
+| [S19K](../current_panels.md#figs19k) | [PDF](FigureS19/FigureS19K.pdf) | [cf453_fcg_networks](../../docs/WORKFLOW_REFERENCE.md#workflow-cf453_fcg_networks) |
+| [S19L](../current_panels.md#figs19l) | [PDF](FigureS19/FigureS19L.pdf) | [cf453_fcg_networks](../../docs/WORKFLOW_REFERENCE.md#workflow-cf453_fcg_networks) |
+| [S19M](../current_panels.md#figs19m) | [PDF](FigureS19/FigureS19M.pdf) | [cf453_fcg_networks](../../docs/WORKFLOW_REFERENCE.md#workflow-cf453_fcg_networks) |
+| [S19N](../current_panels.md#figs19n) | [PDF](FigureS19/FigureS19N.pdf) | [cf453_fcg_networks](../../docs/WORKFLOW_REFERENCE.md#workflow-cf453_fcg_networks) |
+| [S19O](../current_panels.md#figs19o) | [PDF](FigureS19/FigureS19O.pdf) | [cf453_fcg_networks](../../docs/WORKFLOW_REFERENCE.md#workflow-cf453_fcg_networks) |
+| [S19P](../current_panels.md#figs19p) | [PDF](FigureS19/FigureS19P.pdf) | [cf453_fcg_networks](../../docs/WORKFLOW_REFERENCE.md#workflow-cf453_fcg_networks) |
 | [S20A](../current_panels.md#figs20a) | [PDF](FigureS20/FigureS20A.pdf) | [19](../../docs/WORKFLOW_REFERENCE.md#workflow-19) |
 | [S20B](../current_panels.md#figs20b) | [PDF](FigureS20/FigureS20B.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
 | [S20C](../current_panels.md#figs20c) | [PDF](FigureS20/FigureS20C.pdf) | [6BE_revised](../../docs/WORKFLOW_REFERENCE.md#workflow-6be_revised) |

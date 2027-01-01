@@ -463,3 +463,21 @@ The number of stable links over all four blocks is therefore no longer above cha
 - **Change of the drawn links.** Fisher's z on the 20 links drawn on both diets: smallest uncorrected p = 0.21.
 
 The correlations rest on seven mice each, and single links should not be interpreted.
+
+## Figures S19H to S19P (1 January 2027)
+
+`scripts/reports/cf453_fcg_networks.R` computes and `scripts/reports/cf453_fcg_networks_panels.R` draws them. Tables:
+[README](../../results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/README.md).
+
+- **S19H to S19J, zonation.** The model of Figure 6F on the 14 mice of one diet. The colored genes are the 111 of Figure 6F; nothing is
+  selected again. All 111 keep the direction of their zonation on both diets. In the other sex, 18 on SD and 19 on WD lie outside |t| < 1.
+- **S19K to S19M, the Figure 3C network.** Both sexes pooled, 14 mice per diet, |r| >= 0.765 (the p of |r| = 0.65 at n = 21). 3 of its 10
+  lipids are measured, so 9 of 25 links can be tested: 7 are kept on SD and 6 on WD. Shuffling within each sex gives as many
+  (p = 0.998 and 1.0), so the sex difference alone explains them.
+- **S19N to S19P, the Figure 5D network.** Within sex and zone, 7 mice, |r| >= 0.65. 16 of 24 links can be tested: 2 are kept on SD and 1 on
+  WD, as expected by chance (p = 0.24 and 0.53).
+- **Change between diets.** Fisher's z on 9 and 22 pairs: smallest BH q 0.23 and 0.067. No diet effect on a link is shown.
+
+The page stands at one scale, 0.737, set by its height (929 pt), so 7 pt type prints at 5.2 pt. `results/figure_panels/supp_figure_layout.csv`
+holds the scale, the place of every panel and letter, and the page height; `assemble_supplementary_figures.py` reads it and stops when a
+panel changes its page size. The panel script divides the line widths measured in print by the scale.

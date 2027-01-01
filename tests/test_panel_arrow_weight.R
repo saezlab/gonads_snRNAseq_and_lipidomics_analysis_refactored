@@ -71,8 +71,10 @@ ARROW_MIGRATION <- list()
 # Figures 1A and old 2A pass their shaft as a field of a per-figure spec, so the call site reads
 # `spec$shaft` and no call-site rule can resolve it. The field is a named constant, and this is
 # where that constant is checked instead.
+# The arrows of Figures S19K and S19N are divided by the scale of their page (CFP_ARROW_PT / CFP_SCALE), so that they print at it.
 ARROW_INDIRECT <- list(
-  "scripts/reports/fcg_design_schematic.R" = "FCG_ARROW_PT")
+  "scripts/reports/fcg_design_schematic.R" = "FCG_ARROW_PT",
+  "scripts/reports/cf453_fcg_networks_panels.R" = "CFP_ARROW_PT")
 
 sources <- sort(list.files("scripts", pattern = "\\.R$", recursive = TRUE, full.names = TRUE))
 stopifnot("No R scripts were found to check" = length(sources) > 50L)

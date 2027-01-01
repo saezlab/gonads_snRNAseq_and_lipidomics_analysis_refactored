@@ -19,7 +19,7 @@ RDS or h5ad object. The promoted copy is in
 | File | Part | Content |
 | --- | --- | --- |
 | `TableS30_cohort_dataset_panels.csv` | a | One row per dataset (45), grouped by the cohort it came from (27): origin, cohort with its internal identifier, strain or source, design and groups, animals or donors, dataset, samples in the dataset, main-figure panels, supplementary-figure panels |
-| `TableS30.csv` | b | One row per panel (170) and per supplementary table (S1–S33): figure, panel, what is shown, dataset, strain, platform, unit of n, n per group, total n, exclusions, source workflow and files (from `docs/manuscript_index.json`), confidence, the n the legend states, and the counting evidence |
+| `TableS30.csv` | b | One row per panel (195) and per supplementary table (S1–S33): figure, panel, what is shown, dataset, strain, platform, unit of n, n per group, total n, exclusions, source workflow and files (from `docs/manuscript_index.json`), confidence, the n the legend states, and the counting evidence |
 | `TableS30_inputs.csv` | c | Every file read, with its SHA-256 |
 | `TableS30_cohorts.csv` | not submitted | The counting evidence: one row per comparison key (47) with the fields of part (b), the file the count came from, and the cohort and dataset of part (a) the key belongs to |
 | `TableS30_discrepancies.csv` | not submitted | Legend or Methods statements set against the data, with a severity |

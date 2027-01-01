@@ -32,6 +32,7 @@ PANEL_MANIFEST = "panel_manifest.csv"
 # none is in panel_manifest.csv, and all are kept when the shelf is rewritten.
 CONNECTOR_MANIFEST = "connector_manifest.csv"
 MAIN_LAYOUT = "main_figure_layout.csv"
+SUPP_LAYOUT = "supp_figure_layout.csv"
 GAP_CATEGORIES = ("missing_computational_results", "external_artwork", "pending_experimental_data")
 
 
@@ -299,7 +300,7 @@ def check_existing_shelf(catalog, files):
               if (path.is_file() or path.is_symlink()) and path.name != ".DS_Store"
               and path.relative_to(PANEL_ROOT).parts[0] not in (*ASSEMBLED, ORPHANED)}
     extra = (actual - recorded.keys() - kept_beside_panels()
-             - {Path("README.md"), Path(PANEL_MANIFEST), Path(CONNECTOR_MANIFEST), Path(MAIN_LAYOUT)})
+             - {Path("README.md"), Path(PANEL_MANIFEST), Path(CONNECTOR_MANIFEST), Path(MAIN_LAYOUT), Path(SUPP_LAYOUT)})
     if extra:
         raise ValueError("The panel folder also contains files outside the manifest: " + ", ".join(map(str, sorted(extra))))
     for path, row in recorded.items():
@@ -375,7 +376,7 @@ def refresh(catalog):
                         shutil.copytree(PANEL_ROOT / folder, staged / folder)
                 # The connector pages and their ledger, and the measured main-figure layout, are not
                 # panels and are not rewritten here, so they have to be carried across too.
-                for name in sorted(kept_beside_panels() | {Path(CONNECTOR_MANIFEST), Path(MAIN_LAYOUT)}):
+                for name in sorted(kept_beside_panels() | {Path(CONNECTOR_MANIFEST), Path(MAIN_LAYOUT), Path(SUPP_LAYOUT)}):
                     if (PANEL_ROOT / name).is_file():
                         (staged / name).parent.mkdir(parents=True, exist_ok=True)
                         shutil.copyfile(PANEL_ROOT / name, staged / name)

@@ -29,6 +29,8 @@ CONNECTORS = "connector_manifest.csv"
 # from those files on 25 December 2026 and read by scripts/reports/assemble_main_figures.py. Layout,
 # not a panel, so it is not in the panel manifest.
 MAIN_LAYOUT = "main_figure_layout.csv"
+# The same for supplementary figures that are not packed into rows, read by assemble_supplementary_figures.py.
+SUPP_LAYOUT = "supp_figure_layout.csv"
 ARTBOARD = (612.0, 792.0)
 PAGE_HEIGHTS = {"6": 661.0}  # as in assemble_main_figures.py
 STATES = {
@@ -211,7 +213,7 @@ def check_canonical_panels(spec, inventory):
               and not path.startswith(CANON + "/" + CANDIDATES)
               and not path.startswith(CANON + "/" + ORPHANED)}
     extra = actual - recorded - check_connector_pages(inventory) - {ledger, f"{CANON}/README.md", f"{CANON}/{SUPERSEDED}README.md",
-                                 f"{CANON}/{CANDIDATES}README.md", f"{CANON}/{MAIN_LAYOUT}"}
+                                 f"{CANON}/{CANDIDATES}README.md", f"{CANON}/{MAIN_LAYOUT}", f"{CANON}/{SUPP_LAYOUT}"}
     assert not extra, ("Canonical panel files missing from the manifest", sorted(extra))
     check_main_figure_layout(spec, inventory)
     check_orphaned_panels(spec, inventory)

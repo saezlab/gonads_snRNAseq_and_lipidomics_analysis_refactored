@@ -90,6 +90,9 @@ INK_GAP = 19.5
 FIGURE_SCALE = {"S7": 0.82, "S17": 0.88}
 # Points, at 100%, a panel stands below the top of its row, so that the x axes of a row are level: S17F, G and H.
 PANEL_DROP = {"FigS17F": 3.73, "FigS17G": 0.52}
+# Figures whose panels stand at fixed places instead of being packed into rows: one row per panel, in points from the top
+# left corner of the page, with the scale, the place of the letter and its size. S19 since 1 January 2027.
+LAYOUT = PANEL_ROOT / "supp_figure_layout.csv"
 
 
 class Slot:
@@ -249,10 +252,40 @@ def draw_placeholder(drawing, figure, slot, x, y, scale):
         drawing.drawCentredString(x + width / 2, start - number * size * 1.3, line)
 
 
-def assemble(figure, curated, slots, directory):
-    sized = fit_page(pack_rows(curated, slots), FIGURE_SCALE.get(figure, 1))
-    gaps = row_gaps(figure, sized)
-    page = (PAGE_WIDTH, page_height(sized, gaps))
+def read_layout():
+    """The rows of supp_figure_layout.csv by figure, then by panel reference."""
+    fixed = {}
+    with LAYOUT.open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            fixed.setdefault(row["figure"], {})[row["reference"]] = row
+    return fixed
+
+
+def place_fixed(figure, slots, rows, height_of_page):
+    """Every panel where supp_figure_layout.csv puts it, in the form place() returns, with the letter's place and size."""
+    if set(rows) != {slot.ref for slot in slots}:
+        raise ValueError(f"supp_figure_layout.csv and the manuscript index name different panels of {figure}")
+    for slot in slots:
+        row = rows[slot.ref]
+        if slot.page is None or max(abs(slot.width - float(row["width_pt"])), abs(slot.height - float(row["height_pt"]))) > .02:
+            raise ValueError(f"{slot.ref} no longer has the page size supp_figure_layout.csv was made for")
+        yield (int(row["row"]), int(row["column"]), slot, float(row["left_pt"]), height_of_page - float(row["top_pt"]),
+               float(row["scale"]), (float(row["letter_x_pt"]), height_of_page - float(row["letter_baseline_pt"]),
+                                     float(row["letter_size_pt"])))
+
+
+def assemble(figure, curated, slots, directory, fixed=None):
+    if fixed:
+        heights = {float(row["page_height_pt"]) for row in fixed.values()}
+        if len(heights) != 1:
+            raise ValueError(f"supp_figure_layout.csv gives {figure} more than one page height")
+        page = (PAGE_WIDTH, heights.pop())
+        positions = place_fixed(figure, slots, fixed, page[1])
+    else:
+        sized = fit_page(pack_rows(curated, slots), FIGURE_SCALE.get(figure, 1))
+        gaps = row_gaps(figure, sized)
+        page = (PAGE_WIDTH, page_height(sized, gaps))
+        positions = ((*item, (item[3], item[4] - LETTER_DROP, LETTER_SIZE)) for item in place(sized, page[1], gaps))
     labels_pdf = io.BytesIO()
     # The canvas declares its initial font in every page's resources whether or not a glyph is
     # set in it, so it starts on the panel letters' face and the page carries no unembedded one.
@@ -262,7 +295,7 @@ def assemble(figure, curated, slots, directory):
     writer.add_metadata({"/Title": f"Figure {figure}"})
     sheet = writer.add_blank_page(*page)
     placements = []
-    for row, column, slot, x, top, scale in place(sized, page[1], gaps):
+    for row, column, slot, x, top, scale, (letter_x, letter_y, letter_size) in positions:
         y = top - (slot.height + PANEL_DROP.get(slot.ref, 0)) * scale
         if slot.page is None:
             draw_placeholder(drawing, figure, slot, x, y, scale)
@@ -271,8 +304,8 @@ def assemble(figure, curated, slots, directory):
             sheet.merge_transformed_page(slot.page, Transformation().translate(-float(box.left), -float(box.bottom))
                                          .scale(scale).translate(x, y))
         drawing.setFillGray(0)
-        drawing.setFont(FONTS["letter"], LETTER_SIZE)
-        drawing.drawString(x, top - LETTER_DROP, slot.letter)
+        drawing.setFont(FONTS["letter"], letter_size)
+        drawing.drawString(letter_x, letter_y, slot.letter)
         placements.append((figure, slot.letter, slot.ref, row, column,
                            "panel" if slot.page is not None else "placeholder", slot.entry.get("state", ""),
                            slot.entry["title"], os.path.relpath(slot.source, OUTPUT) if slot.source else "",
@@ -328,7 +361,8 @@ def write_index(staging, layout, placements):
              "Each page is as wide as the main figures' artboard (612 pt) and as tall as its panels need, so a",
              "supplementary figure placed at the manuscript's column width reaches the reader at the same",
              "magnification as a main figure. The letters are the main figures' Arial Bold 12 pt. No figure title is",
-             "drawn: the manuscript legend carries it.", "",
+             "drawn: the manuscript legend carries it. Figures listed in",
+             "[supp_figure_layout.csv](../supp_figure_layout.csv) stand at fixed places, with letters at the scale of the page.", "",
              f"[Manuscript index]({quote_rel(INDEX)}) · [Panel placement, scale and source hashes](assembly.csv)", "",
              "| Figure | Panels | Manuscript panels | Page (mm) | Scale |", "| --- | --- | --- | --- | --- |"]
     for figure, original, group, curated in layout:
@@ -383,6 +417,7 @@ def main():
     FONTS.update(register_fonts())
     manifest = read_manifest()
     try:
+        fixed = read_layout()
         layout = plan(figures, spec)
         with tempfile.TemporaryDirectory(prefix=".full-supp-", dir=PANEL_ROOT.parent) as scratch:
             staging = Path(scratch) / "ready"
@@ -395,7 +430,7 @@ def main():
                     slot = read_slot(ref, letter, entries[ref], manifest.get(ref))
                     slot.letter = new_letter
                     slots.append(slot)
-                placements.extend(assemble(figure, curated, slots, staging))
+                placements.extend(assemble(figure, curated, slots, staging, fixed.get(figure)))
             write_index(staging, layout, placements)
             if OUTPUT.exists():
                 shutil.rmtree(OUTPUT)

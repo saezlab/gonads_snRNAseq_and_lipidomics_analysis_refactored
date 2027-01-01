@@ -25,7 +25,7 @@
     "S16": "ABCD",
     "S17": "ABCDEFGH",
     "S18": "ABCDE",
-    "S19": "ABCDEFG",
+    "S19": "ABCDEFGHIJKLMNOP",
     "S20": "ABCDEFG"
   },
   "continuation_panels": [],
@@ -3110,7 +3110,7 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/body_weight.csv",
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/body_weight_summary.csv"
       ],
-      "note": "The Workflow 14 lipid model refitted with body weight as a covariate, for the 249 lipids with a diet-by-sex interaction."
+      "note": "The Workflow 14 lipid model refitted with body weight as a covariate, for the 249 lipids with a diet-by-sex interaction. The sex symbols at the axis ends mark the direction of the diet effect on the sex difference: positive means a larger male-minus-female difference on the Western diet, not more lipid in males."
     },
     {
       "refs": [
@@ -3173,6 +3173,207 @@
         "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/tables/agreement_with_fcg.csv"
       ],
       "note": "The Figure 3 network and the Figure 5 genes with the sexes pooled, and the Figure 5 links within one sex, each on SD and WD, with 95% ranges from whole-mouse permutations."
+    },
+    {
+      "refs": [
+        "FigS19H"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "Zonation on the standard diet of the genes zonated in one sex",
+      "state": "output",
+      "producer": "cf453_fcg_networks",
+      "workflows": [
+        "14",
+        "15"
+      ],
+      "assets": [
+        "scripts/reports/cf453_fcg_networks.R",
+        "scripts/reports/cf453_fcg_networks_panels.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/tables/zonation_t_by_diet.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_by_diet/tables/selected_genes.csv"
+      ],
+      "note": "Zonation t (periportal minus pericentral) in females against males for 20,123 genes, from a limma model of the 14 mice of this diet with the mouse as a block. Colored: the 111 genes of Figure 6F, selected once on all 28 mice with the diet in the model, so the same genes stand on both diets; 18 of them lie outside |t| < 1 of the other sex on this diet alone. Named: the three genes of each sex and zone with the largest joint interaction |t|. Points beyond 15 are drawn at 15."
+    },
+    {
+      "refs": [
+        "FigS19I"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "Zonation on the Western diet of the genes zonated in one sex",
+      "state": "output",
+      "producer": "cf453_fcg_networks",
+      "workflows": [
+        "14",
+        "15"
+      ],
+      "assets": [
+        "scripts/reports/cf453_fcg_networks.R",
+        "scripts/reports/cf453_fcg_networks_panels.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/tables/zonation_t_by_diet.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_by_diet/tables/selected_genes.csv"
+      ],
+      "note": "Zonation t (periportal minus pericentral) in females against males for 20,123 genes, from a limma model of the 14 mice of this diet with the mouse as a block. Colored: the 111 genes of Figure 6F, selected once on all 28 mice with the diet in the model, so the same genes stand on both diets; 19 of them lie outside |t| < 1 of the other sex on this diet alone. Named: the three genes of each sex and zone with the largest joint interaction |t|. Points beyond 15 are drawn at 15."
+    },
+    {
+      "refs": [
+        "FigS19J"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "Number of genes zonated in one sex",
+      "state": "output",
+      "producer": "cf453_fcg_networks",
+      "workflows": [
+        "14",
+        "15"
+      ],
+      "assets": [
+        "scripts/reports/cf453_fcg_networks_panels.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_by_diet/tables/selected_genes.csv"
+      ],
+      "note": "The 111 genes of Figure 6F by sex and zone: ovaries 13 periportal and 13 pericentral, testes 51 pericentral and 34 periportal. One selection on both diets together, so one plot serves S19H and S19I."
+    },
+    {
+      "refs": [
+        "FigS19K"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "The Cyp network of Figure 3C in the FCG mice",
+      "state": "output",
+      "producer": "cf453_fcg_networks",
+      "workflows": [
+        "03",
+        "04"
+      ],
+      "assets": [
+        "scripts/reports/cf453_fcg_networks_panels.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/tables/network_pairs.csv"
+      ],
+      "note": "Figure 3C redrawn with a gene in the middle and its lipids in two columns, as the reference for S19L and S19M. Same 25 links, signs and node colors."
+    },
+    {
+      "refs": [
+        "FigS19L"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "The Cyp network in the diet cohort, standard diet",
+      "state": "output",
+      "producer": "cf453_fcg_networks",
+      "workflows": [
+        "03",
+        "04",
+        "14",
+        "15"
+      ],
+      "assets": [
+        "scripts/reports/cf453_fcg_networks.R",
+        "scripts/reports/cf453_fcg_networks_panels.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/tables/network_pairs.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/tables/network_summary.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/tables/network_change_between_diets.csv"
+      ],
+      "note": "The excerpt of Figure 3C, 25 links of 4 genes and 10 lipids, in the 14 CF453 mice of one diet, both sexes pooled as in Figure 3. 3 of the 10 lipids are measured in CF453, which leaves 9 links. Kept: |r| >= 0.765 with the sign of the FCG link, the p of |r| = 0.65 at n = 21 carried to n = 14. Of these 9, 7 are kept and 2 lost. Shuffling the lipid profiles among all mice keeps almost none (p <= 0.0004), shuffling within each sex keeps as many as observed (p = 0.998): the sex difference alone explains the kept links. Not drawn: pairs of Cyp2c38 above the cutoff in both cohorts that the published network leaves out (network_pairs.csv, state 'also in FCG'). No diet effect on these links was found."
+    },
+    {
+      "refs": [
+        "FigS19M"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "The Cyp network in the diet cohort, Western diet",
+      "state": "output",
+      "producer": "cf453_fcg_networks",
+      "workflows": [
+        "03",
+        "04",
+        "14",
+        "15"
+      ],
+      "assets": [
+        "scripts/reports/cf453_fcg_networks.R",
+        "scripts/reports/cf453_fcg_networks_panels.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/tables/network_pairs.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/tables/network_summary.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/tables/network_change_between_diets.csv"
+      ],
+      "note": "The excerpt of Figure 3C, 25 links of 4 genes and 10 lipids, in the 14 CF453 mice of one diet, both sexes pooled as in Figure 3. 3 of the 10 lipids are measured in CF453, which leaves 9 links. Kept: |r| >= 0.765 with the sign of the FCG link, the p of |r| = 0.65 at n = 21 carried to n = 14. Of these 9, 6 are kept and 3 lost. Shuffling the lipid profiles among all mice keeps almost none (p <= 0.0004), shuffling within each sex keeps as many as observed (p = 1.0): the sex difference alone explains the kept links. Not drawn: pairs of Cyp2c38 above the cutoff in both cohorts that the published network leaves out (network_pairs.csv, state 'also in FCG'). No diet effect on these links was found."
+    },
+    {
+      "refs": [
+        "FigS19N"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "The zonal networks of Figure 5D in the FCG mice",
+      "state": "output",
+      "producer": "cf453_fcg_networks",
+      "workflows": [
+        "05"
+      ],
+      "assets": [
+        "scripts/reports/cf453_fcg_networks_panels.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/tables/network_pairs.csv"
+      ],
+      "note": "Figure 5D redrawn in the format of S19K, as the reference for S19O and S19P. Same 24 links and signs."
+    },
+    {
+      "refs": [
+        "FigS19O"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "The zonal networks in the diet cohort, standard diet",
+      "state": "output",
+      "producer": "cf453_fcg_networks",
+      "workflows": [
+        "05",
+        "14",
+        "15"
+      ],
+      "assets": [
+        "scripts/reports/cf453_fcg_networks.R",
+        "scripts/reports/cf453_fcg_networks_panels.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/tables/network_pairs.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/tables/network_summary.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/tables/network_change_between_diets.csv"
+      ],
+      "note": "The 24 links of Figure 5D in the 7 mice of one sex and diet, each gene within its sex and zone. 16 links are testable. Cutoff |r| >= 0.65, the published rule of Figure 5. Kept 2 (p = 0.24), lost 14, gained 2 (5.4 expected, p = 0.94). Neither number differs from chance (whole lipid profiles shuffled within each sex). Fisher's z test of SD against WD: no pair at BH q <= 0.05 (smallest q 0.067 over the 22 drawn pairs)."
+    },
+    {
+      "refs": [
+        "FigS19P"
+      ],
+      "sections": [
+        "06"
+      ],
+      "title": "The zonal networks in the diet cohort, Western diet",
+      "state": "output",
+      "producer": "cf453_fcg_networks",
+      "workflows": [
+        "05",
+        "14",
+        "15"
+      ],
+      "assets": [
+        "scripts/reports/cf453_fcg_networks.R",
+        "scripts/reports/cf453_fcg_networks_panels.R",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/tables/network_pairs.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/tables/network_summary.csv",
+        "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/tables/network_change_between_diets.csv"
+      ],
+      "note": "The 24 links of Figure 5D in the 7 mice of one sex and diet, each gene within its sex and zone. 16 links are testable. Cutoff |r| >= 0.65, the published rule of Figure 5. Kept 1 (p = 0.53), sign reversed 3, lost 12, gained 4 (5.5 expected, p = 0.75). Neither number differs from chance (whole lipid profiles shuffled within each sex). Fisher's z test of SD against WD: no pair at BH q <= 0.05 (smallest q 0.067 over the 22 drawn pairs)."
     },
     {
       "refs": [
@@ -5613,11 +5814,11 @@
       "11": "c1eacc77f15ef8c5f49f8cf861fdf36d440e1ecef7862544f13b6634598b502e",
       "12": "03600e1c5102ac1109978493564ade83dcfff7340e4ee7b43265bc7009fd7d89",
       "14": "520cdf347ba88985f8b05b5f7f42f9e15990bde468bb6642c42bb7448933ab18",
-      "15": "5ad474505e439b3427ec3908a271ca85797aab40da0b7bcbae13ece3e0327b83",
-      "16": "66e5dfd5f58927c28edd686f58e1eff000f325f69fbad970ac5e91068a0c15e4",
+      "15": "c222d4726e8ad0b53f811b195766946bccd7c07a7955bbd03c2fafa50bf42044",
+      "16": "eb9c7ebabb533130aafcd5f8c86a23f42f57a2a6b4a3cb1417d430c2359967dc",
       "17": "51fce90c864debb854137f3e0d997af338b58750272cd7a231f1e65a7f698556",
       "18": "83cfe99b96c9a897a8ca06b7d76c613f40ef6725f3589a3aeca06d3fd814e43a",
-      "19": "8ec9e77d6ab9921552f7d670b4dc3620fb625800dcfe5442787b4c0ad639f0f0",
+      "19": "bf455d62e0a9398079a6903db472dd8137db7099ee846fb95a5a22d5c24f2b14",
       "23": "5703ff773d60a722005bf9d97a789ea0f9a1aef684f2ddc33dddc33f3084048f",
       "24": "d2b8fc6ac6497bc3ebed6a1b8713eee3ba1ba35288911d62b667b822180f8d58",
       "25": "3232628295c3ee76d5d3d802e4ad6c7859c21879c3ae78c14e37d407e26ab708",
@@ -5625,7 +5826,7 @@
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "0cb828c17862176b4824609c09af1a3a78aaf99a1f4105254419a3725586bf0b",
       "29": "000e0679c526987c40580e7630a2ea3dec82362ba149b67437ee20ca6e42b15d",
-      "30": "4cdc59c6fb7624ef433f0219eeb7b679ca6e3fe0aac22dae49e2c3195cc318ba",
+      "30": "e660f7ad46eeedc6a953fea05d327f17bb34e2e57b43b9b11a4bd4a95ef33ad5",
       "31": "14350126a3d59c006f5e9c2ee289839215dbef9b447943224b84c5017f4aab3a",
       "32": "96f456fd9cb50499655f001c83bef8cd006dd18601c42bc0a3d8c05d571661f3",
       "33": "024bd0ff820bc119e916b637cfcdc028e981e003bc6ebc1ffa3356fad7c5d607",
@@ -5664,13 +5865,14 @@
       "MOON_RELAXED": "f7d96bec97bf16df8afd83b0e1310648750e43f54a82ae81d833b64fe2c15c7c",
       "MOON_TF_TO_LIPID": "219e6767f9d7dd57aa505c2ff82a90f05e2da8f93f5d68aa2394d4250f9ca749",
       "PKN": "8549c694bc70b5975f9bef1c0c72aaa3f5c7bf1e2279e1c9f90a7567dc8bd364",
-      "cf453_gene_lipid_by_diet": "7d5d6f5f1afe73b55030530e71f87effea44515545b9cd946fe380f86246d825",
+      "cf453_fcg_networks": "176989733cfa3c84f0559ed9323a41150642fc63fc1e7476074f311896a24f77",
+      "cf453_gene_lipid_by_diet": "91d6fbebd6334112859d773ead4693d5e6df5983ed76e62ad1c0d6fb8183efb5",
       "enzyme_knockdown_arm_grid": "025a2e8708d49ea2d1dd4992bc09997deeb5133e13ffcd69560f23e347785e57",
       "enzyme_knockdown_class_survey": "865fe5d8abadaf7f100fae92f0da0a9f4c19a1c8947697ecd0afb08d46592d2d",
       "enzyme_knockdown_design_schematic": "6e212fbeb93863ed8dbf9b061b99bbcaa1e058067b3355fe5085d72af8604ba8",
       "enzyme_panel_zonation": "07c7aab4cf5c4ef5816b85f0b9cb33b9001998477e586caa65b398aef979a1f9",
       "mouse_proteome_panels": "a7708b238660df7a65360138e3a5228eabe6008bab78cd94c81dc42074bdd2bc",
-      "saved_manuscript_panels": "2773de0b9a6b4eeaccbdaace1e58c294605bd292a02dea1032532d32ffbae235",
+      "saved_manuscript_panels": "04fb911f675e262cee0f5a2e1866db6e6597c3ca8980b1c8acbce2399fe22cfb",
       "spatial_sorting_design_schematic": "34e45db20d1dd61cc0fef2bad99bd20e3442fd027c3b0aa8650a38cebf43283e",
       "sphingolipid_chain_length_panels": "9ede68f3e43bfd2f960540c90634061d23b4993cb1a19871e133087cc4df9b44"
     },
@@ -5689,15 +5891,15 @@
       "scripts/core/xenium": "ae8a87956ec7767cd53c4c95c902341d4522f1fd0492d3423f4b0f5e2344c871",
       "scripts/figures": "7c602a73092ddc8a8bca7e4d678059d5e7a8fba7812c6cb27301f508176c42d3",
       "scripts/figures/assemble": "9b80c26838cce7554ee11d5e6e49f557a185115af473d16b5816884be97cf237",
-      "scripts/maintenance": "fe01f39a057e74c60403419086eed62af0c169378349d7a889536053c96041e1",
+      "scripts/maintenance": "223d978b7e8a707eb3fd3b83834c698b319e84e5885ae90008248364a1d605ba",
       "scripts/mofa": "282a6230b23aa4a4b366b24913110c36ce764b215a35821eb35e5dbc4d4eebf8",
       "scripts/moon/ancillary": "6b7cee9b095ef2819988337042abd0f5ae721e68a7892abdf4e75835add60fce",
       "scripts/pkn": "9053ebe467ffeb745921a77063c287c7f244179ffc63602f46e52d6fc53cdafe",
-      "scripts/reports": "27a129f3849ac26330259885aba52054b0dc815c584e44c048dc04ad6d3411bc",
+      "scripts/reports": "bca0f5f4979621cbfb694c23c81f53f2cfdec4a6593f2d55af0cdfd9534f3555",
       "scripts/runners": "dbc242ac2370edc17198f919dec763467c0fbeb1d54ee11e1a43780af0a8d9c5",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "937ded8d3a008313f67649bf964062bb4033197835e07659effe5150e574e415"
+      "tests": "4299101aec8555d47a9420473478633218d9d9c78e2c69ca26b61c78a44330aa"
     }
   }
 }

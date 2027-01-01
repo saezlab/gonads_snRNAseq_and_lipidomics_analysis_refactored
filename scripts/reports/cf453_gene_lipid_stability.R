@@ -277,7 +277,7 @@ gls_panel_s19f <- function(result) {
     ggplot2::geom_text(data = chance, label = "expected by chance", hjust = 0, colour = "grey45", size = 7, size.unit = "pt",
       family = manuscript_panel_font) +
     ggplot2::geom_point(ggplot2::aes(colour = colour), size = 2.2, shape = 16) +
-    ggplot2::geom_text(ggplot2::aes(x = .215, label = text), parse = TRUE, hjust = 0, size = 6.5, size.unit = "pt", family = manuscript_panel_font) +
+    ggplot2::geom_text(ggplot2::aes(x = .215, label = text), parse = TRUE, hjust = 0, size = 7, size.unit = "pt", family = manuscript_panel_font) +
     ggplot2::scale_colour_identity() +
     ggplot2::scale_x_continuous(limits = c(-.17, .34), breaks = c(-.1, 0, .1, .2), labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = d$y, labels = names, limits = c(.45, nrow(d) + .55), expand = c(0, 0)) +
@@ -697,13 +697,13 @@ gls_panel_s19g <- function(fcg) {
   ggplot2::ggplot(d, ggplot2::aes(agreement, y)) + ggplot2::geom_vline(xintercept = 0, linewidth = .2, colour = "grey60") +
     ggplot2::geom_rect(ggplot2::aes(xmin = null_low, xmax = null_high, ymin = y - .13, ymax = y + .13), fill = "grey86") +
     ggplot2::geom_point(ggplot2::aes(fill = diet), shape = 21, size = 1.9, stroke = .4) +
-    ggplot2::geom_text(ggplot2::aes(x = 1.12, label = text), parse = TRUE, hjust = 0, size = 6.5, size.unit = "pt", family = manuscript_panel_font) +
+    ggplot2::geom_text(ggplot2::aes(x = 1.12, label = text), parse = TRUE, hjust = 0, size = 7, size.unit = "pt", family = manuscript_panel_font) +
     ggplot2::scale_fill_manual(values = c(SD = msp_diet_fill("SD"), WD = msp_diet_fill("WD")), name = NULL) +
     ggplot2::scale_x_continuous(limits = c(-1.02, 1.75), breaks = c(-1, -.5, 0, .5, 1), labels = scales::label_number(style_negative = "minus"), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = 3:1, labels = sub(", ", ",\n", name), limits = c(.5, 3.5), expand = c(0, 0)) +
     # As in S19F: the axis line stops at the last tick and the p labels sit beside it, not over it.
     ggplot2::guides(x = ggplot2::guide_axis(cap = "upper")) +
-    ggplot2::labs(x = "Agreement with the FCG cohort<br>(*r* of correlations)", y = NULL) + msp_theme(7) + msp_markdown_titles("x") +
+    ggplot2::labs(x = "Agreement with the FCG cohort<br>(*r* of correlations)", y = NULL) + msp_theme(8) + msp_markdown_titles("x") +
     ggplot2::theme(legend.position = "top", legend.margin = ggplot2::margin(0, 0, 0, 0), legend.box.spacing = grid::unit(.5, "mm"), axis.ticks.y = ggplot2::element_blank())
 }
 

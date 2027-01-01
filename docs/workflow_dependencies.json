@@ -5825,6 +5825,135 @@
    ]
   },
   {
+   "id": "cf453_fcg_networks",
+   "name": "Zonation on each diet and the FCG networks of Figures 3C and 5D in the diet cohort (Figures S19H to S19P)",
+   "entrypoints": [
+    "scripts/reports/cf453_fcg_networks.R",
+    "scripts/reports/cf453_fcg_networks_panels.R"
+   ],
+   "plan": "docs/workflow_plans/16_cf453_diet_rewiring_figure6.md",
+   "purpose": "Show the zonation of the 111 genes of Figure 6F on each diet, and ask which links of the two published FCG networks are seen in the 9-month mice on each diet.",
+   "status": "current Figure S19 presentation",
+   "inputs": [
+    {
+     "name": "CF453 whole-hepatocyte and zone pseudobulk and the FCG zonation transport",
+     "paths": [
+      "data/RNA/pseudobulk_csv/wdsd_hepatocytes/manifest.json",
+      "data/RNA/pseudobulk_csv/wdsd_hepatocytes/*.csv",
+      "data/RNA/pseudobulk_csv/current_fcg_zonation/manifest.json",
+      "data/RNA/pseudobulk_csv/current_fcg_zonation/*.csv"
+     ],
+     "producer": "curated",
+     "mode": "compute",
+     "role": "required",
+     "availability_note": "Shipped. The FCG profiles give r in the FCG mice for every pair of the Figure 5D genes and lipids."
+    },
+    {
+     "name": "CF453 lipid contrasts",
+     "paths": [
+      "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
+     ],
+     "producer": "15",
+     "mode": "compute",
+     "role": "lipid names and classes",
+     "availability_note": "Shipped by default."
+    },
+    {
+     "name": "CF453 gene-lipid edges",
+     "paths": [
+      "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/cf453_rewiring_edges.csv"
+     ],
+     "producer": "16",
+     "mode": "compute",
+     "role": "check of the correlations",
+     "availability_note": "Shipped by default."
+    },
+    {
+     "name": "The 111 selected genes of Figure 6F",
+     "paths": [
+      "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_by_diet/tables/selected_genes.csv"
+     ],
+     "producer": "cf453_gene_lipid_by_diet",
+     "mode": "compute and draw",
+     "role": "required",
+     "availability_note": "Shipped by default."
+    },
+    {
+     "name": "Figure 3 network edges and FCG gene-lipid correlations",
+     "paths": [
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS8_sparse_gene_lipid_TF_edges.csv",
+      "results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/gene_lipid_correlations_factor1.csv"
+     ],
+     "producer": "04",
+     "mode": "compute",
+     "role": "the links of Figure 3C and r in the FCG mice",
+     "availability_note": "Shipped by default."
+    },
+    {
+     "name": "Figure 5D links",
+     "paths": [
+      "results/current/05_sex_polarised_zonation_gene_lipid_interactions/fcg05/panel_source_data/Fig5D_*.csv"
+     ],
+     "producer": "05",
+     "mode": "compute",
+     "role": "the links of Figure 5D",
+     "availability_note": "Shipped by default."
+    },
+    {
+     "name": "Place and scale of the panels on the page",
+     "paths": [
+      "results/figure_panels/supp_figure_layout.csv"
+     ],
+     "producer": "curated",
+     "mode": "draw",
+     "role": "scale of the line widths and the page size of each panel",
+     "availability_note": "Shipped by default."
+    }
+   ],
+   "outputs": [
+    {
+     "name": "Zonation and network tables with input hashes",
+     "paths": [
+      "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_fcg_networks/"
+     ],
+     "mode": "cf453_fcg_networks.R"
+    },
+    {
+     "name": "Figures S19H to S19P",
+     "paths": [
+      "<output>/"
+     ],
+     "mode": "cf453_fcg_networks_panels.R"
+    }
+   ],
+   "calls": [],
+   "validation": "--validate-only runs every check with 99 shuffles and writes nothing. The run stops unless Figure 3C has 25 links, Figure 5D 24 and the recomputed FCG correlations equal the published ones to 1e-9; the panel script stops if a gene, a link state or a page size no longer fits the drawing.",
+   "overwrite": "The tables need a fresh --output. The panel script writes the nine PDFs to the --output it is given.",
+   "commands": [
+    {
+     "command": "Rscript scripts/reports/cf453_fcg_networks.R --output=results/runs/cf453_fcg_networks",
+     "effect": "All tables; about a minute on one core"
+    },
+    {
+     "command": "Rscript scripts/reports/cf453_fcg_networks_panels.R --output=results/runs/figure_s19_lower_rows",
+     "effect": "Draw S19H to S19P from the committed tables; add --tables for another run"
+    }
+   ],
+   "notes": [
+    "The states kept, lost, gained and sign reversed describe a cutoff passed by single correlations. They are not tests of a difference between cohorts or diets.",
+    "No link differs between the diets at BH q <= 0.05. Results are exploratory, n = 14 (Figure 3C) or 7 (Figure 5D) mice per diet."
+   ],
+   "evidence": [
+    "scripts/reports/cf453_fcg_networks.R",
+    "scripts/reports/cf453_fcg_networks_panels.R",
+    "scripts/reports/cf453_gene_lipid_by_diet.R",
+    "scripts/reports/cf453_gene_lipid_stability.R",
+    "scripts/reports/manuscript_panel_io.R",
+    "tests/test_cf453_fcg_networks.R",
+    "tests/test_figure_s19_page.py"
+   ]
+  },
+  {
    "id": "saved_manuscript_panels",
    "name": "Revised FCG, Xenium, MOFA and validation panels",
    "entrypoints": [

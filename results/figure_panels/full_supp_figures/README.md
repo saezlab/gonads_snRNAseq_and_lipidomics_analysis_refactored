@@ -13,7 +13,8 @@ python3 scripts/reports/assemble_supplementary_figures.py
 Each page is as wide as the main figures' artboard (612 pt) and as tall as its panels need, so a
 supplementary figure placed at the manuscript's column width reaches the reader at the same
 magnification as a main figure. The letters are the main figures' Arial Bold 12 pt. No figure title is
-drawn: the manuscript legend carries it.
+drawn: the manuscript legend carries it. Figures listed in
+[supp_figure_layout.csv](../supp_figure_layout.csv) stand at fixed places, with letters at the scale of the page.
 
 [Manuscript index](../../current_panels.md) · [Panel placement, scale and source hashes](assembly.csv)
 
@@ -37,7 +38,7 @@ drawn: the manuscript legend carries it.
 | [Figure S16](FigureS16.pdf) | ABCD | S16 | 216 × 289 | 100% |
 | [Figure S17](FigureS17.pdf) | ABCDEFGH | S17 | 216 × 327 | 88% |
 | [Figure S18](FigureS18.pdf) | ABCDE | S18 | 216 × 283 | 100% |
-| [Figure S19](FigureS19.pdf) | ABCDEFG | S19 | 216 × 267 | 100% |
+| [Figure S19](FigureS19.pdf) | ABCDEFGHIJKLMNOP | S19 | 216 × 328 | 74% |
 | [Figure S20](FigureS20.pdf) | ABCDEFG | S20 | 216 × 236 | 100% |
 
 ## Placeholders

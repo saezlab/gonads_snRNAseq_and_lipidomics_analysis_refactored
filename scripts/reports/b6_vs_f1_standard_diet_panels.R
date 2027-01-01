@@ -82,7 +82,7 @@ bvp_agreeing_quadrants <- function(x_range, y_range) {
 bvp_corner_text <- function(lines, colours, x_range, y_range, step = .062) {
   span <- function(r) r[2] - r[1]
   data <- data.frame(label = lines, colour = colours,
-    x = x_range[1] + .025 * span(x_range),
+    x = x_range[1] + .012 * span(x_range),
     y = y_range[2] - (.025 + step * (seq_along(lines) - 1L)) * span(y_range))
   ggplot2::geom_text(data = data, ggplot2::aes(x, y, label = label, colour = I(colour)),
     inherit.aes = FALSE, hjust = 0, vjust = 1, size = 7 / ggplot2::.pt,
@@ -143,9 +143,10 @@ bvp_panel_f <- function(effects, agreement) {
     ggplot2::scale_x_continuous(breaks = breaks, labels = msp_sparse_labels(c(-BVP_LIPID_LIMIT, 0, BVP_LIPID_LIMIT))) +
     ggplot2::scale_y_continuous(breaks = breaks, labels = msp_sparse_labels(c(-BVP_LIPID_LIMIT, 0, BVP_LIPID_LIMIT))) +
     ggplot2::coord_cartesian(xlim = limit, ylim = limit, expand = FALSE, clip = "off") +
-    ggplot2::labs(x = msp_axis_title("CF453 standard diet", "male \u2212 female (log2)", TRUE),
-      y = msp_axis_title("Pure C57BL/6J", "male \u2212 female (log2)", TRUE)) +
-    msp_theme(8) + msp_markdown_titles(c("x", "y")) + bvp_centred_ink()
+    ggplot2::labs(x = msp_axis_title("CF453 standard diet", "(log2 ratio)", TRUE),
+      y = msp_axis_title("Pure C57BL/6J", "(log2 ratio)", TRUE)) +
+    msp_theme(8) + msp_markdown_titles(c("x", "y")) + msp_x_end_symbols("female", "male", below = 15.5) + msp_y_end_symbols("male", "female", left = 20) +
+    bvp_centred_ink()
   list(plot = plot, data = list(lipids = data))
 }
 
@@ -171,9 +172,10 @@ bvp_panel_g <- function(classes) {
     ggplot2::scale_x_continuous(breaks = seq(-1.5, 1, .5), labels = msp_sparse_labels(c(-1.5, 0, 1))) +
     ggplot2::scale_y_continuous(breaks = seq(-1.5, 2, .5), labels = msp_sparse_labels(c(-1.5, 0, 2))) +
     ggplot2::coord_cartesian(xlim = BVP_CLASS_X, ylim = BVP_CLASS_Y, expand = FALSE, clip = "off") +
-    ggplot2::labs(x = msp_axis_title("CF453 standard diet", "mean male \u2212 female per class (log2)", TRUE),
-      y = msp_axis_title("Pure C57BL/6J", "mean male \u2212 female per class (log2)", TRUE)) +
-    msp_theme(8) + msp_markdown_titles(c("x", "y")) + bvp_centred_ink()
+    ggplot2::labs(x = msp_axis_title("CF453 standard diet", "mean per class (log2 ratio)", TRUE),
+      y = msp_axis_title("Pure C57BL/6J", "mean per class (log2 ratio)", TRUE)) +
+    msp_theme(8) + msp_markdown_titles(c("x", "y")) + msp_x_end_symbols("female", "male", below = 15.5) + msp_y_end_symbols("male", "female", left = 25) +
+    bvp_centred_ink()
   list(plot = plot, data = list(classes = data))
 }
 

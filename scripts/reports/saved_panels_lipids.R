@@ -504,7 +504,7 @@ msp_diet_reference <- function(io, paths) {
   d$top <- seq_len(nrow(d)) %in% top
   d$group <- ifelse(d$fcg_t > 0, "Testes", "Ovaries")
   selected <- subset(d, top)
-  summary <- do.call(rbind, lapply(list(Remodelled = subset(d, remodelled), `Top 50` = selected), function(x) {
+  summary <- do.call(rbind, lapply(list(Remodeled = subset(d, remodelled), `Top 50` = selected), function(x) {
     test <- stats::cor.test(x$pooled_WD, x$fcg_t)
     data.frame(n = nrow(x), r = unname(test$estimate), p = test$p.value)
   }))
@@ -515,11 +515,14 @@ msp_diet_reference <- function(io, paths) {
     ggplot2::geom_vline(xintercept = 0, linewidth = .25, colour = "grey55") +
     ggplot2::geom_hline(yintercept = 0, linewidth = .25, colour = "grey55") +
     ggplot2::geom_point(size = .9, stroke = 0) +
-    ggplot2::scale_colour_manual(values = c(GONADAL_COLORS, Remodelled = "grey52", Other = "grey82"), labels = gonad_labels, name = NULL) +
+    ggplot2::scale_colour_manual(values = c(GONADAL_COLORS, Remodelled = "grey52", Other = "grey82"),
+      breaks = c("Other", "Remodelled", "Ovaries", "Testes"), labels = c("Other", "Remodeled", "", "Top 50"), name = NULL) +   # the two sexes share one name
     ggplot2::labs(title = sprintf("Top %d diet-responsive: %d male-biased", nrow(selected), sum(selected$fcg_t > 0)), x = "Pooled WD versus SD log2FC", y = "FCG gonadal sex bias (t)",
       subtitle = paste(sprintf("%s (n = %d) · r = %.2f · p = %.2f", summary$group, summary$n, summary$r, summary$p), collapse = "\n")) +
-    msp_theme(7.5) + ggplot2::theme(legend.position = "bottom", legend.margin = ggplot2::margin(0, 0, 0, 0))
-  # 78 x 70 mm, so that the whole of Figure S18 fits one page. The source table names every lipid.
+    ggplot2::coord_cartesian(clip = "off") + msp_y_end_symbols("male", "female", left = 22) + msp_theme(8) +
+    ggplot2::theme(plot.title = ggplot2::element_text(size = 9, face = "bold"), plot.subtitle = ggplot2::element_text(size = 7),
+      legend.position = "bottom", legend.margin = ggplot2::margin(0, 0, 0, 0))
+  # 78 x 70 mm, so that the whole of Figure S19 fits one page. The source table names every lipid.
   msp_panel(pts, list(matched = d, correlation = summary), 78, 70)
 }
 
