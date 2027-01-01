@@ -17,7 +17,7 @@ plan and decision rule recorded in the repository.
 > this directory as they stand after the 22 December lipid re-run (Workflows 49 and 50:
 > one row per lipid, the deduplicated panel) and after `adaptive.span = FALSE` was pinned
 > at every voom call. Each task's "Plan" section keeps the wording it was
-> given in the plan; only the results, the drafted sentences and the
+> given in the plan; only the results and the
 > input shapes are restated. Two verdicts change against the 20 December version and are
 > marked where they occur (Task 1: Cyp2b9 and Cyp2d9 swap). One section per task.
 Every number traces to a script in `scripts/workflows/` and an output file in
@@ -220,34 +220,6 @@ not a new experiment — it is the same five arms scored on one row per lipid
 instead of a panel carrying duplicate features — but any sentence written from
 the earlier numbers is wrong in its verdict, not only in its digits.
 
-#### (e) Drafted sentences
-
-**Mtmr11.** "The Mtmr11 knockdown shifts 131 of the 173 sex-polarised zonation
-networks (nominal p < 0.05), and fourteen of them more strongly than its own, so
-the lipid response is not specific to the MTMR11 network in any descriptive
-sense; after removing the per-knockdown and per-network marginals, the
-own-network effect nonetheless remains further negative than 10,000 lipid-label
-permutations allow (double-centred residual -2.81, one-sided p < 1e-4, BH
-q = 5.0e-4)."
-
-**Cyp2c38.** "Cyp2c38 is the one arm that is specific on every reading: its
-knockdown reverses its own in vivo lipid associations (ULM -3.13, p = 1.9e-3),
-its own-network score is the most negative in both its row and its column of the
-five-by-five design matrix, and the effect survives double-centring against the
-766-gene network (residual -1.60, one-sided permutation p = 1.9e-3, BH q = 4.7e-3)."
-
-**Cyp2b9.** "The Cyp2b9 knockdown reverses its own in vivo lipid associations
-(ULM -3.12, p = 1.9e-3) and the effect survives double-centring against the
-766-gene network (residual -1.36, one-sided permutation p = 4.5e-3, BH
-q = 7.5e-3), although its own-network score is not the most negative in its row:
-the Mtmr11 set is moved slightly harder (-3.36)."
-
-**Cyp2d9.** "The Cyp2d9 knockdown does not reverse its own in vivo lipid
-associations (ULM +0.51, p = 0.61) and does not reach significance after
-double-centring either (BH q = 0.074); it acts far more strongly on the Mtmr11
-zonation network (-7.52) than on its own, and more strongly than the Mtmr11
-knockdown itself does."
-
 #### Figures
 
 `Task1_design_5x5.pdf` (the design matrix, own-gene cells outlined, columns
@@ -380,26 +352,6 @@ The repository records **four** stated pairs, the fourth being the Sgms1
 negative control. All four are reported above; the discrepancy is flagged, not
 resolved by dropping one.
 
-### Drafted sentences
-
-**For the letter.** "The lipid responses of the five round-2 arms do share a
-large common component (mean pairwise r = 0.45; 68% of the variance on one
-direction), and we have now removed it in two independent ways — subtracting the
-leading principal component, and regressing out the across-arm mean — and
-repeated every network test on the corrected readouts. The Cyp2c38 result does
-not depend on that component: its own-network score is essentially unmoved by
-either correction (ULM -3.13 raw, -3.09 and -2.78 after the two corrections;
-permutation q between 0.003 and 0.006 throughout). The Mtmr11 and Cyp2b9 results
-also survive both corrections, Mtmr11 losing most of its raw magnitude to the
-shared component, while the Cyp2d9 arm is significant only after correction and
-not before, so we make no claim for it."
-
-**For the Methods.** "The shared transfection response was removed from the
-lipid readouts in two ways — subtraction of the leading principal component and
-regression on the across-arm mean — and all network scores and stated
-chain tests were recomputed on each corrected readout under the decision rule
-fixed for the uncorrected one."
-
 ### Figures
 
 `Task2_shared_structure.pdf` (pairwise correlation heatmaps and scree for both
@@ -516,15 +468,6 @@ quoted, is no longer there to be misread.
 dose-response in any of the four stated pairings.** The honest reading is
 not that depth and lipid change are unrelated, but that four wells spanning
 0.15 to 0.83 log2 CPM cannot detect a relationship of any plausible size.
-
-### Drafted sentence
-
-"Knockdown depth varies little between replicate wells of the same arm (log2 CPM
-range 0.15 to 0.83, against arm-versus-control differences of 2.0 to 4.7), and
-within treated wells the set score shows no dependence on residual target
-expression in any of the four stated enzyme-to-lipid pairings (pooled
-slope -0.08, 95% CI -0.46 to 0.30); the design therefore supports a
-knockdown-versus-control comparison but not a dose-response one."
 
 ### Figures
 
@@ -670,7 +613,7 @@ same burden definition rather than refitting them.
 | CSB334 | 5 | 48 (Sgms1) to 582 (Cers6) | +0.40 to +1.68 |
 | CSB336 | 5 | 71 (Pld1) to 1,096 (Rxra) | −0.33 to +0.43 |
 
-Two results carry weight for the letter.
+Two results carry most weight.
 
 **The burden is a property of the siRNA, not of the experiment.** The five genes
 transfected in both round 1 and round 2 keep the **identical rank order** of
@@ -689,42 +632,20 @@ Significance counts depend on replicate number, which differs between
 experiments, so counts are comparable within an experiment and the reproducible
 ranking is the stronger claim.
 
-### Result — the round-1 values quoted in the reviewer letter
+### Result — the round-1 scores
 
-The letter's round-1 figures do not match either statistic recomputed from the
-tracked lipidomics:
+Recomputed from the tracked round-1 lipidomics:
 
-| Gene | Letter | Matched-lipid (here) | Whole-matrix (here) |
-|---|---|---|---|
-| Sult3a1 | -3.45 | -4.104 | -4.023 |
-| Mtmr11 | -2.93 | -3.966 | -3.723 |
-| Cyp2c38 | -2.89 | -5.068 | -4.957 |
-| Abcb1a | +4.42 | not scorable | not scorable |
+| Gene | Matched-lipid | Whole-matrix |
+|---|---|---|
+| Sult3a1 | -4.104 | -4.023 |
+| Mtmr11 | -3.966 | -3.723 |
+| Cyp2c38 | -5.068 | -4.957 |
+| Abcb1a | not scorable | not scorable |
 
-All three signs and the ordering agree, but the magnitudes do not, and Abcb1a is
-in neither network so no ULM of either kind exists for it. The letter's numbers
-are therefore from a pipeline that is not in the repository. **This is an open
-item for the letter, not something to reconcile here**: the values above are the
-ones that trace to tracked files. Separately, the letter's Mtmr11 figure of
--6.79 is the whole-matrix score; the matched-lipid score over the same 325
-lipids, the statistic Table S19 and Figure 4F now report, is -7.192
-(p = 4.5e-12).
-
-### Drafted sentences
-
-**Replacing the expression excuse.** "Target abundance in culture bears no
-relation to whether a knockdown reverses its in vivo lipid
-associations (Spearman rho = 0.16, p = 0.56, across fifteen arms), and the genes whose zonal biology the
-network describes are largely lost on plating: Cyp2c38 and Cyp2b9 are among the
-most abundant hepatocyte transcripts in vivo yet sit below 2 CPM in control
-wells. We therefore do not use culture expression to admit or exclude arms."
-
-**Resting the Cyp2c38 case elsewhere.** "The Cyp2c38 arm reverses its in vivo
-lipid associations in both rounds it was run in (ULM -5.07 and -3.39), with the
-lowest off-target burden of any targeting arm in either round (72 and 97
-target-specific genes); the same direction is seen in the hepatocyte-specific
-knockout and in the matched proteomics, which do not depend on transfection at
-all."
+Abcb1a is in neither network, so no ULM of either kind exists for it. For the round-2 Mtmr11 arm the
+whole-matrix score is -6.79 and the matched-lipid score over the same 325 lipids, the statistic Table S19
+reports, is -7.192 (p = 4.5e-12).
 
 ### Figures
 
@@ -1078,29 +999,6 @@ either the published framing or Task 5's verdict label.
   points one way: Cyp2c38 at −3.39 (p 8.3e-4), Scd1's chain test at p 1.7e-16.
 - A subset of 1,243 displayed edges is identifiable from the correlations alone.
 
-### Draft sentences for the manuscript
-
-For the Figure 3 Results, replacing a framing in which the network's edges are
-themselves the evidence:
-
-> Because gonadal sex is the dominant axis of variation across the 43 animals,
-> the correlation network is best read as a map of that axis: on the 11,909
-> displayed edges the gonadal contrast accounts for 96% of each coefficient and
-> determines its sign in 99.7% of cases, and ranking edges on gonadal bias alone
-> recovers 8,314 of them. We therefore treat the network as a means of
-> generating candidate gene-lipid relationships rather than as evidence for any
-> individual edge, and test the candidates by perturbation.
-
-And, where the within-sex control is reported:
-
-> Recomputing every edge within each gonad type leaves 0.9% of the displayed
-> edges above the display threshold. For the enzymes taken forward this reflects
-> dynamic range rather than an absence of coupling: 98.4% of Cyp2b9 and 87.4% of
-> Cyp2c38 expression variance lies between gonads, leaving 5- to 15-fold less
-> within-gonad variation than the contrast that generated the edges. Scd1, the
-> one enzyme with substantial within-sex variation, retains its lipid
-> association throughout.
-
 ### Limits
 
 - `r_axis` is exact arithmetic, not a model: the edge's coefficient with the
@@ -1239,16 +1137,6 @@ from the binary pseudobulks.
 repository lets a reader verify the zonation assignment and the pseudobulk that
 follows from it, but not re-bin the nuclei on a finer or continuous grid. It
 limits re-analysis, not the reproduction of any published number.
-
-### Draft sentence for the manuscript
-
-> Gonadal types differ modestly in hepatocyte zonal composition (pericentral
-> fraction 0.54 in ovaries against 0.50 in testes, p = 0.005). Including the
-> per-animal pericentral fraction as a covariate leaves 172 of the 173
-> sex-polarised zonation genes selected, and the continuous zonation score
-> places the pericentral-periportal boundary at the same position in both
-> gonadal types, so the sex-by-zone contrasts are not a consequence of
-> differential binning.
 
 ### Limits
 
@@ -1419,27 +1307,7 @@ male 1 … | 6 mice || 2 mice"), which is confirmed, not assumed. No discrepancy
 Note that the 4G row of Table S30 lists both experiments because the schematic covers both; with
 Figure 4J–J now drawn from Experiment 4, the primary cohort depicted is the six Experiment 4 mice.
 
-## 8. Draft sentence for the reviewer letter
-
-> We agree that the unit of analysis matters here, and we have made it explicit. The Figure 4I
-> contrasts were never computed over pixels: each ion contributes one mean intensity per mouse and
-> zone (one tissue-microarray core per mouse; 3 female and 3 male mice, 30,414–48,843 tissue pixels
-> averaged into each mean), and zonation, sex and sex × zone effects are tested across mice. To
-> quantify what would happen otherwise, we tested the one ion for which we retain per-pixel values
-> (taurocholate) at both levels on the same data: the effect size is the same, but the p value falls
-> by more than 300 orders of magnitude, and a sex difference that is null between mice (p = 0.85)
-> reaches p = 10⁻¹¹³ when pixels are treated as replicates. We have added a mouse-level bootstrap
-> (2,000 replicates, mice resampled within sex) of the Figure 4I categories: 115 [95 % CI 104–126]
-> female-pericentral, 57 [41–78] female-periportal, 22 [15–34] male-pericentral and 41 [30–62]
-> male-periportal ions, with 98 % of ions keeping their category in the majority of replicates and
-> 234 of 235 quadrant ions keeping the sign of their zonation effect. Leave-one-mouse-out refits
-> leave the continuous effects almost unchanged (Pearson r ≥ 0.998 for zonation) but move the two
-> smallest categories by up to 41 %, so we now quote the bootstrap intervals rather than the point
-> counts. Figure 4H is a schematic of this workflow; its cohort is 6 mice (3 per sex, one core each)
-> for Experiment 4 and 2 mice (1 per sex, one whole section each) for the Experiment 2 whole
-> sections, and we have added these n to the legend.
-
-## 9. Files written
+## 8. Files written
 
 - `scripts/workflows/42_maldi_resampled_contrasts.R`
 - `docs/workflow_plans/42_maldi_resampled_contrasts.md`
@@ -1629,8 +1497,8 @@ so this is a **null with wide intervals**, not a demonstration of absence.
 | D2 (reported only) sign concordance binomial p | two-sided vs 0.5 | 0.0014 | — |
 | **D3** median \|ρ\*\| over FCG-significant pairs | robust ≥ 0.50, fragile < 0.30 | **0.445** | **mixed** |
 
-**Claim gate: CLOSED.** The letter may not assert that gonadal sex acts on the
-lipidome *through* these enzymes on the strength of this analysis.
+**Claim gate: CLOSED.** This analysis does not support the statement that gonadal sex acts on the
+lipidome *through* these enzymes.
 
 ## What this does and does not establish
 
@@ -1648,27 +1516,6 @@ lipidome *through* these enzymes on the strength of this analysis.
 * Mediator and outcome are measured at one time in the same animal, so nothing here
   establishes temporal ordering; and hepatocyte pseudobulk expression is paired with
   whole-liver lipid measurements.
-
-## Draft sentence for the reviewer letter
-
-> Following the reviewer's suggestion we fitted an explicit causal mediation model
-> (gonadal sex → enzyme expression → lipid abundance) in the 43 Four Core Genotypes
-> animals in which transcriptome and lipidome were measured in the same liver,
-> adjusting for sex-chromosome complement, with 10,000 bootstrap resamples and an
-> Imai-type sensitivity analysis, and repeated it in the 22 gonadectomy-cohort
-> animals (plan and decision rule as recorded; Workflow 43,
-> `results/revision_controls/task09_mediation/`). Across the 867 enzyme–lipid pairs
-> that the lipid-metabolic enzyme panel contributes to the Figure 3 network,
-> 238 show an indirect effect whose bootstrap confidence interval excludes zero, but
-> the median proportion of the gonadal-sex effect carried by any single enzyme is
-> 0.16, the direct effect remains non-zero for 740 of the 867 pairs, the model does
-> not replicate at our stated level in the gonadectomy cohort (0 of 867 pairs
-> significant after correction; sign agreement 55%, p = 0.0014), and the sensitivity
-> analysis shows the typical indirect effect is abolished by a mediator–outcome
-> error correlation of only 0.44. We therefore now describe these enzymes as
-> candidate effectors whose knockdown reproduces part of the lipid signature, rather
-> than as the channel through which gonadal sex acts, and we have added this analysis
-> as a supplementary control.
 
 ---
 
@@ -1940,45 +1787,6 @@ is reported as one.
    rather than from a thousand measured ones.
 
 ---
-
-## 9. Draft sentence for the reviewer letter
-
-> We agree this is worth checking, and we have done it in every cohort where the data
-> allow it. The internal standards are present in the exports of seven of our lipidomics
-> cohorts — the Western-diet cohort, the Cyp2c38 knockout cohort, the XX/XO cohort, the
-> sorted-hepatocyte run, both in vitro hepatocyte experiments and the gonadectomy
-> cohort — but not in the export of the original Four Core Genotypes cohort, where the
-> facility removed them before delivery; we therefore cannot renormalise Figure 1D itself,
-> and we say so rather than substitute a proxy. In the seven cohorts where we can, we
-> rebuilt each lipid matrix normalised to the spiked EquiSPLASH/SPLASH standards and
-> re-ran the headline models, including the identical class-level ULM used for Figure 1D
-> (new workflow 41; plan and decision rule as recorded). Because the pipeline's
-> normalisation is a single scalar per sample — we verified this directly against the raw
-> areas — switching denominators adds the same constant to every lipid's log2 fold change
-> in a contrast, so it cannot reorder lipids or lipid classes; we confirmed this
-> numerically to 10⁻¹⁴, and confirmed that the class-level ULM absorbs such a constant
-> exactly. Empirically, every sex contrast in every cohort keeps its pattern: class-level
-> ULM scores agree at r = 0.942–0.999 and 95.2–100% of the pipeline-significant lipids
-> keep their sign, and the offset introduced by renormalisation is at most 0.22 log2 with
-> a confidence interval including zero in every sex contrast but one. The two published
-> nulls — no lipid
-> responding to Cyp2c38 loss, no lipid differing by karyotype — hold under both
-> normalisations. The one axis that does move is diet — and the one sex contrast that
-> moves with it is the sex difference inside the Western-diet group, for the same reason:
-> against the internal standards the
-> Western-diet effect is about one log2 larger than the TIC-normalised table reports
-> (male diet contrast +1.08 log2, 95% CI +0.73 to +1.42), which is what one expects when
-> steatosis inflates the total ion current that the pipeline divides by, and it makes the
-> male-specific triacylglycerol gain in Figure 5 clearer rather than weaker. We also
-> report the costs honestly: internal-standard normalisation loses a quarter to a half of
-> the significant lipids, because the denominator is then estimated from a dozen spiked
-> features instead of a thousand measured ones, and our stated agreement threshold
-> is not met in three of the seven cohorts when the two ion modes are given separate
-> offsets — a correction that moves one block of lipids relative to the other and
-> therefore can, by construction, reorder lipid classes. With one offset per sample, which
-> is what normalising to the internal standards normally means, the threshold is met in
-> six of seven. All of this, including every negative, is in Supplementary Note X and the
-> accompanying table.
 
 ---
 
@@ -2304,11 +2112,11 @@ carry a sex-biased DHS vs 10.1% of the rest, OR 2.72 (1.60–4.44), p = 1.9 × 1
 
 **Claim gate.** R1 is supported but R2 returned "no GH specificity detected", so
 the gate as written is **CLOSED** on the sentence "our sex-biased programme is
-associated with sex-biased, **GH-responsive** liver chromatin". The letter may say
+associated with sex-biased, **GH-responsive** liver chromatin". The data support
 that the programme sits at **sex-biased** liver chromatin, that it does so far more
 strongly than at the AR or ERα cistromes, and that the same holds for the
-**sex-polarised zonation programme** beyond its own sex bias (R3). It may **not**
-say that the GH-pulse-responsive fraction is what carries it.
+**sex-polarised zonation programme** beyond its own sex bias (R3). They do **not**
+support that the GH-pulse-responsive fraction is what carries it.
 
 ## What this does and does not establish
 
@@ -2348,35 +2156,6 @@ say that the GH-pulse-responsive fraction is what carries it.
 * **Which gene each DHS actually regulates.** Neither the ±10 kb rule nor the
   authors' TAD rule is a measurement; no contact data (Hi-C, capture) for this
   question is in the repository.
-
-## Draft sentence for the reviewer letter
-
-> We agree that the sex-specific growth hormone secretion pattern, rather than
-> direct steroid-receptor binding, is the best-characterised driver of mouse liver
-> sex bias, and we have tested our programme against it directly. Using the
-> Rampersaud et al. (2023) reference set of 70,211 mouse liver DNase-hypersensitive
-> sites and the same gene-assignment rule we used for the AR and ERα cistromes
-> (plan and decision rule as recorded; Workflow 46,
-> `results/revision_controls/task11_waxman_dhs/`), our gonadal-sex-biased
-> hepatocyte genes are strongly enriched for correspondingly sex-biased liver
-> chromatin — male-biased genes for male-biased DHS, odds ratio 2.68 (95% CI
-> 2.35–3.07); female-biased genes for female-biased DHS, 5.97 (5.04–7.05) — with a
-> monotone relationship across the whole transcriptome between our gonadal-sex t
-> statistic and the male/female accessibility ratio (Spearman ρ = 0.23,
-> 0.21–0.24). The enrichment is about twice that obtained with the AR or ERα
-> cistromes on the identical gene universe and rule (fold 2.21, 2.04–2.41, vs 1.37
-> and 1.30). The sex-polarised zonation genes show the same association in the
-> matching direction, and it survives adjustment for each gene's own gonadal-sex
-> bias (odds ratio 2.40, 1.65–3.48). We note, however, that the association is
-> **not** specific to the GH-pulse-responsive fraction of that chromatin: among
-> male-biased DHS, the pulse-dynamic, STAT5-bound and hypophysectomy-responsive
-> subsets are if anything slightly less likely to lie at our male-biased genes than
-> their counterparts (odds ratios 0.62, 0.57 and 0.69), a direction also present in
-> the published resource's own gene assignments. We therefore now cite the
-> GH/STAT5-associated chromatin landscape, rather than the steroid-receptor
-> cistromes, as the better-matched published correlate of our programme, while
-> stating explicitly that these data are associative and do not establish that
-> growth hormone drives the gonadal-sex effect we report.
 
 ---
 

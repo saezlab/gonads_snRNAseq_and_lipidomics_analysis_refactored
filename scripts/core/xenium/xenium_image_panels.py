@@ -1,6 +1,6 @@
-"""Xenium image panels: Figures 4E, S13C and S13D.
+"""Xenium image panels: Figures S13C and S13D, and the functions that draw Figure 4C.
 
-Places Xenium Explorer exports (S13C, S13D) and transcript counts (4E); nothing is drawn by hand. All exports show one run
+Places Xenium Explorer exports (S13C, S13D) and transcript counts (4C); nothing is drawn by hand. All exports show one run
 (BioImage Archive S-BIAD3448, slide 0018188, Region_1).
 
   python -s scripts/core/xenium/xenium_image_panels.py                 writes the canonical panels
@@ -15,7 +15,7 @@ Sex: the slide position of the export, with Xist-positive hepatocytes counted in
 Image changes, each applied to every pixel of both compared tiles:
   S13C  inverted (255 - value), so transcripts are black on white, as in the first submission
   S13D  none
-  4E    no export: transcripts per bin (panel_data/marker_density.csv.gz) as greys, white (<= 1) to black (>= 22)
+  4C    no export: transcripts per bin (panel_data/marker_density.csv.gz) as greys, white (<= 1) to black (>= 22)
 """
 import sys
 from pathlib import Path
@@ -194,7 +194,7 @@ def s13d():
 S13D_OFFSET = {"20260315/fpc_dapi": (103.0, 45.0), "20260315/fpp_dapi": (103.0, 45.0)}
 
 
-# ---- Figure 4E: Gls2 and Aox3 in a female and a male core --------------------------------------------
+# ---- Figure 4C: Gls2 and Aox3 in a female and a male core --------------------------------------------
 # One field per sex, the same for both genes, on one scale; the images show the middle 994 um of its 1131 um width. Gls2 is a periportal marker without a sex bias. The
 # transcripts per bin were counted from the deposit by xenium_marker_density.py.
 FIG5E_FIELDS = {"female": (8312.0, 1460.5, 1131.0, 1131.0), "male": (2344.0, 1460.5, 1131.0, 1131.0)}
@@ -211,8 +211,8 @@ FIG5E_SHOWN_UM = 994.0
 def fig5e():
     # The foot of the lower images is the x axis of Figure 4D, and the sex symbols stand under them. Each image shows the middle FIG5E_SHOWN_UM of its field's width.
     page_w, page_h, left_pt, top_pt, tile_pt, gap_pt = 160.0, 158.0, 40.6, 7.68, 61.45, 10.0
-    assert all(f[2] == f[3] for f in FIG5E_FIELDS.values()), "a field of Figure 4E is not square"
-    assert top_pt + 2 * tile_pt + gap_pt < page_h, "the images of Figure 4E run off the foot of their page"
+    assert all(f[2] == f[3] for f in FIG5E_FIELDS.values()), "a field of Figure 4C is not square"
+    assert top_pt + 2 * tile_pt + gap_pt < page_h, "the images of Figure 4C run off the foot of their page"
     fig, tile, text = page(page_w * PT, page_h * PT)
     fields = {s: (x + (w - FIG5E_SHOWN_UM) / 2, y, FIG5E_SHOWN_UM, h) for s, (x, y, w, h) in FIG5E_FIELDS.items()}
     wide_pt = tile_pt * FIG5E_SHOWN_UM / FIG5E_FIELDS["female"][3]
@@ -257,7 +257,8 @@ def binned(d, field, lo, hi):
 
 
 OUT.mkdir(parents=True, exist_ok=True)
-for draw in (s13c, s13d, fig5e):
+# fig5e() is not run: the Gls2 and Aox3 images are Figure 4C, drawn by scripts/reports/figure_4_image_panels.py with the functions above.
+for draw in (s13c, s13d):
     draw()
 pd.DataFrame(LOG).to_csv(LOG_FILE, index=False)
 print(pd.DataFrame(LOG).to_string())

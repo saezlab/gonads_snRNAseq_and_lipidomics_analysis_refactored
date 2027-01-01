@@ -155,9 +155,9 @@ Also reported per pair, as in `medsens`:
 * **D3, robustness.** Median `|rho*|` over the pairs that are BH-significant in
   FCG. **Robust if >= 0.5; fragile if < 0.3; mixed in between.**
 
-**Claim gate.** The reviewer letter may assert that gonadal sex acts on the
+**Claim gate.** The text may assert that gonadal sex acts on the
 lipidome *through* these enzymes only if D1 is supported **and** D2 replicates
-**and** D3 is not fragile. If any fails, the letter reports the decomposition
+**and** D3 is not fragile. If any fails, the text reports the decomposition
 descriptively and says what the analysis cannot establish.
 
 ## 7. Everything is reported
@@ -182,7 +182,7 @@ All in `results/revision_controls/task09_mediation/`:
 | `all_statistics.csv` | **one tidy row per statistic reported anywhere** |
 | `Task9_mediation.pdf` | three panels, house style |
 | `sessionInfo.txt` | R and package versions |
-| `SECTION.md` | plan, result, and the draft sentence for the reviewer letter |
+| `SECTION.md` | plan and result |
 
 House style for the panels: `theme_classic(base_size, base_family = "Arial")`,
 `axis.line`/`axis.ticks` linewidth .25, tick length .8 mm, legend key 3 mm,

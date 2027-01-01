@@ -210,7 +210,7 @@ epz_panel <- function(d, square) {
       !lead$selected,
     "Figure S17F's lead enzyme is drawn in a colour the panel already uses for something else" =
       !toupper(lead_hex) %in% toupper(unname(colours)),
-    "Figure S17F's lead enzyme is drawn in black again, not the dark grey James asked for" =
+    "Figure S17F's lead enzyme is drawn in black again, not the dark grey it is set to" =
       !toupper(lead_hex) %in% c("#000000", "BLACK"),
     "Figure S17F's lead enzyme no longer stands out against the panel's grey ground" =
       sum(grDevices::col2rgb(EPZ_LEAD_COLOUR)) < sum(grDevices::col2rgb("#CECECE")) - 300)

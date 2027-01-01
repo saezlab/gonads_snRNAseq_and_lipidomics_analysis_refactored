@@ -1,6 +1,6 @@
-"""Aox3 zonation in each Xenium core, the numbers beside the images of Figure 4E.
+"""Aox3 zonation in each Xenium core, the numbers beside the images of Figure 4C.
 
-Figure 4E shows that Aox3 is pericentral in females and periportal in males. This writes the same for all ten cores:
+Figure 4C shows that Aox3 is pericentral in females and periportal in males. This writes the same for all ten cores:
 
   results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/aox3_zonation_by_core.csv
       per core and zone: cells, mean log-normalised Aox3, and Portal minus Central
@@ -14,7 +14,7 @@ that the Wilcoxon Portal vs Central logFC it recomputes within each sex still ma
 xenium_manuscript_statistics.csv (female -1.729, male +0.651), and then writes per-core means.
 
 Environment: scripts/core/xenium/environment.yml. Runtime is a few minutes, almost all of it the
-nucleus-pair search; no panel draws the table; the legend of Figure 4E quotes it.
+nucleus-pair search; no panel draws the table; the legend of Figure 4C quotes it.
 """
 import argparse
 import importlib.util
@@ -67,7 +67,7 @@ def main() -> None:
         table = w.wilcoxon(cells, mask, "cell_type", "Portal", "Central").set_index("gene")
         recomputed[sex] = float(table.loc[GENE, "logfc"])
         want = float(published.loc[published["statistic"] == f"{GENE} portal vs central, {sex}", "value"].iloc[0])
-        assert abs(recomputed[sex] - want) < 5d-4, \
+        assert abs(recomputed[sex] - want) < 5e-4, \
             f"{GENE} portal vs central in {sex}: {recomputed[sex]:.4f}, not the published {want}"
     assert recomputed["female"] < 0 < recomputed["male"], \
         f"{GENE} is no longer pericentral in females and periportal in males: {recomputed}"

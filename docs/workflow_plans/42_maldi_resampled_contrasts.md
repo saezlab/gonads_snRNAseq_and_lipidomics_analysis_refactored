@@ -124,7 +124,7 @@ interval. A rule is not rewritten after the result is seen.
   counts, pixel-vs-mouse demonstration, Figure 4F n).
 - `panels/Task08_resampling.pdf` - bootstrap category counts and category stability,
   house style (`msp_theme()`, Arial, `cairo_pdf`, plain "log2").
-- `SECTION.md` - plan, result and a draft sentence for the reviewer letter.
+- `SECTION.md` - plan and result.
 - `session_info.txt`, `input_provenance.csv` (path, bytes, SHA-256).
 
 ## 5. What this workflow does not do

@@ -239,12 +239,12 @@ and is explicitly labelled as carrying no decision. `multiplicity_primary.csv`.
 | **R3** zonation | Are the sex-polarised zonation genes at sex-biased chromatin beyond their own sex bias? | supported if the **Z2 adjusted** OR > 1 with the 95% CI excluding 1 |
 | **R4** head-to-head | Is the GH/STAT5 chromatin association stronger than the AR / ERα cistromes? | supported if the sex-biased-DHS fold-enrichment 95% CI **lower bound** exceeds **both** the AR and the ERα point fold enrichments on the same universe and rule |
 
-**Claim gate.** The reviewer letter may say that our gonadal-sex-biased programme
+**Claim gate.** The text may say that our gonadal-sex-biased programme
 is associated with sex-biased, GH-responsive liver chromatin only if **R1 is
 supported and R2 is not "no GH specificity detected"**. It may make the same
 statement about the **sex-polarised zonation programme** only if **R3** is
 supported. It may say the GH/STAT5 route is better supported than the steroid
-cistromes only if **R4** is supported. If a rule fails, the letter reports the
+cistromes only if **R4** is supported. If a rule fails, the text reports the
 estimate and its interval and says what the analysis cannot establish.
 
 ## 8. What this design can and cannot do
@@ -286,7 +286,7 @@ All in `results/revision_controls/task11_waxman_dhs/`:
 | `all_statistics.csv` | one tidy row per statistic: estimate, interval, p, n, note |
 | `Task11_waxman_dhs.pdf` | four panels, house style |
 | `sessionInfo.txt` | R and package versions |
-| `SECTION.md` | plan, result and the draft sentence for the reviewer letter |
+| `SECTION.md` | plan and result |
 
 Plus `data/external/rampersaud_2023/` — the minimal input slice (the sheet 1A
 columns actually read, gzipped CSV, well under 50 MB), so that no number quotable

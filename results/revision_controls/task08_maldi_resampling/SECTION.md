@@ -154,27 +154,7 @@ male 1 … | 6 mice || 2 mice"), which is confirmed, not assumed. No discrepancy
 Note that the 4G row of Table S30 lists both experiments because the schematic covers both; with
 Figure 4I–J now drawn from Experiment 4, the primary cohort depicted is the six Experiment 4 mice.
 
-## 8. Draft sentence for the reviewer letter
-
-> We agree that the unit of analysis matters here, and we have made it explicit. The Figure 4H
-> contrasts were never computed over pixels: each ion contributes one mean intensity per mouse and
-> zone (one tissue-microarray core per mouse; 3 female and 3 male mice, 30,414–48,843 tissue pixels
-> averaged into each mean), and zonation, sex and sex × zone effects are tested across mice. To
-> quantify what would happen otherwise, we tested the one ion for which we retain per-pixel values
-> (taurocholate) at both levels on the same data: the effect size is the same, but the p value falls
-> by more than 300 orders of magnitude, and a sex difference that is null between mice (p = 0.85)
-> reaches p = 10⁻¹¹³ when pixels are treated as replicates. We have added a mouse-level bootstrap
-> (2,000 replicates, mice resampled within sex) of the Figure 4H categories: 115 [95 % CI 104–126]
-> female-pericentral, 57 [41–78] female-periportal, 22 [15–34] male-pericentral and 41 [30–62]
-> male-periportal ions, with 98 % of ions keeping their category in the majority of replicates and
-> 234 of 235 quadrant ions keeping the sign of their zonation effect. Leave-one-mouse-out refits
-> leave the continuous effects almost unchanged (Pearson r ≥ 0.998 for zonation) but move the two
-> smallest categories by up to 41 %, so we now quote the bootstrap intervals rather than the point
-> counts. Figure 4G is a schematic of this workflow; its cohort is 6 mice (3 per sex, one core each)
-> for Experiment 4 and 2 mice (1 per sex, one whole section each) for the Experiment 2 whole
-> sections, and we have added these n to the legend.
-
-## 9. Files written
+## 8. Files written
 
 - `scripts/workflows/42_maldi_resampled_contrasts.R`
 - `docs/workflow_plans/42_maldi_resampled_contrasts.md`

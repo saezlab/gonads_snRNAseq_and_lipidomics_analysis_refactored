@@ -64,7 +64,7 @@
 #                            with the same sign as FCG;
 #      D3 robust          if median |rho*| over the FCG-significant pairs >= 0.5,
 #                            fragile if < 0.3, mixed in between.
-#    The letter may assert mediation only if D1 and D2 hold and D3 is not fragile.
+#    The text may assert mediation only if D1 and D2 hold and D3 is not fragile.
 #
 # 8. Every pair is written out whatever it shows. The output table is never
 #    filtered by significance.

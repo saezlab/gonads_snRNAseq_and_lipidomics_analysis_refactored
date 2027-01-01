@@ -481,18 +481,20 @@ fig5f_panel <- function(sections, cohort) {
 ## ---- run --------------------------------------------------------------------
 
 fig5f_run <- function(args = commandArgs(TRUE)) {
-  if (length(args) > 1L || (length(args) == 1L && !startsWith(args, "--output=")))
-    stop("Usage: spatial_lipidomics_design_schematic.R [--output=DIRECTORY]", call. = FALSE)
-  output <- if (length(args)) sub("^--output=", "", args) else "results/figure_panels/Figure4"
+  # No default: this cartoon is in no figure, and Figure 4F is a MALDI panel.
+  # Its parts are still used by figure_4_panels.R and spatial_sorting_design_schematic.R.
+  if (length(args) != 1L || !startsWith(args, "--output="))
+    stop("Usage: spatial_lipidomics_design_schematic.R --output=DIRECTORY", call. = FALSE)
+  output <- sub("^--output=", "", args)
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   sections <- fig5f_sections()
   cohort <- sorting_design_cohort()
   panel <- fig5f_panel(sections, cohort)
-  manuscript_panel_graphics(panel$plot, file.path(output, "Figure4F"), panel$width, panel$height, panel$bg)
-  message(sprintf("Figure4F  %g x %g pt; %d MALDI cores, %d mice per sex; %d sorted mice, %d per gonadal sex, %d fractions each (%s)",
+  manuscript_panel_graphics(panel$plot, file.path(output, "spatial_lipidomics_design"), panel$width, panel$height, panel$bg)
+  message(sprintf("spatial_lipidomics_design  %g x %g pt; %d MALDI cores, %d mice per sex; %d sorted mice, %d per gonadal sex, %d fractions each (%s)",
     FIG5F_PAGE[["width"]], FIG5F_PAGE[["height"]], nrow(sections), nrow(sections) / 2L,
     cohort$mice, cohort$per_sex, cohort$fractions_per_mouse, cohort$zones))
-  cat(sprintf("Figure4F drawn ink: x %.2f to %.2f, y %.2f to %.2f of a %g x %g pt page\n",
+  cat(sprintf("spatial_lipidomics_design drawn ink: x %.2f to %.2f, y %.2f to %.2f of a %g x %g pt page\n",
     panel$ink[["left"]], panel$ink[["right"]], panel$ink[["top"]], panel$ink[["bottom"]],
     FIG5F_PAGE[["width"]], FIG5F_PAGE[["height"]]))
   print(sections)

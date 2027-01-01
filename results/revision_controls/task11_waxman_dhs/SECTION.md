@@ -266,7 +266,7 @@ carry a sex-biased DHS vs 10.1% of the rest, OR 2.72 (1.60–4.44), p = 1.9 × 1
 
 **Claim gate.** R1 is supported but R2 returned "no GH specificity detected", so
 the gate as written is **CLOSED** on the sentence "our sex-biased programme is
-associated with sex-biased, **GH-responsive** liver chromatin". The letter may say
+associated with sex-biased, **GH-responsive** liver chromatin". The text may say
 that the programme sits at **sex-biased** liver chromatin, that it does so far more
 strongly than at the AR or ERα cistromes, and that the same holds for the
 **sex-polarised zonation programme** beyond its own sex bias (R3). It may **not**
@@ -310,35 +310,6 @@ say that the GH-pulse-responsive fraction is what carries it.
 * **Which gene each DHS actually regulates.** Neither the ±10 kb rule nor the
   authors' TAD rule is a measurement; no contact data (Hi-C, capture) for this
   question is in the repository.
-
-## Draft sentence for the reviewer letter
-
-> We agree that the sex-specific growth hormone secretion pattern, rather than
-> direct steroid-receptor binding, is the best-characterised driver of mouse liver
-> sex bias, and we have tested our programme against it directly. Using the
-> Rampersaud et al. (2023) reference set of 70,211 mouse liver DNase-hypersensitive
-> sites and the same gene-assignment rule we used for the AR and ERα cistromes
-> (plan and decision rule as recorded; Workflow 46,
-> `results/revision_controls/task11_waxman_dhs/`), our gonadal-sex-biased
-> hepatocyte genes are strongly enriched for correspondingly sex-biased liver
-> chromatin — male-biased genes for male-biased DHS, odds ratio 2.68 (95% CI
-> 2.35–3.07); female-biased genes for female-biased DHS, 5.97 (5.04–7.05) — with a
-> monotone relationship across the whole transcriptome between our gonadal-sex t
-> statistic and the male/female accessibility ratio (Spearman ρ = 0.23,
-> 0.21–0.24). The enrichment is about twice that obtained with the AR or ERα
-> cistromes on the identical gene universe and rule (fold 2.21, 2.04–2.41, vs 1.37
-> and 1.30). The sex-polarised zonation genes show the same association in the
-> matching direction, and it survives adjustment for each gene's own gonadal-sex
-> bias (odds ratio 2.40, 1.65–3.48). We note, however, that the association is
-> **not** specific to the GH-pulse-responsive fraction of that chromatin: among
-> male-biased DHS, the pulse-dynamic, STAT5-bound and hypophysectomy-responsive
-> subsets are if anything slightly less likely to lie at our male-biased genes than
-> their counterparts (odds ratios 0.62, 0.57 and 0.69), a direction also present in
-> the published resource's own gene assignments. We therefore now cite the
-> GH/STAT5-associated chromatin landscape, rather than the steroid-receptor
-> cistromes, as the better-matched published correlate of our programme, while
-> stating explicitly that these data are associative and do not establish that
-> growth hormone drives the gonadal-sex effect we report.
 
 ---
 

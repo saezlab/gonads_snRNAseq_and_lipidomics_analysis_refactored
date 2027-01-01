@@ -15,12 +15,12 @@ reproduced. One core, under a minute and 1.6 GB; the analysis reads 50 MB.
 | [Figure 4A](../../results/current_panels.md#fig4a) | Producer. `Portal_vs_Central` joined with `All_Hepatocytes_Sex` by gene; drawn by `scripts/reports/figure_4_panels.R`. |
 | [Table S13](../../results/current_panels.md#tables13) | Producer. `TableS13_xenium_sex_by_cell_type.xlsx`: female versus male in all hepatocytes and in each cell type, with each gene's panel reason. Its `All_hepatocytes` sheet holds the Results count of 79 of 81 gdg genes. |
 | [Table S25](../../results/current_panels.md#tables25) | Producer. `DGE_hepatocytes_results.xlsx`. |
-| Figures [S13C](../../results/current_panels.md#figs13c), [S13D](../../results/current_panels.md#figs13d) and [4E](../../results/current_panels.md#fig4e) | Producer. `scripts/core/xenium/xenium_image_panels.py` places Xenium Explorer exports, with computed outlines, zonal calls and scale bars; see [Image panels](#image-panels). The run also reports the within-sex portal-versus-central log fold change of Aox3. |
+| Figures [S13C](../../results/current_panels.md#figs13c), [S13D](../../results/current_panels.md#figs13d) and [4C](../../results/current_panels.md#fig4c) | Producer. `scripts/core/xenium/xenium_image_panels.py` (4C: its functions, called by `scripts/reports/figure_4_image_panels.py`) places Xenium Explorer exports, with computed outlines, zonal calls and scale bars; see [Image panels](#image-panels). The run also reports the within-sex portal-versus-central log fold change of Aox3. |
 | Figures [2E](../../results/current_panels.md#fig2e), [S13E](../../results/current_panels.md#figs13e) and [S13F](../../results/current_panels.md#figs13f) | Producer. `scripts/core/xenium/xenium_main_figure_panels.py` places the original Xenium Explorer exports at the artwork's coordinates; see [Image panels](#image-panels). The run also reports the within-sex portal-versus-central log fold changes of Cyp2c38 and C9. |
 | Figure 2C | Schematic of the microarray and assay. |
 
 The tissue images were left out by decision on 9 December 2026 and added later from the Xenium
-Explorer exports: S13C, S13D and 4E on 24 December, Figures 2E, S13E and S13F on 25 December 2026.
+Explorer exports: S13C, S13D and the present 4C on 24 December, Figures 2E, S13E and S13F on 25 December 2026.
 
 ## Data
 
@@ -132,11 +132,11 @@ packages, and writes nothing.
 
 ## Image panels
 
-Figures S13C, S13D and 4E are drawn apart from the main run, from the files in
+Figures S13C, S13D and 4C are drawn apart from the main run, from the files in
 [`data/Xenium/image_panels/`](../../data/Xenium/image_panels/README.md):
 
 ```bash
-python -s scripts/core/xenium/xenium_image_panels.py                 # results/figure_panels/FigureS13 and FigureS17
+python -s scripts/core/xenium/xenium_image_panels.py                 # S13C and S13D, in results/figure_panels/FigureS13
 python -s scripts/core/xenium/xenium_image_panels.py --output=DIR
 ```
 
@@ -145,7 +145,7 @@ Explorer exports of the S-BIAD3448 run, unchanged except for the inversion of S1
 `xenium_image_panels_register.py` and `xenium_image_panels_prepare.py` in the same folder located the
 exports on the slide and extracted the S13D cell outlines; a redraw does not need them. They read
 `cell_boundaries.parquet` and `nucleus_boundaries.parquet`, which `--fetch` does not download, and need
-scikit-image and pyarrow. The images of Figure 4E are drawn from transcripts per bin instead of exports;
+scikit-image and pyarrow. The images of Figure 4C are drawn from transcripts per bin instead of exports;
 `xenium_marker_density.py` counts them from the deposit's `transcripts.parquet` (3 GB, pyarrow).
 
 Figures 2E, S13E and S13F come from a second script and twelve further exports in the same folder:

@@ -5,7 +5,7 @@
 #
 # Each call writes <output>/Figure4<letter>.pdf and <output>/geometry/Figure4<letter>.csv, the measurements
 # scripts/reports/figure_4_page.py needs to place the panel (figure_4_helpers.R). A, E and I share one plot size:
-# E and I are drawn "like" A, so A must be drawn first (run.sh of the figure does that). Nothing is typed in that
+# E and I are drawn "like" A, so A must be drawn first. Nothing is typed in that
 # the repository can compute: every value, name and limit comes from repository data, and the checks below stop
 # the panel rather than let a changed input drift past a label.
 #

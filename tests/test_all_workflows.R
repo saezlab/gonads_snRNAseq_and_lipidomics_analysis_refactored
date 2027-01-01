@@ -10,6 +10,17 @@
 #'
 #' Expected runtime: ~30-60 minutes for all workflows
 
+#' WARNING: it source()s workflows 01-06, which overwrite results/current; see the guard below.
+
+if (!nzchar(Sys.getenv("FCGL_ALLOW_RESULTS_OVERWRITE"))) {
+  stop(
+    "tests/test_all_workflows.R re-runs workflows 01-06, which overwrite results/current.\n",
+    "  If that is what you want, re-run with FCGL_ALLOW_RESULTS_OVERWRITE=1, ideally on a clean\n",
+    "  worktree so the changes show up in `git status`.",
+    call. = FALSE
+  )
+}
+
 library(testthat)
 
 # ==============================================================================

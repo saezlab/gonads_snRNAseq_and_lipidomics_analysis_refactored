@@ -54,7 +54,7 @@ RED, BLUE, INK = (.898, .255, .255), (.255, .451, .847), (.137, .122, .125)
 # zonation bias, so they are kept: the same page, in the same artwork coordinates and with the same tiles,
 # as the supplementary panel FigureS13F.
 # The rows of panel_data/main_figure_tiles.csv and main_figure_check.csv carry the names the panels have now.
-# Figure 4E is the Gls2 and Aox3 images, drawn by xenium_image_panels.py.
+# The Gls2 and Aox3 images are Figure 4C, drawn by scripts/reports/figure_4_image_panels.py.
 # These are windows on to the ARTWORK's coordinates, not where the panels sit today: the Xenium C9 images are
 # Figure S13E. A main panel is placed from results/figure_panels/main_figure_layout.csv; a
 # supplementary panel is packed into a row by assemble_supplementary_figures.py, which needs no artboard position.

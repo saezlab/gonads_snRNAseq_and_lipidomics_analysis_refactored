@@ -173,7 +173,7 @@ so this is a **null with wide intervals**, not a demonstration of absence.
 | D2 (reported only) sign concordance binomial p | two-sided vs 0.5 | 0.0014 | — |
 | **D3** median \|ρ\*\| over FCG-significant pairs | robust ≥ 0.50, fragile < 0.30 | **0.445** | **mixed** |
 
-**Claim gate: CLOSED.** The letter may not assert that gonadal sex acts on the
+**Claim gate: CLOSED.** The text may not assert that gonadal sex acts on the
 lipidome *through* these enzymes on the strength of this analysis.
 
 ## What this does and does not establish
@@ -192,27 +192,6 @@ lipidome *through* these enzymes on the strength of this analysis.
 * Mediator and outcome are measured at one time in the same animal, so nothing here
   establishes temporal ordering; and hepatocyte pseudobulk expression is paired with
   whole-liver lipid measurements.
-
-## Draft sentence for the reviewer letter
-
-> Following the reviewer's suggestion we fitted an explicit causal mediation model
-> (gonadal sex → enzyme expression → lipid abundance) in the 43 Four Core Genotypes
-> animals in which transcriptome and lipidome were measured in the same liver,
-> adjusting for sex-chromosome complement, with 10,000 bootstrap resamples and an
-> Imai-type sensitivity analysis, and repeated it in the 22 gonadectomy-cohort
-> animals (plan and decision rule as recorded; Workflow 43,
-> `results/revision_controls/task09_mediation/`). Across the 867 enzyme–lipid pairs
-> that the lipid-metabolic enzyme panel contributes to the Figure 3 network,
-> 238 show an indirect effect whose bootstrap confidence interval excludes zero, but
-> the median proportion of the gonadal-sex effect carried by any single enzyme is
-> 0.16, the direct effect remains non-zero for 740 of the 867 pairs, the model does
-> not replicate at our stated level in the gonadectomy cohort (0 of 867 pairs
-> significant after correction; sign agreement 55%, p = 0.0014), and the sensitivity
-> analysis shows the typical indirect effect is abolished by a mediator–outcome
-> error correlation of only 0.44. We therefore now describe these enzymes as
-> candidate effectors whose knockdown reproduces part of the lipid signature, rather
-> than as the channel through which gonadal sex acts, and we have added this analysis
-> as a supplementary control.
 
 ---
 
