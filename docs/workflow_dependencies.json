@@ -10860,7 +10860,7 @@
    "purpose": "Asks whether the small female response to gonadectomy reflects a weak liver or a weak perturbation, by measuring the perturbation. Also validates the hormone pumps, which every activational claim in the reviewer responses (points 1.7, 7, 8, 1.5, 1.14) has so far assumed from the surgery design alone.",
    "status": "Executable; run 2 January 2027. Castration removes 30.1-fold of plasma testosterone (95% CI 8.1-112) and moves hepatocyte expression 0.706 of the sham span (0.587-0.821); ovariectomy removes 1.71-fold of estradiol (0.62-4.72) and moves it 0.093 (-0.006-0.177). At male sensitivity the female arm should have moved 0.111 (-0.103-0.370), so observed minus predicted is -0.018 (-0.296-0.213), p = 0.88. Every pump raised its own hormone and left the other unchanged.",
    "validation": "gs_assert_exclusion() stops unless the pumpless set is exactly csb177_19, _26, _29, _31, _35 and _37 and both rules' arm sizes match gdx_hormone_group_sizes and gdx_vehicle_group_sizes. GS_EXPECTED stops if any cited value moves by more than 2%. tests/test_plasma_steroids.R additionally permutes every hormone value and checks that neither rule's membership moves.",
-   "overwrite": "Writes only into --output= (a fresh directory, staged and renamed); --panels additionally writes three candidate panels.",
+   "overwrite": "Writes only into --output= (a fresh directory, staged and renamed); --panels additionally redraws Figure S21, panels A to C, on the panel shelf.",
    "calls": [],
    "evidence": [
     "scripts/workflows/59_gdxhr_steroid_response.R",
@@ -10929,11 +10929,11 @@
      "mode": "--output"
     },
     {
-     "name": "Candidate panels, not yet placed in a figure",
+     "name": "Figure S21, panels A to C",
      "paths": [
-      "results/figure_panels/_candidates/gdxhr_plasma_steroids_by_arm.pdf",
-      "results/figure_panels/_candidates/gdxhr_hormone_perturbation.pdf",
-      "results/figure_panels/_candidates/gdxhr_response_vs_perturbation.pdf"
+      "results/figure_panels/FigureS21/FigureS21A.pdf",
+      "results/figure_panels/FigureS21/FigureS21B.pdf",
+      "results/figure_panels/FigureS21/FigureS21C.pdf"
      ],
      "mode": "--panels"
     }
@@ -10961,6 +10961,97 @@
     "The test is one-directional: it shows the female null is CONSISTENT with a weak perturbation and cannot exclude that murine ovarian estradiol contributes little. Intact males and females do not differ measurably in plasma estradiol in this assay (1.20x, 95% CI 0.47-3.07), so the ovariectomy contrast may be bounded by the instrument rather than by biology.",
     "Gonadectomy at 6 weeks cannot speak to organisational effects laid down earlier. The GDX estradiol dose null must never be written as evidence that estradiol does not matter: its bound admits 50.9% of the ovaries-to-testes span.",
     "See docs/corrections/2027-01-02_gdxhr_steroids_38_not_44.md: every steroid number previously computed on all 44 animals is superseded."
+   ]
+  },
+  {
+   "id": "60",
+   "name": "Four Core Genotypes plasma steroids: an upper bound on a graded testosterone effect within a gonadal state",
+   "entrypoints": [
+    "scripts/workflows/60_fcg_steroid_gradient_bound.R"
+   ],
+   "plan": "docs/workflow_plans/60_fcg_steroid_gradient_bound.md",
+   "purpose": "Answers the quantitative half of reviewer point 1.7. Workflow 59 removes a hormone and so answers the activational question by direction; it cannot say how much, because its gradient is pump-delivered over 8-10 fold. The Four Core Genotypes cohort administered nothing, so its roughly hundredfold spread of plasma testosterone within a gonadal state is natural variation. The hepatic sex programme does not track it, and the deliverable is the size of the effect that null excludes, not the p value.",
+   "status": "Executable; run 2 January 2027 on the 43 Four Core Genotypes animals (10/11/11/11). The raw bound is 2.50% of the ovaries-to-testes span per doubling of plasma testosterone, 16.6% over the 6.66 doublings observed. That bound divides by a span estimated from the same 43 animals that chose the genes, so split-half cross-fitting at equal sample size measures the inflation as 1.22. The number a document quotes is the corrected one: about 3.1% per doubling and about 20% over the observed range, that is about a fifth of the ovaries-to-testes difference.",
+   "validation": "gb_assert_cohort() stops unless the join is 43 animals in the group sizes XXO 10, XXT 11, XYO 11, XYT 11, which is the repository's 43-mouse rule and drops the six XYM (WT) wild-type males of the steroid workbooks. GB_EXPECTED stops if the mouse count, the conditional slope, either raw bound or the observed log2 range moves by more than 15%. --validate-only recomputes everything and writes nothing.",
+   "overwrite": "Rewrites results/current/60_fcg_steroid_gradient/ in place; --validate-only writes nothing.",
+   "calls": [],
+   "evidence": [
+    "scripts/workflows/60_fcg_steroid_gradient_bound.R"
+   ],
+   "inputs": [
+    {
+     "name": "Plasma steroid panel, long form",
+     "paths": [
+      "data/metabolomics/plasma_steroids_lcms/steroids_per_mouse_long.csv"
+     ],
+     "registry_keys": [],
+     "producer": "58",
+     "mode": "all",
+     "role": "Calibrated testosterone, estradiol and progesterone (ng/mL) for the FCG animals, with the censoring flags; the FCG rows, not the uncalibrated GDXHR ones.",
+     "availability_note": "Public tracked/nonignored files with the required software environment."
+    },
+    {
+     "name": "Four Core Genotypes cohort roster",
+     "paths": [
+      "data/cohorts/fcg/sci_metadata.csv"
+     ],
+     "registry_keys": [],
+     "producer": "00",
+     "mode": "all",
+     "role": "Mouse label to sequencing name, gonadal type and allosome. The join is also the 43-mouse rule: the six XYM (WT) wild-type males of the workbooks have no row here and are dropped.",
+     "availability_note": "Public tracked/nonignored files with the required software environment."
+    },
+    {
+     "name": "Four Core Genotypes hepatocyte cell-type counts",
+     "paths": [
+      "data/RNA/cell_type_counts/fcg_cell_types"
+     ],
+     "registry_keys": [],
+     "producer": "00c",
+     "mode": "all",
+     "role": "The hepatocyte pseudobulk the score is built from.",
+     "availability_note": "Public tracked/nonignored files with the required software environment."
+    },
+    {
+     "name": "Testes-versus-ovaries hepatocyte contrast, as run",
+     "paths": [
+      "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv"
+     ],
+     "registry_keys": [],
+     "producer": "02",
+     "mode": "all",
+     "role": "The t statistics that weight the score axis. They are computed on these same 43 animals, which is the circularity gb_crossfit() measures and fcg_headline_bound.csv corrects.",
+     "availability_note": "Public tracked/nonignored files with the required software environment."
+    }
+   ],
+   "outputs": [
+    {
+     "name": "FCG steroid gradient tables",
+     "paths": [
+      "results/current/60_fcg_steroid_gradient/fcg_steroid_scores.csv",
+      "results/current/60_fcg_steroid_gradient/fcg_gradient_models.csv",
+      "results/current/60_fcg_steroid_gradient/fcg_gradient_bounds.csv",
+      "results/current/60_fcg_steroid_gradient/fcg_crossfit_bound.csv",
+      "results/current/60_fcg_steroid_gradient/fcg_headline_bound.csv"
+     ],
+     "mode": "default"
+    }
+   ],
+   "commands": [
+    {
+     "command": "Rscript scripts/workflows/60_fcg_steroid_gradient_bound.R --validate-only",
+     "effect": "Recomputes the scores, the models and both bounds and fails if a cited value has moved; writes nothing."
+    },
+    {
+     "command": "Rscript scripts/workflows/60_fcg_steroid_gradient_bound.R",
+     "effect": "Rewrites the five tables in results/current/60_fcg_steroid_gradient/."
+    }
+   ],
+   "notes": [
+    "QUOTE THE corrected COLUMN of fcg_headline_bound.csv, never raw. The raw bound divides by a span estimated from the same animals whose contrast chose the genes, which inflates the span and so makes the bound look tighter than it is; the correction is the split-half inflation ratio, 1.22.",
+    "The FCG workbooks carry a calculated concentration for testosterone and estradiol, so these values are ng/mL, unlike the uncalibrated GDXHR area ratios of Workflow 59. The two runs must never be compared in absolute terms.",
+    "Testosterone is detected in all 43 animals, so the primary result needs no censored model; the estradiol strata lose two animals to non-detection and every row says so.",
+    "A single terminal bleed is a poor estimate of androgen exposure because testosterone is pulsatile. That weakens the bound in the conservative direction: measurement error in the predictor attenuates the slope, so the true ceiling on a graded effect may be higher than the one reported."
    ]
   }
  ]

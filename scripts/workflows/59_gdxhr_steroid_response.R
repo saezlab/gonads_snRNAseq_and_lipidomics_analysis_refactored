@@ -110,7 +110,7 @@ GS_SEX_GENES <- paste0("results/current/02_gonadal_sex_and_hepatocyte_gene_expre
   "supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv")
 GS_SEX_LIPIDS <- paste0("results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/",
   "supplementary_tables/TableS1_FCG_lipids_as_run.csv")
-GS_PANEL_DIR <- "results/figure_panels/_candidates"
+GS_PANEL_DIR <- "results/figure_panels/FigureS21"
 GS_ARMS <- c("f_s_v", "f_g_v", "f_g_t", "f_g_e", "m_s_v", "m_g_v", "m_g_t", "m_g_e")
 GS_VEHICLE_ARMS <- c("f_s_v", "f_g_v", "m_s_v", "m_g_v")
 GS_ARM_LABELS <- c(f_s_v = "sham", f_g_v = "GDX", f_g_t = "GDX+T", f_g_e = "GDX+E",
@@ -470,7 +470,7 @@ gs_panel_perturbation <- function(fits_a, fits_b) {
       strip.text = ggplot2::element_text(size = 6.4, colour = "black"),
       axis.text = ggplot2::element_text(size = 6.2),
       axis.title = ggplot2::element_text(size = 7.5))
-  list(plot = plot, width = 105, height = 62, data = k)
+  list(plot = plot, width = 102, height = 62, data = k)
 }
 
 gs_panel_scaling <- function(scaling) {
@@ -503,15 +503,15 @@ gs_panel_scaling <- function(scaling) {
 }
 
 gs_panels <- function(a, fits_a, fits_b, scaling) {
-  panels <- list(gdxhr_plasma_steroids_by_arm = gs_panel_steroids(a),
-    gdxhr_hormone_perturbation = gs_panel_perturbation(fits_a, fits_b),
-    gdxhr_response_vs_perturbation = gs_panel_scaling(scaling))
+  panels <- list(FigureS21A = gs_panel_steroids(a),
+    FigureS21B = gs_panel_perturbation(fits_a, fits_b),
+    FigureS21C = gs_panel_scaling(scaling))
   dir.create(GS_PANEL_DIR, recursive = TRUE, showWarnings = FALSE)
   for (id in names(panels)) {
     manuscript_panel_graphics(panels[[id]]$plot, file.path(GS_PANEL_DIR, id),
       panels[[id]]$width, panels[[id]]$height)
   }
-  message("Wrote ", length(panels), " candidate panels to ", GS_PANEL_DIR)
+  message("Wrote ", length(panels), " Figure S21 panels to ", GS_PANEL_DIR)
   panels
 }
 

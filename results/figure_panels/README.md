@@ -221,3 +221,6 @@ artwork's own panel letters back on the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig
 | [S20E](../current_panels.md#figs20e) | [PDF](FigureS20/FigureS20E.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
 | [S20F](../current_panels.md#figs20f) | [PDF](FigureS20/FigureS20F.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
 | [S20G](../current_panels.md#figs20g) | [PDF](FigureS20/FigureS20G.pdf) | [15](../../docs/WORKFLOW_REFERENCE.md#workflow-15) |
+| [S21A](../current_panels.md#figs21a) | [PDF](FigureS21/FigureS21A.pdf) | [59](../../docs/WORKFLOW_REFERENCE.md#workflow-59) |
+| [S21B](../current_panels.md#figs21b) | [PDF](FigureS21/FigureS21B.pdf) | [59](../../docs/WORKFLOW_REFERENCE.md#workflow-59) |
+| [S21C](../current_panels.md#figs21c) | [PDF](FigureS21/FigureS21C.pdf) | [59](../../docs/WORKFLOW_REFERENCE.md#workflow-59) |

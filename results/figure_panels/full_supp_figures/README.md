@@ -40,6 +40,7 @@ drawn: the manuscript legend carries it. Figures listed in
 | [Figure S18](FigureS18.pdf) | ABCDE | S18 | 216 × 283 | 100% |
 | [Figure S19](FigureS19.pdf) | ABCDEFGHIJKLMNOP | S19 | 216 × 328 | 74% |
 | [Figure S20](FigureS20.pdf) | ABCDEFG | S20 | 216 × 236 | 100% |
+| [Figure S21](FigureS21.pdf) | ABC | S21 | 216 × 245 | 100% |
 
 ## Placeholders
 

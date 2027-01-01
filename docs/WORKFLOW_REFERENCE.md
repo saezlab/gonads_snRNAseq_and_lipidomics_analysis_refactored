@@ -101,6 +101,7 @@ Generated from [workflow_dependencies.json](workflow_dependencies.json). Use [PI
 | [57](#workflow-57) | Executable; run 1 January 2027. Donors aged 50 or younger, all 715 relabellings: 59.1% agreement against 35.7-62.3% in relabelled donors (two-sided p = 0.28); pericentral 65.2%, p = 0.15. Not significant at the level of the donor. | [57_human_donor_permutation.R](../scripts/workflows/57_human_donor_permutation.R) | [57_human_donor_permutation.md](workflow_plans/57_human_donor_permutation.md) |
 | [58](#workflow-58) | Executable; run 2 January 2027. 1,525 long rows over 155 animals; 264 GDXHR rows; 40 inventory rows. The 2023-05-21 duplicate pair is identical in 6,881 compared cells. Hydroxyprogesterone is detected in 0 of 155 animals in every workbook. | [58_plasma_steroid_extraction.py](../scripts/workflows/58_plasma_steroid_extraction.py) | [58_plasma_steroid_extraction.md](workflow_plans/58_plasma_steroid_extraction.md) |
 | [59](#workflow-59) | Executable; run 2 January 2027. Castration removes 30.1-fold of plasma testosterone (95% CI 8.1-112) and moves hepatocyte expression 0.706 of the sham span (0.587-0.821); ovariectomy removes 1.71-fold of estradiol (0.62-4.72) and moves it 0.093 (-0.006-0.177). At male sensitivity the female arm should have moved 0.111 (-0.103-0.370), so observed minus predicted is -0.018 (-0.296-0.213), p = 0.88. Every pump raised its own hormone and left the other unchanged. | [59_gdxhr_steroid_response.R](../scripts/workflows/59_gdxhr_steroid_response.R) | [59_gdxhr_steroid_response.md](workflow_plans/59_gdxhr_steroid_response.md) |
+| [60](#workflow-60) | Executable; run 2 January 2027 on the 43 Four Core Genotypes animals (10/11/11/11). The raw bound is 2.50% of the ovaries-to-testes span per doubling of plasma testosterone, 16.6% over the 6.66 doublings observed. That bound divides by a span estimated from the same 43 animals that chose the genes, so split-half cross-fitting at equal sample size measures the inflation as 1.22. The number a document quotes is the corrected one: about 3.1% per doubling and about 20% over the observed range, that is about a fifth of the ovaries-to-testes difference. | [60_fcg_steroid_gradient_bound.R](../scripts/workflows/60_fcg_steroid_gradient_bound.R) | [60_fcg_steroid_gradient_bound.md](workflow_plans/60_fcg_steroid_gradient_bound.md) |
 
 ## Workflow 00
 
@@ -455,7 +456,7 @@ Fit main cell-type RNA contrasts, pathway/TF activities and optional validation 
 
 **Manuscript sections** — [Gonadal hormones shape sex differences in hepatic lipid composition](../results/current_panels.md#section-01) · [Gonadal hormones shape sex differences in hepatocyte gene expression](../results/current_panels.md#section-02) · [Gonadal sex bias falls on individual lipid enzymes that set acyl chain length](../results/current_panels.md#section-03) · [Gonadal sex organizes a hepatocyte gene-lipid network](../results/current_panels.md#section-03b) · [Pericentral and periportal hepatocytes carry distinct gonadal sex biases](../results/current_panels.md#section-04) · [Chronic Western diet remodels gene-lipid programs in a sex-specific manner](../results/current_panels.md#section-06)
 
-**Manuscript references** — [Figure 2A](../results/current_panels.md#fig2a), [Figure 2F](../results/current_panels.md#fig2f), [Figure 3K](../results/current_panels.md#fig3k), [Figure S2F](../results/current_panels.md#figs2f), [Figure S3I](../results/current_panels.md#figs3i), [Figure S4A](../results/current_panels.md#figs4a), [Figure S4B](../results/current_panels.md#figs4b), [Figure S4C](../results/current_panels.md#figs4c), [Figure S4D](../results/current_panels.md#figs4d), [Figure S4E](../results/current_panels.md#figs4e), [Figure S4F](../results/current_panels.md#figs4f), [Figure S5A](../results/current_panels.md#figs5a), [Figure S5B](../results/current_panels.md#figs5b), [Figure S5C](../results/current_panels.md#figs5c), [Figure S5E](../results/current_panels.md#figs5e), [Figure S6A](../results/current_panels.md#figs6a), [Figure S6B](../results/current_panels.md#figs6b), [Figure S6C](../results/current_panels.md#figs6c), [Figure S6D](../results/current_panels.md#figs6d), [Figure S6E](../results/current_panels.md#figs6e), [Figure S6F](../results/current_panels.md#figs6f), [Figure S6G](../results/current_panels.md#figs6g), [Figure S6H](../results/current_panels.md#figs6h), [Figure S7B](../results/current_panels.md#figs7b), [Figure S14C](../results/current_panels.md#figs14c), [Figure S14F](../results/current_panels.md#figs14f), [Figure S20B](../results/current_panels.md#figs20b), [Figure S7A](../results/current_panels.md#figs7a), [Figure S7E](../results/current_panels.md#figs7e), [Figure S7F](../results/current_panels.md#figs7f), [Figure S7G](../results/current_panels.md#figs7g), [Table S4](../results/current_panels.md#tables4), [Table S6](../results/current_panels.md#tables6), [Table S7](../results/current_panels.md#tables7), [Table S8](../results/current_panels.md#tables8), [Table S9](../results/current_panels.md#tables9), [Table S10](../results/current_panels.md#tables10), [Table S11](../results/current_panels.md#tables11), [Table S12](../results/current_panels.md#tables12), [Table S14](../results/current_panels.md#tables14), [Table S15](../results/current_panels.md#tables15), [Table S32](../results/current_panels.md#tables32).
+**Manuscript references** — [Figure 2A](../results/current_panels.md#fig2a), [Figure 2F](../results/current_panels.md#fig2f), [Figure 3K](../results/current_panels.md#fig3k), [Figure S2F](../results/current_panels.md#figs2f), [Figure S3I](../results/current_panels.md#figs3i), [Figure S4A](../results/current_panels.md#figs4a), [Figure S4B](../results/current_panels.md#figs4b), [Figure S4C](../results/current_panels.md#figs4c), [Figure S4D](../results/current_panels.md#figs4d), [Figure S4E](../results/current_panels.md#figs4e), [Figure S4F](../results/current_panels.md#figs4f), [Figure S5A](../results/current_panels.md#figs5a), [Figure S5B](../results/current_panels.md#figs5b), [Figure S5C](../results/current_panels.md#figs5c), [Figure S5E](../results/current_panels.md#figs5e), [Figure S6A](../results/current_panels.md#figs6a), [Figure S6B](../results/current_panels.md#figs6b), [Figure S6C](../results/current_panels.md#figs6c), [Figure S6D](../results/current_panels.md#figs6d), [Figure S6E](../results/current_panels.md#figs6e), [Figure S6F](../results/current_panels.md#figs6f), [Figure S6G](../results/current_panels.md#figs6g), [Figure S6H](../results/current_panels.md#figs6h), [Figure S7B](../results/current_panels.md#figs7b), [Figure S14C](../results/current_panels.md#figs14c), [Figure S14F](../results/current_panels.md#figs14f), [Figure S20B](../results/current_panels.md#figs20b), [Figure S21C](../results/current_panels.md#figs21c), [Figure S7A](../results/current_panels.md#figs7a), [Figure S7E](../results/current_panels.md#figs7e), [Figure S7F](../results/current_panels.md#figs7f), [Figure S7G](../results/current_panels.md#figs7g), [Table S4](../results/current_panels.md#tables4), [Table S6](../results/current_panels.md#tables6), [Table S7](../results/current_panels.md#tables7), [Table S8](../results/current_panels.md#tables8), [Table S9](../results/current_panels.md#tables9), [Table S10](../results/current_panels.md#tables10), [Table S11](../results/current_panels.md#tables11), [Table S12](../results/current_panels.md#tables12), [Table S14](../results/current_panels.md#tables14), [Table S15](../results/current_panels.md#tables15), [Table S32](../results/current_panels.md#tables32).
 
 **Validation:** No CLI/source guard/validate-only; source or Rscript executes all sections. vsn is loaded even if proteomics input is absent.
 
@@ -4706,6 +4707,8 @@ The only script that reads a steroid .xlsx. Parses the six EMBL Metabolomics Cor
 
 **Manuscript sections** — [Gonadal hormones shape sex differences in hepatocyte gene expression](../results/current_panels.md#section-02)
 
+**Manuscript references** — [Figure S21A](../results/current_panels.md#figs21a), [Figure S21B](../results/current_panels.md#figs21b), [Figure S21C](../results/current_panels.md#figs21c).
+
 **Supporting role** — Parses the six plasma steroid LC-MS/MS workbooks into the repository's tracked steroid tables. It draws no panel; it is the raw-data half of the requirement that every analysis in the paper be reproducible from the repository, and everything Workflow 59 reports comes from it. See [section 02](../results/current_panels.md#section-02).
 
 **Validation:** Stops on any unexpected text in a value cell, on a sheet without a Sample header, and if a concentration column ever appears in the uncalibrated GDXHR run. --check rebuilds in memory and exits non-zero if a tracked table would change. tests/test_plasma_steroids.R asserts the counts.
@@ -4714,7 +4717,7 @@ The only script that reads a steroid .xlsx. Parses the six EMBL Metabolomics Cor
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| Plasma steroid workbooks<br>The delivered LC-MS/MS workbooks, as received. The GDXHR run carries no external calibration, so its values are area ratios and never concentrations. | `data/metabolomics/plasma_steroids_lcms/raw/20230521_James_Steroids_Plasma_1.xlsx`<br>`data/metabolomics/plasma_steroids_lcms/raw/20230521_James_Steroids_Plasma_1_JC.xlsx`<br>`data/metabolomics/plasma_steroids_lcms/raw/20230525_James_Steroids_Plasma_2_JC.xlsx`<br>`data/metabolomics/plasma_steroids_lcms/raw/20231124_James_Steroids_Plasma_JC.xlsx`<br>`data/metabolomics/plasma_steroids_lcms/raw/20240716_EMBL_James_Steroids_Plasma.xlsx`<br>`data/metabolomics/plasma_steroids_lcms/raw/20250727_EMBL_James_Steroids_Plasma_JPC.xlsx` | curated<br>all | Local-only; restore or regenerate<br>Public tracked/nonignored files with the required software environment. |
+| Plasma steroid workbooks<br>The delivered LC-MS/MS workbooks, as received. The GDXHR run carries no external calibration, so its values are area ratios and never concentrations. | `data/metabolomics/plasma_steroids_lcms/raw/20230521_James_Steroids_Plasma_1.xlsx`<br>`data/metabolomics/plasma_steroids_lcms/raw/20230521_James_Steroids_Plasma_1_JC.xlsx`<br>`data/metabolomics/plasma_steroids_lcms/raw/20230525_James_Steroids_Plasma_2_JC.xlsx`<br>`data/metabolomics/plasma_steroids_lcms/raw/20231124_James_Steroids_Plasma_JC.xlsx`<br>`data/metabolomics/plasma_steroids_lcms/raw/20240716_EMBL_James_Steroids_Plasma.xlsx`<br>`data/metabolomics/plasma_steroids_lcms/raw/20250727_EMBL_James_Steroids_Plasma_JPC.xlsx` | curated<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | GDXHR roster and recorded pump status<br>Arm, sex and pump status for each CSB177 animal, joined to every GDXHR steroid row. | `data/cohorts/gdx_hormone_replacement/gdx_hormone_roster_44mice_pump_status.csv` | curated<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 
 | Output | Location | Mode |
@@ -4753,15 +4756,17 @@ Asks whether the small female response to gonadectomy reflects a weak liver or a
 
 **Manuscript sections** — [Gonadal hormones shape sex differences in hepatocyte gene expression](../results/current_panels.md#section-02)
 
-**Supporting role** — Measures the hormonal perturbation that gonadectomy and each hormone pump actually delivered, and asks whether the small female hepatic response is small given that perturbation. It supports the Results statement that the female gonadectomy effect is weak, the Methods paragraph on the steroid assay and its censoring, and the reviewer responses on activational versus organisational hormone action (points 1.7, 7, 8, 1.5 and 1.14), which until now argued activational from the surgery design without showing that the intended exposure was achieved. Its three panels are in results/figure_panels/_candidates and are in no figure yet. See [section 02](../results/current_panels.md#section-02).
+**Manuscript references** — [Figure S21A](../results/current_panels.md#figs21a), [Figure S21B](../results/current_panels.md#figs21b), [Figure S21C](../results/current_panels.md#figs21c).
+
+**Supporting role** — Measures the hormonal perturbation that gonadectomy and each hormone pump actually delivered, and asks whether the small female hepatic response is small given that perturbation. It supports the Results statement that the female gonadectomy effect is weak, the Methods paragraph on the steroid assay and its censoring, and the reviewer responses on activational versus organisational hormone action (points 1.7, 7, 8, 1.5 and 1.14), which until now argued activational from the surgery design without showing that the intended exposure was achieved. Its three panels are Figure S21A to S21C. See [section 02](../results/current_panels.md#section-02).
 
 **Validation:** gs_assert_exclusion() stops unless the pumpless set is exactly csb177_19, _26, _29, _31, _35 and _37 and both rules' arm sizes match gdx_hormone_group_sizes and gdx_vehicle_group_sizes. GS_EXPECTED stops if any cited value moves by more than 2%. tests/test_plasma_steroids.R additionally permutes every hormone value and checks that neither rule's membership moves.
 
-**Writes / overwrite behavior:** Writes only into --output= (a fresh directory, staged and renamed); --panels additionally writes three candidate panels.
+**Writes / overwrite behavior:** Writes only into --output= (a fresh directory, staged and renamed); --panels additionally redraws Figure S21, panels A to C, on the panel shelf.
 
 | Required input / role | File or registry key | Producer / mode | Availability and action |
 | --- | --- | --- | --- |
-| GDXHR plasma steroids<br>Area ratios, censoring flags and per-animal detection limits for the 44 CSB177 animals. | `data/metabolomics/plasma_steroids_lcms/gdxhr_steroids_area_ratio.csv` | 58<br>all | Local-only; restore or regenerate<br>Public tracked/nonignored files with the required software environment. |
+| GDXHR plasma steroids<br>Area ratios, censoring flags and per-animal detection limits for the 44 CSB177 animals. | `data/metabolomics/plasma_steroids_lcms/gdxhr_steroids_area_ratio.csv` | 58<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | GDXHR lipid matrix<br>The lipid axis of the response. | `data/metabolomics/gdx_hormone_csb177_merged.csv` | 49<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | GDXHR hepatocyte counts, both alignments<br>The 38-mouse eight-group transport for rule A and the 22-mouse vehicle transport for rule B, as in gdx_vehicle_gene_fit(). | `data/RNA/cell_type_counts/gdx_hormone_cell_types/counts.csv`<br>`data/RNA/cell_type_counts/gdx_hormone_cell_types/profiles.csv`<br>`data/RNA/cell_type_counts/gdx_cell_types/counts.csv`<br>`data/RNA/cell_type_counts/gdx_cell_types/profiles.csv` | 00c<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
 | FCG sex-bias weights<br>Testes-vs-Ovaries t-statistics, which weight the gene and lipid axes from OUTSIDE the GDXHR cohort so that the scaling test is not circular. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv`<br>`results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv` | 02<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
@@ -4769,7 +4774,7 @@ Asks whether the small female response to gonadectomy reflects a weak liver or a
 | Output | Location | Mode |
 | --- | --- | --- |
 | GDXHR steroid response tables | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/hormone_censored_estimates.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/response_vs_perturbation.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/per_sex_response_power.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/arm_level_hormone_regression.csv`<br>`results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/gdxhr_steroid_statistics.csv` | --output |
-| Candidate panels, not yet placed in a figure | `results/figure_panels/_candidates/gdxhr_plasma_steroids_by_arm.pdf`<br>`results/figure_panels/_candidates/gdxhr_hormone_perturbation.pdf`<br>`results/figure_panels/_candidates/gdxhr_response_vs_perturbation.pdf` | --panels |
+| Figure S21, panels A to C | `results/figure_panels/FigureS21/FigureS21A.pdf`<br>`results/figure_panels/FigureS21/FigureS21B.pdf`<br>`results/figure_panels/FigureS21/FigureS21C.pdf` | --panels |
 
 **Command examples** (not executed by this documentation audit):
 
@@ -4805,3 +4810,54 @@ Rscript scripts/workflows/59_gdxhr_steroid_response.R --output=FRESH_DIR --half-
 - See docs/corrections/2027-01-02_gdxhr_steroids_38_not_44.md: every steroid number previously computed on all 44 animals is superseded.
 
 **Code checked:** [scripts/workflows/59_gdxhr_steroid_response.R](../scripts/workflows/59_gdxhr_steroid_response.R), [scripts/reports/cohort_panels_gdx.R](../scripts/reports/cohort_panels_gdx.R).
+
+
+## Workflow 60
+
+**Four Core Genotypes plasma steroids: an upper bound on a graded testosterone effect within a gonadal state — Executable; run 2 January 2027 on the 43 Four Core Genotypes animals (10/11/11/11). The raw bound is 2.50% of the ovaries-to-testes span per doubling of plasma testosterone, 16.6% over the 6.66 doublings observed. That bound divides by a span estimated from the same 43 animals that chose the genes, so split-half cross-fitting at equal sample size measures the inflation as 1.22. The number a document quotes is the corrected one: about 3.1% per doubling and about 20% over the observed range, that is about a fifth of the ovaries-to-testes difference.**
+
+Answers the quantitative half of reviewer point 1.7. Workflow 59 removes a hormone and so answers the activational question by direction; it cannot say how much, because its gradient is pump-delivered over 8-10 fold. The Four Core Genotypes cohort administered nothing, so its roughly hundredfold spread of plasma testosterone within a gonadal state is natural variation. The hepatic sex programme does not track it, and the deliverable is the size of the effect that null excludes, not the p value.
+
+**Entry:** `scripts/workflows/60_fcg_steroid_gradient_bound.R`
+
+**Manuscript sections** — [Gonadal hormones shape sex differences in hepatocyte gene expression](../results/current_panels.md#section-02)
+
+**Supporting role** — Bounds the graded, within-gonadal-state half of reviewer point 1.7, which Workflow 59 cannot reach because its hormone gradient is pump-delivered. In the Four Core Genotypes cohort nothing was administered, so plasma testosterone varies naturally about a hundredfold within gonadal males; the hepatocyte sex score does not track it once the gonad term is fitted (slope 0.0061 of the span per doubling, 95% CI -0.0128 to 0.0250, p = 0.52, n = 43). The deliverable is the size of the effect that null excludes. Because the span the bound is divided by is estimated from the same 43 animals whose contrast chose the genes, 200 split-half cross-fits measure that circularity as an inflation of 1.22, and the corrected bound is the one a document quotes: about 3.1% of the ovaries-to-testes span per doubling, about 20% over the 6.66 doublings observed, a fifth of the ovaries-to-testes difference. It draws no panel and has no supplementary table. See [section 02](../results/current_panels.md#section-02).
+
+**Validation:** gb_assert_cohort() stops unless the join is 43 animals in the group sizes XXO 10, XXT 11, XYO 11, XYT 11, which is the repository's 43-mouse rule and drops the six XYM (WT) wild-type males of the steroid workbooks. GB_EXPECTED stops if the mouse count, the conditional slope, either raw bound or the observed log2 range moves by more than 15%. --validate-only recomputes everything and writes nothing.
+
+**Writes / overwrite behavior:** Rewrites results/current/60_fcg_steroid_gradient/ in place; --validate-only writes nothing.
+
+| Required input / role | File or registry key | Producer / mode | Availability and action |
+| --- | --- | --- | --- |
+| Plasma steroid panel, long form<br>Calibrated testosterone, estradiol and progesterone (ng/mL) for the FCG animals, with the censoring flags; the FCG rows, not the uncalibrated GDXHR ones. | `data/metabolomics/plasma_steroids_lcms/steroids_per_mouse_long.csv` | 58<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| Four Core Genotypes cohort roster<br>Mouse label to sequencing name, gonadal type and allosome. The join is also the 43-mouse rule: the six XYM (WT) wild-type males of the workbooks have no row here and are dropped. | `data/cohorts/fcg/sci_metadata.csv` | 00<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| Four Core Genotypes hepatocyte cell-type counts<br>The hepatocyte pseudobulk the score is built from. | `data/RNA/cell_type_counts/fcg_cell_types` | 00c<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+| Testes-versus-ovaries hepatocyte contrast, as run<br>The t statistics that weight the score axis. They are computed on these same 43 animals, which is the circularity gb_crossfit() measures and fcg_headline_bound.csv corrects. | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv` | 02<br>all | Shipped in Git<br>Public tracked/nonignored files with the required software environment. |
+
+| Output | Location | Mode |
+| --- | --- | --- |
+| FCG steroid gradient tables | `results/current/60_fcg_steroid_gradient/fcg_steroid_scores.csv`<br>`results/current/60_fcg_steroid_gradient/fcg_gradient_models.csv`<br>`results/current/60_fcg_steroid_gradient/fcg_gradient_bounds.csv`<br>`results/current/60_fcg_steroid_gradient/fcg_crossfit_bound.csv`<br>`results/current/60_fcg_steroid_gradient/fcg_headline_bound.csv` | default |
+
+**Command examples** (not executed by this documentation audit):
+
+Recomputes the scores, the models and both bounds and fails if a cited value has moved; writes nothing.
+
+```sh
+Rscript scripts/workflows/60_fcg_steroid_gradient_bound.R --validate-only
+```
+
+Rewrites the five tables in results/current/60_fcg_steroid_gradient/.
+
+```sh
+Rscript scripts/workflows/60_fcg_steroid_gradient_bound.R
+```
+
+**Important distinctions:**
+
+- QUOTE THE corrected COLUMN of fcg_headline_bound.csv, never raw. The raw bound divides by a span estimated from the same animals whose contrast chose the genes, which inflates the span and so makes the bound look tighter than it is; the correction is the split-half inflation ratio, 1.22.
+- The FCG workbooks carry a calculated concentration for testosterone and estradiol, so these values are ng/mL, unlike the uncalibrated GDXHR area ratios of Workflow 59. The two runs must never be compared in absolute terms.
+- Testosterone is detected in all 43 animals, so the primary result needs no censored model; the estradiol strata lose two animals to non-detection and every row says so.
+- A single terminal bleed is a poor estimate of androgen exposure because testosterone is pulsatile. That weakens the bound in the conservative direction: measurement error in the predictor attenuates the slope, so the true ceiling on a graded effect may be higher than the one reported.
+
+**Code checked:** [scripts/workflows/60_fcg_steroid_gradient_bound.R](../scripts/workflows/60_fcg_steroid_gradient_bound.R).

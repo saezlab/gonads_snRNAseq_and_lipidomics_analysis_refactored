@@ -203,6 +203,39 @@ for k, role, pl in (("GDX_HR_ZON", "gdx_hormone_zonation", "sci-RNA-seq, paired 
     C[k] = dict(C["GDX_HR"], pl=pl, total=str(len(mice)), conf=V, ev=path,
                 n=fmt(mc, ["f_s_v", "f_g_v", "f_g_e", "f_g_t", "m_s_v", "m_g_v", "m_g_e", "m_g_t"]) + " (s=sham, g=GDX; v=vehicle, e=estradiol, t=testosterone)")
 
+# Targeted plasma steroids of the same 44 animals (Workflows 58 to 60). The run carries no external
+# calibration, so its values are peak-area ratios to the isotope-labelled internal standard and are
+# never concentrations; the six pumpless mice are excluded on recorded pump status, never on a value.
+ster = rd("data/metabolomics/plasma_steroids_lcms/gdxhr_steroids_area_ratio.csv", "GDXHR plasma steroid area ratios")
+if ster:
+    ster_assayed = {r["sequencing_name"] for r in ster}
+    ster_pump = {r["sequencing_name"] for r in ster if r["pump_status"] == "yes"}
+    ster_vehicle = {r["sequencing_name"] for r in ster if r["arm"].endswith("_v")}
+    ster_arm = Counter(r["arm"] for r in ster
+                       if r["sequencing_name"] in ster_pump and r["hormone"] == "Testosterone")
+    ster_nd = Counter(r["hormone"] for r in ster if r["censored"] == "True" or r["censored"] == "TRUE")
+    assert len(ster_assayed) == 44 and len(ster_pump) == 38 and sum(ster_arm.values()) == 38 \
+        and len(ster_vehicle) == 22, (len(ster_assayed), len(ster_pump), sum(ster_arm.values()), len(ster_vehicle))
+    C["GDX_STER"] = dict(
+        ds="Gonadectomy + hormone replacement cohort csb177, targeted plasma steroid LC-MS/MS",
+        pl="Targeted LC-MS/MS (Agilent 1290 Infinity, Kinetex 1.3 um, SPE steroid extraction, ESI+, SciexOS); "
+           "peak-area ratio to the matching isotope-labelled internal standard, no external calibration",
+        unit="mice",
+        n=fmt(ster_arm, ["f_s_v", "f_g_v", "f_g_e", "f_g_t", "m_s_v", "m_g_v", "m_g_e", "m_g_t"])
+          + " (s=sham, g=GDX; v=vehicle, e=estradiol, t=testosterone)"
+          + f"; {len(ster_assayed)} assayed, {len(ster_pump)} with a pump retained, "
+          + f"{len(ster_vehicle)} vehicle mice for the GDX-versus-sham and sham-male-versus-sham-female contrasts",
+        total=str(len(ster_pump)),
+        ex="6 of 44 mice excluded from the replacement contrasts on recorded pump status and never on a hormone "
+           "value: " + ", ".join(nopump) + ". The vehicle contrasts keep all 22 vehicle mice, since no hormone was "
+           "intended for a vehicle animal. Non-detections are not imputed and not dropped: they enter a Tobit model "
+           "as values below that animal's own limit (testosterone "
+           + str(ster_nd["Testosterone"]) + ", estradiol " + str(ster_nd["Estradiol"]) + " of 44 assayed).",
+        conf=V, ev="data/metabolomics/plasma_steroids_lcms/gdxhr_steroids_area_ratio.csv")
+else:
+    C["GDX_STER"] = dict(C["GDX_HR"], ds="Gonadectomy + hormone replacement cohort csb177, plasma steroids",
+                         pl="Targeted LC-MS/MS", conf=U)
+
 # ---------------------------------------------------------------- FISH
 seg = rd("results/current/04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish/tables/segment_per_slide.csv", "Fig S13H FISH per-section table")
 if seg:
@@ -712,6 +745,9 @@ PANELS = [
  ("S20", "E", "Cers6 expression by sex and diet", ["WD"], "n = 7 mice per sex and diet", "FigS20E"),
  ("S20", "F", "Scd1 expression by sex and diet", ["WD"], "n = 7 mice per sex and diet", "FigS20F"),
  ("S20", "G", "Glycerolipids with and without a 16:1 or 18:1 chain by sex and diet", ["WD"], "n = 7 mice per sex and diet", "FigS20G"),
+ ("S21", "A", "Plasma steroids by arm, six analytes", ["GDX_STER"], "n = 38 mice with a pump retained", "FigS21A"),
+ ("S21", "B", "Change in plasma testosterone and estradiol with gonadectomy and with each pump", ["GDX_STER"], "n = 38 with a pump retained; 22 vehicle mice for GDX versus sham", "FigS21B"),
+ ("S21", "C", "Hepatocyte and lipid responses to gonadectomy against the hormone each surgery removed", ["GDX_STER", "GDX_RNA", "GDX_LIP"], "n = 22 vehicle mice", "FigS21C"),
 ]
 
 vehicle = Counter(r["group"] for r in hr if r["group"].endswith("_v"))
@@ -868,6 +904,7 @@ MEMBERS = {
  "fcg_lip": ids("sx42", (r["sample_id"] for r in LS["fcg_lip"])), "fcg_rna": sci_fcg | rna_s,
  "csb177_lip": ids("csb177", (r["sample_id"] for r in LS["csb177_lip"])), "csb177_rna": sci_gdx | veh_rna | pump_rna,
  "csb177_fish": ids("csb177", (r["sample"] for r in seg)),
+ "csb177_steroids": ids("csb177", ster_assayed),
  "csb327_lip": ids("csb327", (kl[r["sample_id"]] for r in LS["csb327_lip"])), "csb327_prot": ids("csb327", (r["mouse_id"].replace("Cyp", "csb327") for r in pm)),
  "csb327_fish": ids("csb327", (r["sample"] for r in kseg)), "csb327_pheno": ids("csb327", (kbl[l]["mouse_id"].replace("Cyp", "csb327") for l in b1_labels)),
  "csb343_lip": ids("CSB343", (r["sample_id"] for r in LS["csb343_lip"])),
@@ -973,6 +1010,9 @@ DATASET = {
  "csb177_lip": ("csb177", WHOLE, f"{len(LS['csb177_lip'])} livers; sham against GDX on the {sum(vehicle.values())} vehicle mice, hormone contrasts on the {len(used)} mice with a pump"),
  "csb177_rna": ("csb177", SCI, f"{len(veh_rna | pump_rna)} mice; sham against GDX on the {len(veh_rna)} vehicle mice, hormone contrasts on the {len(pump_rna)} mice with a pump"),
  "csb177_fish": ("csb177", "Whole-section RNA FISH (Cyp2e1, Cyp2f2)", f"{len(seg)} sections, one per mouse: " + C["FISH"]["n"]),
+ "csb177_steroids": ("csb177", "Targeted plasma steroid LC-MS/MS (corticosterone, DHT, testosterone, progesterone, estradiol, estrone)",
+                     f"{len(ster_assayed)} mice assayed; {len(ster_pump)} with a pump retained for the replacement contrasts, "
+                     f"{sum(vehicle.values())} vehicle mice for the gonadectomy and sham contrasts"),
  "csb303_rna": ("csb303", SCI, f"{len(p14)} mice"),
  "xo_lip": ("xo", WHOLE, f"{len(LS['xo_lip'])} livers"),
  "xen": ("csb199", "10x Xenium in situ, 100-gene panel", f"{len(xc)} cores, one per mouse"),
@@ -1026,6 +1066,7 @@ KEY_DS = {
  "FCG_RNA": ["fcg_rna"], "FCG_RNA_CHR": ["fcg_rna"], "FCG_RNA_XX": ["fcg_rna"], "FCG_ZON": ["fcg_rna"],
  "GDX_LIP": ["csb177_lip"], "GDX_LIP_M": ["csb177_lip"], "GDX_RNA": ["csb177_rna"], "GDX_RNA_M": ["csb177_rna"],
  "GDX_HR": ["csb177_rna", "csb177_lip"], "GDX_HR_ZON": ["csb177_rna"], "GDX_HR_PROG": ["csb177_rna"],
+ "GDX_STER": ["csb177_steroids"],
  "FISH": ["csb177_fish"], "FISH_KO": ["csb327_fish"], "P14": ["csb303_rna"], "XO": ["xo_lip"],
  "SORT": ["tfn29_lip", "tfn29_met", "tfn29_rna"], "XEN": ["xen"], "PROT": ["wt_prot"],
  "MALDI4": ["maldi4_msi"], "MALDI2": ["maldi2_msi"], "MALDI24": ["maldi4_msi", "maldi2_msi"], "MSMS": ["maldi4_msms"],

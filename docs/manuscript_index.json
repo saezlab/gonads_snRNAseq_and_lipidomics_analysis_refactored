@@ -26,7 +26,8 @@
     "S17": "ABCDEFGHI",
     "S18": "ABCDE",
     "S19": "ABCDEFGHIJKLMNOP",
-    "S20": "ABCDEFG"
+    "S20": "ABCDEFG",
+    "S21": "ABC"
   },
   "continuation_panels": [],
   "table_count": 33,
@@ -3560,6 +3561,75 @@
     },
     {
       "refs": [
+        "FigS21A"
+      ],
+      "sections": [
+        "02"
+      ],
+      "title": "Plasma steroids of the gonadectomy and hormone-replacement cohort, by arm",
+      "state": "output",
+      "producer": "59",
+      "workflows": [
+        "58"
+      ],
+      "assets": [
+        "scripts/workflows/59_gdxhr_steroid_response.R",
+        "data/metabolomics/plasma_steroids_lcms/gdxhr_steroids_area_ratio.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/hormone_complete_case_medians.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/hormone_detection_limits.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/hormone_censored_estimates.csv"
+      ],
+      "note": "Workflow 59 --panels. Six analytes by arm in the CSB177 gonadectomy and hormone-replacement cohort, log10 peak-area ratio to the matching isotope-labelled internal standard; one point per animal, boxes the median and quartiles with whiskers to 1.5 IQR, open triangles the non-detections drawn at that animal's own detection limit, which is a ceiling and not a measurement. The facet strip counts the non-detections of each analyte among the animals drawn (testosterone 4, estradiol 8, estrone 2 of 38). The arms are the 38 animals whose pumps were retained; the six excluded are CSB177_19, _26, _29, _31, _35 and _37, excluded on recorded pump status and never on a hormone value. The run carries no external calibration, so the values are ratios and never concentrations, and must not be compared in absolute terms with the calibrated FCG or CF453 runs. DHT is drawn for honesty and is flat across every arm including the testosterone-replacement arms, so that channel is not interpreted."
+    },
+    {
+      "refs": [
+        "FigS21B"
+      ],
+      "sections": [
+        "02"
+      ],
+      "title": "Change in plasma testosterone and estradiol with gonadectomy and with each pump",
+      "state": "output",
+      "producer": "59",
+      "workflows": [
+        "58"
+      ],
+      "assets": [
+        "scripts/workflows/59_gdxhr_steroid_response.R",
+        "data/metabolomics/plasma_steroids_lcms/gdxhr_steroids_area_ratio.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/hormone_censored_estimates.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/gdxhr_steroid_statistics.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/gdxhr_steroid_cited_values.csv"
+      ],
+      "note": "Workflow 59 --panels. Log2 fold change with 95% confidence interval from a Tobit model (survival::survreg, Gaussian, interval-censored) on log2 area ratio, which enters each non-detection as a value below that animal's own limit. Gonadectomy versus sham is fitted on all 22 vehicle animals (rule B); each replacement arm against the gonadectomised vehicle arm of its own sex on the 38 pump-retaining animals (rule A). Each pump raised its own hormone and left the other unchanged, all four cross-hormone intervals including zero; the male estradiol arm is three animals."
+    },
+    {
+      "refs": [
+        "FigS21C"
+      ],
+      "sections": [
+        "02"
+      ],
+      "title": "Hepatocyte and lipid responses to gonadectomy against the hormone each surgery removed",
+      "state": "output",
+      "producer": "59",
+      "workflows": [
+        "58",
+        "02"
+      ],
+      "assets": [
+        "scripts/workflows/59_gdxhr_steroid_response.R",
+        "data/metabolomics/plasma_steroids_lcms/gdxhr_steroids_area_ratio.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/response_vs_perturbation.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/gdxhr_sex_axis_scores.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/gdxhr_steroid_response/tables/per_sex_response_power.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS3_FCG_sciRNAseq_as_run.csv",
+        "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/supplementary_tables/TableS1_FCG_lipids_as_run.csv"
+      ],
+      "note": "Workflow 59 --panels. Gonadectomy response as a fraction of the span between intact sham females and intact sham males, with 95% intervals from 20,000 bootstrap resamples of animals within arm, which carries the correlation between a response and the sham span it is divided by. Both axes are weighted by the Four Core Genotypes testes-versus-ovaries contrasts (Tables S3 and S1) and are therefore external to this cohort. The open grey symbol is the response ovariectomy would have produced had the female liver been as sensitive per log2 unit of hormone lost as the male one; the uncertainty of the hormone estimate is propagated by Monte Carlo from its Tobit standard error. The comparison assumes one log2 unit of testosterone and one of estradiol are comparable perturbations, which they almost certainly are not: it is a scaling argument and not a potency claim. The estradiol dose null is weak and its bound admits 50.9% of the span, so it is never evidence that estradiol does not matter."
+    },
+    {
+      "refs": [
         "Fig4A"
       ],
       "sections": [
@@ -5810,7 +5880,16 @@
       "sections": [
         "02"
       ],
-      "role": "Measures the hormonal perturbation that gonadectomy and each hormone pump actually delivered, and asks whether the small female hepatic response is small given that perturbation. It supports the Results statement that the female gonadectomy effect is weak, the Methods paragraph on the steroid assay and its censoring, and the reviewer responses on activational versus organisational hormone action (points 1.7, 7, 8, 1.5 and 1.14), which until now argued activational from the surgery design without showing that the intended exposure was achieved. Its three panels are in results/figure_panels/_candidates and are in no figure yet."
+      "role": "Measures the hormonal perturbation that gonadectomy and each hormone pump actually delivered, and asks whether the small female hepatic response is small given that perturbation. It supports the Results statement that the female gonadectomy effect is weak, the Methods paragraph on the steroid assay and its censoring, and the reviewer responses on activational versus organisational hormone action (points 1.7, 7, 8, 1.5 and 1.14), which until now argued activational from the surgery design without showing that the intended exposure was achieved. Its three panels are Figure S21A to S21C."
+    },
+    {
+      "workflows": [
+        "60"
+      ],
+      "sections": [
+        "02"
+      ],
+      "role": "Bounds the graded, within-gonadal-state half of reviewer point 1.7, which Workflow 59 cannot reach because its hormone gradient is pump-delivered. In the Four Core Genotypes cohort nothing was administered, so plasma testosterone varies naturally about a hundredfold within gonadal males; the hepatocyte sex score does not track it once the gonad term is fitted (slope 0.0061 of the span per doubling, 95% CI -0.0128 to 0.0250, p = 0.52, n = 43). The deliverable is the size of the effect that null excludes. Because the span the bound is divided by is estimated from the same 43 animals whose contrast chose the genes, 200 split-half cross-fits measure that circularity as an inflation of 1.22, and the corrected bound is the one a document quotes: about 3.1% of the ovaries-to-testes span per doubling, about 20% over the 6.66 doublings observed, a fifth of the ovaries-to-testes difference. It draws no panel and has no supplementary table."
     }
   ],
   "code_snapshot": {
@@ -5852,7 +5931,7 @@
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "0cb828c17862176b4824609c09af1a3a78aaf99a1f4105254419a3725586bf0b",
       "29": "000e0679c526987c40580e7630a2ea3dec82362ba149b67437ee20ca6e42b15d",
-      "30": "f0d4c623747d75594c99aea5abdaf134769018304a0a9d21acec45d6f6afdd56",
+      "30": "691ed7f9ce11494ceb663bddcbf5426525418ece4f59613fca849ec398735d7a",
       "31": "e5929a5edfd643253ba26533ba748fc7c73a1650743b00483ce86a43b2fca6fc",
       "32": "96f456fd9cb50499655f001c83bef8cd006dd18601c42bc0a3d8c05d571661f3",
       "33": "149248ed384ced7e9d518c211ea2f42e4fd2af37fc785deec488af74115bbdad",
@@ -5883,7 +5962,8 @@
       "56": "b09d0fa38b3f0edfdfd9fd0670a52504c1fc0d8e6e20957827e083d42a889366",
       "57": "acc1e3e44d333a199abd36c4c602852f73a0697e155e33e4845f5b472b79f701",
       "58": "19edda7a82e46648b8d6c05086ec0ed0ce81e5b027cccef30e21236d61423b45",
-      "59": "d96f32fbef40472e02efca0230d6c3b7542233d6f3758effd7413d4e39596cf9",
+      "59": "85faecd57ddd6665c9b485b061a5c502a234d7c5243bc19ac572d86671bee4da",
+      "60": "6ae09fc1e4029d23c9af1168dd0c5ef9ad8e7ae8d5c19141dd3e92730e683460",
       "6A_layouts": "5b8968c5efd017e990f3bf0a70cae4ba67f97f86feac2ba28a30a4fbac4fb699",
       "6BE_manuscript": "8b7e81ac33d95dd6130d8c4ea9feed464400612e2f5533f7da2c631906151971",
       "6BE_revised": "7218cc063e43139bcfa860f614583e8c8fea4c7f5b0d38510dadff73c59040c4",
@@ -5928,7 +6008,7 @@
       "scripts/runners": "dbc242ac2370edc17198f919dec763467c0fbeb1d54ee11e1a43780af0a8d9c5",
       "scripts/visualization": "5db5edb45b009b94655f1c501b4ff2ea7f39d575a68546a6ef6085bd5566e4fb",
       "support/cosmos_mouse/comparison/lamanno_2026": "cefd4b832a664727cce5c0d3458b454f1695cb77774ad0958c99efbc08107c2f",
-      "tests": "bc2fcb17d7eff8c473162f6a600ea52434d59617992b8d5d4b885c3443d79f93"
+      "tests": "4704ca09d4ea0c0555ec0fa6279ba7fff261db9fab5fdf4238721a6d7d50226e"
     }
   }
 }
