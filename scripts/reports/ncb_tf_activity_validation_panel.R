@@ -1,4 +1,4 @@
-# Candidate supplementary panel (23 Dec 2026, not yet assigned a figure number): external
+# Candidate supplementary panel (not yet assigned a figure number): external
 # validation of the inferred transcription-factor layers of Figures 3 and 5 against the young
 # (3-month) Sarker et al. 2026 mouse liver multiome (Nat Cell Biol, doi:10.1038/s41556-026-02138-w;
 # GEO GSE328206).

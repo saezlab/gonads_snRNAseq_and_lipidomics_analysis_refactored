@@ -62,7 +62,7 @@ source("scripts/core/data_loading.R")
 source("scripts/core/structural_analysis.R")
 source("scripts/core/pdf_output_checks.R")
 
-# --root=DIR (added 21 Dec 2026): read lipidomic/ttop_full_list.RData from, and write
+# --root=DIR: read lipidomic/ttop_full_list.RData from, and write
 # lipidomic/structural_model/ into, a Workflow 03 --output tree instead of
 # results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis.
 .w06_root <- grep("^--root=", commandArgs(trailingOnly = TRUE), value = TRUE)
@@ -493,8 +493,8 @@ if (nrow(lipid_only_results$coefficients) > 0) {
   # that runs more than one workflow an unqualified pheatmap() here resolves to
   # ComplexHeatmap's version, which draws only when its return value is printed.
   # Inside this block that value is discarded, the device receives nothing and
-  # the file closes with /Count 0. That is how this PDF was written empty on
-  # 23 December 2026, and how Workflow 04's variance_explained_pheatmap.pdf was
+  # the file closes with /Count 0. That is how this PDF was written empty,
+  # and how Workflow 04's variance_explained_pheatmap.pdf was
   # empty for a year (de63f2d, 05c6a89).
   pheatmap::pheatmap(
     as.matrix(heatmap_data),

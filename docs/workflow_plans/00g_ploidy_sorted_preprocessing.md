@@ -36,7 +36,7 @@ at all, by cell-level data (the Xenium segmentation), not here.
 
 **Total nuclei per mouse are not comparable.** Sorting was stopped per sample, so the
 total (2n + 4n) differs between mice for technical reasons. Within each sample the 2n:4n
-proportion is unbiased at the sorter (James, 25 December 2026). Comparisons therefore use
+proportion is unbiased at the sorter. Comparisons therefore use
 shares, the percentage of pericentral and of periportal nuclei, and not absolute numbers.
 
 **The sequenced nuclei do not keep the 2n:4n proportion.** Per mouse, eight reverse
@@ -48,7 +48,7 @@ large a composition difference between the sexes *would have to be* to give the 
 difference, which needs only the within-fraction pericentral shares.
 
 **The fractions are not pure.** All eight animals were sorted on a BD FACSDiscover S8 image
-sorter (James, 25 December 2026), with image parameters, radial moment among them, to
+sorter, with image parameters, radial moment among them, to
 exclude doublets. By X-chromosome paint FISH on one replicate, doublets of 2n nuclei made up
 about 6% of the 4n fraction; conventional sorting on a FACSAria III, used only in
 pre-experiments, gave about 20%. In the same test about 23% of the image-sorted 2n nuclei

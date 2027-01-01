@@ -1,7 +1,7 @@
 """The measured main-figure layout must still describe the panels the repository draws.
 
 The six assembled pages in results/figure_panels/full_main_figures/ borrow their geometry from
-FCGL_Fig1.ai ... FCGL_Fig6.ai (measured 25 December 2026) and take their content from the
+FCGL_Fig1.ai ... FCGL_Fig6.ai (measured) and take their content from the
 repository. That only stays true while every panel keeps the page size the measurement was made
 against, so these checks fail loudly when one changes instead of letting a figure drift.
 

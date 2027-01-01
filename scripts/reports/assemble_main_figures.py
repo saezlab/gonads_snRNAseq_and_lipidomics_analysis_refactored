@@ -8,7 +8,7 @@ in FCGL_Fig1.ai ... FCGL_Fig6.ai, so nothing here is free to choose a position. 
 content from the repository's own panel PDFs.
 
 Every position comes from results/figure_panels/main_figure_layout.csv, measured from the six
-.ai files on 25 December 2026 (their %AI3_Cropmarks artboard, their Illustrator link matrices and
+.ai files (their %AI3_Cropmarks artboard, their Illustrator link matrices and
 the text matrices of their panel letters). Nothing is read from outside the repository at run
 time, and nothing is traced or typed in by eye.
 
@@ -27,7 +27,7 @@ time, and nothing is traced or typed in by eye.
     white space between panels: a link at 94.9% prints 7 pt type at 6.6 pt, so scaling at
     placement is what breaks that rule. Five links were off 100% in the artwork
     (1J 99.71%, old 2I 102.42%, the gene-agreement cloud 104.17%, 2I 94.86%, 4G 96.42%; the cloud was
-    old 2J then and is Figure S6F since 28 December 2026); rather than let the artwork
+    old 2J then and is Figure S6F); rather than let the artwork
     scale, each of those five scripts was changed to draw its page at the slot size.
     artwork_scale is now 1 for every row, as
     scale always was, so every panel prints the type size its own script sets.
@@ -64,10 +64,10 @@ LAYOUT = PANEL_ROOT / "main_figure_layout.csv"
 CONNECTOR_MANIFEST = PANEL_ROOT / "connector_manifest.csv"
 OUTPUT = PANEL_ROOT / "full_main_figures"
 FIGURES = ("1", "2", "3", "4", "5", "6")
-# The artboard of all six .ai files, measured from %AI3_Cropmarks on 25 December 2026. US Letter,
+# The artboard of all six .ai files, measured from %AI3_Cropmarks. US Letter,
 # so the page is given in points.
 ARTBOARD = (612.0, 792.0)
-# A figure whose page ends before the artboard does, in points. Figure 6 has three rows since 1 January 2027.
+# A figure whose page ends before the artboard does, in points. Figure 6 has three rows.
 PAGE_HEIGHTS = {"6": 661.0}
 LETTER_SIZE = 12
 # A placed panel must still be the size the artwork gave it. 0.02 pt is below a printer's dot and

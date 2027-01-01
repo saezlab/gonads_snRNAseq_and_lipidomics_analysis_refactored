@@ -70,7 +70,7 @@ msp_lipid_effects <- function(io, paths, contrast) {
   result
 }
 
-# 24 December 2026: the column limma calls `logFC` here is NOT a log2 fold change. Workflows 01 and
+# The column limma calls `logFC` here is NOT a log2 fold change. Workflows 01 and
 # 02 fit limma on the Seurat `scale.data` layer, i.e. each gene z-scored across the 215 pseudobulk
 # profiles, so the coefficient is a difference of mean z-scores and its unit is a standard deviation
 # of that gene across profiles. Checked over all 20,123 genes of the Testes vs Ovaries hepatocyte
@@ -116,8 +116,8 @@ msp_volcano <- function(data, x_title, colours, probability = "adj.P.Val", direc
   data <- data[order(data$display_group != "Other"), ]
   y_limit <- max(threshold, data$plot_logp) * if (first_submission) 1 else 1.16
   # Plain text with a true minus, as the first submission set it: figure_s1.R gave S1B "-log10(p)" and
-  # the 18 December style pass gave Figure 6E "\u2212log10(BH q)" (cf453_revised_figure6_plots.R). Until
-  # 24 December 2026 this was plotmath, which cost twice over: R draws a plotmath subscript at 0.7 em, so
+  # the 18 December style pass gave Figure 6E "\u2212log10(BH q)" (cf453_revised_figure6_plots.R). Previously
+  # this was plotmath, which cost twice over: R draws a plotmath subscript at 0.7 em, so
   # the "10" of an 8 pt title printed at 5.6 pt, under the paper's 7 pt floor, and it stretches the
   # delimiters to enclose their content, so the two brackets printed at 10 pt, over the 9 pt ceiling.
   # Illustrator also opens plotmath as loose pieces rather than one text object. Neither p nor q is set
@@ -133,7 +133,7 @@ msp_volcano <- function(data, x_title, colours, probability = "adj.P.Val", direc
     start <- if (first_submission) minimum * (top - threshold + 1) / (top - threshold) else minimum + .001
     xs <- seq(start, x_limit, length.out = 500L)
     curves <- data.frame(x = c(-rev(xs), xs), y = c(gate(rev(xs)), gate(xs)), side = rep(c("left", "right"), each = length(xs)))
-    # The gate is a reference line, so it takes the house rule weight, 0.2 pt (28 December 2026).
+    # The gate is a reference line, so it takes the house rule weight, 0.2 pt.
     # It was 0.6 pt, a weight the artwork left behind and that this paper uses nowhere else; the
     # eight distinct stroke widths on Figure S4F's page were how that showed. old 2C and
     # cell_type_pseudobulk_pca are the only other panels that take this branch and move with it.
@@ -166,8 +166,8 @@ msp_volcano <- function(data, x_title, colours, probability = "adj.P.Val", direc
     stopifnot(setequal(placement$ID, data$ID[data$labelled]))
     p <- p + msp_placed_labels(transform(data, category = display_group), placement, "ID", "plot_effect", "plot_logp",
       c(colours, Other = "#A6A7AA"), gap = x_limit / 100, size = 7.5,
-      # A label leader is a connector, so it takes the paper's one connector weight, 0.4 pt
-      # (28 December 2026). It was 0.359 pt, which matched nothing else on the page.
+      # A label leader is a connector, so it takes the paper's one connector weight, 0.4 pt.
+      # It was 0.359 pt, which matched nothing else on the page.
       face = if (italic) "italic" else "plain", line = msp_pt_to_linewidth(.4))
   }
   # Gene names above the top of the plot are part of the design of S4F and old 2C, so nothing is cut there.

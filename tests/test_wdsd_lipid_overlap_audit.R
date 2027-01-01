@@ -40,7 +40,7 @@ stopifnot(!any(z2$candidate_pairs$recorded_annotation_alias))
 bad<-rbind(new,new[1,,drop=FALSE])
 stopifnot(inherits(try(wp2_lipid_overlap_audit(wp1_canonical_lipid(old[['Metabolite name']]),bad,old),silent=TRUE),'try-error'))
 
-# Counts below are the deduplicated audit (22 Dec 2026). The pre-deduplication values this test
+# Counts below are the deduplicated audit. The pre-deduplication values this test
 # asserted until then are kept in the comments, so the move is auditable rather than silent.
 actual <- wp2_load_lipid_overlap_audit()
 expected_local_paths <- c(

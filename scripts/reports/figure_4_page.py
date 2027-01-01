@@ -2,7 +2,7 @@
 """Lay out main Figure 4 and draw the page furniture that stands between its panels.
 
 Figure 4 is the one main figure whose layout is not borrowed from FCGL_Fig4.ai. It was rebuilt from its
-panels on 1 January 2027 and has three unframed sections, each with a vertical heading, and a caption under
+panels and has three unframed sections, each with a vertical heading, and a caption under
 each of the four image panels. So the geometry is COMPUTED here from the panels the repository draws, rather
 than measured from artwork: the panels of a row stand on one axis line with equal white between them, the
 right edge of all three rows is flush, and the white above and below each row is equal. Run after any Figure 4
@@ -15,7 +15,7 @@ It writes two things and nothing else:
 
   * results/figure_panels/Figure4/Figure4_connectors.pdf, an artboard-sized page with the three vertical
     headings (XENIUM, MALDI-MSI, SPATIAL SORTING) and the 0.4 pt rule and caption under 4B, 4C, 4F and 4G.
-    Figure 4 has had no frames since 1 January 2027, so this page carries no boxes.
+    Figure 4 has no frames, so this page carries no boxes.
   * the Figure 4 rows of results/figure_panels/main_figure_layout.csv, which
     scripts/reports/assemble_main_figures.py reads to place the panels and draw their letters.
 
@@ -62,7 +62,7 @@ CAPTIONS = {"B": "SEX AND ZONATION BIAS", "C": "SEX-INVERTED ZONATION BIAS",
 ROWS = (("XENIUM", "ABC"), ("MALDI-MSI", "DEFG"), ("SPATIAL SORTING", "HIJK"))
 # Connector arrows and their like stand on the grid 0.72 n + 0.24 pt of the finished page: 0.72 pt is a whole
 # number of pixels at 100, 200 and 300 dpi and the 0.24 pt shift keeps a line off the pixel edges, so every
-# 0.4 pt line prints the same width (the shared figure brief, 31 December 2026).
+# 0.4 pt line prints the same width (the shared figure brief).
 GRID = lambda v: round((v - .24) / .72) * .72 + .24
 
 

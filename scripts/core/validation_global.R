@@ -25,9 +25,8 @@ validation_fig3fg_run <- function(output, validate_only = FALSE) {
   }
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   fig3fg_write(panels, output)
-  # The shipped fig3fg_matched/ directory has carried an input_sha256.csv since it was
-  # first promoted, but nothing wrote one, so it drifted from its inputs unnoticed for
-  # three days (25 December 2026 repo check). Written here, from the two paths this
+  # The shipped fig3fg_matched/ directory carries an input_sha256.csv. If nothing wrote one, it could
+  # drift from its inputs unnoticed. Written here, from the two paths this
   # function opened, so a stale ledger cannot survive a re-run again.
   utils::write.csv(data.frame(
     role = c("Saved siRNA moderated t-statistics", "Saved hepatocyte gene-lipid correlations"),
@@ -65,7 +64,7 @@ validation_global_runtime <- function(output) {
   at <- grep('^source\\("scripts/support_functions.R"\\)',branch)[1L]
   branch <- append(branch,c('mean_cl_normal <- zmu_mean_cl_normal',
     'available_zonation <- character(0) # Prevent inherited interactive zonation state.'),after=at)
-  # 22 Dec 2026 (task 28/30, option 1): the 23 April transfection lipids come from the
+  # The 23 April transfection lipids come from the
   # deduplicated Workflow 49 table, named through the Workflow 50 crosswalk, not from the
   # facility's merged export. Columns keep the historical order (replicate, then condition).
   at_read <- grep('read_csv("../misc/data/metabolomics/lipidomics_20250423transfections.csv",', branch, fixed = TRUE)

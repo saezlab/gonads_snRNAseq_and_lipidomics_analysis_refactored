@@ -11,7 +11,7 @@ compared against. results/causal_modelling/factor1_current/README.md states that
 the refit "reuses the audited lipid-to-node assignments and adds none" and maps
 399 observations against the published fit's 423; rebuilding the crosswalk on
 the deduplicated panel would remove that comparison. Do not repoint this input
-without a decision to retire the frozen fit. Checked 25 December 2026; see
+without a decision to retire the frozen fit. Checked; see
 results/current/01_.../lipidomic/SUPERSEDED_20261120.md.
 """
 import datetime

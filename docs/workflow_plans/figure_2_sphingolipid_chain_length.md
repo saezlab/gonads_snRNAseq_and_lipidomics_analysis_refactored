@@ -13,10 +13,9 @@ estimate is read from a released table, or recomputed by the workflow that owns 
 | `mouse_proteome_panels` | `scripts/reports/mouse_proteome_panels.R` | old 2D (`old_Figure2D_enzymes.pdf`), old 2F |
 | 54 | `scripts/reports/human_proteome_panel.R` | S7G |
 
-Figure 2 was rebuilt on 1 January 2027 as two rows, A to H. The other panels come from `fcg_design_schematic.R` (2A),
+Figure 2 has two rows, A to H. The other panels come from `fcg_design_schematic.R` (2A),
 `render_saved_manuscript_panels.R` (2B, 2D), `xenium_design_schematic.R` (2C),
-`scripts/core/xenium/xenium_main_figure_panels.py` (2E) and [Workflow 26](26_enzyme_panel.md) (2F). The former 2D to 2G left the
-figure that day; old 2H and 2I are 2G and 2H. Old 2G, 3C, 3G and 3H came back the same day as S7E, S7F, S8D and S7G.
+`scripts/core/xenium/xenium_main_figure_panels.py` (2E) and [Workflow 26](26_enzyme_panel.md) (2F).
 
 Each page is drawn at the size it occupies on the main-figure artboard and is placed at 100% by
 `scripts/reports/assemble_main_figures.py`, from the geometry in
@@ -90,9 +89,8 @@ lipids of each row's own test in S8D.
   hepatocytes at BH < 0.05.
 - No y axis title of 2G, 2H and S8D is longer than the rows it stands beside, no gene name is longer than its
   row, and no p value is wider than its column.
-- 2G's plot stands 5 pt right of its turned gene names, measured ink to ink (12 pt until 1 January 2027). It stood 25.31 pt
-  from them until 28 December 2026, the same white the figure leaves between neighbouring panels;
-  James read that as a gap rather than as symmetry and the clearance is now its own number.
+- 2G's plot stands 5 pt right of its turned gene names, measured ink to ink. The clearance is its own
+  number, smaller than the white between neighbouring panels, so that the names read as part of the plot.
 - 1K's one-line x axis title is narrower than the plotting area it sits under.
 - No placed label overlaps a marker or another label; point jitter is drawn under a fixed seed, so
   re-running reproduces the committed pages byte for byte.

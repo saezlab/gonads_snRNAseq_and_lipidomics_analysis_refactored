@@ -108,7 +108,7 @@ P_RNA <- sprintf("data/RNA/scaled_RNA_%d.csv", 1:3)
 P_LIP <- "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"
 P_META <- "data/RNA/meta_data_df.csv"
 P_GRNA <- sprintf("data/RNA/scaled_RNA_gdxhr_%d.csv", 1:3)
-# Workflow 49 table named through the Workflow 50 crosswalk (22 Dec 2026, task 28/30), replacing
+# Workflow 49 table named through the Workflow 50 crosswalk, replacing
 # the facility merge data/metabolomics/lipidomics_gdxhr.csv; vehicle mice only, as before
 P_GLIP <- "data/metabolomics/gdx_hormone_csb177_merged.csv"
 source("scripts/core/lipid_crosswalk.R")

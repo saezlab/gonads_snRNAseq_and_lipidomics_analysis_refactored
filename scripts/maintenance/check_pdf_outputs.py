@@ -13,8 +13,8 @@ That is how two figures went missing without anyone noticing:
   * `variance_explained_pheatmap.pdf` was empty from the day it entered the
     repository (December 2025) until December 2026 -- through a layout freeze
     and three whole-repository re-runs.
-  * `lipid_only_summary_heatmap.pdf` was written empty hours later, on
-    23 December 2026, by the identical mechanism.
+  * `lipid_only_summary_heatmap.pdf` was written empty hours later,
+     by the identical mechanism.
 
 No validator in the repository opened a committed PDF, and a page-count
 assertion over the tracked PDFs would have caught this in December 2025. This

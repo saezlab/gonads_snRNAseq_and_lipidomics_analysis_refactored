@@ -26,7 +26,7 @@ print(package_audit[, c("package", "available", "version")])
 stopifnot(all(package_audit$available[package_audit$package %in% c("SeuratObject", "Matrix")]))
 source("scripts/support_functions.R")
 source("scripts/core/wdsd_intake.R")
-# Both arguments name the RDS objects: since the CSV transports (18 November 2026) the default hepatocyte input is a
+# Both arguments name the RDS objects: since the CSV transports the default hepatocyte input is a
 # transport manifest, which readRDS() below cannot open.
 intake <- wp2_load_inputs(root, input_hepatocytes = file.path(root, "data/RNA/wdsd/wdsd_hep_pseudobulks.rds"),
   input_zonation = analysis_path("historical_wdsd_zonation_rds", root))

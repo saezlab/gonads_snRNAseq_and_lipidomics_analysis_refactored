@@ -15,13 +15,13 @@
 ### Fig. 5 - Sex-polarised zonation scatter (5A) ###
 #
 # Zonation t (periportal vs pericentral) in the ovary group (x) vs the testis
-# group (y) for all 20,123 hepatocyte genes; data as the 2026-11-20 PI-meeting
+# group (y) for all 20,123 hepatocyte genes; data as the 2026-11-20
 # redraw. Coloured: the 173 selected genes (|sex x zone interaction t| > 4.4 and
 # |zonation t| < 1 in the opposite gonadal group; shaded bands). t beyond
 # +/-15 is drawn at +/-15. Aox3 (grey) is a zonation inversion, not selected.
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces a dead absolute path outside the repository (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -30,7 +30,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(dplyr)
@@ -168,7 +168,7 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 18, family = "Ar
 tz <- read.csv(file.path(f5_dir, "t_table_zonation.csv")) %>%
   transmute(gene, x = portalova_vs_centralova, y = portaltestes_vs_centraltestes)
 sel5 <- read.csv(file.path(f5_dir, "sex_specific_zonation_genes_summary.csv"))
-stopifnot(nrow(tz) == 20123, nrow(sel5) > 1, all(abs(sel5$interaction_t) > 4.4))  # 173 at 4.4; 134 at 4.7 (22 Dec 2026)
+stopifnot(nrow(tz) == 20123, nrow(sel5) > 1, all(abs(sel5$interaction_t) > 4.4))  # 173 at 4.4; 134 at 4.7
 
 ctx_cols <- c(
   "Ovaries pericentral" = "#bf2e2e", "Ovaries periportal" = "#ff6969",
@@ -242,7 +242,7 @@ fcgl_save(p5a, "Fig5A_sex_polarised_zonation.pdf", w5a * 25.4, h5a * 25.4)
 ### Fig. 5 - Selected genes per context (5B) ###
 #
 # Number of selected sex-polarised zonation genes per context (threshold
-# |interaction t| > 4.4), data as the 2026-11-20 PI-meeting redraw (173 genes).
+# |interaction t| > 4.4), data as the 2026-11-20 redraw (173 genes).
 # The correlation-matrix icons and arrows of the published panel are drawn in
 # Illustrator.
 
@@ -281,15 +281,14 @@ fcgl_save(p5b, "Fig5B_selected_gene_counts.pdf", 18, 60)
 # split by the sign of the ovary-vs-testis abundance contrast (top: higher in
 # ovaries; bottom: higher in testes). Stacked bars: fraction of species with a
 # gene-lipid pair at |r| >= 0.65 to pericentral RNA only, periportal RNA only,
-# both, or neither (data as the 2026-11-20 PI-meeting redraw; 1,069 species in
+# both, or neither (data as the 2026-11-20 redraw; 1,069 species in
 # total, of which the 1,048 in the 20 displayed classes are shown).
 # Middle strip: per-species gonadal sex bias (limma t, ovaries vs testes; the
 # saved Testes vs Ovaries t is sign-reversed), clamped at +/-20.
 # (Before the 22 December deduplication, Workflow 49, this read 1,254 species in
 # total and 1,232 in the 20 displayed classes. The 29 classes of the saved
 # proportions and the 20 the panel draws are unchanged; only the species counts
-# moved. Both numbers were re-measured from the saved panel source data,
-# 23 December 2026.)
+# moved. Both numbers were re-measured from the saved panel source data.)
 
 library(dplyr)
 library(ggplot2)
@@ -409,7 +408,7 @@ fcgl_save(p5c, "Fig5C_lipid_class_zonal_associations.pdf", W5C, H5C)
 #
 # For one selected gene per context, its strongest lipid partners at
 # |Pearson r| >= 0.65 (up to six, ranked by |r|) in the matching gonadal group
-# and RNA zone; data as the 2026-11-20 PI-meeting redraw. Solid edges: positive
+# and RNA zone; data as the 2026-11-20 redraw. Solid edges: positive
 # r; dashed: negative r. Geometry, fonts and line weights match Fig. 6E (same
 # page width), with a gap between the upper and lower subnetworks for the
 # zonation wedges drawn in Illustrator. Also written as SVG with one text object
@@ -660,13 +659,13 @@ fcgl_save(p5e, "Fig5E_KD_efficiency_Mtmr11.pdf", 26, 40)
 # x: Mtmr11-lipid Pearson r in periportal hepatocytes of the 22 testis-bearing
 # FCG mice (stated male periportal network); y: limma t for Mtmr11 siRNA
 # vs control lipid changes in primary hepatocytes (4 replicates each); 325
-# matched lipid species. Data and ULM score (-6.65) as the 2026-11-20 PI-meeting
+# matched lipid species. Data and ULM score (-6.65) as the 2026-11-20
 # redraw (ULM uses all 554 knockdown lipids, unmatched with zero weight; its p
 # value treats lipids as independent and is descriptive). t beyond +/-15 is
 # drawn at +/-15. Layout as Fig. 3F-G.
 # (Before the 22 December deduplication, Workflow 49, this read 345 matched
 # species, ULM -6.79 and 661 knockdown lipids. The three counts were re-measured
-# from Mtmr11_male_PP_prespecified_source.csv and _ULM.csv, 23 December 2026;
+# from Mtmr11_male_PP_prespecified_source.csv and _ULM.csv;
 # the score is printed from the file, not typed, so only the comment moved.)
 
 library(dplyr)

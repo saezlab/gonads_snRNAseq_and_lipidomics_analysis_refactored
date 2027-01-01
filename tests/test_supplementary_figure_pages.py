@@ -1,8 +1,5 @@
 """Every assembled supplementary figure must fit one page of the manuscript Google Doc.
 
-James, 28 December 2026, of Figure S2: "no supp figure should exceed one page. drop panels or
-merge figures if possible."
-
 The Doc is A4 (595.2756 x 841.8898 pt) with 72 pt margins, so its text block is
 451.2756 x 697.8898 pt, and a figure is placed at the full text width. The assembled
 supplementary pages are 612 pt wide, so a page fits only while
@@ -12,10 +9,8 @@ supplementary pages are 612 pt wide, so a page fits only while
 This is not a style preference: a figure over the budget spills onto a second page in the Doc,
 where the reader meets half a figure and then its legend. It was broken the same day the rule
 was written, by adding one panel each to Figures S2 and S16, which is exactly the failure this
-test exists to catch - adding a panel to a supplementary figure means re-measuring its page.
-
-Build to BUILD_BUDGET rather than to the hard limit, so a later tweak of a few points does not
-quietly put a figure over.
+where the reader meets half a figure and then its legend. Adding a panel to a supplementary
+figure therefore means re-measuring its page, and merging or moving panels if it no longer fits.
 
 No pypdf here: the page size is read from the page's own MediaBox so the test runs anywhere.
 """

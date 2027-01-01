@@ -126,35 +126,22 @@ the zonation restoration above.
 - `zon_m_gdx` and `zon_f_gdx` share the sham group with the sham sex axis, so their
   |ρ| is inflated by shared noise. The hormone contrasts share no group with it and
   are the cleaner estimate — worth a Methods sentence if the GDX ρ is quoted.
-- The bottom row of Figure 4 was rebuilt on 24 December 2026 and merged on 25 December 2026. James
-  first asked for three panels ("ideally adding a third panel... We should start simple with the
-  zonation equivalent of 1C and old 2D"), then cut them to one: "delete 4I. think about how to make 4G
-  and 4H less redundant (same X axis....)", "could we rotate the plots and stack them, such that
-  there is a single right axis (FCG) and two bottom axes (GDX and GDX+T)", "and then put them in one
-  panel G". The panel is now **Figure S17C**: two scatters side by side, the FCG sex x zone
+- The hormone scatters are **Figure S17C**: two scatters side by side, the FCG sex x zone
   interaction as one vertical axis and a zonation axis under each, GDX on the left and GDX + T on
-  the right. `hz_side()` prepares one scatter and `hz_scatter()` puts the pair on a page.
-- Four further changes the same evening, after James saw it ("5g definitely going in right
-  direction"): the shared FCG axis moved from the **right to the left**, where every other axis of
-  the paper sits; the axis titles came down from 9 pt to **8 pt**, the top of the first-submission
-  band, and the y title from three lines to **one** (128.7 pt against a 145.5 pt axis); the PC/PP
-  colour key moved to the **bottom left corner, on the x-axis title's own line**, which gave the
-  band it used to occupy back to the data (he asked for the right corner, looked at it, and said
-  "pls move colour key to bottom left instead"); and the page grew **20% taller, 340 x 186 pt**,
-  which is the height at which the two plots come out square (147.2 x 145.5 pt). Square matters here because
-  the vertical axis spans 30 t-units and the horizontal 11.6, so the 155 pt page drew one horizontal
-  t-unit 3.6x the length of one vertical one. Two `stopifnot()` tests hold the new geometry: the
+  the right. One panel with a shared FCG axis avoids drawing the same axis twice.
+  `hz_side()` prepares one scatter and `hz_scatter()` puts the pair on a page.
+- The shared FCG axis stands on the **left**, where every other axis of the paper sits; the axis
+  titles are **8 pt**, the top of the first-submission band, and the y title takes **one** line;
+  the PC/PP colour key stands in the **bottom left corner, on the x-axis title's own line**, which
+  leaves the band above the plots to the data. The two plots are square. Square matters here because
+  the vertical axis spans 30 t-units and the horizontal 11.6, so a flat page would draw one horizontal
+  t-unit much longer than one vertical one. Two `stopifnot()` tests hold the geometry: the
   rotated y title must be shorter than the axis it is rotated against, and the centred x-axis title
   and the left-aligned key must clear each other, both measured with `systemfonts::string_width()`.
-- Later the same day the page became the **slot the artwork gives the link, 328 x 179 pt**
-  (`HZ_SLOT_5G_PT`, from `results/figure_panels/main_figure_layout.csv`). `FCGL_Fig5.ai` placed 4G
-  at 96.417%, so the 340 x 186 pt page printed 327.82 x 179.34 pt and the 8 pt type printed at
-  7.71 pt: the artwork, not this script, was setting the type size. Asked whether to redraw at slot
-  size or let the artwork scale, James said "redraw" ("the key is to have >7pt font and sufficient
-  white space between panels"). The panel now occupies the same region of the artboard at 100%, the
-  type prints at the 8 pt set here, and the two plots come to about 141 x 138 pt, still square to
-  2%. The y title keeps its one line: 128.7 pt against an axis of about 138 pt.
-- The restoration summary that was 4G, then 4I, is **no longer a panel**. Its numbers stay in
+- The page is **328 x 179 pt** (`HZ_SLOT_5G_PT`), the slot of the figure layout, so the panel is
+  placed at 100% and the type prints at the 8 pt set here. The two plots come to about
+  141 x 138 pt, square to 2%. The y title keeps its one line: 128.7 pt against an axis of about 138 pt.
+- The restoration summary is **not a panel**. Its numbers stay in
   `zonation_restoration.csv` and Table S10c, and the same restoration statistic is drawn for the
   whole-hepatocyte and lipid arms in Figures S5C-D.
 - The two sides share the FCG scale, which is one per-gene value from the FCG cohort, but they do
@@ -165,9 +152,8 @@ the zonation restoration above.
 - The horizontal range is shared between the two sides so the clouds can be read against each other,
   and it is taken from the data, never from the outermost tick: three genes lie outside -4..6 and a
   limit set to the breaks would drop them silently.
-- "GDX + GR" in James's message of 24 December is read as gonadal hormone REPLACEMENT in general.
-  The cohort has a testosterone and an estradiol arm and no growth-hormone or glucocorticoid arm, so
-  there is nothing else "GR" could name here; the panel draws the testosterone arm, which restores.
+- The cohort has a testosterone and an estradiol arm and no growth-hormone or glucocorticoid arm;
+  the panel draws the testosterone arm, which restores.
 - `zonation_restoration.csv` carries arms from **two fits**. The statistic means the same thing in
   each (ρ with that fit's own sham zonation sex axis), but the gene set behind it does not: 99 genes
   for the vehicle arms, 57 for the hormone arms. If a Methods sentence is wanted it is this one, and

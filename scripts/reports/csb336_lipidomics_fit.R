@@ -47,7 +47,7 @@ DELIVERY <- "data/metabolomics/enzyme_kd_csb336_exp4_20261119/raw"
 # Fixed by the revised 21 December 2026 delivery; a different input fails loudly, as for
 # CSB334. qc is named by mode because this delivery is not balanced: 9 QC injections in
 # positive mode, 7 in negative.
-# kept 799 -> 803 on 24 December 2026, for the reason given in validation_enzyme_kd.R:
+# kept 799 -> 803, for the reason given in validation_enzyme_kd.R:
 # the CSB336 Workflow 49 table carries 851 rows instead of 847 once BMP is no longer
 # merged into the PG of the same formula and isomeric pairs no longer set the shift.
 CSB336_EXPECTED <- list(rows = c(neg = 538L, pos = 757L), kept = 803L, qc = c(neg = 7L, pos = 9L),

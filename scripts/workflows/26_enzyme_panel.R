@@ -5,7 +5,7 @@
 # Two panels can be scored, and `--panel` chooses between them. `expanded` is
 # the 366-gene lipid-structure panel of
 # data/RNA/enzyme_panel/enzyme_panel_expanded_list.csv, drawn from Gene Ontology
-# (release 2026.1.Mm) and, since 28 December 2026, the panel the manuscript
+# (release 2026.1.Mm), and is the panel the manuscript
 # reports: Figures old 2E, S7A and S7B and Table S15 are all the expanded panel.
 # `original`, still the function default so that the published 97-enzyme values
 # can be reproduced on demand, is the 97-gene list the November 2026 analysis
@@ -49,9 +49,8 @@ EP_CELL_TYPES <- c("Hepatocytes", "Endothelial cells", "Stellate cells", "Immune
 # The enzymes named on the face of Figure S7A. Every one of them is sex-biased, because the two
 # scatters name only genes they draw as sex-biased. old Figure 2E names FEWER than these - just the four
 # genes the knockdown round follows (B_NAMED in sphingolipid_chain_length_panels.R) - because at 97
-# sex-biased markers a complete set of names cannot be placed clear of the markers, and James asked
-# on 28 December 2026 for "maybe even just the four genes of interest", each with a leader line.
-# Sgms1 joined this list on 28 December 2026: it is one of the four followed genes and it enters the
+# sex-biased markers a complete set of names cannot be placed clear of the markers; each has a leader line.
+# Sgms1 is on this list because it is one of the four followed genes; it enters the
 # panel with the expanded list.
 EP_NAMED <- c("Elovl3", "Elovl1", "Scd1", "Sgms1", "Elovl5", "Hacd2", "Hacd3", "Cers6", "Acot3",
   "Acot4")
@@ -213,7 +212,7 @@ ep_statistics <- function(tab, fits, panel_id = "original") {
   add("highest_in_hepatocytes", nrow(ex), sum(ex$highest_cell_type == "Hepatocytes"))
   if (!is.null(ex$in_original_97)) {
     # The expanded panel is reported as two halves as well as a whole, so that the 97-gene list the
-    # November 2026 analysis used can still be read off the panel that replaced it.
+    # analysis used can still be read off the panel that replaced it.
     for (part in c(original = TRUE, added = FALSE)) {
       d <- ex[ex$in_original_97 == part, ]
       label <- if (part) "original_97" else "added_genes"

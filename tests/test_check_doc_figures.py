@@ -78,8 +78,8 @@ def plain(text: str) -> list[tuple]:
     return [(text, False, False)]
 
 
-# A renumbering half accepted, exactly as the manuscript read it on
-# 26 December 2026: the new number is a pending insertion and the old one a
+# A renumbering half accepted, exactly as the manuscript read it:
+# the new number is a pending insertion and the old one a
 # pending deletion, so inline the paragraph reads "Figure 4Figure 3: ...".
 RENUMBERED = [("Figure 4", True, False),
               ("Figure 3", False, True),
@@ -98,8 +98,8 @@ class Identification(unittest.TestCase):
 
     def test_a_half_accepted_renumbering_reads_as_the_new_number(self):
         # Inline, this paragraph is "Figure 4Figure 3: ...". Both tools read it
-        # with the suggestions accepted (refresh_doc_figures since 1 January
-        # 2027); only this one also reports the renumbering.
+        # with the suggestions accepted (refresh_doc_figures);
+        # only this one also reports the renumbering.
         doc = document([("kix.a", RENUMBERED)])
         self.assertEqual(refresh.legend_figure(refresh.body(doc)[2]), "4")
         located, unidentified, notes = monitor.locate(doc)

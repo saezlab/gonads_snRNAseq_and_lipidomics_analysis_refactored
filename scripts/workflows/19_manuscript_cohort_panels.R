@@ -13,7 +13,7 @@ run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
   panel_sets <- list(fcg = c("S14G", "S13B", "S13A", "S14A"), atlas = c("S3A", "S3B", "S3C", "S3D", "S3E", "S3F", "S3G", "S3H"),
     cf453 = c("S20A", "6B", "S18B", "S18A"),
     gdx = c("S5C", "S5D"), p14 = c("S5A", "S5B"),
-    # The gene-agreement cloud left Figure 2 on 28 December 2026: it was old 2J and is S6F now, the
+    # The gene-agreement cloud left Figure 2: it was old 2J and is S6F now, the
     # mouse-human scatter that was 2K is old 2J, and S6's old F and G moved down to G and H.
     human = c("old_2J", "human_direction_agreement", "S6E", "S6F", "S6G", "S6H"),
     assays = c("S9D", "cyp2d9_knockdown_efficiency", "3E", "3I", "5E", "S1H", "S4C", "S4D", "S9B", "prespecified_knockdown_efficiency", "S10C", "S10A", "S11B", "S11C", "S17D"),

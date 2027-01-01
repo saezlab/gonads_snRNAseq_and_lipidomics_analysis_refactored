@@ -14,7 +14,7 @@
 # supp_figures/FigureS11.pdf by the call at the end.
 #
 # NOTE: object names inside each section keep the suffix they had before the
-# scripts were split one-per-figure on 2026-11-28 (e.g. _s7e in what is now
+# scripts were split one-per-figure (e.g. _s7e in what is now
 # S15C). Only the published panel ids were rewritten; the suffixes are local
 # to their section and renaming them would have touched far more code.
 
@@ -55,7 +55,7 @@
 # but median -2.57, p = 9.7e-11 vs all other species, and then 22:1 n = 32).
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces a dead absolute path outside the repository (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -64,7 +64,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(ggplot2)
@@ -74,7 +74,7 @@ e_s5d <- new.env()
 load(file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"), envir = e_s5d)
 lip_s5d <- e_s5d$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
 rm(e_s5d)
-stopifnot(nrow(lip_s5d) == 1069, !anyDuplicated(lip_s5d$ID))  # 1,254 before the 22 Dec 2026 deduplication
+stopifnot(nrow(lip_s5d) == 1069, !anyDuplicated(lip_s5d$ID))  # 1,254 before the deduplication
 
 ## ---- chain parsing ----
 sl_s5d <- c("Cer", "HexCer", "Hex2Cer", "Hex3Cer", "SM", "GM3", "SHexCer", "PE-Cer")
@@ -220,7 +220,7 @@ e_s5e <- new.env()
 load(file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"), envir = e_s5e)
 lip_s5e <- e_s5e$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
 rm(e_s5e)
-# 23 December 2026: 1,254 was the FCG lipidome before the 22 December deduplication
+# 1,254 was the FCG lipidome before the deduplication
 # (Workflow 49). ttop_full_list "Testes vs Ovaries" now holds 1,069, so this guard was
 # failing the run rather than catching a change.
 stopifnot(nrow(lip_s5e) == 1069)

@@ -9,7 +9,7 @@ Environment: scripts/core/xenium/environment.yml, with Arial installed; --check 
 environment does not hold. Inputs and evidence: data/Xenium/image_panels/README.md.
 
 All coordinates are points on the 612 x 792 artboards of FCGL_Fig2.ai and FCGL_Fig4.ai (y up), read from those files
-on 25 December 2026. Only geometry is borrowed: tile boxes, vessel outlines, label positions, symbols and type. The
+. Only geometry is borrowed: tile boxes, vessel outlines, label positions, symbols and type. The
 pixels are the exports', at the exports' own resolution, and the scale bars follow the scale bar that Xenium Explorer
 burned into each export. The S13E and S13F male tile is the same export turned by 155.5 degrees; the PDF turns the image,
 so no pixel is resampled.
@@ -43,23 +43,20 @@ RED, BLUE, INK = (.898, .255, .255), (.255, .451, .847), (.137, .122, .125)
 # left, bottom, right, top on the artboard. The page of each panel is exactly this region.
 # A window is NOT the panel's place on the page it is assembled into. Everything this script draws is placed in
 # the artwork's own coordinates, so moving a window moves the drawing WITHIN its page by the same amount and
-# clips it at the page edge. The window was moved left 6.277 pt on 28 December 2026 with the right-edge
+# clips it at the page edge. The window was moved left 6.277 pt with the right-edge
 # alignment of the main figures; that pushed the drawing 6.277 pt right inside a page of unchanged width and
 # cut 6.14 pt of ink off its right edge, so the window is back at the region the artwork gave it. The 6.277 pt
 # move is in results/figure_panels/main_figure_layout.csv, which is where a panel's position belongs, and the
-# committed Figure2E.pdf is what this window draws. The panel was Figure 2C, with four genes, until 1 January 2027;
-# it now draws two of them on upright windows, and the full fields of all four stay below for check().
+# committed Figure2E.pdf is what this window draws. The panel draws two of the four genes, on upright
+# windows, and the full fields of all four stay below for check().
 #
-# THE CYP2C38 IMAGES LEFT FIGURE 5 ON 29 DECEMBER 2026. James: "replace the Cyp2c38 Xenium image with a
-# panel on Aox3 sex inversion". They are not deleted, because they are the only in situ illustration of
-# Cyp2c38's sex and zonation bias: the same page, in the same artwork coordinates and with the same tiles,
-# is now the supplementary panel FigureS13F. Nothing about the drawing changed, only its name and figure.
-# The rows of panel_data/main_figure_tiles.csv and main_figure_check.csv carry the names the panels have now
-# (renamed on 1 January 2027; the placement and the check values are unchanged).
+# THE CYP2C38 IMAGES ARE A SUPPLEMENTARY PANEL. They are the only in situ illustration of Cyp2c38's sex and
+# zonation bias, so they are kept: the same page, in the same artwork coordinates and with the same tiles,
+# as the supplementary panel FigureS13F.
+# The rows of panel_data/main_figure_tiles.csv and main_figure_check.csv carry the names the panels have now.
 # Figure 4E is the Gls2 and Aox3 images, drawn by xenium_image_panels.py.
-# These are windows on to the ARTWORK's coordinates, not where the panels sit today. On 28 December 2026 the
-# Xenium C9 images left Figure 5 for the supplement as Figure S13E and the Cyp2c38 images slid right into the
-# space C9 left. They are Figure 4E. A main panel is placed from results/figure_panels/main_figure_layout.csv; a
+# These are windows on to the ARTWORK's coordinates, not where the panels sit today: the Xenium C9 images are
+# Figure S13E. A main panel is placed from results/figure_panels/main_figure_layout.csv; a
 # supplementary panel is packed into a row by assemble_supplementary_figures.py, which needs no artboard position.
 #
 # `tiles` names the rows of main_figure_tiles.csv that a panel draws.

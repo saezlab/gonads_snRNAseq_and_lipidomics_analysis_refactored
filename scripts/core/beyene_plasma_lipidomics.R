@@ -27,7 +27,7 @@ beyene_species_key <- function(name) {
   if (length(keys) == 1L) keys else NA_character_
 }
 
-# AusDiab only since 27 December 2026. Until then the human side was the 563 species the S5 Table
+# AusDiab only. Until then the human side was the 563 species the S5 Table
 # reports for BOTH published cohorts, and Busselton and the meta-analysis rode along as extra
 # columns even though every value drawn came from AusDiab. Busselton is gone entirely, filter
 # included, so the human side is now every species AusDiab measured: the 746 sex effects tabulated
@@ -96,7 +96,7 @@ beyene_match_lipidomes <- function(fcg_fit, human) {
       agree_sex = sign(fcg_log2FC) == sign(human_sex_log2),
       agree_meno = sign(fcg_log2FC) == sign(human_meno_log2)) |>
     dplyr::arrange(class, lipid)
-  # 305 sum compositions in 22 classes since the AusDiab-only change of 27 December 2026 (270 in 21
+  # 305 sum compositions in 22 classes since the AusDiab-only change (270 in 21
   # when a species had to be measured in Busselton too). TG O- is the class that appears with it.
   stopifnot(nrow(matched) == 305L, length(unique(matched$class)) == 22L,
     !anyDuplicated(matched$lipid), !anyNA(matched$agree_sex), !anyNA(matched$agree_meno))

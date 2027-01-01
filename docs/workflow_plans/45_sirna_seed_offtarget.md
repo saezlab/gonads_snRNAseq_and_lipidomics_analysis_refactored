@@ -24,7 +24,7 @@ The GENCODE release is the one the bulk RNA-seq was quantified against. It is no
 tracked, but the derived match matrix is, so **every statistic in this workflow is
 reproducible from the repository alone**; `--gencode` is only needed to rebuild it.
 
-James confirmed on 19 December 2026 that the April 2025 round reused the same
+The April 2025 round reused the same
 Silencer Select duplexes as the March rounds for the five shared targets. The duplex table is the repository's record of these reagents, which it previously
 held nowhere. The manuscript's Key Resources Table already carried the Silencer
 Select IDs and they match the sequences exactly; what it lacked, and now gains by

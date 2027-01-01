@@ -47,7 +47,7 @@
 #
 # Also reads the marker list data/RNA/zonation/current/Zonation_Genes.csv, the
 # copy tracked in this repository, so run this script from the repository root.
-# Until 2026-12-24 it read an off-repository copy of the same list under
+# Previously it read an off-repository copy of the same list under
 # DO_ROOT; the two files are byte-identical.
 #
 # From the score-based section on, the script is standalone (loads its own

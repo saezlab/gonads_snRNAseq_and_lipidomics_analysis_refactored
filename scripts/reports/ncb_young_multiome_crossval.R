@@ -195,7 +195,7 @@ compare <- function(res, our_col, label) {
   res$gene <- rownames(res)
   m <- merge(res, ours[, c("gene", our_col)], by = "gene")
   m <- m[is.finite(m[[our_col]]), ]
-  strong <- m[abs(m[[our_col]]) > 5.4, ]   # the |t| > 5.4 cut used for Figure S6F (old Figure 2J until 28 Dec 2026)
+  strong <- m[abs(m[[our_col]]) > 5.4, ]   # the |t| > 5.4 cut used for Figure S6F (old Figure 2J)
   sig <- m[m$adj.P.Val < 0.05, ]
   agree <- function(d) if (nrow(d)) mean(sign(d$logFC) == sign(d[[our_col]])) else NA_real_
   bt <- if (nrow(strong)) binom.test(sum(sign(strong$logFC) == sign(strong[[our_col]])),

@@ -8,7 +8,7 @@
 #' ⚠️ CRITICAL WORKFLOW ⚠️
 #' This is the most innovative analysis in the manuscript. MOFA integrates:
 #' - RNA expression (5 cell types)
-#' - Lipidomics (1,069 lipids; 1,254 before the 22 December 2026 deduplication)
+#' - Lipidomics (1,069 lipids; 1,254 before the deduplication)
 #' To identify coordinated multi-omic variation patterns.
 #'
 #' Key improvements:

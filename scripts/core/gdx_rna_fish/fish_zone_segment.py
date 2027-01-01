@@ -44,7 +44,7 @@ Tiles: the analysed region is cut into 1 mm x 1 mm squares. Tiles with < 50%
 analysed tissue are dropped. % PP per tile tests whether a slide's value holds
 across the section or comes from one region.
 
-The 2026-11-24 scan of CSB177_41 is excluded (user, 2026-12-08). Only the
+The 2026-11-24 scan of CSB177_41 is excluded. Only the
 2026-12-04 rescan (_new) is used.
 """
 import os

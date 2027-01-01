@@ -26,7 +26,7 @@ poppler's ``pdftoppm -png -r 200 -singlefile``:
     1700 px wide (612 pt page at 200 dpi), 8-bit RGB, no alpha, no interlace,
     pHYs 7874 px/m (200 dpi), chunks IHDR/pHYs/IDAT/IEND and nothing else.
 
-Measured 25 December 2026 against all 26 files in Dropbox: re-rendering the
+Measured against all 26 files in Dropbox: re-rendering the
 committed PDFs with that one command reproduced 23 of them byte for byte,
 sha256 for sha256. The three that differed (S8, S10, S14) differed because the
 *PDF* had been rebuilt since the last hand export, which is the staleness this
@@ -41,7 +41,7 @@ rounds the page to whole pixels.
 WHAT IT WILL NOT DO
 -------------------
 * It never touches the main figures. They sit in the same ``script_png/``
-  folder since 25 December 2026, under names of their own
+  folder, under names of their own
   (``FCGL_Fig<N>.png``), and the Stop hook keeps them current from
   ``results/figure_panels/full_main_figures/``. Nothing here reads or writes a
   name that is not ``FigureS<N>.png``.
@@ -73,8 +73,8 @@ from refresh_doc_figures import (
 )
 
 SUPP_PDF_DIR = ROOT / "results" / "figure_panels" / "full_supp_figures"
-# script_png, not supp_png: the two folders were folded into one on
-# 25 December 2026, so every PNG the Doc shows is in one place and its
+# script_png, not supp_png: the two folders were folded into one,
+# so every PNG the Doc shows is in one place and its
 # name says which figure it is.
 SUPP_DROPBOX_DIR = f"{DROPBOX_DIR}/script_png"
 PDF_NAME = "FigureS{n}.pdf"

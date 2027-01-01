@@ -42,8 +42,7 @@ GONADAL_COLORS <- c(
 # are, so no result, test or saved object changes. Pass gonad_labels to a scale's
 # `labels` argument; it leaves any other level ("Other", "Remodelled", ...) untouched.
 #
-# 28 December 2026 (James: "throughout all figures in the paper... use the male and
-# female symbols instead of writing Male and Female"): the words became the Unicode
+# The sexes are written with the male and female symbols instead of the words, here as Unicode
 # symbols. The word "Gonadal" stays, because it is the paper's distinction from
 # chromosomal sex and no glyph carries it. Arial has both symbols, so this needs no
 # plotmath - which would open in Illustrator as loose pieces.

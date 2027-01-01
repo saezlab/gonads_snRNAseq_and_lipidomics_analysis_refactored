@@ -118,7 +118,7 @@ The original report and numerical replacement ledger are kept in the local archi
 Current source tables exist independently of the optional formal-copy step.
 
 Figure S14G, Figures S13B and S14A, and Table S22 require per-nucleus QC and
-confirmation of the executed retained markers from James. Current diet association panels remain exploratory, with paired RNA
+confirmation of the executed retained markers. Current diet association panels remain exploratory, with paired RNA
 zones and whole-liver lipid measurements.
 
 ## Historical authorization and approved production procedure (16 November 2026)
@@ -176,10 +176,10 @@ replacement notebooks that do not match the supplied cohort.
 
 ### Panel and manuscript tracing
 
-- Figure4A and S3B/C are explicitly deferred to James by the user during this
-  run. Do not generate these panels or infer nuclei/denominators from expression.
-  The report must assign James the nucleus counts/proportions/composition tests
-  and their linked manuscript replacements; this does not block the pseudobulk work.
+- Figure4A and S3B/C are outside this run. Do not generate these panels or infer
+  nuclei/denominators from expression. The report must list the nucleus
+  counts/proportions/composition tests and their linked manuscript replacements as
+  outstanding; this does not block the pseudobulk work.
 - Figure4B: both axes are zonation-model contrasts; verify signs against legend.
 - Figure5A/B: refit/selection/threshold/counts and schematic labels.
 - Figure5C/D: class association rates and representative network coefficients.
@@ -259,8 +259,8 @@ Main report outputs are report/zonation_update_report.pdf and.html, the
 additional24 historical pictured-edge coefficients. Panel/source navigation
 uses report/panel_trace.csv and fcg_panel_manifest.csv. Source tablesS10,
 S13,S14,S15 are copied under tables/ with hashes; S11/S12 remain unchanged.
-The November draft deferred Figure S14G and Figures S3B–C composition statements
-to James, along with the executed retained-marker lists for Methods.
+Figure S14G, the Figures S3B–C composition statements and the executed
+retained-marker lists for Methods are not covered by this run.
 
 The original production entry validated setup without writing. That approved
 full run staged inputs and executed the FCG/GDX/CF453 stages before its audit
@@ -270,7 +270,7 @@ bundle creation rechecks them. The original manuscript is never edited.
 
 Before inventory/report generation, `scripts/reports/prepare_zonation_update_report_sources.py`
 stages the 13 Table S10/S13/S14/S15 CSV copies and writes `tables/table_manifest.csv`.
-It also copies and SHA256-verifies the three supplied James preprocessing
+It also copies and SHA256-verifies the three supplied preprocessing
 scripts, candidate marker list and source manuscript under
 `inputs/preprocessing_reference/`, using the recorded provenance origins and
 frozen hashes. Derived table copies may refresh; differing frozen reference

@@ -25,7 +25,7 @@
 #
 # Both readings are reported in full. Nothing here revises Task 5's verdict; its
 # decision rule stands as recorded.
-# This is a labelled post-hoc extension, prompted on 19 December 2026 by the
+# This is a labelled post-hoc extension, prompted by the
 # observation that co-regulation may be the biology rather than the confound.
 #
 # Run from the repository root:

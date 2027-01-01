@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # Independent processing of the CF453 nuclei, from counts to zone pseudobulks, without the
-# upstream scANVI cell-type labels. Source of the hepatocytes in Figure 6 since 16 December 2026 (workflow 00d plan,
+# upstream scANVI cell-type labels. Source of the hepatocytes in Figure 6 (workflow 00d plan,
 # "Independent reprocessing").
 #
 # 1. Nucleus QC. Four thresholds, inherited unchanged from the upstream preprocessing of this

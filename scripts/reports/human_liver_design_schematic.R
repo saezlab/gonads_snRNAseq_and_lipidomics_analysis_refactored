@@ -25,7 +25,7 @@
 # value, because that is what the artwork printed; to make the box describe both bands, change the
 # label, not the source.
 #
-# GEOMETRY, measured from FCGL_Fig2.ai (24 December 2026). The artwork is a PDF whose page is the
+# GEOMETRY, measured from FCGL_Fig2.ai. The artwork is a PDF whose page is the
 # artboard, so the Illustrator positions are the page's own: boxes 90 pt wide on a centre line at
 # x = 61.5106, box tops at y = 589.7192, 629.6841, 671.8482 and 703.3132 from the top of the artboard,
 # three 0.8 pt grey arrows on the centre line between them, and 0.2 pt rounded box rules. Box sizes,
@@ -61,7 +61,7 @@ source("scripts/reports/saved_panels_networks.R")     # msp_artboard_panel, msp_
 FIG2H_SCALE <- 7 / 6            # the artwork is set in 6 pt; the paper's floor is 7 pt
 FIG2H_TEXT_PT <- 7
 FIG2H_RULE_PT <- .2             # box rule, measured in FCGL_Fig2.ai and the paper's line weight
-# 28 December 2026: the three arrows take the paper's one connector arrow, a 0.4 pt shaft with
+# The three arrows take the paper's one connector arrow, a 0.4 pt shaft with
 # msp_page_arrow()'s head (2.76 pt deep, 1.6 pt half-width). msp_arrow_pt() takes the head as the side
 # of an equilateral triangle, and 3.2 gives that head to within 0.01 pt. They were the artwork's own
 # 0.8 pt shaft and the 2.8 pt head Figure 1I still draws; 1I is the same template and has yet to follow.

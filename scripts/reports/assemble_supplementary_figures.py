@@ -11,7 +11,7 @@ the individual panels.
 
 The page follows the six main figures rather than a paper size, so a supplementary figure
 and a main figure reach the reader at the same magnification once both are placed at the
-manuscript's column width (measured 24 December 2026 in FCGL_Fig1.ai ... FCGL_Fig6.ai):
+manuscript's column width (measured in FCGL_Fig1.ai ... FCGL_Fig6.ai):
 
   * the page is as wide as their artboard, 612 pt, with their median 6 mm margin, and
     grows downwards instead of scaling the panels to fit a fixed height, so every panel
@@ -61,7 +61,7 @@ from index_manuscript_replays import INDEX, ROOT
 
 PANEL_ROOT = ROOT / "results/figure_panels"
 OUTPUT = PANEL_ROOT / "full_supp_figures"
-# Measured 24 December 2026 from the main figures themselves (their %AI3_Cropmarks artboard,
+# Measured from the main figures themselves (their %AI3_Cropmarks artboard,
 # their Illustrator link boxes and the text objects of their panel letters); see the module
 # docstring. The artboard is US Letter wide, so the page width is given in points, not mm.
 PAGE_WIDTH = 612
@@ -78,20 +78,20 @@ LETTER_RISE = 0.716 * LETTER_SIZE - LETTER_DROP
 PLACEHOLDER = (80 * mm, 55 * mm)
 FONTS = {}  # filled by register_fonts(): the panel letter face and the placeholder text face
 # Manuscript figure -> letter groups that each become their own supplementary figure.
-# Empty since 18 December 2026, when the manuscript itself split old S6, S10, S15 and S17 (19 -> 24 figures).
+# Empty since the manuscript itself split old S6, S10, S15 and S17 (19 -> 24 figures).
 SPLITS = {}
 # Figures whose rows stand INK_GAP apart from ink to ink, as in the main figures, where a panel's own margins do
 # not count and the letters do. In every other figure ROW_GAP separates the panel pages, which is close enough.
 INK_SPACED = {"S2", "S3", "S9", "S12", "S13", "S15", "S17", "S18", "S20"}
 INK_GAP = 19.5
 # Figures whose panels all go in at one scale below 100%, so that a page with a further row stays one page of the manuscript.
-# S17 took the bottom row of Figure 5 on 31 December 2026 (James: all panels smaller together, no new figure).
-# S7 took three panels of Figures 2 and 3 on 1 January 2027: B and D share a row only at .82, which prints 7 pt type at 5.74 pt.
+# S17 also holds the former bottom row of Figure 5: all its panels are smaller together, so that no new figure is needed.
+# S7 also holds three panels that were in Figures 2 and 3: B and D share a row only at .82, which prints 7 pt type at 5.74 pt.
 FIGURE_SCALE = {"S7": 0.82, "S17": 0.88}
 # Points, at 100%, a panel stands below the top of its row, so that the x axes of a row are level: S17F, G and H.
 PANEL_DROP = {"FigS17F": 3.73, "FigS17G": 0.52}
 # Figures whose panels stand at fixed places instead of being packed into rows: one row per panel, in points from the top
-# left corner of the page, with the scale, the place of the letter and its size. S19 since 1 January 2027.
+# left corner of the page, with the scale, the place of the letter and its size. S19.
 LAYOUT = PANEL_ROOT / "supp_figure_layout.csv"
 
 
@@ -207,12 +207,10 @@ def page_height(sized, gaps):
 def place(sized, height_of_page, gaps):
     """Every row centred on the page, with one gap between its panels.
 
-    Rows were flush left against MARGIN until 28 December 2026, so a row of narrow panels left
-    the whole of its slack in one block at the right-hand edge: Figure S6's second row ran out
-    125 pt short of its right margin while its left margin was 17. James, 28 December 2026:
-    "space all panels within each row evenly, here and elsewhere" - equal gaps between
-    neighbouring panels and equal white either side of the row. The gap is still COLUMN_GAP and
-    the row's height and scale are untouched, so no page in this folder changes height; only the
+    All panels within a row are spaced evenly: equal gaps between neighbouring panels and equal
+    white either side of the row, so that a row of narrow panels does not leave the whole of its
+    slack in one block at the right-hand edge. The gap is COLUMN_GAP; the row's height and scale
+    are untouched, so no page in this folder changes height; only the
     x of every panel that is not in a row that already fills the text block.
 
     The gaps are equal between panel PAGES, not between the ink inside them, which is as near as

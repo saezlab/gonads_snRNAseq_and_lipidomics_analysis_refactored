@@ -43,9 +43,8 @@ being TG O-.
   but s035 (S16 Table), which is in this folder, counts the *characterised* Busselton participants as
   1,976 men + 2,516 women = 4,492. AusDiab agrees in both (5,110 + 5,229 = 10,339). When both cohorts
   were used the number to quote was **10,339 + 4,207 = 14,546 donors**, not 10,339 + 4,492 = 14,831;
-  `FCGL_Fig1.ai` printed 14,831 until James corrected it by hand the same day. Panel 1I stopped being
-  hand-made that evening: `scripts/reports/figure_1i_design_schematic.R` draws it, and since
-  27 December 2026 it prints AusDiab's 10,339 alone.
+  The early artwork of Figure 1 printed 14,831. `scripts/reports/figure_1i_design_schematic.R` draws
+  the panel and prints AusDiab's 10,339 alone.
 - cohort_model_n.csv (written here, not downloaded): the two cohorts' characterised participants and
   the sample of the sex-versus-lipid model, with the supplement or legend each is taken from. Both
   rows are kept, so the superseded 14,546 can still be traced, but only the AusDiab row is read. The

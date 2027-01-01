@@ -106,7 +106,7 @@ msp_zone_scatter <- function(panel, io, paths) {
   }
   # 4A: the slice of the male lobule along the y axis and of the female one under the x axis, each pointing from
   # pericentral to periportal as its axis does. The plot itself keeps the 175 x 192 pt it had as a page of its own.
-  # The two slices are one drawing (James, 31 December 2026): one geometry, only the orientation and the colors differ.
+  # The two slices are one drawing: one geometry, only the orientation and the colors differ.
   # The female one is centered on x = 125.03.
   slice <- function(x, y, gonad, ...) msp_lobule_wedge(x, y, length = 61.8, width = 14.93, msp_wedge_colours(gonad),
     boundary = c(.512, .336), short = .883, label_at = c(PC = .227, PP = .766), label_across = .5, vein = c(5.69, 8.71), ...)
@@ -142,7 +142,7 @@ msp_zone_counts <- function(io, paths) {
   bars <- data.frame(context = counts$context, n_genes = counts$n_genes, end = zero + counts$n_genes * gene,
     y = 33.12 + 28.8 * (as.integer(counts$context) - 1))
   stopifnot(max(bars$n_genes) <= 100)
-  # A square of 8 x 8 cells, each 2.16 pt (James, 31 December 2026): a symbol, so the number of cells carries no data. All of its lines stand on the line grid too, so they are equally
+  # A square of 8 x 8 cells, each 2.16 pt: a symbol, so the number of cells carries no data. All of its lines stand on the line grid too, so they are equally
   # thick and evenly spaced at 100, 200 and 300 dpi.
   icon <- c(left = 96.48, width = 17.28, height = 17.28)
   stopifnot("A line of a Figure 5B grid is off the line grid" = msp_on_grid(c(icon[["left"]] + icon[["width"]] * (0:8) / 8,
@@ -168,9 +168,8 @@ msp_zone_counts <- function(io, paths) {
     "A Figure 5B arrow stops short of 5C" = tip > cc$left_pt - b$left_pt,
     "A Figure 5B arrow runs off its own page" = tip <= b$width_pt,
     # ONE WEIGHT AND ONE HEAD FOR ALL EIGHT, held here as well as in tests/test_panel_arrow_weight.R.
-    # James asked on 27 December 2026 for these arrows to be harmonised, on the reading that their
-    # shafts were of different thicknesses. Measured at 600 dpi they are not: every shaft is 0.36 to
-    # 0.48 pt, which is ONE nominal 0.4 pt line falling on different pixel phases, and the eight heads
+    # The shafts are ONE nominal 0.4 pt line: at 600 dpi they measure 0.36 to
+    # 0.48 pt because the line falls on different pixel phases, and the eight heads
     # are identical to within one pixel. They are identical because all eight take msp_page_arrow()'s
     # defaults - no call below passes a width or a head - and that is what is asserted.
     "The eight arrows left of Figure 5C no longer share one shaft and one head" =
@@ -301,7 +300,7 @@ msp_zone_classes <- function(io, paths) {
 # only its left edge moves, so every box, leader and name keeps the size it had.
 # The 2 pt left margin is the one the cartoon used to leave: with the region hard against x = 0 the key's first
 # rule lands on the page edge itself, which is the one place a renderer can clip.
-# 39 pt taller since 29 December 2026, when Figure 5's three rows were set to one height. The unit of the
+# 39 pt taller since Figure 5's three rows were set to one height. The unit of the
 # drawing is unchanged (2.691 pt), so boxes, names and lines keep their size and only the white space grows.
 MSP_6D_PAGE <- c(width = 252, height = 191)
 MSP_6D_REGION <- c(2, 0, 247.58, 189.45)
@@ -355,13 +354,9 @@ msp_zonal_boxes <- function(io, paths) {
     ggplot2::scale_fill_identity() + ggplot2::scale_colour_identity() +
     ggplot2::coord_fixed(xlim = c(0, MSP_6D_UNITS[["width"]]), ylim = c(0, MSP_6D_UNITS[["height"]]), expand = FALSE, clip = "off") +
     ggplot2::theme_void(base_family = manuscript_panel_font)
-  # THE LOBULE CARTOON IS GONE, 28 December 2026. Until today a female slice of the lobule stood above a male
-  # one at the left of this page, meeting at the central vein, and carried the four PC / PP zone names that
-  # keyed the four network colours. James asked for it to be dropped and the rest of the panel moved left, and
-  # for no replacement zone labels: "they are in A just above and that should be obvious enough". Figure 5A
+  # NO LOBULE CARTOON and no zone labels here: Figure 5A
   # stands directly over this panel on the same four sex-and-zone colours and names both zones on its own axes,
-  # so the key is read there. The drawing occupied the first 26 pt of the page; the networks now start where it
-  # did and the page is 26 pt narrower, which is the width Figure 5E grows into.
+  # so the key is read there. The 26 pt of width a cartoon would take go to Figure 5E.
   stopifnot("Figure 5D's region no longer keeps one unit in both directions" =
       abs(MSP_6D_REGION[3L] / MSP_6D_UNITS[["width"]] - MSP_6D_REGION[4L] / MSP_6D_UNITS[["height"]]) < .01,
     "A box of Figure 5D reaches the key or the network below it" =

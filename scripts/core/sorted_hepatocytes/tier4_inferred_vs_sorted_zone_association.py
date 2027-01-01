@@ -20,7 +20,7 @@ Inputs (argv)
 
   From REPO, results/current/05_sex_polarised_zonation_gene_lipid_interactions/:
     supplementary_tables/TableS14_current_thresholded_zonal_network.csv
-        gene_lipid edges (1,176; 123 genes, 520 lipids since the 22 December 2026 lipid
+        gene_lipid edges (1,176; 123 genes, 520 lipids since the lipid
         re-run; 1,290, 124 and 580 before), |r| >= 0.65, with
         category TPC/TPP/OPC/OPP (T = testes = male, O = ovaries = female)
     supplementary_tables/TableS13_selected_zonation_genes.csv   (173 genes)
@@ -42,7 +42,7 @@ comparison. A signed variant (a negatively correlated lipid is expected in the
 OPPOSITE zone) is reported as a secondary readout.
 
 Three levels of agreement are reported, each with a null:
-  gene   (headline; what the user asked for): for each of the 123 genes with
+  gene   (headline): for each of the 123 genes with
          partners, the fraction of its matched partner lipids measured in the
          gene's own zone in sorted cells from the gene's sex; a gene "agrees"
          when that fraction is > 0.5. Null: the measured PC/PP values are

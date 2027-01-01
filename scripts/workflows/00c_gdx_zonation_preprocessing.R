@@ -45,7 +45,7 @@
 #
 # Also reads the marker list data/RNA/zonation/current/Zonation_Genes.csv, the
 # copy tracked in this repository, so run this script from the repository root.
-# Until 2026-12-24 it read an off-repository copy of the same list under
+# Previously it read an off-repository copy of the same list under
 # DO_ROOT; the two files are byte-identical.
 #
 # From the score-based section on, the script is standalone (loads its own
@@ -406,7 +406,7 @@ rm(heps_score, heps_score_zoned, counts_mat); gc()
 
 ## Part 1: eight-group cohort with hormone replacement ##
 #
-# Added 2026-12-01 (was tmp_gdx_hormone_arms.R, sections 1-2, until 2026-12-01;
+# (was tmp_gdx_hormone_arms.R, sections 1-2;
 # archived in archive/pre_cleanup_20261201/). Standalone: loads its own packages.
 # The cohort (csb177) has eight groups: f/m x sham + vehicle (s_v), gonadectomy +
 # vehicle (g_v), gonadectomy + estradiol (g_e) and gonadectomy + testosterone

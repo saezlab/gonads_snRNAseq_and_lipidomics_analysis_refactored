@@ -74,8 +74,8 @@ tests = pd.read_csv(tests_csv)
 def welch(a, b, contrast):
     """Welch p, difference and 95% interval for group a against group b, checked against segment_tests.csv.
 
-    The panel prints the p value only (James, 29 December 2026: "go back to showing just the pvalues as
-    before"); the difference and its interval are written to <out_prefix>_effects.csv for the legend.
+    The panel prints the p value only; the difference and its interval are written to
+    <out_prefix>_effects.csv for the legend.
     """
     ref = tests.query(f"subset == 'all' and metric == 'pct_pp' and contrast == '{contrast}'")
     assert len(ref) == 1, contrast

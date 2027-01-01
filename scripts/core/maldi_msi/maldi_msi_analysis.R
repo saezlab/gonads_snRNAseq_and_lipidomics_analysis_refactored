@@ -278,8 +278,8 @@ maldi_scatter_labels <- function(labels, main_figure) {
   stopifnot(setequal(spots$label, labels$label))
   labels <- merge(labels, spots, by = "label")
   labels$segment_x <- labels$text_x + ifelse(labels$hjust == 1, .01, -.01)
-  # Every name of the main-figure panel stands inside the plotting area and clear of both axes (James,
-  # 29 December 2026). The limits are +/-1.14 and +/-1.55 with ggplot's 5% of the span beyond them.
+  # Every name of the main-figure panel stands inside the plotting area and clear of both axes.
+  # The limits are +/-1.14 and +/-1.55 with ggplot's 5% of the span beyond them.
   if (main_figure) {
     per_pt <- c(2.508, 3.41) / MALDI_SCATTER_AREA_PT
     wide <- vapply(labels$label, msp_width_pt, numeric(1L), size = 7, face = "bold") * per_pt[1L]
@@ -329,9 +329,8 @@ maldi_scatter <- function(table, title_n, label_ids, main_figure = FALSE) {
     ggplot2::labs(x = msp_axis_title("Zonation", "bias (logFC)"), y = msp_axis_title("Sex", "bias (logFC)"),
       title = if (!main_figure) title_n) +
     msp_theme() + ggplot2::theme(plot.title = ggplot2::element_text(size = 7, hjust = .5)) +
-    # THE MAIN-FIGURE PANEL'S PAGE IS SEE-THROUGH (James, 28 December 2026: "5G: the box is cropped
-    # below the plot... sending the plot to the back or using a transparent background should fix
-    # it"). The outer L of connectors_4() has its bottom rule at 745.66 pt and Figure 4H's page runs
+    # THE MAIN-FIGURE PANEL'S PAGE IS SEE-THROUGH, so that it does not crop the box drawn below
+    # the plot. The outer L of connectors_4() has its bottom rule at 745.66 pt and Figure 4H's page runs
     # 571.024 to 746.02, so the rule falls inside the page and an opaque page paints it out.
     # theme_classic() fills plot.background white over the WHOLE page and strokes its border white
     # too, so a transparent save device is not enough on its own: the plot background has to go as
@@ -580,14 +579,14 @@ maldi_expt4_zone_maps <- function(pixels, samples) {
   # brightest taurocholate lies in the bile ducts and vessels, which the tissue mask excludes - so on
   # the old inferno map almost the whole tile read as near-black and the ducts were a few bright
   # specks. Inverting the ramp puts that same mass of pixels at near-white and leaves the ducts as
-  # the only ink on the tile. The upper limit was the 99.5th percentile until 25 December 2026, at
+  # the only ink on the tile. The upper limit was the 99.5th percentile previously, at
   # which the taurocholate row read as rather weak; it is now the 98th percentile
   # (MALDI_TAUROCHOLATE_DISPLAY_QUANTILE), which saturates the duct cores and makes the portal network
   # legible in all six tiles instead of three. Adding gamma or a square-root ramp was tried again and
   # rejected for the reason recorded before: it darkens the parenchyma and the ducts stop standing out
   # against it. This limit is display only and is recorded as taurocholate_display_max in the S16A
   # source data; the zoning and its seed pixels are unchanged, because the seeds are quantiles of the
-  # raw values. The ions that could replace taurocholate were measured on 25 December 2026 and none
+  # raw values. The ions that could replace taurocholate were measured and none
   # does better as an anatomical landmark: m/z 514.28 has the highest Moran's I of all 564 Experiment 4
   # ions and of all 373 Experiment 2 ions, and the highest vessel score (0.997).
   limit <- stats::ave(pixels[[MALDI_TAUROCHOLATE_COLUMN]], pixels$core,

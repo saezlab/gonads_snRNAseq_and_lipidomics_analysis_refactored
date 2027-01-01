@@ -89,11 +89,11 @@ record <- function(part, quantity, value, detail = NA_character_, source = NA_ch
 }
 
 P_KD    <- "results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv"
-# Workflow 49 table via the Workflow 50 crosswalk (22 Dec 2026, task 28/30), replacing the
+# Workflow 49 table via the Workflow 50 crosswalk, replacing the
 # facility merge data/metabolomics/lipidomics_20250423transfections.csv
 P_LIP2  <- "data/metabolomics/transfections_hepatocytes_20250423_merged.csv"
 source("scripts/core/lipid_crosswalk.R")
-# 25 Dec 2026: repointed from the pre-deduplication
+# Repointed from the pre-deduplication
 # results/current/01_.../lipidomic/tval_full_df.csv (1,254 features, last written
 # 20 November 2026) to the Workflow 49 table of record. Same six columns, same
 # layout; the fit is the deduplicated one, so every t value differs and the

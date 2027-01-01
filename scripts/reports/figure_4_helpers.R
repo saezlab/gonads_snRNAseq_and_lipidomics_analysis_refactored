@@ -1,4 +1,4 @@
-# Shared pieces of Figure 4 (1 January 2027): the sex symbols at the ends of a y axis, the automatic placing of the
+# Shared pieces of Figure 4: the sex symbols at the ends of a y axis, the automatic placing of the
 # point names of 4A, 4E and 4I, the geometry each panel hands to the page script, and the isotope rule that decides
 # which lipids may be named. Sourced by manuscript_panel_io.R; used by figure_4_panels.R, figure_4_jk_panels.R and
 # figure_4_image_panels.py (which reads the geometry files). Nothing here draws by itself.
@@ -54,7 +54,7 @@ fig4_isotope_overlap <- function() utils::read.csv(file.path(analysis_current(),
 
 # --- The lipids Figure 4 names in more than one panel -----------------------------------------------------------
 # Sum composition, the sorted-hepatocyte species behind it, the Experiment 4 ion and the m/z each panel asserts.
-# PI 40:6 is no longer drawn; CL 74:8, PE 40:3 and FA 20:3 were dropped on 1 January 2027 because the isotope rule
+# PI 40:6 is no longer drawn; CL 74:8, PE 40:3 and FA 20:3 were dropped because the isotope rule
 # above puts more than a quarter of their signal on a lighter lipid (117%, 53% and 28%).
 FIG4_LIPIDS <- data.frame(
   lipid = c("SM 40:1;O2", "PE 38:6", "PI 36:2", "PI 34:2", "CerP 40:1;O2"),

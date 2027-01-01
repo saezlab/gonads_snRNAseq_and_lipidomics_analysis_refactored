@@ -15,7 +15,7 @@
 # cohorts from preprocessing_04_human_snrnaseq.R.
 #
 # Panel letters follow the manuscript Figure 2 legend (A-K) and the Results
-# citation "Figure 2D, 2I-K". The human row was lettered I-L until 26 Nov 2026,
+# citation "Figure 2D, 2I-K". The human row was lettered I-L previously,
 # which put it one letter ahead of the manuscript.
 #
 # Supplementary panels are in figure_s*.R. Each section loads its own libraries
@@ -29,7 +29,7 @@
 # 02_fcg_pseudobulk_analysis.R (step 2, joyplot_PC1_by_allosome_type.pdf).
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces a dead absolute path outside the repository (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -38,7 +38,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(dplyr)
@@ -158,7 +158,7 @@ p <- ggplot(tt, aes(logFC, y)) +
   scale_x_continuous(breaks = c(-2, 0, 2), labels = c("−2", "0", "2")) +
   scale_y_continuous(breaks = seq(0, 25, 5), labels = c("0", "", "", "", "", "25")) +
   coord_cartesian(xlim = c(-xlimAbs, xlimAbs), ylim = c(0, 25), clip = "off") +
-  # 2026-12-24: the saved pseudobulk column is a difference of mean per-gene z-scores, not a log2
+  # The saved pseudobulk column is a difference of mean per-gene z-scores, not a log2
   # fold change, so the axis is in SD units (was "log2FC").
   labs(x = "Difference (SD)", y = "-log10(p-value)") +
   theme_classic(base_size = 9, base_family = "Arial") +
@@ -312,7 +312,7 @@ p <- ggplot(tt, aes(logFC, y)) +
   scale_x_continuous(breaks = c(-4, 0, 4), labels = c("−4", "0", "4")) +
   scale_y_continuous(breaks = seq(0, 25, 5), labels = c("0", "", "", "", "", "25")) +
   coord_cartesian(xlim = c(-xlimAbs, xlimAbs), ylim = c(0, 25), clip = "off") +
-  # 2026-12-24: the saved pseudobulk column is a difference of mean per-gene z-scores, not a log2
+  # The saved pseudobulk column is a difference of mean per-gene z-scores, not a log2
   # fold change, so the axis is in SD units (was "log2FC").
   labs(x = "Difference (SD)", y = "-log10(p-value)") +
   theme_classic(base_size = 9, base_family = "Arial") +
@@ -484,8 +484,8 @@ ggsave(fcgl_path("fcgl_paper/figure_panels/Fig2F_Xenium_hepatocyte_sex_DE.pdf"),
 #
 # THE LETTERS ABOVE ARE THE ONES THIS FILE WAS WRITTEN WITH, not the manuscript's.
 # This block has been reference-only since the saved route took these panels over; the
-# canonical producer is scripts/reports/cohort_panels_human.R under Workflow 19. On
-# 28 December 2026 the direction-agreement panel left Figure 2 for Figure S6F and the
+# canonical producer is scripts/reports/cohort_panels_human.R under Workflow 19.
+# The direction-agreement panel left Figure 2 for Figure S6F and the
 # scatter that was 2K became 2J, so Figure 2 ends at J. Nothing here was renamed,
 # because nothing here reaches the paper.
 #

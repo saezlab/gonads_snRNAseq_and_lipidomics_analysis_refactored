@@ -84,9 +84,9 @@ HZ_VEHICLE_CONTRASTS <- HZ_CONTRASTS[c("zon_sham_sex", "zon_m_gdx", "zon_f_gdx")
 HZ_VEHICLE_ROWS <- c("zon_m_gdx", "zon_f_gdx")
 
 # Values held so that a change in the fit is noticed. This workflow is new, so
-# these are its own first run (17 December 2026), not values the documents cite.
+# these are its own first run, not values the documents cite.
 # Update them together with the plan if the fit changes.
-# rho_m_gdx moved from -0.841 to -0.871 on 24 December 2026, when the two
+# rho_m_gdx moved from -0.841 to -0.871, when the two
 # sham-versus-gonadectomy rows moved to the rule-B vehicle fit; the hormone rows
 # are untouched.
 HZ_REGRESSION <- list(

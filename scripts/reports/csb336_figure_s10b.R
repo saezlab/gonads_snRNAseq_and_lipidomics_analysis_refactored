@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # Figure S10D: the lipid outcome of the five TF/enzyme knockdowns (CSB336, Exp4).
 #
-# BOTH ION MODES, MERGED AND DEDUPLICATED (21 Dec 2026, evening). The negative half
+# BOTH ION MODES, MERGED AND DEDUPLICATED. The negative half
 # brings the acidic phospholipids - PA, PI, PS, PG - and cardiolipin into the figure.
 #
 # The modes are merged, not shown side by side: Workflow 49 keeps one row per lipid, the ion

@@ -26,7 +26,7 @@
 #              t; the readout Figures S8C and S8D and Table S15 use).
 #              [Note added 24 Dec 2026, plan text left as written: that table now
 #              holds 744 lipids x 5 siRNAs. The count fell from 890 when Workflow 49
-#              took over the ion-mode merge (22 Dec 2026); the matrix read here is the
+#              took over the ion-mode merge; the matrix read here is the
 #              same file, so nothing in the plan or in its results changes.]
 #
 # 2. (a) Shared structure. Pearson r between every pair of arms across lipids,

@@ -37,7 +37,7 @@
 # CSV/RDS inputs. It is published here for transparency of method, not as a
 # turnkey entry point, and its code is unmodified from the version that produced
 # the manuscript results, apart from the path of the marker list (see below);
-# comments were updated on 2026-12-15.
+# comments were updated.
 #
 # Original filename: preprocessing_03_wdsd_snrnaseq.R
 ################################################################################
@@ -62,7 +62,7 @@
 #
 # Also reads the marker list data/RNA/zonation/current/Zonation_Genes.csv, the
 # copy tracked in this repository, so run this script from the repository root.
-# Until 2026-12-24 it read an off-repository copy of the same list under
+# Previously it read an off-repository copy of the same list under
 # DO_ROOT; the two files are byte-identical.
 #
 # Standalone: loads its own packages.

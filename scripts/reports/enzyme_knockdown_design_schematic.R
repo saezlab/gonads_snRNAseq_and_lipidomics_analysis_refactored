@@ -20,8 +20,8 @@
 #   758 lipids                      feature_ledger.csv, fate == "kept", which has to equal the number
 #                                   of distinct lipids per arm in Table S15
 #
-# GEOMETRY. The panel is the sibling of Figure 3H, the lipid treatment (James, 30 December 2026: "make D
-# format-wise more like 4H"). Both are fig3d_flow_panel() of
+# GEOMETRY. The panel is the sibling of Figure 3H, the lipid treatment, and has its format.
+# Both are fig3d_flow_panel() of
 # scripts/reports/hepatocyte_perturbation_design_schematic.R - one page, one type size, one set of
 # pictograms and arrows - and differ only in the treatment line and the icons beside the cells.
 

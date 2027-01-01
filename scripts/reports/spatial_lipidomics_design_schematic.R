@@ -3,82 +3,67 @@
 #   Rscript scripts/reports/spatial_lipidomics_design_schematic.R                 # to results/figure_panels/Figure4/
 #   Rscript scripts/reports/spatial_lipidomics_design_schematic.R --output=DIR    # to a scratch directory
 #
-# WHAT THIS PANEL BECAME, 28 DECEMBER 2026. James: "fig 5: can you pls fold key aspects of the fig6I
-# cartoon into 5E (which should become a dual maldi-msi + spatial sorting cartoon... perhaps you can
-# write SPATIAL LIPIDOMICS above it to capture both methods)", "and then drop 5I, of course". So the
-# panel is now TWO chains, one per assay, each read left to right, stacked:
+# WHAT THIS PANEL IS. One cartoon covers both spatial methods, MALDI-MSI and spatial sorting. The
+# panel is TWO chains, one per assay, each read left to right, stacked:
 #
 #   top row     MALDI-MS imaging: the Experiment 4 slide of six cores -> the MALDI source -> the FISH
-#               imager -> the two zone read-outs, PC lipids and PP lipids. This is the whole of what
-#               the panel used to be, re-laid landscape at the new page size.
+#               imager -> the two zone read-outs, PC lipids and PP lipids.
 #   bottom row  spatial sorting: primary hepatocytes -> a tube on a magnet, E-cadherin beads holding
 #               the periportal cells at its wall -> the two fractions -> Lipidomics and RNA-seq.
-#               This is Figure 5I's cartoon, which ceased to exist that day. Its drawing code and its
-#               constants are still in scripts/reports/spatial_sorting_design_schematic.R and are
+#               The drawing code and the
+#               constants are in scripts/reports/spatial_sorting_design_schematic.R and are
 #               sourced here, so the two can never draw different cells, beads, tubes or magnets.
 #
-# THE TWO ROWS WERE JOINED THE SAME EVENING, and that is what the panel now says. James: "put a
-# single arrow going from PC+PP to Lipidomics and RNAseq, then another single arrow going from them
-# to PC lipids and PP lipids above... move that top row to the right a little bit so the arrow going
-# up is straight vertical". So PC lipids and PP lipids are the read-outs of BOTH assays: the sorting
+# THE TWO ROWS ARE JOINED. PC lipids and PP lipids are the read-outs of BOTH assays: the sorting
 # chain ends on Lipidomics and RNA-seq, and a riser carries those straight up to the two lipid
 # read-outs that the MALDI chain already ends on. The two read-out columns share
 # one x, so the riser is vertical.
 #
-# THE FORK OUT OF THE FRACTIONS IS ONE ARROW NOW, and the note that defended two is withdrawn rather
-# than contradicted. It read "that fork is the result of the experiment and one arrow would read as
-# a split". It would not: both fractions go to both read-outs, which is what the sorted cohort did,
-# and two arrows each ending on one word say the opposite of that.
+# ONE ARROW LEAVES THE TWO FRACTIONS, not a fork:
+# both fractions go to both read-outs, which is what the sorted cohort did,
+# and two arrows each ending on one word would say the opposite of that.
 #
-# ONE CARTOON THROUGHOUT THE BOTTOM ROW. James: "use the same hepatocyte cartoon throughout the
-# bottom row instead of the grey and black hexagons... the green dots are the distinguishing feature
-# between PC and PP". Until then the row said pericentral and periportal by SHADE - grey25 against
-# grey62, the paper-wide "pericentral dark, periportal light" convention - and asserted that ordering
-# by measured luminance. Every cell of the row is now drawn in the colours of the cartoon the
+# ONE CARTOON THROUGHOUT THE BOTTOM ROW. The beads, not the shade of the cells, tell the pericentral
+# from the periportal fraction. Every cell of the row is drawn in the colours of the cartoon the
 # isolation stage places (SSD_CELL_FILL and SSD_CELL_NUCLEUS, measured from the PNG), and only the
 # beads say which cells the magnet held. That is truer to the experiment, because only the
 # periportal cells carry beads. IT ALSO MEANS THE LEGEND MUST SAY SO: every other panel of the paper
 # still uses dark against light for the two zones, so a reader who is not told will take the two
-# fraction cartoons for the two zones by shade and find them identical. The luminance assertion is
-# replaced below by one that the beads read on the cartoon and one that the cartoon is the PNG's.
+# fraction cartoons for the two zones by shade and find them identical. It is asserted
+# below that the beads read on the cartoon and that the cartoon is the PNG's.
 #
-# The heading over the panel is SPATIAL LIPIDOMICS, which replaces MALDI-MS IMAGING on the Figure 4
-# connector page: one cartoon covers both assays, so the heading must stop naming only one. It is not
+# The heading over the panel is SPATIAL LIPIDOMICS on the Figure 4
+# connector page: one cartoon covers both assays, so the heading must not name only one. It is not
 # drawn here - it is a connector, not a panel, and figure_connectors.R sets it with XENIUM.
 #
-# REDRAWN, NOT RESCALED. The page was 143 x 52 pt, a window on to FCGL_Fig4.ai's own coordinates. It
-# is 156 x 74 pt now, and every coordinate below is a fresh page point, x right and y down from the
-# top left corner, because a panel that changes shape is redrawn at the new size. The height comes
-# from squaring Figure 4G to 175 x 175 (answer 18, +29 pt). The width comes from the Xenium scatter moving
-# 20 pt right and the Xenium box loosening to a 6 pt pad (answer 17), together with this panel taking
-# the left column's own left edge, which Figures 4G and 4H already sit on and which it did not.
+# REDRAWN, NOT RESCALED. The page is 156 x 74 pt, and every coordinate below is a page point, x right
+# and y down from the top left corner, because a panel that changes shape is redrawn at the new size.
+# The panel takes the left column's own left edge, which Figures 4G and 4H sit on.
 # Hard-coded coordinates are correct here, not a smell.
 #
-# WHAT WAS CUT, AND WHY. 74 pt of height for two chains is about 35 pt a chain, so the sorting column
-# lost the stages that said something the merged panel says elsewhere or need not say at all:
-#   the wild-type liver wedge and the words "Wild-type liver" - James, answer 23: the row is removed,
-#       and the chain opens on the hepatocytes, labelled "1<degree> hepatocytes".
-#   the separate labelling stage - one cell, an antibody and a bead stood alone before the tube. The
+# WHAT IS LEFT OUT, AND WHY. 74 pt of height for two chains is about 35 pt a chain, so the sorting column
+# omits the stages that say something the merged panel says elsewhere or need not say at all:
+#   the wild-type liver wedge and the words "Wild-type liver":
+#       the chain opens on the hepatocytes, labelled "1<degree> hepatocytes".
+#   a separate labelling stage - one cell, an antibody and a bead alone before the tube. The
 #       antibody and its bead are now ON a cell inside the tube, where the magnet holds it, so the
 #       step is still drawn and still says that only the periportal cells carry beads; it is one
 #       stage rather than two.
-#   the fork out of the fractions - two arrows until the evening of 28 December 2026, one since;
-#       see "THE FORK OUT OF THE FRACTIONS IS ONE ARROW NOW" above.
+#   a fork out of the fractions; see "ONE ARROW LEAVES THE TWO FRACTIONS" above.
 # The isolation step and the sort antigen are named in the LEGEND.
 #
-# THE BEADS ARE FLUORO GREEN (James, answer 21: "a fluoro green for the E-cadherin beads, chosen to
-# read clearly on the zone greys"). SSD_BEAD_COLOUR carried the beads AND the magnet's body before;
-# they are separate constants now, the magnet keeping the near-black it had. The green is asserted
+# THE BEADS ARE FLUORO GREEN, chosen to read clearly on the zone greys. SSD_BEAD_COLOUR carries the beads
+# only; the magnet has its own near-black constant. The green is asserted
 # below to carry more than twice the relative luminance of either zone grey, which is what "reads on
 # them" has to mean in print.
 #
-# THE READ-OUTS ARE WORDS, NOT INSTRUMENT PICTURES. Answer 22 settles that an instrument picture is a
+# THE READ-OUTS ARE WORDS, NOT INSTRUMENT PICTURES. An instrument picture is a
 # vector cartoon in the schematic's own idiom; this page has 35 pt of height a row and no room for
 # two more machines beside the two the MALDI chain already needs, so Lipidomics and RNA-seq are set
 # as words, exactly as the sorting cartoon set "Lipidomics". The two pictures of the MALDI chain are
-# the artwork's own rasters, as they have been since 25 December 2026: they are drawings of
+# the artwork's own rasters: they are drawings of
 # particular machines that no script or data here can produce, they are tracked, and the panel is
-# incomplete without them - the Cyp2c38 hetKO design lost its spectrometers the night they were left to Illustrator.
+# incomplete without them.
 #
 # WHAT THE DATA DECIDE, on every run:
 #   the six cores      Experiment 4 of the MALDI-MSI upload, one tissue-microarray core per mouse,
@@ -104,13 +89,11 @@ source("scripts/reports/pnpla3_and_lipid_treatment_design_schematics.R")
 # file guards its run behind sys.nframe() and does not setwd(), so it can be sourced here.
 source("scripts/reports/spatial_sorting_design_schematic.R")
 
-# 29 DECEMBER 2026. James: "shorten the arrow from Lipidomics to PP lipids; drop all bottom-left text;
-# replace 'lipids' with MALDI-MSI and add FISH below RNA, so the top row is as technical as the bottom".
-# The two words under the sorting row are therefore in the LEGEND only, and the sorting row stands 14 pt
-# closer to the MALDI row, which is what shortens the riser. The page is 74 pt tall instead of 94 and
-# nothing on it is scaled.
+# The top row is as technical as the bottom one: it names MALDI-MSI, and RNA-FISH.
+# The two words that would stand under the sorting row are in the LEGEND only, so the sorting row stands
+# close to the MALDI row, which keeps the riser short.
 FIG5F_PAGE <- c(width = 156, height = 74)
-# How far the sorting row stands below its position on the first 74 pt page of 28 December 2026.
+# How far the sorting row is shifted down from the y positions written below.
 FIG5F_SORTING_DY <- 8
 FIG5F_TEXT_PT <- 7              # every label in the panel; the paper's floor
 FIG5F_RULE_PT <- .4             # slide rule and outline, and the MALDI chain's arrows
@@ -134,10 +117,10 @@ FIG5F_CORE_R <- 1.9
 # machines take 8.74 and 12.64, and the 58.62 left are three equal steps of 19.54, each an 11.54 pt
 # arrow with 4 pt either side of it.
 FIG5F_ARROWS <- data.frame(x = c(45, 73.28, 105.46), xend = c(56.54, 84.82, 117), y = 9, yend = 9)
-# Two rows of two, so "-MSI" stands level with "FISH" (James, 29 December 2026).
+# Two rows of two, so "-MSI" stands level with "FISH".
 FIG5F_STEPS <- data.frame(label = c("MALDI", "RNA", "-MSI", "FISH"), x = c(64.91, 95.14, 64.91, 95.14),
   baseline = c(24, 24, 32, 32), stringsAsFactors = FALSE)
-# PC lipids and PP lipids are the read-outs of BOTH chains since 28 December 2026: the sorting row
+# PC lipids and PP lipids are the read-outs of BOTH chains: the sorting row
 # below ends on Lipidomics and RNA-seq, and a riser carries those up to these two words, which is
 # what makes the panel one experiment in two parts rather than two stacked cartoons. The x is the
 # sorting row's own read-out x, so that the riser is vertical.
@@ -172,17 +155,14 @@ FIG5F_SORTING <- list(
   # below, the periportal one still carrying its beads.
   fractions = c(x = 99.5, pc_y = 43.5 + FIG5F_SORTING_DY, pp_y = 58.5 + FIG5F_SORTING_DY,
     radius = 5.5),
-  # ONE ARROW, from the two fractions to the two read-outs (James, 28 December 2026: "put a single
-  # arrow going from PC+PP to Lipidomics and RNAseq"). It was two, one leaving each fraction, and
-  # the note that defended the fork - "that fork is the result of the experiment and one arrow would
-  # read as a split" - is withdrawn with it: BOTH fractions go to BOTH read-outs, which is what the
-  # sorted cohort actually did, and two arrows that each end on one word say the opposite. It leaves
+  # ONE ARROW, from the two fractions to the two read-outs: BOTH fractions go to BOTH read-outs, which is what the
+  # sorted cohort actually did, and two arrows that each end on one word would say the opposite. It leaves
   # on the line midway between the fractions and ends midway between the two words.
   arrow3 = c(x = 107, y = 51 + FIG5F_SORTING_DY, xend = 118, yend = 51 + FIG5F_SORTING_DY),
   readout = c(x = 121, baseline1 = 49.5 + FIG5F_SORTING_DY, baseline2 = 58.5 + FIG5F_SORTING_DY))
 FIG5F_READOUTS <- c("Lipidomics", "RNA-seq")
-# THE RISER, the second of the two single arrows James asked for: "then another single arrow going
-# from them to PC lipids and PP lipids above". It runs straight up the page from above Lipidomics to
+# THE RISER, a second single arrow, from the two read-outs of the sorting row to PC lipids and
+# PP lipids above. It runs straight up the page from above Lipidomics to
 # below PP lipids. Its x is inside both
 # read-out blocks, and the two ends are asserted below to clear the type at either end.
 FIG5F_RISER <- c(x = 126.5, y = 49.5 + FIG5F_SORTING_DY - FIG5F_CAP * FIG5F_TEXT_PT - 2.5,
@@ -284,9 +264,8 @@ fig5f_panel <- function(sections, cohort) {
   magnet <- ssd_magnet(tube)
   ab <- ssd_antibody(FIG5F_ANTIBODY)
   fr <- at$fractions
-  # ONE CARTOON THROUGHOUT THE BOTTOM ROW (James, 28 December 2026: "use the same hepatocyte cartoon
-  # throughout the bottom row instead of the grey and black hexagons... the green dots are the
-  # distinguishing feature between PC and PP"). Every cell of the sorting chain - the three in the
+  # ONE CARTOON THROUGHOUT THE BOTTOM ROW: the green beads are the
+  # distinguishing feature between PC and PP. Every cell of the sorting chain - the three in the
   # tube at the magnet's wall, the three in suspension, and the two fractions - is drawn in the
   # colours of the cartoon the isolation stage places as a picture, so the row reads as one cell
   # type throughout, and only the beads say which cells the magnet held. The two zone greys are
@@ -410,7 +389,7 @@ fig5f_panel <- function(sections, cohort) {
       min(isolation$x) >= 1 && max(isolation$x + isolation$width) <= width - 1,
     # The sorting chain runs left to right, each arrow leaving one stage and entering the next.
     "An arrow of Figure 4F's sorting chain does not run to the right" = all(flow$xend > flow$x),
-    # Three, not four: the fork out of the fractions is one arrow since 28 December 2026.
+    # Three, not four: the fork out of the fractions is one arrow.
     "Figure 4F's sorting chain no longer draws three arrows" = nrow(flow) == 3L,
     # The riser: straight up the page, leaving the sorting read-outs and ending under the lipid
     # read-outs, with type clear at both ends. "Straight vertical" is the whole reason the MALDI row
@@ -453,8 +432,7 @@ fig5f_panel <- function(sections, cohort) {
     "A fraction of Figure 4F runs off its page" =
       fr[["pc_y"]] - fr[["radius"]] - SSD_FRACTION_BEAD_PT >= 0 &&
       fr[["pp_y"]] + fr[["radius"]] + SSD_FRACTION_BEAD_PT <= height,
-    # THE BEADS ARE WHAT TELLS THE TWO FRACTIONS APART, now that both are drawn as one cartoon
-    # (James, 28 December 2026: "the green dots are the distinguishing feature between PC and PP").
+    # THE BEADS ARE WHAT TELLS THE TWO FRACTIONS APART, because both are drawn as one cartoon.
     # Three things have to hold for that to be true of the drawing and not only of the intention.
     "The Figure 4F beads are no longer the green James named" =
       identical(tolower(SSD_BEAD_COLOUR), "#37e616"),

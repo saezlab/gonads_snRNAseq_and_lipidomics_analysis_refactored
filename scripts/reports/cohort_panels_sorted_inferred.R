@@ -46,7 +46,7 @@ sorted_clean_lipidome <- function(path) {
   samples <- names(all)[-(1:5)]
   all$canonical <- sorted_canonical_lipid(all$name)
   all$class <- sub("\\(.*$", "", all$canonical)
-  # 22 Dec 2026: one row per lipid from Workflow 49 (same name, or same formula and retention time)
+  # One row per lipid from Workflow 49 (same name, or same formula and retention time)
   # and the FCG name from Workflow 50 when it is the same peak. Before, only names were compared.
   root <- file.path("data/metabolomics", SORTED_LIPID_EXPERIMENT)
   ledger <- utils::read.csv(file.path(root, paste0(SORTED_LIPID_EXPERIMENT, "_feature_ledger.csv")), check.names = FALSE,
@@ -168,8 +168,8 @@ sorted_inferred_zone_plot <- function(result) {
     startsWith(result$summary$level, "gene"), ]
   primary$group <- factor(ifelse(primary$level == "gene", "All", sub("^gene_", "", primary$level)),
     levels = c("All", "OPC", "OPP", "TPC", "TPP"))
-  # Two lines, not one: the five counts sit over five categories, and on the narrower S15E of
-  # 28 December 2026 a one-line "37/107" is wider than the category it names, so neighbouring
+  # Two lines, not one: the five counts sit over five categories, and on the narrower S15E
+  # a one-line "37/107" is wider than the category it names, so neighbouring
   # labels ran into each other ("37/1072/10"). Stacked, each label is at most three glyphs wide.
   primary$label <- sprintf("%d/\n%d", primary$n_agree, primary$n)
   colours <- c(All = "black", ZONATION_GONAD_COLORS[c("OPC", "OPP", "TPC", "TPP")])
@@ -188,9 +188,8 @@ sorted_inferred_zone_plot <- function(result) {
 # ---------------------------------------------------------------------------------
 # Figure S15G: the sorted-fraction lipid species whose zonation runs the OPPOSITE WAY in the two sexes.
 #
-# NEW ON 29 DECEMBER 2026, in the slot the three-assay correlation matrix held. James: "keep only what
-# supports the narrative" - the separability result is out of the manuscript and its Results citation is
-# gone, so cohort_panels_three_assay.R no longer draws a panel of Figure S15. Its script, its saved
+# This panel holds the slot of the three-assay correlation matrix. The separability result is not in the
+# manuscript, so cohort_panels_three_assay.R draws no panel of Figure S15. Its script, its saved
 # source tables and its correlations stay in the repository; only its place in this figure goes.
 #
 # The data are EXACTLY the table that feeds S15E: sorted_clean_lipidome()$zonation, which
@@ -232,7 +231,7 @@ sorted_inverted_species <- function(path) {
 sorted_inverted_species_panel <- function(path) {
   z <- sorted_inverted_species(path)
   counts <- table(z$group)
-  # Verified against FigureS15E_sorted_lipidome_zonation.csv on 29 December 2026. A data change that
+  # Verified against FigureS15E_sorted_lipidome_zonation.csv. A data change that
   # moves any of them fails here rather than silently restating the Results sentence.
   stopifnot("Figure S15G no longer has 774 sorted-fraction lipid species" = nrow(z) == 774L,
     "A Figure S15G species is no longer one row" = !anyDuplicated(z$lipid),

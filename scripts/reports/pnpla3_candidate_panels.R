@@ -1,7 +1,7 @@
 ### Pnpla3 the obvious candidate, the two chain-length enzymes, and Pnpla3 by zone ###
 ### (Figure S5G, cers6_elovl1_sex_bias, Figure S5I)                              ###
 #
-# Added 20 December 2026. Why this script exists: PNPLA3 is the top human
+# Why this script exists: PNPLA3 is the top human
 # steatosis risk gene and the human disease is sex-dimorphic, so a liver sex-
 # dimorphism paper that never mentions it leaves the reader's first question
 # unanswered.
@@ -235,7 +235,7 @@ tests <- data.frame(
               hrt_stat("m_testo_vs_veh", "P.Value"), hrt_stat("m_e2_vs_veh", "P.Value")),
   stringsAsFactors = FALSE)
 ## One formatter, the shared one: a two-decimal fallback printed "p = 0.00" for the
-## rule-B male gonadectomy p of 0.0026 (24 December 2026). msp_p_plotmath() writes two
+## rule-B male gonadectomy p of 0.0026. msp_p_plotmath() writes two
 ## significant figures above 0.001 and plain exponent notation below it, on one baseline.
 tests$label <- msp_p_plotmath(tests$p_value)
 

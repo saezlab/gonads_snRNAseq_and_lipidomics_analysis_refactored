@@ -14,7 +14,7 @@ EKD_EXCLUDED_CLASSES <- c("BA", "DGGA", "HBMP", "LPE-N", "NATau", "PEtOH", "PMeO
 EKD_EXCLUDED_ONTOLOGY <- c("ASM", "Cer_EOS", "Cer_EODS")
 EKD_SPHINGOLIPIDS <- c("Cer", "HexCer", "Hex2Cer", "Hex3Cer", "SM", "GM3", "SHexCer", "PE-Cer")
 # Fixed by the 11 December 2026 delivery; a different input fails loudly.
-# kept 744 -> 758 on 24 December 2026: the deduplication no longer merges BMP into the PG
+# kept 744 -> 758: the deduplication no longer merges BMP into the PG
 # of the same formula and no longer lets an isomeric pair set the cross-mode shift
 # (scripts/core/lipid_feature_dedup.py, ISOMERIC_CLASS_PAIRS and ANCHOR_TOL_MIN), so the
 # Workflow 49 table for CSB334 carries 812 rows instead of 798 and 758 survive the excluded
@@ -72,8 +72,8 @@ ekd_read_mode <- function(path, mode, samples, expected = EKD_EXPECTED) {
   list(ledger = ledger, values = values[, samples$sample_id, drop = FALSE])
 }
 
-#' One experiment's lipids, deduplicated and named as everywhere else in the paper
-#' (22 December 2026, task 28/30, option 1). Reads the Workflow 49 table
+#' One experiment's lipids, deduplicated and named as everywhere else in the paper.
+#' Reads the Workflow 49 table
 #' data/metabolomics/<experiment>_merged.csv - both ion modes, one row per
 #' compound (same annotation, or same formula co-eluting, incl. the "LPC 18:0" /
 #' "LPC 18:0/0:0" lyso pairs), values from the most intense QC ion; internal standards,
@@ -164,14 +164,14 @@ ekd_fit <- function(y, samples) {
 #' rank-sum test of the knockdown t of a species set against a reference set.
 #' Each test is also applied to every other siRNA (prespecified = FALSE), so that
 #' a gene-specific effect can be told apart from a shared transfection response.
-#' Since 20 December 2026 that arm is also tested against its own product range
+#' That arm is also tested against its own product range
 #' (C24+ N-acyl sphingolipids), which makes the pair of chain tests two-sided: the
 #' female-biased enzyme Cers6 and the male-biased elongase Elovl1 each deplete their
 #' own end of the Figure 1K N-acyl axis, and neither depletes the other's.
 ekd_tests <- function(effects, chains) {
   # Each spec is: named arm, test name, set, reference, and whether the test of the
   # NAMED arm is one of the four the repository reports. The last field is not cosmetic.
-  # The Elovl1 test was added on 20 December 2026, after the fact: nobody had
+  # The Elovl1 test was added after the fact: nobody had
   # tested that arm against the chains Elovl1 makes
   # (it had only been run against Cers6's C16:0 set, where it is null). Its direction follows
   # from the enzyme's known product range, and the C16:0 test of the same arm is the matching

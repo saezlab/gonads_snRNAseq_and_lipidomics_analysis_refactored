@@ -5,7 +5,7 @@
 # numbers behind Figures S2E, S2B and S2C and nothing else; the drawing is in
 # scripts/reports/cohort_panels_subclass.R.
 #
-# VOCABULARY (27 December 2026, following the manuscript). A LIPID FEATURE is one measured thing in
+# VOCABULARY (following the manuscript). A LIPID FEATURE is one measured thing in
 # an export, so FCG has 1,069 of them. A LIPID SPECIES is a class with its total carbons and double
 # bonds, PC 34:1, which is the level mouse and human are matched at. A MOLECULAR SPECIES is chain
 # resolved, PC 16:0_18:1 or Cer 18:1;O2/24:0, and is used here only where chain resolution is the
@@ -346,14 +346,13 @@ lss_human_ether_tests <- function(matched, pairs) {
 }
 
 # ---------------------------------------------------------------------------------------------
-# The Figure 1E and 1H exceptions, tested in every cohort (Figure S2C, 28 December 2026).
+# The Figure 1E and 1H exceptions, tested in every cohort (Figure S2C).
 #
-# James rewrote the Results sentence himself: "...except for species with 48-54 carbons and up to
-# six double bonds, which were shifted toward females (Figure 1E), also in three other independent
-# C57BL6/J cohorts (Supp)." The sentence it replaced said the replication cohorts do NOT reproduce
-# the exception and cited Figure S2B. That was wrong, and wrong for a structural reason: S2B fits a
-# linear slope of log2 abundance on chain length and on double bonds, and a POCKET of species - a
-# bounded region of the carbon/double-bond plane - is invisible to a slope. It needs its own test.
+# The Results state that species with 48-54 carbons and up to six double bonds were shifted toward
+# females (Figure 1E), also in three other independent C57BL6/J cohorts. Figure S2B cannot show
+# this, for a structural reason: it fits a linear slope of log2 abundance on chain length and on
+# double bonds, and a POCKET of species - a bounded region of the carbon/double-bond plane - is
+# invisible to a slope. It needs its own test.
 #
 # The test is the one S2E's cohort column already uses, so the two read the same way: one number
 # per mouse, male minus female, with the 95% interval and the individual mice drawn. The number is

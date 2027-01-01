@@ -30,7 +30,7 @@ xo_curated_lipids <- function(path, mode, normalization) {
   list(roster = roster, features = features)
 }
 
-# The Workflow 49 compounds of the XO run (22 Dec 2026, task 30 option 1): one ion per compound,
+# The Workflow 49 compounds of the XO run: one ion per compound,
 # both modes merged, duplicates and co-eluting same-formula ions folded, named by the Workflow 50
 # crosswalk. Both normalisations take exactly these ions from their curated export.
 XO_EXPERIMENT <- "xx_vs_xo_20260619"

@@ -224,7 +224,7 @@ qa_cf453_standalone_actual <- function(analysis_file,
   lipid_path <- paths[grepl("lipid", names(paths))]
   stopifnot(length(zonation_path) == 1L, length(lipid_path) == 1L,
             requireNamespace("Matrix", quietly = TRUE))
-  # The transport is a CSV directory since November 2026; pb_read() checks its recorded hashes.
+  # The transport is a CSV directory; pb_read() checks its recorded hashes.
   transport <- new.env(parent = globalenv())
   sys.source("scripts/core/pseudobulk_csv.R", envir = transport)
   object <- transport$pb_read(zonation_path)

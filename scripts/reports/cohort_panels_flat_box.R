@@ -1,5 +1,5 @@
-# The two Cyp2c38 checks. The transcript in vitro (Figure S9D, Figure 3D until 1 January 2027) lies on its side (James,
-# 30 December 2026: "rotate them 90 degrees to the right"); the protein in vivo (Figure 3E) is upright. assay_flat_box() redraws a panel that
+# The two Cyp2c38 checks. The transcript in vitro (Figure S9D) lies on its side;
+# the protein in vivo (Figure 3E) is upright. assay_flat_box() redraws a panel that
 # assay_scaled_box() has built, from the same points, tests and undetected animals; nothing is
 # recomputed here, and the statistics drawn as stars are the ones the panel was built with.
 assay_flat_box <- function(panel, colours, axis_title, width, height,
@@ -10,7 +10,7 @@ assay_flat_box <- function(panel, colours, axis_title, width, height,
   below <- panel$data$below_limit_of_detection
   stopifnot("A flat box panel compares two groups" = nlevels(points$group) == 2L)
   lower <- levels(points$group)[2L]
-  # Stars beside the lower group, past its highest value (James, 30 December 2026); the exact p values are
+  # Stars beside the lower group, past its highest value; the exact p values are
   # in the legend. * p < 0.05, ** p < 0.01, *** p < 0.001.
   stopifnot("A flat box comparison is not significant" = all(tests$p_value < .05))
   tests$text <- ifelse(tests$p_value < .001, "***", ifelse(tests$p_value < .01, "**", "*"))
@@ -67,9 +67,9 @@ assay_knockdown_flat <- function(panel) {
     rows = c(Ctrl = "siCtrl", KD = "siCyp2c38"), left_mm = .984)
 }
 
-# Figure 3E: CYP2C38 protein in the livers of the heterozygous knockout, females left and males right, upright since
-# 1 January 2027. The points, the tests and the animals below detection are those of assay_ko_proteomics_panel();
-# exact p values stand over a bracket (James: "add pvalues above each comparison, not stars").
+# Figure 3E: CYP2C38 protein in the livers of the heterozygous knockout, females left and males right, upright.
+# The points, the tests and the animals below detection are those of assay_ko_proteomics_panel();
+# exact p values, not stars, stand over a bracket above each comparison.
 assay_protein_upright <- function(panel) {
   points <- panel$data$points
   tests <- panel$data$tests

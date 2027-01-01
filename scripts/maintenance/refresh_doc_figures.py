@@ -6,7 +6,7 @@ All 26 PNGs sit together in ``.../resubmission/Figures/script_png``:
 ``results/figure_panels/full_main_figures/Figure<N>.pdf``, and
 ``FigureS1.png`` ... ``FigureS20.png``, rendered by
 ``publish_supp_figure_pngs.py`` from ``full_supp_figures/FigureS<N>.pdf``.
-They were in two folders until 25 December 2026, when the supplementary PNGs
+They were in two folders until the supplementary PNGs
 were folded in with the main ones: both sets come out of the repository by
 script, so one folder says so. This tool pushes those PNGs into the manuscript
 Google Doc so that none of the 26 has to be pasted by hand.
@@ -20,11 +20,11 @@ both. A list or a range works anywhere one figure does: ``--figure S4-S9``,
 WHAT THIS SCRIPT CAN AND CANNOT DO
 ----------------------------------
 There are no Google credentials on this machine. The only route to the Doc is
-the Google Docs MCP connector, which only a Claude session can call. So this
+the Google Docs MCP connector, which a script cannot call. So this
 script does every part that can be done locally -- reading Dropbox through
 rclone, minting share links, deciding what is stale, computing the correct
 image geometry, building the exact API requests, and verifying the result --
-and the Claude session makes the two connector calls. Each step is a separate
+and the operator makes the two connector calls. Each step is a separate
 subcommand so that nothing is done on trust.
 
 TYPICAL SESSION (a new Figure 3 png has been dropped in that folder)
@@ -64,7 +64,7 @@ it is guarded by the revision id and must be verified afterwards.
 The rule is not relaxed for the supplementary figures -- it matters MORE there.
 They are taller and narrower than the main figures, and the repository rebuilds
 them whenever a panel changes, so their height moves without anybody deciding
-it should. Measured 25 December 2026: Figure S14 grew from 1700x1560 to
+it should. Figure S14 grew from 1700x1560 to
 1700x2121 px when its panels changed, which is 26.45% off the frame in the Doc.
 A plain swap would have thrown away a quarter of that figure.
 
@@ -102,7 +102,7 @@ FIGURES = (1, 2, 3, 4, 5, 6)
 
 # The supplementary PNGs sit in script_png with the six main ones, rendered
 # from the repository by publish_supp_figure_pngs.py. They had their own
-# supp_png/ folder until 25 December 2026, when they were folded into
+# supp_png/ folder until they were folded into
 # script_png; the 20 names cannot collide with the six FCGL_Fig<N>.png. The
 # panels/ subfolder was deleted earlier that day, when whole main figures began
 # to be assembled from the repository and the per-panel copies the .ai files
@@ -113,7 +113,7 @@ SUPP_DROPBOX_DIR = f"{DROPBOX_DIR}/script_png"
 # choice is the whole question of which authority the Doc follows. "" is the
 # top level, where a PNG exported from the .ai by hand was dropped, and it
 # stays the default so every command already in use means what it did. The two
-# subfolders were made on 25 December 2026, when the script-assembled figures
+# subfolders were made when the script-assembled figures
 # went into the Doc in place of the hand exports and both were kept side by
 # side: script_png holds the renders of
 # results/figure_panels/full_main_figures/Figure<N>.pdf, illustrator_png a copy
@@ -478,7 +478,7 @@ def write_record(record: dict, supp: bool = False) -> None:
         # Two spaces and a closing newline, which is how the file is committed.
         # It used to be written at indent=1 and with no final newline, so every
         # push rewrote all hundred lines and the real change - one hash, one
-        # object id - was buried in a hundred-line diff (25 December 2026).
+        # object id - was buried in a hundred-line diff.
         path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
         return
     # Twenty-six figures in the main record's one-key-per-line form would be
@@ -535,7 +535,7 @@ def assess(fig: str, image: dict | None, png: Path, record: dict) -> dict:
     pushed_oid = kept.get("objectId")
     # An image carries the file it was inserted from. If that names a different
     # figure's PNG, the Doc is showing the wrong picture however well the frame
-    # fits -- found on 25 Dec 2026, where the image under "Figure S19" had been
+    # fits -- found where the image under "Figure S19" had been
     # inserted from FigureS20.png.
     stamped = STAMPED.search(image.get("sourceUri") or "")
     wrong_source = stamped and stamped.group(1) != png_name(fig)

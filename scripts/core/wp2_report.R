@@ -108,7 +108,7 @@ wp2_write_package_report <- function(output_root = analysis_path("historical_wf1
   input_files_note <- paste0("WP2 local inputs: ",
     input_link("whole-hepatocyte Seurat pseudobulks", "data/RNA/wdsd/wdsd_hep_pseudobulks.rds"), "; ",
     input_link("frozen two-marker paired zonation Seurat pseudobulks", analysis_path("historical_wdsd_zonation_transport")), "; ",
-    # Corrected 22 December 2026: this note still named the CF453 facility merge after
+    # This note still named the CF453 facility merge after
     # wdsd_intake.R had moved to the Workflow 49 table. The FCG facility merge is named
     # because the lipid annotation audit genuinely reads it, as the comparison it audits.
     input_link("CF453 SD/WD deduplicated lipids (Workflow 49)",

@@ -51,10 +51,9 @@ fcg_zone_counts <- function(d, call) {
     .groups = "drop")
 }
 
-# EFFECT SIZE AND INTERVAL, 28 December 2026. James, of Figure 5A-B: "it feels like alot of negative
-# data and subtle phenotypes. is there a better way to show the good stuff?", answered 19: keep both
-# panels and all their groups, but "replace the p-value brackets with effect size and interval", and
-# print only the significant p. So the test returns the shift as well as the p: the Hodges-Lehmann
+# EFFECT SIZE AND INTERVAL. Many of the comparisons of Figure 5A-B are null or subtle, so an effect
+# size and its interval say more than a p value alone. The test therefore returns the shift as well
+# as the p: the Hodges-Lehmann
 # estimate of the male-minus-female difference and its 95 % interval, which are the estimate and the
 # interval that BELONG to the Wilcoxon p already printed - a Welch mean difference beside a rank p
 # would be two different analyses on one bracket. They are in percentage points, because every
@@ -81,8 +80,8 @@ fcg_fraction_test <- function(x, gonad) {
 # male PC, male PP from the top), proportions on a top axis, and each zone's female-versus-male Wilcoxon p rotated
 # beside a bracket on the right (inner bracket PC, outer bracket PP).
 #
-# Each bracket prints its Wilcoxon p and nothing else (James, 29 December 2026: "go back to showing just the
-# pvalues as before... use 10^X notation"). The Hodges-Lehmann shifts, their intervals and the test on assigned
+# Each bracket prints its Wilcoxon p and nothing else, in 10^X notation.
+# The Hodges-Lehmann shifts, their intervals and the test on assigned
 # nuclei are in the source tables and the legend.
 fcg_composition_panel <- function(d) {
   counts <- fcg_zone_counts(d, d$zonation_type_score)
@@ -101,7 +100,7 @@ fcg_composition_panel <- function(d) {
   colours <- get_color_palette("zonation_gonad", alternative = TRUE)[rows]
   points$row <- factor(points$gonad_zone, levels = rows)
   stopifnot(!anyNA(points$row), identical(as.character(tests$zone), fcg_zone_labels))
-  # THE OTHER TWO FRACTIONS, measured 28 December 2026 and NOT drawn. PC, PP and unassigned share a
+  # THE OTHER TWO FRACTIONS, measured and NOT drawn. PC, PP and unassigned share a
   # denominator and sum to one, so a strong pericentral shift with a flat periportal one means the
   # unassigned nuclei are absorbing it - and they are: unassigned is 6.6 pp HIGHER in males at
   # p = 7.95e-07, as strong as the pericentral result. The panel's four boxes are the four zone-by-sex
@@ -268,7 +267,7 @@ fcg_variants_panel <- function(per_mouse) {
       vjust = 1.12, family = manuscript_panel_font, size = 6.2 / ggplot2::.pt, lineheight = .88) +
     ggplot2::scale_fill_manual(values = get_color_palette("gonadal"), labels = fcg_gonad_labels, name = NULL) +
     # Axis wrap only, so the exported variant names stay as they are. "Top UMI quartile" is 51.7 pt
-    # wide in a 48.5 pt slot, so the last two x labels overlapped by 3.2 pt (24 December 2026);
+    # wide in a 48.5 pt slot, so the last two x labels overlapped by 3.2 pt;
     # breaking after "UMI" keeps the 6 pt tick size and the page size.
     ggplot2::scale_x_discrete(labels = function(x) sub("Top UMI quartile", "Top UMI\nquartile", x, fixed = TRUE)) +
     ggplot2::scale_y_continuous(sec.axis = ggplot2::sec_axis(~1 - ., name = "Periportal proportion"),

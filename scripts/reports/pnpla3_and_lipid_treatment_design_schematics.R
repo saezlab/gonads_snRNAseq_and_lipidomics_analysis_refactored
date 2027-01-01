@@ -54,11 +54,11 @@ stopifnot(identical(unname(GONADAL_COLORS[["Ovaries"]]), FEMALE),
 
 S10_PAGE <- c(0, 0, 226, 155)   # left, top, width, height in points; y runs down the page
 S10_BOX_PT <- .3                # box, circle and bracket weight, measured in FCGL_Fig3.ai
-S10_ARROW_PT <- .4              # the paper's one connector weight (28 Dec 2026; the boxes stay at .3)
+S10_ARROW_PT <- .4              # the paper's one connector weight (the boxes stay at .3)
 S10_HEAD_PT <- 3.2              # arrowhead side = msp_page_arrow()'s head (was 2.9 in the artwork)
 
 # msp_width_pt(), which measures a label against the real Arial metrics, moved to manuscript_panel_io.R
-# on 24 December 2026 when Figure 1I's schematic came to need the same check. It is unchanged.
+# when Figure 1I's schematic came to need the same check. It is unchanged.
 
 ## ---- the rosters, and what must still be true of them ----------------------
 

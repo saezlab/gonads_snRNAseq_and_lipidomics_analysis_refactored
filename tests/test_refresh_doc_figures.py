@@ -100,7 +100,7 @@ class FigureNames(unittest.TestCase):
         self.assertEqual(refresh.png_name("3"), "FCGL_Fig3.png")
         self.assertEqual(refresh.png_name("S14"), "FigureS14.png")
         # A main figure comes from the repository's own assembly by default. The top of the
-        # Figures folder was emptied on 25 December 2026, so DROPBOX_DIR itself is never a source.
+        # Figures folder was emptied, so DROPBOX_DIR itself is never a source.
         self.assertEqual(refresh.dropbox_dir("3"), f"{refresh.DROPBOX_DIR}/script_png")
         # And a supplementary figure comes out of the same folder: supp_png was folded into
         # script_png later that day, so all PNGs sit together under names of their own.
@@ -159,7 +159,7 @@ class TheAspectRatioRule(unittest.TestCase):
         self.assertTrue(result["geometry_ok"])
 
     def test_a_supplementary_figure_that_grew_is_refused(self):
-        # Measured 25 Dec 2026: S14 went from 1700x1560 to 1700x2121.
+        # S14 went from 1700x1560 to 1700x2121.
         png = self.png("FigureS14.png", 1700, 2121)
         result = refresh.assess("S14", self.located["S14"], png, {"figures": {}})
         self.assertFalse(result["geometry_ok"])
@@ -252,7 +252,7 @@ class TheSupplementaryExport(unittest.TestCase):
         self.assertEqual(612 * publish.RENDER_DPI / 72, 1700)
 
     def test_it_can_only_write_to_script_png(self):
-        # supp_png until 25 December 2026, when it was folded into script_png. The guard in
+        # supp_png until it was folded into script_png. The guard in
         # cmd_publish matches this, so a mistyped constant stops the tool rather than scattering
         # PNGs through the Figures folder - or into graveyard/, where the archived artwork is.
         self.assertTrue(publish.SUPP_DROPBOX_DIR.endswith("/script_png"))

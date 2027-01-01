@@ -236,6 +236,6 @@ python -s scripts/workflows/44_xenium_cell_vs_nucleus.py --bundle=XENIUM_DIR \
   `docs/manuscript_index.json` and `docs/workflow_dependencies.json` ("one liver per core",
   "five female and five male wild-type livers"). If any cores came from the same animal
   every interval here is optimistic.
-- No figure panel is drawn, by decision on 25 December 2026: a panel showing the Xenium sex
+- No figure panel is drawn: a panel showing the Xenium sex
   difference would invite the question of why it is flat, which is a worse conversation than
   the one the workflow closes.

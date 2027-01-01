@@ -3,7 +3,7 @@ if(dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library")
 source("scripts/config/analysis_release.R")
 test_analysis_provenance_identity <- function(){
   # Any pseudobulk_csv transport serves as the fixture; this one replaced
-  # wd_zonation_transport when CF459 was dropped (22 Dec 2026).
+  # wd_zonation_transport when CF459 was dropped.
   manifest<-analysis_path("current_wdsd_zonation_transport",mustWork=TRUE)
   m<-jsonlite::read_json(manifest,simplifyVector=FALSE)
   directory<-tempfile("changed_pseudobulk_identity_");dir.create(directory)

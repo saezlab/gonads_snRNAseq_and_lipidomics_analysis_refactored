@@ -17,7 +17,7 @@
 ### Fig. 4 - PC PP hepatocyte nuclei proportions ###
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces a dead absolute path outside the repository (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -26,7 +26,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(Seurat)
@@ -257,7 +257,7 @@ fcgl_save(p4b, "Fig4B_fish_zonation_proportions.pdf", W4B, H4B, dir = panel_dir)
 # Significance: BH FDR <= 0.05 within each contrast. Dashed lines sit midway
 # between the largest non-significant and smallest significant |t|.
 # t beyond +/-20 is drawn at +/-20.
-# Content as in the 2026-11-20 PI-meeting redraw (plot_panels.py figure_4c):
+# Content as in the 2026-11-20 redraw (plot_panels.py figure_4c):
 # colour marks the 2,901 genes significant in BOTH contrasts (red/blue =
 # ovary/testis bias, dark/light = pericentral/periportal); all other genes are
 # grey. Layout and labelled genes (three per quadrant) as the current

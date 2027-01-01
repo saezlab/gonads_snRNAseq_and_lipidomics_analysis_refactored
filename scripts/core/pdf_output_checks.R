@@ -19,7 +19,7 @@
 #'     repository opened a committed PDF; a page-count assertion would have
 #'     caught it.
 #'   * `lipid_only_summary_heatmap.pdf` (Workflow 06) was written empty hours
-#'     later, on 23 December 2026, by the same mechanism.
+#'     later, by the same mechanism.
 #'
 #' Call this straight after `dev.off()`, so a figure that failed to draw stops
 #' the run where it was written instead of being promoted into `results/current/`.

@@ -65,7 +65,7 @@ CL_S10D <- file.path(CL_SEC2, "supplementary_tables/TableS10b_hormone_replacemen
 CL_S5 <- file.path(CL_SEC1, "supplementary_tables/TableS5.csv")
 CL_ROSTER <- "data/cohorts/gdx_hormone_replacement/lipidomics_samples_used.csv"
 CL_ENRICH <- file.path(CL_SEC1, "lipidomic/enrichment/lipid_class_enrichment_gonadal.csv")
-# Renamed FigS11AB -> FigS12AB by the supplementary renumbering on 2026-12-18;
+# Renamed FigS11AB -> FigS12AB by the supplementary renumbering;
 # the panel is S8A/B, as figure_s11.R always was. Accept either name.
 CL_PUBLISHED <- file.path(CL_SEC1, "figure_script_source_data",
                           c("FigS12AB_acyl_chain_sex_bias.csv", "FigS11AB_acyl_chain_sex_bias.csv"))
@@ -78,7 +78,7 @@ CL_EXPECTED <- list(
   # 6ccb797: names no longer borrowed, so 2 FCG and 11 csb177 lipids lose chain detail (800, 843, 150 chains; rho XO 0.040)
   fcg_species = 1069L, fcg_chain_resolved = 798L, fcg_single_chain = 152L,
   fcg_no_chain_info = 119L, fcg_published_chains = 146L,
-  # 24 Dec 2026: xo_species 798 -> 799 with the regenerated TableS5.csv, promoted in the
+  # xo_species 798 -> 799 with the regenerated TableS5.csv, promoted in the
   # same commit. The BMP/PG repair gives the XX/XO run 799 kept lipids instead of 798.
   csb177_species = 1129L, csb177_chain_resolved = 832L, xo_species = 799L,
   # 24 Dec 2026, rule B: the male-GDX and sham-sex rows of Table S10b are refitted
@@ -153,7 +153,7 @@ cl_gs <- table(cl_roster$group)
 cl_n <- function(a, b) sprintf("%d vs %d", cl_gs[[a]], cl_gs[[b]])
 # Sign conventions from contr_ha in figure_s8.R, all oriented so that positive
 # is the male / androgen direction where that is meaningful.
-# Rule B (24 December 2026): the three vehicle-only contrasts of Table S10b are
+# Rule B: the three vehicle-only contrasts of Table S10b are
 # fitted on all 22 vehicle mice, pump or no pump, so their arm sizes come from
 # the 44-mouse roster and not from the 38-mouse lipidomics sample sheet; the four
 # hormone contrasts keep rule A. See the `fit` column of Table S10b.

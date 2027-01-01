@@ -4,7 +4,7 @@
 #
 # Sections in this file:
 #   S3A
-#   S3B (added 2026-12-01; writes Table S3c)
+#   S3B (writes Table S3c)
 #
 # One script per published supplementary figure. Each section loads its own
 # libraries and data, so any section can be run on its own; there is no shared
@@ -12,7 +12,7 @@
 # supp_figures/FigureS3.pdf by the call at the end.
 #
 # NOTE: object names inside each section keep the suffix they had before the
-# scripts were split one-per-figure on 2026-11-28 (e.g. _s7e in what is now
+# scripts were split one-per-figure (e.g. _s7e in what is now
 # S15C). Only the published panel ids were rewritten; the suffixes are local
 # to their section and renaming them would have touched far more code.
 
@@ -29,7 +29,7 @@
 #     total cholesterol, HDL-C and triglycerides (S1 Data, sheets "Fig 1B",
 #     "Fig 1C" and "Fig 1D", the 746 AusDiab species, plus PC(28:0) from the S5
 #     Table's AusDiab columns: 747 in all). Positive = higher in men. Busselton
-#     was dropped entirely on 2026-12-27, filter included. The supplement gives no lipoprotein-unadjusted per-species sex
+#     was dropped entirely, filter included. The supplement gives no lipoprotein-unadjusted per-species sex
 #     estimates (the age + BMI model of the Methods is not tabulated).
 #  2. Menopause: post- relative to pre-menopausal women aged 40-60 y
 #     (n = 1,920; HRT users and women unsure of status excluded), adjusted for
@@ -56,7 +56,7 @@
 # after menopause), red = negative; grey in scatters = signs disagree.
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces a dead absolute path outside the repository (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -65,7 +65,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(dplyr)
@@ -77,7 +77,7 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(patchwork)
 library(tidyr)
 
-# 2026-12-23: the lipid-matrix read below was repointed from the superseded
+# The lipid-matrix read below was repointed from the superseded
 # data/metabolomics/Lipid_data_file_JPC_cleaned.csv (1,254 features) to the
 # canonical data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
 # (1,069 features) that the 22 December deduplication (Workflow 49) made
@@ -138,7 +138,7 @@ fcg_sp_mat_s1l <- rowsum(raw_s1l[ok_s1l, ], factor(fcg_names_s1l$sum_comp[ok_s1l
 fcg_sp_s1l <- fcg_limma_s1l(fcg_sp_mat_s1l) %>%
   mutate(n_fcg_features = as.integer(table(fcg_names_s1l$sum_comp[ok_s1l])[key]))
 
-## ---- Beyene et al. 2020 (AusDiab only since 2026-12-27) ----
+## ---- Beyene et al. 2020 (AusDiab only) ----
 # The human side used to be the 563 species of the S5 Table, i.e. the ones measured in BOTH published
 # cohorts, with Busselton and the meta-analysis carried along as sensitivity columns. AusDiab is now the
 # only cohort, so the species set is every one AusDiab measured: the 746 of the S1 Data sheets behind
@@ -348,7 +348,7 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS3A_human_plasma_lipi
 
 ### Fig. S3 - Gonadal lipid sex bias in sorted hepatocytes (S3B) ###
 #
-# Added 2026-12-01. Tests directly what the bulk lipid layer can only reflect
+# Tests directly what the bulk lipid layer can only reflect
 # indirectly: whether the FCG whole-liver gonadal sex bias (Figure 1) is
 # carried by hepatocytes themselves.
 # Sorted cohort: wild-type mice, 5 male + 5 female; hepatocytes were
@@ -377,7 +377,7 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS3A_human_plasma_lipi
 # FCG-significant, 156 significant in both, slope 1.01, per fraction 0.76 / 0.71;
 # the sorted-hepatocyte side (491, 243) is unchanged.
 #
-# NOT THE PUBLISHED PANEL (note added 25 December 2026). The manuscript's Figure
+# NOT THE PUBLISHED PANEL. The manuscript's Figure
 # S3A is drawn by assay_sorted_lipid_panel() in
 # scripts/reports/cohort_panels_assay_reference.R, registered as "S3A" in
 # cohort_panels_assays.R - the canonical renderer, as scripts/figures/README.md
@@ -444,7 +444,7 @@ f_s3b$lipid_fcg <- if ("ID" %in% names(f_s3b)) f_s3b$ID else rownames(f_s3b)
 stopifnot(nrow(f_s3b) == 1069)
 mi_s3b <- match(res_s3b$lipid_fcg, f_s3b$lipid_fcg)
 res_s3b$fcg_logFC <- f_s3b$logFC[mi_s3b]; res_s3b$fcg_t <- f_s3b$t[mi_s3b]; res_s3b$fcg_adj.P.Val <- f_s3b$adj.P.Val[mi_s3b]
-# This section no longer writes Table S3c (25 December 2026). It used to write the tracked
+# This section no longer writes Table S3c. It used to write the tracked
 # TableS3c_sorted_hepatocyte_lipid_sex_bias.csv, so the one supplementary table belonging to the
 # published Figure S3A came from the superseded name-rewrite matching above while the panel came
 # from the crosswalk - and the tracked copy was still the pre-deduplication 491-row / 388-matched

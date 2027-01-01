@@ -149,15 +149,14 @@ SORTED_CHAIN_CERS6_CARBONS <- 16L
 # Asserted below against the lengths actually drawn, so a new short-chain length entering the data
 # fails here rather than being tinted as though Cers6 made it.
 SORTED_CHAIN_CERS6_BAND <- c(15, 17)
-# THE SECOND TINT, 28 December 2026. James: "can we explain any other segments of the x axis with
-# different genes? if so, we could tint like Cers6. possibly with red or blue depending on the sex bias
-# of the gene. how about N18? N22? N26?" The answer is one more tint and only one, and the reason is in
+# THE SECOND TINT. Could other segments of the x axis be attributed to a gene, as C16 is to Cers6?
+# One more, and only one; the reason is in
 # the repository's own tables rather than in the literature:
 #   N18  no. Cers1 is not expressed in hepatocytes and Cers4 is as flat as a gene can be (t = -0.02).
 #   N22  no. Cers2 is the C22-C24 synthase and is NOT sex-biased (FDR 0.155). Elovl3 is strongly
 #        male-biased and its reported range covers C20-C24, but Elovl3 was never knocked down here, so
-#        tinting on it would assert a link this work does not have. James, 28 December 2026: leave
-#        Elovl3 out entirely - no tint and no name.
+#        tinting on it would assert a link this work does not have. Elovl3 therefore has no tint
+#        and no name.
 #   C24+ yes. Elovl1 is male-biased in hepatocytes (t = 5.31, FDR 5.4e-05) AND is one of the four
 #        knockdown arms, and Figure S8D already reports its own set as "C24+ N-acyl vs Other N-acyl,
 #        p = 2e-11"; FKA_OWN_SET in scripts/figures/figure_3.R reads Elovl1 = "C24+ N-acyl
@@ -178,11 +177,9 @@ SORTED_CHAIN_ELOVL1_CARBONS <- c(24L, 25L, 26L)
 SORTED_CHAIN_ELOVL1_BAND <- c(23.5, 27)
 # Figure 1J's tint, by Figure 1J's own recipe: the sixteenth step of a white-to-colour ramp, laid as a
 # solid behind the data rather than as an alpha, so nothing on the page is transparent. 1J tints with
-# the colour of the points in the row; until 28 December 2026 this panel carried one neutral grey tint,
-# because with four coloured curves a tint could not be read as belonging to any of them. With two
-# tints the neutral reading is no longer available - two grey bands would say the same thing twice -
-# so each takes the gonadal colour of its own enzyme's sex bias, which is the distinction James asked
-# the second tint to carry. The ramp is taken only to the sixteenth step, so both are far paler than
+# the colour of the points in the row. A single neutral grey would not do for two bands, because
+# it would say the same thing twice, so the tints are told apart by the
+# enzyme. The ramp is taken only to the sixteenth step, so both are far paler than
 # any curve, line or mark laid over them; that ordering is asserted below rather than eyeballed.
 sorted_chain_tint <- function(colour) grDevices::colorRampPalette(c("white", colour))(100L)[16L]
 # The two attributed ranges of the page, in one table so that nothing about a tint is written twice.
@@ -196,38 +193,30 @@ SORTED_CHAIN_ENZYMES <- data.frame(
   to = c(SORTED_CHAIN_CERS6_BAND[2L], SORTED_CHAIN_ELOVL1_BAND[2L]), stringsAsFactors = FALSE)
 SORTED_CHAIN_ENZYMES$carbons <- list(SORTED_CHAIN_CERS6_CARBONS, SORTED_CHAIN_ELOVL1_CARBONS)
 SORTED_CHAIN_ENZYMES$colour <- unname(GONADAL_COLORS[SORTED_CHAIN_ENZYMES$sex])
-# The tint of Elovl1 is a neutral gray (James, 31 December 2026): in the blue of the enzyme's male bias it was easily
+# The tint of Elovl1 is a neutral gray: in the blue of the enzyme's male bias it is easily
 # misread, because the C24-C26 lipids drawn on it are female-biased. It says only which lengths Elovl1 makes. This
-# replaces what the notes above say about its color; its name keeps the color of the enzyme's bias.
+# takes precedence over what the notes above say about its color; its name keeps the color of the enzyme's bias.
 SORTED_CHAIN_ENZYMES$tint <- vapply(c(SORTED_CHAIN_ENZYMES$colour[1L], "grey40"), sorted_chain_tint, "", USE.NAMES = FALSE)
-# The heading James asked for over this panel on 28 December 2026 - "write 'Spatially sorted
-# hepatocytes' above J" - and the strip of the page it is drawn in. It is paid for in HEIGHT, not
-# width (James: "make the pannel a bit shorter to accomodate it"), exactly as Figure 4E carries
+# The heading over this panel and the strip of the page it is drawn in. It is paid for in HEIGHT, not
+# width, exactly as Figure 4E carries
 # XENIUM: the PAGE keeps the row's height, because the row shares one bottom edge, and the PLOT inside it
 # gets shorter by SORTED_CHAIN_HEADING_STRIP_PT.
-# 10 pt Arial Bold since 28 December 2026: James asked for this heading to be "2pt bigger than the y axis
-# title", and msp_theme()'s axis titles are 8 pt. It was 12 pt, the size Figure 4's XENIUM and SPATIAL
-# LIPIDOMICS headings are set at, and the rule that assay headings are ONE size across the paper was
-# dropped to answer him rather than carried to Figure 5: ANSWERED 28 December 2026, "5I alone at 10 pt",
-# so Figure 4's two headings stay at 12. 8 pt since 30 December 2026 (James: "make I bold heading at top
-# smaller"), the size of the axis titles and of Figure 3's headings; the plot below keeps its place. At 10 pt the string is narrower than the 162.72 pt it measured
-# at 12, so it still fits this page on one line; the width is measured on the device below rather than
+# Its size is that of every heading in the figures. The width is measured on the device below rather than
 # trusted, so a longer heading fails the build instead of running off the page.
 SORTED_CHAIN_HEADING <- "Spatially sorted hepatocytes"
-SORTED_CHAIN_HEADING_PT <- 9  # the size of every heading in the figures (James, 31 December 2026)
+SORTED_CHAIN_HEADING_PT <- 9  # the size of every heading in the figures
 SORTED_CHAIN_HEADING_BASELINE_PT <- 10.51
 SORTED_CHAIN_HEADING_STRIP_PT <- 15
 # The height both enzyme names stand at, on their tints and clear of every star, in units of the y axis.
 SORTED_CHAIN_NAME_Y <- 2.1
 # The key of the two curves: PC and PP, each in its own curve's grey, at the top of the plot between the two tints,
-# both centered on x = 20.5 (James). PC stands on the line of the enzyme names.
+# both centered on x = 20.5. PC stands on the line of the enzyme names.
 SORTED_CHAIN_KEY <- data.frame(zone = c("PC", "PP"), label = c("PC", "PP"),
   C = 20.5, y = c(SORTED_CHAIN_NAME_Y, SORTED_CHAIN_NAME_Y - .5), stringsAsFactors = FALSE)
-# One size for every mark, since 27 December 2026. Between the 1.1 pt of the de-emphasised marks and
-# the 2.5 pt of the emphasised ones, so neither the tinted nor the untinted region changed weight much.
+# One size for every mark, in the tinted and the untinted region alike.
 SORTED_CHAIN_POINT_PT <- 1.5
-# The significance stars, from 28 December 2026: bigger than the 9 pt of the band stars they replace
-# (James: "make the asterisks bigger"), and the fraction of that type size the glyph's ink actually
+# The significance stars: bigger than the 9 pt of a band star,
+# and the fraction of that type size the glyph's ink actually
 # stands, which is what the star is spaced above its mark by. An asterisk is drawn well inside its line
 # box, so the ink is measured as a fraction of the size rather than taken as the line height.
 SORTED_CHAIN_STAR_PT <- 11
@@ -238,8 +227,7 @@ SORTED_CHAIN_STAR_INK <- .33
 SORTED_CHAIN_UNSTARRED_CARBONS <- 20L
 # How much of a colour the connecting lines keep. Blended solid against white rather than drawn with
 # an alpha, so that nothing on the page is transparent and two curves crossing do not darken each other.
-# The blend was made heavier on 27 December 2026, when the panel drew four coloured curves; the two grey
-# zone curves of 28 December keep it, so the one weight of line serves both arrangements. It is asserted
+# One weight of line serves both curves. It is asserted
 # below that the blended pericentral tone is still darker than the full periportal one, so that
 # pericentral reads as the darker zone everywhere on the page. The ordering is measured as relative
 # luminance, which is also what separated the red pair when the curves were coloured.
@@ -252,23 +240,15 @@ sorted_chain_luminance <- function(colour) {
   as.vector(c(.2126, .7152, .0722) %*% grDevices::col2rgb(colour))
 }
 
-# The page, in points. Narrowed from 175 to 158 pt on 27 December 2026, when a cartoon of the sorting
-# approach was added to this row as its own panel, and again to 150 pt later the same day when James
-# asked for this panel to be a bit narrower and the row distributed evenly. WIDENED to 199 pt on
-# 28 December 2026, when that cartoon left Figure 5 for Figure 4F and the row came down from four
-# panels to three: the width it gives back goes into the row's spacing and into this page and S17G's.
-# The panel was Figure 5I from 28 to 31 December 2026, when the row went to Figure S17.
-# 193 x 199 pt since 29 December 2026, when Figure 5's three rows were set to one height.
-# It is REDRAWN at every one of those sizes, never scaled: the type, the ticks and the marks keep
+# The page, in points: 193 x 199 pt, the one height of the three rows Figure 5 had when this panel was in it.
+# It is REDRAWN at its size, never scaled: the type, the ticks and the marks keep
 # their own sizes and the twelve carbons of the x axis are simply laid across more or less paper.
 SORTED_CHAIN_PAGE_PT <- c(width = 193, height = 199)
 
-# ONE CURVE PER ZONE ON A DIFFERENCE AXIS, SINCE 28 DECEMBER 2026. James: "change the y axis to
-# male-female or whichever measure will better show off the significant m vs f differences, which are not
-# super obvious right now". Between 27 and 28 December the panel drew four absolute-abundance curves, one
-# per gonadal sex and zone, so that each group could be read on its own; the sex effect was then the gap
-# between the two curves of a zone, which the reader had to take by eye from two near-parallel lines. The
-# axis is the male-minus-female difference again, as it was before 27 December:
+# ONE CURVE PER ZONE ON A DIFFERENCE AXIS. Four absolute-abundance curves, one
+# per gonadal sex and zone, would show each group on its own, but the sex effect would then be the gap
+# between the two curves of a zone, which the reader has to take by eye from two near-parallel lines. On the
+# male-minus-female axis:
 #   every point IS the sex effect, so an asterisk above a point says that point differs from zero and
 #     needs no sentence of legend to explain what it is over;
 #   the two curves cross zero - C16 and C18 are female-high, C22 male-high - so the chain-length axis
@@ -279,39 +259,30 @@ SORTED_CHAIN_PAGE_PT <- c(width = 193, height = 199)
 #
 # THE COLOURS ARE THE TWO ZONES, NOT THE TWO SEXES, and that is forced rather than chosen: a difference
 # axis has differenced the sexes away, so there is no ovaries red or testes blue left to draw. They are
-# grey25 and grey62, the pair this panel used for its zones until 27 December, which cannot be mistaken
+# grey25 and grey62, the pair this paper uses for its zones, which cannot be mistaken
 # for the paper's red and blue. Figure S17G beside it still keys the four sex x zone colours for the panels
 # that draw groups; this one names its two curves on the page, SORTED_CHAIN_KEY.
 #
-# THE CHAIN LENGTHS ATTRIBUTED TO AN ENZYME ARE A TINTED REGION, NOT MARKED POINTS. Until 27 December
-# 2026 the four C16 marks were drawn larger and at full strength while every other mark was blended
-# towards white, which said "these four points are special" rather than "this stretch of the axis is the
-# one the enzyme acts on". James asked for Figure 1J's treatment instead, so the attribution is a pale
+# THE CHAIN LENGTHS ATTRIBUTED TO AN ENZYME ARE A TINTED REGION, NOT MARKED POINTS. Larger or stronger
+# marks would say "these points are special" rather than "this stretch of the axis is the
+# one the enzyme acts on". As in Figure 1J, the attribution is a pale
 # tint laid behind the whole half-interval and EVERY POINT IS THE SAME SIZE AND AT FULL STRENGTH. The
 # tinted and untinted stretches of the axis read as regions, and the reader is not invited to compare
 # one mark with another.
 #
-# TWO TINTS SINCE 28 DECEMBER 2026, and only two: Cers6 over C16 and Elovl1 over C24-C26, each in the
+# TWO TINTS, and only two: Cers6 over C16 and Elovl1 over C24-C26, each in the
 # gonadal colour of its own measured sex bias. SORTED_CHAIN_ENZYMES above holds both and says why N18
 # and N22 are not tinted and why Elovl3 is left out altogether.
 #
-# TWO THINGS, TWO MARKS, ON THE BAND: THE TINT AND THE NAME. James, on 27 December 2026: "put a
-# significance star where Cers6 currently is and move the Cers6 to the right of the grey tint". Until
-# then the name stood at the tint's left edge, inside it, so that "the name and the region it names
-# begin together" - and it was the only thing written over the band, which left the band carrying both
-# the attribution and, by implication, whatever the reader took the emphasis to mean. The jobs are
+# TWO THINGS, TWO MARKS, ON THE BAND: THE TINT AND THE NAME. The jobs are
 # separate and each has its own mark:
 #   the TINT carries the attribution - this stretch of the axis is the one the enzyme acts on, in the
 #     colour of that enzyme's own sex bias;
 #   the NAME stands at the top of the tint, in the same red or blue at full strength, clear of every
-#     mark and star (James, 28 December 2026: "move the Cers6 and Elovl1 onto the tints and red/blue
-#     respectively"). Until then it stood in black beside the band.
+#     mark and star.
 #
-# THE STARS LEFT THE BANDS FOR THE POINTS ON 28 DECEMBER 2026. James: "make the asterisks bigger and
-# directly above the pink points with a significant difference (more than 2 if needed)". While the axis
-# drew four absolute curves there was nothing for a star to stand over - significance is a statement
-# about a difference, and no point on the page was one - so the panel carried one star per tinted band
-# instead. On the difference axis every point IS the sex effect, so the star goes where the thing it
+# THE STARS STAND OVER THE POINTS, NOT THE BANDS, directly above the points with a significant difference.
+# On the difference axis every point IS the sex effect, so the star goes where the thing it
 # tests is drawn, one per chain length, directly above the higher of that length's two zone points.
 #   WHAT A STAR MEANS, defined in the legend and nowhere on the page: the sex effect at that chain
 #     length is significant in BOTH zones, q <= 0.05, five female against five male mice. Seven of the
@@ -477,17 +448,14 @@ sorted_chain_axis_panel <- function(path, fcg_axis = SORTED_CHAIN_FCG_AXIS) {
     ggplot2::geom_text(data = key, ggplot2::aes(C, y, label = label, colour = colour), hjust = .5,
       inherit.aes = FALSE, size = 7, size.unit = "pt", fontface = "bold", family = manuscript_panel_font) +
     # One star per starred chain length, over the higher of its two points. It is set at
-    # SORTED_CHAIN_STAR_PT, bigger than the 9 pt the band stars were (James, 28 December 2026: "make the
-    # asterisks bigger"), because its ink is small for its type size; vjust .8 puts the ink, not the box,
+    # SORTED_CHAIN_STAR_PT, bigger than 9 pt, because its ink is small for its type size; vjust .8 puts the ink, not the box,
     # at the height placed above.
     ggplot2::geom_text(data = starred, ggplot2::aes(C, y), label = "*", inherit.aes = FALSE,
       size = SORTED_CHAIN_STAR_PT, size.unit = "pt", hjust = .5, vjust = .8,
       family = manuscript_panel_font)
-  # The heading, in the strip the plot gives up at the top of the SAME page. CENTRED OVER THE X AXIS,
-  # since 28 December 2026 (James: "make it smaller... and centred above the x axis"). It was centred on
-  # the PAGE until then, on the argument that the heading names the whole panel and the panel is the
-  # page, unlike Figure 4E's XENIUM, which names the assay one scatter was made on and is hung on that
-  # scatter's own zero. The page is not what the reader sees, though: the y axis title and its tick
+  # The heading, in the strip the plot gives up at the top of the SAME page. CENTRED OVER THE X AXIS
+  # and not on the PAGE, unlike Figure 4E's XENIUM, which names the assay one scatter was made on and is hung on that
+  # scatter's own zero. The page is not what the reader sees: the y axis title and its tick
   # labels take 25 pt off the left of it and nothing balances them on the right, so a heading centred on
   # the page stands visibly right of the plot it names. It is centred on the plotting rectangle measured
   # above, which is the x axis's own extent, so the inset is the real axis furniture and not a guess.

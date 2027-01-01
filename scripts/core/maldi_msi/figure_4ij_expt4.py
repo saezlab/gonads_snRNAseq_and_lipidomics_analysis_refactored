@@ -19,7 +19,7 @@ that pericentral reads darker than periportal. The percentiles are taken over th
 and not over the crop, so the crop changes what is shown and not how it is scaled. The FISH sets display only; the
 zones of record are the pixel calls used by Workflow 24.
 
-GAMMA WAS 0.7 UNTIL 25 DECEMBER 2026, when it was lowered to 0.45 to make the red FISH easier to see. Gamma is ONE
+GAMMA IS 0.45, lowered from 0.7 to make the red FISH easier to see. Gamma is ONE
 constant applied to BOTH sexes' channels in fish_tile() below, and the end points are still taken over the tissue
 pixels of both cores together, so the female and the male tile are brightened by exactly the same transform. That
 symmetry is the panel's point: brightening one sex alone would manufacture a sex difference out of the display.
@@ -44,8 +44,8 @@ from sex_symbol import draw_sex_symbol  # noqa: E402
 NPZ, OUT = sys.argv[1:3]
 COLOURS = {"Female": ("#bf2e2e", "#ff6969"), "Male": ("#205cbc", "#7ba7ff")}   # pericentral, periportal (Figure 4)
 MZ = {"CerP 40:1;O2": "700.56", "SM 40:1;O2": "771.64", "PI 36:2": "861.55", "PI 40:6": "909.55"}
-# Only the two lipids whose sex-by-zone pattern the sorted hepatocytes reproduce (Figure 4J). James, 29 December 2026:
-# "here show only lipids with corroborating spatial sorting data as the highest confidence hits".
+# Only the two lipids whose sex-by-zone pattern the sorted hepatocytes reproduce (Figure 4J): the lipids with
+# corroborating spatial sorting data are the highest-confidence hits.
 PANELS = {"Figure4I": ["SM 40:1;O2", "PI 36:2"]}
 # One row per image, one column per sex. The page is in points and is placed at 100%, so printed type is drawn type.
 #   down:   TILES_TOP_PT + 3 x TILE_H_PT + 2 x GAP_PT = 251.48, the x axis of Figures 4J and 4K; the key stands under it.

@@ -10,7 +10,7 @@
 # The gene is named in the color of its gonadal bias in hepatocytes, at the left of E, and that color marks its knockdown in all three panels. Gray is the control in E and the comparison set in G.
 #
 # THE ROW ORDER IS THE BIAS. Cers6 and Sgms1 are female-biased in hepatocytes, Elovl1 and Scd1
-# male-biased, and the rows run in that order (James, 27 December 2026). E, F and G share FKA_ARMS,
+# male-biased, and the rows run in that order. E, F and G share FKA_ARMS,
 # so the three panels can only move together.
 #
 # ONE SET OF ROWS. Each panel is its own page, drawn in absolute page points. The four rows take
@@ -77,35 +77,31 @@ FKA_SEED <- 11L
 ## ---- the pages, in points ----------------------------------------------------
 
 FKA_ROW_HEIGHT <- 38.5
-# 14 -> 28 pt on 29 December 2026 (James: "increase the distance between each of the four rows in D-F so
-# its easier to appreciate that each one is a different RNAi condition").
+# 28 pt between the rows, so that it is easy to see that each of the four rows is a different RNAi
+# condition.
 FKA_ROW_GAP <- 6
 FKA_ROW_TOP <- 12 + (seq_along(FKA_ARMS) - 1L) * (FKA_ROW_HEIGHT + FKA_ROW_GAP)
 FKA_BLOCK <- c(FKA_ROW_TOP[1L], max(FKA_ROW_TOP) + FKA_ROW_HEIGHT)
 FKA_HEIGHT_PT <- 209
-# F came down from 173 to 145 pt on 28 December 2026, when the four bars per chain length were
-# dropped (James: "i dont like the bar plots as they use alot of space to show four points side by
-# side"). A cell no longer has to be wide enough to read a bar across, only wide enough for the four
+# F draws no bars, which use a lot of space to show four points side by side.
+# A cell does not have to be wide enough to read a bar across, only wide enough for the four
 # wells and their mean tick, so the nine lengths pack into a 113.5 pt axis instead of a 141.5 pt one.
 FKA_WIDTH_PT <- c(E = 82, F = 230, G = 126)
 FKA_RIGHT_X <- FKA_WIDTH_PT - c(3, 18.5, 3)          # the right end of each x axis
 FKA_NAME_X <- 11.5                                # baseline of the turned gene names, on E
 
 # The white space Figure 2's second row leaves between the ink of one panel and the ink of the next
-# (main_figure_layout.csv: 25.31 pt). Until 28 December 2026 panel E set its plot that same distance
-# from its own turned gene names, so that the plot had equal white either side of it. James read the
-# result as a fault rather than as symmetry - "bring plots closer to left row titles (Cers6 KD etc)
-# as theres a large white gap" - so the names' clearance is now its own number and the 13.31 pt it
-# gives back goes into E's x axis rather than into the margin.
+# (main_figure_layout.csv: 25.31 pt). The clearance of panel E's own turned gene names is a separate,
+# smaller number: with the same distance on both sides the gap between the row titles and the plots is
+# too large, and the 13.31 pt saved goes into E's x axis rather than into the margin.
 FKA_PLOT_CLEAR_PT <- 25.31
 FKA_NAME_CLEAR_PT <- 5
 
 FKA_TITLE_X <- c(E = NA, F = 8.5, G = 8.5)        # baseline of the turned y axis titles
 FKA_AXIS_X <- c(E = NA, F = 28.5, G = 28.5)       # the y axis line of each page
 
-# G's x axis is a fraction of the width it had, and the room that frees carries its text (James,
-# 27 December 2026: "3f: make the x axis 3x narrower; move all the text to the right of the x axis,
-# still aligned with the four rows"; then 28 December: "fig3f: make the x axis narrower"). The axis
+# G's x axis is a fraction of the width it had, and the room that frees carries its text, to the right
+# of the x axis and aligned with the four rows. The axis
 # it is a fraction of is the one the panel drew before, which ran from FKA_AXIS_X["G"] to 3 pt
 # inside a 263 pt page.
 #
@@ -213,10 +209,10 @@ fka_axes <- function(panel, x_at, y_at, limits, y_labels = msp_minus(y_at),
 }
 
 # A one-line y axis title, turned and centred on the four rows.
-# PLAIN, not bold, since 28 December 2026. James's rule for a bold keyword in an axis title is that
-# it belongs "only ... for plots like 2G and old 2D which show two similar measures [where] bolding one
-# word helps to distinguish them". These three panels each carry a single measure against a single
-# axis, so there is nothing for a bold word to tell apart and the bold came off all three. The
+# PLAIN, not bold. A bold keyword in an axis title belongs only
+# in plots like 2G and old 2D, which show two similar measures, where bolding one
+# word helps to distinguish them. These three panels each carry a single measure against a single
+# axis, so there is nothing for a bold word to tell apart. The
 # title is now one string drawn in one piece; there is no markdown renderer left on it to leave a
 # stray ** on the page.
 fka_title <- function(panel, title) {
@@ -251,8 +247,8 @@ fka_depletion <- function(colour_of) {
   eff$px <- centre[as.integer(eff$group)] +
     rep((seq_len(FKB_WELLS) - (FKB_WELLS + 1) / 2) * WELL_PT, length.out = nrow(eff))
   eff$py <- fka_y(eff$scaled, eff$gene, limits)
-  ## A BOX, AS assay_scaled_box() DRAWS ONE, with every well on top of it. James, 28 December 2026: "make
-  ## the plots format-wise like 4J" (the protein panel, Figure 3E now): a box of the quartiles with the
+  ## A BOX, AS assay_scaled_box() DRAWS ONE, with every well on top of it, in the format
+  ## of the protein panel (Figure 3E): a box of the quartiles with the
   ## median ruled across it, every point overlaid, a max-normalised axis and one p value per
   ## comparison printed above. That helper is a ggplot panel and this page is drawn in absolute
   ## page points on a grid of four rows shared with F and G, so its geometry cannot be called here;
@@ -276,10 +272,10 @@ fka_depletion <- function(colour_of) {
   ## where that panel printed its own. The band is FKA_ROW_GAP tall, so the label stands clear of the row
   ## above as well as of its own.
   p_rows <- match(FKA_ARMS, FKA_ARMS)
-  ## James, 30 December 2026: stars over the knockdown column rather than a printed p value.
+  ## Stars over the knockdown column rather than a printed p value.
   fka_stars <- function(p) ifelse(p < .001, "***", ifelse(p < .01, "**",
                            ifelse(p < .05, "*", "n.s.")))
-  ## James, 30 December 2026: the star stands just above the knockdown column's own points, inside
+  ## The star stands just above the knockdown column's own points, inside
   ## the row, and is drawn bold.
   star_top <- vapply(FKA_ARMS, function(g)
     min(eff$py[eff$gene == g & as.integer(eff$group) == 2L]), 0)
@@ -298,7 +294,7 @@ fka_depletion <- function(colour_of) {
                     FKA_ROW_TOP + FKA_ROW_HEIGHT))
   feet <- max(FKA_ROW_TOP) + FKA_ROW_HEIGHT + FKA_TICK + 1.6 + FKA_CAP * FKA_TEXT_PT
   ## The knockdown is named si<Gene>, upright, turned and in the gene's color, centred on its row; the two
-  ## groups of each row are siCtrl and that name (James, 30 December 2026).
+  ## groups of each row are siCtrl and that name.
   kd <- stats::setNames(paste0("si", FKA_ARMS), FKA_ARMS)
   names_wide <- vapply(kd, msp_width_pt, 0, size = FKA_TEXT_PT, face = "bold")
   stopifnot("a gene name is longer than its row is tall" = all(names_wide < FKA_ROW_HEIGHT),
@@ -407,12 +403,11 @@ fka_change <- function(colour_of) {
   mean_of <- stats::aggregate(delta ~ gene + n_acyl_carbons, d, mean)
   mean_of$ink <- unname(colour_of[mean_of$gene])
   mean_of$px <- x_of(mean_of$n_acyl_carbons)
-  ## THE BARS ARE GONE. James, 28 December 2026: "i dont like the bar plots as they use alot of
-  ## space to show four points side by side". A bar from zero to the mean needed a cell wide enough
-  ## to read a rectangle across, and all it added to the four wells already drawn inside it was
-  ## their mean. What is left is the four wells and a short tick at their mean, which the standing
-  ## "no bars without points" rule was protecting in the first place; the cell is narrower for it,
-  ## and the panel came down from 173 to 145 pt. The nine chain lengths keep their own positions -
+  ## NO BARS. A bar from zero to the mean needs a cell wide enough
+  ## to read a rectangle across, and all it adds to the four wells drawn inside it is
+  ## their mean. What is drawn is the four wells and a short tick at their mean, in keeping with the
+  ## "no bars without points" rule; the cell is narrower for it.
+  ## The nine chain lengths keep their own positions -
   ## C14 is still its own column, which is the whole point of the panel.
   mean_of$half <- 9
   mean_of$py <- fka_y(mean_of$delta, mean_of$gene, FKA_CHANGE)
@@ -527,7 +522,7 @@ fka_sets <- function(colour_of) {
   ## edge and centred on the row they belong to, so a row reads straight across from its own plot.
   rows <- match(own$gene, FKA_ARMS)
   above <- FKA_ROW_TOP[rows] - FKA_ABOVE
-  ## One line a row, centred over the plot (James, 30 December 2026): the row's own set in its
+  ## One line a row, centred over the plot: the row's own set in its
   ## colour, then what the test compared it with, in grey. The p value stands under that line, over
   ## the coloured column, which is now the right-hand one.
   mid_x <- (FKA_AXIS_X[["G"]] + FKA_RIGHT_X[["G"]]) / 2
@@ -545,7 +540,7 @@ fka_sets <- function(colour_of) {
   text$width <- vapply(text$label, msp_width_pt, 0, size = FKA_TEXT_PT)
   ## Measured with the markup stripped: a raised exponent is narrower than the digits it is
   ## measured as, so the width the page is checked against is never an under-estimate.
-  ## James, 30 December 2026: the p value stands just above the cloud it belongs to, not at the top
+  ## The p value stands just above the cloud it belongs to, not at the top
   ## of the row. The cloud's top is the smallest drawn y of the coloured column of that row.
   cloud_top <- vapply(own$gene, function(g) min(d$py[d$role == "set" & d$gene == g]), 0)
   p_text <- data.frame(baseline = pmax(cloud_top - FKA_ABOVE,

@@ -66,11 +66,10 @@ the sign of each displayed lipid's t-statistic against its saved Factor 1 weight
 - **An experiment never puts an edge on the panel.** An edge is drawn only where
   this fit scores it; CSB336 readouts annotate those edges and nothing more. The
   arms were designed from the published network, so drawing an edge because it
-  was tested would let the earlier fit choose what a later fit displays (James,
-  22 December 2026).
-- **The fit draws itself.** From 22 December 2026 the panel is the whole fitted
+  was tested would let the earlier fit choose what a later fit displays.
+- **The fit draws itself.** The panel is the whole fitted
   network — every edge the fit scores, with catalyst reaction instances
-  collapsed — and not a reviewed subset of it (James). The route set reviewed
+  collapsed — and not a reviewed subset of it. The route set reviewed
   for the published panel is kept as an annotation: `in_reviewed_set` on every
   edge, and the run log lists the reviewed routes a fit does not score. Only one
   thing outside the fit is added, the unscored Cebpb→Pld1 extension, marked as
@@ -122,8 +121,8 @@ the extracted network changes.
 
 `MOON_MS_FIT_ROOT` selects the fit. Unset, the renderer reads
 `results/causal_modelling/factor1_current/`, the refit on the deduplicated
-panel, because only the deduplicated panel appears in the paper (James, 22
-December 2026). Set to `moon_ms_published_fit_root` it reads Aurelien's frozen
+panel, because only the deduplicated panel appears in the paper.
+Set to `moon_ms_published_fit_root` it reads Aurelien's frozen
 expanded fits, asserts the signed route and the reviewed display set, and
 reproduces the published panels; set to anything else it reads that root. For
 every fit but the published one both quantities are *reported* instead of

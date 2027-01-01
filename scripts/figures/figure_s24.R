@@ -12,7 +12,7 @@
 # supp_figures/FigureS24.pdf by the call at the end.
 #
 # NOTE: object names inside each section keep the suffix they had before the
-# scripts were split one-per-figure on 2026-11-28 (e.g. _s7e in what is now
+# scripts were split one-per-figure (e.g. _s7e in what is now
 # S15C). Only the published panel ids were rewritten; the suffixes are local
 # to their section and renaming them would have touched far more code.
 
@@ -23,7 +23,7 @@
 # (horizontal bar = median). Sources:
 #   - sci-RNA-seq, all nuclei: data/cohorts/cf453/reprocessed/nuclei.csv.gz
 #     (cell type per nucleus; nuclei per animal and % hepatocytes), from
-#     scripts/reports/cf453_reprocessing.R since 2026-12-16.
+#     scripts/reports/cf453_reprocessing.R.
 #   - sci-RNA-seq, hepatocyte nuclei: data/cohorts/cf453/reprocessed/
 #     zonation_score_per_nucleus.csv.gz (median UMIs and genes per hepatocyte
 #     nucleus; pericentral / periportal hepatocyte counts from the UCell
@@ -40,7 +40,7 @@
 #     cf453-8, which is left out of the liver-weight facets only).
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces a dead absolute path outside the repository (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -49,7 +49,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(ggplot2)
@@ -86,7 +86,7 @@ s12a_lip <- read.csv(file.path(s12a_repo, "results/current/06_western_diet_and_g
 stopifnot(nrow(s12a_lip) == 28)
 
 ## ---- body and liver weight ----
-# sheet "Mouse_phenotypes" of Supplementary_file_1.xlsx, converted to CSV (2026-12-12)
+# sheet "Mouse_phenotypes" of Supplementary_file_1.xlsx, converted to CSV
 s12a_ph <- read.csv(fcgl_path("fcgl_paper/figure_source_data/Supplementary_file_1.xlsx"),
                     check.names = FALSE)
 s12a_ph <- data.frame(
@@ -206,12 +206,12 @@ s12b_wd <- s12b_res %>%
   dplyr::filter(contrast %in% c("diet_female", "diet_male")) %>%
   dplyr::select(lipid, lipid_label, lipid_class, contrast, effect, q) %>%
   tidyr::pivot_wider(names_from = contrast, values_from = c(effect, q))
-# 23 December 2026: 1,129 was the CF453 lipid count before the 22 December deduplication
+# 1,129 was the CF453 lipid count before the deduplication
 # (Workflow 49). The table this reads now holds 966 lipids, so the guard was failing the run
 # rather than catching a change. The live S24 panels come from the Workflow 49 table.
 stopifnot(nrow(s12b_wd) == 966, !anyDuplicated(s12b_wd$lipid_label))
 
-# Sign check, 23 December 2026. This section used to recompute
+# Sign check. This section used to recompute
 #   effect = mean log2(WD) - mean log2(SD)
 # straight off data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv, using the number in the WDSD_nnnn id
 # as a ROW INDEX into that export. That stopped being true at the 22 December deduplication
@@ -239,7 +239,7 @@ s12b_env <- new.env()
 load(file.path(s12b_repo, "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"), envir = s12b_env)
 s12b_tt <- s12b_env$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
 rm(s12b_env)
-# 23 December 2026: 1,254 was the FCG lipidome before the 22 December deduplication
+# 1,254 was the FCG lipidome before the deduplication
 # (Workflow 49). ttop_full_list "Testes vs Ovaries" now holds 1,069, so this guard was
 # failing the run rather than catching a change.
 stopifnot(nrow(s12b_tt) == 1069)
@@ -248,7 +248,7 @@ s12b <- dplyr::inner_join(s12b_wd, dplyr::select(s12b_tt, ID, t_sex = t, fdr_sex
                           by = c(lipid_label = "ID"))
 cat(sprintf("S13B: %d of %d CF453 lipids matched to FCG by exact name; %d remodelled (q <= 0.05 both sexes, concordant)\n",
             nrow(s12b), nrow(s12b_wd), sum(s12b$remodelled)))
-# 23 December 2026: 745 before the Workflow 49 deduplication, 690 after. The join is on exact
+# 745 before the Workflow 49 deduplication, 690 after. The join is on exact
 # lipid name, and both sides lost features, so the matched set had to move.
 stopifnot(nrow(s12b) == 690)
 
@@ -267,7 +267,7 @@ cat(sprintf("Top 50 male-biased (t > 0): %d/50 (%.0f%%); FCG FDR < 0.05: %d (%d 
             sum(s12b_top$fdr_sex < 0.05 & s12b_top$t_sex > 0), sum(s12b_top$fdr_sex < 0.05 & s12b_top$t_sex < 0)))
 # The three sizes are taken from the data rather than written out, so this line cannot drift
 # away from the percentages beside it again (it said 745 / 445 / 1254 after the deduplication
-# had made them 690 / 399 / 1069). 23 December 2026.
+# had made them 690 / 399 / 1069).
 cat(sprintf("Background male-biased: all %d matched %.0f%%, all %d remodelled %.0f%%, all %d FCG %.0f%%\n",
             nrow(s12b), 100 * mean(s12b$t_sex > 0), nrow(s12b_rem), 100 * mean(s12b_rem$t_sex > 0),
             nrow(s12b_tt), 100 * mean(s12b_tt$t > 0)))

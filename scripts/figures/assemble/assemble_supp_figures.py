@@ -5,16 +5,16 @@
 # Run: python3 assemble_supp_figures.py [S3 ...]  (no argument = all figures).
 # Each figure_sN.R calls this for its own figure at the end.
 #
-# One script per figure since 2026-11-28: figure_sN.R writes FigS<N><X> panels
+# One script per figure: figure_sN.R writes FigS<N><X> panels
 # and this emits FigureS<N>.pdf. The numbering in FIGS, in the panel filenames,
 # in the script names and in the manuscript legends is therefore the same
 # numbering, and nothing is renumbered or re-lettered here. Before the split,
 # one script could feed several figures and this file renumbered them in dict
 # order, so resizing a panel silently moved panels between figures.
 import subprocess, glob, os, re, shutil, sys
-# fcgl_paper/supp_figures moved under fcgl_paper/misc/data/ on 2026-12-12 (the same move
-# fcgl_paths.R's FCGL_ROOT follows). These two paths kept the pre-move location until
-# 2026-12-20, so every figure_sN.R's trailing call to this script found no panels and
+# fcgl_paper/supp_figures moved under fcgl_paper/misc/data/ (the same move
+# fcgl_paths.R's FCGL_ROOT follows). These two paths kept the pre-move location previously,
+# so every figure_sN.R's trailing call to this script found no panels and
 # silently printed an empty list. FCGL_ROOT overrides the default, as in the R scripts.
 ROOT=os.environ.get('FCGL_ROOT','/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/misc/data')
 P=os.path.join(ROOT,'supp_figures/.build/panels')
@@ -24,7 +24,7 @@ FONT=os.path.expanduser('~/.local/share/fonts/arial/')
 # Panels per figure, in layout order. A string is a panel letter ('A-D' is one
 # file holding four sub-panels); a tuple is (letter, description) for a panel
 # with no data yet, drawn as a dashed placeholder.
-# Renumbered 2026-11-29 to the manuscript order: the P14 figure was inserted at
+# Renumbered to the manuscript order: the P14 figure was inserted at
 # S8, old S8-S19 shifted to S9-S20, and the MALDI and human-zonation figures
 # swapped (old S20 -> S22, old S21 stays at S21).
 FIGS={

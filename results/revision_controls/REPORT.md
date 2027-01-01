@@ -2747,7 +2747,7 @@ its three statistical outputs byte for byte, so no published number moves.
 the comparator is not the Mtmr11 network against 172 others, it is the si-Mtmr11
 arm against transfection itself. The defensible claim is Task 2's — si-Mtmr11 carries
 the strongest saturation-axis response of any duplex tested and keeps a specific
-component after the shared component is removed — not that the knockdown "shifts 133 of 173 networks" (131 on the current panel). **Needs James.**
+component after the shared component is removed — not that the knockdown "shifts 133 of 173 networks" (131 on the current panel). **Needs an author's decision.**
 
 ## Files
 

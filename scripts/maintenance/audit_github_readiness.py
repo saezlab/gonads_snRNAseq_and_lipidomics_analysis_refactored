@@ -30,7 +30,7 @@ OBJECT_SUFFIXES = {".rds", ".rdata", ".rda", ".h5", ".hdf5", ".h5ad", ".h5seurat
 ARCHIVE_SUFFIXES = {".gz", ".bz2", ".xz", ".zst", ".zip", ".tar", ".tgz"}
 SINGLE_CELL_FORMATS = {".h5ad", ".h5seurat", ".h5mu", ".loom", ".zarr"}
 SINGLE_CELL_NAME = re.compile(r"seurat|single.?cell|snrna|scrna|pseudobulk|anndata|cell.?ranger|(?:raw|filtered)_feature_bc_matrix", re.I)
-# wd_cell_types and wd_zonation (CF459) were dropped with that cohort on 22 December 2026.
+# wd_cell_types and wd_zonation (CF459) were dropped with that cohort.
 TRANSPORT_ROLES = ("current_fcg_zonation", "current_gdx_zonation", "current_wdsd_zonation",
                    "wdsd_hepatocytes", "historical_wdsd_zonation")
 LOCAL = re.compile(
@@ -47,7 +47,7 @@ PERSONAL_HOME_LITERAL = re.compile(r"(?:[A-Za-z]:)?/Users/[A-Za-z0-9._-]+")
 # The files that still hold one, each for a reason that is not a tidy-up. Changing the
 # bytes of the first group would break the byte ledgers that
 # verify_repository_organization.py pins; FCGL_Fig3.ai is binary Illustrator artwork
-# whose embedded link records cannot be rewritten by hand. Reviewed 25 December 2026.
+# whose embedded link records cannot be rewritten by hand.
 # Shorten this tuple, never lengthen it: a new entry means a new leak.
 PERSONAL_HOME_EXCEPTIONS = frozenset({
     "docs/reference_figures/FCGL_Fig3.ai",

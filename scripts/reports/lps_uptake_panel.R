@@ -13,7 +13,7 @@ suppressPackageStartupMessages(library(ggplot2))
 source("scripts/reports/manuscript_panel_io.R")
 
 # The Workflow 49 table, as everywhere else in the paper, rather than the raw export this
-# panel read until 22 December 2026. LPS 18:0* is kept by Workflow 49 (neg, alignment 3333,
+# panel read previously. LPS 18:0* is kept by Workflow 49 (neg, alignment 3333,
 # n_features_merged = 1), so every plotted value is unchanged; reading the deduplicated table
 # is what keeps it that way if the feature is ever folded into a co-eluting partner.
 source("scripts/core/lipid_intake_wf49.R")

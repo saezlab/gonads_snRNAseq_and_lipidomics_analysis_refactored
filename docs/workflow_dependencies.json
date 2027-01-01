@@ -120,7 +120,7 @@
      "registry_keys": [],
      "producer": "external",
      "mode": "nucleus_exports",
-     "role": "Inputs of 00b_fcg_nucleus_exports.R: the 466,412-nucleus annotated object written by Part 0, the all-nuclei FindAllMarkers table that James's figure_s5.R wrote (kept as the reference the 43-mouse markers are compared with) and the Y-linked gene list that figure_s4.R wrote.",
+     "role": "Inputs of 00b_fcg_nucleus_exports.R: the 466,412-nucleus annotated object written by Part 0, the all-nuclei FindAllMarkers table that figure_s5.R wrote (kept as the reference the 43-mouse markers are compared with) and the Y-linked gene list that figure_s4.R wrote.",
      "availability_note": "Local HPC files, never committed; the object needs about 43 GB once loaded and the run about 85 GB in all. Pass each path with --object, --markers and --genes-y. Their hashes are in docs/provenance/fcg_nucleus_exports_20261209.csv."
     }
    ],
@@ -168,7 +168,7 @@
     "Producer of all three 1_fcg_zonation handoff files that Workflow 19 --cohort=fcg reads (S14G, S13B, S13A, S14A, Table S22).",
     "Its counts are committed as data/RNA/cell_type_counts/fcg_cell_types, which Workflow 19 reads for S4C/S4D.",
     "Byte-identical to the handoff files recorded in docs/provenance/james_cohort_inputs_20261204.csv (SHA-256 checked 2026-12-09). Body unmodified from the run that produced them; only a provenance header was prepended.",
-    "00b_fcg_nucleus_exports.R (added 2026-12-09) supplies Workflow 19 --cohort=atlas (S3A–E, S3F, S3G, S3H). It exports all 466,412 nuclei, XYT-WT included; Workflow 19 selects the 43 FCG mice. The S3G markers are computed on the 43 FCG mice only; they select the same 25 genes as the executed all-nuclei table, with three stellate-cell markers in a different order. Its 9 December 2026 run is hashed in docs/provenance/fcg_nucleus_exports_20261209.csv and stays local."
+    "00b_fcg_nucleus_exports.R supplies Workflow 19 --cohort=atlas (S3A–E, S3F, S3G, S3H). It exports all 466,412 nuclei, XYT-WT included; Workflow 19 selects the 43 FCG mice. The S3G markers are computed on the 43 FCG mice only; they select the same 25 genes as the executed all-nuclei table, with three stellate-cell markers in a different order. Its 9 December 2026 run is hashed in docs/provenance/fcg_nucleus_exports_20261209.csv and stays local."
    ],
    "evidence": [
     "scripts/workflows/00b_fcg_zonation_preprocessing.R",
@@ -252,7 +252,7 @@
     "scripts/workflows/00d_wdsd_zonation_preprocessing.R"
    ],
    "plan": "docs/workflow_plans/00d_wdsd_zonation_preprocessing.md",
-   "purpose": "Attach the upstream scANVI labels to the imported CF453 object, extract hepatocytes, assign zones with UCell and build cf453_id x zone pseudobulks. The labels come from the upstream preprocessing of this cohort, which is not in this repository. Since 16 December 2026 Figure 6 uses scripts/reports/cf453_reprocessing.R instead, which selects the hepatocytes from the counts without those labels and then runs the zonation section of this script.",
+   "purpose": "Attach the upstream scANVI labels to the imported CF453 object, extract hepatocytes, assign zones with UCell and build cf453_id x zone pseudobulks. The labels come from the upstream preprocessing of this cohort, which is not in this repository. Figure 6 uses scripts/reports/cf453_reprocessing.R instead, which selects the hepatocytes from the counts without those labels and then runs the zonation section of this script.",
    "status": "optional_external_inactive_reference",
    "inputs": [
     {
@@ -498,7 +498,7 @@
    "overwrite": "Writes fixed filenames under the cohort directory and overwrites them in place. Override DO_ROOT and FCGL_ROOT to direct a rerun elsewhere.",
    "notes": [
     "Answers a Goldfarb et al. 2022 objection to Figure S14G by direction: 4n nuclei are the more pericentral ones (4n minus 2n +19.4 percentage points of zone-assigned nuclei, 95% CI +8.7 to +30.2, primary score space), whereas inflation by binucleation would need 2n nuclei to be. The difference is clear in males (+29.7) and smaller in females (+9.2, p = 0.12). Of all hepatocyte nuclei it is +28.9, most of it because 2n nuclei are left unassigned more often (35.7% against 11.1%).",
-    "Sorting was stopped per sample, so total nuclei per mouse are not comparable; within a sample the 2n:4n proportion is unbiased at the sorter (James, 25 December 2026). The sequenced nuclei do not keep it, because eight wells of 2n and four of 4n nuclei were loaded per mouse by design, so no 2n:4n share is reported.",
+    "Sorting was stopped per sample, so total nuclei per mouse are not comparable; within a sample the 2n:4n proportion is unbiased at the sorter. The sequenced nuclei do not keep it, because eight wells of 2n and four of 4n nuclei were loaded per mouse by design, so no 2n:4n share is reported.",
     "Does NOT measure binucleation. FACS on DNA content sorts nuclear ploidy: a binucleated hepatocyte contributes two 2n nuclei and a mononuclear polyploid hepatocyte one 4n nucleus, and this sort does not distinguish them. The binucleation hypothesis itself is addressed by the cell-level Xenium data of Workflow 44.",
     "Eight mice, four per sex, the standard-diet animals cf453-2 to -5, -15 and -19 to -21, and not the 43 Figure S14G animals; underpowered for the published per-animal difference. Supporting evidence about the behaviour of the measure, never a re-analysis of Figure S14G.",
     "The chrY separation threshold is threefold here, not the tenfold of 00F, because these sixteen libraries are combinatorially indexed together and every library sits on ambient cDNA pooled from all sixteen; Xist escapes that floor and keeps the tenfold test. The reasoning is recorded at the assertion.",
@@ -2048,7 +2048,7 @@
    "notes": [
     "The collaborator's sex labels for the two columns of cores were swapped; the workbooks keep the collaborator's sheet names and signs, documented in the plan.",
     "The cell-type annotation is frozen; the Leiden clustering behind it does not reproduce across library versions.",
-    "Figures 2E and 4E are the original Xenium Explorer exports placed by script since 25 December 2026; the vessel outlines are the artwork's, checked against the transcripts (main_figure_check.csv).",
+    "Figures 2E and 4E are the original Xenium Explorer exports placed by script; the vessel outlines are the artwork's, checked against the transcripts (main_figure_check.csv).",
     "Checked against the transcripts on 24 December 2026: the S13C outlines, the Aox3 colour-scale numbers and the Aox3 inversion in all ten cores (data/Xenium/image_panels/README.md).",
     "Supersedes the collaborator's four notebook-style scripts, archived in miscellaneous/older_code/xenium_collaborator_superseded_20261209/."
    ],
@@ -3708,7 +3708,7 @@
    "notes": [
     "Each cohort has explicit file overrides and a subset of panel labels. The plan records the verified handoff, package versions and numerical differences from the archived benchmarks.",
     "S14G uses all hepatocyte nuclei as denominator. S14A uses assigned nuclei separately for each variant.",
-    "S3A–E, S3F, S3G and S3H use the 43 FCG mice (419,906 nuclei). James's figure_s5.R and figure_s6.R drew S3F, S3G and S3H on all 466,412 nuclei, five XYT-WT males included; the immune-proportion table reports both populations.",
+    "S3A–E, S3F, S3G and S3H use the 43 FCG mice (419,906 nuclei). figure_s5.R and figure_s6.R drew S3F, S3G and S3H on all 466,412 nuclei, five XYT-WT males included; the immune-proportion table reports both populations.",
     "S5A shows the large adult-effect subset and five sex-chromosome markers. S5B uses all matched gonad-dependent genes and exports both denominators in the four-row Table S9 summary.",
     "Human age bands derive from deposited age intervals. The fitted donor ledger records Liver-9's failure at nucleus QC.",
     "S1H source data supply the sorted component of Table S3. S10A exports the shared-response classifications and the two CSB fit components of Table S20.",
@@ -4077,7 +4077,7 @@
    ],
    "notes": [
     "Port of tier1_gh_relay.py, tier1b_gh_specificity.py and the 5 December 2026 selection and expression-matching diagnostics behind the letter.",
-    "The 88.9% agreement and rho 0.856 select on the FCG effect above 1 SD, not on intact-liver |log2FC| > 1 (85.3%, rho 0.714): the FCG column is a difference of mean per-gene z-scores, not a log2 fold change, and the text that calls it |log2FC| > 1 is being corrected (24 December 2026).",
+    "The 88.9% agreement and rho 0.856 select on the FCG effect above 1 SD, not on intact-liver |log2FC| > 1 (85.3%, rho 0.714): the FCG column is a difference of mean per-gene z-scores, not a log2 fold change.",
     "Expression-matched GH-pulse OR is 1.74 as a geometric mean of decile ORs and 1.50 by Mantel-Haenszel.",
     "Panel-level enzyme enrichment (letter p = 0.109) is computed by Workflow 26 from this workflow's gene table; the Tier 2 GTEx and ST000915 analyses are not cited and not ported."
    ],
@@ -4770,7 +4770,7 @@
     "scripts/workflows/31_fcg_lipid_matrix.py"
    ],
    "plan": "docs/workflow_plans/31_fcg_lipid_matrix.md",
-   "purpose": "Rebuild the pre-deduplication 1,254-species FCG liver lipid matrix (superseded since 22 December 2026 by the 1,069-lipid matrix; data/metabolomics/Lipid_data_file_JPC_cleaned.csv) from the facility's curated, mTIC-normalised, mode-merged MS-DIAL export by dropping 18 non-analysed ontologies and renaming features, and check it against the tracked matrix cell by cell.",
+   "purpose": "Rebuild the pre-deduplication 1,254-species FCG liver lipid matrix (superseded by the 1,069-lipid matrix; data/metabolomics/Lipid_data_file_JPC_cleaned.csv) from the facility's curated, mTIC-normalised, mode-merged MS-DIAL export by dropping 18 non-analysed ontologies and renaming features, and check it against the tracked matrix cell by cell.",
    "status": "Executable; verified run 13 December 2026",
    "inputs": [
     {
@@ -6190,7 +6190,7 @@
    ],
    "plan": "docs/workflow_plans/figure_2_sphingolipid_chain_length.md",
    "purpose": "Draw Figure 1K and the enzyme pages at their slot sizes from released tables: the N-acyl chain-length sex bias in mouse liver and human plasma, the chain-length and saturation enzyme panel against the hepatocyte gonadal sex bias, and the same enzymes under male gonadectomy.",
-   "status": "Plot-only entry; Figure 1K, and a page that left Figure 2 on 1 January 2027",
+   "status": "Plot-only entry; Figure 1K, and a page that is no longer in Figure 2",
    "inputs": [
     {
      "name": "Matched human plasma lipidome comparison",
@@ -6252,7 +6252,7 @@
     "scripts/reports/mouse_proteome_panels.R"
    ],
    "plan": "docs/workflow_plans/figure_2_sphingolipid_chain_length.md",
-   "purpose": "Draw two pages that left Figure 2 on 1 January 2027 from released tables: the sex bias of every enzyme of the panel in the TMT liver proteome, by enzyme group, and the sex bias of every gene in hepatocyte RNA against its sex bias in that proteome.",
+   "purpose": "Draw two pages that are no longer in Figure 2 from released tables: the sex bias of every enzyme of the panel in the TMT liver proteome, by enzyme group, and the sex bias of every gene in hepatocyte RNA against its sex bias in that proteome.",
    "status": "Plot-only entry; both pages are parked in orphaned_panels",
    "inputs": [
     {
@@ -6485,7 +6485,7 @@
     "Reads TableS15_enzyme_knockdown_lipid_effects.csv rather than the saved enzyme_knockdown_class_survey_points.csv, which carries only four of the five arms.",
     "Each page is drawn in absolute page points at the size it occupies on the artboard and is placed at 100%.",
     "The rows run Cers6, Sgms1, Elovl1, Scd1 - female-biased in hepatocytes first, then male-biased - and all three panels share them.",
-    "Figure 2H draws the knockdown minus control difference, not the two abundance traces it replaced on 27 December 2026.",
+    "Figure 2H draws the knockdown minus control difference.",
     "The in vivo sex effect by chain length, which the panel this replaced drew above its own curve, is not on the page: Figure 1K carries the same pattern per species."
    ],
    "evidence": [
@@ -6548,7 +6548,7 @@
     }
    ],
    "notes": [
-    "The class-by-class survey that stood in main Figure 2 until 27 December 2026.",
+    "The class-by-class survey, formerly in main Figure 2.",
     "Reads TableS15_enzyme_knockdown_lipid_effects.csv so that all five arms are drawn; the saved enzyme_knockdown_class_survey_points.csv carries only four."
    ],
    "evidence": [
@@ -6624,7 +6624,7 @@
     "scripts/reports/spatial_sorting_design_schematic.R"
    ],
    "plan": "docs/workflow_plans/19_manuscript_cohort_panels.md",
-   "purpose": "Draw the cartoon of the sorted-hepatocyte experiment the sorted-fraction panels are read against: a wild-type liver, magnetic sorting, the pericentral-enriched and periportal-enriched fraction of each mouse, and the lipidomics they were taken for, flowing top to bottom on its page. It was Figure 5I until 28 December 2026, when James asked for its key elements to be folded into Figure 4F and the panel dropped from Figure 5; it draws no committed panel until Figure 4F names it as its producer.",
+   "purpose": "Draw the cartoon of the sorted-hepatocyte experiment the sorted-fraction panels are read against: a wild-type liver, magnetic sorting, the pericentral-enriched and periportal-enriched fraction of each mouse, and the lipidomics they were taken for, flowing top to bottom on its page. Its key elements are part of Figure 4F; it draws no committed panel of its own.",
    "status": "Plot-only entry; its artwork moves into Figure 4F",
    "inputs": [
     {
@@ -6647,7 +6647,7 @@
    ],
    "calls": [],
    "validation": "Draws nothing from a fit. Reads the sorted-hepatocyte sample sheet and stops unless the delivery is still a pericentral and a periportal fraction of every mouse, with the zone named in the sample id agreeing with the zone named in its class, and the mice balanced between the gonadal sexes. Also checks that every label fits the page, that the stages run in order down it and that the two fractions neither overlap each other nor run off the page.",
-   "overwrite": "Writes only Figure5I.pdf, into the --output directory, which is now required: the default used to be the committed panel shelf, where a run would overwrite Figure 5I, which since 28 December 2026 is the N-acyl chain panel. The script refuses to write into results/figure_panels/Figure6 at all.",
+   "overwrite": "Writes only Figure5I.pdf, into the --output directory, which is required: a default on the committed panel shelf could overwrite Figure 5I, the N-acyl chain panel. The script refuses to write into results/figure_panels/Figure6 at all.",
    "commands": [
     {
      "command": "Rscript scripts/reports/spatial_sorting_design_schematic.R --output=results/runs/spatial_sorting_cartoon",
@@ -6773,7 +6773,7 @@
       "results/causal_modelling/factor1_current/"
      ],
      "registry_keys": [],
-     "mode": "scripts/runners/moon_current_20261222.sh; since 22 December 2026 this is the fit Figure S12A, Figure S12C and Table S17 show, and the renderer's default when MOON_MS_FIT_ROOT is unset. Aurelien's frozen 138/177-edge expanded fit is the superseded one"
+     "mode": "scripts/runners/moon_current_20261222.sh; this is the fit Figure S12A, Figure S12C and Table S17 show, and the renderer's default when MOON_MS_FIT_ROOT is unset. Aurelien's frozen 138/177-edge expanded fit is the superseded one"
     }
    ],
    "calls": [],
@@ -7519,7 +7519,7 @@
     "The zone profiles were written by Workflow 00c in December 2026 and read by no analysis until this workflow.",
     "Group sizes are 3-6 mice, so the aggregate correlations carry the result; only one gene reaches FDR < 0.05 in any hormone arm. Do not report per-gene counts from the hormone arms.",
     "Factor 1 induction is equal in both zones (pericentral +0.233, periportal +0.216 for male GDX + T), so the programme result belongs with Figure 3, not Figure 5.",
-    "zon_m_gdx and zon_f_gdx share the sham group with the sham sex axis, which inflates their |rho|; the hormone contrasts share no group with it. Since 24 December 2026 those two rows are fitted on all 22 vehicle mice (rule B) and the four hormone rows on 38 (rule A); each row's rho is measured against the sham sex axis of its own fit, and the fit and n_mice columns say which."
+    "zon_m_gdx and zon_f_gdx share the sham group with the sham sex axis, which inflates their |rho|; the hormone contrasts share no group with it. Those two rows are fitted on all 22 vehicle mice (rule B) and the four hormone rows on 38 (rule A); each row's rho is measured against the sham sex axis of its own fit, and the fit and n_mice columns say which."
    ],
    "evidence": [
     "scripts/workflows/33_gdx_hormone_zonation.R",
@@ -7663,7 +7663,7 @@
     }
    ],
    "calls": [],
-   "validation": "Stage 1 re-derives the published FCG chain table from ttop_full_list and compares all 146 chains with FigS11AB_acyl_chain_sex_bias.csv column by column, and asserts that the SE/SL and >26-carbon filters leave the FCG lipidome unchanged. Stage 4 reproduces the three saved FCG structural coefficients to 1e-8. CL_EXPECTED holds the quoted species and status counts and the four species-level correlations (-0.687, +0.526, +0.518, +0.035; the first and third moved from -0.511 and +0.419 on 24 December 2026, when those two contrasts of Table S10b moved to the rule-B fit of all 22 vehicle mice); any change stops the workflow with the old and new value. Stage 5 asserts that C22 is still the only male-leaning N-acyl length in FCG.",
+   "validation": "Stage 1 re-derives the published FCG chain table from ttop_full_list and compares all 146 chains with FigS11AB_acyl_chain_sex_bias.csv column by column, and asserts that the SE/SL and >26-carbon filters leave the FCG lipidome unchanged. Stage 4 reproduces the three saved FCG structural coefficients to 1e-8. CL_EXPECTED holds the quoted species and status counts and the four species-level correlations (-0.687, +0.526, +0.518, +0.035; the first and third moved from -0.511 and +0.419 when those two contrasts of Table S10b moved to the rule-B fit of all 22 vehicle mice); any change stops the workflow with the old and new value. Stage 5 asserts that C22 is still the only male-leaning N-acyl length in FCG.",
    "overwrite": "Writes only under --output, and nothing at all under --validate-only; a full rerun requires a fresh directory.",
    "commands": [
     {
@@ -7717,7 +7717,7 @@
      ],
      "producer": "04",
      "mode": "all",
-     "role": "540,796 rows = 766 genes x 706 lipid targets, all of them gene-lipid. Supplies the in vivo Pearson r used as the ULM weight for Cyp2b9, Cyp2c38 and Cyp2d9. Before the 22 December 2026 lipid deduplication (Workflow 49) the same file held 636,732 rows = 769 genes x 828 targets, 635,963 of them gene-lipid; the odd target out was Uridine-5-diphosphoacetylglucosamine.",
+     "role": "540,796 rows = 766 genes x 706 lipid targets, all of them gene-lipid. Supplies the in vivo Pearson r used as the ULM weight for Cyp2b9, Cyp2c38 and Cyp2d9. Before the lipid deduplication (Workflow 49) the same file held 636,732 rows = 769 genes x 828 targets, 635,963 of them gene-lipid; the odd target out was Uridine-5-diphosphoacetylglucosamine.",
      "availability_note": "Tracked."
     },
     {
@@ -7730,7 +7730,7 @@
      ],
      "producer": "05",
      "mode": "all",
-     "role": "Each of the 173 selected genes carries its complete 1,067-lipid correlation vector in its own gonad x zone context (1,251 before the 22 December 2026 lipid deduplication). Supplies the weights for Cyp2b9, Mtmr11 and Sult3a1.",
+     "role": "Each of the 173 selected genes carries its complete 1,067-lipid correlation vector in its own gonad x zone context (1,251 before the lipid deduplication). Supplies the weights for Cyp2b9, Mtmr11 and Sult3a1.",
      "availability_note": "Tracked."
     },
     {
@@ -7813,11 +7813,11 @@
    ],
    "notes": [
     "The round-2 experiment follows up BOTH networks and docs/workflow_plans/07_validation_experiments.md records the split: \"Global candidates are Cyp2d9/Cyp2b9/Cyp2c38; zonal adaptive candidates are Sult3a1/Mtmr11 when available.\" The 5 x 5 design matrix therefore has a complete diagonal. Cyp2b9 also falls inside the 173 zonal genes; that arm is reported as off-design and kept out of the BH family so it cannot move the other genes' q values.",
-    "decoupleR's ULM fits the readout on the weight vector across every feature of the matrix, with weight 0 outside the set; restricting the fit to the matched lipids instead gives a different number (Mtmr11 set, Cyp2d9 knockdown: -7.52 against -8.08). The matched-lipid variant is what Figures S9C and S9E report (Cyp2c38 -3.39, Cyp2d9 +0.72); the whole-matrix variant is what the saved validation score tables carry (-3.13, +0.51). Both are correct for what they are; do not mix them. All six values moved with the 22 December deduplication; before it they were -7.66 against -8.31, -4.27 and -0.366, -4.00 and -0.46, and the Cyp2d9 pair also changed sign.",
+    "decoupleR's ULM fits the readout on the weight vector across every feature of the matrix, with weight 0 outside the set; restricting the fit to the matched lipids instead gives a different number (Mtmr11 set, Cyp2d9 knockdown: -7.52 against -8.08). The matched-lipid variant is what Figures S9C and S9E report (Cyp2c38 -3.39, Cyp2d9 +0.72); the whole-matrix variant is what the saved validation score tables carry (-3.13, +0.51). Both are correct for what they are; do not mix them. All six values moved with the lipid deduplication; before it they were -7.66 against -8.31, -4.27 and -0.366, -4.00 and -0.46, and the Cyp2d9 pair also changed sign.",
     "Each permutation draw applies one lipid relabelling to all five knockdowns at once, so the between-knockdown correlation - the shared transfection response - is preserved. This workflow therefore tests gene-lipid pairing, not independence of the arms.",
     "Only Cyp2c38 is the most negative cell in both its row and its column of the design matrix. Cyp2d9 wins its column but not its row: its own knockdown hits the Mtmr11 Figure 5 set harder (-7.52) than the Mtmr11 knockdown does (-6.65). Mtmr11 wins its row but not its column. Cyp2b9 wins its column but not its row, Sult3a1 neither, and Sult3a1 scores positively on its own set.",
     "The direction of the decision rule (one-sided negative) follows the paper's own validation claim, not the permutation null. Sult3a1 and the off-design Cyp2b9 zonal arm score positively and are failures under that rule, not nulls; their two-sided p values are 0.061 and 0.089.",
-    "Cyp2d9 is nominally null on its own Figure 3 set (+0.51, p = 0.61) and, since the 22 December deduplication, fails the double-centred rule as well (one-sided permutation p = 0.059, BH q = 0.074). On the 1,254-feature lipidome it scored -0.46, p = 0.65 raw and passed at q = 2.0e-3; that pass is withdrawn and is one of the two conclusions the deduplication reversed. The other runs the other way: the Cyp2b9 design arm on the Figure 3 network now passes (q = 0.0075) where it used not to. The off-design Cyp2b9 zonal arm is unaffected and still fails."
+    "Cyp2d9 is nominally null on its own Figure 3 set (+0.51, p = 0.61) and, since the lipid deduplication, fails the double-centred rule as well (one-sided permutation p = 0.059, BH q = 0.074). On the 1,254-feature lipidome it scored -0.46, p = 0.65 raw and passed at q = 2.0e-3; that pass is withdrawn and is one of the two conclusions the deduplication reversed. The other runs the other way: the Cyp2b9 design arm on the Figure 3 network now passes (q = 0.0075) where it used not to. The off-design Cyp2b9 zonal arm is unaffected and still fails."
    ],
    "evidence": [
     "results/revision_controls/REPORT.md",
@@ -7851,7 +7851,7 @@
      ],
      "producer": "04",
      "mode": "all",
-     "role": "540,796 rows = 766 genes x 706 lipid targets, all of them gene-lipid. Supplies the in vivo Pearson r used as the ULM weight for Cyp2b9, Cyp2c38 and Cyp2d9. Before the 22 December 2026 lipid deduplication (Workflow 49) the same file held 636,732 rows = 769 genes x 828 targets, 635,963 of them gene-lipid; the odd target out was Uridine-5-diphosphoacetylglucosamine.",
+     "role": "540,796 rows = 766 genes x 706 lipid targets, all of them gene-lipid. Supplies the in vivo Pearson r used as the ULM weight for Cyp2b9, Cyp2c38 and Cyp2d9. Before the lipid deduplication (Workflow 49) the same file held 636,732 rows = 769 genes x 828 targets, 635,963 of them gene-lipid; the odd target out was Uridine-5-diphosphoacetylglucosamine.",
      "availability_note": "Tracked."
     },
     {
@@ -7864,7 +7864,7 @@
      ],
      "producer": "05",
      "mode": "all",
-     "role": "Each of the 173 selected genes carries its complete 1,067-lipid correlation vector in its own gonad x zone context (1,251 before the 22 December 2026 lipid deduplication). Supplies the weights for Cyp2b9, Mtmr11 and Sult3a1.",
+     "role": "Each of the 173 selected genes carries its complete 1,067-lipid correlation vector in its own gonad x zone context (1,251 before the lipid deduplication). Supplies the weights for Cyp2b9, Mtmr11 and Sult3a1.",
      "availability_note": "Tracked."
     },
     {
@@ -8492,7 +8492,7 @@
     }
    ],
    "calls": [],
-   "validation": "The pooled recomputation must return every published coefficient of the tracked Figure 3 network -- 540,796 of them since the 22 December 2026 deduplication, 636,732 before it -- to within 1e-10, and the pooled rescoring must return both tracked matched-lipid ULM scores to within 1e-8; either failing stops the run. The gate counts the tracked network's own edges rather than a fixed number, so it survives a change in panel size. The verified run reached 1.1e-13 and 4.0e-15. The ULM itself is not reimplemented: the workflow calls fig3fg_matched_ulm, the function the panels use. Every stratum's summary carries the median |r| that stratum's sample size produces under independence, so a within-sex median is not read as a weakened signal when it is the noise floor.",
+   "validation": "The pooled recomputation must return every published coefficient of the tracked Figure 3 network -- 540,796 of them since the lipid deduplication, 636,732 before it -- to within 1e-10, and the pooled rescoring must return both tracked matched-lipid ULM scores to within 1e-8; either failing stops the run. The gate counts the tracked network's own edges rather than a fixed number, so it survives a change in panel size. The verified run reached 1.1e-13 and 4.0e-15. The ULM itself is not reimplemented: the workflow calls fig3fg_matched_ulm, the function the panels use. Every stratum's summary carries the median |r| that stratum's sample size produces under independence, so a within-sex median is not read as a weakened signal when it is the noise floor.",
    "overwrite": "Writes only under --output; existing files in that directory are replaced.",
    "commands": [
     {
@@ -8502,7 +8502,7 @@
    ],
    "notes": [
     "The Figure 5 zonal networks are not recomputed because they are built inside one gonad type and one zone already, so they are within-sex by construction. That design is checked, not asserted: cormat_ova_central recomputed from the tracked zone pseudobulk over the 21 ovaries-pericentral animals agrees with the published weights at r = 0.981, median |difference| 0.014 over 14,059 edges.",
-    "WITHDRAWN 19 December 2026 by Workflow 39b: this entry previously recorded a repository gap, that the published zonal networks were built from data/RNA/scaled_RNA_zonation.csv and were not exactly recomputable. That was wrong. The absent path is a template string in scripts/core/engines/05_zonation_analysis_legacy.R line 83 that zmu_runtime05 rewrites to the run's input directory before sourcing; the matrix is tracked at data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv (registry key current_fcg_zonation_csv) and is regenerated from the tracked pseudobulk transport by Workflow 05's default input. Workflow 39b reproduces all 21,318 published cormat_ova_central_full weights exactly (max 1.17e-15, r = 1.000000). The 0.981 above measures the substitute matrix used here, not the repository.",
+    "WITHDRAWN by Workflow 39b: this entry previously recorded a repository gap, that the published zonal networks were built from data/RNA/scaled_RNA_zonation.csv and were not exactly recomputable. That was wrong. The absent path is a template string in scripts/core/engines/05_zonation_analysis_legacy.R line 83 that zmu_runtime05 rewrites to the run's input directory before sourcing; the matrix is tracked at data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv (registry key current_fcg_zonation_csv) and is regenerated from the tracked pseudobulk transport by Workflow 05's default input. Workflow 39b reproduces all 21,318 published cormat_ova_central_full weights exactly (max 1.17e-15, r = 1.000000). The 0.981 above measures the substitute matrix used here, not the repository.",
     "Edges whose gene has no variance inside a stratum have no coefficient there: 2,484 edges over 3 genes in females, 3,312 over 4 genes in males. They are carried as missing and counted.",
     "The partial correlation adjusts for gonadal sex only, not for sex chromosome complement, which the FCG design varies independently.",
     "edge_coefficients.csv.gz is written at six significant digits, far more than the analysis uses, to keep the file inside the repository's size rule."
@@ -8645,7 +8645,7 @@
     }
    ],
    "calls": [],
-   "validation": "Every pooled coefficient of the tracked Figure 3 network -- 540,796 of them since the 22 December 2026 deduplication, 636,732 before it -- must return that network to within 1e-10 or the run stops; the gate counts the tracked edges rather than a fixed number, and the verified run reached 1.1e-13. The closed-form axis correlation sign(Dx Dy) sqrt(lambda_x lambda_y) must equal the exact between-group cross-product to within 1e-9, so that r_pooled = r_axis + r_within is an identity rather than an approximation, and the two features' between-group constants must agree. The correction of record is itself a reproduction check: all 18,173 published cormat_ova_central_full weights are recomputed from the tracked zone matrix and returned to 1.5e-13.",
+   "validation": "Every pooled coefficient of the tracked Figure 3 network -- 540,796 of them since the lipid deduplication, 636,732 before it -- must return that network to within 1e-10 or the run stops; the gate counts the tracked edges rather than a fixed number, and the verified run reached 1.1e-13. The closed-form axis correlation sign(Dx Dy) sqrt(lambda_x lambda_y) must equal the exact between-group cross-product to within 1e-9, so that r_pooled = r_axis + r_within is an identity rather than an approximation, and the two features' between-group constants must agree. The correction of record is itself a reproduction check: all 18,173 published cormat_ova_central_full weights are recomputed from the tracked zone matrix and returned to 1.5e-13.",
    "overwrite": "Writes only into --output; creates it if absent.",
    "commands": [
     {
@@ -8654,7 +8654,7 @@
     }
    ],
    "notes": [
-    "A labelled post-hoc extension, prompted on 19 December 2026 by the observation that co-regulation may be the biology rather than the confound. It carries no decision rule and does not revisit Task 5's verdict, which stands as recorded.",
+    "A labelled post-hoc extension, prompted by the observation that co-regulation may be the biology rather than the confound. It carries no decision rule and does not revisit Task 5's verdict, which stands as recorded.",
     "CORRECTION OF RECORD: withdraws the repository gap Task 5 recorded for the Figure 5 zonal networks. All 21,318 published weights are reproduced exactly from the tracked matrix (max 1.17e-15, r = 1.000000).",
     "r_axis is exact arithmetic, not a model: it is the edge's coefficient with the within-gonad cross-product set to zero. Because it is a function of two per-feature numbers it carries no pairwise information, so anything the network identifies about which gene pairs with which lipid must lie in r_within.",
     "The chromosomal axis is estimated from 10 or 11 mice per cell; a null there is weak evidence and is reported as a measurement, not an absence.",
@@ -8869,7 +8869,7 @@
      "producer": "curated",
      "mode": "all",
      "role": "The 11 Thermo Fisher Scientific Silencer Select duplexes used in the paper, sense and antisense; supplies each guide seed. The manuscript's Key Resources Table already carried the matching Silencer Select IDs but not the sequences.",
-     "availability_note": "Tracked. Confirmed by James on 19 December 2026 that the April 2025 round reused the March duplexes for the five shared targets."
+     "availability_note": "Tracked. The April 2025 round reused the March duplexes for the five shared targets."
     },
     {
      "name": "April knockdown classifications",
@@ -9255,7 +9255,7 @@
     }
    ],
    "notes": [
-    "Roster: 97 panel enzymes -> 89 expressed -> 64 also among the network's 766 genes; 706 network lipid targets -> 458 measured in both cohorts; of 29,312 candidate pairs, the 867 at |network r| >= 0.65 (23 enzymes x 208 lipids). The same 867 pairs are tested in every contrast. Before the 22 December 2026 lipid deduplication the roster read 62 enzymes, 828 network lipids -> 481, and 886 pairs (22 x 210).",
+    "Roster: 97 panel enzymes -> 89 expressed -> 64 also among the network's 766 genes; 706 network lipid targets -> 458 measured in both cohorts; of 29,312 candidate pairs, the 867 at |network r| >= 0.65 (23 enzymes x 208 lipids). The same 867 pairs are tested in every contrast. Before the lipid deduplication the roster read 62 enzymes, 828 network lipids -> 481, and 886 pairs (22 x 210).",
     "Stated decision rule, never revised after a result: D1 requires at least 50% of FCG pairs BH-significant with the ACME sign matching the total effect; D2 requires at least 25% of the same pairs to replicate in sham-operated GDX mice; D3 calls the result fragile below a median |rho*| of 0.3 and robust at or above 0.5.",
     "FCG (n = 43): 239 of 867 pairs reach BH q < 0.05, but the median proportion mediated is only 0.163 and 740 of 867 direct effects still exclude zero. D1 = 0.275, not supported.",
     "GDX replication is null in all three contrasts: 0 of 867 pairs BH-significant in sham testes versus sham ovaries (n = 12; smallest q 0.347), in male gonadectomy (n = 11) or in ovariectomy (n = 11). Sign agreement with FCG is 481 of 867 (exact binomial p = 0.0014) - above chance, but not replication. D2 = 0.000.",
@@ -9852,7 +9852,7 @@
     }
    ],
    "notes": [
-    "Answers an analysis brief of 20 December 2026 about the framing of a main conclusion. The decisive evidence is the 25 March round, not the round-2 data the brief started from: it is the only round in which duplexes against unrelated genes were measured on the same lipid panel. Question 3 is reported as non-discriminating by the stated rule, because both Mtmr11 rounds used duplex s101451.",
+    "Addresses the framing of a main conclusion. The decisive evidence is the 25 March round, not the round-2 data the brief started from: it is the only round in which duplexes against unrelated genes were measured on the same lipid panel. Question 3 is reported as non-discriminating by the stated rule, because both Mtmr11 rounds used duplex s101451.",
     "The manuscript's \"133 of 173\" is 131 of 173 on the deduplicated panel. The count is confirmed as a count, far beyond both permutation nulls, but it should not be read as that many independent findings: the 173 networks are 173 weightings of one 325-lipid set, worth an effective 5.7 independent networks."
    ],
    "evidence": [
@@ -10200,7 +10200,7 @@
     "Goldfarb's second premise fails here: binucleation is periportally enriched, per-core paired Central minus Portal -8.47 pp (CI -10.35 to -6.60) published, -6.15 pp (-7.89 to -4.42) candidate. Binucleation is not established as female-biased (+0.71 pp, CI -0.84 to +2.27).",
     "5 against 5 gives 80% power at 6.60 pp on the pericentral share, so the cohort cannot test a sex difference of Figure S14G's size. The inflation estimate is unaffected, being a within-core paired comparison of two ways of counting the same objects.",
     "Marker audit: of the seven hepatocyte zonation genes the Xenium clustering rests on, four (Cyp2e1, Glul, Cyp2f2, Sds) are sex-biased and are by name four of the eleven published30 markers that compromised the Figure S14G score. The only two Central-high genes on the panel are both sex-biased, so a sex-neutral Xenium zonation call is not constructible. The Xenium pericentral share by sex is therefore NOT independent corroboration of zonal composition and must not be cited as such.",
-    "No figure panel, by decision on 25 December 2026."
+    "No figure panel."
    ],
    "evidence": [
     "scripts/workflows/44_xenium_cell_vs_nucleus.py"

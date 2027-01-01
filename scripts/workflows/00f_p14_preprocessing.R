@@ -66,7 +66,7 @@
 # section of this script checks whether that panel is zonal at P14 at all,
 # which is the prerequisite for adding the block. It reads the marker list
 # data/RNA/zonation/current/Zonation_Genes.csv, the copy tracked in this
-# repository, so run this script from the repository root. Until 2026-12-24 it
+# repository, so run this script from the repository root. Previously it
 # read an off-repository copy of the same list under DO_ROOT; the two files are
 # byte-identical.
 #
@@ -403,7 +403,7 @@ cat(sprintf("\nDONE: %d nuclei, %d samples, %d batches -> %s\n",
 
 ## Zonation feasibility at P14 (not used by any figure) ##
 #
-# Was analysis_p14_zonation_feasibility.R until 2026-11-30. A diagnostic only:
+# Formerly analysis_p14_zonation_feasibility.R. A diagnostic only:
 # it answers whether a zonation assignment at P14 would mean anything, which is
 # why the UCell zonation block of preprocessing_01/02/03 is not run above. Reads
 # annotated.rds written above and the adult pcppheps_score.rds; heavy (loads

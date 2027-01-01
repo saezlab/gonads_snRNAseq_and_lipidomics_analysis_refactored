@@ -69,7 +69,7 @@ moon_ms_route <- function(ans) {
   # pa_species_retained counts how many of the three PA species carry the signed route, so a
   # network that keeps part of it is reported as such instead of only as "not retained".
   # route_retained_all_three_PA keeps its all-three definition unchanged. It was called
-  # signed_route_retained until 24 December 2026; two readers in one night took FALSE to mean
+  # signed_route_retained previously; two readers in one night took FALSE to mean
   # "the route the paper reports is not retained", when it means "not to all three PA species".
   # The route the Results describe reaches two of the three; the third, PA(16:0_18:2), scores
   # 0.491 and enters at a cutoff of 0.50 or looser.
@@ -250,7 +250,7 @@ moon_ms_display_edges <- function(replays, assert_display_set = TRUE, knockdown 
   gene <- function(x) paste0("Gene__", x)
   keys <- function(x) paste(x$source, x$target, sep = "\t")
 
-  # The route set reviewed for the published panel. From 22 Dec 2026 it no longer chooses what is
+  # The route set reviewed for the published panel. It no longer chooses what is
   # drawn -- the whole fitted network is -- but it is kept and reported, so that a reader
   # can still see which of the published routes this fit scores and which it does not.
   reviewed <- rbind(

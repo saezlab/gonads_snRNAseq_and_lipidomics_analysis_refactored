@@ -29,7 +29,7 @@ msp_rna_pca <- function(io, paths, pooled) {
 
 # Figure S4F and old Figure 2C as they were assembled in FCGL_Fig2.ai: the per-cell-type ridges of the PC1 score at the top,
 # the hepatocyte volcano of the same contrast framed below, and a bracket from the hepatocyte row to that frame.
-# Until 23 December 2026 the two were simply stacked by patchwork and the assembly was hand-made in Illustrator.
+# Previously the two were simply stacked by patchwork and the assembly was hand-made in Illustrator.
 # Everything below is points from the top left corner of the page, as Illustrator counts them, measured off the
 # artwork. The ridge block sits further left on the old 2C page, where "Density per cell type" takes the right margin.
 MSP_PCA_PAGE <- c(width = 156, height = 337)
@@ -42,9 +42,9 @@ MSP_PCA_VOLCANO <- c(left = 20.36, top = 186.49, right = 150.07, bottom = 308.62
 
 # The two group names over the ridges and under the volcano, the row names and their ticks, the frame and the
 # bracket. The legend of both plots is off, so these are the only keys the panel carries.
-# Two weights since 30 December 2026 (James: "B-C has inconsistent line thickness"): MSP_PCA_CONNECTOR for what leads
+# Two weights: MSP_PCA_CONNECTOR for what leads
 # somewhere - the bracket, its line to the frame and the gene leaders, as the arrows from old 2A - and MSP_PCA_RULE for
-# axes, ticks, ridge baselines, the gate and the frame. The bracket was .5 pt, the baselines and the frame .3.
+# axes, ticks, ridge baselines, the gate and the frame.
 MSP_PCA_CONNECTOR <- .4
 MSP_PCA_RULE <- .2
 # Where Figure S4F stands on the assembled page of Figure S4 and its scale there, in points from the top left corner. The
@@ -123,7 +123,7 @@ MSP_2B_PAGE <- c(width = 137, height = 154)
 MSP_2B_LEFT <- 32; MSP_2B_RIGHT <- 134        # the ends of the x axis on that page
 MSP_2B_PITCH <- 22.6                          # row to row
 MSP_2B_ROWS <- 122 - MSP_2B_PITCH * (4:0)     # the five row baselines
-# James, 1 January 2027: the x axis title is one PLAIN line, "PC1 score". That is a deliberate exception to
+# The x axis title is one PLAIN line, "PC1 score". That is a deliberate exception to
 # msp_theme's habit of a bold keyword in an axis title; the assay is named in Figure 2A and in the legend.
 MSP_2B_TITLE_BASELINE <- 142.0
 
@@ -224,7 +224,7 @@ msp_expression_pca <- function(panel, io, paths) {
   genes <- if (chromosome) c("Xist", "Tsix", "Kdm6a", "Kdm5d", "Uty", "Ddx3y") else
     c("Cyp2b13", "Cyp2b9", "Stambpl1", "Mup20", "Slco1a1", "Cyp2d9")
   # "Difference (SD)", not "log2FC": the saved column is a difference of mean
-  # per-gene z-scores (see msp_rna_effects in saved_panels_common.R, 24 December 2026).
+  # per-gene z-scores (see msp_rna_effects in saved_panels_common.R).
   volcano <- msp_volcano(msp_rna_effects(io, paths, contrast), "Difference (SD)", colour,
     probability = "P.Value", label_ids = genes, cap = 25, italic = TRUE, first_submission = TRUE,
     placement = msp_pca_labels(chromosome))
@@ -250,8 +250,8 @@ msp_expression_pca <- function(panel, io, paths) {
 # in bold, ticks every ten and every five with only the ends and nought labelled, and the correlation on a leader
 # down to the fitted line. Its page is the footprint of that artwork. S4E, drawn by the same function, is unchanged.
 MSP_AGREEMENT_PAGE <- c(width = 197, height = 178)
-# The y title of old 2D runs along the panel's height, and the page is 178 pt tall. Measured on
-# 28 December 2026 from the rendered panel: the title is centred 73.3 pt below the page top and the
+# The y title of old 2D runs along the panel's height, and the page is 178 pt tall. Measured
+# from the rendered panel: the title is centred 73.3 pt below the page top and the
 # x tick labels start 145.2 pt below it, so no line of it may be longer than 2 * min(73.3 - 1.5,
 # 145.2 - 73.3) = 143.4 pt.
 MSP_2D_Y_TITLE_PT <- 143.4
@@ -266,7 +266,7 @@ msp_expression_agreement <- function(panel, io, paths) {
     msp_require(g, "testes_gonadosectomy", "ID")
     d <- merge(data.frame(ID = f$ID, RNA = f[["Testes vs Ovaries_tval_Hepatocytes"]]),
       data.frame(ID = g$ID, reference = g$testes_gonadosectomy), by = "ID")
-    # 28 December 2026: the panel has to read as a positive relationship. The saved contrast is
+    # The panel has to read as a positive relationship. The saved contrast is
     # signed GDX - sham, which is the only reason the correlation came out negative; negating it
     # gives sham - GDX, the direction the figure legend names. Nothing but the sign moves:
     # r is the same number with the opposite sign (-0.54 -> 0.54) and its p value is untouched,
@@ -300,7 +300,7 @@ msp_expression_agreement <- function(panel, io, paths) {
     placement <- data.frame(
       ID = label_genes,
       label_x = c(-20.945, -20.945, -26.917, 25.297, 12.448, 27.196),
-      # Mirrored in y with the contrast on 28 December 2026, so each name keeps its own point.
+      # Mirrored in y with the contrast, so each name keeps its own point.
       label_y = c(-9.877, -8.563, -1.408, 1.396, 8.692, 8.715),
       hjust = c(0, 0, 0, 1, 1, 1),
       lead_x = c(NA, NA, -25.293, NA, NA, 24.120), lead_y = c(NA, NA, -1.939, NA, NA, 9.215))
@@ -329,7 +329,7 @@ msp_expression_agreement <- function(panel, io, paths) {
       # the names cannot stretch the axes. Every name is drawn inwards, so none of them is cut.
       ggplot2::coord_cartesian(xlim = c(-25, 25), ylim = c(-10, 10)) +
       ggplot2::labs(x = msp_axis_title("Four Core Genotypes", "gonadal sex bias (t-statistic)", second_line = TRUE),
-        # The form of the x title, as in Figure 1C (30 December 2026). GDX is defined in the figure legend, which
+        # The form of the x title, as in Figure 1C. GDX is defined in the figure legend, which
         # also says which way the contrast runs (sham minus GDX); the axis no longer does.
         y = msp_axis_title("GDX", "gonadal sex bias (t-statistic)", second_line = TRUE)) +
       msp_markdown_titles(lineheight = 1.2) +
@@ -461,7 +461,7 @@ msp_xenium <- function(panel, io, paths) {
     examples$face <- ifelse(examples$gene %in% c("Cyp2b9", "C8a"), "bold.italic", "italic")
     p <- ggplot2::ggplot(d, ggplot2::aes(plot_logq, plot_effect, colour = group)) +
       # The curved gate, in the weight and colour Figure S4F and old Figure 2C draw theirs (msp_volcano's
-      # first_submission branch: solid black at 70 per cent, and 0.2 pt since 28 December 2026),
+      # first_submission branch: solid black at 70 per cent, and 0.2 pt),
       # so the three volcanoes of Figure 2 carry one line at the house rule weight.
       ggplot2::geom_line(data = gate_curve, ggplot2::aes(x, y, group = side), inherit.aes = FALSE,
         colour = "black", alpha = .7, linewidth = msp_pt_to_linewidth(.2)) +
@@ -522,7 +522,7 @@ msp_xenium <- function(panel, io, paths) {
     ggplot2::coord_cartesian(xlim = c(-1, 1) * max(abs(d$zonation_logfc)), ylim = c(-1, 1) * max(abs(d$sex_logfc))) +
     ggplot2::labs(x = msp_axis_title("Zonation", "bias (logFC)"), y = msp_axis_title("Sex", "bias (logFC)")) + msp_theme()
   # The XENIUM heading names both Xenium panels, so it is drawn at the start of their row by connectors_4() in
-  # scripts/reports/figure_connectors.R (29 December 2026). The plot keeps the 181 x 172 pt of its own page.
+  # scripts/reports/figure_connectors.R. The plot keeps the 181 x 172 pt of its own page.
   page_width <- 181
   page_height <- 194
   region <- c(0, 22, 181, 172)

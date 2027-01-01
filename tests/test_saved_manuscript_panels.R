@@ -114,7 +114,7 @@ stopifnot(zone$sex_biased == 4449L, zone$dual_bias == 2901L, zone$PC + zone$PP =
   nrow(msp_zonation("5D", io, paths)$data$pairs) == 24L,
   msp_zonation("S17B", io, paths)$data$selected$threshold == 4.4)
 
-# Panels are PDF only; Figure 4E lost its SVG on 21 December 2026.
+# Panels are PDF only; Figure 4E lost its SVG.
 local({
   folder <- tempfile("panel_formats_")
   dir.create(folder)

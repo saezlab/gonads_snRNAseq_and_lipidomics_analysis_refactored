@@ -15,10 +15,9 @@ Strain is recorded, age is not. Every Table S30 row that uses this cohort (S1H,
 S15A, S15E, S15F, S17E) gives the strain as **C57BL/6J wild type (Janvier
 Labs)**, and that is the only animal attribute the repository holds for TFN29.
 
-**Age is provisional and must not be published as it stands.** James, 25
-December 2026, asked about it for the Figure S17E culture-versus-fresh
-comparison: "should be in his thesis. B6J 12 weeks old if i remember
-correctly." That is a recollection, not a record. Before 12 weeks goes into the
+**Age is provisional and must not be published as it stands.** For the Figure S17E
+culture-versus-fresh comparison the age is taken as 12 weeks (C57BL/6J), from the
+experimenter's recollection and not from a record. Before 12 weeks goes into the
 Methods, Table S30 or a figure legend, it has to be read out of Oskar's thesis
 or an animal record, and this note replaced with the source.
 

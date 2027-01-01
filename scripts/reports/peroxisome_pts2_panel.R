@@ -25,8 +25,8 @@
 # What this panel does NOT claim: that any hormone arm is significant. Not one is, before
 # or after correction (lowest Benjamini-Hochberg q over the four hormone arms drawn here is
 # 0.55, Gnpat under oestradiol in males). The legend says "direction", never "effect", and
-# nothing on the panel is starred or bolded. James, 27 December 2026: "it's ok if it's not
-# significant, we can show the pvalue and use conservative language like 'direction'".
+# nothing on the panel is starred or bolded. A result that is not significant is shown with its
+# p value and worded conservatively.
 #
 # Nothing is refitted. Every value drawn is read from the saved fit:
 #   TableS10a_hormone_replacement_hepatocyte_genes.csv

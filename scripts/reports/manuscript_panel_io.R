@@ -114,8 +114,7 @@ MSP_TEXT_PT <- c(7, 9)
 MSP_AXIS_PT <- 0.2
 
 # The neutral emphasis colour for the enzyme this paper follows, Cers6, wherever a panel marks it apart from
-# the colour scheme it is drawn in rather than inside it. Figure S17F drew that marker in black until
-# 28 December 2026, when James asked for a dark grey instead; it is named here rather than written into one
+# the colour scheme it is drawn in rather than inside it. It is a dark grey; it is named here rather than written into one
 # script because Cers6 is marked out in old Figure 2E and in the knockdown read-outs too, and the three must not
 # drift apart. It is deliberately not one of the gonadal or zonation colours, and not black: a panel that
 # needs "this is the gene the figure is about" and nothing else uses this.
@@ -188,7 +187,7 @@ manuscript_panel_graphics <- function(plot, stem, width, height, bg = "white") {
   invisible(files)
 }
 
-# House labels of the supplementary panels, set when the panel is drawn (30 December 2026): a hyphen before a digit becomes
+# House labels of the supplementary panels, set when the panel is drawn: a hyphen before a digit becomes
 # U+2212; a label that is only a sex, with or without "Gonadal", a zone or a number of animals, takes the drawn sex
 # symbol; and a comparison of the sexes ("male - female", "male / female") takes the symbols. So does every
 # other "male" and "female", as in Figure 3C ("Male-biased", "Male gonadectomy"). A ggtext title is laid out word by word, so it is changed as a
@@ -442,8 +441,8 @@ msp_assert_labels_clear <- function(plot, points, placement, key, x, y, page_wid
 
 # Female or male symbol drawn as a circle and strokes, centred at x, y (grid units of the panel). Cairo PDFs
 # rotate a lone symbol character on some panels, so it is not set as text.
-# ONE LINE FOR EVERY SEX SYMBOL OF THE PAPER, main and supplementary (James, 30 December 2026: "same thickness sex symbols
-# throughout the paper"): the stem of Arial Bold at 8 pt, 296 of 2,048 units, so that a symbol looks as bold as the bold
+# ONE LINE FOR EVERY SEX SYMBOL OF THE PAPER, main and supplementary, so that all have the same
+# thickness: the stem of Arial Bold at 8 pt, 296 of 2,048 units, so that a symbol looks as bold as the bold
 # words beside it. scripts/core/sex_symbol.py has the same number for the Python panels.
 MSP_SEX_LINE_PT <- 296 / 2048 * 8
 
@@ -570,9 +569,8 @@ msp_p_plotmath <- function(p) {
 # The same values as ggtext markdown, with a power of ten below 0.001: "p = 0.0010", "p = 4.1 x 10^-8" with the exponent
 # raised. Draw with ggtext::geom_richtext().
 # bare_mantissa drops the trailing zero of a one-figure mantissa, so that "2.0 x 10^-11" is written
-# "2 x 10^-11" (James, 28 December 2026, of Figure 3G's column of four: "no trailing zero on the
-# mantissa"). It is an argument rather than the behaviour because Figure 6's brackets were set with
-# the trailing zero and are not this batch's to change; the two should be brought to one convention.
+# "2 x 10^-11", as in Figure 3G's column of four. It is an argument rather than the behaviour because Figure 6's
+# brackets are set with the trailing zero; the two should be brought to one convention.
 msp_p_markdown <- function(p, bare_mantissa = FALSE) vapply(p, function(x) {
   stopifnot(is.finite(x), x > 0)
   if (x >= .001) return(paste("*p* =", formatC(signif(x, 2), digits = 2, format = "fg", flag = "#")))
@@ -708,17 +706,14 @@ msp_page_sex <- function(sex, x, y, colour = "black") {
     grid::polylineGrob(msp_x(x + strokes$x), msp_y(y + strokes$y), id = strokes$id, gp = gp))
 }
 
-# THE SLICE THAT NAMES A COLUMN, since 28 December 2026, in millimetres and at ONE size for the whole paper.
-# James: "7F: make the lobule cartoons have the same height and orientation as in M, but keep their colouring and
-# text". Old Figure 6M draws 13.7 x 3.6 mm lying on its side with the vein at the left (towards = "right",
-# long_side = "bottom"); Figure S20B drew 48 x 12.912 pt (16.9 x 4.6 mm) the other way up, which is both a different
-# shape and a different height in the same figure.
+# THE SLICE THAT NAMES A COLUMN, in millimetres and at ONE size for the whole paper. Figure S20B's lobule
+# cartoons have the same height and orientation as old Figure 6M's and keep their own colouring and text:
+# 13.7 x 3.6 mm lying on its side with the vein at the left (towards = "right", long_side = "bottom").
 # WHY 3.6 mm IS THE NUMBER FOR BOTH. 3.6 mm is 10.2 pt and S20B writes PC, PP and PC+PP INSIDE its cartoons at the
-# paper's 7 pt floor, so the question was whether the type still clears both slanted ends at that height. Measured
+# paper's 7 pt floor, so the type has to clear both slanted ends at that height. Measured
 # with the panel's own guard rather than assumed: at 13.7 x 3.6 mm the tightest of the three names, PP on the
 # periportal ring, clears its ends by 1.44 pt, and PC and PC+PP by 2.63 and 4.35 pt. It fits, so the smallest
-# height that passes in both panels is the one old 6M already draws, and nothing is raised and no type is shrunk.
-# Old Figure 6M's wedges are unchanged by this; S20B's come to meet them.
+# height that passes in both panels is the one old 6M draws, and nothing is raised and no type is shrunk.
 MSP_COLUMN_SLICE_MM <- c(length = 13.7, width = 3.6)
 msp_column_slice_pt <- function() MSP_COLUMN_SLICE_MM * 72 / 25.4
 

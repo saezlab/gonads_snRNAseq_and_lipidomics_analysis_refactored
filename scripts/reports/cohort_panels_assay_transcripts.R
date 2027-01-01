@@ -15,21 +15,14 @@ assay_april_counts <- function(path) {
   list(counts = counts, condition = condition)
 }
 
-# Figure 5E's page width, in points. It was 85 pt until 28 December 2026, when the lobule cartoon was dropped
-# from Figure 5D and the 24 pt it freed in that row went to this panel, which James asked to be bigger. The
+# Figure 5E's page width, in points. The
 # width is carried here rather than changed in assay_scaled_box()'s default because Figure S9D and the Cyp2d9
 # efficiency panel are drawn by the same function and keep the 30 mm the three of them shared.
-# 87 pt since 30 December 2026 (James: "make E 20% smaller overall"); the 22 pt it frees went to 5F.
+# 87 pt leaves the rest of the row's width to 5F.
 ASSAY_FIG6E_WIDTH_PT <- 87
-# Figure 5E's page height, in points, carried here for the same reason the width is. It was 119 pt (42 mm) until
-# 28 December 2026, when James asked for the panel to be "a bit taller". Figure 5's middle row ends on F's ink at
-# 416.21 pt and E's page ran to 375.99, so E can grow 40.2 pt before it reaches that edge; at 155 pt it ends at
-# 411.99, which leaves the row's bottom edge and the G/H/I row below it exactly where they were. The panel grows
-# DOWNWARD, so its letter stays on the row's common baseline.
-# 202 pt from 29 December 2026, when Figure 5's three rows were set to one height. 183 pt since 30 December 2026
-# (James: "make 6E shorter and with x axis aligned with that of F"): the panel keeps the row's top and its x axis,
-# 18.01 pt above its foot, stands level with the x axis of 5F. 146 pt since later that day, 20% smaller each way:
-# the type keeps its size, the plot area shrinks, and the x axis stays level with that of 5F.
+# Figure 5E's page height, in points, carried here for the same reason the width is. The panel keeps the
+# row's top, and its x axis, 18.01 pt above its foot, stands level with the x axis of 5F. At 146 pt
+# the type keeps its size and only the plot area is smaller.
 ASSAY_FIG6E_HEIGHT_PT <- 146
 
 assay_april_efficiency <- function(input, genes, width_mm = NULL, height_mm = NULL) {
@@ -383,11 +376,10 @@ assay_lipid_treatment_panel <- function(fit) {
   list(panel = panel, table = fit$table)
 }
 
-# The Cyp2c family in the lipid-treated hepatocytes (Figure S11C December 2026).
+# The Cyp2c family in the lipid-treated hepatocytes (Figure S11C).
 #
-# James, of the Cyp2c38 paragraph: "was Cyp2c38 one of the genes affected by C22 treatment? there
-# should be a Supp panel addressing this, especially because of the loaded opening sentence of this
-# paragraph". It was not, and until commit ebfd6245 it could not be: filterByExpr dropped it, so it
+# The Results ask whether Cyp2c38 is itself one of the genes affected by the C22:0 treatment. It is
+# not. filterByExpr would drop it, so that it
 # had no row to read. It is held in the fit now, as every other assay_csb_fit() call holds the genes
 # its arm is about, and the answer is a flat null - logFC +0.003, p 0.997, BH q 0.999 on the C22:0
 # ceramide contrast. This panel is that answer, drawn, and it is the flattest estimate of the whole
@@ -398,11 +390,10 @@ assay_lipid_treatment_panel <- function(fit) {
 # shifts the TMM factors. The panel draws what the current fit says, and marks the five with a
 # filled disc rather than leaving the reader to read it off the q values.
 #
-# SCOPE, James, 28 December 2026 ("as you recommend"): the Cyp2c family only - Cyp2c38 and the nine
-# paralogues the filter keeps on their own. Not the wider partner list.
+# SCOPE: the Cyp2c family only - Cyp2c38 and the nine
 #
-# NO LOW-EXPRESSION FLAG anywhere in it (James, 28 December 2026: "please dont flag lowly expressed
-# genes"). The panel carries no filterByExpr threshold line, no "detection floor" annotation and no
+# NO LOW-EXPRESSION FLAG anywhere in it.
+# The panel carries no filterByExpr threshold line, no "detection floor" annotation and no
 # underpowered hedge. The genes are drawn in their own numerical order, not ranked by abundance, so
 # the panel says what each gene did and nothing about how much of it there was. The per-well
 # measurements are in the panel's source data for anyone who wants them.
@@ -444,7 +435,7 @@ assay_cyp2c_family_panel <- function(fit, contrast = "C22-Cer") {
   # ONE label, on the gene the panel exists for. Ten q values printed over ten intervals collide at
   # this width and are in-panel text the figure does not need: the filled disc already says which
   # genes reached BH 0.05, the legend says how many, and every q is in the panel's source data and
-  # in Table S21. James, 25 December 2026, asked for less in-panel text and less crowding.
+  # in Table S21.
   effects$label <- ifelse(effects$gene_name == "Cyp2c38",
     sprintf("log2FC %+.2f, q = %.3f", effects$logFC, effects$adj.P.Val), NA_character_)
 
@@ -453,7 +444,7 @@ assay_cyp2c_family_panel <- function(fit, contrast = "C22-Cer") {
     # THE PANEL'S CLAIM, asserted so that a refit which moves it fails loudly here rather than
     # drawing a different conclusion under the same legend. Cyp2c38 itself does not move; five of
     # its paralogues do, downwards and by less than half a doubling, and the panel draws both.
-    # (The queue entry of 28 December 2026 recorded the paralogues as all unchanged, with Cyp2c29
+    # (An earlier note recorded the paralogues as all unchanged, with Cyp2c29
     # at q = 0.19 the closest; that was measured on the fit BEFORE Cyp2c38 was held in it. Holding
     # it shifts the TMM factors, and on the current fit Cyp2c23, Cyp2c40, Cyp2c68, Cyp2c69 and
     # Cyp2c70 reach q < 0.05.)

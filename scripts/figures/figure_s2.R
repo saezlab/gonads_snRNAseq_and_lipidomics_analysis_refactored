@@ -5,9 +5,9 @@
 #
 # Sections in this file:
 #   S2A
-#   S2B (added 2026-12-01; was tmp_xo_lipidomics.R; writes Table S5)
-#   S2C (was S2B until 2026-12-01)
-#   S2D (was S2C until 2026-12-01)
+#   S2B (was tmp_xo_lipidomics.R; writes Table S5)
+#   S2C (formerly S2B)
+#   S2D (formerly S2C)
 #
 # One script per published supplementary figure. Each section loads its own
 # libraries and data, so any section can be run on its own; there is no shared
@@ -15,7 +15,7 @@
 # supp_figures/FigureS2.pdf by the call at the end.
 #
 # NOTE: object names inside each section keep the suffix they had before the
-# scripts were split one-per-figure on 2026-11-28 (e.g. _s7e in what is now
+# scripts were split one-per-figure (e.g. _s7e in what is now
 # S15C). Only the published panel ids were rewritten; the suffixes are local
 # to their section and renaming them would have touched far more code.
 
@@ -42,7 +42,7 @@
 # here.
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces a dead absolute path outside the repository (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -51,7 +51,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(dplyr)
@@ -171,7 +171,7 @@ for (i in which(panels_s1fi$class %in% emit_struct$class)) {
 
 ### Fig. S2 - XX vs XO female liver lipidomics (S2B) ###
 #
-# Added 2026-12-01 for Reviewer 1 point 13 (sex-chromosome effects on hepatic
+# Added for Reviewer 1 point 13 (sex-chromosome effects on hepatic
 # lipids). Was tmp_xo_lipidomics.R until 2026-12-01 (archived in
 # archive/pre_cleanup_20261201/).
 # Mice: 3-month-old females with ovaries, B6J.Cg-Y(IsXPAR;Y)Ei/EiJArnoMmucd;
@@ -191,8 +191,8 @@ for (i in which(panels_s1fi$class %in% emit_struct$class)) {
 # Red/blue: nominal p < 0.05 in XO vs XX (higher in XX / XO). Text: Spearman rho
 # over all matched lipids and after centring t within lipid class.
 # Table: figure_source_data/TableS5_XO_vs_XX_lipidomics.csv (all 942 lipids).
-# SUPERSEDED (25 Dec 2026): this section still merges the two facility exports itself, one row per
-# name, so its 942 lipids and every number in the NOTE below are from before the 22 December 2026
+# SUPERSEDED: this section still merges the two facility exports itself, one row per
+# name, so its 942 lipids and every number in the NOTE below are from before the
 # deduplication (Workflow 49). Figure S2B and Table S5 come from scripts/reports/cohort_panels_xo.R
 # (Workflow 19, --cohort=xo) on 799 lipids, 609 of them matched to FCG. The file written here goes to
 # FCGL_ROOT, not into the repository, and is not the released Table S5.
@@ -349,7 +349,7 @@ ggsave(
 # summed per sum composition / class within each mouse. Positive = male
 # (Testes), blue; negative = female (Ovaries), red.
 #
-# 2026-12-23: both lipid-matrix reads in this file (S2C here and S2D below) were
+# Both lipid-matrix reads in this file (S2C here and S2D below) were
 # repointed from the superseded data/metabolomics/Lipid_data_file_JPC_cleaned.csv
 # (1,254 features) to the canonical
 # data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv (1,069 features)

@@ -4,7 +4,7 @@
 #   Rscript scripts/reports/figure_connectors.R                 # to Figure1/, Figure3/ and orphaned_panels/
 #   Rscript scripts/reports/figure_connectors.R --output=DIR    # to a scratch directory
 #
-# Until 25 December 2026 these were the last hand-drawn parts of the main figures apart from the panel
+# Previously these were the last hand-drawn parts of the main figures apart from the panel
 # letters. None belongs to one panel: each runs from one linked page to another, or heads several, so a
 # panel's own PDF cannot hold it. They are drawn here on a transparent page of the whole artboard, 612 x
 # 792 pt, so that the link goes in at 100% with its top left corner on the artboard's, below the panels:
@@ -37,9 +37,8 @@ connector_path <- function(x, y, pt = .5) {
   ggplot2::annotate("path", x = x, y = y, linewidth = msp_linewidth(pt), linejoin = "mitre", lineend = "butt")
 }
 
-# SUB-PIXEL PHASE, 27 December 2026. James: "1e: the first segment of the line connecting the panel to D
-# has a different thickness to the rest." It is not in the vector - every segment of the 1E connector is
-# drawn at pt = .5 and measures 0.5 pt at 400 dpi - it is in the raster the manuscript Google Doc is
+# SUB-PIXEL PHASE. Without it the first segment of the line connecting 1E to 1D looks thicker than the
+# rest. The cause is not in the vector - every segment of the 1E connector is
 # given. That render is 200 dpi (publish_supp_figure_pngs.py, and the Stop hook that renders the main
 # figures), where 0.5 pt is 1.389 px, so where a stroke's centre falls on the pixel grid decides whether
 # it is laid down as one pixel row or two. Measured on the committed page: the horizontal at the 1D end
@@ -48,9 +47,9 @@ connector_path <- function(x, y, pt = .5) {
 # and it is what reads as a thicker first segment.
 #
 # connector_snap_pt() moves a coordinate to the centre of the pixel row it already falls in, which is at
-# most half a pixel, 0.18 pt. Figure 1 has used fig1_snap() and 0.4 pt since 31 December 2026 (figure_1_helpers.R): its grid gives every
+# most half a pixel, 0.18 pt. Figure 1 uses fig1_snap() and 0.4 pt (figure_1_helpers.R): its grid gives every
 # line one phase at 100, 200 and 300 dpi. The coordinates that go through either function land on the same phase and are laid down as one pixel row each - the way the segments
-# James is content with already render. The 0.5 pt weight is unchanged, and so is the PDF the printer
+# that fall well on the grid already render. The 0.5 pt weight is unchanged, and so is the PDF the printer
 # gets, to within 0.18 pt.
 CONNECTOR_DOC_DPI <- 200
 connector_snap_pt <- function(v) (floor(v * CONNECTOR_DOC_DPI / 72) + .5) * 72 / CONNECTOR_DOC_DPI
@@ -88,18 +87,16 @@ connector_assert_not_painted_over <- function(ink, figure, exempt = character(),
 ## ---- Figure 1 ----------------------------------------------------------------
 
 FIG1D_AT <- c(left = 225.40, top = 19.69)              # the link of Figure 1D on the artboard
-# The bracket at each class row of Figure 1D. x is the artwork's. The arms were 1.5 pt deep and the
-# span a fixed 12.54 pt until 27 December 2026, which read as a tick rather than a bracket and bore no
-# relation to the row it marked. James: "please add a square bracket (as in 3b and 3c to the right of the
-# hepatocyte part of the ridge plots) of the same width as the lipid species cloud", and "they should be
-# vertical, one per row and 4 rows in total, facing toward D and away from E-H" - which is the orientation
-# this bracket already had, so the work was depth and span.
+# The bracket at each class row of Figure 1D. x is the artwork's. It is a square bracket as wide as the
+# row's cloud of lipid species, like the brackets beside the hepatocyte rows of the ridge plots: shallower
+# arms and a fixed span would read as a tick and bear no relation to the row. The brackets are vertical,
+# one per row and four in total, facing D and away from E-H.
 #
 # DEPTH is copied from the brackets this paper already draws beside ridge-style rows: the inner
 # pericentral and outer periportal brackets of fcg_composition_panel() in cohort_panels_fcg.R, Figure 4A.
 # Measured on the committed results/figure_panels/Figure4/Figure4A.pdf, their spines stand at x = 153.668
 # and 171.125 and every arm is 1.871 pt long. (Figure 2E is now a gonadectomy scatter and old 3D a design
-# schematic, so the brackets James remembers are these.)
+# schematic.)
 #
 # SPAN is no longer a constant: each bracket is as tall as the ink of its own class's species cloud in
 # Figure 1D, measured from the rebuilt panel by connector_class_rows() - the jitter the points actually
@@ -232,7 +229,7 @@ connectors_1 <- function(io, paths) {
 ## ---- Figure 2 ----------------------------------------------------------------
 
 FIG2_TREE <- c(start = 212.756, bus = 244.348, tip = 279.700)
-# 28 December 2026: the five arrows take the one connector arrow of the paper - a 0.4 pt line and
+# The five arrows take the one connector arrow of the paper - a 0.4 pt line and
 # msp_page_arrow's head, 2.76 pt long and 1.6 pt half-width. They were a 0.5 pt line with a 3.454 x 3.989 pt
 # head, the last weight left from the artwork.
 FIG2_HEAD <- c(width = 3.2, depth = 2.76)

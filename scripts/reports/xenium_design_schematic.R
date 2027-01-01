@@ -4,8 +4,8 @@
 #   Rscript scripts/reports/xenium_design_schematic.R --output=DIR    # to a scratch directory
 #
 # 2C is three labels, two arrows and three icons: the wild-type livers, the microarray they were cored
-# into, and the instrument that read it. It was a hand-made panel with every icon placed as a bitmap
-# until 24 December 2026, so the paper's hard rule applies to it like any other panel: derived from
+# into, and the instrument that read it. It was once a hand-made panel with every icon placed as a bitmap,
+# so the paper's hard rule applies to it like any other panel: derived from
 # scripts and data here, written to results/figure_panels/, linked into Illustrator and never embedded
 # Nothing below is traced or copied from the artwork except geometry.
 #
@@ -30,7 +30,7 @@
 # rule asks for; but their shapes carry no information and nothing asserts them. The analyser is the
 # one icon of the three design schematics with no counterpart anywhere else in the repository.
 #
-# GEOMETRY, measured from FCGL_Fig2.ai (24 December 2026). Vector positions are read from the file
+# GEOMETRY, measured from FCGL_Fig2.ai. Vector positions are read from the file
 # itself; the bitmap icons were measured as ink boxes at 600 dpi, because a placed bitmap carries
 # transparent padding and its frame is not where its drawing is. Everything is placed in absolute
 # points from the top left of the artboard. Hard-coded coordinates are correct here, not a smell.

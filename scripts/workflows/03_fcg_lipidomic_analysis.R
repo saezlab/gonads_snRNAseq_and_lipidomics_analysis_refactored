@@ -11,7 +11,7 @@
 #' Key improvements:
 #' - Uses modular functions from core/ and visualization/
 #' - 80% code reduction vs. legacy script
-#' - Reproduced the original analysis when written; since 22 Dec 2026 it reads the deduplicated lipids
+#' - Reproduced the original analysis when written; it reads the deduplicated lipids
 #' - Cleaner, more maintainable, better documented
 #'
 #' Analysis steps:
@@ -24,11 +24,11 @@
 #' 5. Lipid class enrichment analysis
 #' 6. Lipid class enrichment plot (paper figure: jitter + crossbar)
 #' 7. Network analysis (LINEX2)
-#' 7.5. (removed 22 December 2026: lipid structural bubble plots, see the note in the code)
+#' 7.5. (removed: lipid structural bubble plots, see the note in the code)
 #' 8. Summary statistics
 #'
 #' Key findings:
-#' - 648 of 1,069 lipids (61%) are gonad-dependent (FDR < 0.05; 744 of 1,254 before the 22 Dec 2026
+#' - 648 of 1,069 lipids (61%) are gonad-dependent (FDR < 0.05; 744 of 1,254 before the
 #'   deduplication; the 773 of 1,254 in the frozen gonade_type_ttop.csv is an older fit)
 #' - NO lipids show sex chromosome effects
 #' - Male-biased: TG, DG, glycerophospholipids (PI, PE, LPE, PA, LPC, PG, PC)
@@ -77,7 +77,7 @@ source("scripts/visualization/heatmaps.R")
 #   --gdx-untransformed  do NOT log2-transform the GDX intensities before limma. This
 #                      reproduces the released fit, which ran on untransformed TIC.
 #   --gdx-log2         explicit no-op kept for older run scripts: log2 before limma has
-#                      been the default since 21 December 2026 (see the note below).
+#                      been the default (see the note below).
 # ------------------------------------------------------------------------------
 .w03_args <- commandArgs(trailingOnly = TRUE)
 .w03_arg <- function(key, default) {

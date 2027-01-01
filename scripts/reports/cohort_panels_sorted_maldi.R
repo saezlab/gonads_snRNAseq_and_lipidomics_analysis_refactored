@@ -31,7 +31,7 @@ sorted_maldi_species <- function(path) {
     lines <- assay_sorted_fraction_lines(path, mode, export)
     meta <- utils::read.delim(text = sub("\r$", "", lines[-seq_len(4L)]), check.names = FALSE, quote = "",
       colClasses = c(`Alignment ID` = "character"))
-    # Realigned on Alignment ID since 22 December 2026 (gap B): the profile rows are now the
+    # Realigned on Alignment ID (gap B): the profile rows are now the
     # Workflow 49 kept features under their Workflow 50 crosswalk names, so matching on the
     # delivery's own metabolite name no longer identifies them.
     meta <- meta[match(profiles$features$alignment_id, meta[["Alignment ID"]]), ]
@@ -230,7 +230,7 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
     all$n_sorted_significant, SORTED_MALDI_ALPHA))
   msp_panel(plot, list(sorted_maldi_ions = result$ions, sorted_maldi_summary = result$summary,
     sorted_maldi_zonation = result$zonation, sorted_maldi_species = result$species,
-    sorted_maldi_expt2_ions = result$expt2_ions), 68, 56)  # 95 + 68 mm, with S15G: the three share a row of Figure S15 (28 Dec 2026)
+    sorted_maldi_expt2_ions = result$expt2_ions), 68, 56)  # 95 + 68 mm, with S15G: the three share a row of Figure S15
 }
 
 # ---------------------------------------------------------------------------------
@@ -238,7 +238,7 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
 #
 # It is drawn in the format of the MALDI zonation x sex scatter below it, Figure 4H: a page of the same size,
 # symmetric axes, one-line axis titles with a bold keyword, and the Figure 4 ions named on their points in 7 pt
-# bold with a leader. The sex-agnostic panel comes before the sex-biased one (James, 28 December 2026).
+# bold with a leader. The sex-agnostic panel comes before the sex-biased one.
 #
 # ONLY THREE OF THE FOUR ION NAMES CAN BE DRAWN, and that is a fact about the sorted lipidome, not a
 # choice. CerP 40:1;O2 (m/z 700.56) has no sorted measurement at all - the sorted
@@ -331,8 +331,8 @@ sorted_maldi_zonation_panel <- function(path) {
         ions$maldi_zonation <= SORTED_MALDI_ZONATION_LIMITS$maldi[2L] + 1e-6))
   mean_row <- rho[rho$contrast == "mean of sexes", ]
   # One point is one ion averaged over both sexes, so it is not itself male or female and takes no sex colour: every
-  # point is grey, and the named ones are black (James, 30 December 2026: "feels a bit weird to use the colours from
-  # H before H"). The group Figure 4H puts the ion in stays in the source table and serves the naming rule.
+  # point is grey, and the named ones are black. The group Figure 4H puts the ion in stays in the source table and
+  # serves the naming rule.
   maldi <- new.env()
   sys.source("scripts/core/maldi_msi/maldi_msi_analysis.R", envir = maldi)
   stopifnot("A Figure 4G ion has no Figure 4H group" = all(ions$maldi_category %in% names(maldi$MALDI_ZONE_SEX_COLOURS)))
@@ -363,8 +363,7 @@ sorted_maldi_zonation_panel <- function(path) {
         abs(named$text_y) + named$half < y_range[2L] - 2 * per_pt[2L]))
   plot <- ggplot2::ggplot(ions, ggplot2::aes(sorted_zonation, maldi_zonation)) +
     ggplot2::geom_point(colour = "grey68", size = 1.05) +
-    # Figure 4H's zonation cutoff, on both axes because both are zonation, in 4H's own line style (James,
-    # 29 December 2026: "get rid of trend line, put the same threshold lines in as H").
+    # Figure 4H's zonation cutoff, on both axes because both are zonation, in 4H's own line style, and no trend line.
     ggplot2::geom_vline(xintercept = c(-1, 1) * FIG5G_THRESHOLD, linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_hline(yintercept = c(-1, 1) * FIG5G_THRESHOLD, linetype = "dashed", colour = "grey32", linewidth = .24) +
     ggplot2::geom_segment(data = named, ggplot2::aes(x = segment_x, y = text_y, xend = sorted_zonation,
@@ -375,8 +374,8 @@ sorted_maldi_zonation_panel <- function(path) {
     ggplot2::scale_x_continuous(breaks = seq(-.5, .5, .25), labels = msp_sparse_labels(c(-.5, 0, .5))) +
     ggplot2::scale_y_continuous(breaks = c(-.4, -.2, 0, .2, .4), labels = msp_sparse_labels(c(-.4, 0, .4))) +
     ggplot2::coord_cartesian(xlim = FIG5G_LIMITS$x, ylim = FIG5G_LIMITS$y, clip = "off") +
-    # One line each, with the defining word in bold, as Figure 4H sets its two (James, 28 December 2026:
-    # "format-wise as close as possible"). The quantity is the same; it is said in fewer words.
+    # One line each, with the defining word in bold, as Figure 4H sets its two.
+    # The quantity is the same; it is said in fewer words.
     ggplot2::labs(x = msp_axis_title("Sorted hepatocytes", "(log2 PC / PP)"),
       y = msp_axis_title("MALDI-MSI", "(log2 PC / PP)")) +
     msp_theme()

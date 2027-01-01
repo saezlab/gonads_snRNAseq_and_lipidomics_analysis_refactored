@@ -437,7 +437,7 @@ C["WD_PLOIDY"] = dict(ds="Chronic diet cohort CF453, standard-diet mice whose li
 
 # ---------------------------------------------------------- pure C57BL/6J at the same age
 # CSB343: the second genetic background behind Figures S19A and S19B. Standard diet only, its own
-# batch, six mice per sex. Entered the Workflow 49 intake on 24 December 2026 and was used by no
+# batch, six mice per sex. Entered the Workflow 49 intake and was used by no
 # panel until Workflow 51 drew the comparison.
 b6 = Counter(r["class"] for r in rd("data/metabolomics/b6_38wk_liver_csb343/b6_38wk_liver_csb343_samples.csv",
                                     "Lipidomics sample sheet, b6_38wk_liver_csb343"))
@@ -559,8 +559,8 @@ PANELS = [
  ("5", "D", "Four representative zonal gene-lipid subnetworks", ["FCG_ZON", "FCG_LIP"], "-", "Fig5D"),
  ("5", "E", "Mtmr11 knockdown RNA level", ["KD_MTMR11"], "n = 4 wells per condition; single preparation pooled from 2 animals", "Fig5E"),
  ("5", "F", "Mtmr11: male PP in vivo r vs in vitro KD lipid t", ["FCG_ZON", "FCG_LIP", "KD_MTMR11_LIP"], "22 male FCG mice; n = 4 per group", "Fig5F"),
- # The spatial-sorting design cartoon was 5I until 28 December 2026, when it was folded into Figure 4F
- # (4H since 1 January 2027) and dropped from Figure 5; the chain panel that was J took the letter back.
+ # The spatial-sorting design cartoon was 5I until it was folded into Figure 4F
+ # (4H) and dropped from Figure 5; the chain panel that was J took the letter back.
  ("6", "A", "Western diet study design", ["WD"], "n = 7 per sex and diet", "Fig6A"),
  ("6", "B", "Composite liver pathology score by sex and diet", ["WD"], "n = 7 mice per sex and diet", "Fig6B"),
  ("6", "C", "Representative H&E sections by sex and diet", ["WD"], "representative", "Fig6C"),
@@ -722,8 +722,8 @@ SPECIAL = {  # per-panel overrides on top of the cohort join
  ("S18", "B"): dict(ex_add=" Liver weight missing for 1 female WD mouse (verified in data/cohorts/cf453/Mouse_phenotypes.csv)."),
  ("S5", "C"): dict(n_add=VEHICLE_22), ("S5", "D"): dict(n_add=VEHICLE_22),
 }
-# ("5", "I") was here while 5I was the spatial-sorting design cartoon; it left Figure 5 for Figure 4F on
-# 28 December 2026 and Figure 5I was then the N-acyl chain panel (S17H since 31 December 2026), which is not a schematic.
+# ("5", "I") was here while 5I was the spatial-sorting design cartoon; it left Figure 5 for Figure 4F
+# and Figure 5I was then the N-acyl chain panel (S17H), which is not a schematic.
 SCHEM = {("1", "A"), ("1", "I"), ("2", "A"), ("2", "C"), ("3", "D"), ("3", "H"), ("4", "D"), ("4", "H"), ("6", "A")}
 
 idx = json.load(open(track("docs/manuscript_index.json", "panel -> workflow/asset map")))

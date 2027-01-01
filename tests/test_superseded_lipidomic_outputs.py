@@ -1,7 +1,7 @@
 """No live script may read the seventeen pre-deduplication Workflow 03 outputs.
 
 25 December 2026. `results/current/01_.../lipidomic/` holds seventeen files last
-written on 20 November 2026 on the 1,254-feature lipid matrix, beside their
+written on the 1,254-feature lipid matrix, beside their
 22 December replacements on the deduplicated 1,069-feature panel. The refactored
 Workflow 03 no longer writes any of them, and they cannot be deleted without
 editing `docs/provenance/result_layout_20261120.csv`, whose 463 rows

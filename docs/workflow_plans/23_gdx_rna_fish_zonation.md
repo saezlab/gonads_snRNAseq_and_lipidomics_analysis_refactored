@@ -157,7 +157,7 @@ Female sham versus male sham: no difference under any rule (p ≥ 0.25).
 ## Vulnerabilities and decisions
 
 - **Autoexposure: never compare absolute intensity between sections.** All slide-scanner images were acquired with
-  autoexposure (James, 17 December 2026).
+  autoexposure.
 - **csb327: Cy3 exposure is fully confounded with genotype.** All wild-type sections were imaged at 0.445 s and all hetKO
   sections at 0.726 s, so a Cyp2f2 intensity difference cannot be attributed to genotype, and no statistical adjustment
   can separate the two. The local standardisation cancels gain and offset, but not differences in noise or saturation.

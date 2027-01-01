@@ -9,7 +9,7 @@ expect_error <- function(expr, message) {
 paths <- cf6_revised_input_paths()
 lipid_tests <- read_csv(paths[["lipids"]])
 b <- cf6_revised_lipids(lipid_tests)
-# 966 Workflow 49 lipids since 22 Dec 2026 (before: 1129, 39 female, 228 male; SM(40:1;O2) and PE(40:1) were labelled
+# 966 Workflow 49 lipids (before: 1129, 39 female, 228 male; SM(40:1;O2) and PE(40:1) were labelled
 # where PI(17:0_20:3) and SM(38:1;O2(FA 18:0)) now are). Ids are Workflow 49 rows.
 stopifnot(nrow(b) == 966L, sum(b$larger_diet_effect == "female") == 28L,
   sum(b$larger_diet_effect == "male") == 221L,

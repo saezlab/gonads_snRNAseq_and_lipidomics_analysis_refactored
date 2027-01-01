@@ -1,8 +1,6 @@
 # ONE THICKNESS FOR EVERY CONNECTOR ARROW IN EVERY FIGURE.
 #
-# James, 27 December 2026, on the arrows left of Figure 6C: "the arrows to the left of panel c have
-# inconsistent thickness - please harmonise, and also make this a rule across the figures that such
-# arrows should always have the same thickness".
+# Connector and flow arrows have the same thickness in every figure.
 #
 # THE RULE. Every connector or flow arrow - an arrow that carries the reader from one thing to the
 # next - is drawn with a 0.4 pt shaft. 0.4 pt is msp_page_arrow()'s own default and was already the
@@ -25,36 +23,18 @@
 # lines (which the rule excludes in terms) and the four that carry a stroke of their own are all in
 # scripts that produce no indexed panel and are no workflow's entrypoint. See the note there.
 #
-# James, 28 December 2026, of Figure 2B: "the arrows under the B symbol have inconsistent thickness.
-# i feel like this is happening alot. can you pls check all figures for such an issue, and also make
-# a general rule that such arrows should always have the same thickness (pick one)." A sweep that
-# day found NINE ggplot arrow() call sites outside the helpers, at widths from 0.12 to 1.2 ggplot
-# linewidth units - 0.26 to 2.56 pt, since pt = linewidth x 2.134 - against the 0.4 pt standard:
+# A sweep of all figures found NINE ggplot arrow() call sites outside the helpers, at widths
+# from 0.12 to 1.2 ggplot linewidth units - 0.26 to 2.56 pt, since pt = linewidth x 2.134 - against
+# the 0.4 pt standard. They are in scripts/figures/figure_3.R, figure_6.R and figure_s12.R,
+# scripts/reports/cf453_study_design_panel.R (0.40 pt, correct) and scripts/workflows/
+# 02_fcg_pseudobulk_analysis.R and 03_fcg_lipidomic_analysis.R. Before fixing one, check it still
+# produces a committed panel - scripts/figures/ is partly superseded, so some of these draw nothing
+# that reaches the paper.
 #
-#   scripts/figures/figure_3.R:124                     0.12   ~0.26 pt
-#   scripts/figures/figure_6.R:431                     0.25   ~0.53 pt
-#   scripts/figures/figure_s12.R:196                   lwd    variable
-#   scripts/figures/figure_s12.R:233                   0.7    ~1.49 pt
-#   scripts/reports/cf453_study_design_panel.R:106,110 msp_linewidth(.4)   0.40 pt - correct
-#   scripts/workflows/02_fcg_pseudobulk_analysis.R:945,1385   1.2   ~2.56 pt
-#   scripts/workflows/03_fcg_lipidomic_analysis.R:561  default
-#
-# Line numbers are as of 28 December 2026 and will move. Before fixing one, check it still produces
-# a committed panel - scripts/figures/ is partly superseded, so some of these may draw nothing that
-# reaches the paper - and record the dead ones so the next sweep does not re-find them.
-#
-# EXTENDING THIS TEST to cover arrow() is the remaining work. It was deliberately NOT done on
-# 28 December because six agents were rewriting those same scripts at the time, and a migration list
-# keyed on file and line would have been stale before it was committed. Write it once the batch has
-# landed, keyed on the file and the literal width rather than on a line number.
-#
-# THE MIGRATION LIST. The rule was agreed on 27 December 2026 and applied the same day to the arrows
-# it was raised about and to the schematics that shared their geometry. Six scripts were still at
-# their artwork-measured weights when this test was written, and they are listed below WITH the
+# THE MIGRATION LIST holds scripts still at their artwork-measured weights, WITH the
 # weight they are at, so that the list cannot be used as a place to hide a new one: an entry whose
 # call has gone, or whose weight has changed to anything but 0.4, fails here as loudly as a new
-# offender does. The list may only shrink. Each is one constant and belongs to the agent who owns
-# that figure.
+# offender does. The list may only shrink.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 
 ARROW_PT <- .4
@@ -64,7 +44,7 @@ ARROW_SHAFT <- list(msp_arrow_pt = list(name = "pt", position = 5L, default = NA
   msp_page_arrow = list(name = "line", position = 3L, default = .4))
 
 # Scripts still at their own weight, each as script -> the shaft it passes. Shrink only.
-# The migration list is EMPTY as of 28 December 2026: every arrow helper in the repository draws the
+# The migration list is EMPTY: every arrow helper in the repository draws the
 # paper's one connector weight. It may only shrink, so it can never be used again.
 ARROW_MIGRATION <- list()
 
@@ -178,9 +158,9 @@ for (script in names(ARROW_MIGRATION)) {
 stopifnot("The arrow-weight migration list has grown; it is empty and may only stay so" =
   length(ARROW_MIGRATION) == 0L)
 
-# The two schematics swept on 27 December 2026, named so that a revert is caught by name and not
-# only by the sweep above: the spatial sorting schematic's own constant (it was Figure 5I until
-# 28 December 2026 and is now unplaced, bound for Figure 4E), and the hepatocyte perturbation design's pair, which old 3D and 3H read.
+# Two schematics named so that a revert is caught by name and not
+# only by the sweep above: the spatial sorting schematic's own constant (once Figure 5I, now unplaced),
+# and the hepatocyte perturbation design's pair, which old 3D and 3H read.
 source("scripts/reports/manuscript_panel_io.R")
 stopifnot("msp_page_arrow()'s default shaft is no longer the paper's one connector weight" =
     formals(msp_page_arrow)$line == ARROW_PT,
@@ -190,7 +170,7 @@ stopifnot("msp_page_arrow()'s default shaft is no longer the paper's one connect
     resolve("SSD_ARROW_PT") == ARROW_PT,
   "Figures old 3D and 3H no longer draw their arrows at the paper's one connector weight" =
     resolve("FIG3D_ARROW_PT") == ARROW_PT,
-  # The four schematics swept on 28 December 2026, which emptied the migration list.
+  # Four more schematics that hold the one weight.
   "Figure 1I no longer draws its arrows at the paper's one connector weight" =
     resolve("FIG1I_ARROW_PT") == ARROW_PT,
   "The Cyp2c38 hetKO design no longer draws its arrows at the paper's one connector weight" =

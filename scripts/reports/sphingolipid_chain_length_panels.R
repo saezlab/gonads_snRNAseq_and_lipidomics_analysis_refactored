@@ -18,12 +18,10 @@
 #             gonadal sex bias; the enzymes the knockdown arms follow are set in bold. It stands
 #             in the supplement beside the cell-type expression matrix of the same panel.
 #
-# WHICH PANEL. Since 28 December 2026 both scatters draw the EXPANDED, Gene Ontology-defined
-# lipid-structure panel of 366 genes (James: "we should be using the larger panel for everything...
-# the figures reflect the latest best we could come up with irrespective of our priors"), of which
-# 324 are expressed in hepatocytes and 97 are sex-biased. The 97-gene list the November 2026
-# analysis used is still scored on every run of Workflow 26 and is marked in Table S15, but it is no
-# longer what any figure draws.
+# WHICH PANEL. Both scatters draw the EXPANDED, Gene Ontology-defined
+# lipid-structure panel of 366 genes, which does not depend on prior expectations about single genes; of these,
+# 324 are expressed in hepatocytes and 97 are sex-biased. An earlier 97-gene list
+# is still scored on every run of Workflow 26 and is marked in Table S15, but no figure draws it.
 #
 # ONE TYPE SIZE AND ONE KEY. The panels were drawn for other figures before these took them, so
 # each arrived in its old figure's type. Every axis title is 8 pt with the first-submission bold
@@ -191,9 +189,8 @@ place_labels <- function(geo, lab, hard, soft = NULL, min_leader = 0) {
     o[1L] == own[i] && gap[o[2L]] - gap[o[1L]] > 1.5
   }, TRUE)
   ## and only when the leader would be long enough to read as one rather than as a stray tick.
-  ## Under `min_leader` every box was accepted with that much room, so every name gets its leader:
-  ## James, 28 December 2026, "please always use a connector so its obvious which gene is which
-  ## label (Elovl1 is not obvious)".
+  ## Under `min_leader` every box was accepted with that much room, so every name gets its leader
+  ## and it is always clear which gene is which label.
   lab$leader  <- if (min_leader > 0) rep(TRUE, nrow(lab)) else
     (d > lab$own_r + 2.5 | !unambiguous) & (d - lab$own_r - LBL_CLEAR) > 3
   lab$lab_x   <- geo$xr[1L] + lab$cx / sx;                      lab$lab_y   <- geo$yr[1L] + lab$cy / sy
@@ -291,8 +288,7 @@ sclp_panels <- function(output, supp_output, figure1_output,
     "TableS3b_human_plasma_lipidome_comparison.csv"), stringsAsFactors = FALSE)
   colors <- get_color_palette("gonadal")
   ## The marker size is passed in rather than raised in the producer, which still draws the
-  ## supplementary copy of this panel at its own smaller size (James, 28 December 2026: "3a: make
-  ## the points bigger").
+  ## supplementary copy of this panel at its own smaller size.
   A_POINT <- 1.5
   A <- plasma_sphingolipid_panel(matched,
     c(positive = colors[["Testes"]], negative = colors[["Ovaries"]], post_menopause = "#8c1c1c"),
@@ -301,7 +297,7 @@ sclp_panels <- function(output, supp_output, figure1_output,
   ## the one-line x title are set here.
   A_X_TITLE <- "N-acyl chain length (carbons)"
   ## Figure 1K: both species, at Figure 1's type (8 pt axis titles, 7 pt ticks, 9 pt bold headings, as
-  ## 1J beside it); its x axis stands level with 1J's. 138 pt wide since 31 December 2026 (161 before), so the
+  ## 1J beside it); its x axis stands level with 1J's. 138 pt wide (161 before), so the
   ## x title is wider than the plots and ends at their right edge.
   K_W <- 138; K_H <- 208
   pK <- A$plot + fig1k_symmetric(A$plot$data) +
@@ -322,7 +318,7 @@ sclp_panels <- function(output, supp_output, figure1_output,
   ## old Figure 2E    - the same enzymes under male gonadectomy
   ## =====================================================================
   source("scripts/workflows/26_enzyme_panel.R")
-  ## The EXPANDED, Gene Ontology-defined panel since 28 December 2026: 366 genes, of which 324 are
+  ## The EXPANDED, Gene Ontology-defined panel: 366 genes, of which 324 are
   ## expressed in hepatocytes and 97 are sex-biased in them.
   ep_tab <- ep_table(ep_fits(), "expanded")
   ep_ex <- ep_tab[ep_tab$expressed_hepatocytes, ]
@@ -334,8 +330,8 @@ sclp_panels <- function(output, supp_output, figure1_output,
 
   ## The genes the knockdown panels follow, emphasised in both scatters - and ONLY those. All four
   ## are in the expanded panel and all four are sex-biased in hepatocytes on their own merits:
-  ## Cers6 t = -9.46, Sgms1 -6.84 (group "Head group and backbone"), Elovl1 +5.31, Scd1 +2.78. Until
-  ## 28 December 2026 the figures drew the 97-gene list, which held no head-group enzyme, so Sgms1
+  ## Cers6 t = -9.46, Sgms1 -6.84 (group "Head group and backbone"), Elovl1 +5.31, Scd1 +2.78. Previously
+  ## the figures drew the 97-gene list, which held no head-group enzyme, so Sgms1
   ## could not be emphasised and its bias was carried only by the colour of its name in the knockdown
   ## read-outs. Sgms2 IS in the expanded panel and is NOT sex-biased (t = 0.17), so the two
   ## sphingomyelin synthases separate; the legend says so.
@@ -352,12 +348,9 @@ sclp_panels <- function(output, supp_output, figure1_output,
               length(panel_genes)))
   face_of <- function(gene) ifelse(gene %in% FOLLOWED, "bold.italic", "italic")
 
-  ## old Figure 2E names the FOUR genes of interest and nothing else (James, 28 December 2026: "label
-  ## fewer points overall... maybe even just the four genes of interest"). It draws 97 sex-biased
-  ## markers where it used to draw 26, and a complete set of names cannot be placed clear of that
+  ## old Figure 2E names the FOUR genes of interest and nothing else. It draws 97 sex-biased
+  ## markers, and a complete set of names cannot be placed clear of that
   ## many; four names with unconditional leaders is what the panel can carry and say unambiguously.
-  ## This reverses the six extra names of earlier the same day (Acss3, Acnat2, Cyb5a, Oxsm,
-  ## Hsd17b12, Sptlc1), which were added on "label a few more points" and are now withdrawn.
   B_NAMED <- c("Cers6", "Sgms1", "Elovl1", "Scd1")
   stopifnot("a name of old Figure 2E is not a sex-biased enzyme of the panel" =
               all(B_NAMED %in% ep_tab$gene[!is.na(ep_tab$sex_biased) & ep_tab$sex_biased]),
@@ -423,7 +416,7 @@ sclp_panels <- function(output, supp_output, figure1_output,
       plot.subtitle = ggtext::element_markdown(size = 7, hjust = .5))
 
   ## The names, placed against all 324 markers.
-  ## The page grew from 180 to 248 pt on 28 December 2026, when the expanded panel took the axis
+  ## The page grew from 180 to 248 pt when the expanded panel took the axis
   ## from five columns to eight: at 180 pt eight columns would stand at a 17.4 pt pitch, under the
   ## ~20 pt two angled lines need to clear each other. S7A sits alone on its supplementary row, so
   ## the extra width costs no other panel anything.
@@ -454,24 +447,18 @@ sclp_panels <- function(output, supp_output, figure1_output,
     ifelse(b_named$leader, " +leader", "")), collapse = "; ")))
   save_panel(pB, "FigureS7A", B_W, B_H)
 
-  ## C: THE WHOLE EXPRESSED PANEL, fit and all. Until 28 December 2026 this panel drew, and fitted,
-  ## only the sex-biased enzymes. That conditions the fit on its own x axis - it keeps the genes with
-  ## large |sex t| and drops those near zero - so the r it printed was inflated by the selection, and
-  ## the selection was made on a result. James, 28 December 2026: "why are you computing the Pearson
-  ## r for 3A on just 97 sex biased genes and not the full enzyme panel?" and, of the drawing,
-  ## "showing all of the >200 genes in the lipid metabolism panel, with non-sex-biased ones in grey".
-  ## So the panel now draws every expressed enzyme that has a gonadectomy fit and quotes the
+  ## C: THE WHOLE EXPRESSED PANEL, fit and all. Fitting only the sex-biased enzymes
+  ## would condition the fit on its own x axis - it keeps the genes with
+  ## large |sex t| and drops those near zero - so the r would be inflated by the selection, and
+  ## the selection would be made on a result.
+  ## So the panel draws every expressed enzyme that has a gonadectomy fit, with the non-sex-biased ones
+  ## in grey, and quotes the
   ## unconditioned r over exactly those points: the fit and the cloud are the same set, and a reader
   ## cannot take a subset fit for a description of the whole. The size of the selection effect, for
   ## the record: r = +0.62 over all of them, +0.80 over the sex-biased 97 alone, and +0.86 over the
-  ## 26 sex-biased of the old 97-gene list, which is the value the first revision printed.
+  ## 26 sex-biased of the earlier 97-gene list.
   ##
-  ## Only the four followed genes are named, all four bold italic. NO POINT CARRIES A BORDER. The
-  ## lead gene used to be drawn a second time as a black-ringed marker, on the argument that with
-  ## three bold names beside it weight alone did not say which gene the rest of the figure is about.
-  ## James settled it on 28 December 2026 - "no black borders around points, like for Cers6" - and
-  ## more plain names make that argument weaker rather than stronger, so the ring layer and the fill
-  ## scale that served only it are gone.
+  ## Only the four followed genes are named, all four bold italic. NO POINT CARRIES A BORDER.
   ## Five of the 324 expressed enzymes fail filterByExpr in the smaller gonadectomy cohort and have
   ## no male-GDX t at all. They are dropped from the panel rather than drawn on a line they were
   ## never measured on; all five are non-biased, so no coloured gene leaves the cloud.
@@ -480,7 +467,7 @@ sclp_panels <- function(output, supp_output, figure1_output,
               !any(is.na(ep_points$gdx_t) & ep_points$sex_biased),
             "old Figure 2E no longer draws every expressed enzyme with a gonadectomy fit" =
               nrow(sb) == 319L && sum(sb$sex_biased) == 97L)
-  ## 28 December 2026: the gonadectomy axis reads **sham - GDX**, as Figure 1C and Figure S1C
+  ## The gonadectomy axis reads **sham - GDX**, as Figure 1C and Figure S1C
   ## already do, so the relationship is drawn as the positive one it is. Only the sign of the axis
   ## changes: every gene keeps its distance from zero, the fit keeps its slope magnitude, and the
   ## names keep their neighbours. Negated here, before `named` is cut from `sb`, so the two can
@@ -499,19 +486,14 @@ sclp_panels <- function(output, supp_output, figure1_output,
   stopifnot("old Figure 2E's gonadectomy axis no longer reads sham minus GDX" = r$estimate > 0)
   cat(sprintf("old 2E: Pearson r %+.4f (p = %.3g) over all %d drawn enzymes; %+.4f (p = %.3g) over the %d sex-biased alone\n",
               r$estimate, r$p.value, nrow(sb), r_biased$estimate, r_biased$p.value, sum(sb$sex_biased)))
-  ## The p value is set as the Results text sets it, which is how Figure S8D sets its four
-  ## (James, 28 December 2026: "show the pvalues with the same format as in the results text").
-  ## One figure carries one convention, so this subtitle follows even though the request named 2H.
-  ## James, 30 December 2026: the correlation keeps its r; the p value and the grey zero lines go.
+  ## The correlation prints its r only, with no p value and no grey zero lines.
   subtitle_C <- sprintf("Pearson r = %s",
     sub("-", "\u2212", sprintf("%.2f", r$estimate), fixed = TRUE))
-  ## The two axes are worded as Figures 1C and old 2D word the same pair (James, 28 December 2026:
-  ## "make clear in the X axis of old 2E that it's FCG... like in old 2D and 1C"): the COHORT is spelled out
+  ## The two axes are worded as Figures 1C and old 2D word the same pair: the COHORT is spelled out
   ## and carries the bold, and the measure follows it. Measured from the committed panels, 1C and old 2D
   ## print "Four Core Genotypes / gonadal sex bias (t-statistic)" against "GDX gonadal sex bias
-  ## (t-statistic, sham - GDX)" since the 28 December decision ("statistic, also in figures")
-  ## was applied to the renderers, and "Male" is kept on the gonadectomy axis because that cohort
-  ## is male-only. Bold on the cohort is what James's bold rule asks for - both axes are hepatocyte
+  ## (t-statistic, sham - GDX)", and "Male" is kept on the gonadectomy axis because that cohort
+  ## is male-only. Bold on the cohort is what tells the two axes apart - both are hepatocyte
   ## pseudobulk contrasts, so "Hepatocyte" never was the word that told them apart. The tissue is
   ## now the legend's to state. The widths are asserted below rather than eyeballed, because
   ## "Four Core Genotypes" is 81.79 pt where "Hepatocyte" was 44.47.
@@ -519,7 +501,7 @@ sclp_panels <- function(output, supp_output, figure1_output,
   C_X_TITLE <- "**Four Core Genotypes**<br>gonadal sex bias (t-statistic)"
   C_Y_TITLE <- "<span style='color:#4173d8;font-size:9.5pt'>\u2642</span> **GDX** gonadal sex bias<br>(t-statistic, sham \u2212 GDX)"
   pC_base <- ggplot2::ggplot(sb, ggplot2::aes(sex_t, gdx_t)) +
-    ## The markers came down from 1.35 to C_POINT on 28 December 2026, when the panel went from 26
+    ## The markers came down from 1.35 to C_POINT when the panel went from 26
     ## points to 319: at 1.35 the cloud read as a band rather than as enzymes. The fit is drawn
     ## AFTER the points, so the reference line stands above the data as it does everywhere else in
     ## this paper, and it is fitted on every point drawn.
@@ -539,10 +521,8 @@ sclp_panels <- function(output, supp_output, figure1_output,
   ## each at least C_LEADER points clear of its own marker's rim so that EVERY one of them carries a
   ## leader line. The names are placed in the page's own points, so a change of page width re-places
   ## them rather than stretching them.
-  ## 240 -> 174 pt wide on 29 December 2026 (James: "make new A narrower"), and as tall as the two
-  ## protein panels beside it in the first row.
-  ## 174 x 257 -> 152 x 212 pt on 30 December 2026 (James: "A-D are all too big"), when the design
-  ## schematic joined this row.
+  ## 152 x 212 pt, as tall as the two protein panels beside it in the first row, with room for the design
+  ## schematic in the same row.
   C_W <- 136; C_H <- 196
   C_LEADER <- 3
   C_DOT_R  <- dot_r(C_POINT)

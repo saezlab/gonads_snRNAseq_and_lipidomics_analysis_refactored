@@ -8,7 +8,7 @@
 #   Data 3: sorted hepatocytes, zonal marker gene expression, paired RNA-seq (S22C)
 #   S22C:   sorting check (marker genes, FACS benchmark, zonal metabolites)
 #
-# Drawn as dashed placeholders by the assembler (no data yet or not rendered in R): S22A, S22B, S22D. (The positive-ion panel was dropped on 15 December 2026, and the former S22D-J are now S22C-I.)
+# Drawn as dashed placeholders by the assembler (no data yet or not rendered in R): S22A, S22B, S22D. (The positive-ion panel was dropped, and the former S22D-J are now S22C-I.)
 #
 # One script per published supplementary figure. Each section loads its own
 # libraries and data, so any section can be run on its own; there is no shared
@@ -16,11 +16,11 @@
 # supp_figures/FigureS22.pdf by the call at the end.
 #
 # NOTE: object names inside each section keep the suffix they had before the
-# scripts were split one-per-figure on 2026-11-28 (e.g. _s7e in what is now
+# scripts were split one-per-figure (e.g. _s7e in what is now
 # S15C). Only the published panel ids were rewritten; the suffixes are local
 # to their section and renaming them would have touched far more code.
 #
-# NOTE (the FigS22D_ file names below are NOT a reletter lag, 25 December 2026).
+# NOTE (the FigS22D_ file names below are NOT a reletter lag).
 # Three sorts of name live in this file and only the first follows the published
 # letters:
 #   - panel ids in the prose above: current, S22C.
@@ -40,7 +40,7 @@
 
 ### Fig. S22 - Data 1: sorted hepatocytes, metabolite sex bias within each compartment (S22C) ###
 #
-# Added 2026-12-01. Spatially (magnetically) sorted pericentral (PC) and
+# Spatially (magnetically) sorted pericentral (PC) and
 # periportal (PP) hepatocytes, 5 male (M1-M5) and 5 female (M6-M10) mice, both
 # fractions from every mouse; bulk metabolomics, run 20261103 "Exp1". So far
 # only the first of four data blocks: NEGATIVE-mode SMALL MOLECULES (95
@@ -61,7 +61,7 @@
 # the note on the ported-path keys above.
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces a dead absolute path outside the repository (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -70,7 +70,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(limma)
@@ -144,7 +144,7 @@ write.csv(res_s22d, fcgl_path("fcgl_paper/figure_source_data/FigS22D_sorted_hepa
 
 ### Fig. S22 - Data 2: sorted hepatocytes, sorting check on zonal metabolites (S22C) ###
 #
-# Added 2026-12-01. Purpose of the small-molecule block: confirm that the PC and
+# Purpose of the small-molecule block: confirm that the PC and
 # PP fractions are enriched for the intended zones. Paired within mouse
 # (PC - PP per mouse), on raw areas centred on each sample's median (internal
 # standards removed; see Data 1), so the loading difference between fractions
@@ -181,7 +181,7 @@ stopifnot(chk_s22c$n_PC_higher[chk_s22c$metabolite == "Glutamine"] == 10)
 
 ### Fig. S22 - Data 3: sorted hepatocytes, zonal marker gene expression (S22C) ###
 #
-# Added 2026-12-01. Paired bulk RNA-seq of the same sorted fractions as the
+# Paired bulk RNA-seq of the same sorted fractions as the
 # metabolomics (TFN29: 10 mice, M1-M5 male, M6-M10 female, one PC and one PP
 # fraction each, sorted 2026-10-05 to 10-09). Analysed de novo with the paper's
 # bulk RNA-seq pipeline (as the primary-hepatocyte knockdowns, figure_s15.R):
@@ -284,7 +284,7 @@ write.csv(out_s22e[order(out_s22e$P.Value), ],
 
 ### Fig. S22 - Sorting check: zonal markers, FACS benchmark, zonal metabolites (S22C) ###
 #
-# Added 2026-12-01. Three sub-panels from Data 2 and Data 3 (10 mice, 5 per sex):
+# Three sub-panels from Data 2 and Data 3 (10 mice, 5 per sex):
 #   left   log2 PC/PP (limma-voom, paired) of the paper's zonal marker genes,
 #          pericentral vs periportal markers (midlobular and the sort antigen
 #          Cdh1 left out); filled = FDR < 0.05; classic markers labelled.

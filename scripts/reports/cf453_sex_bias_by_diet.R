@@ -363,9 +363,9 @@ sbd_analysis <- function(paths) {
     d[match(rownames(lipid), d$lipid), ]
   }
   sd <- contrast("sex_SD"); wd <- contrast("sex_WD"); interaction <- contrast("sex_diet")
-  stopifnot(nrow(lipid) > 900L,  # 966; 1,129 before the 22 Dec 2026 deduplication
+  stopifnot(nrow(lipid) > 900L,  # 966; 1,129 before the deduplication
      identical(sd$lipid, rownames(lipid)), identical(wd$lipid, rownames(lipid)))
-  # the published FCG fit (43 mice). Until 22 Dec 2026 this read gonade_type_ttop.csv, an older fit that no
+  # the published FCG fit (43 mice). Previously this read gonade_type_ttop.csv, an older fit that no
   # workflow writes (773 lipids at FDR 5% instead of 744).
   saved <- new.env()
   load(paths[["fcg_lipids"]], envir = saved)
@@ -489,11 +489,10 @@ SBD_LEVELS_LABEL_TOP <- 4          # points of white over the two lines of a lab
 SBD_LEVELS_P_AT <- .715
 
 # The slice of the lobule over each column, in points, and the shape Figure 4C draws under its x axis, with 4C's
-# own boundary, short side and two greys. It was 48 x 12.912 pt - 4C's 55.24 x 14.86 at 0.869 - with the vein side
-# at the TOP, until 28 December 2026, when James asked for "the same height and orientation as in M": the size is
-# now MSP_COLUMN_SLICE_MM, the one slice Figures S20B and old 6M share (38.83 x 10.20 pt), and the vein side is at the
-# bottom, as old 6M lays it. Only the cartoon changes; the colouring and the three zone names stay, and the names
-# still fit, which is the measurement recorded beside that constant.
+# own boundary, short side and two greys. It has the same height and orientation as the slice in old 6M: the size is
+# MSP_COLUMN_SLICE_MM, the one slice Figures S20B and old 6M share (38.83 x 10.20 pt), and the vein side is at the
+# bottom, as old 6M lays it. The colouring and the three zone names are this panel's own, and the names
+# fit, which is the measurement recorded beside that constant.
 SBD_LEVELS_WEDGE <- c(msp_column_slice_pt(), top = 1)
 SBD_LEVELS_WEDGE_SHAPE <- list(boundary = c(.554, .403), short = .848,
   colours = c(PC = "#666666", PP = "#BBBBBB"))
@@ -506,8 +505,8 @@ SBD_LEVELS_WEDGE_LABEL <- list(names = c("PC", "PP", "PC+PP"), size = 7,
   ink = c(PC = "white", PP = "black"))
 
 # The centre of area of an outline, where a name written on it looks centred, and where the outline begins and
-# ends at one height, are msp_outline_centroid_x() and msp_outline_ends_x() in manuscript_panel_io.R from
-# 28 December 2026: old Figure 6M writes a zone name on the same slice and has to measure it the same way.
+# ends at one height, are msp_outline_centroid_x() and msp_outline_ends_x() in manuscript_panel_io.R, because
+# old Figure 6M writes a zone name on the same slice and has to measure it the same way.
 
 # Where ggplot2 puts the pieces of a plot on a page this size, in points from its top left corner. The gtable's
 # fixed widths and heights convert straight to points and the null ones share what is left, so a facet panel's
@@ -554,7 +553,7 @@ sbd_levels_wedges <- function(centres, panel_width) {
     # A zone alone does not reach both ends of the slice, so each piece is centred on the ink it actually
     # draws rather than on the slice it is cut from. The slice is borrowed geometry: a wider one, or a
     # narrower column, fails here instead of printing over the column next to it.
-    # The vein side is at the BOTTOM from 28 December 2026, as old Figure 6M lays the same slice, so the helper
+    # The vein side is at the BOTTOM, as old Figure 6M lays the same slice, so the helper
     # measures DOWNWARDS from a corner that is now the slice's own foot: the piece's y values run from 0 to
     # -wide, and the corner the cartoon is drawn from is top + wide rather than top.
     piece <- msp_lobule_wedge_zones(0, 0, len, wide, "right", "bottom", shape$boundary, shape$short, drawn)
@@ -724,12 +723,11 @@ sbd_panel_s19e <- function(result) {
     # The symbols mark the direction of the diet effect on the sex difference: positive = the male-minus-female
     # difference is larger on Western diet.
     msp_x_end_symbols("female", "male", below = 15.5) + msp_y_end_symbols("male", "female", left = 20) +
-    # The BOLD STAYS HERE, and in this figure only. James narrowed the rule on 28 December 2026 -
-    # bold "should only be done for plots like old 2E and old 2D which show two similar measures and
-    # bolding one word helps to distinguish them" - and this panel is exactly that case: both axes
+    # The BOLD STAYS HERE, and in this figure only. A bold word belongs only where a plot shows two
+    # similar measures and bolding one word helps to distinguish them - and this panel is exactly that case: both axes
     # are the same diet x sex effect in the same log2 units, on a coord_fixed square against the
     # identity line, and only "Diet x sex effect" against "Adjusted for body weight" tells the
-    # reader which is which. S20B, S20D, S20G and S19E lost their bold the same day.
+    # reader which is which. S20B, S20D, S20G and S19E therefore carry no bold.
     ggplot2::labs(x = "**Diet × sex effect**<br>(log2)", y = "**Adjusted for body weight**<br>(log2)") +
     msp_theme(8) + msp_markdown_titles(c("x", "y")) +
     ggplot2::theme(legend.position = "top", legend.direction = "vertical", legend.margin = ggplot2::margin(0, 0, 0, 0),
@@ -771,10 +769,10 @@ sbd_panel_chain <- function(result) {
     ggplot2::scale_colour_identity() + ggplot2::scale_fill_identity() +
     ggplot2::scale_linetype_manual(values = c(SD = "solid", WD = "22")) +
     ggplot2::scale_shape_manual(values = c(SD = 21, WD = 21), guide = "none") +
-    # The SD/WD key stood here until 28 December 2026. James: "drop the SD/WD key at the top because F one is very
-    # close". S20B carries "Standard diet (SD)" and "Western diet (WD)" in full, and the filled/open and solid/dashed
+    # There is no SD/WD key here, because S20B is close and
+    # carries "Standard diet (SD)" and "Western diet (WD)" in full, and the filled/open and solid/dashed
     # convention is the same in every panel of this figure. S20B is 186 pt up the page, not in this row, so the legend
-    # and not the layout is what now tells the reader which diet is which: the S20D legend sentence says it in words.
+    # and not the layout is what tells the reader which diet is which: the S20D legend sentence says it in words.
     ggplot2::scale_x_continuous(limits = c(15, 27), breaks = seq(16, 26, 2), expand = c(0, 0)) +
     ggplot2::scale_y_continuous(limits = range, breaks = c(-10, -5, 0, 5), labels = scales::label_number(style_negative = "minus"),
       expand = c(0, 0)) +
@@ -791,8 +789,8 @@ sbd_panel_chain <- function(result) {
 # mouse, filled on SD and open on WD. The p value above each pair is the diet effect in that sex in the Workflow 14 gene
 # model. page is the size the panel is drawn at, against which the width of the p values is checked.
 #
-# from_zero says whether the y axis starts at zero. It does for S20F and it does not for S20E (James, 28 December 2026:
-# "change y axis range to better emphasise differences"). Truncating is legitimate in this panel and would not be in a
+# from_zero says whether the y axis starts at zero. It does for S20F and it does not for S20E, so that
+# the differences are easier to see. Truncating is legitimate in this panel and would not be in a
 # bar plot: the unit is the natural log of normalised expression, where zero is one normalised count and not an origin
 # the differences are read against, and the panel draws boxes and one point per mouse, so there is no area whose length
 # a cut axis would misstate. The limits are taken from the data with a small expansion rather than typed, so a data
@@ -834,12 +832,12 @@ sbd_panel_enzyme <- function(result, gene, page, from_zero = TRUE) {
 
 # S20G. The Western-diet response of each lipid set, one box for each sex, in two facets.
 #
-# Redrawn on 28 December 2026 (James: "come up with a way to show that data that better emphasises significant group
-# differences", and "remove text from top of each column except p values"). It drew four raw group positions before -
-# both sexes on both diets, in two facets - and both printed p values are diet x sex interactions, so the reader had
-# to subtract two differences by eye to see the quantity that was tested. The axis had to run from -1 to 3 to hold the
-# one group that moves far (the "with 16:1 or 18:1" pair under Western diet), which pressed the other six groups into
-# a band around zero.
+# The panel draws the difference that was tested, so that significant group differences stand out, and prints
+# no text above the columns except p values. Four raw group positions -
+# both sexes on both diets, in two facets - would not show it: both printed p values are diet x sex interactions, so
+# the reader would have to subtract two differences by eye to see the quantity that was tested. The axis would also
+# have to run from -1 to 3 to hold the one group that moves far (the "with 16:1 or 18:1" pair under Western diet),
+# which would press the other six groups into a band around zero.
 #
 # What is drawn now is the tested quantity itself. Every mouse is measured from the mean of the standard-diet mice of
 # its own sex in its own set, so a Western-diet mouse carries that set's diet response in that sex, the dashed zero
@@ -853,11 +851,9 @@ sbd_panel_enzyme <- function(result, gene, page, from_zero = TRUE) {
 sbd_panel_scd1_lipids <- function(result) {
   points <- result$scd1_lipid_sets
   sets <- unique(points[c("set", "lipids")])
-  # THE COLUMNS ARE NAMED AGAIN, 28 December 2026. James: "fig. 7K: its not clear what the two
-  # columns/m vs f comparisons represent so please put some concise headings above each". The class
-  # names and counts went to the legend on the morning of the same day, when the heads were cleared of
-  # everything but the p value - which left two unlabelled columns of boxes that the reader could only
-  # tell apart by the legend. The heading is the set and its species count and nothing else, so the
+  # THE COLUMNS ARE NAMED by a concise heading above each, because the two columns of male against
+  # female comparisons can otherwise be told
+  # apart only by the legend. The heading is the set and its species count and nothing else, so the
   # head carries the set, its count and the interaction tested in it.
   # The count goes on its own line and "or" becomes a solidus, because the column is about 56 pt wide and the
   # name has to fit it: "With 16:1 or 18:1 (n = 183)" is 85 pt on one line and ran into the heading beside it.
@@ -907,8 +903,8 @@ sbd_panel_scd1_lipids <- function(result) {
     ggplot2::scale_x_continuous(limits = x_limits, breaks = NULL, expand = c(0, 0)) +
     ggplot2::scale_y_continuous(breaks = -1:2, labels = msp_minus, expand = c(0, 0)) +
     ggplot2::coord_cartesian(ylim = range, clip = "off") +
-    # "Western diet" and not "Western-diet" (James, 28 December 2026): the diet is a noun here, not a
-    # compound modifier. The prose in the Doc still hyphenates it where it modifies a noun.
+    # "Western diet" and not "Western-diet": the diet is a noun here, not a
+    # compound modifier. The prose still hyphenates it where it modifies a noun.
     ggplot2::labs(x = NULL, y = "Western diet response<br>(log2, from own-sex SD)") +
     msp_theme() + msp_plain_strips() + msp_markdown_titles("y") +
     ggplot2::theme(strip.text = ggtext::element_markdown(size = 7, colour = "black", lineheight = 1.05,

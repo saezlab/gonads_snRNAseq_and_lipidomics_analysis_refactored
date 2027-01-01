@@ -24,7 +24,7 @@ source("scripts/reports/manuscript_panel_io.R")
 source("scripts/reports/sphingolipid_chain_length_panels.R")   # panel_geometry, place_labels, label_layers
 source("scripts/workflows/26_enzyme_panel.R")                  # ep_fits, ep_table
 OUT <- opt("output", "results/figure_panels/Figure2")
-# Both panels of this script left Figure 2 on 1 January 2027, when the figure was rebuilt: the class
+# Neither panel of this script is in Figure 2: the class
 # means of the new Figure 2F carry the proteome, and the RNA-against-protein cloud is not in the figure.
 # They keep the letters they had, with the enzyme-class one qualified because old_Figure2D.pdf was
 # already taken by the first-generation Figure 2D.

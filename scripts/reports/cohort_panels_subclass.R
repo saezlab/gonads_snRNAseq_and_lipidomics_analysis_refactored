@@ -12,8 +12,8 @@
 #        (244 diacyl, 97 ether), not the matched subset, because the mouse claim rests on the whole
 #        lipidome. The two HUMAN columns draw the AusDiab species matched to mouse at lipid species
 #        level (96 diacyl, 52 ether). The two n therefore differ and both are printed.
-#        Every column prints its own share of points above zero, per row (27 December 2026): the
-#        menopause column alone carried the share until then, and the human BETWEEN-SEX column runs
+#        Every column prints its own share of points above zero, per row: the
+#        menopause column alone carried the share previously, and the human BETWEEN-SEX column runs
 #        the OPPOSITE way (ether 39/52 higher in men against diacyl 35/96) - drawn, but unreadable
 #        until the number was printed beside it. Each share is over the points that column draws,
 #        so the mouse shares (diacyl 169/244, ether 37/97) are all-features numbers and are not the
@@ -33,8 +33,8 @@
 #        per mouse in six cohorts. A slope (S2B) cannot show a bounded pocket of species.
 #
 # Figure S2E replaces the panel that workflow 19 built as `plasma_ether_lipids` and that no figure
-# ever carried a letter for; plasma_ether_panel() moved here from cohort_panels_plasma.R on
-# 27 December 2026 and gained the mouse feature set and the cohort column at the same time.
+# ever carried a letter for; plasma_ether_panel() moved here from cohort_panels_plasma.R
+# and gained the mouse feature set and the cohort column at the same time.
 
 source("scripts/core/lipid_subclass_structure.R", local = TRUE)
 source("scripts/core/beyene_plasma_lipidomics.R", local = TRUE)
@@ -102,7 +102,7 @@ subclass_ether_decomposition <- function(mouse, human_species, palette) {
   stopifnot(!anyNA(mouse$row), !anyNA(human_species$row))
 
   # Each strip line is kept under the width of one facet column: the panel shares a row of the
-  # assembled supplementary page with Figure S2B (28 December 2026), so it is drawn at 108 mm
+  # assembled supplementary page with Figure S2B, so it is drawn at 108 mm
   # rather than 139 and the longest heading needs one more break. The wording is unchanged.
   contrasts <- c(fcg_log2FC = "Mouse liver\n\u2642 / \u2640\n(all features)",
     human_sex_log2 = "Human\nplasma\n\u2642 / \u2640\n(matched\nspecies)",
@@ -126,7 +126,7 @@ subclass_ether_decomposition <- function(mouse, human_species, palette) {
   message("Figure S2E rows (mouse features | matched human species): ",
     paste(sprintf("%s %d|%d", levels_row, mouse_n, human_n), collapse = ", "), ".")
   # The share of points above zero is the panel's point in every column, so it is printed rather
-  # than estimated off the jitter. Until 27 December 2026 only the menopause column carried it, and
+  # than estimated off the jitter. Previously only the menopause column carried it, and
   # the fact that the ether/diacyl split runs the OPPOSITE way between the sexes in human plasma was
   # drawn but unreadable. Each column's share is computed on the points that column actually draws,
   # so the mouse share is over all 244 diacyl and 97 ether MEASURED FCG features and the two human

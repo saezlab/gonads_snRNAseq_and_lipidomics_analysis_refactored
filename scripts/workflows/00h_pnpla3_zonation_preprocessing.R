@@ -418,7 +418,7 @@ names(best_pn) <- rownames(score_pn)
 margin_pn <- apply(score_pn, 1, function(r) diff(-sort(-r)[1:2]) * -1)
 best_pn[apply(score_pn, 1, max) < 0.5] <- "Unassigned"
 
-# DEVIATION 5 (29 December 2026): the margin rescue.
+# DEVIATION 5: the margin rescue.
 #
 # 00F's absolute cut of 0.5 left cluster 3 Unassigned at a top score of 0.45,
 # and that cluster is 9,301 nuclei - every one of them from the five male

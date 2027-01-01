@@ -30,7 +30,7 @@ lipids; and from the repo's own intake code, scripts/core/wdsd_intake.R):
      NATau 1, VAE 1).
   7. Canonical names must be unique; a collision keeps the higher Avg QC
      (logged; none expected).
-Since 22 December 2026 steps 3, 4 and 7 are replaced by the Workflow 49 ledger and
+Steps 3, 4 and 7 are replaced by the Workflow 49 ledger and
 the Workflow 50 crosswalk (see clean()); the rest of the recipe is unchanged.
 
 A QC CV <= 30% flag is added (wdsd_intake.R keep_qc30) but NOT applied, as in
@@ -82,7 +82,7 @@ def clean(tar_path):
     columns = the 20 sample names, TIC intensities (not logged)."""
     tabs = {}
     if os.path.isdir(tar_path):
-        # Repository copy (12 December 2026): the curated tables tracked under
+        # Repository copy: the curated tables tracked under
         # data/metabolomics/sorted_hepatocytes_exp1_20261106/raw/<mode>/
         # are the same members as in the facility tar, with LF line endings.
         for mode in ('neg', 'pos'):
@@ -117,7 +117,7 @@ def clean(tar_path):
     L['canonical'] = L['Metabolite name'].map(canonical)
     L['lipid_class'] = L['canonical'].str.replace(r'\(.*$', '', regex=True)
     L['fate'] = ''
-    # 22 Dec 2026: duplicates and names come from Workflow 49 (one row per lipid: same name, or same
+    # Duplicates and names come from Workflow 49 (one row per lipid: same name, or same
     # formula and retention time) and Workflow 50 (the FCG name when it is the same peak), as for
     # every other experiment. Steps 3, 4 and 7 of the 5 December recipe matched names only.
     led = pd.read_csv(os.path.join(LIPIDOMICS, EXPERIMENT, f'{EXPERIMENT}_feature_ledger.csv'), dtype=str)

@@ -15,7 +15,7 @@
 # supp_figures/FigureS1.pdf by the call at the end.
 #
 # NOTE: object names inside each section keep the suffix they had before the
-# scripts were split one-per-figure on 2026-11-28 (e.g. _s7e in what is now
+# scripts were split one-per-figure (e.g. _s7e in what is now
 # S15C). Only the published panel ids were rewritten; the suffixes are local
 # to their section and renaming them would have touched far more code.
 
@@ -29,7 +29,7 @@
 # PC1 39.16%, PC2 15.69%. Colour = chromosomal sex: red = XX (21 mice:
 # XXO + XXT), blue = XY (22 mice: XYO + XYT). All 43 mice drawn.
 #
-# 2026-12-23: every lipid-matrix read in this file was repointed from the
+# Every lipid-matrix read in this file was repointed from the
 # superseded data/metabolomics/Lipid_data_file_JPC_cleaned.csv (1,254 features)
 # to the canonical data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
 # (1,069 features), the matrix the 22 December deduplication (Workflow 49) made
@@ -39,7 +39,7 @@
 # PC2 15.84% on the 1,254 features.
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces a dead absolute path outside the repository (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -48,7 +48,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(dplyr)
@@ -310,7 +310,7 @@ ggsave(
   # 48 mm, not 37.4: two scatters, two-line axis titles and a two-line stats
   # block do not fit in 37 mm without the text landing on the data
   width = SUPP$half / 25.4,
-  height = 45 / 25.4,   # 48 -> 45 mm on 20 Dec 2026 to free page room for S1I
+  height = 45 / 25.4,   # 48 -> 45 mm to free page room for S1I
   units = "in",
   device = cairo_pdf
 )
@@ -321,7 +321,7 @@ ggsave(
 # limma, XX mice only contrast (11 XXT vs 10 XXO; model fitted on the four FCG
 # groups, 43 mice), from Aurelien's ttop_full_list.RData, element "XXT vs XXO"
 # (workflow 03, step 3).
-# SIGN: since the 9 December 2026 contrast fix (contrasts named in
+# SIGN: since the contrast fix (contrasts named in
 # scripts/config/contrasts.R, not indexed), the stored logFC is XXT - XXO:
 # x = log2FC XXT / XXO (positive = higher in XX-Testes, blue; negative =
 # higher in XX-Ovaries, red). Checked below against the raw group means and
@@ -538,7 +538,7 @@ cols_s1d <- c(ns = "grey65", down = "#e54141", up = "#4173d8")
 # then squeezed by that factor. No clearance setting can fix that, which is why
 # this panel kept coming back overlapping after the label count was cut.
 w_s1d <- SUPP$half / 25.4
-h_s1d <- 45 / 25.4   # 65 -> 45 mm on 20 Dec 2026 to free page room for S1I
+h_s1d <- 45 / 25.4   # 65 -> 45 mm to free page room for S1I
 
 ps1d <- ggplot(tts1d, aes(logFC, y)) +
   geom_point(aes(colour = col), size = 1.1, stroke = 0) +
@@ -798,7 +798,7 @@ cols_s1e <- c(ns = "grey65", down = "#e54141", up = "#4173d8")
 # one definition for place_labels() and ggsave(), as for S1D above
 # (was 3.4 x 3.2 in declared against a 2.74 x 2.58 in save)
 w_s1e <- SUPP$half / 25.4
-h_s1e <- 45 / 25.4   # 65 -> 45 mm on 20 Dec 2026 to free page room for S1I
+h_s1e <- 45 / 25.4   # 65 -> 45 mm to free page room for S1I
 
 ps1e <- ggplot(tts1e, aes(logFC, y)) +
   geom_point(aes(colour = col), size = 1.1, stroke = 0) +

@@ -83,8 +83,8 @@ files reproduced `coarse_registration.json` (every value), `export_registration.
 
 ## Figures 2E, S13E and S13F
 
-Drawn by [`xenium_main_figure_panels.py`](../../../scripts/core/xenium/xenium_main_figure_panels.py), added
-25 December 2026. They replace images placed by hand in Illustrator; James chose the original exports.
+Drawn by [`xenium_main_figure_panels.py`](../../../scripts/core/xenium/xenium_main_figure_panels.py) from
+the original exports. They replace images placed by hand in Illustrator.
 
 ```bash
 python -s scripts/core/xenium/xenium_main_figure_panels.py                              # results/figure_panels/Figure2 and Figure4

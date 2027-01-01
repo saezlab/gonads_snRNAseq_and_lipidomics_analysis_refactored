@@ -1,7 +1,7 @@
 # Human GSE210077 donor-by-zone models and mouse comparison (old 2J, S6E–H, Table S14).
 human_age_runs <- c(age_le50 = "≤50 y", age_gt50 = ">50 y", all_ages = "All ages")
 human_handoff_fit_flags <- stats::setNames(paste0("fitted_", names(human_age_runs), "_min20"), names(human_age_runs))
-# The gene-agreement cloud LEFT FIGURE 2 on 28 December 2026. It was old 2J; it is Figure S6F now, and
+# The gene-agreement cloud LEFT FIGURE 2. It was old 2J; it is Figure S6F now, and
 # the panel that was 2K is old 2J, so Figure 2 ends at J. The cloud's page is unchanged at 126 x 182 pt,
 # because nothing about the panel itself changed with the move - only where it is printed.
 #
@@ -14,7 +14,7 @@ human_handoff_fit_flags <- stats::setNames(paste0("fitted_", names(human_age_run
 # the page (the cloud from 121 x 175 to 126 x 182 pt, old 2I from 114 x 175 to 117 x 179) while the
 # printed panel stayed exactly where and how big it was: the type comes down to the size written
 # here and the drawing area gains the difference, so both panels end with more air, not less.
-# Measured from the artwork on 25 December 2026: 116.7539 x 179.2275 pt for old 2I and
+# Measured from the artwork: 116.7539 x 179.2275 pt for old 2I and
 # 126.0472 x 182.2996 pt for the cloud. The PDF device cuts a page down to whole points, so each
 # is rounded to the nearest point.
 HUMAN_SLOT_2I_PT <- c(width = 116.7539, height = 179.2275)
@@ -221,8 +221,8 @@ human_agreement_plot <- function(summary, zonal = FALSE) {
     msp_theme() + ggplot2::theme(legend.position = "top")
   # human_direction_agreement keeps 48 x 62 mm and the zonal S6H 92 x 62 mm: Figure S6 is assembled by the supplementary
   # packer, which does not scale a panel. Figure S6F used to be this plot with a McNemar bracket on
-  # top; it is human_agreement_cloud() below from 27 December 2026, and it stood in Figure 2 as old 2J
-  # until 28 December 2026, when it moved to the supplement.
+  # top; it is human_agreement_cloud() below, and it stood in Figure 2 as old 2J
+  # until it moved to the supplement.
   msp_panel(plot, d, if (zonal) 92 else 48, 62)
 }
 
@@ -286,7 +286,7 @@ human_agreement_cloud <- function(pairs, summary, age_test) {
   s$x <- seq_len(nrow(s))
   # The same clearance the error-bar panel had: a p label is centred on its category and the page
   # gives each category half of the plotting region, so a longer wording fails here rather than
-  # running into its neighbour. Measured 24 December 2026: "p = 1.3e-07" prints 35.5 pt at 7 pt.
+  # running into its neighbour. Measured: "p = 1.3e-07" prints 35.5 pt at 7 pt.
   stopifnot("A p label of Figure S6F is too wide for its half-category" =
     max(msp_width_pt(sub("^italic\\(p\\) == \"(.*)\"$", "p = \\1", s$p_label), 7)) < 37.2)
   span <- diff(range(d$matched_human_t))
@@ -297,7 +297,7 @@ human_agreement_cloud <- function(pairs, summary, age_test) {
   at <- c(percent = top + .07 * span, bracket = top + .45 * span)
   s$p_y <- top + c(.31, .19) * span
   plot <- ggplot2::ggplot(d, ggplot2::aes(x, matched_human_t, colour = bias)) +
-    # One step up from .35 on 28 December 2026 (James: "make points a bit bigger"). .5 and not .45,
+    # .5 and not .45,
     # because this panel's PDF is byte-identical at .35, .4 and .45: below .5 the marker lands on the
     # same drawn circle, so a smaller step would have changed the number here and nothing on the page.
     # Every point of this cloud carries a mouse direction, so there is no grey layer here to put the
@@ -368,7 +368,7 @@ human_donor_jackknife <- function(bundle, roster, fits, orth, whole, summary) {
   do.call(rbind, out)
 }
 
-# The right-hand plot of Figure S6E, which was old Figure 2I until 1 January 2027, replaces a bar chart, so that the same point is made from individual data points
+# The right-hand plot of Figure S6E, which was old Figure 2I, replaces a bar chart, so that the same point is made from individual data points
 # rather than bars. Each point is one of the human donors, carrying the correlation the cohort gives when that donor
 # is withheld, and the rule across the panel is the correlation of the whole group. The reading is
 # the one the bars made - the gonadal axis above the chromosomal one, and both higher in the
@@ -406,16 +406,15 @@ human_correlation_donor_plot <- function(jackknife, summary) {
   key <- data.frame(age = factor(levels(d$age), levels(d$age)),
     y = limits[2L] + c(.27, .15) * span, x = 2 + .40)
   plot <- ggplot2::ggplot(d, ggplot2::aes(x, spearman_rho, colour = age)) +
-    # .75 -> .95 earlier on 28 December 2026 ("make points a bit bigger"), then .95 -> 1.3 the same
-    # evening: the second column of each pair was still hard to pick out, and the answer taken was
-    # bigger points and a bigger, bolder age key rather than a re-colour, which would have had to
+    # The points are large (1.3) and the age key is big and bold, because the second column of each
+    # pair is otherwise hard to pick out. A re-colour would have had to
     # borrow a hue the paper reserves for the sexes.
     ggplot2::geom_point(size = 1.3, alpha = .85, stroke = 0) +
     ggplot2::geom_segment(data = cohort, ggplot2::aes(x = x - .145, xend = x + .145, y = spearman_rho,
       yend = spearman_rho), linewidth = .45) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed", linewidth = .3, colour = "grey55") +
-    # The key is the two donor-age words in their own colours, not a legend box. Set at 8.5 pt bold
-    # since 28 December 2026, up from 7 pt plain: the key is what tells the two columns of each pair
+    # The key is the two donor-age words in their own colours, not a legend box. Set at 8.5 pt bold,
+    # up from 7 pt plain: the key is what tells the two columns of each pair
     # apart, so it carries the panel and is the one thing here allowed to stand above the paper's
     # 7 pt in-panel size. Bigger, not re-coloured - red and blue mean the sexes everywhere else.
     ggplot2::geom_text(data = key, ggplot2::aes(x, y, label = age, colour = age), hjust = 1,
@@ -437,7 +436,7 @@ human_correlation_donor_plot <- function(jackknife, summary) {
       limits = c(.5, 2.5), expand = ggplot2::expansion(add = 0)) +
     ggplot2::scale_y_continuous(labels = msp_minus, expand = ggplot2::expansion(mult = c(.08, .07))) +
     ggplot2::labs(x = NULL, y = "Mouse–human correlation (ρ)") + msp_theme()
-  # Measured 24 December 2026 at 40.5 mm (114 pt): the two names are centred 37.9 pt apart and
+  # Measured at 40.5 mm (114 pt): the two names are centred 37.9 pt apart and
   # print 22.7 pt ("Gonadal") and 37.3 pt ("Chromosomal") by msp_width_pt at the 6.4 pt tick size,
   # which leaves 2.9 pt between them on the page. They touch once the two widths sum to about
   # 64.9 pt, so a renamed category fails here rather than running into its neighbour. The slot
@@ -475,7 +474,7 @@ human_scatter_plot <- function(pairs, summary, mode = c("old_2J", "S6E"), jackkn
   biased_points <- d[d$bias != "Other", ]
   stopifnot("Splitting the two layers of the mouse-human scatter has lost or duplicated a gene" =
     nrow(grey_points) + nrow(biased_points) == nrow(d))
-  point_size <- if (by_age) .78 else .62      # old 2J a step up on 28 December 2026 (James: "a bit bigger")
+  point_size <- if (by_age) .78 else .62
   plot <- ggplot2::ggplot(d, ggplot2::aes(mouse_t, human_t, colour = bias)) +
     ggplot2::geom_point(data = grey_points, size = point_size, alpha = .60, stroke = 0) +
     ggplot2::geom_point(data = biased_points, size = point_size,
@@ -496,7 +495,7 @@ human_scatter_plot <- function(pairs, summary, mode = c("old_2J", "S6E"), jackkn
       (if (by_age) msp_plain_strips(10, "bold") else msp_plain_strips())
   plot_data <- list(points = d, coefficients = stats)
   if (!by_age) {
-    # The scatters keep the size they had beside the bars that stood here until 1 January 2027; the withheld-donor
+    # The scatters keep the size they had beside the bars that stood here previously; the withheld-donor
     # plot is at its own 117 x 179 pt. The scatters stand lower, so that the two x axes are level.
     donors <- human_correlation_donor_plot(jackknife, summary)
     plot_data <- c(plot_data, list(withheld_donor_correlations = donors$data$points, correlations_by_age = donors$data$cohort))
@@ -504,14 +503,14 @@ human_scatter_plot <- function(pairs, summary, mode = c("old_2J", "S6E"), jackkn
       list(S6E_SCATTER_PT, c(297, 0, HUMAN_PAGE_2I_PT)))
     return(msp_panel(plot, plot_data, msp_page_mm(S6E_PAGE_PT[["width"]]), msp_page_mm(S6E_PAGE_PT[["height"]])))
   }
-  # S6E is 430 pt (152 mm) wide, not 155 mm, since 28 December 2026. Figure S6 gained the gene-agreement cloud
-  # (126 pt wide) when it left Figure 2, and a whole extra row would have taken the figure to
-  # 1074.8 pt against the 946.45 pt that reaches the reader on one page. The cloud fits beside S6E
-  # instead: the supplementary text block is 577.984 pt and the column gap 17.008 pt, so E may be
+  # S6E is 430 pt (152 mm) wide, not 155 mm, so that the gene-agreement cloud
+  # (126 pt wide) fits beside it: a whole extra row would take the figure to
+  # 1074.8 pt against the 946.45 pt that reaches the reader on one page.
+  # The supplementary text block is 577.984 pt and the column gap 17.008 pt, so E may be
   # at most 434.98 pt (153.4 mm) wide for the two to share a row at 100%. Three millimetres off a
   # 439 pt scatter costs it nothing; scaling either panel instead would have put their 7 pt type
-  # under the paper's floor. The figure ends at 887.04 pt, 7 pt more than before the cloud arrived.
-  # old 2J is 110.8 mm (314 pt) wide since 29 December 2026: James asked for it to reach the right edge
+  # under the paper's floor. The figure ends at 887.04 pt.
+  # old 2J is 110.8 mm (314 pt) wide, which reaches the right edge
   # of old 2C and 2C, so that the three rows of Figure 2 are equally wide. With old 2H starting at the left
   # edge of the rows above, 314 pt leaves equal white space between the three panels.
   msp_panel(plot, plot_data, 110.8, 62)

@@ -108,7 +108,7 @@ epl_panels <- function(output) {
   cat(sprintf("S7E: %d rows, odds ratios %.2f-%.2f, axis %.2f-%.2f, plotting area %.1f pt wide\n",
               nrow(g), min(g$or_conditional), max(g$or_conditional), B_LIMITS[1L], B_LIMITS[2L],
               g_plot_w))
-  ## Figure 2G until 1 January 2027. The enrichment ignores direction, and the two directions cancel in
+  ## Figure 2G previously. The enrichment ignores direction, and the two directions cancel in
   ## the class means Figure 2F draws.
   save_panel(pB, "FigureS7E", B_W, B_H)
 
@@ -133,12 +133,11 @@ epl_panels <- function(output) {
               r$estimate > 0 && r$p.value < 0.05)
   cat(sprintf("S7F: %d enzymes, Pearson r %+.4f (p = %.3g), %d of %d share sign\n",
               nrow(h), r$estimate, r$p.value, concord, nrow(h)))
-  ## James, 30 December 2026: the correlation keeps its r; the p value and the grey zero lines go.
+  ## The correlation prints its r only, with no p value and no grey zero lines.
   subtitle_C <- sprintf("Pearson r = %s",
     sub("-", "\u2212", sprintf("%.2f", r$estimate), fixed = TRUE))
   C_POINT <- 1.3
-  ## The axes stop at +/-C_LIM, so that the packed middle of the cloud can be read (James, 29 December
-  ## 2026: "cropped x and y axes to better show off the packed cloud in the middle"). An enzyme beyond
+  ## The axes stop at +/-C_LIM, so that the packed middle of the cloud can be read. An enzyme beyond
   ## a limit is drawn on it, as Figure S8D draws a species beyond its own; r and the line are fitted on
   ## the values themselves.
   C_LIM <- 10

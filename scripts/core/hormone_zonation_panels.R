@@ -54,8 +54,8 @@ HZ_CLASS_COLS <- c(
   "Ovaries pericentral" = "#bf2e2e", "Ovaries periportal" = "#ff6969",
   "Testes pericentral" = "#205cbc", "Testes periportal" = "#7ba7ff")
 # 4G's page. The bottom row of FCGL_Fig5.ai runs from x = 14.41 pt to x = 598.92 pt on the artboard,
-# 584.51 pt, measured from the placement matrices in the file's AIPrivateData stream on 24 December
-# 2026, and was 155 pt tall, from y = 434.622 to y = 589.622. The merged panel takes a little over
+# 584.51 pt, measured from the placement matrices in the file's AIPrivateData stream,
+# and was 155 pt tall, from y = 434.622 to y = 589.622. The merged panel takes a little over
 # half the width; 5H and 5I are stacked in a 175 pt column in what is left, which is why the page
 # below cannot be narrowed to make room for them side by side. The colour key is 116 pt wide and is
 # set from the page's left edge, so it meets the centred x-axis title below about 291 pt of width -
@@ -71,7 +71,7 @@ HZ_CLASS_COLS <- c(
 # the correlations they are instead of as flat smears. The page therefore GROWS, which the link in
 # FCGL_Fig5.ai does not absorb, so that placement has to be repositioned. 186 pt still leaves 171 pt of artboard below the bottom row's top edge.
 #
-# 25 December 2026: the page is now FCGL_Fig5.ai's SLOT for this link, not a round number. The
+# The page is now FCGL_Fig5.ai's SLOT for this link, not a round number. The
 # artwork placed 4G at 96.417%, so the 340 x 186 pt page printed 327.82 x 179.34 pt and the 8 pt
 # type set below printed at 7.71 pt - above the 7 pt floor, but not the size this file asks for,
 # and the artwork, not the script, was deciding it. Rather than let the artwork scale the panel,
@@ -167,7 +167,7 @@ hz_scatter <- function(sides, breaks, labelled, font) {
   # which is where Figure 1C puts its own r for exactly this reason. The corner is chosen by the
   # sign and then checked against that plot's own points, so a future change of sign or of spread
   # fails here instead of printing the correlation over the cloud. HZ_CORNER is the share of each
-  # range the label needs, measured off the drawn panel on 25 December 2026: at HZ_TYPE_PT the rho
+  # range the label needs, measured off the drawn panel: at HZ_TYPE_PT the rho
   # reads 33.9 pt wide and 8.9 pt tall and the two plots are 147.2 x 145.5 pt, so the label takes
   # 0.23 of the drawn x range and 0.06 of the y range. 0.30 and 0.16 are reserved, which is the whole
   # label and a good deal of air; they are deliberately not tightened to the taller page, because a

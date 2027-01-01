@@ -107,12 +107,10 @@ the treatment window alone, and reading it as the whole experiment understates h
 cells have been out of the liver. The Methods give the full sequence: about 3 h in plating
 medium, then an exchange into William's E and more than 14 h overnight, then the
 perturbation, then harvest 48 h later. That is roughly **65 h, about 2.7 days**, which is
-what James means when he says the hepatocytes have been in culture for 2.5 days -- a figure
-he is often asked about, and the reason Figure S17E exists. Recorded here because this plan
-previously named only the 48 h, so anyone reading it alone would get the shorter number
-(James, 25 December 2026: "i do an overnight step before starting the 48h treatment, hence
-the 2.5 days. its actually slightly more. usually 14h overnight, and before that 3h in
-plating media."). Inputs, delivery hashes
+why the hepatocytes are described as having been in culture for about 2.5 days, and the
+reason Figure S17E exists. Recorded here because the 48 h window alone gives the shorter
+number.
+Inputs, delivery hashes
 and the roster are described in
 [`data/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md`](../../data/metabolomics/enzyme_kd_csb334_exp2_20261111/README.md).
 
@@ -268,9 +266,8 @@ refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
   female-biased, as `fcg_sex_effect_by_nacyl_chain.csv` and the panel caption both record.
   C22 is also the only applied chain that
   changed transcription: 1,749 genes against 2 for C16:0, 0 for C18:0 and 0 for C24:1. The
-  range of delivery across the four arms was printed on the panel from 24 December and cut
-  on 25 December (James: "3g drop the delivery 5-40x in every arm"); the control it carried
-  is now made in the Results from Table S31 alone, and is what keeps those three zeros from
+  range of delivery across the four arms is not printed on the panel; the control it carries
+  is made in the Results from Table S31, and is what keeps those three zeros from
   being read as three failed treatments.
 - **S7D.** The same C22 peak appears in CF453 on both diets; Cer(18:1;O2/22:0) is
   male-biased at t = 8.54 (q = 7.4e-08) on standard and t = 5.83 (q = 2.4e-05) on Western
@@ -285,7 +282,7 @@ refits nothing. It supplies the premise the lipid-treatment arm otherwise lacks:
   every arm, written to `applied_species_loading_matrix.csv` and asserted on every run.
 - **No panel.** Delivery does not explain the specificity: C18:0 ceramide reached 39.8-fold
   over vehicle and changed no genes, against 23.8-fold and 1,749 genes for C22:0. The
-  delivery-against-response panel was dropped on 20 December 2026; the numbers are still
+  delivery-against-response numbers are
   computed and asserted on every run, and stay in `delivery_versus_response.csv` and
   Table S31.
 - **S11D.** Hallmark GSEA of the C22:0 arm: MYC targets, E2F targets, G2M, mTORC1 and the

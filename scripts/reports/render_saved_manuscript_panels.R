@@ -12,7 +12,7 @@ source("scripts/reports/saved_panels_expression.R")
 source("scripts/reports/saved_panels_networks.R")
 source("scripts/reports/saved_panels_zonation.R")
 
-# S2B-S2E stood here until 27 December 2026, when Figure S2 gave that area to the sub-class
+# S2B-S2E stood here until Figure S2 gave that area to the sub-class
 # drill-downs; they are drawn by scripts/reports/cohort_panels_subclass.R under Workflow 19.
 saved_panel_groups <- list(lipids = c("1B", "1C", "1D", "1E", "1F", "1G", "1H", "S1A", "S1B", "S1C", "S1D", "S1E",
   "S8A", "S8B", "S19C", "lipid_classes_below_enrichment_threshold"),
@@ -74,7 +74,7 @@ render_saved_manuscript_panels <- function(args = commandArgs(TRUE)) {
   figure_entries <- manuscript_panel_entries(index)
   io <- msp_readers()
   paths <- msp_file_paths(root, sections)
-  # FCG samples x lipids matrix behind the 1B/S1A PCA (21 Dec 2026: the deduplicated matrix is
+  # FCG samples x lipids matrix behind the 1B/S1A PCA (the deduplicated matrix is
   # data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv)
   if (!is.null(options[["lipid-matrix"]])) paths$fcg_matrix <- options[["lipid-matrix"]]
 

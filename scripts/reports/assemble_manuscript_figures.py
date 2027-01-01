@@ -27,13 +27,13 @@ ROWS = {
     # Figure S9: the two in vitro checks of Cyp2c38, D and E, stand side by side under the older three.
     "S9": ("A", "BC", "DE"),
     "S17": ("AB", "CI", "DE", "FGH"),
-    # Seven panels that left the main figures came to S4, S7, S8, S14 and S15 on 1 January 2027, with the next free letters.
+    # Seven panels that left the main figures came to S4, S7, S8, S14 and S15, with the next free letters.
     # Each stands in the row where the page grows least; tests/test_supplementary_figure_pages.py checks the heights.
     "S4": ("AF", "B", "C", "DE"),
     "S7": ("AC", "BD", "EFG"),
     "S8": ("AD", "B", "C"),
     "S14": ("A", "B", "CG", "DEF"),
-    # The panels that left Figure 6 on 1 January 2027, in the order they had there.
+    # The panels that left Figure 6, in the order they had there.
     "S20": ("AB", "C", "DE", "FG"),
     # A and B, and C and D, are pairs of one width that stand one above the other.
     "S5": ("AC", "BD", "EF", "GHI"),
@@ -41,7 +41,7 @@ ROWS = {
     # the manuscript Doc. E, F and G are the three narrow panels, drawn for one row at a scale of 0.854,
     # which keeps their 7 pt type at 5.98 pt. A and D sit at 100%, B, C and H at 92%. See tests/test_supplementary_figure_pages.py.
     "S15": ("A", "BCH", "D", "EFG"),
-    # Figure S6 took the gene-agreement cloud from Figure 2 on 28 December 2026, as its new F. On
+    # Figure S6 took the gene-agreement cloud from Figure 2, as its new F. On
     # its own row the figure would have reached 1074.80 pt against the 946.45 pt that fits one page
     # of the manuscript Doc, so it shares E's row: E was redrawn three millimetres narrower (439 ->
     # 431 pt) and 431 + 17.01 + 126 = 574.01 pt fits the 577.98 pt text block with every panel at

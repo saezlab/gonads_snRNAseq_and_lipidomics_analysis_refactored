@@ -38,14 +38,14 @@ wp2_pooled_replay <- function(rna, lipids, edges, tolerance = 1e-10) {
 #'
 #' The current revised Figure 3 B labels the sparse species-level network as
 #' "FULL SPECIES-LEVEL NETWORK" and Figure 3 A specifies the top three correlated
-#' genes per lipid. This is the 162 gene-lipid branch (192 before 22 Dec 2026) of the integrated 231-edge
-#' export, rather than the separate permissive 766-by-706 (769-by-828 before 22 Dec 2026), 33%-tail reference.
+#' genes per lipid. This is the 162 gene-lipid branch (192 before the lipid deduplication) of the integrated 231-edge
+#' export, rather than the separate permissive 766-by-706 (769-by-828 before the lipid deduplication), 33%-tail reference.
 #' TF-to-gene and class-compressed edges do not enter species-level conservation.
 #' The larger reference is returned separately with explicit provenance. Original
 #' feature selection remains fixed and does not depend on WDSD observations.
 #'
 #' @return A list with rna (139 genes), lipids (64 Figure 3 species), ordered
-#'   metadata, edges (7,560 sparse-precursor pairs (8,896 before 22 Dec 2026) with primary_edge marking the
+#'   metadata, edges (7,560 sparse-precursor pairs (8,896 before the lipid deduplication) with primary_edge marking the
 #'   162 displayed pairs), figure3_edges, sparse_edges, compressed_gene_lipid_edges,
 #'   permissive_inventory (the separate full33% network is inventoried, not part
 #'   of this conservation comparison), replay_metrics, provenance and source_paths.
@@ -97,7 +97,7 @@ wp2_pooled_reference <- function(root = ".") {
   # TF -> gene. Identify the branch by measured species, independently of ATT.
   displayed <- integrated[integrated$node1 %in% original_lipid_ids, , drop = FALSE]
   excluded <- integrated[!integrated$node1 %in% original_lipid_ids, , drop = FALSE]
-  # 267 / 192 / 75 edges, 25 genes, 64 species before the 22 Dec 2026 lipid re-run
+  # 267 / 192 / 75 edges, 25 genes, 64 species before the lipid re-run
   if (nrow(integrated) != 231L || nrow(displayed) != 162L || nrow(excluded) != 69L ||
       length(unique(displayed$node2)) != 23L ||
       length(unique(displayed$node1)) != 54L ||
@@ -112,7 +112,7 @@ wp2_pooled_reference <- function(root = ".") {
   }
   full_genes <- unique(full$node1)
   full_lipids <- unique(full$node2)
-  # 636,732 edges, 769 genes, 828 lipids before the 22 Dec 2026 lipid re-run
+  # 636,732 edges, 769 genes, 828 lipids before the lipid re-run
   if (nrow(full) != 540796L || length(full_genes) != 766L ||
       length(full_lipids) != 706L || !all(full_lipids %in% original_lipid_ids)) {
     stop("Expected the 766-gene by 706-lipid permissive reference.")

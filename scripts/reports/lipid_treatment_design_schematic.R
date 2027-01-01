@@ -1,5 +1,5 @@
-# Figure 3H: the lipid-treatment design, from hepatocyte isolation to its two read-outs, on one vertical axis (James,
-# 1 January 2027: "align different elements of cartoon vertically"). It uses the pictures, the applied-lipid icon and the
+# Figure 3H: the lipid-treatment design, from hepatocyte isolation to its two read-outs, with its elements
+# aligned on one vertical axis. It uses the pictures, the applied-lipid icon and the
 # well counts of hepatocyte_perturbation_design_schematic.R, and the forked arrow of Figure 3D.
 #
 # It was drawn by fig3d_flow_panel() until then. That function places its words by their width at 6 pt and prints them

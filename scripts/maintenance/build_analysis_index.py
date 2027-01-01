@@ -13,7 +13,7 @@ from repository_paths import ROOT, panel_formats
 SPEC = ROOT / "docs/manuscript_index.json"
 NAVIGATION = ROOT / "results/current_panels.md"
 CANON = "results/figure_panels"
-# Current renders of the panels that were assembled in Illustrator (moved here on 21 December 2026).
+# Current renders of the panels that were assembled in Illustrator (moved here).
 SUPERSEDED = "_illustrator_superseded/"
 # Panels offered for a figure the manuscript does not yet carry; not canonical until taken up.
 CANDIDATES = "_candidates/"
@@ -26,7 +26,7 @@ ORPHANED = "orphaned_panels/"
 # (scripts/reports/figure_connectors.R). They are not panels, so they have their own ledger.
 CONNECTORS = "connector_manifest.csv"
 # Where each panel and connector page sits on the artboard of FCGL_Fig1.ai ... FCGL_Fig6.ai, measured
-# from those files on 25 December 2026 and read by scripts/reports/assemble_main_figures.py. Layout,
+# from those files and read by scripts/reports/assemble_main_figures.py. Layout,
 # not a panel, so it is not in the panel manifest.
 MAIN_LAYOUT = "main_figure_layout.csv"
 # The same for supplementary figures that are not packed into rows, read by assemble_supplementary_figures.py.
@@ -88,8 +88,8 @@ def check_panel_shelf(recorded):
     """The shelf README lists the same panel files as the manifest.
 
     scripts/reports/refresh_manuscript_catalog.py writes that README, and nothing here
-    re-renders it, so a panel dropped from the manifest could leave its row behind: the row for
-    Figure 4H survived ce013250, which removed the panel, until 25 December 2026.
+    re-renders it, so a panel dropped from the manifest could leave its row behind, as the row for
+    Figure 4H did when ce013250 removed the panel.
     """
     linked = set()
     for line in (ROOT / f"{CANON}/README.md").read_text(encoding="utf-8").splitlines():
@@ -197,7 +197,7 @@ def check_canonical_panels(spec, inventory):
     assert panels, "Canonical panel manifest is empty"
     # The loop above only checks the rows the manifest still has. Without this, a panel whose PDF and
     # manifest row are deleted together leaves the shelf silently: the check passed while
-    # canonical_result_panels fell below manuscript_panel_labels (25 December 2026).
+    # canonical_result_panels fell below manuscript_panel_labels.
     assert set(panels) == set(stems), (
         "An indexed panel has no canonical panel file", sorted(set(stems) - set(panels)))
     assert all(available == panel_formats(ref) for ref, available in panels.items()), (
@@ -303,8 +303,8 @@ def build_manuscript_index(workflows, current_root, inventory=None):
                 "Unavailable repository artifact", refs, asset
             )
         # A figure panel whose only assets are scripts leaves results/current_panels.md with a
-        # row of code and no numbers behind it, and nothing used to notice: on 25 December 2026
-        # nineteen panels were in that state. A panel that genuinely has no repository data file
+        # row of code and no numbers behind it, and nothing would notice:
+        # nineteen panels were once in that state. A panel that genuinely has no repository data file
         # is named here, with the reason in its own note.
         if entry["state"] == "output" and any(ref.startswith("Fig") for ref in refs):
             assert (any(Path(asset).suffix.lower() not in CODE_ASSET_SUFFIXES for asset in assets)

@@ -78,8 +78,8 @@ sirna_round_results <- function(input, round, control) {
 # the whole-matrix scores for the April round.
 #
 # Every arm of every lipidomics round is scored, each against the network its
-# round was drawn from (scripts/core/validation_all_round_concordance.R). Until
-# 20 December 2026 only the three April targets that sit in the global network
+# round was drawn from (scripts/core/validation_all_round_concordance.R). Previously
+# only the three April targets that sit in the global network
 # carried a score here, which left the eleven round-1 arms blank and labelled
 # the two zonal April targets "not in network" although they are in one.
 SIRNA_NETWORK_ROUNDS <- c("2025-03-19", "2025-03-25", "2025-04-23")
@@ -352,10 +352,10 @@ sirna_efficiency_panel <- function(table, points, roster) {
 }
 
 sirna_cohort_panels <- function(input, panels, overrides = character()) {
-  # The counts and sample sheets were imported into the repository on 12 December 2026
+  # The counts and sample sheets are in the repository
   # (data/RNA/primary_hepatocytes/README.md, docs/provenance/offrepo_data_import_20261212.csv) but
   # this cohort still pointed at the analysis share it came from, so it could not run from a clean
-  # checkout. Repointed 22 December 2026 after checking every file is byte-identical to its copy
+  # checkout. Repointed after checking every file is byte-identical to its copy
   # under fcgl_paper/misc/data. --march19=PATH and the rest still override.
   transfer <- "data/RNA/primary_hepatocytes"
   march19 <- file.path(transfer, "20250319transfections")
@@ -376,7 +376,7 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
     # The round-1 lipidomics and the zonal (Figure 5) networks, so that every
     # arm of every round can be scored against the network it was drawn from.
     # Workflow 49 tables, read through the Workflow 50 crosswalk, exactly as Workflow 38
-    # reads them (22 Dec 2026, gap C); the retired facility merges were
+    # reads them (gap C); the retired facility merges were
     # data/metabolomics/lipidomics_2025031{9,25}transfections.csv.
     "march19-lipids" = "data/metabolomics/transfections_hepatocytes_20250319_merged.csv",
     "march25-lipids" = "data/metabolomics/transfections_hepatocytes_20250325_merged.csv",
@@ -386,8 +386,7 @@ sirna_cohort_panels <- function(input, panels, overrides = character()) {
     "network-testes_central" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_central_full_SIF.csv"),
     "network-testes_portal" = analysis_current("05_sex_polarised_zonation_gene_lipid_interactions/fcg05/networks/cormat_testes_portal_full_SIF.csv"),
     "task04" = "results/revision_controls/task04_target_expression_gate/concordance_scores.csv",
-    # The handoff this panel verifies its own 27 rows against, imported alongside the counts on
-    # 22 December 2026; it was read from the handoff tree's exports/ until then.
+    # The handoff this panel verifies its own 27 rows against, tracked alongside the counts.
     "table-s19" = file.path(transfer, "TableS19_knockdown_efficiency_handoff.csv"))
   paths[names(overrides)] <- overrides
   paths <- cohort_paths(".", character(), paths)

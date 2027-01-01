@@ -19,13 +19,12 @@ Cy3 surrounds portal tracts.
 
 ## `artwork/`
 
-The two pictures of the cartoon above Figure S13H. They are James's, from the
+The two pictures of the cartoon above Figure S13H. They come from the
 manuscript artwork `FCGL_Fig4.ai`, where they were the embedded images of the
-heading row he had assembled by hand; the same two pictures also appear in the
-Figure 4G schematic. They were lifted out of that file unchanged on 23 December
-2026, at their own resolution, and their background was made transparent so that
+heading row; the same two pictures also appear in the
+Figure 4G schematic. They were lifted out of that file unchanged,
+at their own resolution, and their background was made transparent so that
 the panel's page stays transparent. `gdx_zone_shares.py` places them at the page
-points they occupied in the artwork, so Figure S13H can be linked into Illustrator
-whole instead of being finished there. No pixel of either picture was redrawn.
-Their style is that of a drawing library; **confirm the publication licence with
-James before submission**.
+points they occupied in the artwork. No pixel of either picture was redrawn.
+Their style is that of a drawing library; **the publication licence has to be
+confirmed before submission**.

@@ -57,7 +57,7 @@ be fetched over plain HTTP with no credentials. **It is short-lived** — minute
 fetch returns 403, the read is stale; re-read and run it again straight away.
 
 There are no Google credentials on this machine, so the Doc itself is read by
-the Claude session's connector and saved to a file, exactly as
+a Google Docs connector and saved to a file, exactly as
 `refresh_doc_figures.py` expects. That is the one part of the chain that cannot
 be run unattended, and it has nothing to do with Dropbox.
 

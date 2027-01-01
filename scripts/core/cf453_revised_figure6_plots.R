@@ -139,10 +139,8 @@ cf6_revised_plot_c <- function(data) {
   limits <- c(-23, 23)
   stopifnot("A zonation t of Figure S20C is outside its axis" = max(abs(points$y)) < 22.5)
   middle <- tapply(genes$column, factor(genes$context, cf6_revised_contexts), mean)
-  # SYMBOLS, 28 December 2026 (James: "throughout all figures in the paper... use the male and
-  # female symbols instead of writing Male and Female"). These column heads read "Female PC" ...
-  # "Male PP" until then, while the row labels below and S20F's own column heads already carried the
-  # glyphs, so one figure printed both. The glyph is narrower than the word, so nothing widens.
+  # SYMBOLS. These column heads carry the female and male symbols, not the words, as the row labels
+  # below and S20F's own column heads do. The glyph is narrower than the word, so nothing widens.
   classes <- data.frame(column = as.numeric(middle), label = c("\u2640 PC", "\u2640 PP", "\u2642 PC", "\u2642 PP"),
     colour = unname(cf6_revised_colours[cf6_revised_contexts]), sex = factor("Female", sexes))
   # Gene names: italic in the class colour, bold for a direct diet x sex x zone interaction. These asterisks are

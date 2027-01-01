@@ -22,20 +22,18 @@
 # threshold is written into the panel: the assertions below are expressed against the tables as they
 # are read, and the one gene list in the file is the set of names the page places by hand.
 #
-# MEMBERSHIP OF FIGURE 5A'S SEX-POLARISED SET IS NO LONGER DRAWN. Until 27 December 2026 a black ring
-# was put round every enzyme Workflow 05 selects, a second drawn encoding on top of colour and name.
-# James asked for it to go, so the ring is gone and nothing replaced it: the selected enzymes are
-# among the ones this page already colours and names, so a reader loses no mark, only a redundant
-# one. The membership itself is still read from Workflow 05's own summary and is still never
+# MEMBERSHIP OF FIGURE 5A'S SEX-POLARISED SET IS NOT DRAWN. A ring round every enzyme Workflow 05
+# selects would be a second encoding on top of colour and name, and a redundant one: the selected enzymes are
+# among the ones this page already colours and names.
+# The membership itself is still read from Workflow 05's own summary and is never
 # recomputed from a cut on the interaction t, because Workflow 05's selection is stricter than that
 # cut — across this panel 16 enzymes cross |t| > 4.4 and 2 of them are selected. The guards below
 # still check that selected set against the names this page places, so a gene entering Figure 5's
 # selection fails here rather than being drawn unnamed.
 #
 # NAMES ARE PLACED BY HAND, NOT BY ggrepel, and each one is joined to its own point by a long leader.
-# The short leaders this page used until 27 December 2026 were the real readability problem the ring
-# was covering for: a name a few points from a cluster does not say which member of the cluster it
-# belongs to. Every name now sits in empty ground four to six t-units from its enzyme, with a leader
+# A name a few points from a cluster does not say which member of the cluster it
+# belongs to. Every name therefore sits in empty ground four to six t-units from its enzyme, with a leader
 # that crosses the gap, and the clearance of both the name and its leader is asserted below. Hand
 # placement is kept rather than handed to ggrepel because this page is a committed PDF: ggrepel
 # solves the layout afresh on every run, so the artwork would move whenever the data or the font
@@ -75,14 +73,14 @@ EPZ_CLASS_COLS <- c("Ovaries pericentral" = "#bf2e2e", "Ovaries periportal" = "#
 # hundred. That grey is not one of the four classes and not the ground's grey, so the mark reads as "the
 # gene this figure is about" and nothing else.
 EPZ_LEAD <- "Cers6"
-# The colour of that mark and of its name, dark grey since 28 December 2026 (James: "colour Cers6 dark grey
-# instead of black"). Taken from the one named constant so the paper's other emphases of this gene follow it.
+# The colour of that mark and of its name, dark grey instead of black.
+# Taken from the one named constant so the paper's other emphases of this gene follow it.
 EPZ_LEAD_COLOUR <- MSP_LEAD_ENZYME_GREY
 # One marker size for every enzyme, in ggplot's point units: the ground, the four classes and the lead
 # enzyme. Order of drawing, not size, keeps the coloured points on top.
 EPZ_POINT_PT <- 1.35
-# How many coloured enzymes are named for the size of their sex-by-zone interaction |t| (James, 29 December
-# 2026: "label a couple more points in G"): the five largest, which hold two of the class exemplars.
+# How many coloured enzymes are named for the size of their sex-by-zone interaction |t|:
+# the five largest, which hold two of the class exemplars.
 EPZ_NAMED_INTERACTIONS <- 5L
 
 epz_check_palette <- function() {
@@ -197,8 +195,8 @@ epz_panel <- function(d, square) {
   front <- d[!is.na(d$class), ]
   stopifnot("The grey cloud is not behind the coloured points" =
     nrow(back) + nrow(front) == nrow(d) && !any(!is.na(back$class)) && !anyNA(front$class))
-  # The lead enzyme is drawn over everything, in a dark grey. It was black until 28 December 2026, when
-  # James asked for "dark grey instead of black"; the grey is MSP_LEAD_ENZYME_GREY, named once in
+  # The lead enzyme is drawn over everything, in a dark grey instead of black;
+  # the grey is MSP_LEAD_ENZYME_GREY, named once in
   # manuscript_panel_io.R because Cers6 is marked out in old Figure 2E and in the knockdown read-outs too and
   # the three must not drift apart. The colour is still none of the four classes and none of the ground's
   # grey, so the mark says "the gene this figure is about" and nothing else, and both of those are asserted

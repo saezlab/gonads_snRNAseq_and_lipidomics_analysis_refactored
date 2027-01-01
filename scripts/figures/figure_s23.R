@@ -14,7 +14,7 @@
 # supp_figures/FigureS23.pdf by the call at the end.
 #
 # NOTE: object names inside each section keep the suffix they had before the
-# scripts were split one-per-figure on 2026-11-28 (e.g. _s7e in what is now
+# scripts were split one-per-figure (e.g. _s7e in what is now
 # S15C). Only the published panel ids were rewritten; the suffixes are local
 # to their section and renaming them would have touched far more code.
 
@@ -35,7 +35,7 @@
 # panel showed 5.4 from an earlier run); 4.4 is the threshold used in Fig. 4A-B.
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces a dead absolute path outside the repository (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -44,7 +44,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(ggplot2)
@@ -57,13 +57,13 @@ s5a_tot <- read.csv(file.path(s5a_dir, "threshold_sensitivity_total.csv"))
 s5a_met <- read.csv(file.path(s5a_dir, "optimal_threshold_metrics.csv"))
 
 # The threshold the analysis uses, and the test the repository applies to it. Before the
-# 22 December 2026 deduplication the published 4.4 was also the argmax of the combined score,
+# deduplication the published 4.4 was also the argmax of the combined score,
 # so this section asserted the two were the same. On the deduplicated lipidome the argmax has
 # moved to 4.7 and 4.4 ranks 6th of 100 - but the top of the curve is flat (4.5, 4.6, 4.7, 4.8
 # and 5.5 all lie within 0.0023 of each other, and 4.4 scores 0.2660 against the best 0.2684,
 # which is 99.1% of it). The rule used here is the repository's own, from
 # msp_selected_threshold() in scripts/reports/saved_panels_zonation.R: the selected threshold
-# must sit on the plateau, within 1% of the maximum. It still does. 23 December 2026.
+# must sit on the plateau, within 1% of the maximum. It still does.
 s5a_opt <- 4.4
 s5a_row <- which(abs(s5a_met$threshold - s5a_opt) < 1e-9)
 stopifnot(length(s5a_row) == 1L,
@@ -77,7 +77,7 @@ s5a_tot <- s5a_tot %>%
   dplyr::mutate(total = sum(count), proportion = count / total) %>%
   dplyr::ungroup()
 stopifnot(
-  # 23 December 2026: 1,254 -> 1,069 with the Workflow 49 deduplication; every one of the
+  # 1,254 -> 1,069 with the Workflow 49 deduplication; every one of the
   # 101 thresholds in threshold_sensitivity_total.csv now totals 1,069.
   all(s5a_tot$total == 1069),
   length(unique(s5a_tot$threshold)) == 101,

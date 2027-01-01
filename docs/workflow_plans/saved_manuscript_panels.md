@@ -54,10 +54,10 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
   the animal-level KO bootstrap p value alongside the nominal ULM p value.
   Figure 5F uses the saved ULM against the full 554-lipid KD background and
   displays 325 matched lipid points. The Mtmr11 reference is the male PP network.
-- Figures 3A–C are drawn in the layout of James's artwork since 23 December 2026, so that they can be linked at
+- Figures 3A–C are drawn in the layout of the first-submission artwork, so that they can be linked at
   100% like the other panels. Their code works in points from the top left of the Figure 3 artboard. They
   measure 249 x 192, 199 x 55 and 289 x 148 pt and are placed by `results/figure_panels/main_figure_layout.csv`.
-- The 3B page draws its own title (Arial Bold 9 pt) on a transparent page. Since 1 January 2027 the arrow from 3A to
+- The 3B page draws its own title (Arial Bold 9 pt) on a transparent page. The arrow from 3A to
   3B, the line on to 3C, the frame of 3C and the side lines beside "Genes" and "Lipids" are all on the connector page,
   `Figure3_connectors.pdf` (`connectors_3()` in `scripts/reports/figure_connectors.R`), on one line grid. New nodes are
   kept clear of the arrow.
@@ -73,7 +73,7 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
   edges pass behind a node they do not belong to. Lipids stand in rows, and edge opacity follows the absolute correlation.
   TF and gene ellipses are 29.7 x 16.4 pt, twice their earlier width and height; TFs have a 0.9 pt black border and genes
   none. Lipid tiles are 61.1 x 19.9 pt, twice their earlier area, because 54 tiles of twice the width and height leave no
-  room for the TFs and genes on a sheet shared with S12A (James, 24 December 2026).
+  room for the TFs and genes on a sheet shared with S12A.
   The node CSV keeps both the saved and displayed coordinates.
 - Old Figure 4B validates dual-bias counts from the two saved BH families. Figure
   4A and S17B use the published cutoff of 4.4 and check that it scores within 1% of
@@ -94,10 +94,10 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
   its x axis at 2, the last break the data reach; Figure 5F spreads the three lipid
   labels that share the lower display cap along the panel margins, and its score box
   prints three significant digits so that it matches the value quoted in the legend.
-  Figures 1C, old 2D and S4E keep the hyphen of their published panels: James prefers those
+  Figures 1C, old 2D and S4E keep the hyphen of their published panels: those
   exports and they stay on the shelf unchanged.
-- Since 23 December 2026 the furniture that had been drawn over Figures 4C, 4D, 5A and 5B
-  in Illustrator is part of the panels, so that each can be linked at 100% (James):
+- The furniture that had been drawn over Figures 4C, 4D, 5A and 5B
+  in Illustrator is part of the panels, so that each can be linked at 100%:
   the lobule wedges, sex symbols, brackets and headings, and the arrows and correlation-matrix
   icons that lead from 4B to 4C. `msp_page()` in `manuscript_panel_io.R` lays them out in
   points on a transparent page around the unchanged plot. 4B is redrawn as restyled in the
@@ -106,8 +106,7 @@ to 1B, 1C or 1D is made in `saved_panels_lipids.R`.
 
 ## Exports and prerequisites
 
-Each panel has a PDF and one or more plotted CSVs. (Figure 5D also had an SVG until
-21 December 2026, when James asked for it to stop.)
+Each panel has a PDF and one or more plotted CSVs.
 The run writes `panel_manifest.csv`, `panel_sources.csv`, `panel_inputs.csv`,
 `input_sha256.csv` and R session information. It rechecks the inputs after
 rendering and moves the complete export to the fresh destination on success.

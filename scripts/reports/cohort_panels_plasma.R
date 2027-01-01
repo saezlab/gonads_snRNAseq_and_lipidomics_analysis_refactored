@@ -78,16 +78,15 @@ plasma_scatter_plot <- function(data, palette, supplementary = FALSE) {
 # chain-length trend, which has the same sign in each class on its own (mouse log2FC against
 # N-acyl, Spearman rho: Cer +0.26 of 31, SM +0.15 of 26, HexCer +0.53 of 7). The highlighted bins
 # are the ones the figure has always marked, C22 in mouse liver and C24 in human plasma, and both
-# are still positive, which is what the assertion below checks. On the AusDiab-only match of
-# 27 December 2026 C22 is no longer the largest mouse bin: C21 reaches +0.81 on three species
+# are still positive, which is what the assertion below checks. On the AusDiab-only match
+# C22 is no longer the largest mouse bin: C21 reaches +0.81 on three species
 # against C22's +0.55 on ten, so C22 is the highest bin that rests on more than a handful rather
 # than the highest bin outright. The human maximum is still C24, now 12 species against 2.
 plasma_sphingolipid_classes <- c("Cer", "SM", "HexCer", "Hex2Cer", "Hex3Cer", "GM3")
 
 # point_size is an argument rather than a constant because Figure 1K and the supplementary copy of
-# this panel are the same drawing at two sizes: James asked for Figure 1K's points to be bigger
-# (28 December 2026, "3a: make the points bigger") and the supplementary copy, which is smaller
-# again, is not his to change here. Raising the size in this function would move both.
+# this panel are the same drawing at two sizes: Figure 1K's points are bigger than those of the
+# smaller supplementary copy. Raising the size in this function would move both.
 plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE, point_size = 1.1) {
   species <- matched[matched$class %in% plasma_sphingolipid_classes,
     c("lipid", "class", "fcg_log2FC", "human_sex_log2", "human_meno_log2")]
@@ -104,7 +103,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE, p
   } else {
     contrasts <- c(mouse = "Mouse liver", sex = "Human plasma")
   }
-  # 20 December 2026: one point per matched species. A bar averaged 1-3 species and 4 of
+  # One point per matched species. A bar averaged 1-3 species and 4 of
   # the 11 bins held a single species, which the bar form hid. The bin means and the grey bands over
   # the C22 and C24 bins were dropped the same day: with every species shown the panel reads without
   # them. The bin means and counts stay in the source data, and the assertion below still checks that
@@ -131,7 +130,7 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE, p
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::scale_x_continuous(breaks = seq(14, 28, 2)) +  # every second bin, now that each point is a species
     ggplot2::scale_y_continuous(n.breaks = 3) +
-    # The same axis is titled the same way in Figures 2I and S7D (20 December 2026). Figure 1K
+    # The same axis is titled the same way in Figures 2I and S7D. Figure 1K
     # replaces the default's two-line x title by one line.
     ggplot2::labs(x = if (supplementary) "N-acyl chain length (carbons)" else "N-acyl chain length\n(carbons)",
       y = if (supplementary) "log2 ratio" else msp_axis_title("Sphingolipid", "log2FC"),
@@ -158,20 +157,19 @@ plasma_sphingolipid_panel <- function(matched, palette, supplementary = FALSE, p
 # this puts them back, so Figure 1J and Figure 1D share one class vocabulary.
 plasma_ether_lump <- c("PC O-" = "PC", "PE O-" = "PE", "LPC O-" = "LPC", "LPE O-" = "LPE")
 
-# The Benjamini-Hochberg cut-off a cell of Figure 1J has to pass to be tinted. 0.05 until 27 December
-# 2026, when James asked for "a bit less stringent" tinting. At 0.10 exactly three more cells are drawn
-# - LPE in the mouse column (q = 0.0921), PC in the human sex column (0.0669) and LPC in the menopause
+# The Benjamini-Hochberg cut-off a cell of Figure 1J has to pass to be tinted. Against a cut-off of 0.05,
+# exactly three more cells are tinted at 0.10
 # column (0.0585) - and then nothing else until q = 0.23, so the panel does not creep as the threshold
 # is raised: 0.10 and 0.20 tint the same twenty cells. The gap is what makes 0.10 a safe place to stand.
 plasma_tint_q <- .10
 
-# Figure 1J (the class panel, 1L before 20 December 2026): one row per lipid class, every matched species
+# Figure 1J (the class panel): one row per lipid class, every matched species
 # a point. Rows are Figure 1D's classes (class_order is the Workflow 03 enrichment file Figure 1D itself
 # reads), ordered by the mean mouse effect with the most female-biased class at the top, the end Figure 1D
 # also starts from. Rows Figure 1D has but the human match does not are dropped, leaving 14 of its 20.
 #
-# Classes outside Figure 1D's vocabulary - Hex2Cer, Hex3Cer, GM3 and, since the AusDiab-only match of
-# 27 December 2026, TG O- - are dropped. TG O- is five matched alkyl-diacylglycerol compositions; it is
+# Classes outside Figure 1D's vocabulary - Hex2Cer, Hex3Cer, GM3 and, with the AusDiab-only match,
+# TG O- - are dropped. TG O- is five matched alkyl-diacylglycerol compositions; it is
 # not in plasma_ether_lump, because Figure 1D has no TG O- row to put it back into and the FCG export
 # counts those species in TG, so folding it into this panel's TG row would make that row mean something
 # Figure 1D's does not. Beyene's own analysis keeps TG(O) apart from TG and finds them opposite in sign
@@ -203,15 +201,15 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # after / before, because the value plotted is log2(post / pre) and the two columns beside it
   # are ratios; writing "before / after" would invert what the points mean.
   #
-  # HORIZONTAL AGAIN, 30 December 2026 (James: "1J: go back to horizontal, two line titles, with Mouse (first
-  # column), Human (second one), Menopause (third one) bolded"); all words bold since 31 December 2026 (James). The third column is the women of the human
+  # HORIZONTAL two-line titles: Mouse (first
+  # column), Human (second one), Menopause (third one), all words bold. The third column is the women of the human
   # study, which the legend says. ** marks the bold word, as in msp_axis_title().
   contrasts <- c(fcg_log2FC = "**Mouse liver**", human_sex_log2 = "**Human plasma**",
     human_meno_log2 = "**Menopause**")
   # Rows run from the most female-biased class in mouse liver (top) to the most male-biased (bottom). A
   # discrete y axis fills from the bottom, hence decreasing = TRUE.
   #
-  # 24 December 2026: the order is the class enrichment score, so these fourteen rows run in exactly the
+  # The order is the class enrichment score, so these fourteen rows run in exactly the
   # order Figure 1D puts them in. Until today it was the mean of the matched species, which for DG said
   # the opposite of Figure 1D in the same figure: 11 of the 13 matched DG compositions are ovaries-higher,
   # against 50 of the 75 DG species in the lipidome that are testes-higher, so DG sat fourth from the top,
@@ -259,7 +257,7 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # female-biased in the first two comparisons then after-menopause-biased in the third. A class leans
   # in a column when at least two thirds of its species lie on one side of zero. It tracks when it leans the
   # same way in mouse liver and in the human sex column and also leans in the menopause column. The rule
-  # describes direction; it is not a test. On the AusDiab-only match of 27 December 2026 it finds SM alone:
+  # describes direction; it is not a test. On the AusDiab-only match it finds SM alone:
   # Cer, which it also found on the both-cohort match, now has 38.7% of its 31 matched species male-biased in
   # human plasma, inside the 33-67% band, so it no longer leans in that column. Classes under
   # lipid_class_min_species are not called: with four species (LPI, which leans male, male,
@@ -280,8 +278,8 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   #                 that matched a human measurement. A sign test on the matched species alone has
   #                 no power: it reaches q <= 0.05 for no class at all, Cer and SM included.
   #   human columns the SAME statistic, decoupleR::run_ulm, over the matched species: the class's
-  #                 membership against the species effects of the whole matched lipidome. Changed
-  #                 27 December 2026 from an exact two-sided binomial sign test on the species of
+  #                 membership against the species effects of the whole matched lipidome. It replaces
+  #                 an exact two-sided binomial sign test on the species of
   #                 the class alone. The sign test is self-contained, so a shift shared by the whole
   #                 matched lipidome is read as a property of every class in it: in the menopause
   #                 column eleven of fourteen classes have a majority of species up, and the sign
@@ -300,8 +298,8 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # columns' family is the twelve rows run_ulm() tests, LPI and PG with four matched species each
   # being left out of both the test and the correction. A cell that passes is tinted on the
   # side the class moves to. The shading is the whole device and nothing else is added: no text, no
-  # symbols, and since 27 December 2026 no bold row labels either - a class tinted in two or three
-  # columns used to carry one, which James dropped ("we dont need to bold any"). Which classes those
+  # symbols, and no bold row labels for a class tinted in two or three
+  # columns. Which classes those
   # are is still computed, as n_columns_moved in the source data, because the legend names them.
   moved <- matrix(0L, nrow = nlevels(species$class), ncol = length(contrasts),
     dimnames = list(levels(species$class), names(contrasts)))
@@ -357,7 +355,7 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # direction estrogen withdrawal predicts. Three classes are tinted in both the mouse and the
   # menopause column - TG, PI and HexCer - and all three agree, so no class contradicts the
   # prediction where the panel calls both ends of it; the rest are tinted in one of the two columns
-  # and not the other. The binomial test this panel used until 27 December 2026 made Cer and SM read
+  # and not the other. The binomial test this panel used previously made Cer and SM read
   # as contradictions; under the ULM neither is called in the menopause column at all, and SM's
   # menopause score is in fact negative, which is the side its mouse bias predicts.
   class_tests$menopause_follows_mouse <- moved[class_tests$class, 1L] != 0 &
@@ -399,15 +397,15 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
           col = NA))))
   bands <- unlist(lapply(rownames(moved), function(k) lapply(which(moved[k, ] != 0), function(j)
     cell(k, j, moved[k, j]))), recursive = FALSE)
-  # Every row label is regular weight: no class is set in bold (James, 27 December 2026).
+  # Every row label is regular weight: no class is set in bold.
   row_label <- function(x) sprintf("%s (%d)", x, n_species[x])
 
-  # 25 December 2026: the page is the SLOT, not a round number of millimetres. The panel is drawn at
+  # The page is the SLOT, not a round number of millimetres. The panel is drawn at
   # the size it is placed at, so every size set in this function is the size that prints and no
   # placement scale is used to reach a width.
   #
   # Figure 1's bottom row holds 1I, 1J and the two-species chain-length panel 1K, and runs from the
-  # letter column of 1A to 1C to the right edge of the frames of 1E to 1H. 327 pt since 31 December 2026,
+  # letter column of 1A to 1C to the right edge of the frames of 1E to 1H. 327 pt,
   # taken from 1I and 1K, with equal white space on either side of 1J. The three facets are equally wide.
   slot <- c(width = 327, height = 214)        # main_figure_layout.csv, row Fig1J
   page <- round(slot)
@@ -488,7 +486,7 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
   # drawn 3.36 pt across, both measured on the rendered panel. A tint band is exactly one row deep,
   # so the jitter has to keep every point inside its own row.
   #
-  # Re-measured 30 December 2026 with the titles horizontal: the rows are 10.53 pt apart.
+  # Re-measured with the titles horizontal: the rows are 10.53 pt apart.
   jitter_rows <- .25
   row_pitch_pt <- 10.53
   point_pt <- 3.36
@@ -529,8 +527,8 @@ plasma_class_species_panel <- function(matched, palette, class_order) {
     msp_page_mm(page[["width"]]), msp_page_mm(page[["height"]]))
 }
 
-# The ether-against-diacyl decomposition of four of these rows moved to Figure S2E on 27 December
-# 2026, drawn by scripts/reports/cohort_panels_subclass.R (--cohort=subclass). It was built here as
+# The ether-against-diacyl decomposition of four of these rows moved to Figure S2E,
+# drawn by scripts/reports/cohort_panels_subclass.R (--cohort=subclass). It was built here as
 # `plasma_ether_lipids` and carried no figure letter, so it reached no reader; Figure S2E is its
 # home, and it now draws every measured FCG feature of the four headgroups rather than the matched
 # subset. Figure 1J's lumping of the ether forms into PC, PE, LPC and LPE stays, for consistency
@@ -583,7 +581,7 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
   paths <- c(cohort_paths(input, books, overrides[intersect(names(overrides), names(books))]),
     fcg_lipidome_inputs(), "class-order" = analysis_current(
     "01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv"))
-  # --lipids, --fcg-reference and --class-order (21 Dec 2026): the FCG matrix, its Workflow 03
+  # --lipids, --fcg-reference and --class-order: the FCG matrix, its Workflow 03
   # ttop_full_list.RData and class enrichment from another run, e.g. the deduplicated lipidome.
   fcg_keys <- intersect(names(overrides), c("lipids", "fcg-reference", "class-order"))
   paths[fcg_keys] <- unname(overrides[fcg_keys])
@@ -625,7 +623,7 @@ plasma_cohort_panels <- function(input, panels, overrides = character()) {
     meno <- plasma_scatter_data(matched, "meno", supplementary = TRUE)
     # The panel stands in a row with Figure S2E, so it is drawn narrow and tall rather than wide:
     # the two scatters sit side by side above the class bars instead of stacked beside them.
-    # One supplementary figure has to fit one page of the manuscript Doc (28 December 2026).
+    # One supplementary figure has to fit one page of the manuscript Doc.
     scatters <- patchwork::wrap_plots(plasma_scatter_plot(sex, palette, TRUE),
       plasma_scatter_plot(meno, palette, TRUE), nrow = 1)
     plot <- patchwork::wrap_plots(scatters, classes$plot, ncol = 1, heights = c(37, 93))

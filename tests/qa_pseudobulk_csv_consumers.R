@@ -14,7 +14,7 @@ qa_pseudobulk_csv_consumers <- function(baseline_dir=NULL,output=NULL) {
       stop("CSV smoke forbids opening a source pseudobulk RDS: ",file)
   }))
   on.exit(untrace("readRDS",where=baseenv()),add=TRUE)
-  # The "wd" role (CF459) was dropped with that cohort on 22 December 2026.
+  # The "wd" role (CF459) was dropped with that cohort.
   for(role in c("wdsd_current","wdsd_historical")){
     x<-switch(role,wdsd_current=wp2_load_inputs(),
       wdsd_historical=wp2_load_inputs(input_zonation=analysis_path("historical_wdsd_zonation_transport")))

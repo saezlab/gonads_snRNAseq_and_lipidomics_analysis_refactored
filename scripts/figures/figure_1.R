@@ -24,7 +24,7 @@
 # have snRNA-seq (21 ovaries, 22 testes), prcomp(center = TRUE, scale. = FALSE)
 # on all 1,069 lipids. Explained variance must be PC1 39.16%, PC2 15.69%.
 #
-# 2026-12-23: the input was repointed from the superseded
+# The input was repointed from the superseded
 # data/metabolomics/Lipid_data_file_JPC_cleaned.csv (1,254 features) to the
 # canonical data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
 # (1,069 features), which the 22 December deduplication (Workflow 49) made the
@@ -38,7 +38,7 @@
 # TRUE to reproduce the old crop.
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces a dead absolute path outside the repository (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -47,7 +47,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(dplyr)
@@ -138,7 +138,7 @@ ggsave(
 # |x| > 20 are drawn at +/-20, as in the assembled panel.
 # Labelled lipids (three per direction) as in the assembled panel.
 #
-# 2026-12-23: the saved source table was refitted on the deduplicated lipidome
+# The saved source table was refitted on the deduplicated lipidome
 # (Workflow 49, 22 December), so the matched set fell from 730 to 699 lipids; r
 # is unchanged at -0.718. The y range was widened from the assembled panel's
 # (-8, 7.4) to (-11, 7.4) because the refit moved three points below -8, one of
@@ -352,7 +352,7 @@ lp1c <- place_labels(
   seg_pts = data.frame(x = 1e6, y = 1e6),
   # Leaders point away from the cloud centre. Ovary points sit at x < 0 and testis
   # points at x > 0, so the assembled panel's sectors (ovary up-right 0-110, testis
-  # down-left 180-290, kept until 2026-12-23) sent every red leader rightward and
+  # down-left 180-290, kept previously) sent every red leader rightward and
   # every blue leader leftward, and the two colours reached across each other.
   # Mirroring the same 110-degree spans outward removes that by construction.
   # place_labels takes the first feasible angle in the list, so order is preference.
@@ -471,7 +471,7 @@ p1d <- ggplot(d1d, aes(x = t, y = class, colour = direction)) +
     plot.margin = margin(4, 4, 4, 2)
   )
 
-# 2026-12-24: the page is drawn 1.085 x the old 2.35 x 6.85 in. FCGL_Fig1.ai placed the old page
+# The page is drawn 1.085 x the old 2.35 x 6.85 in. FCGL_Fig1.ai placed the old page
 # (169 x 493 pt) in a 183.362 x 534.892 pt frame, so the link was 108.5% and the 9 pt x axis title
 # printed at 9.765 pt, outside the 7-9 pt band 1B and 1C keep. Drawn at the size it is placed, a
 # 100% link prints the sizes set above. Kept in step with FIG1D_LINK_SCALE in

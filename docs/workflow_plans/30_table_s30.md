@@ -156,8 +156,8 @@ Left empty or unstated in part (a), not filled in:
 | Part (a): CF453 phenotyping (28 mice, one liver weight missing) | `data/cohorts/cf453/Mouse_phenotypes.csv` |
 | Part (a): in vitro arms and libraries | `data/RNA/primary_hepatocytes/<round>transfections/metadata.csv`, `data/RNA/primary_hepatocytes/salmon/coldata_JC_*.csv` and the lipidomics sample sheets |
 
-Strains follow Methods; no strain is XYZ. The *Pnpla3* strain and zygosity are
-James's statement of 24 December 2026.
+Strains follow Methods; no strain is XYZ. The *Pnpla3* strain and zygosity were
+stated by the experimenter (James) and have no record in the repository.
 
 ### Facts taken from records outside the repository
 

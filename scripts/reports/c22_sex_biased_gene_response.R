@@ -13,10 +13,9 @@
 #     (hepatocyte pseudobulk CPM, 43 mice);
 #   * below, one point per replicate block of the CSB335 treatment, the C22:0 well over the
 #     vehicle well of the SAME block, so the pairing the limma fit uses is the pairing drawn.
-# The black tick is the mean. James asked for this shape on 30 December 2026: "i like the
-# male-like point, but no bars, individual genes and replicates pls", then "make it horizontal
-# instead of vertical with genes along the bottom; show ratio (m/f or c22/ctrl) to save space,
-# and then show more genes".
+# The black tick is the mean. Individual replicates are drawn and no bars, horizontally with the
+# genes along the bottom; the values are ratios (male/female or C22/control), which saves space for
+# more genes.
 #
 # The twelve are EXAMPLES, and the selection is part of what the legend must say: of the genes
 # that are both sex-biased in FCG hepatocytes and changed by C22:0, those moved the same way by

@@ -1,6 +1,6 @@
 ### C22:0 ceramide chain specificity (Figures 3J, S7D and S11D) ###
 #
-# Added 17 December 2026. Why this script exists: the CSB335 lipid-treatment
+# Why this script exists: the CSB335 lipid-treatment
 # experiment (Figure S11B, Tables S21 and S31) shows that of six applied lipids
 # only Cer(d18:1/22:0) remodels the hepatocyte transcriptome and lipidome. On its
 # own that is an isolated in vitro observation. The analyses here supply the
@@ -160,20 +160,12 @@ de <- aggregate(cbind(up = rna$adj.P.Val < 0.05 & rna$logFC > 0,
                       down = rna$adj.P.Val < 0.05 & rna$logFC < 0) ~ contrast, rna, sum)
 de$total <- de$up + de$down
 de$C <- c("C16-Cer" = 16, "C18-Cer" = 18, "C22-Cer" = 22, "C24-Cer" = 24)[de$contrast]
-## C18:0 Cer and SM are out of the figure and saved for later. Both are the Cyp2c38-associated species -- Cer(18:1;O2/18:0) and SM(18:0;O2/16:0) -- and
-## belong to the Cyp material of Figure 3, so no panel here shows them. They are kept in every
-## source table this script writes, flagged `in_figure`, so the arms are saved, not dropped.
-## This was done knowing what it cost: those two arms were the delivery controls that
-## carried the "delivery does not explain the response" claim. See the reply of 20 December
-## 2026 and the Task 47 block of TASKS.md. The C18:0 arm is back in Figure 3J from
-## 24 December, with the 18 December design.
-## 24 December 2026: the chain-length panel is a main figure again (Figure 3J), drawn to
-## the 18 December design, and that design plots the whole ceramide chain series. All four
-## ceramide arms are back in the figure, which is what makes the delivery control visible
+## Every arm is kept in the source tables this script writes, flagged `in_figure`.
+## The chain-length panel (Figure 3J) plots the whole ceramide chain series. Showing all four
+## ceramide arms is what makes the delivery control visible
 ## inside the panel rather than only in the table: the C18:0 arm reached 39.8-fold over
-## vehicle, more than C22:0's 23.8-fold, and changed no genes. The three-arm restriction
-## held on after that only in the loading matrix of Figure S11D, and it went with that
-## panel on 25 December 2026; no panel or table written here now leaves an arm out.
+## vehicle, more than C22:0's 23.8-fold, and changed no genes. No panel or table written
+## here leaves a ceramide arm out.
 FIG3_ARMS <- c("C16-Cer", "C18-Cer", "C22-Cer", "C24-Cer")
 
 applied <- de[!is.na(de$C), ]           # the ceramide arms; SM and LPS are not N-acyl arms
@@ -295,7 +287,7 @@ p_fig4j <- ggplot(kd_chain, aes(C, median_t)) +
            label = c("Cers6 knockdown", "Elovl1 knockdown")) +
   scale_x_continuous(breaks = seq(14, 26, 2), labels = sparse(c(14, 20, 26))) +
   ## The lower limit holds the two-line key and nothing else; it came down from -17 when
-  ## the third key line was dropped on 20 December 2026, so the panel keeps no dead space.
+  ## the third key line was dropped, so the panel keeps no dead space.
   scale_y_continuous(limits = c(-15, 15.5), breaks = seq(-10, 10, 5),
                      labels = sparse(c(-10, 0, 10))) +
   labs(x = "N-acyl chain length (carbons)", y = "Knockdown effect (median t)") +
@@ -353,7 +345,7 @@ stopifnot(
 
 ## ---- Figure 3J: the sex-biased chain is the bioactive chain ----------------
 ##
-## Recovered from commit d4553ec (18 December 2026, "Reorganise Figure 2 around the C22
+## Recovered from commit d4553ec ("Reorganise Figure 2 around the C22
 ## ceramide result"), whose old Figure 3G this was: the FCG sex effect by N-acyl chain length
 ## over a 15-27 carbon axis, and under it, on the same axis, the number of genes each
 ## applied chain changed in primary hepatocytes. The panel was brought back from an earlier
@@ -399,10 +391,9 @@ p_top <- ggplot(chain, aes(C, median_t)) +
   scale_x_continuous(limits = x_lim, breaks = x_brk) +
   scale_y_continuous(limits = c(-18, 8), breaks = c(-15, -10, -5, 0, 5),
                      labels = sparse(c(-15, 0, 5))) +
-  ## PLAIN since 28 December 2026. Both titles of this panel carried a bold defining word, as
-  ## Figure 2H's chain titles did. James narrowed the rule that day: bold "should only be done
-  ## for plots like 3B and 2D which show two similar measures and bolding one word helps to
-  ## distinguish them". This panel's two blocks set a median t against a gene count - different
+  ## PLAIN titles. A bold defining word is used only where two similar measures are shown and
+  ## bolding one word helps to distinguish them, as in 3B and 2D.
+  ## This panel's two blocks set a median t against a gene count - different
   ## quantities in different units, which no reader can confuse - so neither needs the bold.
   ## The markdown renderer stays because both titles still break with <br>.
   labs(x = NULL, y = "Gonadal sex bias<br>(t-statistic)") +
@@ -446,7 +437,7 @@ p_bot <- ggplot(applied, aes(C, total)) +
 
 p_fig4j <- p_top / p_bot + plot_layout(heights = c(1.3, 1))
 
-## The page is the slot of row 3, 165 x 166 pt (James, 30 December 2026: "make J shorter"), redrawn at
+## The page is the slot of row 3, 165 x 166 pt, redrawn at
 ## that size and never scaled. FIG4_C22_YPAD_PT is a right-hand margin on the two rotated y-axis titles,
 ## which narrows the plot from the inside without moving the panel's ink edge.
 if (!exists("FIG4_C22_PAGE_PT")) FIG4_C22_PAGE_PT <- c(165, 166)
@@ -526,7 +517,7 @@ if (!requireNamespace("msigdbr", quietly = TRUE) || !requireNamespace("fgsea", q
 
 ## ---- c22_lipidome_response_by_class: what the C22:0 arm did to the lipidome --------------------------
 ##
-## Added 25 December 2026. The Results have carried this result as three numbers and no
+## The Results have carried this result as three numbers and no
 ## picture: "238 species, of which 224 decreased, most outside the ceramide class". The
 ## sentence used to cite Figure S11D, which is the hallmark GSEA of the transcriptional
 ## response and draws no lipids at all. This is the panel it wants, and it sits beside

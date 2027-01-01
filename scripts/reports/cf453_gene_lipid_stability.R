@@ -59,7 +59,7 @@ gls_load <- function(paths) {
   described <- unique(utils::read.csv(paths[["lipids"]])[c("lipid", "lipid_label", "lipid_class")])
   described <- described[match(rownames(lipid), described$lipid), ]
   edges <- utils::read.csv(paths[["edges"]])
-  # 966 = the Workflow 49 CF453 lipids at QC CV <= 30% (1,129 before the 22 Dec 2026 deduplication)
+  # 966 = the Workflow 49 CF453 lipids at QC CV <= 30% (1,129 before the deduplication)
   stopifnot(nrow(lipid) == 966L, nrow(edges) == 35L * nrow(lipid), setequal(edges$lipid, rownames(lipid)))
   list(input = input, mice = mice, male = male, western = western, lipid = lipid, described = described, edges = edges)
 }
@@ -141,10 +141,9 @@ gls_change <- function(data) {
 # on both diets in the same direction. Per block, the gene with the most stable links is shown, and the diet-sensitive
 # examples are cut by their saved display_rank. stable_link_counts gives the number expected by chance.
 #
-# Every network shows exactly gls_max_links edges from 28 December 2026, so that the eight blocks read as one grid
-# (James: "can we show 5 edges per gene, even if it means loosening the thresholds, to have a nice symmetry like in
-# 6d"; and, asked what to do where fewer than five qualify, "always top five"). Two of the eight were short before:
-# Rapgef4os1 had two edges and Gabbr2 four, while the other six had more candidates than places.
+# Every network shows exactly gls_max_links edges, always the top five, so that the eight blocks read as one
+# symmetric grid, even where that means loosening the thresholds. Two of the eight would otherwise be short:
+# Rapgef4os1 with two edges and Gabbr2 with four, while the other six have more candidates than places.
 #
 # So the display is a ranking and a cut, not a threshold. The gene is still chosen on the edges that pass the test -
 # the hub is the gene with the most of them - and the five drawn are that gene's five strongest, whether or not each
@@ -213,7 +212,7 @@ gls_fcg <- function(data, paths, draws = 4999L, seed = 1L) {
   measured <- colnames(utils::read.csv(paths[["fcg_lipids"]], row.names = 1L, check.names = FALSE))
   net <- utils::read.csv(paths[["figure3_network"]], check.names = FALSE)
   net <- net[net$node1 %in% measured, ]
-  stopifnot(nrow(net) == 162L)  # gene-lipid edges of the sparse Figure 3 network (192 before the 22 Dec 2026 deduplication)
+  stopifnot(nrow(net) == 162L)  # gene-lipid edges of the sparse Figure 3 network (192 before the deduplication)
   whole <- expressed(whole)
   figure3 <- match_lipid(data.frame(gene = net$node2, fcg_lipid = net$node1, r = net$mor))
   figure3 <- figure3[figure3$gene %in% rownames(whole), ]
@@ -297,9 +296,7 @@ gls_classes_cap <- 15
 gls_triangle <- function(x, y, up, id, ink, half, tall) data.frame(id = rep(id, each = 3L), ink = rep(ink, each = 3L),
   x = rep(x, each = 3L) + rep(c(-half, half, 0), length(x)),
   y = rep(y, each = 3L) + rep(ifelse(up, 1, -1), each = 3L) * rep(c(-tall, -tall, tall) / 2, length(x)))
-# The class name is set horizontally from 28 December 2026 (James: "rotate column labels 90 degrees to the left, so
-# that e.g. HexCer is horizontal with H on the left and r on the right"). It carries no species count, as Figure 5C
-# sets the same list; Figure S19E, which draws the same 18 classes of the same cohort, still names a class with its
+# The class name is set horizontally. It carries no species count, as Figure 5C
 # species count. Eighteen classes across 581 pt leave about 30 pt of pitch and the longest name, HexCer, is about
 # 20.5 pt at 7 pt Arial, so they fit upright with room to spare, and the depth the turned names used goes back to the
 # grid: the cells grow from 10.9 to about 14 pt.
@@ -318,10 +315,10 @@ GLS_CLASSES_PAGE <- c(width = 581, height = 73.4)
 
 # The key, drawn by this script rather than by a ggplot2 guide, and every element of it centred on one x.
 #
-# James, 28 December 2026: "the colour key on the right, centre the different elements and move WD higher and WD lower
-# down a bit to avoid being too close to 0". Measured on the panel this replaces, the six elements' centres ran from
+# The elements of the colour key on the right are centred on one line, and "WD higher" and "WD lower" stand clear of
+# the 0. Without this placement the six elements' centres ran from
 # 552.13 to 558.76 - a 6.6 pt spread - because the guide ranged them from two different left edges at four different
-# widths, and "WD higher" (y 48.31 to 56.12) actually overlapped "0" (42.05 to 49.86) by 1.55 pt.
+# widths, and "WD higher" (y 48.31 to 56.12) overlapped "0" (42.05 to 49.86) by 1.55 pt.
 #
 # A guide cannot be made to line up that way: its labels stand beside the bar, so their centres can never be the
 # bar's. The bar is therefore drawn here as a column of gradient slices in the panel's own coordinates, with "≥ 15"
@@ -396,10 +393,9 @@ gls_panel_classes <- function(classes, class_order, width = GLS_CLASSES_PAGE[["w
   frame <- data.frame(xmin = centre_x - 3.12 / cell[1L], xmax = centre_x + 3.12 / cell[1L],
     ymin = 4.5 - bar_bottom / cell[2L], ymax = 4.5 - bar_top / cell[2L])
   # Each triangle sits left of its words, and the two rows are left-aligned on the WIDER of them, which is
-  # what puts the two triangles on one vertical (James, 28 December 2026: "fig. 7L: pull the WD lower line
-  # slightly to the left so the arrows are vertically aligned"). Until then each row was centred on
-  # centre_x independently, so a row's triangle started half its own width left of centre and "WD higher",
-  # being the wider of the two, began further left than "WD lower". The fix is structural rather than a
+  # what puts the two triangles on one vertical. Were each row centred on
+  # centre_x independently, a row's triangle would start half its own width left of centre and "WD higher",
+  # being the wider of the two, would begin further left than "WD lower". The fix is structural rather than a
   # nudge: one left edge, max(key_group) / 2 from the centre, for both rows. It cannot overflow, because
   # key_width is already the maximum over key_words and the narrower row only moves inward - the leftward
   # move of "WD lower" is exactly half the difference in the two words' widths, computed and never typed.
@@ -440,9 +436,7 @@ gls_panel_classes <- function(classes, class_order, width = GLS_CLASSES_PAGE[["w
     ggplot2::coord_cartesian(xlim = x_limits, ylim = c(.5, 4.5), clip = "off") +
     ggplot2::labs(x = NULL, y = NULL) +
     ggplot2::theme_minimal(base_size = 7, base_family = manuscript_panel_font) +
-    # The class names stand upright from 28 December 2026 (James: "rotate column labels 90 degrees to the left, so
-    # that e.g. HexCer is horizontal with H on the left and r on the right"). They were turned -90 with hjust = 0
-    # until then, reading downwards from the grid.
+    # The class names stand upright, not turned, so that e.g. HexCer reads horizontally.
     ggplot2::theme(panel.grid = ggplot2::element_blank(),
       axis.text.x = ggplot2::element_text(colour = "black", size = 7),
       plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"))
@@ -525,9 +519,8 @@ gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = G
   networks$least <- pmax(14.9, networks$label_end + 2.3)
   room <- sd - cell_width / 2 - .6
   # A lipid name that will not fit between its network's names column and its SD cell is set on two lines, in the way
-  # Figure 5D already sets Cer(18:0; / O3/23:0). That is what pays for the wider gaps between the blocks (James,
-  # 28 December 2026: "make the four columns slightly further apart from eachother, make the text in the grey/black
-  # boxes smaller if necessary"): the boxes cannot get smaller, because their 7 pt type is the floor the whole paper
+  # Figure 5D already sets Cer(18:0; / O3/23:0). That is what pays for the wider gaps between the four columns of
+  # blocks: the grey/black boxes cannot get smaller, because their 7 pt type is the floor the whole paper
   # keeps, so the one over-long name in each of three blocks is wrapped instead and the block stops being widened to
   # hold it. Only the names that do not fit are wrapped: a second line costs vertical room, which a 4.15 mm row has
   # barely any of, so it is spent where it buys a narrower block and nowhere else.
@@ -540,13 +533,13 @@ gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = G
   networks$name_at <- ifelse(networks$least > 14.9,
     pmin(networks$label_end + 4.5, room + extra[networks$context] - networks$name_width), 14.9)
   gap <- (width - 4 * content - sum(extra)) / 3
-  # The four columns stood 0.97 mm apart before 28 December 2026, which is 2.75 pt on the page and reads as no gap at
+  # The four columns stood 0.97 mm apart previously, which is 2.75 pt on the page and reads as no gap at
   # all. Wrapping the three names that were widening their blocks takes every extra to zero, so the four blocks are
   # the same width and the pitch is even, and the 0.35 mm taken off each cell pays for the rest.
   stopifnot("The blocks of old Figure 6M stand too close together" = gap >= 3,
     "The blocks of old Figure 6M are no longer of one width, so their pitch is uneven" = max(extra) == 0)
   lefts <- stats::setNames(cumsum(c(0, (content + extra + gap)[-4L])), gls_blocks$context)
-  # The two blocks stood 6 mm apart until 28 December 2026. A wrapped name is about 3.7 mm of ink against a 4.15 mm
+  # The two blocks stood 6 mm apart previously. A wrapped name is about 3.7 mm of ink against a 4.15 mm
   # row, so the bottom row of the lower block reached the foot of the page once the long names were set on two
   # lines; the blocks are 4.5 mm apart now, which lifts that row clear and takes nothing from either heading.
   tops <- c(stable = height - 12, sensitive = height - 12 - gls_max_links * step - 4.5)
@@ -603,7 +596,7 @@ gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = G
   # the band the four written names left behind has to hold it and still leave more white space over the panel than
   # the names did. The slice ends 1.3 mm above the panel's top edge, which is 5.1 pt of the gap to the row above.
   # The size is MSP_COLUMN_SLICE_MM, the one slice Figure S20B now draws too; old 6M's own 13.7 x 3.6 mm became that
-  # constant on 28 December 2026 and is unchanged by it.
+  # constant and is unchanged by it.
   wedge <- c(MSP_COLUMN_SLICE_MM, base = height - 5.4)
   centres <- unname(lefts) + (content + extra) / 2
   wedges <- do.call(rbind, lapply(seq_len(nrow(gls_blocks)), function(b) {
@@ -618,9 +611,7 @@ gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = G
     data.frame(x = piece$x, y = wedge[["base"]] - piece$y, zone = piece$zone, fill = unname(fill[piece$zone]),
       part = 2L * b - as.integer(piece$zone == "PP"))
   }))
-  # THE COLUMN IS NAMED IN TWO PIECES, 28 December 2026. James first asked for "F PC, F PP, M PC, M PP" beside
-  # each cartoon and then overrode it: "i want PC or PP written inside the coloured region exactly as in [S20B].
-  # and then a male or female symbol to the left (PC) or right (PP) in the same colour as the lobule".
+  # THE COLUMN IS NAMED IN TWO PIECES:
   #   THE ZONE goes INSIDE its own coloured region, exactly as Figure S20B writes PC, PP and PC+PP on its wedges,
   #     including S20B's ink rule: the name takes whichever of white and black has the higher contrast on the
   #     colour under it (WCAG), so it is white on the two pericentral tones and black on the two periportal
@@ -687,7 +678,7 @@ gls_panel_links <- function(shown, width = GLS_LINKS_PAGE[["width"]], height = G
 
 # SD filled and WD open, the convention of Figure 6 and of Figures S18A, S18B and S19E: taken from
 # msp_diet_fill() rather than written out again here, so the supplement cannot drift from Figure 6.
-# (This function and gls_panel_s19f() were named for Figures S25F and S25E until 27 December 2026;
+# (This function and gls_panel_s19f() were named for Figures S25F and S25E previously;
 # those letters went stale in the 26-to-19 consolidation and the panels have been S19G and S19F
 # since. Nothing they draw changed with the rename.)
 gls_panel_s19g <- function(fcg) {

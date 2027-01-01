@@ -24,7 +24,7 @@
 # validation_enzyme_kd.R::ekd_merge reads the deduplicated Workflow 49 table (modes merged,
 # one row per compound, highest-QC ion; standards, labelled features and non-lipids removed),
 # names lipids through the Workflow 50 crosswalk and drops the repository's excluded classes
-# and acyl-sphingolipid ontologies (22 Dec 2026, task 28/30).
+# and acyl-sphingolipid ontologies.
 # The fit is limma on log2 TIC, one coefficient per group, BH within each contrast.
 #
 # Run from the repository root:

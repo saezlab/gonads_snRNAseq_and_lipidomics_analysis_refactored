@@ -8,7 +8,7 @@
 # panel: derived from scripts and data here, written to results/figure_panels/, linked into Illustrator
 # and never embedded. Nothing below is traced or copied from the artwork
 # except geometry; the five numbers are recomputed on every run and asserted before they are drawn.
-# This is why the panel is worth scripting: FCGL_Fig1.ai printed 14,831 donors until 24 December 2026,
+# This is why the panel is worth scripting: FCGL_Fig1.ai printed 14,831 donors previously,
 # a number no file in this repository supports (see data/external/beyene_2020/PROVENANCE.md).
 #
 #   43 mice, 1,069 lipid features  the Four Core Genotypes liver lipidome, through
@@ -16,10 +16,10 @@
 #   747 lipid species              Beyene et al. 2020 S1 Data, the AusDiab species of its Fig 1B-D
 #                                  plus PC(28:0), which only the S5 Table carries
 #   10,339 donors                  AusDiab, the sample of Beyene's sex-versus-lipid model (its Fig 1
-#                                  and Fig 2 legends). Busselton was dropped on 27 December 2026
+#                                  and Fig 2 legends). Busselton was dropped
 #   22 classes, 305 compositions   the released Table S3b, which Workflow 19 writes from the match
 #
-# GEOMETRY, measured from FCGL_Fig1.ai (24 December 2026). The artwork is a PDF whose page is the
+# GEOMETRY, measured from FCGL_Fig1.ai. The artwork is a PDF whose page is the
 # artboard, so the Illustrator positions are the page's own: boxes 90 pt wide on a centre line at
 # x = 69.49, box tops at y = 591.86, 631.82, 673.99 and 705.45 from the top of the artboard, three
 # 0.8 pt grey arrows on the centre line between them, and 0.2 pt rounded box rules. Every one of those
@@ -46,7 +46,7 @@ suppressPackageStartupMessages(source("scripts/core/fcg_lipidome_reference.R"))
 FIG1I_SCALE <- 7 / 6            # the artwork is set in 6 pt; the paper's floor is 7 pt
 FIG1I_TEXT_PT <- 7
 FIG1I_RULE_PT <- .2             # box rule, measured in FCGL_Fig1.ai and the paper's line weight
-FIG1I_ARROW_PT <- .4            # the paper's one connector weight (28 Dec 2026; was .8 in FCGL_Fig1.ai)
+FIG1I_ARROW_PT <- .4            # the paper's one connector weight (was .8 in FCGL_Fig1.ai)
 FIG1I_HEAD_PT <- 3.2            # arrowhead side = msp_page_arrow()'s head (was 2.8 in the artwork)
 FIG1I_ARROW_GREY <- "#555555"   # the artwork's 33% grey
 FIG1I_MARGIN_PT <- 2            # clear paper around the drawing, as in every other panel
@@ -182,12 +182,12 @@ fig1i_round_rect <- function(left, top, width, height, rx, ry) {
     corner(left + rx, bottom - ry, -1, 1, reverse = TRUE))       # bottom side to left side
 }
 
-# 31 December 2026: narrower boxes, equal gaps and longer arrows, and a line more in boxes 3 and 4; the rest is the artwork's.
+# Narrower boxes, equal gaps and longer arrows, and a line more in boxes 3 and 4; the rest is the artwork's.
 # Everything below is in artwork points at 6 pt, measured from the left edge of the boxes and the top
 # of the first box in FCGL_Fig1.ai; fig1i_panel() scales them to the 7 pt floor and places them on the
 # page. Keeping the measurements in the artwork's own units is what lets each be compared with the .ai.
 FIG1I_BOX_WIDTH <- 70
-FIG1I_CENTRE <- 35                                      # half the box width; 90 pt wide boxes until 31 December 2026
+FIG1I_CENTRE <- 35                                      # half the box width; 90 pt wide boxes previously
 FIG1I_BOXES <- data.frame(top = c(0, 40.7, 83.035, 115.194),
   height = c(29.2, 30.835, 20.659, 22.672 + 5.202 + 4), ry = c(1.574, 1.852, 1.913, 1.614), rx = 2.836)
 FIG1I_ARROWS <- data.frame(from = c(29.2, 71.535, 103.694) + 1.886, to = c(40.7, 83.035, 115.194) - 1.886)

@@ -3,8 +3,8 @@
 #   Rscript scripts/reports/figure_s13g_aox3_inversion.R                 # to results/figure_panels/FigureS13/
 #   Rscript scripts/reports/figure_s13g_aox3_inversion.R --output=DIR    # to a scratch directory
 #
-# James, 29 December 2026, with the new Aox3 panel (Figure 5E): "and then a Supp one showing the full inversion evidence
-# across cohorts". Each row is one analysis; the two points are its zonation estimate in each gonadal sex,
+# The full evidence for the Aox3 inversion across cohorts, the supplement to the Aox3 panel (Figure 5E).
+# Each row is one analysis; the two points are its zonation estimate in each gonadal sex,
 # periportal minus pericentral, so an inversion is a row whose two points lie on opposite sides of zero.
 #
 # AOX1 IS THE CONTROL AND IS DRAWN UNDER EVERY ROW THAT HAS IT. It is pericentral in BOTH sexes (FCG t
@@ -34,7 +34,7 @@ source("scripts/reports/manuscript_panel_io.R")
 # and a row that overflows is not scaled - the packer moves the last panel to a new row, which would add
 # about 178 pt to a page that may not pass 946.45 (tests/test_supplementary_figure_pages.py).
 # The height is 220 pt, not the 166.1 of Figures S13E and S13F, because the third plot came with the
-# Pnpla3 cohort on 29 December 2026. Row 3 is then 228 pt tall rather than 166.1, and Figure S13's page
+# Pnpla3 cohort. Row 3 is then 228 pt tall rather than 166.1, and Figure S13's page
 # goes from 818.6 to about 880 pt: inside the 930 pt build target and the 946.45 pt limit.
 S13G_PAGE_PT <- c(width = 196.0, height = 220.0)
 S13G_GENES <- c("Aox3", "Aox1")

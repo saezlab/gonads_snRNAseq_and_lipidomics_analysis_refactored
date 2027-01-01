@@ -22,7 +22,7 @@ Rule. Two features are one compound when EITHER
     OFFSET_RT_SPAN_MIN. (The shift drifts along the gradient, e.g. 0 to +0.10 min in
     the Pnpla3 tissue run.)
 
-Anchoring the shift (24 Dec 2026). A same-formula cross-mode pair is not necessarily
+Anchoring the shift. A same-formula cross-mode pair is not necessarily
 one compound: isomers of one class, and isomers of two classes, share a formula and
 elute apart, and where such pairs are numerous they set the median themselves, so the
 rule learns the distance between two lipids and then deletes one of them. Two things
@@ -36,10 +36,10 @@ keep that from happening, and both are needed:
     pooled over the gradient they place it to well inside ANCHOR_TOL_MIN, and that is
     enough to throw the isomeric pairs out of the local median.
 
-Calibration (21 Dec 2026, five per-mode experiments pooled, before the isomeric class
+Calibration (five per-mode experiments pooled, before the isomeric class
 pairs were excluded): deviations of all cross-mode same-formula pairs from the local
 offset are 1,124 pairs at 0-0.03 min, about 40 at 0.05-0.10 and the rest from 0.12 min
-on; CROSS_MODE_TOL_MIN = 0.05 sits in that trough. Recomputed 24 Dec 2026 over all
+on; CROSS_MODE_TOL_MIN = 0.05 sits in that trough. Recomputed over all
 fourteen experiments with the isomeric pairs excluded, the same trough is there: 3,081
 pairs at 0-0.03 min, 100 at 0.03-0.05, 75 at 0.05-0.10 and 396 from 0.12 min on, so
 CROSS_MODE_TOL_MIN is unchanged. Co-eluting pairs with DIFFERENT names correlate across
@@ -72,7 +72,7 @@ CROSS_MODE_TOL_MIN = 0.05
 OFFSET_WINDOW_MIN = 0.20
 OFFSET_RT_SPAN_MIN = 1.5
 # How far a same-formula pair may sit from the run's global same-annotation median and
-# still anchor the local shift. Chosen (24 Dec 2026) to be wider than any shift drift
+# still anchor the local shift. Chosen to be wider than any shift drift
 # seen in these fourteen runs and narrower than the distance between isomers: the
 # per-class same-annotation medians of a run span at most 0.055 min (CSB334: PC -0.102
 # to LPE -0.047), while the isomeric pairs that caused the BMP losses sit 0.19 to 0.27
@@ -94,7 +94,7 @@ def is_internal_standard(name, ontology=""):
 
 
 # MS-DIAL files a few annotations under ontology "Others". Each was reviewed by hand
-# (21 Dec 2026, every experiment): a nucleotide sugar and a plasticiser are not lipids
+# (every experiment): a nucleotide sugar and a plasticiser are not lipids
 # and are removed; the tentative sphinganine is a sphingoid base and is kept as SPB.
 # Workflow 49 stops on any "Others" annotation not listed here, so a new one is
 # reviewed before it can reach an analysis.
@@ -127,7 +127,7 @@ def annotation_class(name):
 
 # Classes whose members are structural isomers of one another. Two such features share
 # a neutral formula without being one compound, so rule (2) can neither merge them nor
-# learn the cross-mode shift from them (24 Dec 2026).
+# learn the cross-mode shift from them.
 #
 # BMP and PG: every BMP has the formula of the PG with the same total acyl composition,
 # and on this column the BMP peak follows the PG by 0.12-0.21 min. Nothing else in the

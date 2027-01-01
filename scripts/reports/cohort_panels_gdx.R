@@ -71,7 +71,7 @@ gdx_hormone_lipids <- function(lipids, roster, vehicle_reference) {
     features = length(check_features), shared_vehicle_columns = length(shared_cols), max_absolute_difference = max_delta))
 }
 
-# S5D from the Workflow 49 compounds of csb177 (22 Dec 2026, task 30 option 1): both ion modes
+# S5D from the Workflow 49 compounds of csb177: both ion modes
 # merged, duplicate and co-eluting same-formula ions folded, internal standards and non-lipids
 # removed; rows keep their Workflow 49 names (the style of Table S5) and harmonised classes.
 GDX_EXPERIMENT <- "gdx_hormone_csb177"

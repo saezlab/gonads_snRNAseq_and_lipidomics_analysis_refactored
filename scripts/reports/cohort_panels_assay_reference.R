@@ -80,7 +80,7 @@ assay_ko_proteomics_panel <- function(path) {
     p_value = c(stats$female_KO_vs_WT_p, stats$male_KO_vs_WT_p))
   stopifnot(nrow(tests) == 2L, all(tests$p_value > 0 & tests$p_value <= 1))
   tests$label <- sprintf("p = %.2g", tests$p_value)
-  # The three animals in which CYP2C38 was not quantified. Until 25 December 2026 the panel simply
+  # The three animals in which CYP2C38 was not quantified. Previously the panel simply
   # left them out, so it drew six of the nine male +/- mice with nothing to say the other three
   # were the ones in which the protein had disappeared - the strongest observation in the panel.
   # They are now drawn on the zero line, and nowhere else: the boxes and
@@ -106,7 +106,7 @@ assay_ko_proteomics_panel <- function(path) {
     "**CYP2C38** protein<br>(max-normalised)", msp_page_mm(FIG4_PROTEIN_PAGE_PT[[1L]]),
     msp_page_mm(FIG4_PROTEIN_PAGE_PT[[2L]]),
     below = below[, c("sample", "facet", "group", "scaled")], below_step = .2)
-  # The sexes are named by symbol (James, 29 December 2026), drawn in strokes where the words stood.
+  # The sexes are named by symbol, drawn in strokes where the words stood.
   symbols <- lapply(c("Female", "Male"), function(sex) {
     drawn <- msp_sex_symbol(tolower(sex), grid::unit(.5, "npc"), grid::unit(-19, "bigpts"),
       get_color_palette("gonadal")[[c(Female = "Ovaries", Male = "Testes")[[sex]]]])
@@ -168,8 +168,8 @@ assay_sorted_lipid_panel <- function(path, reference) {
   zone <- sub("^.*_(P[CP])$", "\\1", samples)
   stopifnot(length(samples) == 20L, length(qc) == 8L, setequal(mouse, 1:10),
     setequal(zone, c("PC", "PP")), all(table(mouse, zone) == 1L))
-  # Which feature is which compound is Workflow 49's decision, not a name match (gap B, 22 December
-  # 2026). Until now the fit ran on 491 features deduplicated by annotation name alone, which kept
+  # Which feature is which compound is Workflow 49's decision, not a name match (gap B).
+  # Until now the fit ran on 491 features deduplicated by annotation name alone, which kept
   # co-eluting ions of one compound apart and dropped the lower-QC ion of a shared name without
   # checking retention time. It now runs on the negative-mode features Workflow 49 kept, named
   # through the Workflow 50 crosswalk, so the sorted lipidome is read exactly like every other
@@ -203,7 +203,7 @@ assay_sorted_lipid_panel <- function(path, reference) {
   effects$class <- features$Ontology[rows]
   effects$metabolite_name <- features[["Metabolite name"]][rows]
   effects$alignment_id <- as.character(features[["Alignment ID"]][rows])
-  # The fit is already keyed by the Workflow 50 crosswalk name (22 Dec 2026, task 30 option 1 and
+  # The fit is already keyed by the Workflow 50 crosswalk name (and
   # gap B), so the FCG counterpart is a direct name match against the saved FCG matrix. A compound
   # with no FCG peak stays unmatched. Before: name rewrite, then a per-ion ledger lookup.
   effects$lipid_fcg <- effects$lipid

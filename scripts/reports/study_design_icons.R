@@ -1,7 +1,7 @@
 # The study-design icons of the paper: the mouse liver, the LC-MS instrument and the Xenium analyser.
 #
-# These outlines were written for Figure 6A (scripts/reports/cf453_study_design_panel.R, 20 December
-# 2026), which redrew the liver and the instrument of Figure 1A from the bitmap icons placed
+# These outlines were written for Figure 6A (scripts/reports/cf453_study_design_panel.R),
+# which redrew the liver and the instrument of Figure 1A from the bitmap icons placed
 # there in the artwork. On 24 December 2026 Figures 1A, old 2A and 2A stopped being hand-made panels, so the same two
 # icons are now wanted in three scripts and they live here, defined once. Figure 6A keeps its own
 # droplets and its own layout; only the shapes and the instrument moved.
@@ -69,7 +69,7 @@ sdp_instrument <- function() {
 }
 
 # 10x Xenium analyser. Corners in a 1000 x 598 box, y downwards, the proportions of the icon in
-# FCGL_Fig2.ai (ink 39.12 x 23.40 pt, measured 24 December 2026). Like sdp_instrument() this is a
+# FCGL_Fig2.ai (ink 39.12 x 23.40 pt). Like sdp_instrument() this is a
 # drawing and nothing else: no file in this repository says what the machine looks like. It is written
 # out here so that Figure 2C can be a link instead of embedded artwork.
 sdi_xenium <- function() {

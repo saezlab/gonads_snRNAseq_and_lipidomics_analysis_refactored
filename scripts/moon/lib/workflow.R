@@ -95,7 +95,7 @@ moon_prepare <- function(pkn, upstream, downstream, pruning_steps) {
 
 # tie_tolerance: a node whose children cancel has a score of exactly zero in theory; in floating point
 # it is 0 on one machine and +-1e-16 on another, and the coherence filter acts on that sign alone
-# (22 Dec 2026: Crx, Phox2b, Pou5f1, Neurog2 between the frozen macOS fits and Linux). A positive
+# (Crx, Phox2b, Pou5f1, Neurog2 between the frozen macOS fits and Linux). A positive
 # tolerance sets such scores to 0. The default 0 keeps the frozen fits' behaviour.
 moon_score <- function(net, upstream, downstream, n_layers, tie_tolerance = 0) {
   ans <- as.data.frame(cosmosR::moon(upstream_input = upstream,

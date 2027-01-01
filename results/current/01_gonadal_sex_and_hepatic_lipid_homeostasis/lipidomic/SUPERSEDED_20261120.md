@@ -15,8 +15,8 @@ re-run since.
 They stay on disk because `docs/provenance/result_layout_20261120.csv` records their
 bytes and `scripts/maintenance/verify_repository_organization.py` requires every one
 of its 463 rows to resolve to a file with the recorded hash. Deleting or moving them
-means editing a dated provenance ledger, which is James's call, not a maintenance
-decision. `tests/test_superseded_lipidomic_outputs.py` keeps them quarantined in the
+means editing a dated provenance ledger, which needs an author's decision, not a maintenance
+one. `tests/test_superseded_lipidomic_outputs.py` keeps them quarantined in the
 meantime: it fails if any script under `scripts/` reads one of them.
 
 | File | Why it is superseded | Read it from instead |

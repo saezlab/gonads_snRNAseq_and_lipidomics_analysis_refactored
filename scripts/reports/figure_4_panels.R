@@ -9,8 +9,7 @@
 # the repository can compute: every value, name and limit comes from repository data, and the checks below stop
 # the panel rather than let a changed input drift past a label.
 #
-# The layout is James's, the numbers the repository's, as the rest of the revision: see
-# docs/handoffs/2026-12-18_revision_panels_first_submission_style.md.
+# The layout is set by hand; the numbers are the repository's.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 arg <- commandArgs(TRUE)
 OUTPUT <- sub("^--output=", "", grep("^--output=", arg, value = TRUE))

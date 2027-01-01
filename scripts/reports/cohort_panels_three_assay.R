@@ -145,11 +145,11 @@ three_assay_correlations <- function(species, comparisons = THREE_ASSAY_COMPARIS
 ## ---- the panel ----------------------------------------------------------------
 
 # Everything below is in points on the 612 x 792 artboard, y down. The panel was laid out for the
-# bottom left of Figure 4 and moved to the supplement as Figure S15G on 28 December 2026, when James
-# asked for a main-figure panel carrying the positive cross-assay result instead (now Figure 4G).
+# bottom left of Figure 4 and moved to the supplement as Figure S15G; the main figure
+# carries the positive cross-assay result instead (Figure 4G).
 # A supplementary panel is placed from its own page, so the window these numbers describe no longer
 # has to correspond to anything in main_figure_layout.csv; the panel keeps the Figure 4 corner's
-# geometry, 10 pt shorter since the one-page fit of 28 December 2026 (see THREE_ASSAY_PAGE).
+# geometry, 10 pt shorter since the one-page fit (see THREE_ASSAY_PAGE).
 THREE_ASSAY_PAGE <- c(left = 11, top = 528, width = 176, height = 210)
 THREE_ASSAY_AXIS <- c(left = 102, right = 178, low = -.45, high = .80)
 THREE_ASSAY_LABEL_X <- c(quantity = 13, assays = 52)
@@ -159,7 +159,7 @@ THREE_ASSAY_ROWS <- c(541.0,                                      # heading of t
   643.5, 656.0, 668.5, 681.0)                                     # its four correlations
 THREE_ASSAY_AXIS_Y <- c(line = 692.0, tick = 694.5, labels = 702.0, title = 712.5,
   note = 723.86, note2 = 731.86)   # the second line's descender ends at 732.86 pt, 5.14 pt above the page
-# TIGHTENED 28 December 2026, from 220 pt to 210 pt. Figure S15 ran to 1133.91 pt assembled, over
+# TIGHTENED, from 220 pt to 210 pt. Figure S15 ran to 1133.91 pt assembled, over
 # the 946.45 pt that fits one page of the manuscript Doc, so S15E, S15F and S15G now share a row
 # (ROWS["S15"] in assemble_manuscript_figures.py) and the row's height is this panel's. The only
 # thing that changed is leading: the row step is 12.5 pt instead of 13.5 (1.95x the 6.4 pt row
@@ -239,7 +239,7 @@ three_assay_panel <- function(tables = THREE_ASSAY_TABLES) {
   stopifnot("A Figure S15G provenance line runs off the page" =
     max(vapply(note, msp_width_pt, numeric(1L), size = 6)) <
       THREE_ASSAY_PAGE[["left"]] + THREE_ASSAY_PAGE[["width"]] - THREE_ASSAY_LABEL_X[["quantity"]] - 8)
-  # The page was shortened to 205 pt on 28 December 2026 so that S15E, S15F and S15G fit one row of
+  # The page was shortened to 205 pt so that S15E, S15F and S15G fit one row of
   # Figure S15's assembled page. These three say the drawing still fits the shorter window: the first
   # heading's capital stands inside the top, the last provenance line's descender inside the bottom,
   # and the rows stay clear of the axis they sit above. A further trim fails here instead of printing

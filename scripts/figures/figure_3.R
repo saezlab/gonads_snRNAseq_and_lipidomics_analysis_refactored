@@ -29,7 +29,7 @@
 # Illustrator. Page geometry in inches, matching the assembled figure.
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces a dead absolute path outside the repository (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -38,7 +38,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(rhdf5)
@@ -58,7 +58,7 @@ stopifnot(nrow(r2) == 10, identical(views, c("Cholangiocytes", "Endothelial cell
 # paper column order (workflow 04: columns 3, 2, 4, 5, 1, 6)
 r2 <- r2[, c("Hepatocytes", "Endothelial cells", "Immune cells", "Stellate cells", "Cholangiocytes", "lipidomic")]
 col_labs <- c("Hep RNA", "End RNA", "Imm RNA", "Ste RNA", "Cho RNA", "Lipids")
-# 29.96 and 8.91 before the 22 December 2026 lipid deduplication; the model was refitted then
+# 29.96 and 8.91 before the lipid deduplication; the model was refitted then
 stopifnot(abs(r2["Factor1", "lipidomic"] - 30.11) < 0.01, abs(r2["Factor1", "Hepatocytes"] - 8.94) < 0.01)
 
 # factor scores (samples x factors) and gonadal type per sample
@@ -148,7 +148,7 @@ ggsave(file.path(panel_dir, "Fig3A_MOFA_variance_explained_gonad_enrichment.pdf"
 #
 # The sparse TF-gene-lipid network (TableS8_sparse_gene_lipid_TF_edges.csv,
 # identical to mofa/networks/hepatocyte_TF_gene_lipid_network_full_SIF.csv;
-# 98 nodes, 231 edges; 112 and 267 before the 22 December 2026 lipid
+# 98 nodes, 231 edges; 112 and 267 before the lipid
 # deduplication) with the node attributes of
 # hepatocyte_TF_gene_lipid_network_full_ATT.csv. Shapes and relative sizes as
 # in the Cytoscape style of mofa_cytoscape_layout/cor_networks_MOFA.cys
@@ -487,7 +487,7 @@ fcgl_save(p_kd, "Fig3E_KD_efficiency_Cyp2d9_Cyp2c38.pdf", W3E, H3E)
 #
 # Matched-lipid version, following the repo's scripts/core/validation_fig3fg.R
 # (commit 1ae1ecc, "Use 210 matched lipids per gene in Figure 3F-G"), which
-# supersedes the edge-based panels used up to 23 Nov 2026:
+# supersedes the edge-based panels used previously:
 #   - siRNA knockdown lipidomics in primary hepatocytes (4 replicates per
 #     condition), lipid names cleaned with clean_lipid_data() (copied below)
 #   - limma on the supplied intensities (no log, as in the original), one model
@@ -503,7 +503,7 @@ fcgl_save(p_kd, "Fig3E_KD_efficiency_Cyp2d9_Cyp2c38.pdf", W3E, H3E)
 # whole network. That gave Cyp2d9 -0.46 and Cyp2c38 -4.00.
 # Reproduces results/validation/knockdown_t_table.csv to < 1e-13 and the repo's
 # Fig3FG_matched_ULM.csv (Cyp2d9 0.719, p 0.473; Cyp2c38 -3.390, p 8.3e-4;
-# before the 22 December 2026 lipid deduplication Cyp2d9 -0.366, p 0.715 and
+# before the lipid deduplication Cyp2d9 -0.366, p 0.715 and
 # Cyp2c38 -4.271, p 2.96e-5). Both are asserted below.
 
 library(dplyr)
@@ -718,7 +718,7 @@ place_labels <- function(p, pts, lab, width, height, fontsize = 18, family = "Ar
 
 
 ## ---- knockdown t-values ----
-# 22 Dec 2026 (task 28/30): Workflow 49 table via the Workflow 50 crosswalk, historical column
+# Workflow 49 table via the Workflow 50 crosswalk, historical column
 # order, instead of the facility merge lipidomics_20250423transfections.csv
 source(file.path(FCGL_REPO, "scripts/core/lipid_crosswalk.R"))
 kd_lip <- clean_lipid_data(lipid_crosswalk_wide("transfections_hepatocytes_20250423",
@@ -747,7 +747,7 @@ names(kd_net) <- c("source", "target", "mor")
 kd_net <- kd_net[grepl("[(]", kd_net$target), ]
 
 # Repo values to check against, read from the table that Workflow 07 writes. They were typed
-# here until 24 December 2026 and still held the scores from before the lipid deduplication.
+# here previously and still held the scores from before the lipid deduplication.
 kd_ref <- read.csv(file.path(FCGL_REPO, "results/current/03_gonadal_sex_biased_regulatory_circuitry",
   "in_vitro_validation/fig3fg_matched/Fig3FG_matched_ULM.csv"))
 kd_ref <- data.frame(gene = kd_ref$gene, n = kd_ref$n_matched_lipids,
@@ -760,7 +760,7 @@ fg_panels <- list(
   Cyp2c38 = list(
     code = "3G", col = "#D54D48",
     # the six labels of the published panel (saved_panels_networks.R). PS(16:0_20:3) and
-    # PI(38:3) were labelled until 22 December 2026, but in the transfection run those names
+    # PI(38:3) were labelled previously, but in the transfection run those names
     # belong to other peaks than in FCG
     labels = c(
       "PI(36:3)", "PC(16:0_16:1)", "PE(16:0_16:1)",
@@ -990,13 +990,13 @@ fcgl_save(p_cyp, "Fig3I_Cyp2c38_KO_proteomics.pdf", W3I, H3I)
 
 ### Fig. 3 - Cyp2c38 KO in vivo concordance (3J female, 3K male) ###
 #
-# Redraws panels 3J/3K (first made by plot_panels.py for the 2026-11-20 PI
+# Redraws panels 3J/3K (first made by plot_panels.py for the 2026-11-20
 # meeting) from the saved result tables of the Cyp2c38 in vivo ULM follow-up
 # (workflow 11_cyp2c38_in_vivo_validation.R, run 2026-11-20; that script is in
 # the manuscript Dropbox repository, not on the cluster).
 #   x: Cyp2c38-lipid Pearson r within each gonadal sex in FCG hepatocytes
 #      (21 ovary / 22 testis mice), full 1,069-feature lipid reference
-#      (1,254 before the 22 December 2026 lipid deduplication)
+#      (1,254 before the lipid deduplication)
 #   y: KO - WT moderated lipid t (joint four-group limma, log2 intensities,
 #      sex precision weights, robust/trend eBayes)
 #   755 exactly matched lipids per panel (856 before). Grey line/band: descriptive OLS fit

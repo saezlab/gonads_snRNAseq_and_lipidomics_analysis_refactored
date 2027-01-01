@@ -7,8 +7,8 @@ Produced by `scripts/reports/ncb_young_multiome_crossval.R` on 21 December 2026.
 Sarker et al. 2026, *Nature Cell Biology*, doi:10.1038/s41556-026-02138-w (CC BY 4.0);
 GEO GSE328206. **Young animals only** — the eight 3-month multiome samples
 (GSM9674958–65, four female and four male), which match our 12-week FCG cohorts.
-The ageing arm of that paper is deliberately out of scope (James, 21 December:
-"leave the ageing out, let's focus on up to 12 weeks of age"). Checksums of the
+The ageing arm of that paper is out of scope: the comparison is limited to animals
+of up to 12 weeks. Checksums of the
 downloaded h5 files are in `data/external/sarker_2026/geo_young_h5_sha256.txt`;
 provenance in `docs/provenance/ncb_liver_multiome_import_20261221.csv`.
 

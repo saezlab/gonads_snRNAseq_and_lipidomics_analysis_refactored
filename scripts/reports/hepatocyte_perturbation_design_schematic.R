@@ -1,15 +1,13 @@
-# The primary-hepatocyte perturbation design, drawn from the repository. It is in no figure since
-# 30 December 2026: it was Figure 3D, whose siRNA arm old Figure 3D already shows and whose lipid arm became
+# The primary-hepatocyte perturbation design, drawn from the repository. It is in no figure:
+# it was Figure 3D, whose siRNA arm old Figure 3D already shows and whose lipid arm became
 # Figure 3H (lipid_treatment_design_schematic.R). That script, old Figure 3D and the spatial sorting
 # schematic read their pictograms, icons and well counts from this file.
 #
 #   Rscript scripts/reports/hepatocyte_perturbation_design_schematic.R                 # to results/figure_panels/_candidates/
 #   Rscript scripts/reports/hepatocyte_perturbation_design_schematic.R --output=DIR    # to a scratch directory
 #
-# HISTORY. The panel was first scripted on 24 December 2026 as boxes of text, and withdrawn the same
-# day in favour of the pictograms, which were drawn by hand instead.
-# That version has been in FCGL_Fig3.ai since the evening of that day. This script draws it
-# (25 December 2026), so the panel can be a link like the rest of Figure 3.
+# The panel uses pictograms rather than boxes of text, in the layout of FCGL_Fig3.ai. This script draws it,
+# so the panel can be a link like the rest of Figure 3.
 #
 # WHAT IT SAYS. One preparation of primary hepatocytes, two perturbations of it, two read-outs: siRNA
 # transfection (the April round behind Figures S9D and S9E) and lipid treatment (the CSB335 round behind
@@ -48,8 +46,8 @@ source("scripts/reports/manuscript_panel_io.R")       # msp_width_pt, manuscript
 source("scripts/reports/saved_panels_networks.R")     # msp_artboard_panel, msp_text_pt, msp_arrow_pt
 
 FIG3D_TEXT_PT <- 8               # measured in FCGL_Fig3.ai
-# The paper's one connector-arrow weight since 27 December 2026, when James asked that arrows of this
-# kind be the same thickness across every figure. It was 0.3 pt with a 2.99 pt arrowhead side, measured
+# The paper's one connector-arrow weight: arrows of this
+# kind are the same thickness across every figure. The artwork's was 0.3 pt with a 2.99 pt arrowhead side, measured
 # in FCGL_Fig3.ai; it is now msp_page_arrow()'s own 0.4 pt shaft and its head, whose depth is 2.76 pt
 # and whose half-width is 1.6 pt - an equilateral side of 3.2 pt reproduces that head to within 0.01 pt.
 # old Figure 3D reads both constants out of this file at load time, so the two schematics move together.
@@ -71,9 +69,8 @@ FIG3D_TEXT <- data.frame(
 
 # The two read-out arrows leave the hepatocyte cluster itself: the lipidomics arrow from the right of the
 # cells, the RNA-seq arrow from their lower right corner, each starting FIG3D_CELL_GAP points clear of the
-# nearest drawn pixel of the three hepatocyte images and well clear of the lipid-treatment icons. The
-# RNA-seq arrow used to start at 126.57, 290.42, eleven points out in the empty space below and to the
-# right of the cells, so that it did not read as coming from them (James, 27 December 2026).
+# nearest drawn pixel of the three hepatocyte images and well clear of the lipid-treatment icons, so that
+# both read as coming from the cells.
 FIG3D_ARROWS <- data.frame(readout = c(NA, "lipidomics", "RNA-seq"),
   x = c(75.79, 129.32, 125.23), y = c(274.35, 274.44, 281.29),
   xend = c(98.38, 151.19, 148.81), yend = c(274.35, 268.82, 297.80), stringsAsFactors = FALSE)
@@ -266,8 +263,8 @@ fig3d_panel <- function(numbers) {
 
 # One treatment of the hepatocytes as a short column: isolation, one arrow, the treatment line over the
 # cells with its icons on either side of them, and one arrow that branches to the two instruments, with
-# the length of the treatment beside its stem. James set it for the lipid treatment (3H) on 30 December
-# 2026 and asked for the siRNA design (old 3D) in the same format the same day. The page is 4 pt wider than
+# the length of the treatment beside its stem. The lipid treatment (3H) and the siRNA design (old 3D)
+# share this format. The page is 4 pt wider than
 # the drawing to the left of x = 0 so that "lipidomics" is not cut off at the page edge. `icons` are the
 # layers drawn beside the cells.
 FIG3D_FLOW_PAGE <- c(-4, 0, 68, 110)

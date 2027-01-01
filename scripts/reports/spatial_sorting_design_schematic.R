@@ -2,57 +2,40 @@
 #
 #   Rscript scripts/reports/spatial_sorting_design_schematic.R --output=DIR
 #
-# THIS WAS FIGURE 5I UNTIL 28 DECEMBER 2026, when James asked for its key elements to be folded into
-# Figure 4F - which becomes one cartoon covering MALDI-MS imaging and spatial sorting together - and
-# for the panel to be dropped from Figure 5. Figure 5's bottom row is G, H and I, and Figure 5I is now
-# the N-acyl chain panel that was 6J. The name Figure 5I in the comments and assertions below is
-# therefore historical; the artwork's new home is Figure 4's business, which is why this script no
-# longer has a default output directory and refuses to write into Figure 5 at all.
+# The key elements of this cartoon are folded into Figure 4F, one cartoon covering MALDI-MS imaging and
+# spatial sorting together. The panel was once Figure 5I, which is now the N-acyl chain panel, so the name
+# Figure 5I in the comments and assertions below is
+# historical. This script therefore has
+# no default output directory and refuses to write into Figure 5 at all.
 #
 # The three plots of Figure 5's bottom row are read against one experiment that the figure never showed:
 # hepatocytes of a wild-type liver separated by zone and measured as two fractions of each mouse. This
 # panel is that experiment, as a cartoon, in the column form the design schematics of this paper use.
 #
-# WHAT IT DRAWS, AND WHY IT IS THE PROTOCOL AND NOT A SPLIT. Until 27 December 2026 this panel was text
-# and flat shapes - a heading, a wedge, two arrows, two grey discs - which is why it did not read like
-# Figures old 3D and 6A. It follows those cartoons now, reusing the hepatocyte cells and adding a magnetic
-# bead. It is now drawn as the Methods
+# WHAT IT DRAWS, AND WHY IT IS THE PROTOCOL AND NOT A SPLIT. Text and flat shapes alone do not read like
+# Figures old 3D and 6A. The panel follows those cartoons, reusing the hepatocyte cells and adding a magnetic
+# bead. It is drawn as the Methods
 # describe the sort, in the pictorial register of Oskar's thesis Figure 4a, which draws the same
 # experiment left to right: liver -> semi-automated perfusion -> a periportal hepatocyte carrying the
 # biotinylated anti-E-cadherin antibody and a streptavidin Dynabead -> a tube on a magnet, the
 # bead-bound cells held against the wall while the free cells stay in suspension. The column runs
 # downwards here, because Figures old 3D and 6A do.
 #
-# FEWER WORDS, AND THE READOUT REACHED FROM BOTH FRACTIONS. The 27 December redraw described above
-# left seven strings on the page. James asked the same day for less text and for the single short
-# arrow into the readout to become two bigger ones leaving the two fractions, so four of those
-# strings went - "Magnetic sorting", "magnetic bead" and the "1<degree>" of "1<degree> hepatocyte",
-# each of them something the drawing already says - and the 4.5 pt arrow on the axis became a pair
-# of 21.8 pt arrows, one from under each disc, converging on "Lipidomics". The room came out of the
-# stages above: everything from the perfusion unit down moved up by between 1 and 8.5 pt. The drawn
-# ink still runs from y 5.47 to 169.70, so the figure row is as level as it was.
+# FEW WORDS, AND THE READOUT REACHED FROM BOTH FRACTIONS. The panel does not write "Magnetic sorting",
+# "magnetic bead" or the "1<degree>" of "1<degree> hepatocyte",
+# each of them something the drawing already says. Two arrows of 21.8 pt lead into the
+# readout, one from under each disc, converging on "Lipidomics". The drawn ink runs from y 5.47 to 169.70.
 #
-# THE LABEL DROPPED AND THE THREE SHORT ARROWS LENGTHENED, 27 DECEMBER 2026 (second pass). James:
-# "move the anti-E-Cadherin text down, leave the little cartoon to the left of it where it is, and
-# make the three tiny arrows a bit longer". The cell, the antibody and the bead are untouched; only
-# the words moved, from baseline 75 - level with the cell's centre - to baseline 81, which puts them
-# below it. The words no longer stand beside the antibody, so they no longer have to start clear of
-# it: text_x came in from 37 to 31, which is what let the page narrow (below). The three arrows on
-# the column's axis were 4.5, 4.8 and 5.5 pt and are now 7.3, 7.3 and 7.1 pt. Almost all of that
-# came from the `from` end, as asked, but the first arrow could not reach 7 pt that way alone - the
-# lobule slice ends at y 33.5 and the isolation stage opens at 42.5, so 9 pt of white have to carry
-# it - and it took 0.7 pt from its `to` end as well. No stage was shrunk and the page did not grow.
-# The shaft went 0.3 -> 0.4 pt with the arrow rule of 27 December 2026 (see SSD_ARROW_PT).
+# THE LABEL STANDS BELOW ITS CELL. The anti-E-cadherin words stand on baseline 81, below the cell, the
+# antibody and the bead to their left, so they do not have to start clear of the antibody and the page can be
+# narrow. The three arrows on the column's axis are 7.3, 7.3 and 7.1 pt. The lobule slice ends at y 33.5 and
+# the isolation stage opens at 42.5, so 9 pt of white carry the first of them.
 #
-# A LITTLE SMALLER, 27 DECEMBER 2026. James asked for 5I to be a bit smaller and the bottom row to be
-# distributed evenly. Height is fixed by the row, so the page narrowed, 96 -> 91 pt, by redrawing at
-# the new size: nothing is scaled, and no coordinate but the label's text_x moved.
+# The page height is fixed by the row, so the page is narrowed by redrawing at the new size: nothing is scaled.
 #
-# CARTOON HEPATOCYTES THROUGHOUT, AND NO PERFUSION UNIT, 28 DECEMBER 2026. James: "figure 6i: replace
-# grey circles with little cartoon hepatocytes (get from cartoons throughout figures); also replace the
-# perfusion device and the text next to it with the same 3 cartoon hepatocytes as in 4D". Two changes:
+# CARTOON HEPATOCYTES THROUGHOUT, AND NO PERFUSION UNIT:
 #
-#   EVERY CELL IS NOW A HEPATOCYTE, NOT A DISC. The cells were plain filled circles. They are now the
+#   EVERY CELL IS A HEPATOCYTE, NOT A DISC. The cells are the
 #   six-sided cell the paper's hepatocyte cartoon draws (support/artwork/instruments/hepatocyte.png),
 #   as a VECTOR in the zone's own grey rather than as the artwork's red raster - see THE COLOURS SAY THE
 #   ZONE below, which this does not get to break. The shape is measured off that file: its ink is 66 x 59
@@ -62,16 +45,12 @@
 #   not an invention. A cell smaller than 4 pt, or one that carries its zone's name in the middle, is
 #   drawn without the nucleus: at 2.6 pt it prints as a smudge, and under "PC" or "PP" it is not seen.
 #
-#   THE ISOLATION STAGE IS THREE HEPATOCYTES AND NO WORDS. The perfusion unit and the two lines
-#   "Hepatocyte / isolation" beside it are gone, replaced by the cluster of three cartoon hepatocytes
+#   THE ISOLATION STAGE IS THREE HEPATOCYTES AND NO WORDS: the cluster of three cartoon hepatocytes
 #   the hepatocyte perturbation design draws, at that design's own sizes and relative offsets (FIG3D_PICTURES: 12.035 x 11.796 pt each,
 #   offset 0 / 7.476 / 13.196 pt across and 0.326 / 5.895 / 0 pt down). The cluster is the artwork's
 #   red raster, as that design places it, because at this stage nothing has been sorted and no zone is being
-#   claimed. It is centred on the column's axis now that no text stands beside it, and it occupies
-#   almost exactly the band the perfusion unit did (25.23 x 17.69 pt against 23.03 x 17.71), so the
-#   arrows above and below it did not have to move again.
-#   THE PANEL NO LONGER SAYS "Hepatocyte isolation" ANYWHERE. Two of the five strings went with this
-#   change and three are left. **Figure 6's legend has to name the isolation step instead.**
+#   claimed. It is centred on the column's axis, because no text stands beside it.
+#   THE PANEL DOES NOT SAY "Hepatocyte isolation" ANYWHERE, so the figure legend has to name the isolation step.
 #   perfusion.png is NOT orphaned and is not removed: The hepatocyte perturbation design still places it.
 #
 # The sort is NOT symmetric, and the drawing must not suggest that it is. E-cadherin is a periportal
@@ -116,41 +95,29 @@ source("scripts/reports/saved_panels_networks.R") # msp_picture_pt
 SSD_SAMPLES <- paste0("data/metabolomics/sorted_hepatocytes_exp1_20261106/",
   "sorted_hepatocytes_exp1_20261106_samples.csv")
 
-# The page. Widened from 78 to 96 pt on 27 December 2026: a tube, a magnet and a labelled cell do not
-# fit in 78 pt, and the 18 pt came out of the bottom row's three gutters (13.7556 -> 7.7556 pt), so no
-# data panel of the row was narrowed or rescaled to make room for it. Narrowed again to 91 pt later
-# the same day, when James asked for 5I to be a bit smaller: dropping the anti-E-cadherin label below
-# the cell freed its text_x, so the drawing's right-hand ink came in from 91.25 to 85.60 pt and the
-# page could follow it. The page hugs the drawing throughout.
+# The page. A tube, a magnet and a labelled cell do not fit in 78 pt. With the anti-E-cadherin label below
+# the cell the drawing's right-hand ink ends at 85.60 pt. The page hugs the drawing throughout.
 SSD_PAGE_PT <- c(width = 91, height = 175)   # the Fig5I row of results/figure_panels/main_figure_layout.csv
 SSD_ZONE_GREYS <- c(PC = "grey25", PP = "grey62")
 SSD_TEXT_PT <- 8          # old Figure 3D's type, read from FIG3D_TEXT_PT in the artwork
 SSD_ZONE_LABEL_PT <- 7    # the zone names, as every other lobule slice in the paper sets them
-# 0.4 pt since 27 December 2026, when James asked that connector arrows be one thickness across every
-# figure ("make this a rule across the figures that such arrows should always have the same
-# thickness"). It was 0.3 pt, old Figure 3D's shaft; 0.4 pt is msp_page_arrow()'s own default and the
-# weight the majority of the paper's flow arrows already carried. tests/test_panel_arrow_weight.R
-# holds every arrow-helper call site in the repository to it. The head is unchanged.
+# 0.4 pt: connector arrows are one thickness across every figure. It is msp_page_arrow()'s own default.
+# tests/test_panel_arrow_weight.R holds every arrow-helper call site in the repository to it.
 SSD_ARROW_PT <- .4        # the paper's one connector-arrow shaft
 SSD_HEAD_SIDE_PT <- 2.99  # old Figure 3D's arrowhead, as the side of an equilateral triangle
 SSD_CAP <- .716           # Arial capital height, as a share of the type size
 SSD_DESCENDER <- .212
 SSD_AXIS_PT <- 52         # the column's axis, a little right of centre: the magnet stands at the
                           # tube's right-hand wall and the labelled cell at the far left
-# FLUORO GREEN SINCE 28 DECEMBER 2026, when this cartoon became the bottom row of Figure 4F. James,
-# answer 21: "a fluoro green for the E-cadherin beads, chosen to read clearly on the zone greys". The
-# bead colour and the magnet's body were ONE constant until then, which is why the magnet now has its
-# own: a magnet is not a bead and must not turn green with them. spatial_lipidomics_design_schematic.R asserts
+# A FLUORO GREEN for the E-cadherin beads, chosen to read clearly on the cells. The magnet has its
+# own colour: a magnet is not a bead and must not turn green with them. spatial_lipidomics_design_schematic.R asserts
 # that this green stands clear of the cartoon cell it is drawn on, which is what "reads on it" has to
-# mean at print size; it was asserted against the two zone greys until that panel stopped using them.
-# #39FF14 until the evening of 28 December 2026, when James named the green he wanted: "5E: change
-# green to #37e616". It is a little deeper and reads the same way on the cartoon cell.
+# mean at print size.
 SSD_BEAD_COLOUR <- "#37e616"
 SSD_MAGNET_COLOUR <- "grey15"
 # THE CARTOON HEPATOCYTE'S OWN TWO COLOURS, measured from support/artwork/instruments/hepatocyte.png
-# as the modal opaque pixel of its body and of its nucleus. They exist because James asked on
-# 28 December 2026 that Figure 4F "use the same hepatocyte cartoon throughout the bottom row instead
-# of the grey and black hexagons... the green dots are the distinguishing feature between PC and PP".
+# as the modal opaque pixel of its body and of its nucleus, for the bottom row of Figure 4F, where the
+# green beads and not the shade of the cells are the distinguishing feature between PC and PP.
 # A cell drawn in these colours is the cartoon that the isolation stage places as a picture, drawn as
 # a vector at whatever size the stage needs; spatial_lipidomics_design_schematic.R asserts that the two
 # numbers below are still the PNG's own, so the vector and the picture cannot drift apart.
@@ -233,16 +200,16 @@ SSD_LAYOUT <- list(
   arrow4 = c(x = SSD_AXIS_PT, from = 120.8, left_x = 33, right_x = 71, to = 125.5),
   fractions = c(left = 28, right = 76, centre_y = 136.5, radius = 8),
   # Both fractions are measured, so two arrows leave the step and converge on the readout, one from
-  # under each disc and clear of its beads. Until 27 December 2026 this was a single 4.5 pt arrow on
-  # the column's axis, which said the readout followed the pair rather than each of them; James asked
-  # for the pair. Each is longer than an arm of the fork above, which is asserted below.
+  # under each disc and clear of its beads. A single arrow on
+  # the column's axis would say the readout followed the pair rather than each of them.
+  # Each is longer than an arm of the fork above, which is asserted below.
   arrow5 = c(from_x = 28, from = 148.5, to_x = 46, to = 160.8),
   arrow6 = c(from_x = 76, from = 148.5, to_x = 58, to = 160.8),
   readout = c(x = SSD_AXIS_PT, baseline = 168))
 
 # Where the cells stand inside the tube. The bead-bound ones are held against the wall the magnet is
 # at, which is the right-hand one; the unbound ones stay in suspension away from it. Every y moved up
-# by 7.7 pt with the tube on 27 December 2026, so each cell keeps the place in the tube it had.
+# by 7.7 pt with the tube, so each cell keeps the place in the tube it had.
 SSD_BOUND_CELLS <- data.frame(x = c(58.6, 58.6, 57.6, 54.5), y = c(97.3, 103.8, 109.8, 114.3), beads = 3L)
 SSD_FREE_CELLS <- data.frame(x = c(46.5, 44.5, 46.5, 49), y = c(96.8, 103.3, 109.8, 114.8))
 
@@ -387,7 +354,7 @@ sorting_design_panel <- function(cohort) {
 
   # Stage 2: the isolation, three cartoon hepatocytes in the hepatocyte perturbation design's own cluster and at that design's own size.
   # It writes no words: three freshly isolated hepatocytes IS the isolation step, and the two lines
-  # that used to stand beside the perfusion unit went with it on 28 December 2026.
+  # that used to stand beside the perfusion unit went with it.
   hepatocyte_path <- file.path("support/artwork/instruments", SSD_ISOLATION$file)
   isolation <- data.frame(x = at$isolation[["x"]] + SSD_ISOLATION$dx,
     y = at$isolation[["y"]] + SSD_ISOLATION$dy, width = SSD_ISOLATION$width,
@@ -440,18 +407,17 @@ sorting_design_panel <- function(cohort) {
 
   # Every label, by the box its glyphs cover. One row per label, in the order they are drawn.
   #
-  # FOUR OF THE SEVEN STRINGS THIS PANEL CARRIED WERE CUT ON 27 DECEMBER 2026, when James asked for
-  # less text, on the rule that a word earns its place only if the drawing cannot say it.
+  # THE PANEL CARRIES FEW WORDS: a word earns its place only if the drawing cannot say it. Left out are:
   #   "Magnetic sorting" - a horseshoe magnet holding bead-bound cells against a tube wall IS
   #       magnetic sorting; the step keeps its picture and loses its caption.
   #   "magnetic bead"    - the bead is drawn, black, in the antibody's jaws, and the magnet in the
   #       next step says what it is for.
   #   "1\u02da" of "1\u02da hepatocyte" - primary against immortalised is a Methods distinction, not
   #       something a column of six pictures is making.
-  # TWO MORE WENT ON 28 DECEMBER 2026 with the perfusion unit they stood beside: "Hepatocyte" and
-  # "isolation". Three freshly isolated cells say the step, as they do in the hepatocyte perturbation design. THIS IS THE ONE
-  # CUT THE DRAWING DOES NOT FULLY REPLACE - three cells alone do not say where they came from - so
-  # FIGURE 6'S LEGEND HAS TO NAME THE ISOLATION STEP. Three strings are left: the tissue, the antigen
+  # "Hepatocyte isolation" is not written either.
+  # Three freshly isolated cells say the step, as they do in the hepatocyte perturbation design. THIS IS THE ONE
+  # OMISSION THE DRAWING DOES NOT FULLY REPLACE - three cells alone do not say where they came from - so
+  # THE FIGURE LEGEND HAS TO NAME THE ISOLATION STEP. Three strings are left: the tissue, the antigen
   # the sort is run on, and the readout, plus the two zone names written on the fractions.
   labels <- data.frame(
     label = c("Wild-type liver", "anti-E-cadherin", "Lipidomics"),
@@ -531,15 +497,14 @@ sorting_design_panel <- function(cohort) {
       all(flow$yend > flow$y) && all(flow$to_stage == flow$from_stage + 1L) &&
       all(flow$y > stage_bottom[flow$from_stage]) && all(flow$yend < stage_top[flow$to_stage]),
     "Figure 5I no longer draws seven arrows" = nrow(flow) == 7L,
-    # James asked on 27 December 2026 for the three arrows on the column's axis to be "a bit longer".
-    # They were 4.5, 4.8 and 5.5 pt. Holding them at 7 pt keeps that, and makes a future tightening of
-    # a stage fail here instead of quietly eating the arrows again.
+    # The three arrows on the column's axis are held at 7 pt or more, so that a tightening of
+    # a stage fails here instead of quietly shortening the arrows.
     "A short arrow of the spatial sorting schematic has been shortened again" =
       all(flow$length[flow$from_stage %in% 1:3] >= 7),
     # The shaft is the paper's one connector-arrow weight, not a weight of this panel's own.
     "The spatial sorting schematic does not draw its arrows at the paper's one connector thickness" = SSD_ARROW_PT == .4,
-    # The anti-E-cadherin words sit BELOW the centre of the cell they name, which is what James asked
-    # for, and clear of the arrow that leaves the stage. The cell itself must not have moved with them.
+    # The anti-E-cadherin words sit BELOW the centre of the cell they name,
+    # and clear of the arrow that leaves the stage. The cell itself must not have moved with them.
     "The anti-E-cadherin label of the spatial sorting schematic is no longer below the cell it names" =
       at$label_step[["baseline1"]] - .5 * SSD_CAP * type > at$label_step[["cell_y"]] &&
       identical(unname(at$label_step[c("cell_x", "cell_y", "cell_r", "bead_at", "bead_r")]),
@@ -584,10 +549,10 @@ sorting_design_panel <- function(cohort) {
     "A fraction of Figure 5I runs off its page" =
       fr[["left"]] - fr[["radius"]] - SSD_FRACTION_BEAD_PT >= 3 &&
       fr[["right"]] + fr[["radius"]] + SSD_FRACTION_BEAD_PT <= width - 3,
-    # No count reaches the page, and since the "1\u02da" went on 27 December 2026 no digit of any
-    # kind does. A bead count, a cell count or an n fails here.
+    # No count and no digit of any
+    # kind reaches the page. A bead count, a cell count or an n fails here.
     "Figure 5I prints a number" = !any(grepl("[0-9]", labels$label)),
-    # The cuts of 27 and 28 December 2026 are held: three labels, each on one line, and the two zone
+    # Three labels, each on one line, and the two zone
     # names written on the fraction cells. A fourth label is a step backwards and fails here.
     "Figure 5I has grown words again" = nrow(labels) == 3L,
     "Figure 5I no longer names E-cadherin as the sort antigen" =
@@ -624,15 +589,10 @@ sorting_design_panel <- function(cohort) {
 }
 
 ssd_run <- function(args = commandArgs(TRUE)) {
-  # THIS CARTOON NO LONGER BELONGS TO FIGURE 6. On 28 December 2026 James asked for its key elements to
-  # be folded into Figure 4F, which becomes a dual MALDI-MSI and spatial-sorting cartoon, and for the
-  # panel to be dropped from Figure 5: "fig 5: can you pls fold key aspects of the fig6I cartoon into
-  # 5E ... and then drop 6I, of course". Figure 5's bottom row is now G, H and I, and Figure 5I is the
-  # N-acyl chain panel that was 6J.
-  # The default output directory is therefore GONE rather than changed. It used to be
-  # results/figure_panels/Figure6, where a run of this script would now overwrite the chain panel with
-  # a cartoon. Where the merged artwork is published is Figure 4's business and is not decided here, so
-  # this asks for the directory instead of guessing one.
+  # THIS CARTOON HAS NO FIGURE OF ITS OWN. Its key elements are part of Figure 4F, the dual MALDI-MSI and
+  # spatial-sorting cartoon, and Figure 5I is the N-acyl chain panel.
+  # There is therefore NO default output directory: writing into a figure folder could overwrite another
+  # panel with a cartoon, so this asks for the directory instead of guessing one.
   if (!length(args) || length(args) > 1L || !startsWith(args, "--output="))
     stop("Usage: spatial_sorting_design_schematic.R --output=DIRECTORY\n",
       "  This panel left Figure 5 on 28 December 2026 and has no default output; see Figure 4F.",

@@ -1,8 +1,8 @@
 # Saved lipidome panels adapted from figure_1.R, figure_s1.R, figure_s2.R,
 # figure_s11.R and figure_s24.R.
 #
-# Figures 1B, 1C and 1D are drawn here exactly as scripts/figures/figure_1.R draws them. Until
-# 23 December 2026 the two scripts drew them differently, and it was figure_1.R's versions that
+# Figures 1B, 1C and 1D are drawn here exactly as scripts/figures/figure_1.R draws them. Previously
+# the two scripts drew them differently, and it was figure_1.R's versions that
 # were committed to results/figure_panels/Figure1/ and linked, at 100%, into FCGL_Fig1.ai. The page
 # sizes now in the artwork are the intended ones, so those versions are the canonical ones and this route reproduces them: same page, same layout, same
 # numbers. The page sizes below are figure_1.R's inch sizes written in mm (2.15 x 2.05, 2.45 x 2.65
@@ -114,9 +114,8 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
   d$contrast <- factor(d$contrast, levels = names(titles))
   line$contrast <- factor(line$contrast, levels = names(titles))
   s$contrast <- factor(s$contrast, levels = names(titles))
-  # 28 December 2026: BOTH panels now draw the y axis as **sham - GDX**, so the relationship reads
-  # positive (James: "make y axis sham-GDX so that there is a positive relationship"). Figure 1C was
-  # flipped first and Figure S1C was left behind, which put r = +0.72 in 1C and r = -0.718 in S1C for
+  # BOTH panels draw the y axis as **sham - GDX**, so the relationship reads
+  # positive. With only one of them flipped, r would be +0.72 in 1C and -0.718 in S1C for
   # the same comparison, in the same Results sentence. The saved statistics keep the GDX - sham sign
   # the analysis computed, so the negation happens here, after the cor.test assertions above have
   # checked each panel against them, and nothing upstream changes.
@@ -146,8 +145,8 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
     return(msp_panel(p, list(points = d, correlation = s, display_trend = line), 84, 66))  # 84 mm: S1A, S1B and S1C share one row
   }
   # Figure 1C, as figure_1.R draws it. Its y axis is the shared **sham - GDX** of the negation above.
-  # The whole panel is therefore the mirror image of what it was: ylim, the r corner and the label
-  # escape angles are all reflected about y = 0 below, so the layout James approved is preserved.
+  # The whole panel is therefore a mirror image: ylim, the r corner and the label
+  # escape angles are all reflected about y = 0 below.
   # The six labelled lipids are placed by msp_place_labels(), so that no label or leader touches a
   # point, another label or the panel edge; the leader directions keep the ovary labels in the lower
   # half and the testis labels in the upper half, which is what stops the two colours reaching
@@ -198,7 +197,7 @@ msp_lipid_gdx <- function(io, paths, supplementary) {
     width = FIG1C_REGION[3L] / 72, height = FIG1C_REGION[4L] / 72, fontsize = 7,
     r_in = .008, pad_in = .008, seg_pad_in = .004,
     seg_pts = data.frame(x = 1e6, y = 1e6),   # leaders may cross points: the cloud is dense
-    # Mirrored about the horizontal with the data on 28 December 2026: the preference order is the
+    # Mirrored about the horizontal with the data: the preference order is the
     # one that was tuned on the GDX - sham panel, reflected, so each label leaves its point in the
     # same direction relative to the cloud as it did before the flip.
     angles = lapply(marked$group, function(g) (360 - (if (g == "Ovaries")
@@ -273,12 +272,11 @@ msp_lipid_class_strip <- function(io, paths) {
       plot.margin = ggplot2::margin(4, 4, 4, 2))
   # Drawn at the size FCGL_Fig1.ai places it, so the 7.4, 7.5 and 9 pt above are printed points.
   #
-  # TRANSPARENT page, 28 December 2026. assemble_main_figures.py lays the connector page down first
+  # TRANSPARENT page. assemble_main_figures.py lays the connector page down first
   # and the panels over it, and 1D's page spans x 225.40-408.40 on the artboard while the four class
-  # brackets of Figure 1E-1H stand at x 405.44-407.60. An opaque white page painted them out from
-  # the day they were drawn. James wants the brackets kept tight to 1D's data ("the idea is to have
-  # them relatively close to the D data points, so keep them tight to D by giving them a transparent
-  # background"), so the page gives way rather than the brackets moving. 1D's own ink ends at 404.56,
+  # brackets of Figure 1E-1H stand at x 405.44-407.60. An opaque white page would paint them out.
+  # The brackets are kept tight to 1D's data points,
+  # so the page gives way rather than the brackets moving. 1D's own ink ends at 404.56,
   # so nothing of this panel is behind them, and the brackets are the only connector ink inside its
   # rectangle. The exported PNG is unaffected: the connector pages are already transparent and the
   # export flattens onto white.
@@ -295,15 +293,15 @@ msp_lipid_class_strip <- function(io, paths) {
 # narrows the page by 11 pt in each dimension with every sub-plot, its type and its data region
 # where they were: ggplot's 5.5 pt is 5.4785 PDF pt, so the pair comes to 10.959 pt against the
 # whole 11 pt a cairo page can lose, and a data region ends up at most 0.04 pt smaller than it was
-# (24 December 2026, so that the figure reaches the reader on one page). Any composed panel carries
+# (so that the figure reaches the reader on one page). Any composed panel carries
 # the same 11 pt; see the list in the commit that added this.
 msp_no_wrapper_margin <- function(plot, keep_mm = 0) {
   plot + patchwork::plot_annotation(theme = ggplot2::theme(
     plot.margin = ggplot2::margin(keep_mm, keep_mm, keep_mm, keep_mm, "mm")))
 }
 
-# Figures 1E-1H. The species-level regression form of this panel drew Figures S2B-S2E until
-# 27 December 2026, when Figure S2 gave that area to the sub-class drill-downs
+# Figures 1E-1H. The species-level regression form of this panel drew Figures S2B-S2E, an
+# area that now holds the sub-class drill-downs
 # (scripts/reports/cohort_panels_subclass.R); the saved structural model behind it is unchanged and
 # still the source of these tiles.
 msp_lipid_structure <- function(io, paths, class) {
@@ -449,9 +447,9 @@ msp_sparse_lipid_classes <- function(io, paths) {
   strongest <- tapply(abs(d$t), d$lipid_class, max)
   d <- d[order(-strongest[d$lipid_class], -d$t), ]
   d$label <- factor(d$label, levels = rev(d$label))
-  # Two columns, eleven rows and ten (21 species; 11 + 11 before the 22 December deduplication). One
+  # Two columns, eleven rows and ten (21 species; 11 + 11 before the deduplication). One
   # column of all of them needs about 86 mm of height, and the figure has no page left for that even
-  # after its own panels were cut down (20 December 2026); eleven rows fit a 42 mm row beside them.
+  # after its own panels were cut down; eleven rows fit a 42 mm row beside them.
   # The split is purely layout: the order is unchanged and reads down the first column, then the second.
   limits <- range(c(0, d$t)) * 1.08   # zero always in view; no empty half when one side is longer
   d$column <- rep(1:2, each = ceiling(nrow(d) / 2))[seq_len(nrow(d))]
@@ -488,7 +486,7 @@ msp_sparse_lipid_classes <- function(io, paths) {
   # the same 2 mm of clear paper as the rest of the figure and gives back 5.33 pt in each dimension.
   # 138 x 40.4 mm is 391 x 114 pt against the 396 x 119 pt of 140 x 42: 5 pt narrower and shorter, a
   # third of a point less than the margin returns, so the two columns gain that third of a point
-  # rather than losing any (24 December 2026, so that the figure reaches the reader on one page).
+  # rather than losing any (so that the figure reaches the reader on one page).
   msp_panel(msp_no_wrapper_margin(plot, keep_mm = 1), list(species = d), 138, 40.4)
 }
 
@@ -538,7 +536,7 @@ msp_lipids <- function(panel, io, paths) {
   result <- switch(panel,
     S1B = msp_volcano(msp_lipid_effects(io, paths, "XY vs XX"), "Lipid log2FC (XY versus XX)",
       ALLOSOME_COLORS, probability = "P.Value", curved = FALSE),
-    # 24 December 2026: at ggrepel's default clearance the repulsion settled with SHexCer(34:2;O2) and
+    # At ggrepel's default clearance the repulsion settled with SHexCer(34:2;O2) and
     # PC(20:0_20:3) printed on top of each other - the same baseline to 0.02 pt, overlapping over
     # 33.59 pt, 74% of the width of the shorter - so neither could be read. It is not edge clipping;
     # the longer of the two stopped 8.3 pt short of the page. Nor is it the seed: msp_labels() already

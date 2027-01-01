@@ -13,7 +13,7 @@
 # local production effects, not guaranteed changes in bulk steady-state abundance, and
 # that the two LPC18 annotations overlap chemically and are NOT independent replicates.
 #
-# BOTH ION MODES, MERGED AND DEDUPLICATED (21 Dec 2026, evening). The negative half arrived
+# BOTH ION MODES, MERGED AND DEDUPLICATED. The negative half arrived
 # and PA is measured in it. The fit this reads now merges the modes through ekd_merge(),
 # keeping the higher-QC ion where a lipid was measured twice, so nothing here is counted
 # twice.

@@ -12,7 +12,7 @@ LTX_ARMS <- c("VO", "C16-Cer", "C18-Cer", "C22-Cer", "C24-Cer", "SM", "LPS")
 # The species each arm applies, as the canonical name the merge gives it. The
 # manuscript Methods name Cer(d18:1/24:1(15Z)) for the C24 arm and the
 # dihydrosphingomyelin SM(d18:0/16:0) for the SM arm. LPS(18:0) was absent from the
-# first two exports; the third (21 December 2026) annotates it in negative mode as
+# first two exports; the third annotates it in negative mode as
 # "LPS 18:0*", matched by retention time and m/z to MS/MS-confirmed LPS 18:0 in other
 # runs of the facility but without MS/MS of its own, so its uptake is flagged tentative.
 LTX_APPLIED <- c("C16-Cer" = "Cer(18:1;O2/16:0)", "C18-Cer" = "Cer(18:1;O2/18:0)",
@@ -22,7 +22,7 @@ LTX_NOT_DETECTED <- character(0)
 LTX_TENTATIVE <- "LPS"
 # Fixed by the 21 December 2026 delivery (third export: negative mode re-exported with
 # LPS 18:0*; positive mode byte-identical to the 11 December second export).
-# kept 688 -> 700 on 24 December 2026, for the reason given in validation_enzyme_kd.R:
+# kept 688 -> 700, for the reason given in validation_enzyme_kd.R:
 # the CSB335 Workflow 49 table carries 722 rows instead of 710 once BMP is no longer
 # merged into the PG of the same formula.
 LTX_EXPECTED <- list(rows = c(neg = 409L, pos = 704L), kept = 700L, qc = 10L,

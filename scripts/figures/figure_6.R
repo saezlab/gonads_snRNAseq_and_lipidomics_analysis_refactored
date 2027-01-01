@@ -14,15 +14,15 @@
 # Supplementary panels are in figure_s*.R. Each section loads its own libraries
 # and data, so every section can be run on its own. There is no shared preamble.
 #
-# THIS FILE PRODUCES NO COMMITTED PANEL, checked on 28 December 2026 against the producer column of
-# results/figure_panels/README.md. Every panel of Figure 6 is written by saved_manuscript_panels,
+# THIS FILE PRODUCES NO COMMITTED PANEL; see the producer column of results/figure_panels/README.md.
+# Every panel of Figure 6 is written by saved_manuscript_panels,
 # Workflow 19, enzyme_panel_zonation or enzyme_zone_by_sex; the diet panels this file draws moved to
 # Figure 7 and are produced there by Workflows 15 and 16 and by cf453_revised_figure6.R. The file is
-# kept as James's own source block for those layouts and for the validated-gene CSVs, nothing else.
+# kept as the source block for those layouts and for the validated-gene CSVs, nothing else.
 #
 # WHY THAT MATTERS TO THE ARROW SWEEP. The paper's one arrow weight is 0.4 pt however an arrow is
 # drawn, and tests/test_panel_arrow_weight.R guards msp_arrow_pt() call sites only; ggplot's own
-# arrow() is invisible to it. The December 2026 sweep for `arrow(` finds exactly one site in this
+# arrow() is invisible to it. A sweep for `arrow(` finds exactly one site in this
 # file, the geom_segment of the 6C anchor-zonation section below, at linewidth 0.3 (0.64 pt). It is
 # NOT fixed, because fixing it would change no page the manuscript carries and would put a weight
 # the reader never sees under test. Leave it; this note is here so the next sweep does not re-find
@@ -35,10 +35,10 @@
 # the female change; y = -log10 BH q of the interaction (966-test family).
 # 249 features pass q <= 0.05 (dashed line): 221 with a larger diet effect in
 # males (blue) and 28 in females (red). The three strongest per direction are
-# labelled. Data as the 2026-11-20 PI-meeting redraw.
+# labelled. Data as the 2026-11-20 redraw.
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces a dead absolute path outside the repository (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -47,7 +47,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(dplyr)
@@ -224,7 +224,7 @@ p6b <- ggplot(lip6, aes(effect, logq)) +
   # wording and wrapping set for the 42 mm panel: the spelled-out counts met in
   # the middle and the x title overran the panel. The sex symbols match 6D, and
   # the legend carries the full sentence.
-  # 23 December 2026: 39 and 228 were the counts before the 22 December lipid deduplication.
+  # 39 and 228 were the counts before the lipid deduplication.
   # The section's own stopifnot already asserted 28 and 221, so the panel contradicted its
   # own check. The live panel is Figure 6F from cf453_revised_figure6_plots.R, which carries
   # the same two numbers; this superseded section is corrected so the two cannot disagree.
@@ -274,7 +274,7 @@ fcgl_save(p6b, "Fig6B_direct_whole_liver_lipid_interaction.pdf", W6B, H6B, dir =
 # the other. Axes: female and male zonation t (PP vs PC). Open points SD, filled
 # points WD; arrows run from the anchor diet to the tracked diet. Solid arrows:
 # direct diet x sex x zone test BH q <= 0.05 (10 genes, labelled); dashed:
-# q > 0.05. Data as the 2026-11-20 PI-meeting redraw.
+# q > 0.05. Data as the 2026-11-20 redraw.
 
 library(dplyr)
 library(ggplot2)
@@ -553,7 +553,7 @@ fcgl_save(p6c, "Fig6C_anchor_zonation_shifts.pdf", W6C, H6C, dir = panel_dir)
 # class with |r| >= 0.65 minus the fraction in all other classes (same gene
 # union and 966 eligible lipids on both diets). Tiles: 100 x (E_WD - E_SD), in
 # percentage points; n = lipid species per class. All 108 conditional bootstrap
-# intervals include zero. Data as the 2026-11-20 PI-meeting redraw. Shown: the
+# intervals include zero. Data as the 2026-11-20 redraw. Shown: the
 # Fig. 1 classes in Fig. 1 order with at least 5 species in CF453
 # (scripts/core/lipid_classes.R; FAHFA species are in FA); shading = |change|.
 
@@ -592,8 +592,8 @@ tile6 <- cls6 %>%
     val = round(delta_percentage_points),
     txt = ifelse(val == 0, "0", sub("-", "−", sprintf("%+d", val)))
   )
-# 18 classes split 9 + 9 into two side-by-side columns. It was 20 (10 + 10) before the
-# 22 December lipid deduplication, which folded FAHFA into FA and left LPI below the
+# 18 classes split 9 + 9 into two side-by-side columns. It was 20 (10 + 10) before the lipid dedup
+# lication, which folded FAHFA into FA and left LPI below the
 # five-species minimum; the count is read from the data, not fixed here.
 
 p6d <- ggplot(tile6, aes(x = context, y = row, fill = abs(delta_percentage_points))) +
@@ -635,7 +635,7 @@ fcgl_save(p6d, "Fig6D_lipid_class_association_shifts.pdf", W6D, H6D, dir = panel
 # Edge colour: black, higher |r| on WD; light grey, lower |r| on WD (line style
 # is not used, because in Fig. 5D dashed means negative r). Exploratory: 0 of
 # 67,620 conditional correlation tests pass BH q <= 0.05. Data as the
-# 2026-11-20 PI-meeting redraw.
+# redraw.
 
 library(dplyr)
 library(ggplot2)
@@ -779,7 +779,7 @@ close(con)
 
 ### Fig. 6 - Follow-up: diet rewiring of the functionally validated genes (no panel) ###
 #
-# Was analysis_fig6_validated_genes.R until 2026-11-30. Writes CSVs only, to
+# Formerly analysis_fig6_validated_genes.R. Writes CSVs only, to
 # fcgl_paper/fig6_validated_genes/; it is not a published panel and nothing
 # in the manuscript cites it. Kept here because it re-uses the Figure 6 model.
 #

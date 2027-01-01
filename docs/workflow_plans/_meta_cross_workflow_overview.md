@@ -54,6 +54,6 @@ Workflows01–04/06/08 execute on source and use fixed output roots. The [parall
 
 Historical source-snapshot QA compares recorded code/plan hashes with the current working tree and may flag intentional documentation drift. Preserve those hashes. Repository organization checks separately verify approved scientific bytes. The [audit record](../provenance/workflow_documentation_audit_20261118.json) records this distinction, documentation coverage and approved-output guard tests.
 
-Figure S14G, Figures S13B and S14A, and Table S22 require nucleus-level results and confirmation of the executed retained-marker lists from James.
+Figure S14G, Figures S13B and S14A, and Table S22 require nucleus-level results and confirmation of the executed retained-marker lists.
 
 After changing a workflow, update its plan and JSON contract and run `python3 scripts/maintenance/build_workflow_documentation.py`, then `--check`, organization verification and strict GitHub readiness. The generator checks declared contracts and coverage; it does not infer every possible read from code or execute scientific analyses.

@@ -16,7 +16,7 @@ the CSB327 *Cyp2c38* hetKO cohort - measured on different animals, on a differen
 with a different quantification method. Its **wild-type control arm alone** (8 female WT, 7
 male WT) is an intact male-versus-female liver contrast of exactly the kind P3225 is.
 
-This workflow asks the two questions James asked for on 29 December 2026:
+This workflow asks two questions:
 
 1. **Enrichment.** Does the enzyme panel's sex bias enrich among sex-biased proteins in
    P4562 as it does in P3225, and does the RNA arm still fail to, on a universe shared by all
@@ -87,7 +87,7 @@ Written to `confounds.csv`, and a panel legend must quote them:
 - **P4562 is the smaller and noisier arm**: 15 label-free DIA mice against 12 TMT channels, and
   its animals are the wild-type controls of a knockout cohort rather than a dedicated
   sex-comparison experiment. It is a replication attempt, and it is reported whichever way it
-  comes out (James, 29 December 2026: draw it anyway and report it).
+  comes out.
 
 ## Outputs
 

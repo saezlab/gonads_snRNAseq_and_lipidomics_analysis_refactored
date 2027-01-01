@@ -3,7 +3,7 @@
 
 check_lipidomics_inputs.py checks the deduplicated tables themselves. This script checks the
 other half: that the analysis actually *reads* them, and that nothing quietly goes back to a
-facility export or a pre-deduplication merge. It was written on 22 December 2026 after the
+facility export or a pre-deduplication merge. It was written after the
 CF453 lipids were found to have slipped through the Workflow 49 re-run.
 
 Two checks:

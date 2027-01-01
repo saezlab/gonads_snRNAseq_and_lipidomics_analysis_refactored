@@ -1,6 +1,6 @@
 # Figure 3D: the design of the Cyp2c38 heterozygous knockout cohort. Two-by-two grid of livers (columns sex, rows
-# genotype) and one forked arrow into the two read-outs. Lying flat, it was Figure 3I until 30 December 2026; it
-# came back upright on 1 January 2027 as Figure 3D, beside the protein (3E) and lipid (3F, 3G) panels of the same mice.
+# genotype) and one forked arrow into the two read-outs. Lying flat, it was Figure 3I previously; it
+# came back upright as Figure 3D, beside the protein (3E) and lipid (3F, 3G) panels of the same mice.
 #
 #   Rscript scripts/reports/cyp2c38_hetko_design_schematic.R                 # to results/figure_panels/Figure3/
 #   Rscript scripts/reports/cyp2c38_hetko_design_schematic.R --output=DIR    # to a scratch directory
@@ -33,7 +33,7 @@ HETKO_PITCH <- 34.56            # from column to column, 48 x 0.72 pt
 HETKO_CELL <- c(33.44, 27)
 HETKO_COL_X <- c(female = 10.64, male = 10.64 + HETKO_PITCH)   # left edge of each column
 HETKO_ROW_Y <- c(`+/+` = 27, `+/-` = 55.1)                     # top edge of each row
-HETKO_HEADING <- c("IN VIVO CYP2C38", "KNOCKOUT")              # two lines (James, 1 January 2027)
+HETKO_HEADING <- c("IN VIVO CYP2C38", "KNOCKOUT")              # two lines
 HETKO_WORD_OUT <- 1.2           # each read-out word stands this far outside its arrow, so the two keep a space
 HETKO_PICTURES <- data.frame(file = c("lipidomics.png", "proteomics.png"), readout = c("lipidomics", "proteomics"),
   width = c(21.60, 11.31), height = c(15.72, 16.68), stringsAsFactors = FALSE)

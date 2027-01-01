@@ -158,7 +158,7 @@ S13C_LABEL = {"PT": (9089.5, 1377.0), "CV": (9326.5, 1521.5)}
 # ---- S13D: segmentation in a pericentral and a periportal field of the same female core ---------
 def s13d():
     cells = pd.read_csv(DATA / "s13d_cells.csv.gz")
-    # The tile was 72 mm wide until 29 December 2026, when Figure S13H joined the figure. Row 3 could not
+    # The tile was 72 mm wide until Figure S13H joined the figure. Row 3 could not
     # take a fourth panel (577.98 pt of text block against 526.96 pt for four panels and their three gaps),
     # so S13E moved up beside C and D and S13H took its place. That row holds three panels only if
     # C + D + E <= 543.97 pt, and at 72 mm D made it 557.68. At 65 mm the page is 185.95 pt wide and the row

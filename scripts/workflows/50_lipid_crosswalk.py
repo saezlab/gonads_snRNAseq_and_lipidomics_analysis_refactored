@@ -13,7 +13,7 @@ different peaks (chain isomers). Retention time is the independent check.
 Rule, per experiment E against the FCG liver run (fcg_liver_csb126), per ion mode:
   1. RT map: LOWESS (frac 0.3, 3 robustifying iterations) of RT_E - RT_FCG on RT_FCG, over anchor
      ions with the same annotation and adduct, each unique in both runs.
-     Class offset (22 Dec 2026): lipid classes sit off that curve by a near-constant amount (SM
+     Class offset: lipid classes sit off that curve by a near-constant amount (SM
      +0.03 to +0.10 min in every run; PI/PS/PG/SM +0.04 to +0.10 in 23 Apr 2025, where 35-52% of
      their same-name anchors failed RT_TOL). The median residual of each class with >= 5 anchors
      in that mode is subtracted from every pair of that class (class of the FCG ion).

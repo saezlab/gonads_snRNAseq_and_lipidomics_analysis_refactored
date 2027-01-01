@@ -127,12 +127,11 @@ run_maldi_msi <- function(args = commandArgs(TRUE)) {
     for (key in names(data)) write(data[[key]], file.path("source_data", paste0(name, "_", key, ".csv")))
   }
   label <- function(n, experiment) sprintf("%s, %d ions", experiment, n)
-  # FIGURE 4H IS DRAWN ON A TRANSPARENT PAGE (James, 28 December 2026: "5G: the box is cropped below
-  # the plot... sending the plot to the back or using a transparent background should fix it"). The
+  # FIGURE 4H IS DRAWN ON A TRANSPARENT PAGE, so that it does not crop the box drawn below the plot. The
   # outer L of connectors_4() has its bottom rule at 738.662 + 7 pt of pad = 745.66 pt, and this
   # panel's page runs 571.024 to 746.02 pt, so the rule falls INSIDE the page rectangle and an opaque
-  # white page paints over it. Identical to Figure 1D hiding Figure 1's class brackets, fixed in
-  # 27f13731 the same way. No geometry moves; only the page's fill goes.
+  # white page would paint over it. Figure 1D is transparent for the same reason.
+  # No geometry moves; only the page's fill goes.
   save(maldi_scatter(expt4, label(sum(!expt4$flagged), "Experiment 4: 3 mice per sex"), MALDI_FIG4$expt4_id, main_figure = TRUE), "Figure4H", 62, 62,
     list(points = expt4[!expt4$flagged, c("id", "mz", "zonation_log2fc_combined", "sex_log2fc_combined", "category")],
       counts = summary[1, ]), bg = "transparent")

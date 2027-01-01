@@ -110,8 +110,8 @@ scored profiles are checked against the paired mouse roster used by
 
 - S14G divides each zone's count by **all** hepatocyte nuclei from that mouse.
   The exported tests compare gonadal groups per zone with two-sided
-  Wilcoxon rank-sum tests. The lobule wedges that name the four rows were drawn in
-  Illustrator until 23 December 2026 and are now part of the panel.
+  Wilcoxon rank-sum tests. The lobule wedges that name the four rows are part of
+  the panel.
 - S13B verifies the assignment from globally standardised PC and PP UCell scores.
   It uses only scorable nuclei for the histogram and separately counts unassigned nuclei.
 - S13A takes the ten most zone-specific detected candidates per pole using
@@ -273,8 +273,7 @@ asserts that each contrast still comes from its own fit and its own `n_mice`.
 **No hormone arm is significant**, before or after correction: the lowest
 Benjamini–Hochberg q over the four hormone arms drawn here is 0.55. The panel
 therefore prints the p value on every point, stars and bolds nothing, and the legend
-says "direction" and never "effect" (James, 27 December 2026: *"it's ok if it's not
-significant, we can show the pvalue and use conservative language like 'direction'"*).
+says "direction" and never "effect".
 The opposite sign of `Pex5` is the panel's control and is asserted: a general change
 in peroxisome abundance would move both receptors together, and it does not.
 
@@ -398,8 +397,7 @@ one-to-one orthologue rule. Direction agreement uses the frozen mouse threshold
 denominator. Correlations are Spearman over all eligible matched genes.
 The binomial calculation uses genes as trials, which can be correlated.
 
-Figure S6F and the right-hand plot of S6E (old Figure 2I until 1 January 2027, when it
-replaced the bars there) draw the individual observations behind those two statistics
+Figure S6F and the right-hand plot of S6E draw the individual observations behind those two statistics
 rather than the statistics alone. S6F is one point per mouse sex-biased gene,
 placed at its human sex t-value re-signed by the direction of its mouse bias,
 so the share of each cloud above zero is the agreement percentage printed over
@@ -795,8 +793,7 @@ length, taken as one mean per mouse and fraction and then averaged over the
 five mice of a group. C16: females 1.96 pericentral and 1.97 periportal, males
 0.75 and 1.03 log2. C22: females 0.82 and 0.87, males 1.92 and 1.82. The
 difference between the two curves of a zone is the sex effect tested below,
-which the producer asserts on every run. It was two curves of male minus
-female t until 27 December 2026.
+which the producer asserts on every run.
 
 This panel was Figure 6J from 27 to 28 December 2026, while a cartoon of the
 sorting approach stood before it in the row. On 28 December that cartoon left
@@ -808,8 +805,8 @@ at the top of its own page; the page is still 175 pt tall, so the heading is pai
 for out of the plot and the row keeps one bottom edge. Two stretches of the axis
 are tinted rather than one: Cers6 (female, red) over C16 and Elovl1 (male, blue)
 over C24-C26, each in the gonadal colour of that enzyme's own measured sex bias,
-with the gene named on its band in the same colour. Since 29 December 2026 the page is
-193 x 199 pt and the two curves are keyed on the page by their zone names; since 30 December
+with the gene named on its band in the same colour. The page is
+193 x 199 pt, the two curves are keyed on the page by their zone names and
 the heading is 8 pt. A star stands
 over each chain length that is significant in both zones. C14 is not drawn: a chain length
 needs three species, and C14 has one, Cer(18:1;O2/14:0), measured in all 20 fractions.
@@ -868,7 +865,7 @@ does:
 All three, the match count and the envelope the points were laid out for are asserted, so
 a change in the matching or in the source table fails the render rather than printing a
 new number. Both axes are log2 pericentral over periportal as the saved table holds them:
-neither is negated as Figure 4E (the MALDI-MSI scatter, Figure 4H until 1 January 2027) negates its zonation axis, and neither is taken as male
+neither is negated as Figure 4E (the MALDI-MSI scatter) negates its zonation axis, and neither is taken as male
 minus female as S15F draws its interaction, because the panel is read as an agreement
 plot between two measurements of one quantity. The caveats of S15F apply unchanged: the
 cohorts are wild-type, matching is by m/z alone and a match is a candidate, not an
@@ -890,9 +887,7 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=sorted --panels
 
 ### Figure S15G: the bulk lipidome, the sorted hepatocytes and MALDI-MSI, lipid by lipid
 
-[S15G](../../results/current_panels.md#figs15g) (added 28 December 2026 as Figure 4H and
-moved to the supplement the same day, beside S15F, when James asked for a main-figure
-panel carrying the positive cross-assay result instead;
+[S15G](../../results/current_panels.md#figs15g) (beside S15F;
 `scripts/reports/cohort_panels_three_assay.R`) asks whether the hepatic lipid sex bias
 is a zonation phenomenon. It reads three committed tables and no handoff archive, so it
 needs no `--input`:

@@ -241,7 +241,7 @@ with open(os.path.join(out, "input_sha256.csv"), "w", newline="") as f:
 for k, v in summary:
     print(f"{k}: {v}")
 assert not missing and not extra, ("name sets differ", missing[:5], extra[:5])
-# 13 December 2026 run: one cell (PI(38:7), sx42-30: export 1.51e-07, tracked
+# run: one cell (PI(38:7), sx42-30: export 1.51e-07, tracked
 # 1.52e-07; 0.66%) differs beyond rounding; every other cell agrees. More than a
 # handful would mean the export and the matrix are no longer the same data.
 assert len(beyond) <= 1, ("values differ beyond rounding", [c["lipid"] for c in beyond][:10])

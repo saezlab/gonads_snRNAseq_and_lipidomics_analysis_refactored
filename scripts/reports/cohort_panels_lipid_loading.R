@@ -6,21 +6,18 @@
 # per applied lipid along the x axis, each well drawn, the dashed line at 0 standing for the
 # vehicle wells the lipid is measured against.
 #
-# HISTORY. Until 29 December 2026 the panel plotted abundance as a percentage of the total ion
-# current, one trace per ceramide from vehicle to treated, with a 95% confidence band behind each
-# trace. James replaced that on 30 December 2026, in three steps and for three reasons:
-#   * "show replicates in I instead of error bands" - at n = 4 the wells themselves are the
-#     honest mark, and the band hid them;
-#   * "try with fold change relative to ctrl shown on y" - the panel's statement is how far each
+# WHY IT IS DRAWN THIS WAY:
+#   * the replicates are shown and not error bands: at n = 4 the wells themselves are the
+#     honest mark, and a band hides them;
+#   * y is the fold change relative to control, because the panel's statement is how far each
 #     lipid went IN, which is the ratio, and on the ratio scale C18:0 is visibly the arm that
 #     was delivered hardest (40-fold) and changed nothing, against C22:0's 24-fold and 1,749
-#     genes. Abundance put that comparison on a log axis the reader had to do arithmetic on;
-#   * "dont show controls, simply put a dashed line where they would be" - every control row sat
-#     at 0 by construction, so drawing it spent half the panel's height saying nothing.
-# The applied sphingomyelin was added the same evening ("add the SM that was included in the
-# experiment"), and the lipids are written with their full names rather than by chain, so the
-# panel names the same species as Figure 3J's axis and the legend. The boxes were turned upright
-# later that day ("flip axes so Lipid abundance is Y and lipid conditions X").
+#     genes. Abundance would put that comparison on a log axis the reader has to do arithmetic on;
+#   * the controls are a dashed line: every control row sits
+#     at 0 by construction, so drawing it would spend half the panel's height saying nothing.
+# The applied sphingomyelin is included, and the lipids are written with their full names rather
+# than by chain, so the panel names the same species as Figure 3J's axis and the legend. The boxes
+# are upright: lipid abundance on y, lipid conditions on x.
 #
 # Every value is read from tracked files: the deduplicated Workflow 49 intake of the CSB335
 # lipidomics delivery, the sample sheet (treatment and replicate block per well), the saved
@@ -51,7 +48,7 @@ LOADING_UPTAKE <- file.path("results/current/03_gonadal_sex_biased_regulatory_ci
 # (results/figure_panels/main_figure_layout.csv). It is drawn at that size and placed at 100%, so
 # its 7 and 8 pt type prints at 7 and 8 pt. The y axis is as tall as the two plots of Figure 3J
 # beside it, 124 pt, so both ends of the two panels are level; the names hang below, as in 3K.
-if (!exists("LOADING_PAGE_PT")) LOADING_PAGE_PT <- c(136, 174)   # 150 wide until 1 January 2027
+if (!exists("LOADING_PAGE_PT")) LOADING_PAGE_PT <- c(136, 174)   # 150 wide previously
 LOADING_PAGE_MM <- LOADING_PAGE_PT / 72 * 25.4
 
 # N-acyl carbons of a sphingolipid written as class(backbone/N-acyl), by the rule the published

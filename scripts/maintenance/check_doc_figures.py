@@ -29,7 +29,7 @@ provenance stamp. **It is short-lived** -- minutes, not hours -- so the Doc
 must be read and the images fetched in the same run.
 
 There are no Google credentials on this machine, so the Doc itself is read by
-the Claude session's Google Docs connector and saved to a file, exactly as
+the Google Docs connector and saved to a file, exactly as
 ``refresh_doc_figures.py`` expects:
 
     # read_doc(documentId=DOC_ID, suggestionsViewMode="SUGGESTIONS_INLINE")
@@ -139,8 +139,8 @@ ALIGNMENT_BLUR = 1.8
 # --------------------------------------------------------------------------
 # Thresholds. Every one of them is measured, not chosen to look reasonable, and
 # `calibrate` reproduces the measurement from the live Doc and the repository's
-# own commit history. The numbers below were measured on 26 December 2026,
-# against the manuscript Doc as it stood that evening.
+# own commit history. The numbers below were measured
+# against the manuscript Doc on 26 December 2026.
 #
 # Three populations, all from real material:
 #
@@ -399,7 +399,7 @@ def artwork(path: str) -> np.ndarray:
     different tools with different conventions. The repository's assembled
     figure is a 612 x 792 pt letter page with the artwork sitting inside its
     margins; the picture in the Doc was rendered by the export chain cropped to
-    the artwork, at its own resolution. Measured 26 December 2026: the
+    the artwork, at its own resolution. The
     repository's Figure 1 page is 1700 x 2200 px, the picture the Doc shows is
     1638 x 2048 -- 3.5% apart in proportion, and nothing about the figure had
     changed. Comparing them as they stand measures the margin, not the figure,

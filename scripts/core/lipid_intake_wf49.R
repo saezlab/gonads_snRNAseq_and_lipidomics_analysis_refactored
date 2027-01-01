@@ -1,5 +1,5 @@
 # One experiment's Workflow 49 lipid table in the layout the older per-cohort intakes were written
-# against (22 Dec 2026, task 28/30, option 1: deduplicated lipids + crosswalk names everywhere).
+# against (deduplicated lipids + crosswalk names everywhere).
 #
 # Returns one row per compound (Workflow 49: both ion modes merged, same annotation or same formula
 # co-eluting folded together, values from the most intense QC ion; internal standards,

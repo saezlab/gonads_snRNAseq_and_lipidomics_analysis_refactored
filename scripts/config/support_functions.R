@@ -1488,7 +1488,7 @@ clean_lipid_data <- function(df, exclude_classes = c(
   # Rename lipids to match the Python format. A name already in that format ("SM(34:1;O2(FA 18:0))":
   # the class token followed directly by "(") is left alone; it may keep an inner space from
   # MS-DIAL's "(FA 18:0)" notation, which a second pass would otherwise turn into "(FA(18:0)".
-  # Raw MS-DIAL names ("SM 34:1;O2(FA 18:0)") are renamed exactly as before (22 Dec 2026).
+  # Raw MS-DIAL names ("SM 34:1;O2(FA 18:0)") are renamed exactly as before.
   df <- df %>%
     dplyr::mutate(Lipid = ifelse(grepl(" ", Lipid) & !grepl("^[^ (]+\\(", Lipid),
                           gsub(" ", "(", Lipid) %>% paste0(")"),

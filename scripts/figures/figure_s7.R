@@ -9,7 +9,7 @@
 #   S7D
 #   S7E
 #   S7F
-#   GSE36514 LERKO reanalysis (no panel; added 2026-12-01)
+#   GSE36514 LERKO reanalysis (no panel)
 #
 # One script per published supplementary figure. Each section loads its own
 # libraries and data, so any section can be run on its own; there is no shared
@@ -17,7 +17,7 @@
 # supp_figures/FigureS7.pdf by the call at the end.
 #
 # NOTE: object names inside each section keep the suffix they had before the
-# scripts were split one-per-figure on 2026-11-28 (e.g. _s7e in what is now
+# scripts were split one-per-figure (e.g. _s7e in what is now
 # S15C). Only the published panel ids were rewritten; the suffixes are local
 # to their section and renaming them would have touched far more code.
 
@@ -32,7 +32,7 @@
 # capped values (as in his plot).
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces a dead absolute path outside the repository (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -41,7 +41,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(ggplot2)
@@ -82,7 +82,7 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS7A_proteomics_vs_FCG
 
 # limma pseudobulk DE (hepatocytes, contrast named "XXT vs XXO") from Aurelien's
 # ttop_full_list.RData (02_fcg_pseudobulk_analysis.R, step 3; volcano_XXT_vs_XXO_Hepatocytes.pdf).
-# SIGN: since the 9 December 2026 contrast fix (contrasts named, not indexed), the
+# SIGN: since the contrast fix (contrasts named, not indexed), the
 # stored logFC is XXT - XXO (Cyp2b9 -2.85, Cyp2d9 +2.87), so x = log2FC XXT vs XXO
 # (positive = higher in XXT/testes, blue) without any flip.
 # Plotting as volcano_nice(): raw P.Value capped at -log10 = 25, threshold curves
@@ -126,7 +126,7 @@ p <- ggplot(tt, aes(logFC, y)) +
   scale_x_continuous(breaks = c(-4, -2, 0, 2, 4), labels = c("−4", "−2", "0", "2", "4")) +
   scale_y_continuous(breaks = seq(0, 25, 5), labels = c("0", "", "", "", "", "25")) +
   coord_cartesian(xlim = c(-xlimAbs, xlimAbs), ylim = c(0, 25), clip = "off") +
-  # 2026-12-24: SD units, not a log2 fold change (the pseudobulk fit is on z-scored expression).
+  # SD units, not a log2 fold change (the pseudobulk fit is on z-scored expression).
   labs(title = "Hepatocytes XXT vs XXO", x = "Difference, XXT vs XXO (SD)", y = "−log10(p−value)") +
   fcgl_theme_supp() +
   theme(legend.position = "none",
@@ -198,7 +198,7 @@ p <- ggplot(d, aes(y, logFC)) +
   scale_x_continuous(breaks = seq(0, 40, 10)) +
   scale_y_continuous(breaks = c(-4, -2, 0, 2, 4), labels = c("−4", "−2", "0", "2", "4")) +
   coord_cartesian(xlim = c(0, xmax), ylim = c(-xlimAbs, xlimAbs), clip = "off") +
-  # 2026-12-24: SD units, not a log2 fold change (the pseudobulk fit is on z-scored expression).
+  # SD units, not a log2 fold change (the pseudobulk fit is on z-scored expression).
   labs(x = "−log10(p−value)", y = "FCG hepatocyte difference (SD)") +
   fcgl_theme_supp() +
   theme(legend.position = "none",
@@ -747,7 +747,7 @@ ggsave(
 
 ### Fig. S7 - Hepatocyte ERα knockout reanalysis, GSE36514 (no panel) ###
 #
-# Added 2026-12-01. Supports the Discussion sentence on livers lacking hepatic
+# Supports the Discussion sentence on livers lacking hepatic
 # ESR1 and the letter (R1 minor 2; R2 Nikkanen paragraph). No panel.
 # Data: GEO GSE36514 (Matic, Gao et al. 2013, PMID 23451233): liver-selective
 # ERα knockout (LERKO) vs control, female C57BL/6J liver, 3 vs 3, Affymetrix

@@ -10,7 +10,7 @@ source("scripts/reports/cohort_panels_three_assay.R", local = TRUE)
 # feature set and named through the Workflow 50 crosswalk, as cohort_panels_sorted_inferred.R
 # already does and as every other lipidome in the paper is handled.
 #
-# Until 22 December 2026 this deduplicated by metabolite name alone, keeping the highest pooled-QC
+# Previously this deduplicated by metabolite name alone, keeping the highest pooled-QC
 # mean, which left co-eluting duplicates of one compound in: 491 negative-mode features where
 # Workflow 49 keeps 460 (of 515 after internal standards; 43 same-name and 12 co-eluting
 # duplicates). The raw export is still read, because the three normalisations compared here
@@ -132,7 +132,7 @@ sorted_lipid_sources <- function(path) {
 # log2 PC / PP; the sex x zone interaction compares the five female and five
 # male paired ratios (pooled-variance t-test, and the exact test over all 252
 # relabellings of sex).
-# Workflow 50 crosswalk names since 22 December 2026 (gap B); the delivery annotations were
+# Workflow 50 crosswalk names (gap B); the delivery annotations were
 # "PI 36:2|PI 18:0_18:2" and "PI 40:6|PI 18:0_22:6", both kept in negative mode by Workflow 49.
 SORTED_ZONATION_LIPIDS <- c("PI 36:2" = "PI(18:0_18:2)", "PI 40:6" = "PI(18:0_22:6)")
 
@@ -187,12 +187,12 @@ sorted_lipid_zonation_panel <- function(path) {
   msp_panel(combined, list(sorted_lipid_zonation_points = points, sorted_lipid_zonation_stats = stats,
     inferred_zone_summary = inferred$summary, inferred_zone_per_gene = inferred$per_gene,
     inferred_zone_per_edge = inferred$per_edge, inferred_zone_per_lipid = inferred$per_lipid,
-    sorted_lipidome_zonation = inferred$sorted_zonation, sorted_lipidome_ledger = inferred$ledger), 95, 56)  # 95 + 68 mm, with S15G: the three share a row of Figure S15 (28 Dec 2026)
+    sorted_lipidome_zonation = inferred$sorted_zonation, sorted_lipidome_ledger = inferred$ledger), 95, 56)  # 95 + 68 mm, with S15G: the three share a row of Figure S15
 }
 
 # Figure 4J, beside the images of 4I: the per-mouse log2 PC / PP of the same two ions in magnetically sorted hepatocytes, by
-# sex, with the sex x zone test on it. James, 29 December 2026: "show only lipids with
-# corroborating spatial sorting data as the highest confidence hits... SM 40:1;O2 & PI 36:2". PI 40:6 (sex x zone
+# sex, with the sex x zone test on it. Only lipids with corroborating spatial sorting data are shown, as the
+# highest-confidence hits: SM 40:1;O2 and PI 36:2. PI 40:6 (sex x zone
 # p = 0.19) and CerP 40:1;O2 (not in the sorted lipidome) are therefore not drawn here or imaged in 4I. Computed from
 # the same source and by the same code as S15E and checked against the committed S15F species table.
 FIG5J_FEATURES <- c("SM 40:1;O2" = "SM(18:1;O2/22:0)", "PI 36:2" = "PI(18:0_18:2)")
@@ -300,7 +300,7 @@ sorted_cohort_panels <- function(input, panels, overrides = character()) {
   if (length(extras) && !render) stop("Input overrides for the S15A checks require S15A and --sorted-rna.", call. = FALSE)
   # Figure 4G reads a committed table only, so it needs no handoff archive; its key is therefore outside
   # `keys` and contributes nothing to `data_keys` or the archive check below. Figure S15G read committed
-  # tables too while it was the three-assay correlation matrix; since 29 December 2026 it is the
+  # tables too while it was the three-assay correlation matrix; it is the
   # inverted-species scatter and reads the sorted lipid delivery itself, as S15E does.
   files[c("s15f-ions", "sorted-sex-bias")] <- unname(THREE_ASSAY_TABLES[c("sorted_maldi", "sorted_sex")])
   files["zone-markers"] <- "data/RNA/zonation/current/Zonation_Genes.csv"

@@ -9,7 +9,7 @@ ones the script produces today.
 The two scientific guarantees the figure now carries are tested with it. First the isotope rule: an ion
 2 Da above a stronger one holds part of that ion's M+2 peak in the same 20 mDa window, so Figure 4 names
 no lipid whose estimated share is above a quarter. That rule is what removed CL 74:8, PE 40:3 and
-FA 20:3 from 4E and 4I on 1 January 2027, and a future change to the data that pushed a named lipid over
+FA 20:3 from 4E and 4I, and a future change to the data that pushed a named lipid over
 the limit would otherwise pass unnoticed. Second, the pooled sex tests of 4J and 4K, which must still
 agree with the published tests they were checked against when the panels were drawn.
 """
@@ -35,7 +35,7 @@ LIMIT = .25          # FIG4_ISOTOPE_LIMIT in scripts/reports/figure_4_helpers.R
 # The lipids Figure 4 names in 4E or 4I. Anything here must clear the isotope limit.
 NAMED = ("SM 40:1;O2", "CerP 40:1;O2", "PI 36:2", "PI 34:2", "PE 38:6", "PI 38:4", "PS 38:4",
          "SM 34:1;O2", "PS 38:6", "FA 16:1")
-# Dropped on 1 January 2027 because the rule put more than a quarter of their signal on a lighter lipid.
+# Dropped because the rule put more than a quarter of their signal on a lighter lipid.
 DROPPED = {"CL 74:8", "PE 40:3", "FA 20:3"}
 
 

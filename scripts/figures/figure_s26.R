@@ -15,8 +15,8 @@
 # diet or sex.
 #
 # Everything here is read from tracked repository files written by
-# scripts/reports/cf453_reprocessing.R (the "rebuilt" set adopted on
-# 2026-12-16; see results/current/06_western_diet_and_gene_lipid_circuitry/
+# scripts/reports/cf453_reprocessing.R (the "rebuilt" set;
+# see results/current/06_western_diet_and_gene_lipid_circuitry/
 # cf453_reprocessing/README.md and docs/workflow_plans/
 # 00d_wdsd_zonation_preprocessing.md, "Independent reprocessing"):
 #   data/cohorts/cf453/reprocessed/cluster_filter.csv      59 res-1 clusters, the
@@ -171,8 +171,8 @@ if (!file.exists(s26a_path)) {
                          s26_comma(nrow(s26a))),
          ## Wrapped to the panel's own width by fcgl_wrap rather than broken by
          ## hand: at 7 pt the hand-broken first line was 31 pt wider than the
-         ## page and the device cut it at "(99.8% of n", losing "uclei),"
-         ## (24 December 2026). axis_mm is the width the blanked y axis still
+         ## page and the device cut it at "(99.8% of n", losing "uclei),".
+         ## axis_mm is the width the blanked y axis still
          ## takes - here only its rotated title.
          subtitle = fcgl_wrap(sprintf(paste("No integration: the two hepatocyte lobes",
                                             "are sex (%.1f%% of nuclei), and each animal",
@@ -313,7 +313,7 @@ s26d$removed <- factor(s26d$removed, levels = c("kept", "doublet", "low genes"))
 stopifnot(nrow(s26d) == 59, sum(s26d$n[s26d$removed == "kept"]) == nrow(s26_nuclei))
 
 s26d_n <- tapply(s26d$n, s26d$removed, sum)
-## "cluster", not "clusters", for the one low-gene cluster (24 December 2026).
+## "cluster", not "clusters", for the one low-gene cluster.
 s26d_lab <- sprintf("%s (%d cluster%s, %s nuclei)", levels(s26d$removed),
                     as.integer(table(s26d$removed)),
                     ifelse(as.integer(table(s26d$removed)) == 1L, "", "s"),
@@ -331,7 +331,7 @@ p_s26d <- ggplot(s26d, aes(median_genes, lineages, size = n, fill = removed)) +
                   labels = s26_comma, name = "Nuclei") +
   scale_x_continuous(trans = "log10", labels = s26_comma) +
   scale_y_continuous(breaks = 0:2) +
-  ## The legend sits under the plot, not beside it (24 December 2026). On the
+  ## The legend sits under the plot, not beside it. On the
   ## right it took 125 of the panel's 197 pt - its longest entry, "kept (51
   ## clusters, 345,861 nuclei)", is itself wider than half the page - and left
   ## a plotting area 32 pt wide. Three things broke at that width: the four

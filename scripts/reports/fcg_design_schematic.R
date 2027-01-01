@@ -13,7 +13,7 @@
 # 2.8 pt higher in Figure 2 than in Figure 1, and the two "Chr3" column heads of each grid are on
 # baselines 0.097 pt apart. The regularised layout is Figure 1A's; see GEOMETRY below.
 #
-# Both were hand-made panels until 24 December 2026, with the livers, the instrument and the
+# Both were hand-made panels previously, with the livers, the instrument and the
 # sci-RNA-seq thumbnail placed as bitmaps, so the paper's hard rule applies to them like any other
 # panel: derived from scripts and data here, written to results/figure_panels/, linked into
 # Illustrator and never embedded. Nothing below is traced or copied from the
@@ -56,7 +56,7 @@
 # cell type's median coordinates to equal the ones FigureS3F_centres.csv records, so neither axis can
 # be swapped or flipped on the way in.
 #
-# GEOMETRY, measured from FCGL_Fig1.ai and FCGL_Fig2.ai (24 December 2026). The artwork is a PDF whose
+# GEOMETRY, measured from FCGL_Fig1.ai and FCGL_Fig2.ai. The artwork is a PDF whose
 # page is the artboard, so Illustrator's positions are the page's own. Everything below is in points
 # from the TOP LEFT CORNER OF THE FIRST BOX, which is at (55.238, 53.637) on the Figure 1 artboard and
 # at (53.801, 55.141) on the Figure 2 artboard; FCG_PAGE places the page around it. Boxes are 45.828 x
@@ -422,7 +422,7 @@ fcg_panel <- function(spec, design, rasters, centres) {
 # type and the line weights of Figure 1A are kept and only the geometry is squeezed, where the words allow
 # it. The layout is placed in absolute page points rather than through fcg_panel(), because every piece is
 # condensed by a different amount and each amount has its own floor, written beside it. The panel carries no
-# heading: James deleted "Four Core Genotypes" from it on 1 January 2027, so Figure 2 has no 9 pt text at all.
+# heading, so Figure 2 has no 9 pt text at all.
 FCG2_S <- .795            # Figure 1A's scale everywhere the panel is not condensed further; heights are untouched
 FCG2_BOX_W <- 28.5        # box width; 36.43 at FCG2_S. Floor: the liver icon (23.85) and the "Chr3 Sry" column head (26.2 at 7/5.3 pt)
 FCG2_A <- .59             # the assay arm and its column, condensed harder than the grid; floor: the arrowhead must still reach the icon
@@ -430,7 +430,7 @@ FCG2_ICON <- 24.5         # instrument and thumbnail width; 29.0 and 31.9 at FCG
 FCG2_CHROM_BASE <- -14.04; FCG2_CHROM_RULE <- -11.54   # the left apparatus, 1.8 and 1.0 pt tighter than Figure 1A (-15.840, -12.562)
 FCG2_PAGE <- c(0, 0, 125, 114); FCG2_GRID <- c(22, 42.5)
 FCG2_GREY_UP <- 3.6       # the gray bulk-lipidomics branch, lifted to make room for the two-line "sci-RNA-seq" under it
-FCG2_GREY_DOWN <- 3.0     # its two words alone, back down again now that the heading above them is gone (James, 1 January 2027)
+FCG2_GREY_DOWN <- 3.0     # its two words alone, back down again because there is no heading above them
 
 fcg_condensed_panel <- function(design, raster) {
   S <- FCG2_S; BOX_W <- FCG2_BOX_W; A <- FCG2_A; ICON <- FCG2_ICON
@@ -465,7 +465,7 @@ fcg_condensed_panel <- function(design, raster) {
     lapply(1:4, function(i) fcg_text(cx[cells$c[i]], top[cells$r[i]] + S * FCG_CELL_BASELINE[1L], cells$group[i], FCG_TEXT_PT, hjust = .5)),
     unlist(lapply(1:2, function(i) list(fcg_text(cx[i] - (w + s) / 2, y0 + FCG_COLUMN_HEAD[["baseline"]], "Chr3", FCG_TEXT_PT),
       fcg_text(cx[i] - (w + s) / 2 + w, y0 + FCG_COLUMN_HEAD[["baseline"]] - FCG_SUPER_RISE, sry[i], FCG_SUPER_PT, face = "italic"))), recursive = FALSE),
-    # no "Four Core Genotypes" heading: James deleted it on 1 January 2027, so this panel carries no 9 pt heading at all
+    # no "Four Core Genotypes" heading, so this panel carries no 9 pt heading at all
     list(fcg_text(mid, y0 + FCG_GONADAL[["baseline"]], "Gonadal sex", FCG_AXIS_TITLE_PT, face = "italic", hjust = .5),
       msp_line_pt(x0 + GR * FCG_GONADAL_RULE[["left"]], y0 + FCG_GONADAL_RULE[["y"]], right - GR * (FCG_PITCH[["x"]] + FCG_BOX[["width"]] - FCG_GONADAL_RULE[["right"]]), y0 + FCG_GONADAL_RULE[["y"]], FCG_AXIS_PT),
       fcg_text(x0 + CHROM_BASE, mean(c(GRID[2L], foot)), "Chromosomal sex", FCG_AXIS_TITLE_PT, face = "italic", angle = 90, hjust = .5),

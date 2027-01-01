@@ -1,4 +1,4 @@
-# Shared pieces of Figure 1 (31 December 2026): the page grid of its connector lines, the sex symbols and words at the ends of the
+# Shared pieces of Figure 1: the page grid of its connector lines, the sex symbols and words at the ends of the
 # 1J and 1K axes, the one color key of 1E-1H, plain-weight sex symbols, and the pinning of each plotting area to its place.
 # Sourced by manuscript_panel_io.R; used by saved_panels_lipids.R, cohort_panels_plasma.R, sphingolipid_chain_length_panels.R,
 # figure_connectors.R, fcg_design_schematic.R and figure_1i_design_schematic.R. Nothing here draws by itself.
