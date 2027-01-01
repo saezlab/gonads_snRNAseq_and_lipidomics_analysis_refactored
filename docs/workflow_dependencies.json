@@ -3247,7 +3247,7 @@
      ],
      "producer": "02",
      "mode": "human",
-     "role": "Mouse gonadal and chromosome t-statistics for Figures old 2I, 2K and S6E."
+     "role": "Mouse gonadal and chromosome t-statistics for Figures old 2J and S6E."
     },
     {
      "name": "Paired mouse zonation effects",
@@ -3528,7 +3528,7 @@
      "mode": "p14"
     },
     {
-     "name": "Human old 2I–J, S6E–H and Table S14",
+     "name": "Human old 2J, S6E–H and Table S14",
      "paths": [
       "<cohort-output>/02_gonadal_sex_and_hepatocyte_gene_expression/",
       "<cohort-output>/04_pericentral_and_periportal_hepatocyte_bias/"

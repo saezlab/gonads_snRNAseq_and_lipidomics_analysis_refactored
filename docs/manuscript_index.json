@@ -1542,7 +1542,7 @@
         "02",
         "04"
       ],
-      "title": "Human single-nucleus cohort direction agreement and correlations",
+      "title": "Human against mouse hepatocyte sex bias, and its correlation with each donor withheld",
       "state": "output",
       "producer": "19",
       "workflows": [
@@ -1559,9 +1559,10 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mouse_human_sexbias_age_le50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/README.md",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_le50_min20.csv",
-        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_gt50_min20.csv"
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_gt50_min20.csv",
+        "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/supplementary_tables/TableS14_donor_jackknife_correlations.csv"
       ],
-      "note": "Uses the same human donor-zone fit and separately labelled mouse contrasts as Figures old 2I, old 2J, S6F and Table S14."
+      "note": "Uses the same human donor-zone fit and separately labelled mouse contrasts as Figures old 2J, S6F and Table S14. Left, human against mouse sex effects in donors aged 50 years or younger, for the gonadal and the chromosomal contrast. Right, since 1 January 2027, old Figure 2I in place of the bars that showed the same four coefficients: one point is the correlation with that donor withheld (TableS14_donor_jackknife_correlations.csv), the line is the correlation of all donors, black is up to 50 years and gray is over 50. Its y axis title is \"Mouse–human correlation (ρ)\"; ρ is Spearman. The page is 430 x 183 pt, 8 pt higher than before, so that both x axes are level."
     },
     {
       "refs": [
@@ -4695,13 +4696,12 @@
     },
     {
       "refs": [
-        "old_Fig2I",
         "old_Fig2J"
       ],
       "sections": [
         "02"
       ],
-      "title": "Human hepatocyte direction agreement and correlations by age",
+      "title": "Mouse against human hepatocyte sex effects, gene by gene and by age",
       "state": "output",
       "producer": "19",
       "workflows": [
@@ -4720,7 +4720,7 @@
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_le50_min20.csv",
         "results/current/02_gonadal_sex_and_hepatocyte_gene_expression/human_gse210077/human_rahman_mousehuman_sex_overall_age_gt50_min20.csv"
       ],
-      "note": "The fitted roster has 13 donors aged ≤50 and 22 aged >50. The whole-hepatocyte 02 reference supplies old 2I and old 2J. The gene-agreement cloud that was old 2J moved to Figure S6F on 28 December 2026 and the scatter that was 2K is old 2J, so Figure 2 ends at J. The workflow plan records the November p-value discrepancy of the cloud."
+      "note": "The fitted roster has 13 donors aged ≤50 and 22 aged >50. The whole-hepatocyte 02 reference supplies it. Old 2I, which shared this entry, is the right-hand plot of Figure S6E since 1 January 2027. The gene-agreement cloud that was old 2J moved to Figure S6F on 28 December 2026 and the scatter that was 2K is old 2J, so Figure 2 ends at J. The workflow plan records the November p-value discrepancy of the cloud."
     },
     {
       "refs": [
@@ -5465,7 +5465,7 @@
       "16": "284814cc21d090817c40425f760335981f6619b0c5a419b30dc3e7d714b98a4c",
       "17": "51fce90c864debb854137f3e0d997af338b58750272cd7a231f1e65a7f698556",
       "18": "d26dcdc616deb43b4a450201f7e0542245dfe1303231e946544dbf8a035dc27d",
-      "19": "ce1dfb5283b449a66f452a2e954482c0f70c351baa771784b901b82e3ed03eb4",
+      "19": "2ebbdf46cbfb1f0fc9f01cebeabae300bfb431ec0fab0dfa8915bd57359124c1",
       "23": "5703ff773d60a722005bf9d97a789ea0f9a1aef684f2ddc33dddc33f3084048f",
       "24": "d2b8fc6ac6497bc3ebed6a1b8713eee3ba1ba35288911d62b667b822180f8d58",
       "25": "3232628295c3ee76d5d3d802e4ad6c7859c21879c3ae78c14e37d407e26ab708",
@@ -5473,7 +5473,7 @@
       "27": "ec7d81fc01eecced73099d5582836940f7baecec74386d35dbf92d91a192a0f2",
       "28": "0cb828c17862176b4824609c09af1a3a78aaf99a1f4105254419a3725586bf0b",
       "29": "9c514f0c0c9628e659554e5a95215b60839b1fdf8b0428d6cb34865b2139e99f",
-      "30": "504ac677287e0815be79d227e9723a52f559994ad20745241bcd9836ee9c7fea",
+      "30": "de7025aa2cb13cff520707d18b96721764de2c7235609b5c14c5d27587eb870e",
       "31": "14350126a3d59c006f5e9c2ee289839215dbef9b447943224b84c5017f4aab3a",
       "32": "17cd37d76b059b0fcfb07f48b4ddd69838a6b938885a1e3ac12f2c731c698db8",
       "33": "024bd0ff820bc119e916b637cfcdc028e981e003bc6ebc1ffa3356fad7c5d607",

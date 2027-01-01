@@ -368,12 +368,12 @@ direction agreement and zero genes meeting P14 BH q < 0.05 in that set.
 
 ## Human liver snRNA-seq
 
-[old 2I–J](../../results/current_panels.md#old_fig2i),
+[old 2J](../../results/current_panels.md#old_fig2j),
 [S6E–F](../../results/current_panels.md#figs6e) and
 [Table S14](../../results/current_panels.md#tables14) connect to the
 hepatocyte gene-expression section. [S6G–H](../../results/current_panels.md#figs6g)
 connects to the zonation section. [Workflow 02](02_fcg_pseudobulk_analysis.md)
-supplies the whole-hepatocyte gonadal and chromosome contrasts for old 2I, old 2J and
+supplies the whole-hepatocyte gonadal and chromosome contrasts for old 2J and
 S6E. [Workflow 05](05_zonation_analysis.md) provides the paired-zone average
 sex contrast for S6F and the `human_direction_agreement` panel, and the zone-specific contrasts for S6H.
 On 28 December 2026 the gene-agreement cloud left Figure 2 for the supplement: it was old 2J and is
@@ -398,18 +398,19 @@ one-to-one orthologue rule. Direction agreement uses the frozen mouse threshold
 denominator. Correlations are Spearman over all eligible matched genes.
 The binomial calculation uses genes as trials, which can be correlated.
 
-Old Figures 2I and 2J draw the individual observations behind those two statistics
-rather than the statistics alone. old 2J is one point per mouse sex-biased gene,
+Figure S6F and the right-hand plot of S6E (old Figure 2I until 1 January 2027, when it
+replaced the bars there) draw the individual observations behind those two statistics
+rather than the statistics alone. S6F is one point per mouse sex-biased gene,
 placed at its human sex t-value re-signed by the direction of its mouse bias,
 so the share of each cloud above zero is the agreement percentage printed over
 it; the panel asserts that the drawn points and the points above zero are the
-denominator and the numerator of `TableS14_concordance_summary.csv`. old 2I is one
+denominator and the numerator of `TableS14_concordance_summary.csv`. S6E has one
 point per donor: the whole donor-by-zone fit is run again with each donor
 withheld in turn and the two whole-hepatocyte correlations are recomputed, so
 each point is that donor's influence on the published coefficient and the rule
 across each group is the coefficient with nobody withheld. Those withheld-donor
 runs are 35 extra limma fits, about forty minutes, and are computed only when
-`--panels` includes old 2I; they are exported as
+`--panels` includes S6E; they are exported as
 `TableS14_donor_jackknife_correlations.csv`. Withholding a donor is what the
 panel draws because the two quantities that would have given a point per donor
 without resampling do not carry the comparison: a donor's own rank correlation
@@ -1262,7 +1263,7 @@ is kept only as the record of what was seen in December.** The whole of the diff
 `voom()`'s `adaptive.span`, whose default changed from FALSE to TRUE in limma 3.66.0;
 d5b2dae9 (23 December 2026) pins it to FALSE at every call, so limma 3.62.2 and 3.68.5 now
 give the same fits. Measured in one checkout on 24 December 2026, `--cohort=human` under
-3.68.5 and under 3.62.2: panels old 2I, old 2J, 2K and S6E–G pixel-identical, concordance summary
+3.68.5 and under 3.62.2: panels old 2I (now in S6E), old 2J, 2K and S6E–G pixel-identical, concordance summary
 and age comparison byte-identical, per-gene statistics equal to 3.3 × 10⁻¹³. Every other
 function that changed between the two versions differs only in arguments this repository
 does not pass. Consequently **505/855 (59.1%, p = 1.3 × 10⁻⁷) and 485/845 are what limma

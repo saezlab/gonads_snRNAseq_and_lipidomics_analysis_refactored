@@ -616,7 +616,7 @@ PANELS = [
  ("S6", "B", "Loss of sex bias in Stat5a/b-KO liver, observed vs expected", ["FCG_RNA", "GHPUB"], "-", "FigS6B"),
  ("S6", "C", "Odds ratio for GH-pulse responsiveness by expression decile", ["FCG_RNA", "GHPUB"], "-", "FigS6C"),
  ("S6", "D", "Sex-biased genes responsive to STAT5ca", ["FCG_RNA", "GHPUB"], "-", "FigS6D"),
- ("S6", "E", "Spearman human vs mouse contrasts incl. chromosomal, <=50", ["FCG_RNA", "HUMAN"], "-", "FigS6E"),
+ ("S6", "E", "Human vs mouse hepatocyte sex bias, gonadal and chromosomal contrasts (<=50), and their Spearman correlation with each donor withheld, by age group", ["FCG_RNA", "HUMAN"], "donors: <=50 9 women/4 men; >50 22 (11/11)", "FigS6E"),
  ("S6", "F", "Direction agreement of mouse sex-biased genes in human, by age group; McNemar test between ages", ["FCG_RNA", "HUMAN"], "no donor n in legend; Methods: <=50 9 women/4 men; >50 22 (11/11)", "FigS6F"),
  ("S6", "G", "Human hepatocyte zonation assignment", ["HUMAN"], "-", "FigS6G"),
  ("S6", "H", "Zone-resolved human direction agreement by age", ["FCG_ZON", "HUMAN"], "-", "FigS6H"),
