@@ -1,8 +1,8 @@
-# CF453 manuscript Figure 6E and 6M
+# CF453 manuscript Figure 6E and old 6M
 
 - [Figure 6E vector panel](panels/Fig6B_diet_specificity_A4.pdf)
-- [Figure 6M vector panel](panels/Fig6E_four_examples_A4.pdf)
-- [Trajectory view](panels/Trajectories6K.pdf), the same plot in Arial; cf453_gene_lipid_stability.R draws the manuscript Figure 6M
+- [old Figure 6M vector panel](panels/Fig6E_four_examples_A4.pdf)
+- [Trajectory view](panels/Trajectories6K.pdf), the same plot in Arial; cf453_gene_lipid_stability.R draws old Figure 6M
 
 **B. Sex-polarised whole-liver lipid responses to Western diet.** Each dot shows the saved limma moderated t statistics for WD minus SD in females (x) and males (y). Shading marks absolute t below 1 in the opposing sex. Coloured points also have absolute diet-by-sex t above 4.4. The sign of the within-sex t distinguishes higher and lower abundance under WD. The fixed gates carry over the Figure 5A display rule. The axes use asinh(t/2) with ticks labelled in t units. These are descriptive selections.
 

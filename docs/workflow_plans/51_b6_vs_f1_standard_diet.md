@@ -35,7 +35,7 @@ geometry.
 | `data/metabolomics/b6_38wk_liver_csb343_merged.csv` and `..._samples.csv` | CSB343: 6 F + 6 M pure C57BL/6J livers, standard diet, one batch; 1,492 lipids pass QC-CV ≤ 30 % | yes |
 | `data/metabolomics/cf453_liver_diet_20260617_merged.csv` and `..._samples.csv` | CF453: 7 mice per sex on each of standard and Western diet; 1,015 lipids pass the same cut | yes |
 | `data/metabolomics/lipid_crosswalk.csv` | Workflow 50 names and retention-time status; 812 lipids are measured in both cohorts, 667 RT-confirmed in both | yes |
-| `results/current/01_.../lipidomic/ttop_full_list.RData` | the FCG male- and female-biased lipid sets behind the per-mouse gap, the quantity Figure 6F plots | yes |
+| `results/current/01_.../lipidomic/ttop_full_list.RData` | the FCG male- and female-biased lipid sets behind the per-mouse gap, the quantity Figure S20B plots | yes |
 
 Everything is tracked; the workflow runs from the repository alone.
 
@@ -72,7 +72,7 @@ Everything is tracked; the workflow runs from the repository alone.
 | `tables/opposite.csv`, `tables/opposite_classes.csv` | The 88 disagreeing lipids, and their count by class |
 | `tables/classes.csv` | Mean male-minus-female effect of each of the 18 classes with ≥ 5 shared species, in all three arms; 13 of 18 agree |
 | `tables/effects.csv` | All 812 shared lipids: both cohorts' effects, q values, annotation status and harmonised class |
-| `tables/gap.csv`, `tables/gap_sex.csv`, `tables/gap_per_mouse.csv` | The Figure 6F half-gap per cohort, per arm and per mouse. Computed, recorded and **not drawn** |
+| `tables/gap.csv`, `tables/gap_sex.csv`, `tables/gap_per_mouse.csv` | The Figure S20B half-gap per cohort, per arm and per mouse. Computed, recorded and **not drawn** |
 | `panels/FigureS19A.pdf`, `source_data/FigureS19A_lipids.csv` | 84 × 60 mm. The 310 lipids, CF453 against B6, coloured by the sex CF453 favours, the two agreeing quadrants shaded |
 | `panels/FigureS19B.pdf`, `source_data/FigureS19B_classes.csv` | 112 × 64 mm. The same by lipid class |
 | `input_sha256.csv`, `sessionInfo.txt` | Provenance of the run |

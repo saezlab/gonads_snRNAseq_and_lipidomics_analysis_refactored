@@ -30,6 +30,7 @@ CONNECTORS = "connector_manifest.csv"
 # not a panel, so it is not in the panel manifest.
 MAIN_LAYOUT = "main_figure_layout.csv"
 ARTBOARD = (612.0, 792.0)
+PAGE_HEIGHTS = {"6": 661.0}  # as in assemble_main_figures.py
 STATES = {
     "output": "Workflow output",
     "saved": "Saved result",
@@ -136,7 +137,7 @@ def check_main_figure_layout(spec, inventory):
                 "records what the .ai does", reference)
             left, top = float(row["left_pt"]), float(row["top_pt"])
             right, bottom = left + float(row["width_pt"]), top + float(row["height_pt"])
-            assert 0 <= left and 0 <= top and right <= ARTBOARD[0] + 0.02 and bottom <= ARTBOARD[1] + 0.02, (
+            assert 0 <= left and 0 <= top and right <= ARTBOARD[0] + 0.02 and bottom <= PAGE_HEIGHTS.get(row["figure"], ARTBOARD[1]) + 0.02, (
                 "The main-figure layout puts something off the artboard", reference)
             seen.add(reference)
     assert seen == expected, ("The main-figure layout does not cover every panel",

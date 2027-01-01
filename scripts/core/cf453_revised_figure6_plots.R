@@ -1,4 +1,4 @@
-# Figures 6E and 6G, and the reference views of the class and network panels.
+# Figures 6E and S20C, and the reference views of the class and network panels.
 cf6_revised_font <- "Arial"
 # The type size of the names in the panels: the floor manuscript_panel_io.R holds every string to at save.
 cf6_revised_label_pt <- 7
@@ -48,9 +48,6 @@ cf6_revised_plot_b <- function(data) {
     "Figure 6E's topmost lipid name is outside the panel: re-tune the six hand-placed positions" = ylim >= max(place$y))
   place <- merge(place, labels[labels$labelled, c("lipid_label", "diet_sex_male_minus_female", "minus_log10_q", "larger_diet_effect")])
   labels$plot_label[labels$lipid_label %in% place$lipid_label] <- ""
-  count <- function(sex, symbol, x, hjust) ggplot2::annotation_custom(msp_sex_text(
-    paste(symbol, sum(data$larger_diet_effect == sex)), grid::unit((x + 1.24 * xlim) / (2.24 * xlim), "npc"),
-    grid::unit((.07 + .04 * ylim) / (1.04 * ylim), "npc"), cf6_revised_label_pt, colours[[sex]], hjust))
   ggplot2::ggplot(data, ggplot2::aes(diet_sex_male_minus_female, minus_log10_q)) +
     ggplot2::geom_vline(xintercept = 0, colour = "grey77", linewidth = .2) +
     ggplot2::geom_hline(yintercept = -log10(cf6_revised_q), linetype = "dashed", colour = "black", linewidth = .2) +
@@ -60,9 +57,9 @@ cf6_revised_plot_b <- function(data) {
       yend = minus_log10_q + sign(lead_y - minus_log10_q) * .11), linewidth = .22) +
     ggplot2::geom_text(data = place, ggplot2::aes(x, y, label = text, hjust = hjust, colour = larger_diet_effect),
       lineheight = .8, size = cf6_revised_label_pt, size.unit = "pt", family = cf6_revised_font) +
-    # The counts of the two sexes, each after its drawn symbol, and the axis title with the same symbols.
-    count("female", "\u2640", -1.2 * xlim, 0) + count("male", "\u2642", xlim * .97, 1) +
-    ggplot2::annotation_custom(msp_sex_text("Diet effect\n\u2642 \u2212 \u2640 (log2 WD/SD)", grid::unit(.5, "npc"),
+    # The sex in which the diet effect is more positive, under each end of the axis. The counts are in the legend.
+    msp_x_end_symbols("female", "male", below = 20) +
+    ggplot2::annotation_custom(msp_sex_text("Diet effect difference\n(log2 WD/SD)", grid::unit(.5, "npc"),
       grid::unit(-24.2, "bigpts"), cf6_revised_label_pt, lineheight = .872)) +
     ggrepel::geom_text_repel(data = labels, ggplot2::aes(label = plot_label, colour = larger_diet_effect),
       size = cf6_revised_label_pt / ggplot2::.pt, family = cf6_revised_font, seed = 1606, point.size = .53,
@@ -71,16 +68,43 @@ cf6_revised_plot_b <- function(data) {
     ggplot2::scale_colour_manual(values = colours, guide = "none") +
     ggplot2::scale_x_continuous(breaks = scales::breaks_width(3), labels = cf6_revised_minus()) +
     ggplot2::coord_cartesian(xlim = c(-1.24 * xlim, xlim), ylim = c(-.04 * ylim, ylim), expand = FALSE, clip = "off") +
-    # The axis titles are plain. "Lipid significance" is -log10 of the BH-adjusted q of the diet x sex interaction, not
-    # an abundance or an effect size: the breaks are -log10 values and the dashed line is -log10(0.05), as the legend says.
-    ggplot2::labs(x = "\u00a0<br>\u00a0",  # two empty lines: the title is drawn above, with its symbols
-      y = "Lipid significance") +  # plain text: plotmath subscripts split apart in Illustrator
+    # q is the BH-adjusted q of the diet x sex interaction; the dashed line is -log10(0.05).
+    ggplot2::labs(x = "\u00a0<br>\u00a0",  # two empty lines: the title is drawn above
+      y = "Lipid significance (\u2212log10 q)") +  # plain text: plotmath subscripts split apart in Illustrator
     # The right margin holds the rightmost x tick label, which overhangs the axis end by about 2.5 pt.
     cf6_revised_theme() + ggplot2::theme(axis.title.x = ggtext::element_markdown(lineheight = 1.05),
       plot.margin = ggplot2::margin(1, 1.5, 1, 1, "mm"))
 }
 
-# Figure 6G. One column per tracked gene, its PP-versus-PC t in females (top) and in males (bottom), standard diet
+# Figure 6D, the gene counterpart of 6E in its format. ggrepel places the six names, each towards its own side.
+cf6_revised_plot_genes <- function(data) {
+  colours <- c(other = "#C8C8C8", female = GONADAL_COLORS[["Ovaries"]], male = GONADAL_COLORS[["Testes"]])
+  data <- data[order(match(data$larger_diet_effect, names(colours))), ]
+  labels <- data[data$labelled, ]; labels <- labels[order(match(labels$larger_diet_effect, c("female", "male")), labels$q), ]
+  xlim <- max(abs(data$diet_sex_male_minus_female_log2)) * 1.08
+  ylim <- max(-log10(cf6_revised_q), data$minus_log10_q) * 1.32
+  ggplot2::ggplot(data, ggplot2::aes(diet_sex_male_minus_female_log2, minus_log10_q)) +
+    ggplot2::geom_vline(xintercept = 0, colour = "grey77", linewidth = .2) +
+    ggplot2::geom_hline(yintercept = -log10(cf6_revised_q), linetype = "dashed", colour = "black", linewidth = .2) +
+    ggplot2::geom_point(ggplot2::aes(colour = larger_diet_effect), shape = 16, size = .8) +
+    msp_x_end_symbols("female", "male", below = 20) +
+    ggplot2::annotation_custom(msp_sex_text("Diet effect difference\n(log2 WD/SD)", grid::unit(.5, "npc"),
+      grid::unit(-24.2, "bigpts"), cf6_revised_label_pt, lineheight = .872)) +
+    ggrepel::geom_text_repel(data = labels, ggplot2::aes(label = gene, colour = larger_diet_effect),
+      size = cf6_revised_label_pt / ggplot2::.pt, family = cf6_revised_font, fontface = "italic", seed = 1606, point.size = .53,
+      point.padding = grid::unit(.35, "mm"), box.padding = grid::unit(.6, "mm"), segment.size = .22, min.segment.length = 0,
+      max.overlaps = Inf, nudge_x = ifelse(labels$larger_diet_effect == "male", xlim * .55, -xlim * .55), nudge_y = .6,
+      max.iter = 8000, max.time = Inf) +
+    ggplot2::scale_colour_manual(values = colours, guide = "none") +
+    ggplot2::scale_x_continuous(breaks = scales::breaks_width(2), labels = cf6_revised_minus()) +
+    ggplot2::coord_cartesian(xlim = c(-xlim, xlim), ylim = c(-.04 * ylim, ylim), expand = FALSE, clip = "off") +
+    ggplot2::labs(x = "\u00a0<br>\u00a0",  # two empty lines: the title is drawn above
+      y = "Gene significance (\u2212log10 q)") +
+    cf6_revised_theme() + ggplot2::theme(axis.title.x = ggtext::element_markdown(lineheight = 1.05),
+      plot.margin = ggplot2::margin(1, 1.5, 1, 1, "mm"))
+}
+
+# Figure S20C. One column per tracked gene, its PP-versus-PC t in females (top) and in males (bottom), standard diet
 # filled and Western diet open. All 35 genes of the 40 selections are named and drawn at full strength; the ones with a
 # direct diet x sex x zone interaction at q <= 0.05 have their name in bold and carry a black star in the gap between
 # the two panels. What the symbols and the bold type mean is in the legend.
@@ -109,11 +133,11 @@ cf6_revised_plot_c <- function(data) {
   points <- rbind(data.frame(lines, y = lines$WD, fill = "white"), data.frame(lines, y = lines$SD, fill = lines$colour))
   lines <- lines[order(lines$labelled), ]
   limits <- c(-23, 23)
-  stopifnot("A zonation t of Figure 6G is outside its axis" = max(abs(points$y)) < 22.5)
+  stopifnot("A zonation t of Figure S20C is outside its axis" = max(abs(points$y)) < 22.5)
   middle <- tapply(genes$column, factor(genes$context, cf6_revised_contexts), mean)
   # SYMBOLS, 28 December 2026 (James: "throughout all figures in the paper... use the male and
   # female symbols instead of writing Male and Female"). These column heads read "Female PC" ...
-  # "Male PP" until then, while the row labels below and 6J's own column heads already carried the
+  # "Male PP" until then, while the row labels below and S20F's own column heads already carried the
   # glyphs, so one figure printed both. The glyph is narrower than the word, so nothing widens.
   classes <- data.frame(column = as.numeric(middle), label = c("\u2640 PC", "\u2640 PP", "\u2642 PC", "\u2642 PP"),
     colour = unname(cf6_revised_colours[cf6_revised_contexts]), sex = factor("Female", sexes))
@@ -125,7 +149,7 @@ cf6_revised_plot_c <- function(data) {
   # its place in the gap whatever height the two panels end up with. An asterisk's ink sits at the top of its line
   # box, so vjust = 1 drops the ink just clear of the panel and leaves the baseline below it unused.
   stars <- data.frame(column = genes$column[genes$labelled], sex = factor("Female", sexes))
-  stopifnot("Figure 6G marks a number of genes other than the ten with a direct interaction" = nrow(stars) == 10L)
+  stopifnot("Figure S20C marks a number of genes other than the ten with a direct interaction" = nrow(stars) == 10L)
   # The row each gene is MEASURED in, named in the top left corner of that row. The columns are headed by the sex and
   # zone a gene was SELECTED in ("\u2640 PC" ... "\u2642 PP"), so without this the two readings of sex collide. The base
   # sex red and blue of 6E, not one of the four class shades. The corner is empty in both rows, because the leftmost
@@ -166,7 +190,7 @@ cf6_revised_plot_c <- function(data) {
       panel.spacing.y = grid::unit(2.2, "mm"), plot.margin = ggplot2::margin(4.5, 1, 1, 1, "mm"))
 }
 
-# A two-block reference view of the class estimates, saved as Heatmap6J_two_blocks.pdf; no figure uses it. Figure 6L is
+# A two-block reference view of the class estimates, saved as Heatmap6J_two_blocks.pdf; no figure uses it. old Figure 6L is
 # gls_panel_classes() in scripts/reports/cf453_gene_lipid_stability.R. The grey ramp is capped at 25 percentage points
 # here and at 15 in the published panel.
 cf6_revised_reference_6j <- function(data) {

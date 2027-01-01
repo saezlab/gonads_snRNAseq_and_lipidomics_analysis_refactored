@@ -20,6 +20,7 @@ PANELS = ROOT / "results/figure_panels"
 LAYOUT = PANELS / "main_figure_layout.csv"
 ASSEMBLED = PANELS / "full_main_figures"
 ARTBOARD = (612.0, 792.0)
+PAGE_HEIGHTS = {"6": 661.0}  # Figure 6 has three rows and ends before the artboard does
 TOLERANCE = 0.02
 BOX = re.compile(rb"/MediaBox\s*\[\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s*\]")
 
@@ -78,7 +79,7 @@ class MainFigureLayoutTest(unittest.TestCase):
                 self.assertGreaterEqual(left, -TOLERANCE)
                 self.assertGreaterEqual(top, -TOLERANCE)
                 self.assertLessEqual(left + float(row["width_pt"]), ARTBOARD[0] + TOLERANCE)
-                self.assertLessEqual(top + float(row["height_pt"]), ARTBOARD[1] + TOLERANCE)
+                self.assertLessEqual(top + float(row["height_pt"]), PAGE_HEIGHTS.get(row["figure"], ARTBOARD[1]) + TOLERANCE)
 
     def test_files_are_the_checksummed_panels_and_connector_pages(self):
         digests = {}
@@ -111,7 +112,7 @@ class AssembledMainFigureTest(unittest.TestCase):
             path = ASSEMBLED / f"Figure{figure}.pdf"
             with self.subTest(figure):
                 self.assertTrue(path.is_file())
-                self.assertEqual(media_box(path), ARTBOARD)
+                self.assertEqual(media_box(path), (ARTBOARD[0], PAGE_HEIGHTS.get(figure, ARTBOARD[1])))
 
     def test_assembly_record_agrees_with_the_layout(self):
         with (ASSEMBLED / "assembly.csv").open(encoding="utf-8", newline="") as stream:

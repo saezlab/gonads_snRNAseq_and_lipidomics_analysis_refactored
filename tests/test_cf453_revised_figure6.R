@@ -19,6 +19,22 @@ bad <- lipid_tests
 bad$q[which(bad$contrast == "sex_diet")[1L]] <- .001
 expect_error(cf6_revised_lipids(bad), "complete Workflow 15 lipid interaction BH family")
 
+# Figure 6D: the gene interaction, 148 of 18,680 genes, one BH family over the three primary contrasts.
+gene_tests <- read_csv(paths[["genes"]]); gene_definitions <- read_csv(paths[["gene-definitions"]])
+g <- cf6_revised_gene_interactions(gene_tests, gene_definitions)
+stopifnot(nrow(g) == 18680L, sum(g$larger_diet_effect == "female") == 58L, sum(g$larger_diet_effect == "male") == 90L,
+  setequal(g$gene[g$labelled], c("Gpc1", "Lrtm1", "Sytl5", "AI463229", "Cpne2", "Nhsl1")),
+  all((g$diet_sex_male_minus_female_log2 > 0)[g$larger_diet_effect == "male"]), nrow(gene_tests) == 3L * nrow(g))
+# 6D and 6E: the axes stand where figure_6_helpers.R puts them, whatever the width of the tick labels.
+for (plot in list(cf6_revised_plot_genes(g), cf6_revised_plot_b(b))) {
+  grDevices::cairo_pdf(file <- tempfile(fileext = ".pdf"), width = 126 / 72, height = 136 / 72)
+  table <- ggplot2::ggplotGrob(figure6_fit_axes(plot, 26, 5)); at <- table$layout[grepl("^panel", table$layout$name), ]
+  left <- sum(grid::convertWidth(table$widths[seq_len(at$l - 1L)], "bigpts", TRUE))
+  foot <- sum(grid::convertHeight(table$heights[seq(at$b + 1L, length(table$heights))], "bigpts", TRUE))
+  grDevices::dev.off(); unlink(file)
+  stopifnot(abs(left - 26) < .01, abs(foot - 31) < .01)
+}
+
 anchors <- read_csv(paths[["anchors"]])
 c <- cf6_revised_anchors(anchors)
 programmes <- unique(c[c("context", "gene")])

@@ -82,7 +82,7 @@ FONTS = {}  # filled by register_fonts(): the panel letter face and the placehol
 SPLITS = {}
 # Figures whose rows stand INK_GAP apart from ink to ink, as in the main figures, where a panel's own margins do
 # not count and the letters do. In every other figure ROW_GAP separates the panel pages, which is close enough.
-INK_SPACED = {"S2", "S3", "S9", "S12", "S13", "S15", "S17", "S18"}
+INK_SPACED = {"S2", "S3", "S9", "S12", "S13", "S15", "S17", "S18", "S20"}
 INK_GAP = 19.5
 # Figures whose panels all go in at one scale below 100%, so that a page with a further row stays one page of the manuscript.
 # S17 took the bottom row of Figure 5 on 31 December 2026 (James: all panels smaller together, no new figure).

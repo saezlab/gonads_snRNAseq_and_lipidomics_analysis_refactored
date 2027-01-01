@@ -1,10 +1,10 @@
 #!/usr/bin/env Rscript
-# Every eligible Figure 6G anchor selection, and whether it is retained on the opposite diet.
+# Every eligible Figure S20C anchor selection, and whether it is retained on the opposite diet.
 #
-# Figure 6G draws 40 selections: the five strongest eligible genes per diet, sex and zone.
+# Figure S20C draws 40 selections: the five strongest eligible genes per diet, sex and zone.
 # scripts/reports/cf453_anchor_persistence.R scores those 40. This script lifts the limit of
 # five and scores every selection that passes the same eligibility gates, which is where the
-# "299 of 357 (84%)" of the Figure 6G text comes from.
+# "299 of 357 (84%)" of the Figure S20C text comes from.
 #
 # Eligibility is not redefined here: cfdr_anchors() in scripts/core/cf453_diet_rewiring.R is
 # the one definition, and its $eligibility table is taken unchanged. "Retained" follows
@@ -70,13 +70,13 @@ ae_run <- function(args = commandArgs(TRUE)) {
   cat(sprintf("%d eligible selections, %d genes, %d retained (%.0f%%); %d selected on SD, %d on WD\n",
     nrow(all), genes, sum(all$retained), 100 * mean(all$retained),
     sum(all$anchor_diet == "SD"), sum(all$anchor_diet == "WD")))
-  # The counts the Figure 6G text reports. A change in the pseudobulks fails here rather than
+  # The counts the Figure S20C text reports. A change in the pseudobulks fails here rather than
   # silently rewriting a number the manuscript quotes.
-  stopifnot("Figure 6G text: 357 eligible selections" = nrow(all) == 357L,
-            "Figure 6G text: 312 genes" = genes == 312L,
-            "Figure 6G text: 299 retained" = sum(all$retained) == 299L,
-            "Figure 6G text: 178 selected on SD" = sum(all$anchor_diet == "SD") == 178L,
-            "Figure 6G text: 179 selected on WD" = sum(all$anchor_diet == "WD") == 179L)
+  stopifnot("Figure S20C text: 357 eligible selections" = nrow(all) == 357L,
+            "Figure S20C text: 312 genes" = genes == 312L,
+            "Figure S20C text: 299 retained" = sum(all$retained) == 299L,
+            "Figure S20C text: 178 selected on SD" = sum(all$anchor_diet == "SD") == 178L,
+            "Figure S20C text: 179 selected on WD" = sum(all$anchor_diet == "WD") == 179L)
   if (validate) return(invisible(all))
 
   output <- analysis_assert_not_approved_output(output)

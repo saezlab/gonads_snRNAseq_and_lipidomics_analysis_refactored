@@ -70,13 +70,13 @@ ezs_analysis <- function(paths) {
   list(enzyme_zone_by_sex_contrasts = saved, enzyme_zone_by_sex_expression = expression)
 }
 
-# The box format of Figure 6I: a block of two columns for each gonadal sex, one point per mouse, the zone under
+# The box format of Figure S20E: a block of two columns for each gonadal sex, one point per mouse, the zone under
 # each column and the sex under each block in its own colour, and an x axis that breaks between the blocks. Each
 # box keeps its own sex-and-zone colour, the four colours Figure S17F draws, so the row speaks one language: red is
 # female and blue is male, dark is pericentral and light is periportal. The fills make this panel the row's key,
 # which is why S17F and S17H write none.
 # The value over each bracket is the BH-adjusted p of the saved sex contrast inside one zone, so it is labelled
-# FDR where Figure 6I prints a p. Those comparisons run across the blocks (PC with PC, PP with PP), so the
+# FDR where Figure S20E prints a p. Those comparisons run across the blocks (PC with PC, PP with PP), so the
 # brackets cross the break and are drawn at two heights. That is why the blocks are laid out on one pair of axes
 # and not as facets, which a bracket cannot cross.
 EZS_SOURCE_6G <- "scripts/reports/enzyme_panel_zonation.R"
@@ -96,7 +96,7 @@ EZS_COLUMNS <- data.frame(
   key = c("F PC", "F PP", "M PC", "M PP"), sex = c("female", "female", "male", "male"),
   zone = c("pericentral", "periportal", "pericentral", "periportal"),
   class = c("OPC", "OPP", "TPC", "TPP"),
-  # Column centres one unit apart and .6 from the ends of their block, as in a facet of Figure 6I; the blocks are
+  # Column centres one unit apart and .6 from the ends of their block, as in a facet of Figure S20E; the blocks are
   # .2 apart, which at this page width is the 1.5 mm between the facets there.
   x = c(1, 2, 3.4, 4.4), stringsAsFactors = FALSE)
 EZS_BLOCKS <- data.frame(sex = c("female", "male"), from = c(.4, 2.8), to = c(2.6, 5))

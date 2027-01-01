@@ -23,11 +23,11 @@ sdp_droplets_per_point <- 16
 SDP_PAGE <- c(width = 82, height = 124)
 # left: centre of the SD column. The two columns stand 5.5 pt apart, half the 11 pt they were drawn at first; the
 # Western column is the one that moves, so the panel keeps its left edge and Figure 6 keeps the single left edge
-# that 6A, 6F, 6H and 6L share. The width that frees stays as margin on the right: 6A shares its row with 7B-7E
+# that 6A, S20B, S20D and old 6L share. The width that frees stays as margin on the right: 6A shares its row with 6B-6E
 # and the page stays 82 pt wide.
 SDP_GRID <- c(left = 24.2, pitch = 34.5, box = 29, high = 24.6, gap = 1.8, top = 105.6)
 # The column headers, one over each column of the grid: the diet name in bold over two lines, centred on its own
-# column. The filled and open circles that stood before them are gone - the key under Figure 6F carries that.
+# column. The filled and open circles that stood before them are gone - the key under Figure S20B carries that.
 SDP_HEAD <- c(size = 7, base = 4.4, lead = 7.9)
 
 sdp_inside <- function(x, y, shape) {

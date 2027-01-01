@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cut the twelve tiles of Figures 6D and S18C (Live, H&E, Sirius Red per group) from the tracked CF453 histology panel.
+"""Cut the twelve tiles of Figures 6C and S18C (Live, H&E, Sirius Red per group) from the tracked CF453 histology panel.
 
 The panel (data/cohorts/cf453/histology/cf453_histology_panel.png, 600 dpi) is a 3 x 4 grid: rows Live,
 H&E and Sirius Red; columns F-SD, F-WD, M-SD and M-WD. The tiles are found as the non-white runs of the
@@ -56,7 +56,7 @@ def main():
     args.output.mkdir(parents=True)
     records = []
     for row, group, left, top, right, bottom in boxes:
-        name = f"Figure6D_{ROW_NAMES[row]}_{group}.png"
+        name = f"Figure6C_{ROW_NAMES[row]}_{group}.png"
         image.crop((left, top, right, bottom)).save(args.output / name, dpi=(600, 600))
         digest = hashlib.sha256((args.output / name).read_bytes()).hexdigest()
         records.append(dict(file=name, row=row, group=group, left=left, top=top, right=right, bottom=bottom,

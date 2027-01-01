@@ -1,4 +1,5 @@
-# CF453 per-animal QC (Figure S18A) and the phenotype plots: body weight (6B), pathology score (6C) and liver weight (S18B).
+# CF453 per-animal QC (Figure S18A) and the phenotype plots: body weight (S20A), pathology score (6B) and liver weight (S18B).
+source("scripts/reports/figure_6_helpers.R")
 cf453_quality_data <- function(cells, hepatocytes, phenotype, lipids) {
   msp_require(cells, c("sample", "cell_type", "sex", "diet"))
   msp_require(hepatocytes, c("sample_name", "cf453_id", "nCount_RNA", "nFeature_RNA", "zonation_type_score"))
@@ -42,7 +43,7 @@ cf453_quality_data <- function(cells, hepatocytes, phenotype, lipids) {
 }
 
 cf453_quality_panel <- function(per_mouse) {
-  # Body weight and liver weight are Figures 6B and S18B.
+  # Body weight and liver weight are Figures S20A and S18B.
   labels <- c(liver_body_pct = "Liver / body weight\n(%)",
     n_nuclei = "Nuclei\nper animal", pct_hep = "Hepatocytes\n(% of nuclei)", med_umi = "Median hepatocyte\nUMIs",
     med_genes = "Median hepatocyte\ngenes", n_pc = "Pericentral\nhepatocytes", n_pp = "Periportal\nhepatocytes",
@@ -73,7 +74,7 @@ cf453_quality_panel <- function(per_mouse) {
   msp_panel(plot, list(points = points, per_mouse = per_mouse), 160, 68)
 }
 
-# Figures 6B, 6C and S18B: body weight, composite pathology score and liver weight per mouse. The
+# Figures S20A, 6B and S18B: body weight, composite pathology score and liver weight per mouse. The
 # statistics are the diet x sex interaction of a linear model and two-sided Wilcoxon WD-versus-SD tests
 # within each sex.
 cf453_phenotype_stats <- function(per_mouse, metrics) {
@@ -108,10 +109,10 @@ cf453_p_text <- function(p) {
 # One phenotype per panel in the upright box format of Figure 5E: Female and Male facets, SD versus WD boxes filled with the sex
 # colour, black points (filled on SD, open on WD) and the within-sex Wilcoxon WD-versus-SD p. The diet x sex interaction p
 # of lm(y ~ diet * sex) is in the *_stats.csv source table of each panel, as p_diet_sex_interaction. page is in points.
-# 6B and 6C, two of the five panels of a row. 102 rather than 107 pt wide: 6A and 6D are drawn in absolute page
-# points and cannot give width back, so the 13.4 pt that lifts the ink gaps of row 1 from 21.65 to 25 pt comes
-# from 6B, 6C (5 pt each) and 6E (4 pt). The page is narrower, nothing is scaled, and the type keeps its size.
-CF453_PHENOTYPE_PAGE <- c(width = 102, height = 124)
+# The body weight (S20A) keeps the page it had in the top row of Figure 6. The pathology score (6B) is as high as the two
+# volcano plots of its row and narrower: at 84 pt its two p values and its diet names touched.
+CF453_PHENOTYPE_PAGE <- c(width = 102, height = 124)       # S20A
+CF453_PATHOLOGY_PAGE <- c(width = 96, height = FIGURE6_ROW1[["height"]])   # 6B
 CF453_LIVER_WEIGHT_PAGE <- c(width = 124, height = 124)    # S18B
 cf453_phenotype_panel <- function(per_mouse, metric, page = CF453_PHENOTYPE_PAGE, sex_symbols = TRUE) {
   stats <- cf453_phenotype_stats(per_mouse, cf453_phenotype_metrics)
@@ -153,11 +154,14 @@ cf453_cohort_panels <- function(input, panels, overrides = character()) {
     cf453_read_phenotype(path[["phenotype"]]),
     cohort_csv(model))
   rendered <- list(S18A = function() cf453_quality_panel(per_mouse),
-    `6B` = function() cf453_phenotype_panel(per_mouse, "body_weight"),
-    `6C` = function() cf453_phenotype_panel(per_mouse, "pathology_score"),
+    `S20A` = function() cf453_phenotype_panel(per_mouse, "body_weight"),
+    `6B` = function() {
+      panel <- cf453_phenotype_panel(per_mouse, "pathology_score", CF453_PATHOLOGY_PAGE)
+      panel$plot <- figure6_fit_axes(panel$plot, 25, 6); panel
+    },
     S18B = function() cf453_phenotype_panel(per_mouse, "liver_weight", CF453_LIVER_WEIGHT_PAGE))
   list(panels = lapply(rendered[panels], function(render) render()), tables = list(), provenance = provenance,
     title = "CF453 per-animal quality control", section = "06_western_diet_and_gene_lipid_circuitry",
     description = c("S18A pairs nucleus QC and recorded phenotypes with the frozen Workflow 14 lipid intake metrics.",
-      "6B, 6C and S18B plot body weight, the composite pathology score and liver weight per mouse; the diet x sex interaction p is in their stats tables."))
+      "S20A, 6B and S18B plot body weight, the composite pathology score and liver weight per mouse; the diet x sex interaction p is in their stats tables."))
 }

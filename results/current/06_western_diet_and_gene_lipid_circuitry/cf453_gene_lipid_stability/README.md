@@ -1,7 +1,7 @@
-# Gene-lipid associations on each diet (Figures 6L, 6M, S19F and S19G)
+# Gene-lipid associations on each diet (Figures old 6L, old 6M, S19F and S19G)
 
 Written by `scripts/reports/cf453_gene_lipid_stability.R`. Method, results and limits:
-[workflow 16 plan](../../../../docs/workflow_plans/16_cf453_diet_rewiring_figure6.md#figures-6l-6m-s19f-and-s19g-16-december-2026).
+[workflow 16 plan](../../../../docs/workflow_plans/16_cf453_diet_rewiring_figure6.md#figures-old-6l-old-6m-s19f-and-s19g-16-december-2026).
 
 | File | Content |
 | --- | --- |
@@ -10,5 +10,5 @@ Written by `scripts/reports/cf453_gene_lipid_stability.R`. Method, results and l
 | `tables/change_between_diets.csv` | Test of an overall change between diets in each sex and zone |
 | `tables/stable_link_counts.csv` | Links strong on both diets in the same direction, and the number expected by chance |
 | `tables/stable_links.csv`, `tables/link_totals.csv` | All stable links, and their number beside the diet-sensitive links of Workflow 16 |
-| `tables/network_links.csv` | Links drawn in Figure 6M, at most five per network |
+| `tables/network_links.csv` | Links drawn in old Figure 6M, at most five per network |
 | `tables/agreement_with_fcg.csv` | Figure S19G: agreement with the FCG cohort |

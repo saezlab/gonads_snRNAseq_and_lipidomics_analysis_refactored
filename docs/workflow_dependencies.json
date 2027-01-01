@@ -2585,7 +2585,7 @@
      "mode": "full or saved --plot-only"
     },
     {
-     "name": "Figures 6F, 6H to 6K, S19D and S19E with their tables",
+     "name": "Figures S20B, S20D to S20G, S19D and S19E with their tables",
      "paths": [
       "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/"
      ],
@@ -2709,7 +2709,7 @@
      "mode": "full or --plot-only"
     },
     {
-     "name": "Figures 6L, 6M, S19F and S19G with their tables",
+     "name": "Old Figures 6L, old 6M, S19F and S19G with their tables",
      "paths": [
       "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_stability/"
      ],
@@ -3514,7 +3514,7 @@
      "mode": "gdx"
     },
     {
-     "name": "CF453 S18A animal-level QC and the Figure 6B, 6C and S18B phenotype plots (body weight, pathology score, liver weight)",
+     "name": "CF453 S18A animal-level QC and the Figure S20A, 6B and S18B phenotype plots (body weight, pathology score, liver weight)",
      "paths": [
       "<cohort-output>/06_western_diet_and_gene_lipid_circuitry/"
      ],
@@ -4888,7 +4888,7 @@
      "registry_keys": [],
      "producer": "6BE_revised",
      "mode": "all",
-     "role": "Figure 6G retained selections.",
+     "role": "Figure S20C retained selections.",
      "availability_note": "Public tracked/nonignored files with the required software environment."
     },
     {
@@ -4910,7 +4910,7 @@
      "registry_keys": [],
      "producer": "16",
      "mode": "all",
-     "role": "Figure 6L class bootstrap intervals.",
+     "role": "Old Figure 6L class bootstrap intervals.",
      "availability_note": "Public tracked/nonignored files with the required software environment."
     },
     {
@@ -5503,7 +5503,7 @@
   },
   {
    "id": "6A_layouts",
-   "name": "Figure 6G saved-anchor visual alternatives",
+   "name": "Figure S20C saved-anchor visual alternatives",
    "entrypoints": [
     "scripts/reports/cf453_figure6a_layouts.R"
    ],
@@ -5573,7 +5573,7 @@
   },
   {
    "id": "6BE_manuscript",
-   "name": "Trajectory view of the Figure 6M diet-sensitive links and the November Figure 6E A4 layout",
+   "name": "Trajectory view of the old Figure 6M diet-sensitive links and the November Figure 6E A4 layout",
    "entrypoints": [
     "scripts/reports/cf453_manuscript_panels.R"
    ],
@@ -5633,12 +5633,12 @@
   },
   {
    "id": "6BE_revised",
-   "name": "Revised manuscript Figure 6E and 6G, with reference views of 6J and 6K",
+   "name": "Revised manuscript Figures 6D, 6E and S20C, with reference views of 6J and 6K",
    "entrypoints": [
     "scripts/reports/cf453_revised_figure6.R"
    ],
    "plan": "docs/workflow_plans/16_cf453_diet_rewiring_figure6.md",
-   "purpose": "Render the December whole-liver lipid interaction, anchor trajectories and class heatmap panels from saved tables, plus a network view of the Figure 6M pairs for reference.",
+   "purpose": "Render the gene and the whole-liver lipid interaction, anchor trajectories and class heatmap panels from saved tables, plus a network view of the old Figure 6M pairs for reference.",
    "status": "Plot-only entry for the revised Results section on chronic Western diet",
    "inputs": [
     {
@@ -5650,6 +5650,17 @@
      "mode": "plot-only",
      "role": "5F effect, BH family and eligible lipid IDs",
      "availability_note": "Shipped by default. Pass --lipids for a different saved Workflow 15 run."
+    },
+    {
+     "name": "Gene diet x sex interaction and contrast definitions",
+     "paths": [
+      "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_cf453_diet_gene_interactions.csv",
+      "results/current/06_western_diet_and_gene_lipid_circuitry/supplementary_tables/TableS33_contrast_definitions.csv"
+     ],
+     "producer": "15",
+     "mode": "plot-only",
+     "role": "6D effect, BH family of 56,040 tests and the recorded number of genes at q <= 0.05",
+     "availability_note": "Shipped by default. Pass --genes and --gene-definitions for other saved tables."
     },
     {
      "name": "Anchor trajectories, class shifts and selected network pairs",
@@ -5686,7 +5697,7 @@
    ],
    "outputs": [
     {
-     "name": "Two PDF panels and the 6J and 6K reference views, with source tables, placement manifest, input hashes and counts",
+     "name": "Three PDF panels and the 6J and 6K reference views, with source tables, placement manifest, input hashes and counts",
      "paths": [
       "<figure6-output>/"
      ],
@@ -5703,7 +5714,7 @@
     }
    ],
    "notes": [
-    "Draws Figures 6E and 6G. Figures 6A and 6D have their own scripts.",
+    "Draws Figures 6D, 6E and S20C. The axes of 6B, 6D and 6E share one height and one foot (figure_6_helpers.R).",
     "The class heatmap order is the sole FCG presentation dependency. All plotted estimates are from the standalone diet cohort.",
     "The two within-diet correlations per edge contribute to the pooled BH family. Their change and the illustrative edge classes remain exploratory."
    ],
@@ -5712,7 +5723,104 @@
     "scripts/core/cf453_revised_figure6.R",
     "scripts/core/cf453_revised_figure6_plots.R",
     "scripts/reports/manuscript_panel_io.R",
+    "scripts/reports/figure_6_helpers.R",
     "tests/test_cf453_revised_figure6.R"
+   ]
+  },
+  {
+   "id": "cf453_gene_lipid_by_diet",
+   "name": "Gene-lipid associations on each diet from genes selected in the diet cohort (Figures 6F to 6I)",
+   "entrypoints": [
+    "scripts/reports/cf453_gene_lipid_by_diet.R",
+    "scripts/reports/cf453_gene_lipid_by_diet_panels.R"
+   ],
+   "plan": "docs/workflow_plans/16_cf453_diet_rewiring_figure6.md",
+   "purpose": "Select the genes zonated in one sex only on all 28 mice, count the lipids of each class associated with them on each diet, and draw one network per diet.",
+   "status": "current Figure 6 presentation",
+   "inputs": [
+    {
+     "name": "CF453 whole-hepatocyte and zone pseudobulk and the FCG zonation transport",
+     "paths": [
+      "data/RNA/pseudobulk_csv/wdsd_hepatocytes/manifest.json",
+      "data/RNA/pseudobulk_csv/wdsd_hepatocytes/*.csv",
+      "data/RNA/pseudobulk_csv/current_fcg_zonation/manifest.json",
+      "data/RNA/pseudobulk_csv/current_fcg_zonation/*.csv"
+     ],
+     "producer": "curated",
+     "mode": "compute",
+     "role": "required",
+     "availability_note": "Shipped. The FCG profiles check that the same code returns the 173 genes of Figure 5A."
+    },
+    {
+     "name": "CF453 lipid contrasts",
+     "paths": [
+      "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv"
+     ],
+     "producer": "15",
+     "mode": "compute",
+     "role": "lipid names and classes",
+     "availability_note": "Shipped by default."
+    },
+    {
+     "name": "CF453 gene-lipid edges",
+     "paths": [
+      "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/cf453_rewiring_edges.csv"
+     ],
+     "producer": "16",
+     "mode": "compute",
+     "role": "check of the correlations",
+     "availability_note": "Shipped by default."
+    },
+    {
+     "name": "Figure 1 lipid-class order",
+     "paths": [
+      "results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv"
+     ],
+     "producer": "03",
+     "mode": "compute",
+     "role": "class names",
+     "availability_note": "Shipped by default."
+    }
+   ],
+   "outputs": [
+    {
+     "name": "Selection, association, network and Fisher z tables with input hashes",
+     "paths": [
+      "results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_by_diet/"
+     ],
+     "mode": "cf453_gene_lipid_by_diet.R"
+    },
+    {
+     "name": "Figures 6F to 6I",
+     "paths": [
+      "<output>/"
+     ],
+     "mode": "cf453_gene_lipid_by_diet_panels.R"
+    }
+   ],
+   "calls": [],
+   "validation": "--validate-only makes the selection alone. The full run stops unless the rule returns the 173 FCG genes of Figure 5A and 111 genes in CF453; the panel script re-derives the selection and checks every count it prints.",
+   "overwrite": "The tables need a fresh --output. The panel script writes the four PDFs to the --output it is given.",
+   "commands": [
+    {
+     "command": "Rscript scripts/reports/cf453_gene_lipid_by_diet.R --output=results/runs/cf453_gene_lipid_by_diet --cores=32",
+     "effect": "All tables; through the cluster queue (32 cores, 60 GB)"
+    },
+    {
+     "command": "Rscript scripts/reports/cf453_gene_lipid_by_diet_panels.R --output=results/runs/figure6_lower_rows",
+     "effect": "Draw 6F to 6I from the committed tables; add --tables for another run"
+    }
+   ],
+   "notes": [
+    "Two cut-offs: |r| >= 0.94 within one diet for the classes, which has the p of |r| = 0.65 at n = 21 (Figure 5C), and p <= 0.05 on each diet with one sign for the networks.",
+    "No class and no drawn link differs significantly between the diets. All results are exploratory, n = 7 mice per sex and diet."
+   ],
+   "evidence": [
+    "scripts/reports/cf453_gene_lipid_by_diet.R",
+    "scripts/reports/cf453_gene_lipid_by_diet_panels.R",
+    "scripts/reports/cf453_gene_lipid_stability.R",
+    "scripts/reports/manuscript_panel_io.R",
+    "tests/test_cf453_gene_lipid_by_diet.R"
    ]
   },
   {
@@ -6408,7 +6516,7 @@
     }
    ],
    "notes": [
-    "The lobule slice is msp_lobule_wedge(), the cartoon Figures 4A, 5A, 5D and 6G carry, laid on its side.",
+    "The lobule slice is msp_lobule_wedge(), the cartoon Figures 4A, 5A, 5D and S20C carry, laid on its side.",
     "The page is drawn at the size it occupies on the artboard and is placed at 100%."
    ],
    "evidence": [
@@ -9474,7 +9582,7 @@
     }
    ],
    "notes": [
-    "Reported in the reviewer letter only, as a volunteered negative in the Reviewer 1 point 9 response. No manuscript text rests on it. Figure 6L is association-enrichment, not abundance; the lipid-class comparison is read accordingly."
+    "Reported in the reviewer letter only, as a volunteered negative in the Reviewer 1 point 9 response. No manuscript text rests on it. Old Figure 6L is association-enrichment, not abundance; the lipid-class comparison is read accordingly."
    ],
    "evidence": [
     "results/revision_controls/task14_human_fig6/SECTION.md",
@@ -9787,7 +9895,7 @@
      ],
      "producer": "03",
      "mode": "all",
-     "role": "Defines the FCG male- and female-biased lipid sets behind the per-mouse gap, the quantity Figure 6F plots.",
+     "role": "Defines the FCG male- and female-biased lipid sets behind the per-mouse gap, the quantity Figure S20B plots.",
      "availability_note": "Tracked."
     }
    ],

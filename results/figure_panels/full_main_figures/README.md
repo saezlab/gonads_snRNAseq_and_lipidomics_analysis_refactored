@@ -1,6 +1,6 @@
 # Full main figures
 
-Each PDF is one page the size of the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, 612 x 792 pt,
+Each PDF is one page the size of the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, 612 x 792 pt (Figure 6: 612 x 661 pt),
 carrying the connector page of Figures 1, 3 and 4, the current checksummed panels from the folder above,
 and the artwork's own panel letters. Every position, scale and letter comes from
 [main_figure_layout.csv](../main_figure_layout.csv), measured from those six files on 25 December 2026.
@@ -21,7 +21,7 @@ python3 scripts/reports/assemble_main_figures.py
 | [Figure 3](Figure3.pdf) | ABCDEFGHIJK | yes | 612 × 792 |
 | [Figure 4](Figure4.pdf) | ABCDEFGHIJK | yes | 612 × 792 |
 | [Figure 5](Figure5.pdf) | ACBDEF | — | 612 × 792 |
-| [Figure 6](Figure6.pdf) | ABCDEFGHIJKLM | — | 612 × 792 |
+| [Figure 6](Figure6.pdf) | ABCDEFGHI | — | 612 × 661 |
 
 ## Panels the artwork does not link yet
 

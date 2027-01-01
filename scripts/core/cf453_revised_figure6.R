@@ -46,7 +46,7 @@ cf6_revised_anchors <- function(data) {
       !all(data$y_start == ifelse(sd, data$y_SD, data$y_WD)) ||
       !all(data$x_end == ifelse(sd, data$x_WD, data$x_SD)) ||
       !all(data$y_end == ifelse(sd, data$y_WD, data$y_SD))) {
-    stop("Figure 6G requires unique anchors and trajectories oriented from the selection diet.", call. = FALSE)
+    stop("Figure S20C requires unique anchors and trajectories oriented from the selection diet.", call. = FALSE)
   }
   data$labelled <- data$threeway_q <= cf6_revised_q
   data$arrow_style <- ifelse(data$labelled, "solid", "dashed")
@@ -64,7 +64,7 @@ cf6_revised_classes <- function(data, class_order, lipids, programmes) {
       nrow(data) != length(n_genes) * length(n_lipids) ||
       !isTRUE(all(data$n_genes == n_genes[data$context] & data$n_lipids == n_lipids[data$lipid_class])) ||
       !all(is.finite(data$delta_percentage_points))) {
-    stop("Figure 6L class estimates must cover the same lipid and anchor programmes as Figures 6E and 6G.",
+    stop("old Figure 6L class estimates must cover the same lipid and anchor programmes as Figures 6E and S20C.",
          call. = FALSE)
   }
   # Figure 1 class order, classes with at least lipid_class_min_species species (scripts/core/lipid_classes.R).
@@ -72,7 +72,7 @@ cf6_revised_classes <- function(data, class_order, lipids, programmes) {
   class_sequence <- class_sequence[class_sequence %in% names(n_lipids)[n_lipids >= lipid_class_min_species]]
   if (length(class_sequence) < 2L || anyNA(class_sequence) || anyDuplicated(class_sequence) ||
       any(!class_sequence %in% data$lipid_class)) {
-    stop("Figure 6L needs a unique display order of classes present in the saved estimates.", call. = FALSE)
+    stop("old Figure 6L needs a unique display order of classes present in the saved estimates.", call. = FALSE)
   }
   # Ordering only affects the display. Keep the estimates and intervals for all classes.
   data$display_order <- match(data$lipid_class, class_sequence)
@@ -119,7 +119,7 @@ cf6_revised_network <- function(network, full, lipids, programmes) {
       anyNA(data[keys]) || anyDuplicated(data[keys]) || any(!data$context %in% cf6_revised_contexts) ||
       anyNA(data$lipid_label) || !isTRUE(all(data$gene == selected_gene)) ||
       any(!data$display_rank %in% seq_len(6L)) || anyDuplicated(data[c("context", "display_rank")])) {
-    stop("Figure 6M requires one representative per context and up to six distinct saved partners.", call. = FALSE)
+    stop("old Figure 6M requires one representative per context and up to six distinct saved partners.", call. = FALSE)
   }
   full_key <- paste(full$context, full$gene, full$lipid, sep = "\t")
   rows <- match(paste(data$context, data$gene, data$lipid, sep = "\t"), full_key)
@@ -128,7 +128,7 @@ cf6_revised_network <- function(network, full, lipids, programmes) {
         tolerance = 1e-12, check.attributes = FALSE)) ||
       !all(data$lipid_label == lipids$lipid_label[match(data$lipid, lipids$lipid)]) ||
       !isTRUE(all(strength_change != 0 & data$plot_direction == ifelse(strength_change > 0, "gained", "lost"))))) {
-    stop("The selected Figure 6M edges or their saved statistics differ from the full Workflow 16 ledger.",
+    stop("The selected old Figure 6M edges or their saved statistics differ from the full Workflow 16 ledger.",
          call. = FALSE)
   }
   data <- data[order(data$context, data$plot_direction, data$display_rank), ]
@@ -143,4 +143,25 @@ cf6_revised_network <- function(network, full, lipids, programmes) {
                                           format_r(network$r_WD[edge_rows]))
   }
   list(source = network, pairs = nrow(full), tests = length(q), discoveries = sum(q <= cf6_revised_q))
+}
+
+# Figure 6D: the gene counterpart of Figure 6E, the diet x sex interaction averaged over the two zones, (DS_PC + DS_PP) / 2
+# of Table S33. Positive: the WD-minus-SD change is more positive in males. The saved effect is a natural log, drawn
+# as log2. The BH family of the saved q is shared by the three primary contrasts (diet x sex, diet x zone, diet x sex
+# x zone) of the 18,680 genes, 56,040 tests.
+cf6_revised_gene_interactions <- function(genes, definitions) {
+  d <- genes[genes$contrast == "diet_sex", ]; definition <- definitions[definitions$contrast == "diet_sex", ]
+  if (nrow(d) != 18680L || anyDuplicated(d$gene) || nrow(genes) != 3L * nrow(d) || any(genes$bh_family != "primary_direct_diet") ||
+      nrow(definition) != 1L || definition$genes_tested != nrow(d) || any(!is.finite(d$effect_natural_log)) || any(!is.finite(d$q))) {
+    stop("Figure 6D requires the complete Workflow 15 gene interaction BH family.", call. = FALSE)
+  }
+  out <- data.frame(gene = d$gene, diet_sex_male_minus_female_log2 = d$effect_natural_log / log(2), q = d$q,
+    minus_log10_q = -log10(pmax(d$q, .Machine$double.xmin)))
+  out$larger_diet_effect <- ifelse(out$q > cf6_revised_q, "other", ifelse(out$diet_sex_male_minus_female_log2 > 0, "male", "female"))
+  if (sum(out$larger_diet_effect != "other") != definition$genes_at_bh_q_at_most_0.05) {
+    stop("The significant genes of Figure 6D differ from the count in the contrast definitions of Table S33.", call. = FALSE)
+  }
+  out$labelled <- FALSE   # the three smallest q on each side, as in Figure 6E
+  for (side in c("female", "male")) { i <- which(out$larger_diet_effect == side); out$labelled[utils::head(i[order(out$q[i])], 3L)] <- TRUE }
+  out
 }

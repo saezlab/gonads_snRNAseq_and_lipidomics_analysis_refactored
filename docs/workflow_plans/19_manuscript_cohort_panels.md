@@ -280,8 +280,8 @@ in peroxisome abundance would move both receptors together, and it does not.
 
 ## CF453 Western-diet QC and phenotype
 
-[Figure 6B](../../results/current_panels.md#fig6b) (body weight),
-[6C](../../results/current_panels.md#fig6c) (composite pathology score), S18B (liver weight) and
+[Figure S20A](../../results/current_panels.md#figs20a) (body weight),
+[6B](../../results/current_panels.md#fig6b) (composite pathology score), S18B (liver weight) and
 [S18A](../../results/current_panels.md#figs18a) belong to
 **Sex-specific impact of chronic Western diet on gene-lipid associations**.
 Since 16 December 2026 the nuclei come from `scripts/reports/cf453_reprocessing.R`
@@ -302,15 +302,15 @@ Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=cf453 \
 python3 -I scripts/reports/cf453_histology_tiles.py --output=results/runs/cf453_histology_tiles
 ```
 
-Figures 6B, 6C and S18B plot body weight, the composite pathology score and liver
+Figures S20A, 6B and S18B plot body weight, the composite pathology score and liver
 weight per mouse in the upright box format of Figure 5E: boxes filled with the gonadal colour,
 one black point per mouse, filled on SD and open on WD, female and male facets and SD/WD on the x axis. The
 bracket gives the two-sided Wilcoxon WD-versus-SD p within each sex. The diet × sex
 interaction p of `lm(value ~ diet * sex)` is in the stats tables: 9.6 × 10⁻⁴,
-6.8 × 10⁻⁴ and 0.019. p values carry two significant figures. `Figure6B`, `Figure6C` and
+6.8 × 10⁻⁴ and 0.019. p values carry two significant figures. `FigureS20A`, `Figure6B` and
 `FigureS18B` `_points.csv` and `_stats.csv` hold the plotted values, group medians and tests.
 Figure 6A (design cartoon) is drawn by `scripts/reports/cf453_study_design_panel.R`.
-Figure 6D (H&E per sex and diet) and Figure S18C (whole livers and Sirius Red) are laid out by
+Figure 6C (H&E per sex and diet) and Figure S18C (whole livers and Sirius Red) are laid out by
 `scripts/reports/cf453_histology_panel.R` from twelve images that the tiles
 script cuts unchanged from `data/cohorts/cf453/histology/cf453_histology_panel.png`;
 `crops.csv` records each box, row and checksum.

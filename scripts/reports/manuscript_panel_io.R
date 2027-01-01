@@ -710,15 +710,15 @@ msp_page_sex <- function(sex, x, y, colour = "black") {
 
 # THE SLICE THAT NAMES A COLUMN, since 28 December 2026, in millimetres and at ONE size for the whole paper.
 # James: "7F: make the lobule cartoons have the same height and orientation as in M, but keep their colouring and
-# text". Figure 6M draws 13.7 x 3.6 mm lying on its side with the vein at the left (towards = "right",
-# long_side = "bottom"); Figure 6F drew 48 x 12.912 pt (16.9 x 4.6 mm) the other way up, which is both a different
+# text". Old Figure 6M draws 13.7 x 3.6 mm lying on its side with the vein at the left (towards = "right",
+# long_side = "bottom"); Figure S20B drew 48 x 12.912 pt (16.9 x 4.6 mm) the other way up, which is both a different
 # shape and a different height in the same figure.
-# WHY 3.6 mm IS THE NUMBER FOR BOTH. 3.6 mm is 10.2 pt and 6F writes PC, PP and PC+PP INSIDE its cartoons at the
+# WHY 3.6 mm IS THE NUMBER FOR BOTH. 3.6 mm is 10.2 pt and S20B writes PC, PP and PC+PP INSIDE its cartoons at the
 # paper's 7 pt floor, so the question was whether the type still clears both slanted ends at that height. Measured
 # with the panel's own guard rather than assumed: at 13.7 x 3.6 mm the tightest of the three names, PP on the
 # periportal ring, clears its ends by 1.44 pt, and PC and PC+PP by 2.63 and 4.35 pt. It fits, so the smallest
-# height that passes in both panels is the one 6M already draws, and nothing is raised and no type is shrunk.
-# Figure 6M's wedges are unchanged by this; 6F's come to meet them.
+# height that passes in both panels is the one old 6M already draws, and nothing is raised and no type is shrunk.
+# Old Figure 6M's wedges are unchanged by this; S20B's come to meet them.
 MSP_COLUMN_SLICE_MM <- c(length = 13.7, width = 3.6)
 msp_column_slice_pt <- function() MSP_COLUMN_SLICE_MM * 72 / 25.4
 
@@ -739,7 +739,7 @@ msp_outline_ends_x <- function(x, y, at) {
 
 # Where a zone name sits on a lobule slice, and how much room it has: the centre of area of the outline along x,
 # and the clearance from the name's two ends to the slanted ends of the slice, measured at the foot and at the head
-# of the capitals. Figures 6F and 6M both write a zone name on a slice and both assert the fit with this, so the
+# of the capitals. Figures S20B and old 6M both write a zone name on a slice and both assert the fit with this, so the
 # two cannot drift apart. `unit_pt` is the panel's own unit in points - 1 for a page drawn in points, 72/25.4 for
 # one drawn in millimetres - and `depth` is which way the slice lies across its corner, -1 for long_side = "bottom".
 msp_wedge_label_fit <- function(outline, width, label, size = 7, unit_pt = 1, depth = 1) {
@@ -753,7 +753,7 @@ msp_wedge_label_fit <- function(outline, width, label, size = 7, unit_pt = 1, de
 }
 
 # The outline of a slice of the liver lobule, as plain coordinates rather than as grobs on a page, so that a panel
-# drawn in data units of its own can carry the same cartoon the pages carry (Figure 6M names its four columns with
+# drawn in data units of its own can carry the same cartoon the pages carry (old Figure 6M names its four columns with
 # it). Arguments as in msp_lobule_wedge() below, which draws its zones from this. One row per vertex, x to the right
 # and y DOWNWARDS from the corner x, y, as the page coordinates of msp_y() run; zone names the piece, periportal
 # first, because with both zones the periportal one is the whole slice and the pericentral one is painted over it.

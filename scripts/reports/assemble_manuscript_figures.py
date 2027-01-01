@@ -25,6 +25,8 @@ from index_manuscript_replays import INDEX, ROOT, RUNS
 
 ROWS = {
     "S17": ("AB", "C", "DE", "FGH"),
+    # The panels that left Figure 6 on 1 January 2027, in the order they had there.
+    "S20": ("AB", "C", "DE", "FG"),
     # A and B, and C and D, are pairs of one width that stand one above the other.
     "S5": ("AC", "BD", "EF", "GHI"),
     # Left to itself Figure S15 packs into five rows and runs over the 946.45 pt that fits one page of

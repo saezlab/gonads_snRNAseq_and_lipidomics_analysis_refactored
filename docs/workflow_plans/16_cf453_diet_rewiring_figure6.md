@@ -48,16 +48,16 @@ edits. Preserve approved manifests/results; do not refresh them to hide that dri
 
 Run `Rscript scripts/reports/cf453_revised_figure6.R` from the repository root
 with a fresh `--output=PATH`; add `--full-edges=PATH` to verify against the complete ledger and draw the network reference. The renderer adapts the
-four diet sections of the original `figure_6.R` (now 6E, 6G, 6L and 6M; source SHA256
+four diet sections of the original `figure_6.R` (now 6E, S20C, old 6L and old 6M; source SHA256
 `eacda6c1e51df01634456eccfa5bbf8a7fe6c4e8ce5cee8a3db4919c259e4249`). It reads
-saved tables and produces 6E and 6G, plus the Heatmap6J_two_blocks and Network6K_reference views when the full ledger is given. Figure 6A (study design) is drawn by `scripts/reports/cf453_study_design_panel.R`; 6D (H&E) and Figure S18C by `scripts/reports/cf453_histology_panel.R`; 6B, 6C and Figure S18B come from [Workflow 19](19_manuscript_cohort_panels.md).
+saved tables and produces 6E and S20C, plus the Heatmap6J_two_blocks and Network6K_reference views when the full ledger is given. Figure 6A (study design) is drawn by `scripts/reports/cf453_study_design_panel.R`; 6C (H&E) and Figure S18C by `scripts/reports/cf453_histology_panel.R`; S20A, 6B and Figure S18B come from [Workflow 19](19_manuscript_cohort_panels.md).
 See [the revised Figure 6 index](../../results/current_panels.md#section-06).
 
 | Panel | Saved input | Display |
 | --- | --- | --- |
 | 6E | Workflow 15 `tables/lipid_results.csv` (`--lipids`) | `sex_diet` log₂ effect and BH q. Positive means a more positive WD-minus-SD change in males. Label the three smallest q values per significant signed group, using the saved row order at ties. Plain plotmath axis titles (no ggtext). |
-| 6G | Workflow 16 `source_data/Fig6A_anchor_gene_shifts.csv` (`--anchors`) | One column per gene for the 35 genes of the 40 selections, grouped by class and ordered by own-sex zonation; PP-minus-PC moderated t in females above and in males below. Filled SD and open WD. All 35 genes are named; those with direct diet × sex × zone BH q ≤ 0.05 are in bold and carry a star. |
-| 6L, two-block reference | Workflow 16 `source_data/Fig6B_lipid_class_shift.csv` (`--classes`) and Workflow 03 `enrichment/lipid_class_enrichment_gonadal.csv` (`--class-order`) | Two heatmap blocks follow the Figure 1 order and show classes with at least five species (FAHFA species are in FA; 18 December 2026). Labels round saved signed percentage-point shifts. Greyscale shading caps the magnitude at 25, with the colour bar on the right. The source export preserves all class estimates and intervals. |
+| S20C | Workflow 16 `source_data/Fig6A_anchor_gene_shifts.csv` (`--anchors`) | One column per gene for the 35 genes of the 40 selections, grouped by class and ordered by own-sex zonation; PP-minus-PC moderated t in females above and in males below. Filled SD and open WD. All 35 genes are named; those with direct diet × sex × zone BH q ≤ 0.05 are in bold and carry a star. |
+| old 6L, two-block reference | Workflow 16 `source_data/Fig6B_lipid_class_shift.csv` (`--classes`) and Workflow 03 `enrichment/lipid_class_enrichment_gonadal.csv` (`--class-order`) | Two heatmap blocks follow the Figure 1 order and show classes with at least five species (FAHFA species are in FA; 18 December 2026). Labels round saved signed percentage-point shifts. Greyscale shading caps the magnitude at 25, with the colour bar on the right. The source export preserves all class estimates and intervals. |
 | Network reference | Workflow 16 `source_data/Fig6C_network_gain_loss.csv` (`--network`) and full `tables/edges.csv` (`--full-edges`) | One gene per sex/zone with up to six saved partners. Boxes show each pair's Pearson r on SD → WD. Black and grey lines indicate higher and lower absolute r on WD, respectively. |
 
 The defaults use the five shipped CSVs. Supply the matching full ledger from a
@@ -66,8 +66,8 @@ is a selected subset. The renderer checks complete coverage of the eligible
 lipids crossed with the selected context/gene programmes, reproduces the pooled
 BH adjustment from saved p values and verifies the plotted correlations and
 p/q values against the ledger. Those tests concern within-diet correlations.
-The changes in 6L and 6M are exploratory. Workflow 03 contributes class order to
-6L and all association estimates come from the standalone diet cohort.
+The changes in old 6L and old 6M are exploratory. Workflow 03 contributes class order to
+Old 6L and all association estimates come from the standalone diet cohort.
 
 Each run writes PDF, SVG and 300-dpi PNG files, plotted CSVs, a panel manifest
 with placement dimensions, input SHA256 hashes, verification counts and R session
@@ -78,11 +78,11 @@ and legacy trees are protected. See the replay examples in
 `Rscript tests/test_cf453_revised_figure6.R` with an optional full current edge
 ledger path to check the saved estimates and reject inconsistent inputs.
 
-## Trajectory view of Figure 6M and November A4 layouts
+## Trajectory view of old Figure 6M and November A4 layouts
 
 The correlation-by-diet view is exported as `Trajectories6K`.
 Index 6E and 6G under `6BE_revised`, and 6L, 6M, S19F and S19G under workflow 16. Use fresh runs of both renderers. Older network runs
-claim Figure6E and predate the relettering. The 6M ledger
+claim Figure6E and predate the relettering. The old 6M ledger
 retains the input basename and adds the path required for replay validation.
 
 `scripts/reports/cf453_manuscript_panels.R` renders the approved A4 panels from
@@ -367,14 +367,14 @@ diet and 13 of 20 made on Western diet are retained). The eight-gene
 "concordance 0.54/0.58 (Cyp2c38 0.62/0.64)" sentence, which had no code or
 definition and did not reproduce, was removed. The counts are computed by
 [`scripts/reports/cf453_anchor_persistence.R`](../../scripts/reports/cf453_anchor_persistence.R)
-from the tracked Figure 6G source data (`Fig6A_anchor_gene_shifts.csv`) and published in
+from the tracked Figure S20C source data (`Fig6A_anchor_gene_shifts.csv`) and published in
 `results/current/06_western_diet_and_gene_lipid_circuitry/anchor_persistence/`
 (`anchor_persistence_per_selection.csv`, `anchor_persistence_summary.csv`).
 
-**Reprocessed hepatocytes (16 December 2026).** The tracked 6G, 6L and 6M results now come from the hepatocytes of
+**Reprocessed hepatocytes (16 December 2026).** The tracked S20C, old 6L and old 6M results now come from the hepatocytes of
 `scripts/reports/cf453_reprocessing.R` (workflow 00d plan). The counts above (33 of 40, 35 genes, 10 interaction genes) did
 not change, and 35 of the 40 selections are the same. The programmes hold 8 female PC, 9 female PP, 10 male PC and 8 male PP
-genes (39,515 pairs, 79,030 tests, none at q ≤ 0.05). One 6M pair changed: *Osbpl3* with TG(15:0_16:1_18:2) replaces
+genes (39,515 pairs, 79,030 tests, none at q ≤ 0.05). One old 6M pair changed: *Osbpl3* with TG(15:0_16:1_18:2) replaces
 BMP(18:1_20:3). Older counts in this plan refer to the original labels. The quality-control images, completion manifest
 and bundle check of the November run were removed with the results they described; both independent QA tables were rerun.
 
@@ -382,7 +382,7 @@ and bundle check of the November run were removed with the results they describe
 312 genes, 178 on SD and 179 on WD) are retained. The table is `cf453_reprocessing/tables/anchors_all_eligible_rebuilt.csv`,
 computed from the Workflow 14 and 15 models.
 
-## Figures 6L, 6M, S19F and S19G (16 December 2026)
+## Figures old 6L, old 6M, S19F and S19G (16 December 2026)
 
 `scripts/reports/cf453_gene_lipid_stability.R` asks which sex- and zone-resolved gene-lipid associations are the same on both
 diets and which differ. It keeps the gene sets, lipids and expression values of this workflow and checks its correlations
@@ -405,7 +405,7 @@ The mean stays above chance with rank correlations, log2 CPM, without triglyceri
 **Change.** No block changes between diets more than expected when the diet labels are reassigned (all 3,432 reassignments;
 p = 0.16 to 0.64). With seven mice per group this does not show that nothing changes.
 
-**6M, links.** A tile gives |r| with a drawn triangle for the sign (up, positive). Stable: uncorrected p <= 0.05 on both diets in the same direction (71 links, 48 expected by chance, p = 0.073).
+**Old 6M, links.** A tile gives |r| with a drawn triangle for the sign (up, positive). Stable: uncorrected p <= 0.05 on both diets in the same direction (71 links, 48 expected by chance, p = 0.073).
 The excess is in males (pericentral 32 against 16, p = 0.060; periportal 25 against 9, p = 0.041); in females the number is no higher
 than by chance (7 against 10, 7 against 12). Diet-sensitive: the saved examples of this workflow, rule unchanged. Both kinds are examples; no
 single correlation passes BH q <= 0.05.
@@ -418,7 +418,7 @@ that genes and lipids share. Within one sex, the 796 matched Figure 5 links are 
 **Order of the tests.** The comparison with the FCG cohort and the test of change were run first. The test of agreement was
 added because the results pointed towards stability. Pooled partial correlations over all 28 mice gave no link at q <= 0.05.
 
-**6L** shows the same estimates as before in one block of four rows.
+**Old 6L** shows the same estimates as before in one block of four rows.
 
 ## Lipid class harmonisation (18 December 2026)
 
@@ -426,13 +426,13 @@ See the Workflow 14 plan. The independent QA replays pass (`qa_cf453_diet_impact
 `qa_cf453_diet_rewiring.R` 678). `--exports-only` was not rerun: it needs a `QA/cli_replay` copy that the 16 December release
 did not keep either, so `QA/independent_actual/independent_export_checks.csv` is still the 16 December file.
 The class summary has 108 rows (27 classes x 4 contexts) instead of 120. Every class other than FA and CoQ has identical estimates.
-FA (70 species) in Figure 6L: female PC -3 (before -3), female PP -7 (-6), male PC +1 (-3), male PP -8 (-4); FAHFA alone was
+FA (70 species) in old Figure 6L: female PC -3 (before -3), female PP -7 (-6), male PC +1 (-3), male PP -8 (-4); FAHFA alone was
 -1, -8, +18 and -24. CoQ (3 species) is computed but not shown. All 108 bootstrap ranges include zero. LPI (3 species) is no
-longer shown in 6L. Edges, gains, losses, networks and 6M are unchanged; two 6M/5C edges now carry class FA instead of FAHFA.
+longer shown in old 6L. Edges, gains, losses, networks and old 6M are unchanged; two old 6M/5C edges now carry class FA instead of FAHFA.
 
 ## Re-run on the deduplicated lipidome (22 December 2026)
 
-Workflows 14 to 16 and the 6L, 6M, S19F and S19G tables were re-run on the Workflow 49 CF453 lipids. The section "Figures 6L, 6M, S19F and
+Workflows 14 to 16 and the old 6L, old 6M, S19F and S19G tables were re-run on the Workflow 49 CF453 lipids. The section "Figures old 6L, old 6M, S19F and
 S19G" above gives the re-run values; the dated sections before it keep the numbers of their time. Genes, anchors and retention
 (33 of 40) did not change.
 
@@ -443,7 +443,23 @@ S19G" above gives the re-run values; the dated sections before it keep the numbe
 | Class shifts whose 95% interval includes zero | 108 of 108 | 108 of 108 |
 | S19F agreement, mean of the four | 0.11, p = 0.0022 | 0.10, p = 0.0022 |
 | S19F q, female PC / female PP / male PC / male PP | 0.033 / 0.64 / 0.033 / 0.033 | 0.038 / 0.60 / 0.044 / 0.038 |
-| 6M stable links, all | 88, 56 by chance, p = 0.046 | 71, 48 by chance, p = 0.073 |
+| old 6M stable links, all | 88, 56 by chance, p = 0.046 | 71, 48 by chance, p = 0.073 |
 | S19G Figure 5 links within one sex, SD / WD | p = 0.49 / 0.076 | p = 0.46 / 0.098 |
 
 The number of stable links over all four blocks is therefore no longer above chance at p <= 0.05.
+
+## Figures 6F to 6I (1 January 2027)
+
+`scripts/reports/cf453_gene_lipid_by_diet.R` repeats the Figure 5 analysis within the diet cohort, and
+`scripts/reports/cf453_gene_lipid_by_diet_panels.R` draws it. They replaced old 6L and 6M. Tables and their columns:
+[README](../../results/current/06_western_diet_and_gene_lipid_circuitry/cf453_gene_lipid_by_diet/README.md).
+
+- **6F, genes.** One limma model of all 28 mice and both zones, with the diet as a term. Selected: |t of the sex x zone
+  interaction| > 4.4 and |t| < 1 in the other sex, as in Figure 5A. 111 genes.
+- **6G, lipid classes.** A lipid counts as associated on one diet when a selected gene reaches |r| >= 0.94 over the seven mice of
+  its sex, the value with the p of |r| = 0.65 at n = 21 in Figure 5C. No class differs between the diets (q >= 0.92, 37 tests).
+- **6H and 6I, networks.** Links with uncorrected p <= 0.05 on each diet and one sign. The same gene stands in both networks.
+  Female pericentral genes have fewer such links than expected by chance (6 against 15.9).
+- **Change of the drawn links.** Fisher's z on the 20 links drawn on both diets: smallest uncorrected p = 0.21.
+
+The correlations rest on seven mice each, and single links should not be interpreted.

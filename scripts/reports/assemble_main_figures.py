@@ -12,7 +12,7 @@ Every position comes from results/figure_panels/main_figure_layout.csv, measured
 the text matrices of their panel letters). Nothing is read from outside the repository at run
 time, and nothing is traced or typed in by eye.
 
-  * the page is the artboard, 612 x 792 pt, for all six figures;
+  * the page is the artboard, 612 x 792 pt; Figure 6, rebuilt in three rows, ends at 661 pt;
   * each figure draws, bottom to top, the connector page of Figures 1, 3 and 4
     (figure_connectors.R: the lines, frames, brackets and the "MALDI-MS IMAGING" heading), then
     the panel PDFs at the position and scale the artwork gives them, then the panel letters;
@@ -67,12 +67,18 @@ FIGURES = ("1", "2", "3", "4", "5", "6")
 # The artboard of all six .ai files, measured from %AI3_Cropmarks on 25 December 2026. US Letter,
 # so the page is given in points.
 ARTBOARD = (612.0, 792.0)
+# A figure whose page ends before the artboard does, in points. Figure 6 has three rows since 1 January 2027.
+PAGE_HEIGHTS = {"6": 661.0}
 LETTER_SIZE = 12
 # A placed panel must still be the size the artwork gave it. 0.02 pt is below a printer's dot and
 # well below the 0.0001 pt the layout table is written to; anything larger means a panel's page
 # size has changed and the figure would silently drift.
 TOLERANCE = 0.02
 FONTS = {}
+
+
+def page_size(figure):
+    return ARTBOARD[0], PAGE_HEIGHTS.get(figure, ARTBOARD[1])
 
 
 def read_layout():
@@ -131,23 +137,25 @@ def check_fits(row, page):
                 f"{row['scale']:.4%}, the repository panel gives {value:.4f} pt. Its page size has "
                 f"changed, so the figure would no longer match FCGL_Fig{row['figure']}.ai; measure "
                 "the artwork again before changing the number here.")
+    width, height = page_size(row["figure"])
     right, bottom = row["left_pt"] + drawn[0], row["top_pt"] + drawn[1]
-    if row["left_pt"] < -TOLERANCE or row["top_pt"] < -TOLERANCE or right > ARTBOARD[0] + TOLERANCE \
-            or bottom > ARTBOARD[1] + TOLERANCE:
-        raise ValueError(f"{row['reference']} runs off the {ARTBOARD[0]:.0f} x {ARTBOARD[1]:.0f} pt artboard: "
+    if row["left_pt"] < -TOLERANCE or row["top_pt"] < -TOLERANCE or right > width + TOLERANCE \
+            or bottom > height + TOLERANCE:
+        raise ValueError(f"{row['reference']} runs off the {width:.0f} x {height:.0f} pt page: "
                          f"{row['left_pt']:.2f}, {row['top_pt']:.2f} to {right:.2f}, {bottom:.2f}")
 
 
 def assemble(figure, rows, digests, directory):
     """One artboard-sized page: connectors, then panels, then the panel letters on top."""
     letters_pdf = io.BytesIO()
+    page_width, page_height = page_size(figure)
     # The canvas declares its initial font in every page's resources whether or not a glyph is set
     # in it, so it starts on the panel letters' face and the page carries no unembedded one.
-    drawing = canvas.Canvas(letters_pdf, pagesize=ARTBOARD, invariant=1,
+    drawing = canvas.Canvas(letters_pdf, pagesize=(page_width, page_height), invariant=1,
                             initialFontName=FONTS["letter"], initialFontSize=LETTER_SIZE)
     writer = PdfWriter()
     writer.add_metadata({"/Title": f"Figure {figure}"})
-    sheet = writer.add_blank_page(*ARTBOARD)
+    sheet = writer.add_blank_page(page_width, page_height)
     placements = []
     for row in sorted(rows, key=lambda item: item["kind"] != "connectors"):  # connectors underneath
         page, digest = read_page(row["file"], digests)
@@ -155,14 +163,14 @@ def assemble(figure, rows, digests, directory):
         box = page.cropbox
         # The layout gives the top left corner; PDF counts from the bottom left.
         x = row["left_pt"]
-        y = ARTBOARD[1] - row["top_pt"] - float(box.height) * row["scale"]
+        y = page_height - row["top_pt"] - float(box.height) * row["scale"]
         sheet.merge_transformed_page(page, Transformation()
                                      .translate(-float(box.left), -float(box.bottom))
                                      .scale(row["scale"]).translate(x, y))
         if row["letter"]:
             drawing.setFillGray(0)
             drawing.setFont(FONTS["letter"], float(row["letter_size_pt"]))
-            drawing.drawString(float(row["letter_x_pt"]), ARTBOARD[1] - float(row["letter_baseline_pt"]),
+            drawing.drawString(float(row["letter_x_pt"]), page_height - float(row["letter_baseline_pt"]),
                                row["letter"])
         placements.append((figure, row["letter"], row["reference"], row["kind"], row["file"], digest,
                            row["left_pt"], row["top_pt"], float(box.width) * row["scale"],
@@ -211,7 +219,7 @@ def write_index(staging, placements, spec):
     clashes = overlaps(placements)
     lines = [
         "# Full main figures", "",
-        "Each PDF is one page the size of the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, 612 x 792 pt,",
+        "Each PDF is one page the size of the artboard of `FCGL_Fig1.ai` ... `FCGL_Fig6.ai`, 612 x 792 pt (Figure 6: 612 x 661 pt),",
         "carrying the connector page of Figures 1, 3 and 4, the current checksummed panels from the folder above,",
         "and the artwork's own panel letters. Every position, scale and letter comes from",
         "[main_figure_layout.csv](../main_figure_layout.csv), measured from those six files on 25 December 2026.",
@@ -224,7 +232,7 @@ def write_index(staging, placements, spec):
         letters = "".join(item[1] for item in mine if item[1])
         connectors = "yes" if any(item[3] == "connectors" for item in mine) else "—"
         lines.append(f"| [Figure {figure}](Figure{figure}.pdf) | {letters} | {connectors} | "
-                     f"{ARTBOARD[0]:.0f} × {ARTBOARD[1]:.0f} |")
+                     f"{page_size(figure)[0]:.0f} × {page_size(figure)[1]:.0f} |")
         # Row order in the layout is merge order, and merge order is z-order: a panel whose page is
         # opaque hides whatever was merged before it. Figure 5 places 5C before 5B so that 5B's
         # connector arrows are drawn over 5C's white page rather than clipped by it. So compare the

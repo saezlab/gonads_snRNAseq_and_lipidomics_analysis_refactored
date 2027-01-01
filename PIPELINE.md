@@ -45,7 +45,7 @@ flowchart TD
   D14 --> D15[15 direct diet interactions]
   D14 --> D16[16 selected programmes and associations]
   D15 --> D16
-  D15 --> REVISED[Figure 6E and 6G]
+  D15 --> REVISED[Figures 6D, 6E and S20C]
   D16 --> REVISED
   W03 -->|6D display order| REVISED
   D16 --> LAYOUT[Two alternative anchor layouts]
@@ -195,7 +195,7 @@ Rscript scripts/reports/cf453_manuscript_panels.R --lipids=results/runs/diet_dir
 
 Adjacent parent provenance is required. Defaults15/16 point to the approved release, not whichever fresh sibling directory was most recently written. Ignored `.rds` caches are absent in a public checkout and must be regenerated or restored before cache-consuming modes. Workflow16 `--models-only` still performs its full numerical/resampling stage;14/15/16 have no `--validate-only` option.
 
-Render revised Figure 6E and 6G from the saved tables in the fresh 15 and 16 runs.
+Render revised Figures 6D, 6E and S20C from the saved tables in the fresh 15 and 16 runs.
 The class order defaults to the shipped Workflow 03 table.
 
 ```sh

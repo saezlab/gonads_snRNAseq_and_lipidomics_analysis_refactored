@@ -192,7 +192,7 @@ sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
   ions$group <- factor(ifelse(ions$concordant, "concordant", ifelse(ions$discordant, "discordant", "other")),
     levels = c("other", "discordant", "concordant"))
   ions <- ions[order(ions$group), ]
-  # Both axes are drawn male minus female, the convention of Figure S17H and Figure 6H, so that the
+  # Both axes are drawn male minus female, the convention of Figure S17H and Figure S20D, so that the
   # sorted-fraction result reads the same way in the main figures and in this supplement. The saved
   # contrast is female minus male, so both axes are negated here. Negating BOTH leaves the Spearman
   # correlation and the sign-agreement counts unchanged, which is why the printed statistics are not
