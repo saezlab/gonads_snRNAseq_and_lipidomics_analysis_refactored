@@ -32,7 +32,7 @@ those comparisons from repository data, with the feature sets and thresholds fix
 | *Pnpla3* WT | wild-type controls of the hetKO cohort, 5 M 7 F lipids | yes | saved contrasts | interaction only |
 | GDX sham | sham arm of the gonadectomy cohort, 10 weeks, 6 M 6 F | yes | yes | yes |
 | Sorted hepatocytes | TFN29, 5 M 5 F, pericentral and periportal fraction of each | yes | yes, bulk RNA | yes |
-| CF453 SD, CF453 WD | F1 hybrid (castaneus x C57BL/6J), 38 weeks, 7 M 7 F per diet | yes | yes | yes |
+| CF453 SD, CF453 WD | F1 hybrid (castaneus x C57BL/6J), 42-43 weeks, 7 M 7 F per diet | yes | yes | yes |
 | TMT | bulk liver proteome of wild-type mice, 6 M 6 F | - | protein | - |
 
 CF453 answers a question about background and diet, and is labelled so. Postnatal day 14 is

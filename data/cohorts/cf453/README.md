@@ -1,14 +1,37 @@
 # CF453 chronic Western diet cohort: per-mouse inputs
 
-F1 hybrid mice (*M. m. castaneus* mothers × C57BL/6J fathers), standard or Western diet for 32 weeks,
-from 6 to 38 weeks of age, n = 7 per sex and diet (28 mice).
+F1 hybrid mice (*M. m. castaneus* mothers × C57BL/6J fathers), standard or Western diet for about
+35 weeks, from about 7 to about 42–43 weeks of age, n = 7 per sex and diet (28 mice).
 
-**The Western diet lasted 32 weeks, and the animal protocol must not be read as contradicting it.**
-The experimenter confirms it: the mice were 6 weeks old when the diet started and had it for 32 weeks. The schedule in
-`CF453-Protokoll.xlsx` runs to a day 252, which is 36 weeks and would make the mice 43–44 weeks
-old; that reading is wrong. The ages the
-rest of the repository derives — 6 weeks at the start, 38 weeks at necropsy — follow from the
-32 weeks here and are correct. The files here feed Workflow 19 `--cohort=cf453` (Figure S20A, 6B and S18B plots and
+**The timeline, from the dates themselves (corrected 1 January 2027).** An earlier version of this
+file asserted a 32-week diet from 6 to 38 weeks of age and dismissed the day-252 schedule in
+`CF453-Protokoll.xlsx` as a misreading. That was the wrong way round: the recorded dates support the
+schedule, and the 32/38-week figures are superseded. The dates are:
+
+| | date | source |
+| --- | --- | --- |
+| Birth | 2022-08-29 (6 mice) and 2022-09-04 (22 mice) | the `Tiere` sheet of `CF453-Protokoll.xlsx`, and, independently, the CSB35 TV2-CF453 mouse-transfer list; the Design sheet records the range as "29.8. – 4.9." |
+| Arrival | 2022-10-10 (day −14) | `Gewichte` sheets; the Design sheet gives "Ankunft: 2 Wochen vor Behandlungsbeginn" |
+| Diet start | 2022-10-24 (day 0) | day −14 plus the two weeks of the Design sheet |
+| Necropsy | 2023-06-28 and 2023-06-29 (day 247 and day 248) | `Necropsy-overview-table_20230706.xlsx`, "Sacrifice date" |
+
+So the mice were **7.1 weeks old** (born 2022-09-04) or **8.0 weeks old** (born 2022-08-29) at the
+start of the diet, were on it for **35.3–35.4 weeks**, and were **42.4 weeks** or **43.3 weeks** old
+at necropsy. Round these as "about 7 weeks at diet start, about 35 weeks of diet, about 42–43 weeks
+at necropsy". The protocol's weight calendar runs on to day 252 (week 36, 2023-07-03), which is the
+planned end; necropsy came four or five days earlier. Two further details of the protocol agree with
+the corrected reading and not with the old one: the `Tiere` sheet records the mice as 5 weeks old at
+registration, and the Design sheet schedules the first serum bleed "im Alter von 6–8 Wochen".
+
+**Knock-on for CSB343.** The pure C57BL/6J cohort CSB343 (Workflow 51, Figures S19A and S19B) is
+38 weeks old, which is correct and is not affected by this correction. It was, however, ordered at
+38 weeks in order to age-match CF453 as CF453's age was then understood. On the corrected dates the
+two cohorts differ by about four to five weeks, so they are of similar age rather than exactly
+matched. Workflow 51 and its plan, and the Workflow 51 results README, therefore describe CSB343 as
+an independent cohort "of similar age"; this file is the place where the two ages are spelled out.
+The 38-week figure for CSB343 itself is correct and unchanged.
+
+The files here feed Workflow 19 `--cohort=cf453` (Figure S20A, 6B and S18B plots and
 S18A) and the histology tiles of Figures 6C and S18C.
 
 | File | Content |

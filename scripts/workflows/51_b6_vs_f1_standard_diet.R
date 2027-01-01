@@ -1,10 +1,10 @@
 #!/usr/bin/env Rscript
 # Workflow 51 - does the standard-diet lipid sex difference of Figure 6 survive in pure C57BL/6J?
 #
-# Figure 6 and Figure S19 rest on CF453, a 38-week-old F1 hybrid cohort on standard or Western
+# Figure 6 and Figure S19 rest on CF453, an F1 hybrid cohort on standard or Western
 # diet. A reviewer can answer that its standard-diet sex differences are an artefact of the F1
-# background or of the age rather than of sex. CSB343 is an independent 38-week-old pure
-# C57BL/6J liver lipidome - six females and six males, standard diet only, supplied by Janvier
+# background or of the age rather than of sex. CSB343 is an independent pure
+# C57BL/6J liver lipidome of similar age - six females and six males, standard diet only, supplied by Janvier
 # and measured in its own batch. This workflow asks whether the same lipids differ by sex in the
 # same direction there, and draws the two supplementary panels that report the answer.
 #

@@ -416,7 +416,7 @@ C["LIPTREAT"] = dict(ds="Primary hepatocytes treated with lipids, CSB335 (vehicl
 wd = rd("results/current/06_western_diet_and_gene_lipid_circuitry/cf453_models/tables/metadata.csv", "CF453 Western-diet roster")
 wc = Counter(r["group"] for r in wd)
 complete = all(r["hepatocyte_profile"] not in ("", "NA") and r["lipid_sample"] not in ("", "NA") for r in wd)
-C["WD"] = dict(ds="Chronic diet cohort CF453, SD or WD for 32 wk", pl="Whole-liver LC-MS lipidomics + liver sci-RNA-seq (PC/PP hepatocyte pseudobulks)",
+C["WD"] = dict(ds="Chronic diet cohort CF453, SD or WD for 35 wk", pl="Whole-liver LC-MS lipidomics + liver sci-RNA-seq (PC/PP hepatocyte pseudobulks)",
                unit="mice", n=fmt(wc, ["female-sd", "female-wd", "male-sd", "male-wd"]), total=str(len(wd)),
                ex="None; every mouse has lipid and RNA profiles." if complete else "Some mice lack a lipid or RNA profile (see metadata.csv).",
                conf=V, ev="results/current/06_*/cf453_models/tables/metadata.csv")
@@ -435,7 +435,7 @@ C["WD_PLOIDY"] = dict(ds="Chronic diet cohort CF453, standard-diet mice whose li
                          f"Hepatocyte nuclei: 2n {nn['2n']:,}, 4n {nn['4n']:,}; nuclei outside the UMI window, doublets and other cell types removed (Workflow 00g).",
                       conf=V, ev="data/cohorts/ploidy_sorted/sex_assignment.csv; results/current/04_*/zonation_nuclear_ploidy/tables/nuclear_ploidy_per_mouse.csv")
 
-# ---------------------------------------------------------- pure C57BL/6J at the same age
+# ------------------------------------------------------- pure C57BL/6J of similar age
 # CSB343: the second genetic background behind Figures S19A and S19B. Standard diet only, its own
 # batch, six mice per sex. Entered the Workflow 49 intake and was used by no
 # panel until Workflow 51 drew the comparison.
@@ -933,7 +933,7 @@ COHORT = {
  "csb343": (MOUSE, "Pure C57BL/6J cohort at 38 weeks (CSB343)", C["B6SD"]["st"],
             f"38 weeks old, standard diet only; female {b6['F_SD']}, male {b6['M_SD']}", str(sum(b6.values()))),
  "cf453": (MOUSE, "Chronic diet cohort (CF453)", C["WD"]["st"],
-           f"Standard or Western diet for 32 weeks; {wc['female-sd']} mice per sex and diet", str(len(wd))),
+           f"Standard or Western diet for about 35 weeks, from about 7 to about 42-43 weeks of age; {wc['female-sd']} mice per sex and diet", str(len(wd))),
  "m19": (PREP, "Primary hepatocyte preparation, siRNA round 2025-03-19", HEP, "siRNA against Cyp2b9, Cyp2b13, Cyp2c38 and Cyp2d9; Neg2 and luciferase controls; "
          + arms(rna_arm["20250319"], "neg2 luc cyp2b9 cyp2b13 cyp2c38 cyp2d9", 2), HEP_N),
  "m25": (PREP, "Primary hepatocyte preparation, siRNA round 2025-03-25", HEP, "siRNA against Sult3a1, Abcb1a, Cyp2a4, Mtmr11, Mindy3, Esco2 and Kitl; Neg2 control; "

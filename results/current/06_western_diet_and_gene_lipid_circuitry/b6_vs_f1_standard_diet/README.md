@@ -20,10 +20,10 @@ Rscript scripts/workflows/51_b6_vs_f1_standard_diet.R --output=FRESH_DIR
 
 ## What the comparison is
 
-Figure 6 rests on a 38-week-old **F1 hybrid** cohort (CF453) kept on standard or Western diet. A
+Figure 6 rests on an **F1 hybrid** cohort (CF453) kept on standard or Western diet. A
 reviewer can answer that its standard-diet sex differences are an artefact of the F1 background or
-of the age rather than of sex. CSB343 is an independent 38-week-old **pure C57BL/6J** liver
-lipidome (Janvier Labs), measured in its own batch, standard diet only. This folder asks whether the lipids that
+of the age rather than of sex. CSB343 is an independent **pure C57BL/6J** liver
+lipidome of similar age (Janvier Labs), measured in its own batch, standard diet only. This folder asks whether the lipids that
 differ by sex on CF453 standard diet differ in the same direction there.
 
 **Design.** 6 female and 6 male B6 mice on standard diet (CSB343, `F_SD` and `M_SD`), against 7

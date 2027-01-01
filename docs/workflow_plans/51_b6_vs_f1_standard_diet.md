@@ -2,11 +2,11 @@
 
 ## Why
 
-Figure 6 and most of Figure S19 rest on one cohort, CF453: 38-week-old **F1 hybrids**
+Figure 6 and most of Figure S19 rest on one cohort, CF453: **F1 hybrids**
 (*Mus musculus castaneus* mother × C57BL/6J father) on standard or Western diet. A
 reviewer can answer that the standard-diet sex differences in that cohort are an
 artefact of the hybrid background, or of the age, rather than of sex. CSB343 is an
-independent 38-week-old **pure C57BL/6J** liver lipidome — six females and six males
+independent **pure C57BL/6J** liver lipidome of similar age — six females and six males
 from Janvier Labs, standard diet only, measured in its own batch. It had been in the
 Workflow 49 intake since 24 December 2026 and was used by no panel and no table.
 
