@@ -97,14 +97,22 @@ HZ_REGRESSION <- list(
   # Figure 5 set = Table S13, 173 genes
   fig5_testable = 160L, fig5_sham_sex_rho = 0.686, fig5_m_testo_rho = 0.594,
   # Figure S17C, added 24 December 2026 with the rebuilt bottom row.
-  fig5_vehicle_testable = 153L, fig5_vehicle_m_gdx_rho = -0.542)
+  fig5_vehicle_testable = 153L, fig5_vehicle_m_gdx_rho = -0.542,
+  # The mouse-level test of the sham sex axis, added 1 January 2027 (--sham-permutation).
+  fig5_sham_perm_rho_p = 0.005, fig5_sham_perm_pct_p = 0.014)
 
-hz_fit <- function(role = HZ_ROLE, group_n = HZ_GROUP_N) {
+# `male_shams`: mice to be called sham males instead of the recorded ones, for hz_sham_permutation().
+hz_fit <- function(role = HZ_ROLE, group_n = HZ_GROUP_N, male_shams = NULL) {
   src <- ctc_read(role)
   p <- src$profiles
   stopifnot(all(c("sample_name", "zonation_type", "group") %in% names(p)),
     identical(sort(unique(p$zonation_type)), c("Pericentral", "Periportal")))
   grp <- gsub("-", "_", p$group)
+  if (!is.null(male_shams)) {
+    sham <- grp %in% c("m_s_v", "f_s_v")
+    stopifnot(all(male_shams %in% p$sample_name[sham]))
+    grp[sham] <- ifelse(p$sample_name[sham] %in% male_shams, "m_s_v", "f_s_v")
+  }
   zone <- ifelse(p$zonation_type == "Pericentral", "PC", "PP")
   gz <- factor(paste(grp, zone, sep = "_"))
   mouse <- factor(p$sample_name)
@@ -214,13 +222,13 @@ hz_amplitude <- function(f) {
 # Table S27 scores zonation as periportal-minus-pericentral, the opposite
 # polarity to this fit, so its interaction t is negated before comparison; the
 # check below fails if that convention ever changes.
-hz_fig5 <- function(x, fit = NA_character_) {
+hz_fig5 <- function(x, fit = NA_character_, check_polarity = TRUE) {
   s27 <- utils::read.csv(HZ_FIG5, stringsAsFactors = FALSE)
   stopifnot(all(c("gene", "category", "interaction_t", "zonation_testes_t") %in% names(s27)), nrow(s27) > 1L)  # 173 at 4.4
   g <- intersect(s27$gene, rownames(x$t))
   ref <- -s27$interaction_t[match(g, s27$gene)]
   polarity <- stats::cor(s27$zonation_testes_t[match(g, s27$gene)], x$t[g, "zon_sham_sex"], method = "spearman")
-  if (polarity > 0) stop("Table S27 polarity has changed; re-check the sign convention", call. = FALSE)
+  if (check_polarity && polarity > 0) stop("Table S27 polarity has changed; re-check the sign convention", call. = FALSE)
   rows <- do.call(rbind, lapply(colnames(x$t), function(k) {
     agree <- sum(sign(x$t[g, k]) == sign(ref))
     data.frame(contrast = k, fit = fit, n_genes = length(g),
@@ -231,6 +239,35 @@ hz_fig5 <- function(x, fit = NA_character_) {
   list(summary = rows, genes = data.frame(gene = g, fit = fit,
     fcg_interaction_t = -ref, fcg_category = s27$category[match(g, s27$gene)],
     x$t[g, , drop = FALSE], row.names = NULL, check.names = FALSE))
+}
+
+# The same two statistics of the sham sex axis, tested with the mouse as the unit. The 160 genes are
+# co-regulated, so the binomial p of hz_fig5 is far too small. Every one of the choose(10, 4) = 210 ways
+# to call four of the ten shams male is refitted in full, both zones of a mouse moving together. The
+# recorded labelling is one of them, so the smallest possible p is 1/210 = 0.0048.
+hz_sham_permutation <- function(cores = 1L) {
+  src <- ctc_read(HZ_ROLE)$profiles
+  grp <- gsub("-", "_", src$group)
+  shams <- sort(unique(src$sample_name[grp %in% c("m_s_v", "f_s_v")]))
+  males <- sort(unique(src$sample_name[grp == "m_s_v"]))
+  pick <- utils::combn(shams, length(males), simplify = FALSE)
+  recorded <- which(vapply(pick, setequal, logical(1L), males))
+  stopifnot(length(shams) == 10L, length(pick) == 210L, length(recorded) == 1L)
+  draws <- parallel::mclapply(seq_along(pick), function(i) {
+    s <- hz_fig5(hz_contrasts(hz_fit(male_shams = pick[[i]]), HZ_CONTRASTS["zon_sham_sex"]), check_polarity = FALSE)$summary
+    data.frame(draw = i, recorded = i == recorded, males = paste(pick[[i]], collapse = ";"), n_genes = s$n_genes,
+      rho = s$rho_with_fcg_interaction, pct_same_direction = s$pct_same_direction)
+  }, mc.cores = cores, mc.preschedule = FALSE)
+  stopifnot("A relabelling could not be fitted" = all(vapply(draws, is.data.frame, logical(1L))))
+  draws <- do.call(rbind, draws)
+  test <- function(statistic, centre) {
+    v <- draws[[statistic]]; o <- v[draws$recorded]
+    data.frame(contrast = "zon_sham_sex", statistic = statistic, n_genes = draws$n_genes[draws$recorded], observed = o,
+      null_q025 = stats::quantile(v, .025, names = FALSE), null_q975 = stats::quantile(v, .975, names = FALSE),
+      p_one_sided = mean(v >= o - 1e-9), p_two_sided = mean(abs(v - centre) >= abs(o - centre) - 1e-9),
+      relabellings = length(v))
+  }
+  list(draws = draws, summary = rbind(test("rho", 0), test("pct_same_direction", 50)))
 }
 
 # ---- Question 4: the Figure 2-3 regulatory programme ----
@@ -307,7 +344,13 @@ hz_programme <- function(f) {
     tf_scores = data.frame(tf = rownames(sc), sc, row.names = NULL, check.names = FALSE))
 }
 
+# The published mouse-level p values, read from the promoted --sham-permutation run so that every
+# run carries them; hz_sham_permutation() refits all 210 relabellings and takes about an hour.
+HZ_SHAM_PERM <- "results/current/05_sex_polarised_zonation_gene_lipid_interactions/hormone_zonation/tables/fig5_sham_permutation.csv"
+
 hz_statistics <- function(f, x, rest, amp, fig5, fv, fig5v) {
+  perm <- utils::read.csv(HZ_SHAM_PERM)
+  stopifnot(perm$relabellings == 210L, perm$n_genes == 160L)
   v <- function(id, value, note) data.frame(id = id, value = value, note = note)
   g <- function(k, col) rest[[col]][rest$contrast == k]
   f5 <- function(k, col) fig5$summary[[col]][fig5$summary$contrast == k]
@@ -344,7 +387,11 @@ hz_statistics <- function(f, x, rest, amp, fig5, fv, fig5v) {
     v("fig5_f_testo_pct", f5("zon_f_testo", "pct_same_direction"), "per cent agreeing in direction"),
     v("fig5_vehicle_testable", f5v("zon_m_gdx", "n_genes"), "rule B: of the Figure 5 genes, those expressed in the vehicle fit"),
       v("fig5_vehicle_m_gdx_rho", f5v("zon_m_gdx", "rho_with_fcg_interaction"), "Figure S17C left: male gonadectomy reverses the FCG zonation axis (rule B)"),
-    v("fig5_vehicle_m_gdx_pct", f5v("zon_m_gdx", "pct_same_direction"), "per cent still agreeing in direction"))
+    v("fig5_vehicle_m_gdx_pct", f5v("zon_m_gdx", "pct_same_direction"), "per cent still agreeing in direction"),
+    v("fig5_sham_perm_rho_p", perm$p_one_sided[perm$statistic == "rho"],
+      "one-sided p of the sham sex rho, the ten shams relabelled (--sham-permutation; 1/210 is the floor)"),
+    v("fig5_sham_perm_pct_p", perm$p_one_sided[perm$statistic == "pct_same_direction"],
+      "one-sided p of the direction agreement, same relabellings"))
 }
 
 hz_check <- function(st) {
@@ -363,8 +410,18 @@ hz_check <- function(st) {
 }
 
 run_gdx_hormone_zonation <- function(args = commandArgs(TRUE)) {
-  usage <- "Rscript scripts/workflows/33_gdx_hormone_zonation.R --validate-only | --output=FRESH_DIR [--no-panels]"
+  usage <- "Rscript scripts/workflows/33_gdx_hormone_zonation.R --validate-only | --output=FRESH_DIR [--no-panels] | --sham-permutation=FRESH_DIR [--cores=N]"
   if (identical(args, "--help")) return(cat(usage, "\n"))
+  if (any(startsWith(args, "--sham-permutation="))) {
+    output <- analysis_assert_not_approved_output(sub("^[^=]*=", "", args[startsWith(args, "--sham-permutation=")]))
+    if (file.exists(output)) stop("Choose a fresh output directory: ", output, call. = FALSE)
+    cores <- args[startsWith(args, "--cores=")]
+    s <- hz_sham_permutation(if (length(cores)) as.integer(sub("^[^=]*=", "", cores)) else 1L)
+    dir.create(output, recursive = TRUE)
+    utils::write.csv(s$draws, file.path(output, "fig5_sham_permutation_draws.csv"), row.names = FALSE)
+    utils::write.csv(s$summary, file.path(output, "fig5_sham_permutation.csv"), row.names = FALSE)
+    return(print(s$summary, row.names = FALSE, digits = 4))
+  }
   panels <- !"--no-panels" %in% args
   args <- setdiff(args, "--no-panels")
   validate <- identical(args, "--validate-only")

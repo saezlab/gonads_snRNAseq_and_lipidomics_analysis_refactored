@@ -81,7 +81,7 @@ differ between sham females and males.
 
 The 173 Figure 5 genes, 160 of them expressed here, against the FCG interaction t:
 
-| Contrast | ρ | % same direction | Binomial p |
+| Contrast | ρ | % same direction | Binomial p (gene-level, descriptive) |
 | --- | --- | --- | --- |
 | Sham sex axis | **+0.686** | 88.8 | 4.3 × 10⁻²⁵ |
 | Male GDX | −0.513 | 23.1 | 5.5 × 10⁻¹² |
@@ -89,6 +89,22 @@ The 173 Figure 5 genes, 160 of them expressed here, against the FCG interaction 
 | Male GDX + E2 | +0.079 | 58.8 | 0.033 |
 | **Female GDX + T** | **+0.345** | 65.6 | 9.5 × 10⁻⁵ |
 | Female GDX + E2 | +0.093 | 53.8 | 0.39 |
+
+**The binomial p values above treat the 160 genes as independent observations, which they
+are not, and must not be quoted as evidence** (decided 1 January 2027). The unit of
+replication is the mouse. `--sham-permutation` refits the sham sex axis for every one of the
+choose(10, 4) = 210 ways of calling four of the ten shams male, both zones of a mouse moving
+together, and recomputes ρ and the agreement each time:
+
+| Statistic | Observed | 95% of relabelled shams | p, one-sided | p, two-sided |
+| --- | --- | --- | --- | --- |
+| ρ with the FCG interaction | +0.686 | −0.625 to +0.622 | **0.0048** | 0.0048 |
+| % same direction | 88.8 | 15.8 to 86.1 | **0.014** | 0.029 |
+
+The test is exact, and 1/210 = 0.0048 is the smallest p it can give, so ρ is as extreme as
+these ten mice allow. The result stands at the level of the mouse; only the p values change.
+The 210 refits take about 50 minutes on 32 cores, so they are run on their own and the
+promoted `fig5_sham_permutation.csv` is read back by every ordinary run.
 
 This is the first independent-cohort support for Figure 5, which otherwise rests on
 the FCG mice alone, and it tests the manuscript's previously untested claim that
