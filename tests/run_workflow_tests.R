@@ -2,6 +2,20 @@
 #'
 #' This script runs each workflow and checks for basic correctness.
 #' Run from project root with: source("tests/run_workflow_tests.R")
+#'
+#' WARNING: these are not isolated tests. run_workflow() source()s the real workflow scripts
+#' (01-06), which write their outputs into results/current and therefore OVERWRITE the committed
+#' results. Run it on a clean worktree so that `git status` shows exactly what changed, and never
+#' treat a run as read-only. The guard below makes that choice explicit.
+
+if (!nzchar(Sys.getenv("FCGL_ALLOW_RESULTS_OVERWRITE"))) {
+  stop(
+    "tests/run_workflow_tests.R re-runs workflows 01-06, which overwrite results/current.\n",
+    "  If that is what you want, re-run with FCGL_ALLOW_RESULTS_OVERWRITE=1, ideally on a clean\n",
+    "  worktree so the changes show up in `git status`.",
+    call. = FALSE
+  )
+}
 
 # ==============================================================================
 # Setup
