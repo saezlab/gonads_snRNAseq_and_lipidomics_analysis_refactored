@@ -268,9 +268,11 @@ def locate(doc: dict) -> tuple[dict[str, dict], list[dict], list[str]]:
         accepted, rejected = paragraph_variants(element)
         figure = legend_figure(accepted)
         signal = "legend (suggestions accepted)"
-        if figure is None:
+        if figure is None and accepted.strip():
             figure = legend_figure(rejected)
             signal = "legend (suggestions rejected)"
+        # A legend whose whole text is a pending deletion belongs to a figure
+        # that is leaving the Doc, and its number may already be another's.
         if figure is None:
             continue
         other = legend_figure(rejected if signal.endswith("accepted)") else accepted)
@@ -304,7 +306,14 @@ def locate(doc: dict) -> tuple[dict[str, dict], list[dict], list[str]]:
         located[figure] = image
         claimed.add(oid)
 
-    unidentified = [image for image in images if image["objectId"] not in claimed]
+    # An image that is itself a pending deletion is leaving with its legend.
+    leaving = {
+        piece["inlineObjectElement"]["inlineObjectId"]
+        for element in content for piece in _runs(element)
+        if piece.get("inlineObjectElement", {}).get("suggestedDeletionIds")
+    }
+    unidentified = [image for image in images
+                    if image["objectId"] not in claimed | leaving]
 
     # Document order, as corroboration only: figures must run in increasing
     # order down the page. Never used to name an image.
