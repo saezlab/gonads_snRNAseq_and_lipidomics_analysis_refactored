@@ -28,8 +28,23 @@ source("scripts/support_functions.R")
 source("scripts/core/wdsd_intake.R")
 # Both arguments name the RDS objects: since the CSV transports the default hepatocyte input is a
 # transport manifest, which readRDS() below cannot open.
-intake <- wp2_load_inputs(root, input_hepatocytes = file.path(root, "data/RNA/wdsd/wdsd_hep_pseudobulks.rds"),
-  input_zonation = analysis_path("historical_wdsd_zonation_rds", root))
+hepatocyte_input <- file.path(root, "data/RNA/wdsd/wdsd_hep_pseudobulks.rds")
+zonation_input <- analysis_path("historical_wdsd_zonation_rds", root)
+# This audit replays the frozen two-marker zonation, whose inputs live under miscellaneous/older_inputs/.
+# That tree is a local-only archive kept out of ordinary Git (docs/GITHUB_COMMIT_GUIDE.md;
+# docs/REPOSITORY_ORGANIZATION.md), so a fresh clone does not have it and wp2_load_inputs() stopped with a
+# bare "Missing WDSD input(s)". Skip instead, naming what is absent: nothing in the manuscript depends on
+# this replay, and the files are restored through the migration/recovery ledger
+# (docs/provenance/repository_migration_20261116.csv).
+absent <- c(hepatocyte_input, zonation_input)[!file.exists(c(hepatocyte_input, zonation_input))]
+if (length(absent)) {
+  cat("SKIP: tests/qa_cf453_provenance.R needs the local-only historical archive, which is not in this clone.\n")
+  cat(paste0("  missing: ", absent, "\n"), sep = "")
+  cat("  Restore miscellaneous/older_inputs/ from the migration/recovery ledger to run this audit.\n")
+  quit(save = "no", status = 0)
+}
+intake <- wp2_load_inputs(root, input_hepatocytes = hepatocyte_input,
+  input_zonation = zonation_input)
 # The two-marker zones belong with the hepatocyte object the zone pseudobulks were cut from. A hepatocyte object
 # whose nuclei were selected again has the same file name and passes the transform checks, but its counts need
 # not contain those zones.

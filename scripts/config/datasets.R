@@ -153,12 +153,28 @@ DATASETS <- list(
 
   validation_expt2 = list(
     lipid = list(
-      file = "data/metabolomics/lipidomics_expt2.csv",  # not remapped 22 Dec: sx42 wells, no Workflow 49 table
+      file = "data/metabolomics/lipidomics_expt2.csv",  # not remapped 22 Dec: no Workflow 49 table
       log_transform = TRUE,
       clean_names = TRUE
     ),
     description = "Validation experiment 2: Additional siRNA knockdowns",
-    notes = "Second batch including Sult3a1, Mtmr11, Abcb1a"
+    notes = paste(
+      "The description above does NOT match the file this entry points at, and the entry is read by no",
+      "workflow (the name validation_expt2 appears nowhere else in the repository).",
+      "Identified 1 January 2027: the file named above is the facility run CSB214",
+      "(10 May 2024), 21 FCG liver samples, not a knockdown plate. Its 20 sx42_* headers are FCG mouse",
+      "ids, not plate wells. Every one of its 21 sample columns correlates r = 1.0000 over all 941",
+      "shared features with one column of the facility export",
+      "misc/data/tg_lipidomics_csb214_20240510/AllLipidFeatures/RawData/RawData_curated.txt, and the",
+      "941 shared Alignment IDs agree on Average Mz to < 0.001. The 20 named mice are exactly the 10",
+      "FCG XXO mice and 10 of the 11 FCG XXT mice; the 21st column still carries its raw file name,",
+      "CSB214-3, and by elimination is the remaining XXT mouse, sx42_3. It is not renamed here because",
+      "the file's byte count is recorded in",
+      "results/revision_controls/task07_internal_standard/input_inventory.csv and renaming would make",
+      "that committed result stale until Workflow 41 is re-run.",
+      "Whether the Sult3a1 / Mtmr11 / Abcb1a plate this entry describes exists under another path is",
+      "open; validation_expt1's file is likewise absent from the repository."
+    )
   ),
 
   validation_20250319 = list(
