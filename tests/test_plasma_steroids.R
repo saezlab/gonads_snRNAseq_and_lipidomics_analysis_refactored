@@ -137,3 +137,49 @@ invisible(utils::capture.output(result <- workflow$run_gdxhr_steroid_response("-
 stopifnot(all(result$statistics$matches))
 
 cat("Plasma steroid tables, the GDXHR 38/22 exclusion rules and the cited values all check out.\n")
+
+# ---- Workflow 60: the FCG gradient bound -------------------------------------------
+# What a later change could break silently here is the DIRECTION of the circularity
+# correction. The raw bound divides by a span estimated from the same animals that chose
+# the genes, so it is optimistic; if a refactor ever made `corrected` smaller than `raw`,
+# the reviewer response would quote a tighter bound than the data support and nothing else
+# would complain. That, the 43-mouse rule and the quoted numbers are asserted.
+gb_dir <- "results/current/60_fcg_steroid_gradient"
+if (dir.exists(gb_dir)) {
+  scores <- utils::read.csv(file.path(gb_dir, "fcg_steroid_scores.csv"), stringsAsFactors = FALSE)
+  models <- utils::read.csv(file.path(gb_dir, "fcg_gradient_models.csv"), stringsAsFactors = FALSE)
+  bounds <- utils::read.csv(file.path(gb_dir, "fcg_gradient_bounds.csv"), stringsAsFactors = FALSE)
+  cross <- utils::read.csv(file.path(gb_dir, "fcg_crossfit_bound.csv"), stringsAsFactors = FALSE)
+  head <- utils::read.csv(file.path(gb_dir, "fcg_headline_bound.csv"), stringsAsFactors = FALSE)
+
+  # The 43-mouse rule, in the documented group sizes. The six XYM (WT) males are not here.
+  stopifnot("Workflow 60 is not on the 43 FCG mice" = nrow(scores) == 43L)
+  stopifnot(identical(as.integer(table(scores$group)[c("XXO", "XXT", "XYO", "XYT")]),
+    c(10L, 11L, 11L, 11L)))
+  stopifnot(!any(grepl("WT", scores$group)))
+  # The score must still separate the gonads, or the span it is scaled by is meaningless.
+  stopifnot("The FCG sex score no longer separates the gonads" =
+    mean(scores$score_span[scores$gonadal_type == "Testes"]) -
+    mean(scores$score_span[scores$gonadal_type == "Ovaries"]) > 0.9)
+
+  # No bound is ever taken from a model that has not adjusted for gonad.
+  stopifnot(!any(bounds$model %in% models$model[models$circular]))
+  # The conditional testosterone null: a null, and bounded.
+  row <- models[models$model == "all 43, ~gonad + hormone" & models$hormone == "Testosterone", ]
+  stopifnot(nrow(row) == 1L, row$n == 43L, row$p_value > 0.05)
+  stopifnot(abs(row$observed_log2_range - 6.66) < 0.1)
+
+  # The correction must run in the conservative direction and be real but not huge.
+  stopifnot("The circularity correction has inverted" = cross$inflation_ratio > 1)
+  stopifnot(cross$inflation_ratio < 2, cross$splits >= 100L)
+  stopifnot(all(head$corrected > head$raw))
+  # The two numbers reviewer point 1.7 quotes, as Workflow 60 produces them.
+  want <- c(pct_of_span_per_doubling = 3.05, pct_of_span_over_observed_range = 20.3)
+  got <- stats::setNames(head$corrected, head$quantity)[names(want)]
+  stopifnot("The bound quoted in reviewer point 1.7 has moved" =
+    all(abs(got - want) < 0.15 * want))
+  cat("Workflow 60 bound checks passed: corrected bound",
+    signif(got[[1L]], 3), "% per doubling,", signif(got[[2L]], 3), "% over range\n")
+} else {
+  cat("Workflow 60 outputs absent; skipping (run 60_fcg_steroid_gradient_bound.R)\n")
+}
