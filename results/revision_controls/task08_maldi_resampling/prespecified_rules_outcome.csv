@@ -1,0 +1,7 @@
+"rule","statement","observed","passed"
+"R1","Every Figure 4H statistic takes one value per ion x mouse x zone, and the reproduction from core_zone_means.csv matches the published log2FC to < 1e-4","max |difference| from published log2FC = 4.66e-15; 0 of 497 categories changed",TRUE
+"R2a","At least 80 % of unflagged ions keep their published category in at least half of the bootstrap replicates","0.978",TRUE
+"R2b","Among ions in one of the four zoned-and-sex-biased quadrants, at least 80 % keep the sign of the combined zonation effect in at least 95 % of replicates","0.996 (235 quadrant ions)",TRUE
+"R3","Removing any one mouse changes none of the four category counts by more than 25 % of its published value","0.409",FALSE
+"R4","Pearson correlation between pixel-weighted and equal-weight combined effects >= 0.99 for both effects","zonation r = 0.9991, sex r = 0.9999",TRUE
+"R5","The pixel-level p value is smaller than the mouse-level p value by more than three orders of magnitude at a comparable effect size","303.6 orders of magnitude",TRUE

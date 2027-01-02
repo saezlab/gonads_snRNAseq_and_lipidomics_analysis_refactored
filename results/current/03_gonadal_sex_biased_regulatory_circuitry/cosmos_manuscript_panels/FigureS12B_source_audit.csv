@@ -1,4 +1,0 @@
-"source","target","action","source_record","reason"
-"Gene__Cebpa","Gene__Pld1","omit_from_display","docs/cosmos_factor1_ko_validation_targets.md","The audited promoter study supports CEBPB in adipocytes."
-"Gene__Gata6","Gene__Mapk1","omit_from_display","docs/cosmos_factor1_ko_validation_targets.md","The audited source shows ERK phosphorylation of GATA6."
-"Gene__Cebpb","Gene__Pld1","add_unscored_extension","docs/cosmos_factor1_ko_validation_targets.md","Source-corrected literature extension from the adipocyte promoter study."

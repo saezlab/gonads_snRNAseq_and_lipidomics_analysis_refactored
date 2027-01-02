@@ -1,6 +1,6 @@
 ### Figure S14 panels ###
 #
-# Primary hepatocyte markers and prespecified knockdown efficiency.
+# Primary hepatocyte markers and stated knockdown efficiency.
 #
 # Sections in this file:
 #   S14A
@@ -12,7 +12,7 @@
 # supp_figures/FigureS14.pdf by the call at the end.
 #
 # NOTE: object names inside each section keep the suffix they had before the
-# scripts were split one-per-figure on 2026-11-28 (e.g. _s7e in what is now
+# scripts were split one-per-figure (e.g. _s7e in what is now
 # S15C). Only the published panel ids were rewritten; the suffixes are local
 # to their section and renaming them would have touched far more code.
 
@@ -20,7 +20,7 @@
 ### Fig. S14 - Primary hepatocyte marker dot plot (S14A) ###
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces the dead absolute path /home/j083d/scripts/fcgl_paper (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -29,7 +29,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(ggplot2)
@@ -175,7 +175,7 @@ ggsave(
 )
 
 
-### Fig. S14 - Knockdown efficiency of prespecified siRNAs (S14B) ###
+### Fig. S14 - Knockdown efficiency of stated siRNAs (S14B) ###
 #
 # Primary hepatocyte siRNA round CSB336 (bulk RNA-seq, Nov 2026): Neg2 control
 # and Pld1, Pld1 + Pld2, Rxra, Cebpb and Pla2g4a siRNAs, 4 replicates each.
@@ -208,7 +208,7 @@ s7_fit_limma <- function(counts, gene_name, condition, block, control, keep_gene
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
   design <- model.matrix(~ 0 + cond + block)
   colnames(design) <- sub("^cond", "", colnames(design))
-  fit <- lmFit(voom(y, design), design)
+  fit <- lmFit(voom(y, design, adaptive.span = FALSE), design)
   kd <- setdiff(make.names(lev), make.names(control))
   cm <- makeContrasts(contrasts = paste0(kd, " - ", make.names(control)), levels = design)
   fit2 <- eBayes(contrasts.fit(fit, cm))

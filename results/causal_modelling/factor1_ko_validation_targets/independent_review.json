@@ -160,7 +160,7 @@
     "frozen_paths": 44,
     "source_corrected_unscored_paths": 8
   },
-  "report": "/Users/dugourd/Library/CloudStorage/Dropbox/FCGL_FirstSubmission/gonads_snRNAseq_and_lipidomics_analysis_refactored/docs/cosmos_factor1_ko_validation_targets.md",
+  "report": "docs/cosmos_factor1_ko_validation_targets.md",
   "report_sha256": "db4b741f267bca8389355a2c72faf8f10f7242be02d1ec610257be7454d184f8",
   "scope": "Independent read-only checks of final report/config/exports against frozen graphs, actual expression audit and original TF activity table. Primary-source claims checked against previously verified literature catalog; no new systematic source review, rescoring, or repository mutation.",
   "material_qualifications": [

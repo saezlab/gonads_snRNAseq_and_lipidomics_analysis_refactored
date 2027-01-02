@@ -1,0 +1,6 @@
+"role","path","sha256"
+"class_order","results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_gonadal.csv","a8c73740cd95e500893c46fa70f94a9ff499b0c06dd13b810b793b4d05a3bef7"
+"lipids","results/current/06_western_diet_and_gene_lipid_circuitry/cf453_direct_diet/tables/lipid_results.csv","f4b9ff5adac4c8617f345155c87a683031f44fe6b30475bce34ae36fb8c212de"
+"edges","results/current/06_western_diet_and_gene_lipid_circuitry/cf453_rewiring/source_data/cf453_rewiring_edges.csv","d2de67151e2a96749f27304713cfe221e420abfd5108ed696271c4e705fa9feb"
+"hepatocytes","data/RNA/pseudobulk_csv/wdsd_hepatocytes/manifest.json","119b9b83600fd6bd4773d008764d2b8bdb96a35a1181e1983a95d5f5c4ab4c3f"
+"fcg_zonation","data/RNA/pseudobulk_csv/current_fcg_zonation/manifest.json","1e5cd5a293f9c6cf3e1968ec5a0cd8c06cb3b7296b004fd3e7c1e1704dddc37c"

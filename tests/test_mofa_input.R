@@ -15,6 +15,7 @@
 #' - Exact numeric values (within floating point tolerance)
 #' - Exact view assignments
 
+if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 library(readr)
 library(reshape2)
 library(dplyr)
@@ -43,7 +44,7 @@ cat("Loading data...\n")
 scaled_RNA <- load_rna_data(verbose = FALSE)
 
 # Load lipidomic data
-load("data/metabolomics/lipidomic.RData")
+lipidomic <- read.csv("data/metabolomics/lipidomic_log2_1254x48.csv.gz", row.names = 1, check.names = FALSE)
 
 cat("  RNA:", nrow(scaled_RNA), "genes x", ncol(scaled_RNA), "samples\n")
 cat("  Lipidomic:", nrow(lipidomic), "lipids x", ncol(lipidomic), "samples\n\n")
@@ -63,6 +64,11 @@ targets_old$sample <- gsub("_[A-Z].*", "", targets_old$sample)
 scaled_RNA_old <- scaled_RNA
 names(scaled_RNA_old) <- gsub("_Testes", "", names(scaled_RNA_old))
 names(scaled_RNA_old) <- gsub("_Ovaries", "", names(scaled_RNA_old))
+# The current RNA files write sx42-1 where the lipid matrix writes sx42_1. The original code ran on
+# RNA names that already matched and on the mice present in both tables; give it the same input.
+names(scaled_RNA_old) <- gsub("-", "_", names(scaled_RNA_old))
+lipidomic_old <- lipidomic[, names(lipidomic) %in% gsub("_[A-Z].*", "", names(scaled_RNA_old))]
+stopifnot(ncol(lipidomic_old) == 43L)
 
 # Prepare RNA for MOFA
 scaled_RNA_old$feature <- row.names(scaled_RNA_old)
@@ -72,10 +78,10 @@ RNA_MOFA_old$view <- gsub(".*_", "", RNA_MOFA_old$variable)
 RNA_MOFA_old$variable <- gsub("_[A-Z].*", "", RNA_MOFA_old$variable)
 names(RNA_MOFA_old) <- c("feature", "sample", "value", "view")
 RNA_MOFA_old <- RNA_MOFA_old[, c(2, 1, 4, 3)]
-RNA_MOFA_old <- RNA_MOFA_old[RNA_MOFA_old$sample %in% names(lipidomic), ]
+RNA_MOFA_old <- RNA_MOFA_old[RNA_MOFA_old$sample %in% names(lipidomic_old), ]
 
 # Prepare lipidomic for MOFA
-lipidomic_MOFA_old <- lipidomic
+lipidomic_MOFA_old <- lipidomic_old
 lipidomic_MOFA_old$feature <- row.names(lipidomic_MOFA_old)
 lipidomic_MOFA_old <- melt(lipidomic_MOFA_old)
 lipidomic_MOFA_old$variable <- as.character(lipidomic_MOFA_old$variable)
@@ -86,6 +92,7 @@ names(lipidomic_MOFA_old) <- c("feature", "sample", "value", "view")
 MOFA_data_old <- as.data.frame(rbind(RNA_MOFA_old, lipidomic_MOFA_old))
 MOFA_data_old$feature <- paste(MOFA_data_old$feature, MOFA_data_old$view, sep = "_")
 
+stopifnot(nrow(RNA_MOFA_old) > 0L, nrow(lipidomic_MOFA_old) > 0L)
 cat("  OLD method complete:\n")
 cat("    Rows:", nrow(MOFA_data_old), "\n")
 cat("    Samples:", length(unique(MOFA_data_old$sample)), "\n")
@@ -358,3 +365,4 @@ if (all_tests_pass) {
 
 cat(paste(rep("=", 80), collapse = ""), "\n")
 cat("\n")
+if (!all_tests_pass) stop("MOFA input test failed; see above.")

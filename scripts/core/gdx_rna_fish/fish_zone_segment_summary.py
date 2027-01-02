@@ -4,7 +4,7 @@
 usage: python -I fish_zone_segment_summary.py <out_dir>
 reads  <out_dir>/segment_per_slide.csv, segment_tiles.csv
 writes <out_dir>/segment_tests.csv, segment_tile_summary.csv,
-       fish_zone_segment.pdf/.png
+       fish_zone_segment.pdf
 
 Tests (Welch t, two-sided): male GDX vs male sham and female sham vs male sham,
 for % PP under the main two-probe rule, the single-probe rules, and the
@@ -127,4 +127,3 @@ fig.suptitle("Pericentral / periportal segmentation, csb177 RNA-FISH (local z, i
              "mean ± SD; open = no pump; Welch t)", fontsize=8)
 fig.tight_layout()
 fig.savefig(os.path.join(out, "fish_zone_segment.pdf"))
-fig.savefig(os.path.join(out, "fish_zone_segment.png"), dpi=200)

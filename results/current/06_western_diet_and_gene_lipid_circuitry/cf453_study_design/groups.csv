@@ -1,0 +1,5 @@
+"group","sex","diet","mice","liver_weight_g","macrovesicular_steatosis","length","droplets"
+"Female-SD","Female","SD",7,0.815571428571429,0,0.801876340184127,0
+"Female-WD","Female","WD",7,1.0453,0.428571428571429,0.871031207651971,7
+"Male-SD","Male","SD",7,1.05985714285714,0,0.87505599047377,0
+"Male-WD","Male","WD",7,1.58175714285714,1,1,16

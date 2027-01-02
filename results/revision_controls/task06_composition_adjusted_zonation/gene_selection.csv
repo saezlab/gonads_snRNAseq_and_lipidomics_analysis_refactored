@@ -1,0 +1,3 @@
+"selection","threshold","n_genes","n_of_published_173_kept","fraction_kept","testes_pericentral","testes_periportal","ovaries_pericentral","ovaries_periportal","verdict"
+"published",4.4,173,173,1,93,39,17,24,NA
+"composition-adjusted",4.4,174,172,0.994219653179191,94,39,17,24,"mixed"

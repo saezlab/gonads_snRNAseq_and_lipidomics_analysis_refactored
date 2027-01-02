@@ -1,0 +1,14 @@
+"id","expected","reproduced","matches"
+"genes_tested",14149,14149,TRUE
+"sham_sex_zonation_genes",57,57,TRUE
+"vehicle_genes_tested",12883,12883,TRUE
+"vehicle_mice",22,22,TRUE
+"vehicle_sham_sex_zonation_genes",99,99,TRUE
+"rho_m_gdx",-0.871,-0.871,TRUE
+"rho_m_testo",0.779,0.779,TRUE
+"rho_f_testo",0.606,0.606,TRUE
+"fig5_testable",160,160,TRUE
+"fig5_sham_sex_rho",0.686,0.686,TRUE
+"fig5_m_testo_rho",0.594,0.594,TRUE
+"fig5_vehicle_testable",153,153,TRUE
+"fig5_vehicle_m_gdx_rho",-0.542,-0.542,TRUE

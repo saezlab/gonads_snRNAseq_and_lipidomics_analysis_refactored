@@ -1,0 +1,3 @@
+"edge_set","n_edges","cor_pooled_axis","r_squared","median_abs_r_pooled","median_abs_r_axis","median_abs_r_within","median_axis_share","sign_given_by_axis"
+"all tracked edges",540796,0.848894528670749,0.720621920807133,0.1949185,0.136425,0.08840935,0.831059794757616,0.802572504234499
+"displayed edges (|r| >= 0.65)",11909,0.977714355202233,0.955925360368518,0.710798,0.666145,0.0498543,0.937601683857839,0.996977076160887

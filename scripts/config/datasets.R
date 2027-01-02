@@ -21,7 +21,7 @@ DATASETS <- list(
 
   # Four Core Genotypes (FCG) - Main Dataset
   # =========================================
-  # This is the primary dataset for the study, containing ~466,986 high-quality nuclei
+  # This is the primary dataset for the study, containing 466,412 high-quality nuclei
   # from 43 FCG livers + 5 wild-type males.
   # Samples are pseudobulked by cell type and mouse ID.
   fcg_main = list(
@@ -35,7 +35,7 @@ DATASETS <- list(
       n_splits = 3
     ),
     lipid = list(
-      file = "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
+      file = "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -59,7 +59,7 @@ DATASETS <- list(
       n_splits = 3
     ),
     lipid = list(
-      file = "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
+      file = "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -83,7 +83,7 @@ DATASETS <- list(
       source_rds = "data/RNA/gdx_pseudobulks.rds"
     ),
     lipid = list(
-      file = "data/metabolomics/lipidomics_gdxhr.csv",
+      file = "data/metabolomics/gdx_hormone_csb177_merged.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -107,7 +107,7 @@ DATASETS <- list(
       source_rds_local = analysis_path("current_fcg_zonation_rds")
     ),
     lipid = list(
-      file = "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
+      file = "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -127,7 +127,7 @@ DATASETS <- list(
       source_rds = "data/RNA/gdxhr_heps_zonationsubclustered_pseudobulk_group_20241028.rds"
     ),
     lipid = list(
-      file = "data/metabolomics/lipidomics_gdxhr.csv",
+      file = "data/metabolomics/gdx_hormone_csb177_merged.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -143,7 +143,7 @@ DATASETS <- list(
 
   validation_expt1 = list(
     lipid = list(
-      file = "data/metabolomics/lipidomics_gonad_validation.csv",
+      file = "data/metabolomics/lipidomics_gonad_validation.csv",  # absent from the repository; not remapped
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -153,17 +153,33 @@ DATASETS <- list(
 
   validation_expt2 = list(
     lipid = list(
-      file = "data/metabolomics/lipidomics_expt2.csv",
+      file = "data/metabolomics/lipidomics_expt2.csv",  # not remapped 22 Dec: no Workflow 49 table
       log_transform = TRUE,
       clean_names = TRUE
     ),
     description = "Validation experiment 2: Additional siRNA knockdowns",
-    notes = "Second batch including Sult3a1, Mtmr11, Abcb1a"
+    notes = paste(
+      "The description above does NOT match the file this entry points at, and the entry is read by no",
+      "workflow (the name validation_expt2 appears nowhere else in the repository).",
+      "Identified 1 January 2027: the file named above is the facility run CSB214",
+      "(10 May 2024), 21 FCG liver samples, not a knockdown plate. Its 20 sx42_* headers are FCG mouse",
+      "ids, not plate wells. Every one of its 21 sample columns correlates r = 1.0000 over all 941",
+      "shared features with one column of the facility export",
+      "misc/data/tg_lipidomics_csb214_20240510/AllLipidFeatures/RawData/RawData_curated.txt, and the",
+      "941 shared Alignment IDs agree on Average Mz to < 0.001. The 20 named mice are exactly the 10",
+      "FCG XXO mice and 10 of the 11 FCG XXT mice; the 21st column still carries its raw file name,",
+      "CSB214-3, and by elimination is the remaining XXT mouse, sx42_3. It is not renamed here because",
+      "the file's byte count is recorded in",
+      "results/revision_controls/task07_internal_standard/input_inventory.csv and renaming would make",
+      "that committed result stale until Workflow 41 is re-run.",
+      "Whether the Sult3a1 / Mtmr11 / Abcb1a plate this entry describes exists under another path is",
+      "open; validation_expt1's file is likewise absent from the repository."
+    )
   ),
 
   validation_20250319 = list(
     lipid = list(
-      file = "data/metabolomics/lipidomics_20250319transfections.csv",
+      file = "data/metabolomics/transfections_hepatocytes_20250319_merged.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -173,7 +189,7 @@ DATASETS <- list(
 
   validation_20250325 = list(
     lipid = list(
-      file = "data/metabolomics/lipidomics_20250325transfections.csv",
+      file = "data/metabolomics/transfections_hepatocytes_20250325_merged.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -183,7 +199,7 @@ DATASETS <- list(
 
   validation_20250423 = list(
     lipid = list(
-      file = "data/metabolomics/lipidomics_20250423transfections.csv",
+      file = "data/metabolomics/transfections_hepatocytes_20250423_merged.csv",
       log_transform = TRUE,
       clean_names = TRUE
     ),
@@ -191,9 +207,9 @@ DATASETS <- list(
     notes = "Final validation round"
   ),
 
-  # PNPLA3 Knockout Dataset
-  # =======================
-  # Side project examining PNPLA3 knockout effects
+  # PNPLA3 Heterozygous Knockout Dataset
+  # ====================================
+  # Side project examining heterozygous Pnpla3 knockout (hetKO) against control
   pnpla3ko = list(
     rna = list(
       source_rds = "data/RNA/pnpla3ko_sci_pseudobulks.rds",
@@ -204,7 +220,7 @@ DATASETS <- list(
       split = TRUE,
       n_splits = 3
     ),
-    description = "PNPLA3 knockout comparison dataset",
+    description = "PNPLA3 heterozygous knockout versus control dataset",
     notes = "Side project not included in main manuscript"
   ),
 
@@ -218,8 +234,8 @@ DATASETS <- list(
       split = TRUE,
       n_splits = 3
     ),
-    description = "PNPLA3 knockout with zonation analysis",
-    notes = "Zonation-specific analysis for PNPLA3 KO"
+    description = "PNPLA3 heterozygous knockout versus control, with zonation analysis",
+    notes = "Zonation-specific analysis for PNPLA3 hetKO"
   )
 )
 

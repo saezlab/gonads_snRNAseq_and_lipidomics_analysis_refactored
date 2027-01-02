@@ -1,0 +1,2 @@
+"rule","rna_or","rna_p","protein_or","protein_p","verdict"
+"RNA enrichment on the proteome-detected universe decides it",1.22069674074141,0.494756175406649,3.24803614926208,7.52853248162987e-06,"REAL: the RNA odds ratio stays near 1 on the matched universe while protein does not."

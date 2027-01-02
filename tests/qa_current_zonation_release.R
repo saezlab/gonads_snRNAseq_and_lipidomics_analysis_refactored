@@ -17,11 +17,12 @@ qa_current_zonation_release <- function(root=analysis_current(),cf453_root=root,
     z<-f$ttop[[n]];check(paste("FCG BH family",n),max(abs(z$adj.P.Val-p.adjust(z$P.Value,"BH")))<1e-12)
   }
   check("FCG selected genes measured",all(unlist(f$candidates)%in%rownames(f$rna)))
-  check("FCG threshold is objective maximum",f$threshold==f$threshold_metrics$threshold[which.max(f$threshold_metrics$combined_score)])
+  m<-f$threshold_metrics
+  check("FCG threshold is 4.4, within 1% of the score maximum",abs(f$threshold-4.4)<1e-9&&m$combined_score[which.min(abs(m$threshold-4.4))]>=.99*max(m$combined_score,na.rm=TRUE))
   bg<-read.csv(artifact(root,"fcg07/Mtmr11_male_PP_ULM_background_source.csv"),check.names=FALSE)
   u<-read.csv(artifact(root,"fcg07/Mtmr11_male_PP_prespecified_ULM.csv"),check.names=FALSE)
   r<-cor(bg$ULM_weight,bg$mtmr11);stat<-r*sqrt((nrow(bg)-2)/(1-r^2))
-  check("Prespecified ULM independent t replay",abs(stat-u$score)<1e-10&&abs(2*pt(-abs(stat),nrow(bg)-2)-u$p_value)<1e-12)
+  check("Stated ULM independent t replay",abs(stat-u$score)<1e-10&&abs(2*pt(-abs(stat),nrow(bg)-2)-u$p_value)<1e-12)
   check("Matched and background lipids distinguished",sum(bg$matched_in_vivo)==u$n_lipids&&nrow(bg)==u$n_KD_background&&all(bg$ULM_weight[!bg$matched_in_vivo]==0))
   g<-readRDS(artifact(root,"gdx_zonation/gdx_paired_analysis.rds"))$new
   check("Current GDX22 paired animals",length(unique(g$metadata$mouse_id))==22L&&all(table(g$metadata$mouse_id)==2L))

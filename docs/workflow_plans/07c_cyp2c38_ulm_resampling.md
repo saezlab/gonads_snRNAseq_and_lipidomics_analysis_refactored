@@ -10,12 +10,11 @@ destination. There is no CLI `--previous`/`--parent`, report-only or resume mode
 
 Even `--validate-only` reads base `log2_analysis_matrix.csv`,
 `sample_manifest.csv`, `feature_annotation_and_QC_ledger.csv` and
-`limma_fits.rds`; it refits/replays the observed KO model but performs no
-resampling or writes. A full follow-up additionally reads base
-`combined_bootstrap_draws.csv` and `permutation_draws.csv`. The generated fit RDS
-is ignored in Git: restore/regenerate this fixed parent or use the complete
-Workflow11, which passes fresh intake during validation and its fresh base
-outputs during execution. The new follow-up destination must be empty.
+`t_statistic_matrix.csv`; it refits the observed KO model and compares its
+t statistics with that table, but performs no resampling or writes. A full follow-up additionally reads base
+`combined_bootstrap_draws.csv` and `permutation_draws.csv`. All these inputs are committed. The complete
+Workflow11 passes fresh intake during validation and its fresh base outputs
+during execution. The new follow-up destination must be empty.
 
 Options are `--bootstraps`, `--permutations`, `--seed`, `--workers`, `--output`,
 `--calibration-datasets`, `--calibration-inner`, `--injection-datasets` and
@@ -62,8 +61,10 @@ banks, distribution and previous-bootstrap variance diagnostics, nested null
 and injection tables in `diagnostics/`, input/code SHA256, provenance/session,
 three-page `plots/ULM_concordance.pdf` and self-contained `README.md`.
 `scripts/reports/build_cyp2c38_ulm_pdf.py` renders that Markdown with the vector
-figure appendix. It needs reportlab/pypdf and DejaVu fonts; the bundled Codex
-Python runtime is suitable. Report copies are saved in sibling Meeting_Summaries.
+figure appendix, and with `--report=validation` the Workflow 07b report
+`WP1_Cyp2c38_in_vivo_results.pdf`. It needs the packages of
+`envs/python_figure_reports.txt` and `--font-dir`, a folder with the DejaVu Sans
+fonts (matplotlib ships them in `mpl-data/fonts/ttf`).
 
 Calibration simulates global absence of KO effects using fitted whole-mouse
 HC2 vectors with sign-symmetric errors, then performs a fresh contrast-specific

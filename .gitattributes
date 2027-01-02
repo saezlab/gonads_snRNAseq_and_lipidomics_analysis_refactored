@@ -68,10 +68,7 @@ miscellaneous/** -text !eol
 
 # New frozen inputs, engine copies and provenance must retain their recorded
 # byte-level identities when staged and checked out on another platform.
-data/metabolomics/cyp2c38ko/** -text !eol
-data/metabolomics/fcg/** -text !eol
-data/metabolomics/wd/** -text !eol
-data/metabolomics/wdsd/** -text !eol
+data/metabolomics/** -text !eol
 data/proteomics/cyp2c38ko/** -text !eol
 data/wp*_input_migration_manifest.csv -text !eol
 docs/provenance/** -text !eol
@@ -85,10 +82,9 @@ support/cosmos_mouse/moon_currency_*.csv -text !eol
 # docs/provenance/offrepo_data_import_20261212.csv. Keep their exact bytes.
 data/RNA/primary_hepatocytes/** -text !eol
 data/cohorts/** -text !eol
-data/published/** -text !eol
-data/human_gse210077/** -text !eol
+data/external/** -text !eol
 data/phenotyping/** -text !eol
 data/maldi_msi/expt2/derived/** -text !eol
+data/maldi_msi/expt2/affinder/** -text !eol
 data/Xenium/Xenium_Zonation_JPC.csv -text !eol
 data/Xenium/genes.csv -text !eol
-data/lipidomics_xo/**/*.txt -text !eol

@@ -5,7 +5,7 @@
 # Sections in this file:
 #   S6A
 #   S6B
-#   S6C (added 2026-12-01; writes Table S8)
+#   S6C (writes Table S8)
 #
 # One script per published supplementary figure. Each section loads its own
 # libraries and data, so any section can be run on its own; there is no shared
@@ -13,7 +13,7 @@
 # supp_figures/FigureS6.pdf by the call at the end.
 #
 # NOTE: object names inside each section keep the suffix they had before the
-# scripts were split one-per-figure on 2026-11-28 (e.g. _s7e in what is now
+# scripts were split one-per-figure (e.g. _s7e in what is now
 # S15C). Only the published panel ids were rewritten; the suffixes are local
 # to their section and renaming them would have touched far more code.
 
@@ -23,7 +23,7 @@
 # release the previous section before loading this one, or the accumulated
 # Seurat objects get the process killed partway through.
 ## ---- locate this script's own directory ------------------------------------
-## Replaces the dead absolute path /home/j083d/scripts/fcgl_paper (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -32,10 +32,10 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
-rm(list = ls()); invisible(gc())  # sections are self-contained (see header):
+rm(list = setdiff(ls(), ls(pattern = "^(FCGL_|fcgl_)"))); invisible(gc())  # sections are self-contained (see header):
 
 library(Seurat)
 library(dplyr)
@@ -172,7 +172,7 @@ immune_counts %>%
 
 # release the previous section before loading this one, or the accumulated
 # Seurat objects get the process killed partway through.
-rm(list = ls()); invisible(gc())  # sections are self-contained (see header):
+rm(list = setdiff(ls(), ls(pattern = "^(FCGL_|fcgl_)"))); invisible(gc())  # sections are self-contained (see header):
 
 # decoupleR ulm scores (GO gene sets, MSigDB m5 v2023.2, minsize = 5) on the
 # per-cell-type limma t-values, contrast "Testes vs Ovaries" (positive = higher
@@ -250,7 +250,7 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS6B_pathway_enrichmen
 
 ### Fig. S6 - Hormone receptor expression by liver cell type (S6C) ###
 #
-# Added 2026-12-01 for Reviewer 1 minor point 2 / Reviewer 2 point 2 (direct
+# Added for Reviewer 1 minor point 2 / Reviewer 2 point 2 (direct
 # vs GH-mediated route; the binding overlap and GH-responsive TFs are
 # S7E-F, this panel sits in S6 because S7 has no room). Expression of the growth hormone receptor (Ghr) and the
 # sex steroid receptors (Esr1, Ar, Esr2, Gper1) in each liver cell type of the
@@ -265,10 +265,10 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS6B_pathway_enrichmen
 # NOTE (numbers, computed): hepatocytes, all 43 mice, mean CPM: Ghr 7,433,
 # Esr1 412, Ar 76, Esr2 0.2, Gper1 0.1 (Ovaries / Testes: Ghr 6,766 / 8,070;
 # Esr1 628 / 206; Ar 91 / 62). Esr1 is highest in stellate cells relative to
-# Ghr (506 CPM). Values of 9,068 / 506 / 93 CPM in a letter draft (2026-12-01)
+# Ghr (506 CPM). Values of 9,068 / 506 / 93 CPM in a letter draft
 # are not reproduced by this or any other FCG / GDX pseudobulk object.
 
-rm(list = ls()); invisible(gc())  # sections are self-contained (see header)
+rm(list = setdiff(ls(), ls(pattern = "^(FCGL_|fcgl_)"))); invisible(gc())  # sections are self-contained (see header)
 
 library(Seurat)
 library(edgeR)

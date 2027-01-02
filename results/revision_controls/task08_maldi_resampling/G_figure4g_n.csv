@@ -1,0 +1,12 @@
+"quantity","value","source","table_s30_row"
+"Experiment 4: mice (one TMA core each)",6,"data/maldi_msi/expt4/samples.csv","female 3, male 3 mice; 497 unflagged ions | 6 mice"
+"Experiment 4: female mice",3,"data/maldi_msi/expt4/samples.csv",NA
+"Experiment 4: male mice",3,"data/maldi_msi/expt4/samples.csv",NA
+"Experiment 4: TMA cores",6,"data/maldi_msi/expt4/samples.csv",NA
+"Experiment 4: MALDI pixels (all)",550497,"data/maldi_msi/expt4/pixels.csv.gz",NA
+"Experiment 4: tissue pixels zoned by FISH",477404,"data/maldi_msi/expt4/pixels.csv.gz",NA
+"Experiment 2: mice (one whole section each)",2,"data/maldi_msi/expt2/sections.csv",NA
+"Experiment 2: female mice",1,"data/maldi_msi/expt2/sections.csv",NA
+"Experiment 2: male mice",1,"data/maldi_msi/expt2/sections.csv",NA
+"Experiment 2: MALDI pixels (all)",380950,"data/maldi_msi/expt2/pixels.csv.gz",NA
+"Experiment 2: tissue pixels zoned by FISH",341698,"data/maldi_msi/expt2/pixels.csv.gz",NA

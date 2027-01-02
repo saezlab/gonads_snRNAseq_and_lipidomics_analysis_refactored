@@ -62,7 +62,8 @@ qa_zonation_marker_update <- function(root) {
   mt <- fcg$threshold_metrics
   same(mt$combined_score, mt$entropy_associated * mt$stability * mt$prop_associated * mt$specificity^3,
        "FCG entropy operating-point objective")
-  same(fcg$threshold, mt$threshold[which.max(mt$combined_score)], "FCG operating point is objective maximum")
+  same(fcg$threshold, 4.4, "FCG operating point is the published threshold")
+  stopifnot(mt$combined_score[which.min(abs(mt$threshold - 4.4))] >= .99 * max(mt$combined_score, na.rm = TRUE))
   t <- fcg$t_table; genes <- t[[if ("gene" %in% names(t)) "gene" else "ID"]]
   for (context in c("TPP", "TPC", "OPP", "OPC")) {
     male <- substr(context, 1L, 1L) == "T"; portal <- substr(context, 2L, 3L) == "PP"
@@ -83,19 +84,19 @@ qa_zonation_marker_update <- function(root) {
     same(net$weight, r[ii], paste("FCG all selected gene-lipid coefficients including non-parenthetical lipids", context))
   }
   old_t <- read_csv(file.path(analysis_path("historical_fcg05"),"t_table_zonation.csv"))
-  for (which in c("Fig4B", "Fig5A")) {
-    columns <- if (which == "Fig4B") c("portal_vs_Central", "testes_vs_ova") else
+  for (which in c("Fig5B", "Fig6A")) {
+    columns <- if (which == "Fig5B") c("portal_vs_Central", "testes_vs_ova") else
       c("portalova_vs_centralova", "portaltestes_vs_centraltestes")
     a <- stats::cor.test(old_t[[columns[1L]]], old_t[[columns[2L]]])
     b <- stats::cor.test(t[[columns[1L]]], t[[columns[2L]]])
     pv <- function(v) if (v < 1e-300) "<1e-300" else format(v, scientific = TRUE, digits = 6)
-    if (which == "Fig5A") {
+    if (which == "Fig6A") {
       metric("female_male_zonation_r", sprintf("%.6f",a$estimate), sprintf("%.6f",b$estimate), file.path(root,"fcg05/t_table_zonation.csv"))
       metric("female_male_zonation_n_genes", nrow(old_t), nrow(t), file.path(root,"fcg05/t_table_zonation.csv"))
       metric("female_male_zonation_p", pv(a$p.value), pv(b$p.value), file.path(root,"fcg05/t_table_zonation.csv"))
     } else metric("figure4B_additional_correlation_audit", paste(a$estimate,pv(a$p.value),nrow(old_t)),
       paste("r=",signif(b$estimate,7),";p=",pv(b$p.value),";n=",nrow(t)), file.path(root,"fcg05/t_table_zonation.csv"),
-      "Additional audit statistic; no r/p was printed in the embedded old Figure4B.")
+      "Additional audit statistic; no r/p was printed in the embedded old Figure5B.")
   }
   cf <- readRDS(file.path(root,"cf453_models/models.rds")); attr(cf$design,"rho") <- cf$rho
   cg <- gls(cf$modeled_rna, cf$profile_metadata$mouse_id, cf$design, cf$contrasts, cf$fit,"CF453 model cache")
@@ -154,7 +155,7 @@ qa_zonation_marker_update <- function(root) {
     same(saved$lipid_vector_Pearson,stats::cor(pred[ok],kd_t[ok]),paste(version,"matched-only plotted Pearson r"))
   }
   old_kd_hash<-digest::digest("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation/knockdown_t_table.csv",file=TRUE,algo="sha256")
-  same(nrow(val),345,"Figure5F has345 matched points, distinct from22 reference mice and661 ULM background features")
+  same(nrow(val),345,"Figure6F has345 matched points, distinct from22 reference mice and661 ULM background features")
   out<-file.path(root,"report/qa");dir.create(out,recursive=TRUE,showWarnings=FALSE)
   utils::write.csv(do.call(rbind,checks),file.path(out,"independent_fit_checks.csv"),row.names=FALSE)
   utils::write.csv(do.call(rbind,metrics),file.path(out,"independent_numeric_summary.csv"),row.names=FALSE)

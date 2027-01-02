@@ -1,4 +1,4 @@
-## Path helpers for the figure scripts (added 2026-12-12).
+## Path helpers for the figure scripts.
 ##
 ## The figure scripts used to name their inputs by absolute path under
 ## /omics/odcf/analysis/OE0538_projects/DO-0012/. The analysis files they read are now

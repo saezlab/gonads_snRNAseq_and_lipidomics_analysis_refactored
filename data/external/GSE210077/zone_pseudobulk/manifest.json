@@ -1,0 +1,23 @@
+{
+  "format": "cell_type_counts_csv",
+  "format_version": 1,
+  "layer": "counts",
+  "recorded_source": "$FCGL_ROOT/human/rahman/human_rahman_zone_pseudobulk.rds",
+  "source_sha256": "d3909b2bb99dbe57ceb71e7ccdd7a42099aea0b8b14478f1868a494df0957624",
+  "n_genes": 36383,
+  "n_profiles": 70,
+  "counts_digest": "866008754acedb1bf2c847250131d83587e08912c5c49ecd3d5c4e11ea0f9ac7",
+  "profile_columns": ["profile_id", "donor_id", "zonation_type", "n_cells", "sex", "age"],
+  "files": [
+    {
+      "file": "counts.csv",
+      "bytes": 7309377,
+      "sha256": "ebba21df97012de76a414a9aa0d2013e5bd197b5fe7323d3a0f1bef93ba26c28"
+    },
+    {
+      "file": "profiles.csv",
+      "bytes": 4781,
+      "sha256": "e958f6331a7b64bb336874cd81ec3d9cb10ec3538dd6a5e7952c3e43d7c1060b"
+    }
+  ]
+}

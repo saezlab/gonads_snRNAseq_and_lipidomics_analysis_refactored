@@ -9,7 +9,7 @@
 # 73% of the fixed-effect weight on FCG; two-marker rule +13.2 (GDX) and +10.9
 # (CF453) points.
 #
-# Written on 12 December 2026 to make those letter numbers recomputable: no script
+# Written to make those letter numbers recomputable: no script
 # for the pooling existed. It reads only the tracked per-mouse proportions
 # (zonation_assignment_comparison/<cohort>/A3_per_sample_proportions.csv). The
 # per-cohort Wilcoxon p-values are the saved A3_pairwise_tests.csv values; the

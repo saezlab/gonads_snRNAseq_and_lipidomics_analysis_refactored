@@ -1,0 +1,13 @@
+sequencing_name,group,pump_status,sex,genotype
+csb327_3,m_wt,none,male,WT
+csb327_7,m_wt,none,male,WT
+csb327_15,m_wt,none,male,WT
+csb327_23,m_wt,none,male,WT
+csb327_27,m_wt,none,male,WT
+csb327_31,m_wt,none,male,WT
+csb327_4,m_hetko,none,male,hetKO
+csb327_8,m_hetko,none,male,hetKO
+csb327_11,m_hetko,none,male,hetKO
+csb327_16,m_hetko,none,male,hetKO
+csb327_28,m_hetko,none,male,hetKO
+csb327_32,m_hetko,none,male,hetKO

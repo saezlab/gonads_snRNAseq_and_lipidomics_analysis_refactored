@@ -1,5 +1,14 @@
 # Measured lipid → directional STITCH mapping audit
 
+> **The 1,254-feature universe on this page is the frozen pre-deduplication one.**
+> This audit describes the frozen prior-knowledge crosswalk, which is deliberately
+> held at the 1,254-feature lipid panel of 20 November 2026 so that it stays the
+> fixed comparison for the deduplicated MOON refit in
+> `results/causal_modelling/factor1_current/`. The manuscript's lipid panel has had
+> 1,069 features since the 22 December 2026 deduplication (Workflow 49). Checked
+> 25 December 2026; see `scripts/pkn/map_lipids.py` for why the input is not repointed.
+
+
 This audit compares all **1,254** lipidomic features and the
 frozen **155** Factor 1 PKN inputs with the raw,
 directionality-audited STITCH v5 chemical-to-mouse-protein overlay. It does

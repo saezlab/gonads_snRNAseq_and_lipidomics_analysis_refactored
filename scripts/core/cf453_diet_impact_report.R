@@ -44,7 +44,7 @@ cfdi_report <- function(a, manifest, output) {
     "Distinct primary-significant genes, selected separately for diet×sex, diet×zone and two three-way illustrations"
   examples_text <- if (nrow(examples)) paste0(paste(paste0(examples$gene, " (",
     unname(labels[examples$selected_contrast]), "; q=", qtext(examples$q_primary), ")"), collapse = "; "), ".") else
-    "No genes pass the prespecified example rule."
+    "No genes pass the stated example rule."
   example_table <- data.frame()
   if (nrow(examples)) {
     at <- match(paste(examples$gene, examples$selected_contrast),

@@ -1,0 +1,7 @@
+"network","diet","mice","cutoff","links","measured","kept","sign_reversed","lost","gained","shuffled","kept_by_chance","p_kept","reversed_by_chance","gained_by_chance","p_gained"
+"Figure 3C","SD",14,0.76528055279978,25,9,7,0,2,0,"all mice",0.011001100110011,4e-04,0.0046004600460046,0,1
+"Figure 3C","SD",14,0.76528055279978,25,9,7,0,2,0,"within each sex",8.33413341334133,0.998,0,0,1
+"Figure 3C","WD",14,0.76528055279978,25,9,6,0,3,0,"all mice",0.0101010101010101,3e-04,0.0101010101010101,0,1
+"Figure 3C","WD",14,0.76528055279978,25,9,6,0,3,0,"within each sex",6,1,0,0,1
+"Figure 5D","SD",7,0.65,24,16,2,0,14,2,"within each sex",0.907190719071907,0.2402,0.77037703770377,5.3987398739874,0.9351
+"Figure 5D","WD",7,0.65,24,16,1,3,12,4,"within each sex",0.81028102810281,0.534,0.903590359035904,5.46844684468447,0.7527

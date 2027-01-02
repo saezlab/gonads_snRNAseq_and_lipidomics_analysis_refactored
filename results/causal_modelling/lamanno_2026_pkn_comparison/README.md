@@ -8,9 +8,10 @@ Reproduce from the repository root with Python 3.9 or later:
 
 ```bash
 python3 scripts/pkn/compare_lamanno_lipid_network.py --self-test
-python3 scripts/pkn/compare_lamanno_lipid_network.py --output /tmp/lamanno_pkn_comparison_replay
+python3 scripts/pkn/compare_lamanno_lipid_network.py --output NEW_EMPTY_DIRECTORY
 ```
 
-Choose an empty output destination. The script verifies source-file hashes and writes dependency hashes. Inputs remain under `support/cosmos_mouse/comparison/lamanno_2026/` and the frozen PKN/product-endpoint audit folders.
+Choose an empty output destination, and not one under `/tmp`: on the DKFZ/ODCF hosts `/tmp`
+is a small shared volume and filling it blocks every other user. The script verifies source-file hashes and writes dependency hashes. Inputs remain under `support/cosmos_mouse/comparison/lamanno_2026/` and the frozen PKN/product-endpoint audit folders.
 
 Headline audit counts: 350 Table 10 reaction pairs, 113 lipid labels and 30 printed enzymes; 29 enzymes already present in our active PKN. Table 10 has 137 possible measurement matches (46 identical shorthand, 91 conditional sums). The broader deposited lipid draft has 4,562 pairs, 675 nodes and 392 possible measurement matches (125 identical shorthand, 267 conditional sums). The retained-chain audit flags 172 of 288 naive lyso/diacyl assignments across 51 measured features.

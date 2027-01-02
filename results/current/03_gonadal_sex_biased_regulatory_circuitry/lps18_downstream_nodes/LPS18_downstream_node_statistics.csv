@@ -1,0 +1,6 @@
+"node","symbol","steps_downstream_of_LPS18","moon_score","score_layer","role","regulated_by","edge_sign","edge_sign_consistent","p_value"
+"Gene__Gpr34","Gpr34",1,-0.682625258803454,3,"inferred intermediate","LPS(18:0)","activation",TRUE,NA
+"Gene__Gnai1","Gnai1",2,-0.645868729603776,2,"inferred intermediate","Gpr34","activation",TRUE,NA
+"Gene__Src","Src",3,-1.06682230079567,1,"inferred intermediate","Gnai1","activation",TRUE,NA
+"Gene__Ar","Ar",4,-3.92923529302436,0,"supplied TF observation","Src","activation",TRUE,NA
+"Gene__Esr1","Esr1",4,-7.08874857626001,0,"supplied TF observation","Src","activation",TRUE,NA

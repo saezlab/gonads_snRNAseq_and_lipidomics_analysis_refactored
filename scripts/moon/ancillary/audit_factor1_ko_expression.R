@@ -26,25 +26,18 @@ for (pkg in c("Matrix", "SeuratObject", "jsonlite", "digest")) {
 }
 check <- function(x, message) if (!isTRUE(x)) stop(message)
 paths <- c(
-  FCG_counts = "data/RNA/fcg_pseudobulks.rds",
-  culture_counts = "miscellaneous/older_inputs/legacy_rna/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv",
+  FCG_counts = "data/RNA/cell_type_counts/fcg_cell_types/counts.csv",
+  culture_counts = "data/RNA/primary_hepatocytes/20250423transfections/merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv",
   selected_network = "results/causal_modelling/factor1_tf_to_lipid_expanded_species/currency_v2_expanded_layers4_lower_thresholds/network_ATT.csv",
   Factor1_inputs = "miscellaneous/older_results/causal_modelling/cosmos_factor1_pilot/inputs/factor1_inputs.rds"
 )
 check(all(file.exists(paths)), "Required input missing; see the paths declared in this script")
-obj <- readRDS(paths[["FCG_counts"]])
-assay <- obj@assays$RNA
-check("counts" %in% names(assay@layers), "FCG RNA counts layer missing")
-counts <- assay@layers$counts
-features <- rownames(assay@features)[as.matrix(assay@features)[, "counts"]]
-samples <- rownames(assay@cells)[as.matrix(assay@cells)[, "counts"]]
-check(inherits(counts, "sparseMatrix"), "Expected actual sparse FCG counts, not scaled RNA")
-check(identical(dim(counts), c(length(features), length(samples))), "Counts dimensions disagree with layer maps")
-check(!anyDuplicated(features) && !anyDuplicated(samples), "Duplicate FCG feature/sample IDs")
-check(all(is.finite(counts@x)) && all(counts@x >= 0) && all(counts@x == round(counts@x)), "FCG counts are not finite nonnegative integers")
-dimnames(counts) <- list(features, samples)
-md <- obj@meta.data[samples, , drop = FALSE]
-check(identical(rownames(md), samples), "FCG metadata/sample mismatch")
+source("scripts/core/cell_type_counts.R")
+obj <- ctc_counts_and_metadata(paths[["FCG_counts"]])
+counts <- Matrix::Matrix(obj$counts, sparse = TRUE)
+features <- rownames(counts)
+samples <- colnames(counts)
+md <- obj$metadata
 check(all(c("sample_name", "cell_type", "gonadal_type") %in% names(md)), "FCG metadata columns missing")
 hep <- which(md$cell_type == "Hepatocytes")
 check(length(hep) == 43L && !anyDuplicated(md$sample_name[hep]), "Expected 43 unique FCG hepatocyte samples, without the five WT additions")

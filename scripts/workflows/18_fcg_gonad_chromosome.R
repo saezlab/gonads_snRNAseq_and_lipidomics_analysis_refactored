@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Revised Figures S2D and S7D and Table S4.
+# Revised Figures S1G and S4A and Table S4.
 if (dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"), .libPaths()))
 source("scripts/config/analysis_release.R")
 source("scripts/config/plotting_themes.R")
@@ -9,7 +9,7 @@ source("scripts/reports/manuscript_panel_io.R")
 factorial_input_paths <- c(
   overview = "data/Suppl_Table_1_OverviewData.xlsx",
   metadata = "data/RNA/meta_data_df.csv",
-  lipids = "data/metabolomics/Lipid_data_file_JPC_cleaned.csv",
+  lipids = "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv",
   stats::setNames(file.path("data/RNA", sprintf("scaled_RNA_%d.csv", 1:3)), paste0("rna", 1:3)))
 
 factorial_fcg_inputs <- function() {
@@ -80,7 +80,7 @@ fit_gonad_chromosome <- function(values, samples, assay, effect_unit) {
 
   table <- data.frame(assay = assay, feature_id = rownames(values), effect_unit = effect_unit,
     mean_abundance = rowMeans(values), residual_sd = fit$sigma, moderated_df = fit$df.total, row.names = NULL)
-  # Keep James's sum-coded statistics for the three factorial terms.
+  # Keep the sum-coded statistics for the three factorial terms.
   for (term in terms) {
     table[[paste0("effect_", term)]] <- estimate[, term]
     table[[paste0("t_", term)]] <- moderated_t[, term]
@@ -167,32 +167,34 @@ run_fcg_gonad_chromosome <- function(args = commandArgs(TRUE)) {
   staging <- tempfile(paste0(".", basename(output), "-"), tmpdir = dirname(output))
   dir.create(staging)
   on.exit(unlink(staging, recursive = TRUE), add = TRUE)
-  panels <- c(S2D = "01_gonadal_sex_and_hepatic_lipid_homeostasis",
-    S7D = "02_gonadal_sex_and_hepatocyte_gene_expression")
+  panels <- c(S1G = "01_gonadal_sex_and_hepatic_lipid_homeostasis",
+    S4A = "02_gonadal_sex_and_hepatocyte_gene_expression")
   for (panel in names(panels)) dir.create(file.path(staging, panels[[panel]], "panels"), recursive = TRUE)
   stems <- file.path(staging, panels, "panels", paste0("Figure", names(panels)))
-  manuscript_panel_graphics(factorial_panel(lipid), stems[[1L]], 148, 74)
+  # 113 mm: Figure S1G shares its row with S1F.
+  manuscript_panel_graphics(factorial_panel(lipid), stems[[1L]], 113, 74)
   manuscript_panel_graphics(factorial_panel(rna, rna = TRUE), stems[[2L]], 148, 76)
   dir.create(file.path(staging, "supplementary_tables"))
   tables <- list("supplementary_tables/TableS4" = rbind(lipid$table, rna$table),
     "supplementary_tables/TableS4_summary" = rbind(lipid$summary, rna$summary),
     "supplementary_tables/TableS4_within_chromosome_concordance" = rbind(lipid$correlations, rna$correlations),
-    samples = inputs$samples, input_sha256 = provenance)
+    samples = inputs$samples, input_sha256 = analysis_portable_manifest(provenance))
   for (name in names(tables)) {
     utils::write.csv(tables[[name]], file.path(staging, paste0(name, ".csv")), row.names = FALSE, na = "")
   }
   writeLines(c("# FCG gonad × chromosome", "",
-    sprintf("- [Figure %s](%s/panels/Figure%s.pdf)", names(panels), panels, names(panels)),
+    sprintf("- Figure %s: `%s/panels/Figure%s.pdf` in the run folder, `results/figure_panels/Figure%s/Figure%s.pdf` in the repository",
+      names(panels), panels, names(panels), sub("[A-Z]$", "", names(panels)), names(panels)),
     "- [Table S4](supplementary_tables/TableS4.csv), [summary](supplementary_tables/TableS4_summary.csv), [within-chromosome concordance](supplementary_tables/TableS4_within_chromosome_concordance.csv)",
     "- [Matched mouse roster](samples.csv) and [input file hashes](input_sha256.csv)", "",
     "Workflow 18 builds on the input preparation from Workflows 02 and 03. See docs/workflow_plans/18_fcg_gonad_chromosome.md.",
-    "The hepatocyte result reproduces James's unfiltered scaled-expression fit. The 14,245-gene fit described in the draft has no matching supplied inputs or filter specification.",
+    "The hepatocyte result reproduces the original unfiltered scaled-expression fit. The 14,245-gene fit described in the draft has no matching supplied inputs or filter specification.",
     "Per-assay effect units are log2 lipid intensity and scaled expression. BH is applied separately to each term within each assay.",
     "The concordance table reports Pearson r across the two within-chromosome effects and across their moderated t-statistics."),
     file.path(staging, "README.md"), useBytes = TRUE)
   writeLines(utils::capture.output(utils::sessionInfo()), file.path(staging, "sessionInfo.txt"))
   if (file.exists(output) || !file.rename(staging, output)) stop("Could not publish to fresh directory: ", output)
-  message("Wrote Figures S2D and S7D and Table S4 to ", output)
+  message("Wrote Figures S1G and S4A and Table S4 to ", output)
 }
 
 if (sys.nframe() == 0L) run_fcg_gonad_chromosome()

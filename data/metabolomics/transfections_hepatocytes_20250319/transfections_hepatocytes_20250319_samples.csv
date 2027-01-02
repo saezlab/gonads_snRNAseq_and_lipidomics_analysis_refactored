@@ -1,0 +1,12 @@
+column,sample_id,class
+20250321_10L,cyp2b13_rep2,cyp2b13
+20250321_11L,cyp2c38_rep2,cyp2c38
+20250321_12L,cyp2d9_rep2,cyp2d9
+20250321_2L,luc_rep1,luc
+20250321_3L,cyp2b9_rep1,cyp2b9
+20250321_4L,cyp2b13_rep1,cyp2b13
+20250321_5L,cyp2c38_rep1,cyp2c38
+20250321_6L,cyp2d9_rep1,cyp2d9
+20250321_7L,neg2_rep1,21neg2 (control)
+20250321_8L,luc_rep2,luc
+20250321_9L,cyp2b9_rep2,cyp2b9

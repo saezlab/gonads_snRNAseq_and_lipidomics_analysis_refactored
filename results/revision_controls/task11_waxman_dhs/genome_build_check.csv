@@ -1,0 +1,6 @@
+"resource","n_compared","median_abs_bp_as_given","pct_within_1kb_as_given","median_abs_bp_after_mm9_to_mm10","pct_within_1kb_after_mm9_to_mm10","build_called"
+"eLife 91367 Suppl. File 1A (DHS reference set)",14387,187362,4.68478487523459,27,83.603252936679,"mm9 (NCBI37)"
+"GSE130912 Female_B6",26271,NA,84.884473373682,NA,9.79787598492634,"mm9 (NCBI37)"
+"GSE130912 Female_CAST",24888,NA,81.3042430086789,NA,9.36595949855352,"mm9 (NCBI37)"
+"GSE130912 Male_B6",38751,NA,82.1423963252561,NA,9.958452685092,"mm9 (NCBI37)"
+"GSE130912 Male_CAST",39562,NA,76.8666902583287,NA,9.52176330822507,"mm9 (NCBI37)"

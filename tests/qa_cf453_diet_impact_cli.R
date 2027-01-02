@@ -2,7 +2,8 @@ source("scripts/config/analysis_release.R")
 # Exact fresh-CLI replay for the compact direct-diet analysis.
 args<-commandArgs(TRUE)
 production<-if(length(args))args[1]else analysis_current("cf453_direct_diet")
-smoke<-if(length(args)>=2)args[2]else"/private/tmp/cf453_diet_impact_smoke_20261102"
+if(length(args)<2)stop("Usage: Rscript tests/qa_cf453_diet_impact_cli.R WF15_OUTPUT FRESH_WF15_REPLAY",call.=FALSE)
+smoke<-args[2]
 if(dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library"),.libPaths()))
 a<-readRDS(file.path(production,"diet_analysis.rds"));b<-readRDS(file.path(smoke,"diet_analysis.rds"))
 checks<-list()

@@ -96,7 +96,7 @@ wp2_write_package_report <- function(output_root = analysis_path("historical_wf1
     identical(as.integer(settings_zone$paired_B), as.integer(settings_pool$paired_stability_draws))
   if (!settings_equal) stop("A single package reproduction command requires shared seed/bootstrap settings.")
   reproduction_command <- paste0(
-    "Rscript scripts/workflows/12_wdsd_network_comparison.R --permutations=", settings_pool$random_permutations,
+    "Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --permutations=", settings_pool$random_permutations,
     " --bootstraps=", settings_pool$null_bootstrap_draws,
     " --paired-bootstraps=", settings_pool$paired_stability_draws,
     " --seed=", settings_pool$seed, " --output=results/wdsd_network_comparison_reproduction")
@@ -108,9 +108,14 @@ wp2_write_package_report <- function(output_root = analysis_path("historical_wf1
   input_files_note <- paste0("WP2 local inputs: ",
     input_link("whole-hepatocyte Seurat pseudobulks", "data/RNA/wdsd/wdsd_hep_pseudobulks.rds"), "; ",
     input_link("frozen two-marker paired zonation Seurat pseudobulks", analysis_path("historical_wdsd_zonation_transport")), "; ",
-    input_link("CF453 SD/WD lipidomics export", "data/metabolomics/wdsd/lipidomics_cf453.csv"), "; ",
-    input_link("raw FCG lipid annotation export", "data/metabolomics/fcg/lipidomics_fcg.csv"), "; and ",
-    input_link("cleaned FCG lipid matrix", "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"),
+    # This note still named the CF453 facility merge after
+    # wdsd_intake.R had moved to the Workflow 49 table. The FCG facility merge is named
+    # because the lipid annotation audit genuinely reads it, as the comparison it audits.
+    input_link("CF453 SD/WD deduplicated lipids (Workflow 49)",
+      "data/metabolomics/cf453_liver_diet_20260617_merged.csv"), "; ",
+    input_link("raw FCG lipid annotation export, for the annotation audit only",
+      "data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv"), "; and ",
+    input_link("cleaned FCG lipid matrix", "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"),
     ". The raw FCG annotation table supplements the fixed cleaned matrix rather than replacing it.")
   report <- c(
     "# WP2: pooled and zonation network conservation, followed by diet-associated changes", "",
@@ -132,7 +137,7 @@ wp2_write_package_report <- function(output_root = analysis_path("historical_wf1
     "## 4. Shared cohort, processing, QC and sensitivity analyses", "",
     wp2_report_subsection("Cohort, processing and QC", zsec("Cohort, processing and QC")),
     wp2_report_subsection("Pooled molecular mapping and analytical-quality sensitivities", psec("Molecular mapping and analytical-quality sensitivities")),
-    wp2_report_subsection("Zonation quality-field and RNA-layer sensitivities", zsec("Prespecified sensitivities")),
+    wp2_report_subsection("Zonation quality-field and RNA-layer sensitivities", zsec("Stated sensitivities")),
     "## 5. Interpretation and remaining input limitations", "",
     before_limitations(pooled_interpretation), "", before_limitations(zonal_interpretation), "",
     "Recorded input limitations:", "", paste0("- ", limitations), "",
@@ -148,10 +153,10 @@ wp2_write_package_report <- function(output_root = analysis_path("historical_wf1
            "; paired stability draws: ", settings_pool$paired_stability_draws,
            "; exhaustive zonation pairings per sex: 5040. Identity and shared mouse indices remain in each phase's audit files."), "",
     "Run from the repository root. A full rerun requires a fresh output directory:", "", "```sh",
-    "Rscript scripts/workflows/12_wdsd_network_comparison.R --validate-only",
+    "Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --validate-only",
     reproduction_command, "```", "",
     "Refresh the combined report from completed outputs without recomputing analyses:", "", "```sh",
-    "Rscript scripts/workflows/12_wdsd_network_comparison.R --report-only",
+    "Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --report-only",
     "python3 scripts/reports/build_wp2_report_pdf.py", "```", "",
     "Each analysis phase retains its input/code SHA256, settings, session versions, shared resampling indices and null draws. The original FCG results and supplied data are fixed inputs. The preceding zonation-only README is archived once as README_zonation_original_2026-10-07.md; the pooled component report remains in followup/README.md.")
   audit_files <- c("run_manifest.json", "input_and_code_SHA256.csv", "sessionInfo.txt")

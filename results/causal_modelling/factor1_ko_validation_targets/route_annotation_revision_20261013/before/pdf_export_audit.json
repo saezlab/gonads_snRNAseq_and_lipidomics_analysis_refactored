@@ -155,9 +155,9 @@
       }
     }
   ],
-  "pdf": "/Users/dugourd/Library/CloudStorage/Dropbox/FCGL_FirstSubmission/gonads_snRNAseq_and_lipidomics_analysis_refactored/output/pdf/cosmos_factor1_ko_validation_targets.pdf",
+  "pdf": "output/pdf/cosmos_factor1_ko_validation_targets.pdf",
   "pdf_sha256": "9002c470d98a4c2f7c6b1834566977757f11200033a1a94ae20d2fc1158ad777",
-  "markdown_source": "/Users/dugourd/Library/CloudStorage/Dropbox/FCGL_FirstSubmission/gonads_snRNAseq_and_lipidomics_analysis_refactored/docs/cosmos_factor1_ko_validation_targets.md",
+  "markdown_source": "docs/cosmos_factor1_ko_validation_targets.md",
   "markdown_sha256": "db4b741f267bca8389355a2c72faf8f10f7242be02d1ec610257be7454d184f8",
   "scope": "Read-only FINAL PDF content/text and citation-link fidelity QA using pypdf;visual page rendering and layout QA are separately assigned to root.",
   "notes": [

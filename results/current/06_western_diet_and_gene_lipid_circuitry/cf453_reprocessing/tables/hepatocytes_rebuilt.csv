@@ -1,0 +1,15 @@
+"measure","value"
+"hepatocytes_new",272037
+"hepatocytes_published",239051
+"shared",236050
+"shared_percent_of_published",98.7
+"shared_percent_of_new",86.8
+"jaccard",0.858
+"pericentral_new",128479
+"periportal_new",112015
+"zone_agreement_percent",99.4
+"zonation_score_correlation",0.9995
+"hepatocytes_per_mouse_correlation",0.983
+"pericentral_share_per_mouse_correlation",0.992
+"pseudobulk_profile_correlation_minimum",0.9995
+"pseudobulk_gene_correlation_median",0.998

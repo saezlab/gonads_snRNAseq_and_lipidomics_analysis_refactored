@@ -1,0 +1,5 @@
+"set","n_arms","n_hits","hit_rate"
+"all scored arms of the network-validation rounds",15,7,0.466666666666667
+"interpretable only (control CPM >= 5)",6,2,0.333333333333333
+"excluded by the 5 CPM gate",9,5,0.555555555555556
+"sensitivity: the manuscript's own 0.1 CPM threshold",12,5,0.416666666666667

@@ -7,7 +7,8 @@
 # Running these locally gets the process OOM-killed: the scripts that load the
 # 2.7 GB pcppheps_score.rds and run Seurat over 466,412 nuclei (figure_4.R,
 # figure_s4.R, figure_s5.R, figure_s6.R, figure_s18.R, figure_s19.R) and the
-# P14 zonation section of preprocessing_05_p14_snrnaseq.R. A local kill is silent apart from "Killed" in the log, and the
+# P14 zonation section of scripts/workflows/00f_p14_preprocessing.R (submit that one by hand: only
+# scripts of this folder are found here). A local kill is silent apart from "Killed" in the log, and the
 # half-written panels then feed the assembler, so always submit the heavy ones.
 #
 # Queue 'long' allows up to 250 G and 600 min; the default MEMLIMIT is only
@@ -45,11 +46,12 @@ for f in "$@"; do
     # up with ggsave(last_plot()); each such call also writes a page to
     # Rplots.pdf in the working directory, which had grown to 67 MB. The scripts
     # use absolute paths throughout, so the working directory is free, and the
-    # stray file is discarded with the scratch directory.
+    # stray file is discarded with the scratch directory. Not --vanilla: that skips
+    # ~/.Renviron, which names the R library, and the job then stops at library(ggplot2).
     bsub -R "rusage[mem=$MEM]" -q "$QUEUE" \
          -J "${base%.R}" \
          -o "$LOGDIR/bsub_${base%.R}.log" \
-         /bin/sh -c "mkdir -p '$RTMP' && cd '$RTMP' && Rscript --vanilla '$DIR/$base'; st=\$?; rm -f '$RTMP/Rplots.pdf'; exit \$st"
+         /bin/sh -c "mkdir -p '$RTMP' && cd '$RTMP' && Rscript '$DIR/$base'; st=\$?; rm -f '$RTMP/Rplots.pdf'; exit \$st"
 done
 
 echo

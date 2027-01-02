@@ -1,0 +1,3 @@
+"rule","estimate","ci_low","ci_high","p","met","verdict"
+"P4562 replicates if its panel odds ratio on the three-layer universe exceeds 1 with Fisher p < 0.05",1.6259568588768,1.21726417185014,2.16702458977491,0.000750957736020036,TRUE,"REPLICATED: the enzyme panel's sex bias enriches among sex-biased proteins in P4562 as well (OR 1.63, p 0.000751), where RNA on the same universe gives 1.12."
+"the two proteomes agree per enzyme if their t statistics correlate positively with p < 0.05",0.804448301953796,0.750690631499243,0.84762330950486,1.03283528675375e-48,TRUE,"AGREED: the two proteomes' panel-enzyme t statistics correlate at r = +0.80 (p 1.03e-48) over 209 enzymes, with 165 of 209 sharing sign."

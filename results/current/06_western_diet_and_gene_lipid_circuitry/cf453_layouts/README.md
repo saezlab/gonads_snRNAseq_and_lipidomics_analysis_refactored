@@ -1,4 +1,4 @@
-# Figure6A: two layout candidates
+# Figure7A: two layout candidates
 
 Both views use the same 35 unique genes from 40 saved SD/WD anchor selections, the same model estimates, and the same direct-test annotations.
 
@@ -17,4 +17,4 @@ Within each programme, genes are ordered by decreasing absolute direct three-way
 
 Paired dots connect SD and WD group estimates for the same gene and sex, not repeated dietary measurements on the same animal. Female and male estimates have separate tracks. No confidence intervals are drawn in these overview candidates; statistical support is conveyed by the separately defined direct-test mark.
 
-PDF/SVG/300dpiPNG alternatives and source CSVs are indexed by panel_manifest.csv. The original Figure6A/B/C, statistical results and main figure bundle are preserved. These alternatives are for layout selection before replacing a manuscript panel.
+PDF/SVG/300dpiPNG alternatives and source CSVs are indexed by panel_manifest.csv. The original Figure7A/B/C, statistical results and main figure bundle are preserved. These alternatives are for layout selection before replacing a manuscript panel.

@@ -4,7 +4,7 @@
 #
 # Sections in this file:
 #   S3A
-#   S3B (added 2026-12-01; writes Table S3c)
+#   S3B (writes Table S3c)
 #
 # One script per published supplementary figure. Each section loads its own
 # libraries and data, so any section can be run on its own; there is no shared
@@ -12,7 +12,7 @@
 # supp_figures/FigureS3.pdf by the call at the end.
 #
 # NOTE: object names inside each section keep the suffix they had before the
-# scripts were split one-per-figure on 2026-11-28 (e.g. _s7e in what is now
+# scripts were split one-per-figure (e.g. _s7e in what is now
 # S15C). Only the published panel ids were rewritten; the suffixes are local
 # to their section and renaming them would have touched far more code.
 
@@ -26,9 +26,10 @@
 # PROVENANCE.md. Two published human contrasts, both % difference of log10
 # concentration converted here to log2 ratios, log2(1 + %/100):
 #  1. Sex: men relative to women, AusDiab n = 10,339, adjusted for age, BMI,
-#     total cholesterol, HDL-C and triglycerides (S5 Table, AusDiab columns;
-#     the 563 species measured in both AusDiab and Busselton). Positive = higher
-#     in men. The supplement gives no lipoprotein-unadjusted per-species sex
+#     total cholesterol, HDL-C and triglycerides (S1 Data, sheets "Fig 1B",
+#     "Fig 1C" and "Fig 1D", the 746 AusDiab species, plus PC(28:0) from the S5
+#     Table's AusDiab columns: 747 in all). Positive = higher in men. Busselton
+#     was dropped entirely, filter included. The supplement gives no lipoprotein-unadjusted per-species sex
 #     estimates (the age + BMI model of the Methods is not tabulated).
 #  2. Menopause: post- relative to pre-menopausal women aged 40-60 y
 #     (n = 1,920; HRT users and women unsure of status excluded), adjusted for
@@ -36,7 +37,7 @@
 #     "Fig 6", columns "Women 40-60 years old"). Positive = higher after
 #     menopause; compared with the same mouse Testes - Ovaries effect, i.e. the
 #     ovarian-hormone-deprived (male) gonadal state taken as the analogue of
-#     post-menopause. Restricted to the same 563 species.
+#     post-menopause. The same 747 species.
 # Matching (as Fig. S2C): class + sum composition (LIPID MAPS shorthand). Beyene
 # names -> sum composition: d18:1 etc. sphingoid bases -> ;O2 (+1 for "(OH)"
 # fatty acid), dhCer -> Cer, Sulfatide -> SHexCer, 15-MHDA (methyl-branched
@@ -55,7 +56,7 @@
 # after menopause), red = negative; grey in scatters = signs disagree.
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces the dead absolute path /home/j083d/scripts/fcgl_paper (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -64,7 +65,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(dplyr)
@@ -76,11 +77,17 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 library(patchwork)
 library(tidyr)
 
+# The lipid-matrix read below was repointed from the superseded
+# data/metabolomics/Lipid_data_file_JPC_cleaned.csv (1,254 features) to the
+# canonical data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv
+# (1,069 features) that the 22 December deduplication (Workflow 49) made
+# canonical. Same layout, so only the path changed; the counts in this file
+# were re-measured on the new matrix.
 repo_s1l <- FCGL_REPO
 bey_dir_s1l <- "fcgl_paper/figure_source_data/published/beyene_2020"  # old-path key; files resolved by fcgl_path()
 
 ## ---- FCG data (as Fig. S2C) ----
-lip_s1l <- as.data.frame(read_csv(file.path(repo_s1l, "data/metabolomics/Lipid_data_file_JPC_cleaned.csv"), show_col_types = FALSE))
+lip_s1l <- as.data.frame(read_csv(file.path(repo_s1l, "data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv"), show_col_types = FALSE))
 rownames(lip_s1l) <- lip_s1l[["Unnamed: 0"]]
 lip_s1l <- as.data.frame(t(lip_s1l[, -1]))
 names(lip_s1l) <- gsub("-", "_", gsub("-0", "-", names(lip_s1l)))
@@ -89,7 +96,7 @@ names(meta_s1l)[1] <- "sample"
 rna_s1l <- unique(gsub("-", "_", read.csv(file.path(repo_s1l, "data/RNA/meta_data_df.csv"))$sample_name))
 meta_s1l <- meta_s1l %>% filter(sample %in% colnames(lip_s1l), sample %in% rna_s1l)
 raw_s1l <- as.matrix(lip_s1l[, meta_s1l$sample])
-stopifnot(all(dim(raw_s1l) == c(1254, 43)), all(raw_s1l > 0))
+stopifnot(all(dim(raw_s1l) == c(1069, 43)), all(raw_s1l > 0))
 gon_s1l <- factor(meta_s1l$gonadal_type, levels = c("Ovaries", "Testes"))
 stopifnot(sum(gon_s1l == "Testes") == 22, sum(gon_s1l == "Ovaries") == 21)
 
@@ -131,26 +138,37 @@ fcg_sp_mat_s1l <- rowsum(raw_s1l[ok_s1l, ], factor(fcg_names_s1l$sum_comp[ok_s1l
 fcg_sp_s1l <- fcg_limma_s1l(fcg_sp_mat_s1l) %>%
   mutate(n_fcg_features = as.integer(table(fcg_names_s1l$sum_comp[ok_s1l])[key]))
 
-## ---- Beyene et al. 2020 ----
+## ---- Beyene et al. 2020 (AusDiab only) ----
+# The human side used to be the 563 species of the S5 Table, i.e. the ones measured in BOTH published
+# cohorts, with Busselton and the meta-analysis carried along as sensitivity columns. AusDiab is now the
+# only cohort, so the species set is every one AusDiab measured: the 746 of the S1 Data sheets behind
+# Beyene's Fig. 1B-D, plus PC(28:0), which those sheets omit and the S5 Table's AusDiab columns carry.
+f1_s1l <- bind_rows(lapply(c("Fig 1B", "Fig 1C", "Fig 1D"), function(s) {
+  x <- suppressMessages(fcgl_read_sheet(fcgl_path(bey_dir_s1l, "journal.pbio.3000870.s037.xlsx"),
+                                        sheet = s, col_names = FALSE))
+  stopifnot(x[[2]][2] == "Lipid species", grepl("men relative to women", x[[3]][2]), x[[6]][2] == "p-value")
+  x[-(1:2), ] %>% transmute(beyene_name = ...2, sex_pct = as.numeric(...3), sex_p = as.numeric(...6),
+                            sex_q = as.numeric(...7))
+}))
+stopifnot(nrow(f1_s1l) == 746, !anyNA(f1_s1l$sex_pct), !anyDuplicated(f1_s1l$beyene_name))
 s5_s1l <- suppressMessages(fcgl_read_sheet(fcgl_path(bey_dir_s1l, "journal.pbio.3000870.s024.xlsx"), skip = 2, col_names = FALSE))
-stopifnot(s5_s1l[[2]][1] == "Lipid species", grepl("men relative to women", s5_s1l[[3]][1]),
-          grepl("men relative to women", s5_s1l[[8]][1]), grepl("men relative to women", s5_s1l[[13]][1]))
+stopifnot(s5_s1l[[2]][1] == "Lipid species", grepl("men relative to women", s5_s1l[[3]][1]))
 s5_s1l <- s5_s1l[-1, ] %>%
-  transmute(beyene_name = ...2, sex_pct = as.numeric(...3), sex_p = as.numeric(...6), sex_q = as.numeric(...7),
-            sex_bhs_pct = as.numeric(...8), sex_meta_pct = as.numeric(...13))
+  transmute(beyene_name = ...2, sex_pct = as.numeric(...3), sex_p = as.numeric(...6), sex_q = as.numeric(...7))
 stopifnot(nrow(s5_s1l) == 563, !anyNA(s5_s1l$sex_pct))
+# The S5 Table's AusDiab columns are the Fig. 1 (S1 Data) estimates for the 562 species both carry.
+m_s1l <- match(s5_s1l$beyene_name, f1_s1l$beyene_name)
+stopifnot(sum(!is.na(m_s1l)) == 562,
+          max(abs(s5_s1l$sex_pct[!is.na(m_s1l)] - f1_s1l$sex_pct[m_s1l[!is.na(m_s1l)]])) < 1e-8,
+          identical(s5_s1l$beyene_name[is.na(m_s1l)], "PC(28:0)"))
+s5_s1l <- bind_rows(f1_s1l, s5_s1l[is.na(m_s1l), ])
+stopifnot(nrow(s5_s1l) == 747, !anyDuplicated(s5_s1l$beyene_name))
 f6_s1l <- suppressMessages(fcgl_read_sheet(fcgl_path(bey_dir_s1l, "journal.pbio.3000870.s037.xlsx"), sheet = "Fig 6", col_names = FALSE))
 stopifnot(f6_s1l[[8]][2] == "(Women 40-60 years old)", grepl("post relative to pre", f6_s1l[[8]][3]),
           f6_s1l[[2]][3] == "Lipid species")
 f6_s1l <- f6_s1l[-(1:3), ] %>%
   transmute(beyene_name = ...2, meno_pct = as.numeric(...8), meno_p = as.numeric(...11), meno_q = as.numeric(...12))
 stopifnot(nrow(f6_s1l) == 747, all(s5_s1l$beyene_name %in% f6_s1l$beyene_name))
-# S5 AusDiab estimates are the Fig. 1 (S1 Data) estimates
-f1_s1l <- bind_rows(lapply(c("Fig 1B", "Fig 1C", "Fig 1D"), function(s)
-  suppressMessages(fcgl_read_sheet(fcgl_path(bey_dir_s1l, "journal.pbio.3000870.s037.xlsx"), sheet = s, skip = 1))[, 2:3] %>%
-    setNames(c("beyene_name", "pct"))))
-m_s1l <- match(s5_s1l$beyene_name, f1_s1l$beyene_name)
-stopifnot(sum(!is.na(m_s1l)) == 562, max(abs(s5_s1l$sex_pct[!is.na(m_s1l)] - f1_s1l$pct[m_s1l[!is.na(m_s1l)]])) < 1e-8)
 
 bey_part_s1l <- function(comp) { # one Beyene name (no "/" composite) -> FCG-style sum composition
   x <- trimws(comp)
@@ -195,7 +213,6 @@ bey_sc_s1l <- bey_s1l %>% filter(!is.na(sum_comp)) %>%
   summarise(beyene_names = paste(beyene_name, collapse = "; "), n_beyene = n(),
             sex_log2 = mean(sex_l2), meno_log2 = mean(meno_l2),
             sex_p = ifelse(n() == 1, sex_p, NA_real_), meno_p = ifelse(n() == 1, meno_p, NA_real_),
-            sex_bhs_log2 = mean(log2(1 + sex_bhs_pct / 100)), sex_meta_log2 = mean(log2(1 + sex_meta_pct / 100)),
             .groups = "drop")
 
 ## ---- matched table (Table S3, file TableS3b) ----
@@ -205,7 +222,6 @@ tab_s1l <- inner_join(fcg_sp_s1l, bey_sc_s1l, by = "key") %>%
             beyene_names, n_beyene,
             human_sex_log2 = sex_log2, human_sex_pct = 100 * (2^sex_log2 - 1), human_sex_p = sex_p,
             human_meno_log2 = meno_log2, human_meno_pct = 100 * (2^meno_log2 - 1), human_meno_p = meno_p,
-            human_sex_busselton_log2 = sex_bhs_log2, human_sex_meta_log2 = sex_meta_log2,
             agree_sex = sign(fcg_log2FC) == sign(human_sex_log2),
             agree_meno = sign(fcg_log2FC) == sign(human_meno_log2)) %>%
   arrange(class, lipid)
@@ -223,13 +239,11 @@ stat_s1l <- bind_rows(lapply(names(cmp_s1l), function(k) {
              r = cor(tab_s1l$fcg_log2FC, y), agree_pct = 100 * mean(a), p_binom = bt$p.value)
 }))
 print(stat_s1l, digits = 3)
-# sensitivity: one-to-one matches only; Busselton and meta-analysed sex effects
+# sensitivity: one-to-one matches only
 one_s1l <- filter(tab_s1l, n_fcg_features == 1, n_beyene == 1)
 cat("one-to-one only: n =", nrow(one_s1l),
     "| rho sex =", round(cor(one_s1l$fcg_log2FC, one_s1l$human_sex_log2, method = "spearman"), 3),
     "| rho meno =", round(cor(one_s1l$fcg_log2FC, one_s1l$human_meno_log2, method = "spearman"), 3), "\n")
-cat("rho sex Busselton =", round(cor(tab_s1l$fcg_log2FC, tab_s1l$human_sex_busselton_log2, method = "spearman"), 3),
-    "| meta =", round(cor(tab_s1l$fcg_log2FC, tab_s1l$human_sex_meta_log2, method = "spearman"), 3), "\n")
 
 cls_s1l <- tab_s1l %>% group_by(class) %>%
   summarise(n = n(), fcg_pct = 100 * (2^mean(fcg_log2FC) - 1),
@@ -334,7 +348,7 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS3A_human_plasma_lipi
 
 ### Fig. S3 - Gonadal lipid sex bias in sorted hepatocytes (S3B) ###
 #
-# Added 2026-12-01. Tests directly what the bulk lipid layer can only reflect
+# Tests directly what the bulk lipid layer can only reflect
 # indirectly: whether the FCG whole-liver gonadal sex bias (Figure 1) is
 # carried by hepatocytes themselves.
 # Sorted cohort: wild-type mice, 5 male + 5 female; hepatocytes were
@@ -348,17 +362,47 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS3A_human_plasma_lipi
 # Bulk lipidomics, NEGATIVE ion mode so far (run 20261106; positive mode
 # pending - extend this section when it arrives).
 # FCG: whole-liver limma Testes vs Ovaries (workflow 03 ttop_full_list.RData,
-# as Figure 1 / S1), 1,254 lipids. Matched by molecular species (MS-DIAL
+# as Figure 1 / S1), 1,069 lipids. Matched by molecular species (MS-DIAL
 # "PC 34:1|PC 16:0_18:1" -> FCG "PC(16:0_18:1)").
 # Panel: sorted-hepatocyte male - female t against the FCG gonadal t (FCG t
 # beyond +/-20 drawn at +/-20); colour = FCG FDR < 0.05 (blue male-, red
 # female-biased), grey otherwise. Text: Spearman rho and % same direction among
 # FCG-significant lipids.
-# Writes figure_source_data/TableS3c_sorted_hepatocyte_lipid_sex_bias.csv.
+# Writes no table: Table S3c is Workflow 19's, see the note below.
 # NOTE (numbers, computed): 491 sorted lipids, 243 sex-biased at FDR < 0.05;
-# 388 matched to FCG; rho 0.74; of the 258 FCG-significant lipids 87% in the
-# same direction; of the 156 significant in both, 96%; log2FC slope (sorted on
-# FCG, through the origin) 1.01. (Per fraction, for reference: rho 0.76 / 0.71.)
+# 375 matched to FCG; rho 0.74; of the 252 FCG-significant lipids 87% in the
+# same direction; of the 151 significant in both, 96%; log2FC slope (sorted on
+# FCG, through the origin) 1.00. (Per fraction, for reference: rho 0.75 / 0.71.)
+# On the superseded 1,254-feature FCG matrix these were 388 matched, 258
+# FCG-significant, 156 significant in both, slope 1.01, per fraction 0.76 / 0.71;
+# the sorted-hepatocyte side (491, 243) is unchanged.
+#
+# NOT THE PUBLISHED PANEL. The manuscript's Figure
+# S3A is drawn by assay_sorted_lipid_panel() in
+# scripts/reports/cohort_panels_assay_reference.R, registered as "S3A" in
+# cohort_panels_assays.R - the canonical renderer, as scripts/figures/README.md
+# says. It prints "Spearman rho = 0.76 - 368 matched lipids / 87% agree in
+# direction among 252 FCG BH-significant lipids", and re-running it on 25
+# December reproduced that string exactly, so the committed
+# results/figure_panels/FigureS3/FigureS3A.pdf is current.
+#
+# The 375 / rho 0.74 above are this section's own numbers and are NOT the
+# published ones. Both sections now read the same 1,069-feature matrix; they
+# differ in how a sorted feature is matched to an FCG one. The canonical
+# renderer matches through the Workflow 49 feature ledger and the Workflow 50
+# crosswalk - "which feature is which compound is Workflow 49's decision, not a
+# name match". This section still does the name rewrite that the crosswalk
+# replaced, which is why it matches seven more lipids and lands on a slightly
+# different rho. The matrix is current here; the matching method is not.
+#
+# Two traps this has already sprung, both on 25 December: the superseded
+# per-fraction figure on line 369 is also 0.76, which makes the published
+# overall rho look like a stale per-fraction value when it is not; and the
+# tracked TableS3c was still this section's pre-deduplication output, 491 rows
+# of which 388 carried an FCG counterpart. That table is now Workflow 19's, cut
+# from the same fit as the published panel: 460 sorted features (the ones
+# Workflow 49 keeps in negative mode), 368 of them matched. Neither the panel
+# nor any manuscript number ever depended on the stale copy.
 # Classes as Figure 1 (ceramides, hexosylceramides, sphingomyelins, sulfatides
 # and ether PCs female; PI, PE, PC male); exceptions PG (male in sorted cells,
 # flat in FCG) and cardiolipins (weak).
@@ -397,12 +441,17 @@ load(file.path(FCGL_REPO, "results/current/01_gonadal_sex_and_hepatic_lipid_home
 f_s3b <- env_s3b$ttop_full_list[["Testes vs Ovaries"]][["Testes vs Ovaries"]]
 rm(env_s3b)
 f_s3b$lipid_fcg <- if ("ID" %in% names(f_s3b)) f_s3b$ID else rownames(f_s3b)
-stopifnot(nrow(f_s3b) == 1254)
+stopifnot(nrow(f_s3b) == 1069)
 mi_s3b <- match(res_s3b$lipid_fcg, f_s3b$lipid_fcg)
 res_s3b$fcg_logFC <- f_s3b$logFC[mi_s3b]; res_s3b$fcg_t <- f_s3b$t[mi_s3b]; res_s3b$fcg_adj.P.Val <- f_s3b$adj.P.Val[mi_s3b]
-write.csv(res_s3b[order(res_s3b$P.Value), ],
-          fcgl_path("fcgl_paper/figure_source_data/TableS3c_sorted_hepatocyte_lipid_sex_bias.csv"),
-          row.names = FALSE)
+# This section no longer writes Table S3c. It used to write the tracked
+# TableS3c_sorted_hepatocyte_lipid_sex_bias.csv, so the one supplementary table belonging to the
+# published Figure S3A came from the superseded name-rewrite matching above while the panel came
+# from the crosswalk - and the tracked copy was still the pre-deduplication 491-row / 388-matched
+# output. Workflow 19 (--cohort=assays --panels=S3A) now exports the table from the same fit it
+# draws the panel from; see sorted_lipid_sex_bias_table() in
+# scripts/reports/cohort_panels_assay_reference.R. Leaving the write here would silently overwrite
+# the published table with the legacy matching the next time this script is run.
 j_s3b <- res_s3b[!is.na(res_s3b$fcg_t) & !duplicated(res_s3b$lipid_fcg), ]
 sig_s3b <- j_s3b$fcg_adj.P.Val < 0.05; both_s3b <- sig_s3b & j_s3b$adj.P.Val < 0.05
 rho_s3b <- cor(j_s3b$t, j_s3b$fcg_t, method = "spearman")

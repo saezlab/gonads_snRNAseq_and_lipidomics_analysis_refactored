@@ -8,7 +8,7 @@
 #   Data 3: sorted hepatocytes, zonal marker gene expression, paired RNA-seq (S22C)
 #   S22C:   sorting check (marker genes, FACS benchmark, zonal metabolites)
 #
-# Drawn as dashed placeholders by the assembler (no data yet or not rendered in R): S22A, S22B, S22D. (The positive-ion panel was dropped on 15 December 2026, and the former S22D-J are now S22C-I.)
+# Drawn as dashed placeholders by the assembler (no data yet or not rendered in R): S22A, S22B, S22D. (The positive-ion panel was dropped, and the former S22D-J are now S22C-I.)
 #
 # One script per published supplementary figure. Each section loads its own
 # libraries and data, so any section can be run on its own; there is no shared
@@ -16,14 +16,31 @@
 # supp_figures/FigureS22.pdf by the call at the end.
 #
 # NOTE: object names inside each section keep the suffix they had before the
-# scripts were split one-per-figure on 2026-11-28 (e.g. _s7e in what is now
+# scripts were split one-per-figure (e.g. _s7e in what is now
 # S15C). Only the published panel ids were rewritten; the suffixes are local
 # to their section and renaming them would have touched far more code.
+#
+# NOTE (the FigS22D_ file names below are NOT a reletter lag).
+# Three sorts of name live in this file and only the first follows the published
+# letters:
+#   - panel ids in the prose above: current, S22C.
+#   - fcgl_path("fcgl_paper/figure_source_data/FigS22D_*.csv"): a KEY into the
+#     first column of fcgl_ported_paths.csv, which is the path the file had off
+#     the repository before the 12 December import. Those keys are frozen by
+#     design, and they resolve to
+#     results/current/04_*/sorted_fractions/source_data/FigS22C_*.csv - the very
+#     files cohort_panels_sorted_rna.R and sorted_rnaseq_nuclei_crossval.R read.
+#     Renaming a key here without its row in fcgl_ported_paths.csv would stop it
+#     resolving and send the write off the repository.
+#   - supp_figures/.build/panels/FigS22D_*.pdf: the legacy assembler's own
+#     letters, which assemble_supp_figures.py deliberately keeps at their
+#     pre-16-December values (FIGS[22] still lists a positive-mode C). Renaming
+#     this one would leave the assembler's FigS22D_* glob empty.
 
 
 ### Fig. S22 - Data 1: sorted hepatocytes, metabolite sex bias within each compartment (S22C) ###
 #
-# Added 2026-12-01. Spatially (magnetically) sorted pericentral (PC) and
+# Spatially (magnetically) sorted pericentral (PC) and
 # periportal (PP) hepatocytes, 5 male (M1-M5) and 5 female (M6-M10) mice, both
 # fractions from every mouse; bulk metabolomics, run 20261103 "Exp1". So far
 # only the first of four data blocks: NEGATIVE-mode SMALL MOLECULES (95
@@ -38,10 +55,13 @@
 # The facility TIC and BMIS values are fitted the same way as a sensitivity check.
 # Model: per compartment, limma ~ sex on the 10 samples of that compartment
 # (5 vs 5, unpaired), BH FDR within compartment.
-# Writes figure_source_data/FigS22D_sorted_hepatocyte_metabolomics_sex.csv.
+# Writes figure_source_data/FigS22D_sorted_hepatocyte_metabolomics_sex.csv, i.e.
+# the repository's sorted_fractions/source_data/FigS22C_sorted_hepatocyte_
+# metabolomics_sex.csv. The FigS22D_ here is a path KEY, not a panel letter: see
+# the note on the ported-path keys above.
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces the dead absolute path /home/j083d/scripts/fcgl_paper (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -50,7 +70,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(limma)
@@ -124,11 +144,11 @@ write.csv(res_s22d, fcgl_path("fcgl_paper/figure_source_data/FigS22D_sorted_hepa
 
 ### Fig. S22 - Data 2: sorted hepatocytes, sorting check on zonal metabolites (S22C) ###
 #
-# Added 2026-12-01. Purpose of the small-molecule block: confirm that the PC and
+# Purpose of the small-molecule block: confirm that the PC and
 # PP fractions are enriched for the intended zones. Paired within mouse
 # (PC - PP per mouse), on raw areas centred on each sample's median (internal
 # standards removed; see Data 1), so the loading difference between fractions
-# does not enter. Pre-specified checks:
+# does not enter. Stated checks:
 #   Glutamine     - glutamine synthetase (Glul) is exclusively pericentral: expect PC > PP
 #   Cholic acid   - primary bile acid synthesis (Cyp7a1, Cyp8b1) is pericentral: expect PC > PP
 #   Taurocholic acid - its conjugate, same expectation
@@ -161,7 +181,7 @@ stopifnot(chk_s22c$n_PC_higher[chk_s22c$metabolite == "Glutamine"] == 10)
 
 ### Fig. S22 - Data 3: sorted hepatocytes, zonal marker gene expression (S22C) ###
 #
-# Added 2026-12-01. Paired bulk RNA-seq of the same sorted fractions as the
+# Paired bulk RNA-seq of the same sorted fractions as the
 # metabolomics (TFN29: 10 mice, M1-M5 male, M6-M10 female, one PC and one PP
 # fraction each, sorted 2026-10-05 to 10-09). Analysed de novo with the paper's
 # bulk RNA-seq pipeline (as the primary-hepatocyte knockdowns, figure_s15.R):
@@ -178,7 +198,10 @@ stopifnot(chk_s22c$n_PC_higher[chk_s22c$metabolite == "Glutamine"] == 10)
 #      reference mean CPM >= 10, tested here): % same direction, Spearman rho,
 #      and the enrichment efficiency = least-squares slope through the origin of
 #      our log2FC on the reference log2FC (1 = as strong a split as FACS).
-# Writes figure_source_data/FigS22D_sorted_hepatocyte_rnaseq_zone.csv.
+# Writes figure_source_data/FigS22D_sorted_hepatocyte_rnaseq_zone.csv, i.e. the
+# repository's sorted_fractions/source_data/FigS22C_sorted_hepatocyte_rnaseq_
+# zone.csv - the file cohort_panels_sorted_rna.R and sorted_rnaseq_nuclei_
+# crossval.R read. FigS22D_ is a path KEY, not a panel letter; see above.
 # NOTE (numbers, computed): 12,999 genes; PC vs PP FDR < 0.05: 2,408 (935 PC,
 # 1,473 PP). Zonal markers (34; midlobular and the sort antigen Cdh1 excluded):
 # 28 in the expected fraction at FDR < 0.05 (13 of 16 PC, 15 of 18 PP), none
@@ -201,7 +224,7 @@ stopifnot(all(table(mouse_s22e, zone_s22e) == 1))
 y_s22e <- DGEList(cnt_s22e, genes = data.frame(gene_name = x_s22e$gene_name))
 y_s22e <- calcNormFactors(y_s22e[filterByExpr(y_s22e, group = zone_s22e), , keep.lib.sizes = FALSE])
 des_s22e <- model.matrix(~ mouse_s22e + zone_s22e)
-v_s22e <- voom(y_s22e, des_s22e)
+v_s22e <- voom(y_s22e, des_s22e, adaptive.span = FALSE)
 tt_s22e <- topTable(eBayes(lmFit(v_s22e, des_s22e)), coef = "zone_s22ePC", number = Inf, sort.by = "none")
 cat(sprintf("TFN29: %d genes tested; PC vs PP FDR < 0.05: %d (PC %d, PP %d)\n", nrow(tt_s22e),
             sum(tt_s22e$adj.P.Val < 0.05), sum(tt_s22e$adj.P.Val < 0.05 & tt_s22e$logFC > 0),
@@ -261,7 +284,7 @@ write.csv(out_s22e[order(out_s22e$P.Value), ],
 
 ### Fig. S22 - Sorting check: zonal markers, FACS benchmark, zonal metabolites (S22C) ###
 #
-# Added 2026-12-01. Three sub-panels from Data 2 and Data 3 (10 mice, 5 per sex):
+# Three sub-panels from Data 2 and Data 3 (10 mice, 5 per sex):
 #   left   log2 PC/PP (limma-voom, paired) of the paper's zonal marker genes,
 #          pericentral vs periportal markers (midlobular and the sort antigen
 #          Cdh1 left out); filled = FDR < 0.05; classic markers labelled.
@@ -272,8 +295,9 @@ write.csv(out_s22e[order(out_s22e$P.Value), ],
 #   right  per-mouse log2 PC/PP of glutamine (glutamine synthetase, pericentral),
 #          cholic acid and taurocholic acid (pericentral bile acid synthesis),
 #          raw areas centred on each sample's median; colour = sex; bar = median.
-# Reads figure_source_data/FigS22D_sorted_hepatocyte_rnaseq_zone.csv (Data 3)
-# and the metabolomics raw export (as Data 2).
+# Reads figure_source_data/FigS22D_sorted_hepatocyte_rnaseq_zone.csv (Data 3),
+# i.e. the FigS22C_ file in the repository, and the metabolomics raw export (as
+# Data 2). FigS22D_ is a path key, not a panel letter; see above.
 
 library(ggplot2)
 library(ggrepel)

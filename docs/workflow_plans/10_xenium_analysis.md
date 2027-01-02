@@ -2,7 +2,7 @@
 
 **Script:** `scripts/workflows/10_xenium_analysis.py`\
 **Environment:** `scripts/core/xenium/environment.yml` (conda; Python 3.11, Scanpy 1.9.8, pandas 1.5.3)\
-**Purpose:** Rebuild the Xenium differential-expression tables behind Tables S13 and S25 and Figures 2F and 4D from the public BioImage Archive deposit S-BIAD3448, and check every sheet against the retained collaborator workbooks.
+**Purpose:** Rebuild the Xenium differential-expression tables behind Tables S13 and S25 and Figures 2D and 4A from the public BioImage Archive deposit S-BIAD3448, and check every sheet against the retained collaborator workbooks.
 
 **Runtime status:** Executable. Verified rerun on 9 December 2026: every retained sheet
 reproduced. One core, under a minute and 1.6 GB; the analysis reads 50 MB.
@@ -11,16 +11,16 @@ reproduced. One core, under a minute and 1.6 GB; the analysis reads 50 MB.
 
 | Reference | Role |
 | --- | --- |
-| [Figure 2F](../../results/current_panels.md#fig2f) | Data producer. `All_Hepatocytes_Sex` for the 81 gonad-biased (gdg) panel genes; drawn by the [saved-panel renderer](saved_manuscript_panels.md). |
-| [Figure 4D](../../results/current_panels.md#fig4d) | Data producer. `Portal_vs_Central` joined with `All_Hepatocytes_Sex` by gene; drawn by the saved-panel renderer. |
+| [Figure 2D](../../results/current_panels.md#fig2d) | Data producer. `All_Hepatocytes_Sex` for the 81 gonad-biased (gdg) panel genes; drawn by the [saved-panel renderer](saved_manuscript_panels.md). |
+| [Figure 4A](../../results/current_panels.md#fig4a) | Producer. `Portal_vs_Central` joined with `All_Hepatocytes_Sex` by gene; drawn by `scripts/reports/figure_4_panels.R`. |
 | [Table S13](../../results/current_panels.md#tables13) | Producer. `TableS13_xenium_sex_by_cell_type.xlsx`: female versus male in all hepatocytes and in each cell type, with each gene's panel reason. Its `All_hepatocytes` sheet holds the Results count of 79 of 81 gdg genes. |
 | [Table S25](../../results/current_panels.md#tables25) | Producer. `DGE_hepatocytes_results.xlsx`. |
-| Figures 4E–F and S23B | Statistics only. The run reports the within-sex portal-versus-central log fold changes of Cyp2c38, C9 and Aox3. The tissue images are not reproduced. |
-| Figures 2G, S17A and S18B | Not reproduced. Tissue images from the collaborator's renders; the raw images are public in S-BIAD3448. |
-| Figure 2E | Schematic of the microarray and assay. |
+| Figures [S13C](../../results/current_panels.md#figs13c), [S13D](../../results/current_panels.md#figs13d) and [4C](../../results/current_panels.md#fig4c) | Producer. `scripts/core/xenium/xenium_image_panels.py` (4C: its functions, called by `scripts/reports/figure_4_image_panels.py`) places Xenium Explorer exports, with computed outlines, zonal calls and scale bars; see [Image panels](#image-panels). The run also reports the within-sex portal-versus-central log fold change of Aox3. |
+| Figures [2E](../../results/current_panels.md#fig2e), [S13E](../../results/current_panels.md#figs13e) and [S13F](../../results/current_panels.md#figs13f) | Producer. `scripts/core/xenium/xenium_main_figure_panels.py` places the original Xenium Explorer exports at the artwork's coordinates; see [Image panels](#image-panels). The run also reports the within-sex portal-versus-central log fold changes of Cyp2c38 and C9. |
+| Figure 2C | Schematic of the microarray and assay. |
 
-The tissue-image panels were left out by decision on 9 December 2026: the workflow
-reproduces the tables, the statistics and the plots.
+The tissue images were left out by decision on 9 December 2026 and added later from the Xenium
+Explorer exports: S13C, S13D and the present 4C on 24 December, Figures 2E, S13E and S13F on 25 December 2026.
 
 ## Data
 
@@ -74,6 +74,11 @@ reproduces the tables, the statistics and the plots.
    fold change meaning higher in female, with each gene's panel reason and a README sheet
    giving the test and the cell counts. The script stops unless its count of significant
    gdg genes agrees with the statistics file.
+9. **Core-level control.** The tests above take cells as units, so they count many cells of one
+   mouse. As a control, the counts of all hepatocytes of a core are summed, expressed as
+   log2(per 10,000 panel counts + 0.1), and compared between five female and five male cores
+   with a two-sided Welch t-test, Benjamini–Hochberg over the 100 panel genes. One core is one
+   mouse. This is a check; Table S13 and the figures keep the cell-level tests.
 
 ### Sheet signs
 
@@ -84,7 +89,7 @@ follow the swapped labels:
 | Workbook | Sheets | Positive log fold change means |
 | --- | --- | --- |
 | `DGE_sex_per_celltype_results.xlsx` (Table S13) | one per cell type | higher in female |
-| `Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx` | `*_Sex`, `All_Hepatocytes_Sex` | higher in male (Figures 2F and 4D) |
+| `Doublets_and_Sex_DEG_results_all_hepatocytes.xlsx` | `*_Sex`, `All_Hepatocytes_Sex` | higher in male (Figures 2D and 4A) |
 | same | `*_Doublets` | higher in single cells; the five non-hepatocyte sheets are placeholders (score 0, p = 1), because only hepatocytes were merged |
 | `DGE_hepatocytes_results.xlsx` (Table S25) | `A_vs_B` | higher in zone A |
 | `DGE_Doublets_results.xlsx` | `*_Doublets` | higher in merged cells |
@@ -102,9 +107,10 @@ All under `--output`, which must be new or empty:
 | `02_gonadal_sex_and_hepatocyte_gene_expression/xenium/TableS13_xenium_sex_by_cell_type.xlsx` | Table S13 |
 | `xenium_differential_expression.csv.gz` | Every contrast in one long table, with group sizes |
 | `xenium_cells.csv.gz` | Per cell: merged partner, cell type, core, sex, centroid and summed counts |
-| `xenium_manuscript_statistics.csv` | Cell and nucleus counts and the numbers behind Figures 2F, 4D, 4E–F and S23B |
+| `xenium_manuscript_statistics.csv` | Cell and nucleus counts and the numbers behind Figures 2D, 4A and 4C |
 | `checks/retained_workbooks_vs_rerun.csv` | Sheet-by-sheet comparison with the retained workbooks |
 | `checks/sex_by_core_xist.csv` | Xist in the hepatocytes of each core |
+| `checks/sex_by_core_level_control.csv` | Female versus male hepatocytes with the core as the replicate, beside the cell-level result, for all 100 panel genes; published copy in `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/checks/` |
 | `run_info.json` | Input and annotation SHA-256, run time, peak memory and package versions |
 
 ## Commands
@@ -116,13 +122,47 @@ python -s scripts/workflows/10_xenium_analysis.py --fetch=XENIUM_DIR
 python -s scripts/workflows/10_xenium_analysis.py --bundle=XENIUM_DIR --validate-only
 python -s scripts/workflows/10_xenium_analysis.py --bundle=XENIUM_DIR --output=results/runs/workflow10_xenium_DATE
 Rscript scripts/reports/render_saved_manuscript_panels.R --input-root=results/runs/workflow10_xenium_DATE \
-  --panels=2F,4D --output=results/runs/workflow10_panels_DATE
+  --panels=2D,xenium_sex_against_zonation --output=results/runs/workflow10_panels_DATE
 ```
 
 `-s` keeps packages in a user site-packages folder from shadowing the environment; the
 script stops if one does. `--fetch` downloads the six files, resuming partial downloads, and checks each against the
 snapshot. `--validate-only` checks the bundle, the repository inputs and the Python
 packages, and writes nothing.
+
+## Image panels
+
+Figures S13C, S13D and 4C are drawn apart from the main run, from the files in
+[`data/Xenium/image_panels/`](../../data/Xenium/image_panels/README.md):
+
+```bash
+python -s scripts/core/xenium/xenium_image_panels.py                 # S13C and S13D, in results/figure_panels/FigureS13
+python -s scripts/core/xenium/xenium_image_panels.py --output=DIR
+```
+
+It runs in the same environment, needs Arial, and takes seconds. Pixels come from eight Xenium
+Explorer exports of the S-BIAD3448 run, unchanged except for the inversion of S13C.
+`xenium_image_panels_register.py` and `xenium_image_panels_prepare.py` in the same folder located the
+exports on the slide and extracted the S13D cell outlines; a redraw does not need them. They read
+`cell_boundaries.parquet` and `nucleus_boundaries.parquet`, which `--fetch` does not download, and need
+scikit-image and pyarrow. The images of Figure 4C are drawn from transcripts per bin instead of exports;
+`xenium_marker_density.py` counts them from the deposit's `transcripts.parquet` (3 GB, pyarrow).
+
+Figures 2E, S13E and S13F come from a second script and twelve further exports in the same folder:
+
+```bash
+python -s scripts/core/xenium/xenium_main_figure_panels.py                              # results/figure_panels/Figure2 and Figure4
+python -s scripts/core/xenium/xenium_main_figure_panels.py --output=DIR
+python -s scripts/core/xenium/xenium_main_figure_panels.py --check=transcripts.parquet  # needs pyarrow
+```
+
+Each page is the region the panel occupies on the artboard, drawn in artboard points, so the link goes
+in at 100%. Pixels are never resampled: tiles are crops, and the 3E–F male tile is an image the PDF
+turns by 155.5 degrees. `--check` stops unless over 99% of the transcripts of each drawn gene lie on a
+dot (all did on 25 December 2026), and counts vessel markers around every outline.
+
+Checked against the transcripts on 24 December 2026: the S13C vein outlines, the Aox3 colour-scale numbers and the male Aox3 bias. The
+[README](../../data/Xenium/image_panels/README.md#checked-against-the-transcripts-24-december-2026) gives the numbers.
 
 ## Verification (9 December 2026)
 
@@ -138,14 +178,18 @@ files of S-BIAD3448: 41 s, peak memory 1.6 GB.
 - **Table S13:** `TableS13_xenium_sex_by_cell_type.xlsx` and `xenium_manuscript_statistics.csv` from
   this run are published in `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/xenium/`.
   Its per-cell-type sheets match `DGE_sex_per_celltype_results.xlsx` (adjusted p within 1e-4).
-- **Figure 2F:** 79 of the 81 gdg genes have adjusted p < 0.05 (Grip1 and Olfr1033 do not),
+- **Figure 2D:** 79 of the 81 gdg genes have adjusted p < 0.05 (Grip1 and Olfr1033 do not),
   and 66 also pass |logFC| > 0.5 (41 female-biased, 25 male-biased).
-- **Figure 4D:** 41 of the 81 gdg genes pass |logFC| > 0.5 on both axes.
+- **Figure 4A:** 41 of the 81 gdg genes pass |logFC| > 0.5 on both axes.
 - **Within-sex portal versus central log fold changes:** Aox3 female −1.73, male 0.65;
   Cyp2c38 −4.14 and −5.53; C9 1.34 and 1.03.
-- **Plots:** rendering 2F and 4D from the run with `--input-root`, and from the retained
+- **Core-level control (added 25 December 2026):** with the five cores per sex as replicates, 72 of
+  the 81 gdg genes have adjusted p < 0.05 (79 at cell level), all 79 keep their direction, and 65 of
+  the 66 genes highlighted in Figure 2D stay significant. In 66 of the 81 the two sexes do not overlap
+  at all. That rerun reproduced every other output of the 9 December run.
+- **Plots:** rendering 2D and the scatter of 4A (then 4D) from the run with `--input-root`, and from the retained
   workbooks on the same machine, gives identical SVGs and identical plotted categories and
-  labels. The plotted values differ by at most 0.001, and 40 PNG pixels of 2F differ.
+  labels. The plotted values differ by at most 0.001, and 40 PNG pixels of 2D differ.
 
 ## Limitations
 
@@ -157,11 +201,12 @@ files of S-BIAD3448: 41 s, peak memory 1.6 GB.
   different order moves tied ranks by about 1e-4.
 - Gene order is reported, not required: the retained `Kuppfer` sheet of the per-cell-type
   workbook was re-sorted after export, and the placeholder sheets are all ties.
-- The canonical Figure 2F and 4D files were rendered on macOS from the retained workbooks.
+- The first Figure 2D and 4A files (then 2B and 4D) were rendered on macOS from the retained workbooks.
   Rendering the same workbooks on Linux moves the plot area by about 0.06 pt (font
   metrics), so the comparison above is between two renders on the same machine.
-- The tissue-image panels (2G, 4E, 4F, S17A, S18B, S23B) and the collaborator's
-  cell-type composition plots are not reproduced.
+- The collaborator's cell-type composition plots are not reproduced.
+- The fields and the vessel outlines of Figures 2E, S13E and S13F were chosen and drawn by hand. The script
+  keeps them; `--check` tests that they lie on the vessels they name.
 
 ## Superseded code
 

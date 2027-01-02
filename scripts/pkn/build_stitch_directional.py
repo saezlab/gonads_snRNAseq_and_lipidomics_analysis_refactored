@@ -133,7 +133,7 @@ def preliminary_action_reason(row, minimum_action_score):
 
 
 def detailed_link_reason(row, maximum_textmining):
-    """Apply the pre-specified detailed-link text-mining filter without inferring sign."""
+    """Apply the stated detailed-link text-mining filter without inferring sign."""
     try:
         textmining = int(row["textmining"])
     except (KeyError, TypeError, ValueError):

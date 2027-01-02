@@ -11,7 +11,7 @@ new fits require a fresh `--output` outside that approved root. Fresh full and
 directory creation or model work, rejecting the approved root/descendants even
 when generated caches are absent (including symlink aliases). Input defaults are
 `current_wdsd_zonation_transport`, `wdsd_hepatocytes_transport` and
-`data/metabolomics/wdsd/lipidomics_cf453.csv`. Both RNA transports are mandatory:
+`data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv`. Both RNA transports are mandatory:
 shared `wp2_load_inputs()` validates all 28 whole-hepatocyte profiles as well as
 56 paired zone profiles, even though the primary RNA fit uses only the zones.
 All counts/data/scale layers and metadata/QC are loaded. These inputs are supplied
@@ -58,7 +58,7 @@ standalone analysis plan, preserving all previous cohort-comparison outputs.
 
 Use only local CF453 paired RNA/lipid inputs documented in `data/WP1_WP2_INPUTS.md`.
 Reuse `scripts/core/wdsd_intake.R` for named-layer access and explicit mouse
-alignment, not its frozen-reference workflow. No original FCG, CF459, MOFA,
+alignment, not its frozen-reference workflow. No original FCG, MOFA,
 original selected genes/thresholds, cached enrichment or cross-cohort lipid
 overlap enters the statistical models or panel selection. Canonical lipid
 formatting is the pure helper in `scripts/core/cyp2c38_reference.R`.
@@ -80,7 +80,7 @@ replay. Primary model uses this unscaled layer, mean-variance trend and robust
 empirical Bayes; label effects differences in log-normalized expression, never
 log2 fold changes. The initial standardized-expression fit is preserved as a
 separate sensitivity under QA/standardized_sensitivity/.
-Filter expression using a prespecified expression/variation rule independent
+Filter expression using a stated expression/variation rule independent
 of lipid outcomes; save eligibility and the full design/contrast matrices.
 
 Primary contrasts: male-minus-female difference in PP-minus-PC within SD,
@@ -124,7 +124,7 @@ export continuous effect plots and honest empty network panels.
 
 [Workflow 19's CF453 QC](19_manuscript_cohort_panels.md#cf453-western-diet-qc)
 joins this workflow's 28-mouse lipid metadata with nucleus QC and phenotyping
-for Figure S24A.
+for Figure S18A.
 
 A: female x male zonation-statistic scatter, separate SD/WD.
 B: CF453 design/matching schematic.
@@ -176,7 +176,7 @@ remain exploratory. All 1,129 primary lipids have shared membership in both
 diets at |r|>=0.65. Fixed-universe class/context density ranges 0.02657807 to
 0.31046931. These fractions are descriptive and dependent across features.
 
-Representatives selected by the prespecified ranking: female PC St3gal6,
+Representatives selected by the stated ranking: female PC St3gal6,
 female PP Auts2, male PC Unc5c, male PP Hspa12a. Each uses the same six partners
 in SD and WD; below-threshold or not-currently-nominated results remain clearly
 marked. The example genes are not asserted to be causal lipid regulators.
@@ -240,3 +240,25 @@ Historical inputs, caches, results and panels are preserved. Old/new eligibility
 contrast, named-gene and selection comparisons are exported separately under
 the version root's `comparisons/cf453_*.csv`; see Workflow 17 for the overall
 update audit. These new counts replace no historical records.
+
+## Reprocessed hepatocytes (16 December 2026)
+
+The default inputs `current_wdsd_zonation` and `wdsd_hepatocytes` now hold the hepatocytes selected from the counts by
+`scripts/reports/cf453_reprocessing.R` (workflow 00d plan). The pseudobulks built on the earlier scANVI labels were
+removed from the repository on 27 December 2026, and the historical Workflows 05b, 12 and 13 now read the default
+whole-hepatocyte export instead. **Their archived outputs under `miscellaneous/comparisons/wdsd_network_comparison/`
+can therefore no longer be reproduced bit-exactly.** Those outputs are a frozen comparison against the original zone
+definition; nothing current reads them, and no manuscript figure or table depends on them.
+
+## Lipid class harmonisation (18 December 2026)
+
+One function, `harmonised_lipid_class()` in `scripts/core/lipid_classes.R`, now assigns the lipid class in every lipidomics
+intake (FCG, WD, CF453, Cyp2c38 KO, enzyme knockdown and lipid treatment). The FCG lipidome of Figures 1-5 is the reference
+vocabulary. Later facility exports annotate FAHFA, TG estolides and SM_3O, which the FCG export does not. No species is dropped:
+FAHFA species are counted as FA, TG estolides as TG and SM_3O as SM, and CoQ8, CoQ9 and CoQ10 form one class, CoQ. Class-level
+displays show a class only when it has at least five species in the cohort (`lipid_class_min_species`, the Workflow 03
+enrichment threshold). This replaces the earlier display rule that put FAHFA in the place of LPG.
+
+`wdsd_intake.R` writes the harmonised class into the CF453 lipid ledger. Workflows 14-16 were rerun under
+`results/runs/cf453_release_20261218` and replace the tracked files. Every species-level table is identical to the 16 December
+release (maximum difference 0); only `lipid_class` changed for the 15 FAHFA and 3 CoQ species (27 classes instead of 30).

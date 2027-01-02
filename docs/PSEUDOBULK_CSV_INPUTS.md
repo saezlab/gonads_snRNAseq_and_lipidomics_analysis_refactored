@@ -4,31 +4,28 @@
 
 RNA input data are distributed as **CSV parts strictly smaller than 50,000,000 bytes**. Single-cell/Seurat input objects are not included in the commit. The original RDS objects stay local as source/provenance records; fitted model and causal-network states are a separate artifact category.
 
-Each exported profile is a mouse-by-zone or mouse-by-cell-type pseudobulk. Figure 4A, Figures S17B and S19A, and Table S22 require per-nucleus assignments and composition QC from the original data.
+Each exported profile is a mouse-by-zone or mouse-by-cell-type pseudobulk. Figure 4A, Figures S13B and S14A, and Table S22 require per-nucleus assignments and composition QC from the original data.
 
 The default readers prefer the verified CSV manifests even when local original objects exist. An original RDS can still be supplied explicitly for local source verification or historical replay. A fresh scientific checkout does not need those RNA RDS objects.
 
 ## Where to find them
 
-All seven exports live under `data/RNA/pseudobulk_csv/`. The release registry maps each `<role>_transport` key to that export's `manifest.json`.
+All five exports live under `data/RNA/pseudobulk_csv/`. The release registry maps each `<role>_transport` key to that export's `manifest.json`.
 
 | Role / folder | Aggregated profiles | Scientific use |
 | --- | --- | --- |
 | `current_fcg_zonation` | 86 | Expanded-marker FCG, 43 paired mice; current Figure5/zonation branch |
 | `current_gdx_zonation` | 44 | Expanded-marker sham/GDX, 22 paired mice; supporting analysis |
-| `current_wdsd_zonation` | 56 | Expanded-marker standard/Western-diet cohort; current standalone Figure6 |
-| `wdsd_hepatocytes` | 28 | Whole-hepatocyte profiles in the standard/Western-diet cohort |
+| `current_wdsd_zonation` | 56 | Standard/Western-diet cohort, hepatocytes selected from the counts (16 December 2026); current Figure 6 |
+| `wdsd_hepatocytes` | 28 | Whole-hepatocyte profiles of the same nuclei |
 | `historical_wdsd_zonation` | 56 | Original zone definition, retained for frozen comparison workflows |
-| `wd_cell_types` | 40 | Cell-type pseudobulks from the WD comparison cohort; this object is not hepatocyte-only |
-| `wd_zonation` | 16 | Original zone profiles from the WD comparison cohort |
 
-The current and historical diet-cohort zonation exports are different inputs. Never substitute one for the other to satisfy a missing-file check. All seven source objects have 20,123 genes; retained genes in a downstream model are determined by that model's documented eligibility rules.
+The current and historical diet-cohort zonation exports are different inputs. Never substitute one for the other to satisfy a missing-file check. All five source objects have 20,123 genes; retained genes in a downstream model are determined by that model's documented eligibility rules.
 
 ## Counts-only cell-type exports
 
-Two further exports, added on 12 December 2026 for the enzyme panel
-([Workflow 26](workflow_plans/26_enzyme_panel.md)), carry **only the raw counts
-layer** of whole-cell-type pseudobulks, so that edgeR filtering, TMM and voom can
+The exports below carry **only the raw counts
+layer** of cell-type or zone pseudobulks, so that edgeR filtering, TMM and voom can
 be rerun. They live under `data/RNA/cell_type_counts/` and are written and
 verified by `scripts/maintenance/export_cell_type_counts.R`
 (reader: `scripts/core/cell_type_counts.R`).
@@ -37,6 +34,17 @@ verified by `scripts/maintenance/export_cell_type_counts.R`
 | --- | --- | --- | --- |
 | `fcg_cell_types` | 215 (43 mice × 5 cell types) | `fcg_sci/fcg_pseudobulks.rds` | FCG hepatocyte voom fit and expression across cell types |
 | `gdx_cell_types` | 110 (22 vehicle mice × 5 cell types) | `gdx_sci/gdx_pseudobulks.rds` | Male-gonadectomy voom fit |
+| `gdx_hormone_cell_types` | 190 (38 mice × 5 cell types) | `gdx_sci/hormone_arms/gdx_pseudobulks_8group.rds` | Hormone replacement, whole cell types ([Workflow 33](workflow_plans/33_gdx_hormone_zonation.md), Figures 5G-H, S5E) |
+| `gdx_hormone_zonation` | 76 (38 mice × 2 zones) | `gdx_sci/hormone_arms/gdx_zonation_pseudobulks_score_8group.rds` | Hormone replacement, zone level; the same workflow |
+| `gdx_zonation` | 44 (22 vehicle mice × 2 zones) | `gdx_sci/gdx_zonation_pseudobulks_score.rds` | Gonadectomy zonation contrasts (Figure S17C) |
+| `fcg_two_marker_zonation` | 86 (43 mice × 2 zones) | `fcg_sci/fcg_zonation_pseudobulks.rds` | Zones assigned by Cyp2e1 and Cyp2f2 (Figure S14B, Table S23) |
+| `gdx_two_marker_zonation` | 44 (22 vehicle mice × 2 zones) | `gdx_sci/gdx_zonation_pseudobulks.rds` | The same comparison in the gonadectomy cohort |
+| `p14_cell_types` | 30 (6 mice × 5 cell types) | `p14_sci/p14_pseudobulks.rds` | Postnatal day 14 (Figures S5A–B, Table S9) |
+| `ploidy_cell_types` | 63 | `ploidy_sci/ploidy_pseudobulks.rds` | Sorted 2n and 4n nuclei, per cell type |
+| `ploidy_zonation` | 32 (8 mice × 2 fractions × 2 zones) | `ploidy_sci/ploidy_zonation_pseudobulks_score.rds` | Sorted 2n and 4n nuclei, per zone |
+
+`gdx_hormone_zonation` (zone level) and `gdx_hormone_cell_types` (cell-type level) come from different
+objects and are never interchangeable.
 
 Each folder has `counts.csv` (genes × profiles, integers), `profiles.csv` (profile
 metadata in column order) and `manifest.json` (source SHA256, a digest of the
@@ -74,7 +82,7 @@ The commit audit rejects serialized RNA input objects, incomplete/hash-inconsist
 
 ## Local re-export and direct reading
 
-`Rscript scripts/maintenance/export_pseudobulk_csv.R --validate-only` compares the existing exports against all seven original local objects without modifying them or running scientific models. Re-exporting or this source comparison requires the local originals; ordinary CSV reading and scientific default validation do not.
+`Rscript scripts/maintenance/export_pseudobulk_csv.R --validate-only` compares the exports of the five declared roles against their original local objects without modifying them or running scientific models. Re-exporting or this source comparison requires the local originals; ordinary CSV reading and scientific default validation do not.
 
 ```r
 source("scripts/config/analysis_release.R")

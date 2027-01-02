@@ -44,7 +44,7 @@ PANEL_LEGENDS.md and METHODS.md explain selection, statistics and interpretation
 selection_and_summaries/ includes representative selection and descriptive data.
 
 Interpretation for manuscript assembly:
-- RNA interactions use the prespecified multiple-testing correction.
+- RNA interactions use the stated multiple-testing correction.
 - Individual gene-lipid correlations do not pass global FDR <=0.05; network,
   density and selected-example panels are exploratory at seven mice per group.
 - Fig6C_SD/WD retain the saturated any-edge lipid membership result. The

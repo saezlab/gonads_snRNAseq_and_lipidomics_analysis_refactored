@@ -1,27 +1,24 @@
-R version 4.6.2 (2026-10-29)
-Platform: aarch64-apple-darwin23
-Running under: macOS Tahoe 26.7.3
+R version 4.4.3 (2025-02-28)
+Platform: x86_64-pc-linux-gnu
+Running under: Debian GNU/Linux 12 (bookworm)
 
 Matrix products: default
-BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
-LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+BLAS/LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.21.so;  LAPACK version 3.11.0
 
 locale:
-[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
-time zone: Europe/London
-tzcode source: internal
+time zone: Europe/Berlin
+tzcode source: system (glibc)
 
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 loaded via a namespace (and not attached):
- [1] digest_0.6.39       progressr_1.0.0     dotCall64_1.2      
- [4] codetools_0.2-20    Matrix_1.7-6        lattice_0.23-1     
- [7] splines_4.6.2       limma_3.68.5        parallel_4.6.2     
-[10] generics_0.1.4      lifecycle_1.0.5     cli_3.6.6          
-[13] parallelly_1.48.0   future_1.76.0       grid_4.6.2         
-[16] statmod_1.5.2       compiler_4.6.2      globals_0.19.1     
-[19] tools_4.6.2         sp_2.2-3            SeuratObject_5.4.0 
-[22] listenv_1.1.0       future.apply_1.20.2 Rcpp_1.1.2         
-[25] rlang_1.3.0         spam_2.11-4        
+[1] compiler_4.4.3 Matrix_1.7-4   limma_3.62.2   splines_4.4.3  grid_4.4.3    
+[6] digest_0.6.37  jsonlite_1.9.1 statmod_1.5.1  lattice_0.22-9

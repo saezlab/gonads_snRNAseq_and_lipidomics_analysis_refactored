@@ -1,5 +1,8 @@
 # Workflow 05b - WDSD baseline conservation and Western diet perturbation (WP2)
 
+Archived on 31 December 2026. The [retirement archive](../../miscellaneous/older_code/retired_20261231/README.md) holds the entry
+scripts; the saved results stay in `miscellaneous/comparisons/wdsd_network_comparison/`.
+
 ## Current compatibility entry (18 November 2026)
 
 This thin wrapper calls only the zonation/diet `wp2_run()` phase in
@@ -17,12 +20,13 @@ Validation performs observed-data/reference checks without resampling or writes.
 The historical scientific specification and execution results below remain
 conditional on the original compartment definition.
 
-**Entry point:** `scripts/workflows/05b_wdsd_network_comparison.R`.
+**Archived entry:** [05b_wdsd_network_comparison.R](../../miscellaneous/older_code/retired_20261231/workflows/05b_wdsd_network_comparison.R).
 **Authorized scope:** Work package 2 of the 5 October 2026 meeting plan: four
 original Figure 5 versus WDSD standard-diet network comparisons, followed by
-four within-WDSD Western versus standard-diet comparisons. CF459 cross-cohort
-robustness is WP3. Optional composition/Xenium and TF-gene replication are
-outside the defined WP2 network analysis.
+four within-WDSD Western versus standard-diet comparisons. Optional
+composition/Xenium and TF-gene replication are outside the defined WP2 network
+analysis. (WP3, the CF459 cross-cohort robustness comparison, was dropped with
+that cohort on 22 December 2026.)
 
 Read the meeting plan, Workflow 05 plan and cross-workflow overview before
 editing. Reuse existing results as a frozen reference; preserve Workflow 05,
@@ -32,7 +36,7 @@ WP1, and unrelated working-tree changes. Write new results only to
 ## Inputs and pairing
 
 - WDSD CF453 lipidomics:
-  `data/metabolomics/wdsd/lipidomics_cf453.csv`.
+  `data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv`.
 - Updated WDSD pseudobulks:
   `wdsd_hepatocytes_transport` and `historical_wdsd_zonation_transport`
   from the release registry (CSV manifests plus all payloads).
@@ -74,7 +78,7 @@ used by WP1. Preserve chain order, slash/underscore, ether/oxygenation and
 structural resolution in formatting-only molecular matching. Primary abundances
 are log2 supplied positive intensities, with no additional normalization or
 imputation. QC CV<=30% and an alternative supplied RNA data layer are
-prespecified sensitivities. After input inspection, before association analysis,
+stated sensitivities. After input inspection, before association analysis,
 the supplied Fill %>=0.5 restriction was added as a separate QC sensitivity.
 Do not remove outcome-driven outliers.
 

@@ -73,7 +73,7 @@
 ## Both roots are overridable, so this script runs outside DKFZ unchanged:
 ##   DO_ROOT=/your/path FCGL_ROOT=/your/path Rscript <this script>
 DO_ROOT   <- Sys.getenv("DO_ROOT",   "/omics/odcf/analysis/OE0538_projects/DO-0012")
-FCGL_ROOT <- Sys.getenv("FCGL_ROOT", file.path(DO_ROOT, "fcgl_paper"))
+FCGL_ROOT <- Sys.getenv("FCGL_ROOT", file.path(DO_ROOT, "fcgl_paper/misc/data"))
 ## ---------------------------------------------------------------------------
 
 raw_dir  <- file.path(FCGL_ROOT, "human/rahman/raw")
@@ -157,7 +157,7 @@ S10_MAP <- list(
   interaction   = list(col = "testes_effect_zonation",         sign = -1))
 
 tableS8_file  <- file.path(out_dir, "TableS8.csv")    # Figure 3 network
-tableS14_file <- file.path(out_dir, "TableS14.csv")   # Figures 4-5 networks
+tableS14_file <- file.path(out_dir, "TableS14.csv")   # Figures 4-4 networks
 
 ## ---- shared helpers ---------------------------------------------------------
 # Sex-chromosome genes dominate any human sex contrast and are not what a
@@ -712,7 +712,7 @@ if (file.exists(tableS14_file)) {
   mouse_panel <- rbind(mouse_panel, data.frame(
     mouse = gn$gene,
     role  = ifelse(gn$type == "TF", "transcription factor", "lipid-associated gene"),
-    panel = "Figures 4-5 (Table S14)", stringsAsFactors = FALSE))
+    panel = "Figures 4-4 (Table S14)", stringsAsFactors = FALSE))
   ncat <- tapply(gn$category, gn$gene, function(x) length(unique(x)))
   cat("Table S14 genes in more than one sex x zone network: ", sum(ncat > 1),
       " of ", length(ncat), "\n", sep = "")
@@ -900,9 +900,9 @@ design <- model.matrix(~ 0 + grp, data = md)
 colnames(design) <- make.names(sub("^grp", "", colnames(design)))
 
 # Two profiles per donor, so donor is a blocking factor.
-v   <- voom(y, design)
+v   <- voom(y, design, adaptive.span = FALSE)
 dc  <- duplicateCorrelation(v, design, block = md$donor_id)
-v   <- voom(y, design, block = md$donor_id, correlation = dc$consensus.correlation)
+v   <- voom(y, design, block = md$donor_id, correlation = dc$consensus.correlation, adaptive.span = FALSE)
 dc  <- duplicateCorrelation(v, design, block = md$donor_id)
 cat("within-donor correlation: ", round(dc$consensus.correlation, 3), "\n", sep = "")
 fit <- lmFit(v, design, block = md$donor_id, correlation = dc$consensus.correlation)
@@ -1053,8 +1053,8 @@ if (nrow(p3) > 0) {
   par(op)
 }
 
-## --- Figures 4-5 analogue: sex x zonation -----------------------------------
-p5 <- pan[pan$panel == "Figures 4-5 (Table S14)" & !is.na(pan$s14_network), ]
+## --- Figures 4-4 analogue: sex x zonation -----------------------------------
+p5 <- pan[pan$panel == "Figures 4-4 (Table S14)" & !is.na(pan$s14_network), ]
 if (nrow(p5) > 0) {
   cols <- c("t_sex_in_pc", "t_sex_in_pp", "t_interaction", "t_zonation")
   labs <- c("sex within\npericentral", "sex within\nperiportal",
@@ -1064,8 +1064,8 @@ if (nrow(p5) > 0) {
   op <- par(mar = c(7, 9, 4, 4))
   plot(NA, xlim = c(0.5, length(cols) + 0.5), ylim = c(0.5, nrow(p5) + 0.5),
        xaxt = "n", yaxt = "n", bty = "n", xlab = "", ylab = "",
-       main = sprintf("Figures 4-5 panel\n%d of %d genes with 1:1 orthologs",
-                      nrow(p5), sum(mouse_panel$panel == "Figures 4-5 (Table S14)")))
+       main = sprintf("Figures 4-4 panel\n%d of %d genes with 1:1 orthologs",
+                      nrow(p5), sum(mouse_panel$panel == "Figures 4-4 (Table S14)")))
   for (j in seq_along(cols)) for (i in seq_len(nrow(p5))) {
     rect(j - .5, i - .5, j + .5, i + .5, col = tcol(M[i, j], lim), border = "white")
     s <- star(p5[[sub("^t_", "q_", cols[j])]][i]); if (nzchar(s)) text(j, i, s, cex = 0.6)
@@ -1125,7 +1125,7 @@ if (nrow(p5) > 0) {
 #
 # Level C is the one worth watching. The per-gene interaction contrast tends to
 # carry no signal at all, because moderation plus donor blocking shrink it below
-# the null, which leaves Figures 4-5 without a human verdict. The score is a
+# the null, which leaves Figures 4-4 without a human verdict. The score is a
 # different instrument: computed on log-CPM without shrinkage, pooling the whole
 # signature into one number per donor, with the zone difference taken WITHIN a
 # donor so donor-level effects cancel by construction.

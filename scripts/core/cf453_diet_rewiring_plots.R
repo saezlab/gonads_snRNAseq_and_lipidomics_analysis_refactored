@@ -1,5 +1,6 @@
 # Three independent Figure 5-style panels from standalone CF453 analysis tables.
 # No model fitting, gene selection or network selection is performed here.
+source("scripts/config/analysis_release.R")  # analysis_portable_manifest()
 
 cfdr_colors <- c(female_PC = "#B83338", female_PP = "#ED8585",
                  male_PC = "#285CA8", male_PP = "#80A8E0")
@@ -273,6 +274,6 @@ cfdr_make_panels <- function(a, output) {
     cfdr_save_panel(result_c, output, "Fig6C_network_gain_loss", 10.0, 8.7, "C"))
   rownames(manifest) <- NULL
   if (nrow(manifest) != 9L || length(unique(manifest$panel)) != 3L) stop("Exactly three panel groups are required.")
-  utils::write.csv(manifest, file.path(output, "panel_manifest.csv"), row.names = FALSE)
+  utils::write.csv(analysis_portable_manifest(manifest), file.path(output, "panel_manifest.csv"), row.names = FALSE)
   manifest
 }

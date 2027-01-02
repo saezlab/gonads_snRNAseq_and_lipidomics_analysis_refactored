@@ -1,0 +1,101 @@
+"arm","reference","contrast","layer","n_tf","spearman_rho","spearman_p","n_strong","n_strong_agree","pct_strong_agree","strong_binomial_p"
+"eregulon_adj","ours","overall","all scored TFs",44,-0.332346723044397,0.027513952860198,16,6,37.5,0.454498291015625
+"eregulon_adj","ours","pericentral","all scored TFs",44,-0.256659619450317,0.0926117670239272,14,8,57.1428571428571,0.79052734375
+"eregulon_adj","ours","periportal","all scored TFs",44,-0.396758280479211,0.00766554225039467,16,6,37.5,0.454498291015625
+"eregulon_adj","ours","overall","Figure 3 strong TF layer",12,-0.0699300699300699,0.829023640531308,12,5,41.6666666666667,0.7744140625
+"eregulon_adj","ours","pericentral","Figure 3 strong TF layer",12,0,1,10,6,60,0.75390625
+"eregulon_adj","ours","periportal","Figure 3 strong TF layer",12,-0.237762237762238,0.456800852639923,12,4,33.3333333333333,0.3876953125
+"eregulon_adj","ours","periportal","Figure 5 network: Ovaries_portal",12,-0.335664335664336,0.286122902914988,4,1,25,0.625
+"eregulon_adj","ours","pericentral","Figure 5 network: testes_central",25,-0.346923076923077,0.0893114086422049,9,4,44.4444444444444,1
+"eregulon_adj","ours","periportal","Figure 5 network: testes_portal",12,-0.188811188811189,0.556737056176832,4,3,75,0.625
+"eregulon_adj","ours","overall","Figure 5 networks, union",34,-0.440794499618029,0.00907416523430444,13,3,23.0769230769231,0.09228515625
+"eregulon_adj","ours","pericentral","Figure 5 networks, union",34,-0.34453781512605,0.0459986799438534,11,5,45.4545454545455,1
+"eregulon_adj","ours","periportal","Figure 5 networks, union",34,-0.490297937356761,0.0032433542148169,13,4,30.7692307692308,0.266845703125
+"eregulon_adj","their own RNA","overall","all scored TFs",39,-0.057085020242915,0.729959991138684,13,7,53.8461538461538,1
+"eregulon_adj","their own RNA","pericentral","all scored TFs",39,-0.0876518218623482,0.595696634043587,13,7,53.8461538461538,1
+"eregulon_adj","their own RNA","periportal","all scored TFs",39,0.0295546558704453,0.858249748122619,15,9,60,0.60723876953125
+"eregulon_adj","their own RNA","overall","Figure 3 strong TF layer",10,-0.175757575757576,0.627188344776484,6,3,50,1
+"eregulon_adj","their own RNA","pericentral","Figure 3 strong TF layer",10,-0.224242424242424,0.533400561272595,6,3,50,1
+"eregulon_adj","their own RNA","periportal","Figure 3 strong TF layer",10,-0.175757575757576,0.627188344776484,6,3,50,1
+"eregulon_adj","their own RNA","periportal","Figure 5 network: Ovaries_portal",10,-0.139393939393939,0.700931884910058,2,0,0,NA
+"eregulon_adj","their own RNA","pericentral","Figure 5 network: testes_central",23,-0.0464426877470356,0.833337199570425,9,5,55.5555555555556,1
+"eregulon_adj","their own RNA","periportal","Figure 5 network: testes_portal",12,0.307692307692308,0.33058925941211,3,3,100,0.25
+"eregulon_adj","their own RNA","overall","Figure 5 networks, union",30,-0.192436040044494,0.308302158384003,11,5,45.4545454545455,1
+"eregulon_adj","their own RNA","pericentral","Figure 5 networks, union",30,-0.177753058954394,0.347352406593454,11,5,45.4545454545455,1
+"eregulon_adj","their own RNA","periportal","Figure 5 networks, union",30,-0.104338153503893,0.583210155884633,13,7,53.8461538461538,1
+"eregulon_raw","ours","overall","all scored TFs",44,-0.329245947850599,0.0290838708017945,16,7,43.75,0.803619384765625
+"eregulon_raw","ours","pericentral","all scored TFs",44,-0.265961945031712,0.080987415852884,14,9,64.2857142857143,0.4239501953125
+"eregulon_raw","ours","periportal","all scored TFs",44,-0.396335447498238,0.00773652141841017,16,7,43.75,0.803619384765625
+"eregulon_raw","ours","overall","Figure 3 strong TF layer",12,-0.0699300699300699,0.829023640531308,12,6,50,1
+"eregulon_raw","ours","pericentral","Figure 3 strong TF layer",12,0,1,10,7,70,0.34375
+"eregulon_raw","ours","periportal","Figure 3 strong TF layer",12,-0.237762237762238,0.456800852639923,12,5,41.6666666666667,0.7744140625
+"eregulon_raw","ours","periportal","Figure 5 network: Ovaries_portal",12,-0.335664335664336,0.286122902914988,4,1,25,0.625
+"eregulon_raw","ours","pericentral","Figure 5 network: testes_central",25,-0.331538461538462,0.105448522391896,9,5,55.5555555555556,1
+"eregulon_raw","ours","periportal","Figure 5 network: testes_portal",12,-0.188811188811189,0.556737056176832,4,3,75,0.625
+"eregulon_raw","ours","overall","Figure 5 networks, union",34,-0.431321619556914,0.0108690467346533,13,4,30.7692307692308,0.266845703125
+"eregulon_raw","ours","pericentral","Figure 5 networks, union",34,-0.339343009931245,0.0496020896464946,11,6,54.5454545454545,1
+"eregulon_raw","ours","periportal","Figure 5 networks, union",34,-0.485714285714286,0.00359048466344203,13,4,30.7692307692308,0.266845703125
+"eregulon_raw","their own RNA","overall","all scored TFs",39,-0.034412955465587,0.835246030316144,13,7,53.8461538461538,1
+"eregulon_raw","their own RNA","pericentral","all scored TFs",39,-0.0880566801619433,0.593992430433672,13,8,61.5384615384615,0.5810546875
+"eregulon_raw","their own RNA","periportal","all scored TFs",39,0.0323886639676113,0.844815631429428,15,9,60,0.60723876953125
+"eregulon_raw","their own RNA","overall","Figure 3 strong TF layer",10,-0.175757575757576,0.627188344776484,6,3,50,1
+"eregulon_raw","their own RNA","pericentral","Figure 3 strong TF layer",10,-0.224242424242424,0.533400561272595,6,4,66.6666666666667,0.6875
+"eregulon_raw","their own RNA","periportal","Figure 3 strong TF layer",10,-0.175757575757576,0.627188344776484,6,3,50,1
+"eregulon_raw","their own RNA","periportal","Figure 5 network: Ovaries_portal",10,-0.139393939393939,0.700931884910058,2,0,0,NA
+"eregulon_raw","their own RNA","pericentral","Figure 5 network: testes_central",23,-0.0227272727272727,0.918017945297029,9,6,66.6666666666667,0.5078125
+"eregulon_raw","their own RNA","periportal","Figure 5 network: testes_portal",12,0.307692307692308,0.33058925941211,3,3,100,0.25
+"eregulon_raw","their own RNA","overall","Figure 5 networks, union",30,-0.167964404894327,0.374963478377858,11,5,45.4545454545455,1
+"eregulon_raw","their own RNA","pericentral","Figure 5 networks, union",30,-0.163515016685206,0.387925734516576,11,6,54.5454545454545,1
+"eregulon_raw","their own RNA","periportal","Figure 5 networks, union",30,-0.103448275862069,0.586443865916956,13,7,53.8461538461538,1
+"motif_adj","ours","overall","all scored TFs",272,-0.100159844288446,0.0992667847698309,36,13,36.1111111111111,0.132498163962737
+"motif_adj","ours","pericentral","all scored TFs",272,-0.0632045365843836,0.298974915589491,33,11,33.3333333333333,0.0801433124579489
+"motif_adj","ours","periportal","all scored TFs",272,-0.141571769370135,0.0194971998944086,46,14,30.4347826086957,0.0113515914367781
+"motif_adj","ours","overall","Figure 3 strong TF layer",45,0.105006587615283,0.492407268675588,25,8,32,0.107752144336701
+"motif_adj","ours","pericentral","Figure 3 strong TF layer",45,0.0849802371541502,0.578875049895973,20,6,30,0.115318298339844
+"motif_adj","ours","periportal","Figure 3 strong TF layer",45,0.139920948616601,0.359286156498209,30,10,33.3333333333333,0.0987371467053889
+"motif_adj","ours","pericentral","Figure 5 network: ova_central",26,0.0523076923076923,0.799670196089961,6,2,33.3333333333333,0.6875
+"motif_adj","ours","periportal","Figure 5 network: Ovaries_portal",42,-0.234908030143424,0.134268809706336,6,0,0,0.03125
+"motif_adj","ours","pericentral","Figure 5 network: testes_central",112,-0.069327228619264,0.467633970924369,19,7,36.8421052631579,0.359283447265625
+"motif_adj","ours","periportal","Figure 5 network: testes_portal",59,-0.404757730541165,0.00147401547723175,12,0,0,0.00048828125
+"motif_adj","ours","overall","Figure 5 networks, union",169,-0.153770898157171,0.04592594544925,29,11,37.9310344827586,0.26493089646101
+"motif_adj","ours","pericentral","Figure 5 networks, union",169,-0.0950142770664844,0.219146658354615,25,8,32,0.107752144336701
+"motif_adj","ours","periportal","Figure 5 networks, union",169,-0.186173684205278,0.0153708034763344,32,9,28.125,0.0200616070069373
+"motif_adj","their own RNA","overall","all scored TFs",203,-0.00483789119586567,0.945384364225454,60,26,43.3333333333333,0.366294006703292
+"motif_adj","their own RNA","pericentral","all scored TFs",203,0.00836965935723595,0.905659624714054,56,22,39.2857142857143,0.140895423598481
+"motif_adj","their own RNA","periportal","all scored TFs",203,-0.00475971030033574,0.946265622927714,74,30,40.5405405405405,0.130177680319128
+"motif_adj","their own RNA","overall","Figure 3 strong TF layer",36,0.157271557271557,0.359642952948193,19,4,21.0526315789474,0.0192108154296875
+"motif_adj","their own RNA","pericentral","Figure 3 strong TF layer",36,0.14028314028314,0.414476868527606,18,3,16.6666666666667,0.00753784179687501
+"motif_adj","their own RNA","periportal","Figure 3 strong TF layer",36,0.151608751608752,0.377416152512704,19,4,21.0526315789474,0.0192108154296875
+"motif_adj","their own RNA","pericentral","Figure 5 network: ova_central",21,-0.102597402597403,0.658097057707541,5,3,60,1
+"motif_adj","their own RNA","periportal","Figure 5 network: Ovaries_portal",32,0.12866568914956,0.482797223415849,10,5,50,1
+"motif_adj","their own RNA","pericentral","Figure 5 network: testes_central",93,-0.0355256482945898,0.735310315515755,30,12,40,0.361594608053565
+"motif_adj","their own RNA","periportal","Figure 5 network: testes_portal",48,-0.28712548849327,0.0478486473859062,14,1,7.14285714285714,0.0018310546875
+"motif_adj","their own RNA","overall","Figure 5 networks, union",134,-0.0612626856478558,0.481941205970735,43,18,41.8604651162791,0.360377652935768
+"motif_adj","their own RNA","pericentral","Figure 5 networks, union",134,-0.0564272078545157,0.517250886741007,40,17,42.5,0.429590507843387
+"motif_adj","their own RNA","periportal","Figure 5 networks, union",134,-0.057122977996002,0.512089950140816,53,20,37.7358490566038,0.0983706484404921
+"motif_raw","ours","overall","all scored TFs",272,-0.0520002301806589,0.392972973397349,36,12,33.3333333333333,0.0652453352231534
+"motif_raw","ours","pericentral","all scored TFs",272,-0.0532089762065437,0.382051311413466,33,9,27.2727272727273,0.0135309868492186
+"motif_raw","ours","periportal","all scored TFs",272,-0.06682630224211,0.272082207001369,46,16,34.7826086956522,0.0540760318588696
+"motif_raw","ours","overall","Figure 3 strong TF layer",45,0.0764163372859025,0.617834451481473,25,9,36,0.229522943496704
+"motif_raw","ours","pericentral","Figure 3 strong TF layer",45,0.0217391304347826,0.887282633171159,20,6,30,0.115318298339844
+"motif_raw","ours","periportal","Figure 3 strong TF layer",45,0.153491436100132,0.314098944981151,30,10,33.3333333333333,0.0987371467053889
+"motif_raw","ours","pericentral","Figure 5 network: ova_central",26,0.107692307692308,0.600525006872384,6,2,33.3333333333333,0.6875
+"motif_raw","ours","periportal","Figure 5 network: Ovaries_portal",42,-0.301839397131513,0.0520539073582804,6,0,0,0.03125
+"motif_raw","ours","pericentral","Figure 5 network: testes_central",112,-0.136442067857997,0.151433654727098,19,5,26.3157894736842,0.063568115234375
+"motif_raw","ours","periportal","Figure 5 network: testes_portal",59,-0.219241335344391,0.0952445094505023,12,3,25,0.14599609375
+"motif_raw","ours","overall","Figure 5 networks, union",169,-0.133754414579076,0.0829711140975335,29,10,34.4827586206897,0.136045947670937
+"motif_raw","ours","pericentral","Figure 5 networks, union",169,-0.123342163526404,0.110119927053238,25,5,20,0.00407731533050537
+"motif_raw","ours","periportal","Figure 5 networks, union",169,-0.137804452058733,0.0739866051887569,32,10,31.25,0.0501024597324431
+"motif_raw","their own RNA","overall","all scored TFs",203,0.0762335457009018,0.279684859988199,60,30,50,1
+"motif_raw","their own RNA","pericentral","all scored TFs",203,0.0890609506151882,0.206373652453249,56,30,53.5714285714286,0.688879760723341
+"motif_raw","their own RNA","periportal","all scored TFs",203,0.0647581682001375,0.358656444951663,74,35,47.2972972972973,0.727547083489473
+"motif_raw","their own RNA","overall","Figure 3 strong TF layer",36,0.210553410553411,0.217721167719626,19,6,31.5789473684211,0.167068481445313
+"motif_raw","their own RNA","pericentral","Figure 3 strong TF layer",36,0.177348777348777,0.30077621296877,18,6,33.3333333333333,0.237884521484375
+"motif_raw","their own RNA","periportal","Figure 3 strong TF layer",36,0.177606177606178,0.300063848688512,19,6,31.5789473684211,0.167068481445313
+"motif_raw","their own RNA","pericentral","Figure 5 network: ova_central",21,0.154545454545455,0.503567858476226,5,4,80,0.375
+"motif_raw","their own RNA","periportal","Figure 5 network: Ovaries_portal",32,0.124633431085044,0.496732296796465,10,6,60,0.75390625
+"motif_raw","their own RNA","pericentral","Figure 5 network: testes_central",93,0.0224851541284951,0.830599057492762,30,17,56.6666666666667,0.584664711728693
+"motif_raw","their own RNA","periportal","Figure 5 network: testes_portal",48,-0.174880590534086,0.234495286442589,14,4,28.5714285714286,0.1795654296875
+"motif_raw","their own RNA","overall","Figure 5 networks, union",134,-0.00902256764120908,0.917592040311343,43,21,48.8372093023256,1
+"motif_raw","their own RNA","pericentral","Figure 5 networks, union",134,0.0107358080971269,0.902015867483415,40,22,55,0.635828002628841
+"motif_raw","their own RNA","periportal","Figure 5 networks, union",134,-0.0138306136368561,0.873977267989416,53,25,47.1698113207547,0.7838463022095

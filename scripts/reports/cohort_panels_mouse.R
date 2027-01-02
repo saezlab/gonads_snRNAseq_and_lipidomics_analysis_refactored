@@ -1,4 +1,4 @@
-# Published Soares and Surma mouse liver comparison for Figure S2C and Table S3a.
+# Published Soares and Surma mouse liver comparison for Figure S2A and Table S3a.
 suppressPackageStartupMessages(source("scripts/core/published_mouse_lipidomics.R", local = TRUE))
 
 soares_figure5_bars <- function(path) {
@@ -58,7 +58,7 @@ mouse_lipidome_panel <- function(table, bars, surma, fcg) {
   plot <- patchwork::wrap_plots(plot_level("species", "Species level"), plot_level("class", "Class level"), nrow = 1)
   msp_panel(plot, list(points = points, statistics = statistics, soares_bars = bars,
     surma_roster = surma$roster, surma_species_fits = surma$species, surma_class_fits = surma$classes,
-    fcg_roster = fcg$roster, fcg_fit_audit = fcg$audit), 176, 99)
+    fcg_roster = fcg$roster, fcg_fit_audit = fcg$audit), 176, 85)
 }
 
 mouse_cohort_panels <- function(input, panels, overrides = character()) {
@@ -68,7 +68,8 @@ mouse_cohort_panels <- function(input, panels, overrides = character()) {
   stopifnot(!any(dir.exists(paths)))
   sources <- c("soares-pdf" = paste0("https://infoscience.epfl.ch/server/api/core/bitstreams/",
     "b21fd14a-ffd2-4272-8e5d-af683e4ec44d/content"),
-    "surma-data" = "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8481471/supplementaryFiles")
+    "surma-data" = paste0("https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-021-98702-5/",
+      "MediaObjects/41598_2021_98702_MOESM1_ESM.xlsx"))
   provenance <- data.frame(path = unname(paths), resolved_path = unname(paths),
     sha256 = unname(vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),
     sha256_scope = "file_bytes", verification = "direct_file_bytes", source_url = unname(sources[names(paths)]))
@@ -78,7 +79,7 @@ mouse_cohort_panels <- function(input, panels, overrides = character()) {
   fcg <- fcg_lipidome_reference(paths)
   table <- match_mouse_lipidomes(fcg, bars, surma)
   message("Table S3a: ", nrow(table), " rows from the Soares and Surma species- and class-level comparisons.")
-  list(panels = list(S2C = mouse_lipidome_panel(table, bars, surma, fcg)),
+  list(panels = list(S2A = mouse_lipidome_panel(table, bars, surma, fcg)),
     tables = list(TableS3a_published_lipidome_comparison = table),
     provenance = provenance, panel_inputs = data.frame(panel = panels, input = names(paths), path = unname(paths)),
     section = "01_gonadal_sex_and_hepatic_lipid_homeostasis", title = "Published mouse liver lipidome comparisons",

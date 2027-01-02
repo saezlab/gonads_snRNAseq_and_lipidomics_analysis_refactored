@@ -2,73 +2,51 @@
 # Sourcing defines functions only. Source scripts/support_functions.R,
 # cyp2c38_models.R and cyp2c38_ulm_bootstrap.R first.
 #
-# The 32 CSB327 mice were measured once by the proteomics facility (P4562) and
-# once by lipidomics. data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv
-# joins the two by CSB327 tube number (lipid mouse_id Cyp-N = csb327-N).
+# The 32 mice were measured once by proteomics (P4562) and once by lipidomics. Both
+# tables name a sample by its mouse (Cyp-11_M-KO), so they join on that name.
 
 wp1_pairing_paths <- function() {
-  root <- "data/proteomics/cyp2c38ko"
-  list(matrix = file.path(root, "P4562_QuantUMS_PGlevel1_filtered_report_uniqueGenes_maxLFQ_matrix.tsv"),
-       metadata = file.path(root, "P4562_metadata.csv"),
-       key = file.path(root, "P4562_sample_key_csb327.csv"),
-       manifest = file.path(root, "P4562_input_manifest.csv"))
+  list(matrix = "data/proteomics/cyp2c38ko_liver_proteomics.csv",
+       key = "data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv")
 }
 
-#' Validate the CSB327 key against the facility metadata and its own rules.
+#' Read the sample sheet and check it against its own naming rule.
 wp1_pairing_key <- function(paths = wp1_pairing_paths()) {
   key <- utils::read.csv(paths$key, check.names = FALSE, stringsAsFactors = FALSE)
-  meta <- utils::read.csv(paths$metadata, check.names = FALSE, stringsAsFactors = FALSE)
-  i <- match(key$facility_matrix_column, meta$col.name)
   checks <- c(
-    rows = nrow(key) == 32L && nrow(meta) == 32L,
-    unique = !anyDuplicated(key$mouse_id) && !anyDuplicated(key$csb327_id) &&
-      !anyDuplicated(key$facility_matrix_column) && !anyDuplicated(key$facility_ID),
-    tubes = identical(sort(as.integer(key$tube)), 1:32) &&
-      identical(key$mouse_id, paste0("Cyp-", key$tube)) &&
-      identical(key$csb327_id, paste0("csb327-", key$tube)),
-    facility_columns = !anyNA(i) && setequal(key$facility_matrix_column, meta$col.name),
-    facility_ID = identical(key$facility_ID, meta$ID[i]),
-    facility_condition = identical(key$facility_condition, meta$condition[i]) &&
-      identical(key$facility_condition,
-                paste0(ifelse(key$sex == "F", "Female", "Male"), "_", key$genotype)),
-    group = identical(key$group, paste(key$sex, key$genotype, sep = "_")) &&
-      identical(key$sheet_group, paste0(key$sex, "-", ifelse(key$genotype == "KO", "KO", "Ctrl"))),
-    lipid_id = identical(key$lipidomics_sample_id, paste0(key$mouse_id, "_", key$sheet_group)),
+    rows = nrow(key) == 32L && identical(key$mouse_id, paste0("Cyp-", 1:32)),
+    unique = !anyDuplicated(key$sample_id) && !anyDuplicated(key$mouse_label),
+    group = identical(key$group, paste(key$sex, key$genotype, sep = "_")),
+    sample_name = identical(key$sample_id, paste0(key$mouse_id, "_", key$sex, "-",
+                                                  ifelse(key$genotype == "KO", "KO", "Ctrl"))),
     counts = identical(as.integer(table(factor(key$group, levels = wp1_group_levels()))),
                        c(8L, 8L, 7L, 9L)))
-  # The facility numbered replicates in sheet order within each condition.
-  rep_order <- vapply(split(key, key$facility_condition), function(k) {
-    k <- k[order(k$tube), , drop = FALSE]
-    r <- as.integer(sub("^.*_rep", "", k$facility_ID))
-    all(diff(r) > 0)
-  }, logical(1L))
-  checks["replicate_order"] <- all(rep_order)
-  if (!all(checks)) stop("CSB327 key checks failed: ", paste(names(checks)[!checks], collapse = ", "))
+  if (!all(checks)) stop("Cyp2c38 sample sheet checks failed: ", paste(names(checks)[!checks], collapse = ", "))
   key
 }
 
 #' Facility protein filter and normalisation (P4562 Methods_V1).
 #'
-#' Razor.Peptides >= 2; quantified in >= 75% of replicates of at least one
+#' razor_peptides >= 2; quantified in >= 75% of replicates of at least one
 #' facility condition; log2 with zeros as missing; limma::normalizeQuantiles on
 #' the retained proteins. This reproduces the facility's 8,349 normalised
-#' proteins, so CYP2C38 per mouse equals the values plotted in Figure 3I.
+#' proteins, so CYP2C38 per mouse equals the values plotted in Figure 3E.
 wp1_pairing_protein <- function(paths = wp1_pairing_paths(), key = wp1_pairing_key(paths)) {
-  m <- utils::read.delim(paths$matrix, check.names = FALSE, stringsAsFactors = FALSE)
-  columns <- grep("^Intensity_", names(m), value = TRUE)
-  stopifnot(setequal(columns, key$facility_matrix_column), "Razor.Peptides" %in% names(m))
+  m <- utils::read.csv(paths$matrix, check.names = FALSE, stringsAsFactors = FALSE)
+  columns <- grep("^Cyp-", names(m), value = TRUE)
+  stopifnot(identical(columns, key$sample_id), "razor_peptides" %in% names(m))
   x <- as.matrix(m[, columns, drop = FALSE])
   storage.mode(x) <- "double"
   x[!is.finite(x) | x <= 0] <- NA_real_
-  condition <- key$facility_condition[match(columns, key$facility_matrix_column)]
+  condition <- key$group[match(columns, key$sample_id)]
   quantified <- vapply(split(seq_along(columns), condition),
                        function(j) rowMeans(!is.na(x[, j, drop = FALSE])), numeric(nrow(x)))
-  keep <- m$Razor.Peptides >= 2 & apply(quantified, 1L, max) >= 0.75
-  if (sum(keep) != 8349L || anyDuplicated(m$Gene[keep]) || sum(m$Gene[keep] == "Cyp2c38") != 1L) {
+  keep <- m$razor_peptides >= 2 & apply(quantified, 1L, max) >= 0.75
+  if (sum(keep) != 8349L || anyDuplicated(m$gene[keep]) || sum(m$gene[keep] == "Cyp2c38") != 1L) {
     stop("P4562 protein filter no longer reproduces the facility's 8,349 unique proteins.")
   }
   y <- limma::normalizeQuantiles(log2(x[keep, , drop = FALSE]))
-  rownames(y) <- m$Gene[keep]
+  rownames(y) <- m$gene[keep]
   list(y = y, key = key,
        n_supplied = nrow(m), n_retained = sum(keep))
 }
@@ -77,17 +55,14 @@ wp1_pairing_protein <- function(paths = wp1_pairing_paths(), key = wp1_pairing_k
 wp1_pairing_join <- function(meta, protein) {
   key <- protein$key[match(meta$mouse_id, protein$key$mouse_id), , drop = FALSE]
   if (anyNA(key$mouse_id) ||
-      !identical(key$lipidomics_sample_id, meta$sample_id) ||
+      !identical(key$sample_id, meta$sample_id) ||
       !identical(key$group, meta$group) ||
       !identical(key$sex, meta$sex) || !identical(key$genotype, meta$genotype)) {
-    stop("Lipidomics mice and the CSB327 proteomics key disagree.")
+    stop("Lipidomics mice and the proteomics sample sheet disagree.")
   }
-  cyp <- unname(protein$y["Cyp2c38", key$facility_matrix_column])
+  cyp <- unname(protein$y["Cyp2c38", key$sample_id])
   d <- data.frame(sample_id = meta$sample_id, mouse_id = meta$mouse_id,
-                  csb327_id = key$csb327_id, mouse_label = key$mouse_label,
                   sex = meta$sex, genotype = meta$genotype, group = meta$group,
-                  facility_matrix_column = key$facility_matrix_column,
-                  facility_ID = key$facility_ID,
                   log2_CYP2C38 = cyp, CYP2C38_measured = is.finite(cyp),
                   stringsAsFactors = FALSE)
   missing <- d$group[!d$CYP2C38_measured]
@@ -104,12 +79,12 @@ wp1_pairing_join <- function(meta, protein) {
 
 #' CYP2C38 protein by group, and the cross-sex comparisons.
 #'
-#' The manuscript's reading of Figure 3H-K is that a female liver keeps enough
+#' The manuscript's reading of Figures 3E to 3G is that a female liver keeps enough
 #' CYP2C38 after losing one allele to stay above the level a normal male liver
 #' carries, so the lipid phenotype appears only in males. That premise is a
 #' statement about protein amount, and the pairing lets it be measured. The
-#' comparisons are reported as a set and are exploratory: there is no single
-#' pre-registered test here.
+#' comparisons are reported as a set and are exploratory, not a single
+#' confirmatory test.
 #'
 #' Undetected values are excluded, so male hetKO means are upper bounds.
 wp1_pairing_levels <- function(d) {
@@ -168,8 +143,8 @@ wp1_pairing_panel <- function() {
 #' BH FDR is over the panel, within each contrast.
 wp1_pairing_compensation <- function(protein, panel = wp1_pairing_panel()) {
   y <- protein$y
-  key <- protein$key[match(colnames(y), protein$key$facility_matrix_column), , drop = FALSE]
-  if (anyNA(key$group)) stop("Protein columns and the CSB327 key disagree.")
+  key <- protein$key[match(colnames(y), protein$key$sample_id), , drop = FALSE]
+  if (anyNA(key$group)) stop("Protein columns and the sample sheet disagree.")
   design <- stats::model.matrix(~ 0 + factor(key$group, levels = wp1_group_levels()))
   colnames(design) <- wp1_group_levels()
   contrasts <- limma::makeContrasts(female_KO_vs_WT = F_KO - F_WT, male_KO_vs_WT = M_KO - M_WT,
@@ -318,7 +293,7 @@ wp1_pairing_plot <- function(file, d, scores, palette) {
 #' CYP2C38 protein per mouse, by group, against the wild-type male range.
 #'
 #' The shaded band is the range measured in wild-type males. The saturation
-#' reading of Figure 3H-K predicts that female hetKO mice sit above it.
+#' reading of Figures 3E to 3G predicts that female hetKO mice sit above it.
 wp1_pairing_levels_plot <- function(file, d, palette) {
   groups <- wp1_group_levels()
   grDevices::cairo_pdf(file, width = 4.6, height = 3.8, family = "Arial")
@@ -331,7 +306,7 @@ wp1_pairing_levels_plot <- function(file, d, palette) {
   graphics::rect(0.5, min(mwt), length(groups) + 0.5, max(mwt), col = "grey92", border = NA)
   graphics::box()
   graphics::axis(1L, at = seq_along(groups), labels = sub("_", " ", sub("KO", "+/-", sub("WT", "+/+", groups))))
-  graphics::title(main = "CYP2C38 protein, 32 CSB327 mice", line = 1.8, font.main = 1)
+  graphics::title(main = "CYP2C38 protein, 32 mice", line = 1.8, font.main = 1)
   graphics::mtext("grey band = wild-type male range", side = 3, line = 0.2, cex = 0.75)
   for (k in seq_along(groups)) {
     a <- d[d$group == groups[k], , drop = FALSE]
@@ -378,7 +353,7 @@ wp1_pairing_readme <- function(out, d, protein, ulm, concordance, score_cor, dis
                        as.integer(dsc$FDR_le_005), as.integer(dsc$rise_with_CYP2C38), as.integer(dsc$fall_with_CYP2C38))
   conc_rows <- sprintf("| %s | %s | %.2f | %.2f |", concordance$dose_response_contrast, concordance$KO_contrast,
                        concordance$pearson_r_t, concordance$spearman_r_t)
-  undetected <- paste(d$csb327_id[!d$CYP2C38_measured], collapse = ", ")
+  undetected <- paste(d$mouse_id[!d$CYP2C38_measured], collapse = ", ")
   text <- c(
     "# Cyp2c38 hetKO: per-mouse protein-lipid pairing (Workflow 11, phase 4)",
     "",
@@ -387,16 +362,16 @@ wp1_pairing_readme <- function(out, d, protein, ulm, concordance, score_cor, dis
     "",
     "## What this does",
     "",
-    sprintf("Each of the %d CSB327 mice has a P4562 liver proteome and a KO lipidome. `data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv` joins them by tube number. CYP2C38 protein uses the facility's filter and quantile normalisation (%d of %d proteins retained), which reproduces the Figure 3I values. CYP2C38 was not detected in %d male hetKO mice (%s).",
+    sprintf("Each of the %d mice has a P4562 liver proteome and a KO lipidome. Both name a sample by its mouse. CYP2C38 protein uses the facility's filter and quantile normalisation (%d of %d proteins retained), which reproduces the Figure 3E values. CYP2C38 was not detected in %d male hetKO mice (%s).",
             nrow(d), protein$n_retained, protein$n_supplied, sum(!d$CYP2C38_measured), undetected),
     "",
-    "Within each sex, every one of the 1,237 primary KO lipids is regressed on the mouse's own log2 CYP2C38. The weighting and moderation are as in the Workflow 11 KO model. Slopes are log2 lipid change per log2 unit (two-fold) of CYP2C38. The slope t-values are then scored against the FCG Cyp2c38-lipid correlations (ULM, same networks as `ulm_followup/`).",
+    "Within each sex, every one of the 1,055 primary KO lipids is regressed on the mouse's own log2 CYP2C38. The weighting and moderation are as in the Workflow 11 KO model. Slopes are log2 lipid change per log2 unit (two-fold) of CYP2C38. The slope t-values are then scored against the FCG Cyp2c38-lipid correlations (ULM, same networks as `ulm_followup/`).",
     "",
     "**Sign:** a positive ULM score means alignment. Lipids that track Cyp2c38 in the FCG reference also rise with CYP2C38 protein here. The KO-minus-WT scores in `ulm_followup/` have the opposite sign, because hetKO lowers CYP2C38.",
     "",
     "## How much CYP2C38 each group carries",
     "",
-    "The manuscript reads Figure 3H-K as saturation: a female liver that loses one allele still holds more CYP2C38 than a normal male liver, so only males cross into a lipid phenotype. That premise is about protein amount, and the pairing measures it. Undetected values are left out here, so the male hetKO mean is an upper bound.",
+    "The manuscript reads Figures 3E to 3G as saturation: a female liver that loses one allele still holds more CYP2C38 than a normal male liver, so only males cross into a lipid phenotype. That premise is about protein amount, and the pairing measures it. Undetected values are left out here, so the male hetKO mean is an upper bound.",
     "",
     "| group | mice | detected | mean log2 | sd | range |",
     "|---|---:|---:|---:|---:|---|",
@@ -406,7 +381,7 @@ wp1_pairing_readme <- function(out, d, protein, ulm, concordance, score_cor, dis
     "|---|---:|---:|---:|---:|---:|---:|",
     cross_rows,
     "",
-    sprintf("Losing one allele costs females %.2f log2, against the %.0f expected if the remaining allele is not up-regulated, so there is no compensation at the locus itself. The comparisons are a set of four on one protein and are exploratory; no single test here was pre-registered. See `plots/CYP2C38_protein_by_group.pdf`.",
+    sprintf("Losing one allele costs females %.2f log2, against the %.0f expected if the remaining allele is not up-regulated, so there is no compensation at the locus itself. The comparisons are a set of four on one protein and are exploratory, not a single confirmatory test. See `plots/CYP2C38_protein_by_group.pdf`.",
             cs$difference_log2[cs$comparison == "F_KO_minus_F_WT"], -1),
     "",
     "## Does another arachidonate enzyme compensate?",
@@ -433,7 +408,7 @@ wp1_pairing_readme <- function(out, d, protein, ulm, concordance, score_cor, dis
     "",
     "## Agreement with the KO-minus-WT contrast",
     "",
-    "Correlation across the 1,237 lipids between dose-response slope t and KO-minus-WT t. A negative value is expected, because hetKO lowers CYP2C38.",
+    "Correlation across the 1,055 lipids between dose-response slope t and KO-minus-WT t. A negative value is expected, because hetKO lowers CYP2C38.",
     "",
     "| dose-response | KO contrast | Pearson r | Spearman r |",
     "|---|---|---:|---:|",
@@ -455,7 +430,7 @@ wp1_pairing_readme <- function(out, d, protein, ulm, concordance, score_cor, dis
     "",
     "## Files",
     "",
-    "- `sample_pairing_manifest.csv`: one row per mouse with CSB327 ID, facility column, log2 CYP2C38, left-censoring floor value and primary precision weight.",
+    "- `sample_pairing_manifest.csv`: one row per mouse with log2 CYP2C38, left-censoring floor value and primary precision weight.",
     "- `CYP2C38_protein_levels_by_group.csv`, `CYP2C38_cross_sex_contrasts.csv`: group levels and the four cross-sex comparisons.",
     "- `arachidonate_pathway_compensation.csv`: the enzyme panel, hetKO effect per sex and the wild-type sex difference.",
     "- `dose_response_primary_all.csv`, `dose_response_sensitivities_all.csv`: per-lipid slopes (genotype-adjusted, undetected at the male floor with all 32, unweighted).",

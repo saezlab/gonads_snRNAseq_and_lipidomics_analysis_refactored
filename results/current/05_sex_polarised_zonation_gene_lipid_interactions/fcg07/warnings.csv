@@ -4,16 +4,17 @@
   the data.
 ℹ Did you forget to specify a `group` aesthetic or to convert a numerical
   variable into a factor?","NULL"
-"Removed 345 rows containing missing values or values outside the scale range
+"Removed 325 rows containing missing values or values outside the scale range
 (`geom_segment()`).","NULL"
-"Removed 5845 rows containing missing values or values outside the scale range
+"Removed 5505 rows containing missing values or values outside the scale range
 (`geom_text_repel()`).","NULL"
 "The following aesthetics were dropped during statistical transformation: label.
 ℹ This can happen when ggplot fails to infer the correct grouping structure in
   the data.
 ℹ Did you forget to specify a `group` aesthetic or to convert a numerical
   variable into a factor?","NULL"
-"Removed 345 rows containing missing values or values outside the scale range
+"Removed 325 rows containing missing values or values outside the scale range
 (`geom_segment()`).","NULL"
-"Removed 13260 rows containing missing values or values outside the scale range
+"Removed 12480 rows containing missing values or values outside the scale range
 (`geom_text_repel()`).","NULL"
+"ggrepel: 193 unlabeled data points (too many overlaps). Consider increasing max.overlaps","NULL"

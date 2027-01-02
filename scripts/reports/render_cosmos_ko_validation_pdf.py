@@ -18,7 +18,8 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                               NextPageTemplate, Preformatted)
 
 ROOT = Path(__file__).resolve().parents[2]
-FONTDIR = Path('/Users/dugourd/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/libreoffice-headless/libreoffice/LibreOfficeDev.app/Contents/Resources/fonts/truetype')
+# The same default as the other report builders; pass --font-dir for any folder with the DejaVu Sans files.
+FONTDIR = Path.home() / '.cache/codex-runtimes/codex-primary-runtime/dependencies/native/libreoffice-headless/libreoffice/LibreOfficeDev.app/Contents/Resources/fonts/truetype'
 INK = colors.HexColor('#172C42')
 ACCENT = colors.HexColor('#246C77')
 MUTED = colors.HexColor('#586674')
@@ -101,12 +102,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=ROOT / 'docs/cosmos_factor1_ko_validation_targets.md')
     parser.add_argument('--output', type=Path, default=ROOT / 'output/pdf/cosmos_factor1_ko_validation_targets.pdf')
+    parser.add_argument('--font-dir', type=Path, default=FONTDIR)
     args = parser.parse_args()
     original = args.source.read_bytes(); text = original.decode()
     for name, fname in [('Body','DejaVuSans.ttf'), ('Body-Bold','DejaVuSans-Bold.ttf'),
                         ('Body-Italic','DejaVuSans-Oblique.ttf'), ('Body-BoldItalic','DejaVuSans-BoldOblique.ttf'),
                         ('Mono','DejaVuSansMono.ttf')]:
-        pdfmetrics.registerFont(TTFont(name, str(FONTDIR/fname)))
+        pdfmetrics.registerFont(TTFont(name, str(args.font_dir/fname)))
     pdfmetrics.registerFontFamily('Body', normal='Body', bold='Body-Bold', italic='Body-Italic', boldItalic='Body-BoldItalic')
     styles = {
         'body': ParagraphStyle('BodyText', fontName='Body', fontSize=10, leading=14.3, textColor=INK,

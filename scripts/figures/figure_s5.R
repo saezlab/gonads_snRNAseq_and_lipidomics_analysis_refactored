@@ -16,7 +16,7 @@
 # supp_figures/FigureS5.pdf by the call at the end.
 #
 # NOTE: object names inside each section keep the suffix they had before the
-# scripts were split one-per-figure on 2026-11-28 (e.g. _s7e in what is now
+# scripts were split one-per-figure (e.g. _s7e in what is now
 # S15C). Only the published panel ids were rewritten; the suffixes are local
 # to their section and renaming them would have touched far more code.
 
@@ -26,7 +26,7 @@
 # release the previous section before loading this one, or the accumulated
 # Seurat objects get the process killed partway through.
 ## ---- locate this script's own directory ------------------------------------
-## Replaces the dead absolute path /home/j083d/scripts/fcgl_paper (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -35,10 +35,10 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
-rm(list = ls()); invisible(gc())  # sections are self-contained (see header):
+rm(list = setdiff(ls(), ls(pattern = "^(FCGL_|fcgl_)"))); invisible(gc())  # sections are self-contained (see header):
 
 library(Seurat)
 library(ggplot2)
@@ -76,7 +76,7 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels", "FigS5A_celltype_UMAP.
 
 # release the previous section before loading this one, or the accumulated
 # Seurat objects get the process killed partway through.
-rm(list = ls()); invisible(gc())  # sections are self-contained (see header):
+rm(list = setdiff(ls(), ls(pattern = "^(FCGL_|fcgl_)"))); invisible(gc())  # sections are self-contained (see header):
 
 # PCA of all 215 pseudobulk samples (5 cell types x 43 FCG mice) on the shipped
 # scaled pseudobulk matrix (complete genes, prcomp center = TRUE, no scaling),
@@ -137,7 +137,7 @@ ggsave(fcgl_path("fcgl_paper/supp_figures/.build/panels/FigS5B_PCA_all_celltypes
 
 # release the previous section before loading this one, or the accumulated
 # Seurat objects get the process killed partway through.
-rm(list = ls()); invisible(gc())  # sections are self-contained (see header):
+rm(list = setdiff(ls(), ls(pattern = "^(FCGL_|fcgl_)"))); invisible(gc())  # sections are self-contained (see header):
 
 library(Seurat)
 library(dplyr)
@@ -146,7 +146,7 @@ source(file.path(FCGL_FIGDIR, "fcgl_theme.R"))
 
 # Marker table: FindAllMarkers on the annotated cell types (Idents = cell_type),
 # positive markers only, Wilcoxon test, at most 10,000 nuclei per cell type
-# (max.cells.per.ident, random.seed = 1). Changed 2026-12-01: until then the
+# (max.cells.per.ident, random.seed = 1). Previously the
 # panel was a placeholder, because FindAllMarkers over all 466,412 nuclei
 # exhausted memory and the section only drew the panel from a cache in
 # fcg_sci/ that never existed. The table is now computed here when missing and

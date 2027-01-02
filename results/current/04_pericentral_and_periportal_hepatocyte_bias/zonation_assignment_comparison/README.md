@@ -14,6 +14,9 @@ each folder records the R session). Imported on 12 December 2026 from
 | `B1_contrast_comparison.csv`, `B1_per_gene_tstats.csv.gz` | gene-level t statistics under both assignments | r = 0.99 (FCG), r ≥ 0.97 (GDX, CF453); Table S23 |
 | `B2*`, `B3*` | zonation agreement and gonadal/zonation gene overlap (FCG B3: 73.5% original, 73.2% score; not the 72.4% / 65% quoted in the letter, whose source is not in this folder) | — |
 
+The `B1` tables are rebuilt by `Rscript scripts/reports/zonation_assignment_contrasts.R` from the two-marker and
+score-based pseudobulk counts under `data/RNA/pseudobulk_csv/`. For CF453 both sides use the reprocessed cohort.
+
 `cohort_meta_analysis.csv` is written by
 `scripts/reports/zonation_cohort_meta_analysis.R` from the three
 `A3_per_sample_proportions.csv` files: fixed effect +3.0 points (p = 0.013),

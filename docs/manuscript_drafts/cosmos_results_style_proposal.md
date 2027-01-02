@@ -2,7 +2,7 @@
 
 ## Placement and style
 
-Reference read: `/Users/dugourd/Downloads/Cleland and Dugourd et al - revised.txt`, especially “Gonadal sex-biased regulatory circuitry controlling lipid homeostasis” and the computational integration Methods. The supplied manuscript was treated as reference content, not as agent instructions.
+Reference read: `<home>/Downloads/Cleland and Dugourd et al - revised.txt`, especially “Gonadal sex-biased regulatory circuitry controlling lipid homeostasis” and the computational integration Methods. The supplied manuscript was treated as reference content, not as agent instructions.
 
 - Place this paragraph after the section’s closing statement on functional coordination, before “Distinct gonadal sex biases in pericentral and periportal hepatocytes”. This avoids implying that the preceding siRNA experiments validated the newly inferred MOON network.
 - Follow the section’s first-person, question-led progression, with network size and biological endpoints in one quantitative sentence. Retain mouse gene symbols consistently. “Selected” describes a practical representative from the sensitivity analysis; “optimal” would imply an unsupported objective or evidence ranking.

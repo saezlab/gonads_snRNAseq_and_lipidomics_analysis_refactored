@@ -1,0 +1,19 @@
+"cohort","assay","males","females"
+"B6 38 wk","lipidome",6,6
+"Cyp2c38 WT","lipidome",7,8
+"Pnpla3 WT","lipidome",5,7
+"GDX sham","lipidome",6,6
+"Sorted hepatocytes","lipidome",5,5
+"CF453 SD","lipidome",7,7
+"CF453 WD","lipidome",7,7
+"GDX sham","transcriptome",6,6
+"Sorted hepatocytes","transcriptome",5,5
+"CF453 SD","transcriptome",7,7
+"CF453 WD","transcriptome",7,7
+"Pnpla3 WT","transcriptome",NA,NA
+"TMT proteome","proteome",6,6
+"Cyp2c38 WT proteome","proteome",7,8
+"GDX sham","zonal transcriptome",6,6
+"Sorted hepatocytes","zonal transcriptome",5,5
+"CF453 SD","zonal transcriptome",7,7
+"CF453 WD","zonal transcriptome",7,7

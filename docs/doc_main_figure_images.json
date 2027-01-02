@@ -1,0 +1,102 @@
+{
+  "document": "10LRdD_AYZuzE88dNd87RdQFUhnewAr-kBXCQAYw_1Cs",
+  "dropbox": "dropbox:postdoc/manuscripts/ms_fourcoregenotypesliver/fcgl_firstsubmission/resubmission/Figures",
+  "figures": {
+    "1": {
+      "height_pt": 570.13,
+      "legend": "Figure 1: Gonadal hormones shape sex differences in hepatic lipid composition",
+      "objectId": "kix.9w3z84j4lsuz",
+      "png": "FCGL_Fig1.png",
+      "png_px": [
+        2525,
+        3190
+      ],
+      "png_sha256": "1bfc956aa64d9fe65c9df7f5dd4fc650b9396b619178f637f159b17fd2b79774",
+      "pushed_at": "2027-01-01T04:09:33+01:00",
+      "pushed_revision": "AIABs59ueDm6pbaTEQ0E2fb6NtB-0WLSu6uoUawfuLP2TIWNOv1s9rSpbbx1yANymhZcNajYtvs4avARalShFhF9J4OTP8DoxTWACEHLXR37",
+      "source": "script_png",
+      "url": "https://www.dropbox.com/scl/fi/cgmw9w38ea9alqomrmkce/FCGL_Fig1.png?rlkey=dc91nggaibpatd9x0i2laxy5h&raw=1",
+      "width_pt": 451.2755
+    },
+    "2": {
+      "height_pt": 329.66,
+      "legend": "Figure 2: Gonadal hormones shape sex differences in hepatocyte gene expression and in lipi",
+      "objectId": "kix.89xzy6ivy9lb",
+      "png": "FCGL_Fig2.png",
+      "png_px": [
+        2423,
+        1770
+      ],
+      "png_sha256": "86141dfbe4844d56a13c3b0e41f3c6bd0295a3112f1f9f79ea0b540f5f3a055e",
+      "pushed_at": "2027-01-01T04:09:34+01:00",
+      "pushed_revision": "AIABs59ueDm6pbaTEQ0E2fb6NtB-0WLSu6uoUawfuLP2TIWNOv1s9rSpbbx1yANymhZcNajYtvs4avARalShFhF9J4OTP8DoxTWACEHLXR37",
+      "source": "script_png",
+      "url": "https://www.dropbox.com/scl/fi/uwfzwp6p9226dvjuqt98p/FCGL_Fig2.png?rlkey=olww4x9st0mzcdjml6pqxmg3g&raw=1",
+      "width_pt": 451.2755
+    },
+    "3": {
+      "height_pt": 504.19,
+      "legend": "Figure 3: Gonadal sex organizes a hepatocyte gene-lipid network",
+      "objectId": "kix.rxsuf4gekcee",
+      "png": "FCGL_Fig3.png",
+      "png_px": [
+        2454,
+        2751
+      ],
+      "png_sha256": "12d331d87758dc431366285dd1b9b090f2fd33a19e0db0ce56d97935e69fdda7",
+      "pushed_at": "2027-01-01T04:09:34+01:00",
+      "pushed_revision": "AIABs59ueDm6pbaTEQ0E2fb6NtB-0WLSu6uoUawfuLP2TIWNOv1s9rSpbbx1yANymhZcNajYtvs4avARalShFhF9J4OTP8DoxTWACEHLXR37",
+      "source": "script_png",
+      "url": "https://www.dropbox.com/scl/fi/6veq4oqf6oq0ahhw7g7kh/FCGL_Fig3.png?rlkey=vmbhi8xssxsuz8pjtc4t23uwi&raw=1",
+      "width_pt": 449.7567
+    },
+    "4": {
+      "height_pt": 428.13,
+      "legend": "Figure 4: Pericentral and periportal hepatocytes carry distinct gonadal sex biases",
+      "objectId": "kix.osigcyx0chs2",
+      "png": "FCGL_Fig4.png",
+      "png_px": [
+        2457,
+        2331
+      ],
+      "png_sha256": "d1dba8d938008526c923b715cf6cedc61635bcfcfd65c85b039d040fb5e5dafb",
+      "pushed_at": "2027-01-01T04:09:35+01:00",
+      "pushed_revision": "AIABs59ueDm6pbaTEQ0E2fb6NtB-0WLSu6uoUawfuLP2TIWNOv1s9rSpbbx1yANymhZcNajYtvs4avARalShFhF9J4OTP8DoxTWACEHLXR37",
+      "source": "script_png",
+      "url": "https://www.dropbox.com/scl/fi/5hbtxfv1iv8gpuztrfhvv/FCGL_Fig4.png?rlkey=sa1ni1b0pgcych9eo3ibftp5t&raw=1",
+      "width_pt": 451.2755
+    },
+    "5": {
+      "height_pt": 318.93,
+      "legend": "Figure 5: Gonadal sex polarizes gene-lipid associations along the portocentral axis",
+      "objectId": "kix.9slsrzjo97sq",
+      "png": "FCGL_Fig5.png",
+      "png_px": [
+        2455,
+        1735
+      ],
+      "png_sha256": "d94711fba7c3f9bc3c317bc1ffca3ee2345e279512b87db0c8f92cb8136360c3",
+      "pushed_at": "2027-01-01T04:09:36+01:00",
+      "pushed_revision": "AIABs59ueDm6pbaTEQ0E2fb6NtB-0WLSu6uoUawfuLP2TIWNOv1s9rSpbbx1yANymhZcNajYtvs4avARalShFhF9J4OTP8DoxTWACEHLXR37",
+      "source": "script_png",
+      "url": "https://www.dropbox.com/scl/fi/j3xx523yo0r9jm3w352wb/FCGL_Fig5.png?rlkey=orvcw94ahayjxqmc6xw80aicr&raw=1",
+      "width_pt": 451.2756
+    },
+    "6": {
+      "height_pt": 482.34,
+      "legend": "Figure 6: Chronic Western diet rewires gene-lipid programs in a sex-specific manner",
+      "objectId": "kix.q5k1qxjesul4",
+      "png": "FCGL_Fig6.png",
+      "png_px": [
+        2499,
+        2671
+      ],
+      "png_sha256": "a6b252322fd8b54c384639605714b869633086e6d784063a42a257a5f88ff337",
+      "pushed_at": "2027-01-01T12:47:29+01:00",
+      "pushed_revision": "AIABs5-POl9JWuLtGNMT_y0OtY8uXQphuFhc-bl6IhuQV1tIVhpty8jrEqsC2rQagUIbMJ40csccosu30A3MGmowsRw8eKJFdG4dNH2JFkgl",
+      "source": "script_png",
+      "url": "https://www.dropbox.com/scl/fi/ig1pxjwhkit0at5pt3luc/FCGL_Fig6.png?rlkey=wfwyxfg9whw7oz4zdyattqru9&raw=1",
+      "width_pt": 451.2788
+    }
+  }
+}

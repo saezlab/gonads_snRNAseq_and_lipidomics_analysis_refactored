@@ -22,7 +22,7 @@
 # into the public replay pipeline. Public reruns continue to start from the shipped
 # CSV/RDS inputs. It is published here for transparency of method, not as a
 # turnkey entry point, and its body is unmodified from the version that produced
-# the manuscript results.
+# the manuscript results, apart from the path of the marker list (see below).
 #
 # Original filename: preprocessing_05_p14_snrnaseq.R
 ################################################################################
@@ -64,10 +64,14 @@
 # run after Part 0. Zonation at p14 is a separate question from sex bias, and
 # the published zonation marker panel is validated in adult liver. The last
 # section of this script checks whether that panel is zonal at P14 at all,
-# which is the prerequisite for adding the block.
+# which is the prerequisite for adding the block. It reads the marker list
+# data/RNA/zonation/current/Zonation_Genes.csv, the copy tracked in this
+# repository, so run this script from the repository root. Previously it
+# read an off-repository copy of the same list under DO_ROOT; the two files are
+# byte-identical.
 #
 # An earlier import of the same library (different alignment run, Oct 2025) is
-# in james_misc/erc_synergy_sci/ as csb303a.rds / csb303b.rds. This script uses
+# under MISC_ROOT as erc_synergy_sci/csb303a.rds and csb303b.rds. This script uses
 # the 2026-11-29 alignments and is independent of it.
 #
 # Needs scir, Seurat, scDblFinder, SCpubr, dplyr, ggplot2.
@@ -76,7 +80,9 @@
 ## Both roots are overridable, so this script runs outside DKFZ unchanged:
 ##   DO_ROOT=/your/path FCGL_ROOT=/your/path Rscript <this script>
 DO_ROOT   <- Sys.getenv("DO_ROOT",   "/omics/odcf/analysis/OE0538_projects/DO-0012")
-FCGL_ROOT <- Sys.getenv("FCGL_ROOT", file.path(DO_ROOT, "fcgl_paper"))
+# Off-repository inputs that are not tracked here; point FCGL_MISC_ROOT at the folder holding them.
+MISC_ROOT <- Sys.getenv("FCGL_MISC_ROOT", file.path(DO_ROOT, "misc_inputs"))
+FCGL_ROOT <- Sys.getenv("FCGL_ROOT", file.path(DO_ROOT, "fcgl_paper/misc/data"))
 ## ---------------------------------------------------------------------------
 
 library(scir)
@@ -90,7 +96,7 @@ set.seed(123)
 dir_p14 <- file.path(FCGL_ROOT, "p14_sci")
 dir.create(dir_p14, showWarnings = FALSE, recursive = TRUE)
 
-gtf_p14 <- "/omics/groups/OE0538/internal/users/j083d/sci-fcg/data/annotations/gencode.vM34.basic.annotation.gtf"
+gtf_p14 <- Sys.getenv("FCGL_GTF_VM34", "annotations/gencode.vM34.basic.annotation.gtf")
 
 # the two alignment runs, in the order they are merged
 runs_p14 <- c(
@@ -105,7 +111,7 @@ runs_p14 <- c(
 # as recorded_group and is NOT used to assign sex below - sex is called from
 # the data and then checked against it.
 metadata_p14 <- readxl::read_xlsx(
-  path = file.path(DO_ROOT, "james_misc/erc_synergy_sci/metadata.xlsx"),
+  path = file.path(MISC_ROOT, "erc_synergy_sci/metadata.xlsx"),
   sheet = "metadata"
 ) %>%
   dplyr::filter(!is.na(sequencing_name), age == "p14") %>%
@@ -289,7 +295,7 @@ print(table(p14$cell_type, p14$sample_name))
 
 ## Sex assignment from Xist and Y-linked gene expression ##
 #
-# Same basis as the FCG genotyping panel (figure_s4.R, panel S4E): total counts
+# Same basis as the FCG genotyping panel (figure_s4.R, panel S3E): total counts
 # of the chrY genes, excluding Sry (not reliably captured) and Erdr1y (a
 # pseudoautosomal-like multi-mapper), against Xist. One sample is one animal, so
 # the call is made per sample, not per nucleus. Counts are expressed per million
@@ -397,7 +403,7 @@ cat(sprintf("\nDONE: %d nuclei, %d samples, %d batches -> %s\n",
 
 ## Zonation feasibility at P14 (not used by any figure) ##
 #
-# Was analysis_p14_zonation_feasibility.R until 2026-11-30. A diagnostic only:
+# Formerly analysis_p14_zonation_feasibility.R. A diagnostic only:
 # it answers whether a zonation assignment at P14 would mean anything, which is
 # why the UCell zonation block of preprocessing_01/02/03 is not run above. Reads
 # annotated.rds written above and the adult pcppheps_score.rds; heavy (loads
@@ -442,7 +448,7 @@ dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 ## ---- marker panel (as preprocessing_01/02/03) ------------------------------
 
-mk <- read.csv(file.path(DO_ROOT, "james_misc/gene_lists/Zonation_Genes.csv"),
+mk <- read.csv("data/RNA/zonation/current/Zonation_Genes.csv",
                stringsAsFactors = FALSE, fileEncoding = "UTF-8-BOM")
 names(mk)[1:2] <- c("gene", "zone")
 mk <- mk[mk$zone %in% c("Pericentral", "Periportal"), ]

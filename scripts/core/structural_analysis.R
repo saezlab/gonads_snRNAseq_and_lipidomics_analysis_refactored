@@ -694,8 +694,9 @@ compute_gene_lipid_correlations_for_structure <- function(mofa_weights,
         library(GSEABase)
         gene_sets <- import_gmt("support/m5.all.v2023.2.Mm.symbols.gmt")
 
-        if ("GOBP_CELLULAR_LIPID_METABOLIC_PROCESS" %in% names(gene_sets)) {
-          lipid_metabolism_genes <- gene_sets[["GOBP_CELLULAR_LIPID_METABOLIC_PROCESS"]]
+        # import_gmt() returns a table (gene, term), not a named list
+        if ("GOBP_CELLULAR_LIPID_METABOLIC_PROCESS" %in% gene_sets$term) {
+          lipid_metabolism_genes <- gene_sets$gene[gene_sets$term == "GOBP_CELLULAR_LIPID_METABOLIC_PROCESS"]
         } else {
           warning("Lipid metabolism gene set not found. Using all genes.")
           lipid_metabolism_genes <- rna_genes
@@ -741,6 +742,8 @@ compute_gene_lipid_correlations_for_structure <- function(mofa_weights,
   rna_sample_names_clean <- gsub("_Testes", "", rna_sample_names_clean)
   rna_sample_names_clean <- gsub("_Ovaries", "", rna_sample_names_clean)
   rna_sample_names_clean <- gsub(cell_type_pattern, "", rna_sample_names_clean)
+  # RNA uses sx42-1 and the lipid matrix sx42_1, as in prepare_mofa_input()
+  rna_sample_names_clean <- gsub("-", "_", rna_sample_names_clean)
   colnames(rna_celltype) <- rna_sample_names_clean
 
   # Find common samples

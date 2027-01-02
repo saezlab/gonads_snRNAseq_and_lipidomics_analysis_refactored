@@ -1,4 +1,4 @@
-# Figure S19B and Table S23 from the executed B1 assignment comparison.
+# Figure S14B and Table S23 from the executed B1 assignment comparison.
 assignment_comparison_summary <- function(data) {
   data |>
     dplyr::mutate(same_sign = sign(t_original) == sign(t_alternate),
@@ -50,9 +50,11 @@ assignment_comparison_panel <- function(data, summary) {
 }
 
 assignment_cohort_panels <- function(input, panels, overrides = character()) {
-  files <- c("per-gene" = "TableS23_score_vs_two_marker_per_gene_t.csv.gz",
-    summary = "TableS23_score_vs_two_marker_summary.csv")
-  paths <- cohort_paths(input, files, overrides)
+  files <- c("per-gene" = file.path("results/current/04_pericentral_and_periportal_hepatocyte_bias",
+    "zonation_assignment_comparison/fcg/B1_per_gene_tstats.csv.gz"),
+    summary = "results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS23_summary.csv")
+  files[names(overrides)] <- overrides
+  paths <- cohort_paths(input, character(), files)
   paths[] <- normalizePath(paths, winslash = "/", mustWork = TRUE)
   provenance <- data.frame(path = unname(paths), resolved_path = unname(paths),
     sha256 = unname(vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),
@@ -73,10 +75,10 @@ assignment_cohort_panels <- function(input, panels, overrides = character()) {
     stop("Recomputed assignment comparison differs from the supplied Table S23 summary.", call. = FALSE)
   }
   message("Verified ", nrow(data), " gene–contrast rows across ", nrow(summary), " contrasts against Table S23.")
-  list(panels = list(S19B = assignment_comparison_panel(data, summary)),
+  list(panels = list(S14B = assignment_comparison_panel(data, summary)),
     tables = list(TableS23_per_gene_t = data, TableS23_summary = summary), provenance = provenance,
     panel_inputs = data.frame(panel = panels, input = names(paths), path = unname(paths)),
     section = "04_pericentral_and_periportal_hepatocyte_bias", title = "Score-based and two-marker assignments",
     description = c("Recomputes Pearson correlations, sign agreement and BH hit counts from the executed B1 fit exports.",
-      "Figure S19B displays four contrasts. Table S23 includes all seven and the per-gene fitted statistics."))
+      "Figure S14B displays four contrasts. Table S23 includes all seven and the per-gene fitted statistics."))
 }

@@ -21,7 +21,7 @@ This repository analyses gonadal versus chromosome effects in Four Core Genotype
 - Original RNA/Seurat RDS objects remain local and must not be allowed into the commit; readers prefer verified CSV manifests. Preserve source-object SHA256 separately from CSV payload hashes.
 - Current result root: `results/current/`. Consult `analysis_current(component)` for release components and the relocation ledger for frozen original paths.
 - Standalone diet analysis: Workflow 14 reads the expanded-marker diet transport directly and feeds 15 and 16.
-- Revised Figure 6B uses the direct Workflow 15 `sex_diet` contrast. Workflow 16 supplies Figure 6C–E. The November A4 alternatives and the anchor exports retain their original filenames.
+- Figures S20A, 6B and S18B (body weight, pathology score, liver weight) come from Workflow 19; 6A (design cartoon) is drawn by `cf453_study_design_panel.R`, and 6C (H&E) with S18C (whole livers, Sirius Red) by `cf453_histology_panel.R`. Figures 6D (genes) and 6E (lipids) use the direct Workflow 15 diet x sex contrasts. `cf453_gene_lipid_by_diet.R` computes and `cf453_gene_lipid_by_diet_panels.R` draws 6F to 6I. `cf453_fcg_networks.R` computes and `cf453_fcg_networks_panels.R` draws S19H to S19P; the page of S19 is placed from `supp_figure_layout.csv`. Workflow 16 supplies Figures old 6L, old 6M, S19F and S19G. The November A4 alternatives and the anchor exports retain their original filenames.
 - Old 05/07 bodies are implementation engines under `scripts/core/engines/`; use the maintained public entries/adapters, not an unreviewed legacy source call.
 - Historical two-marker inputs/results and 12/13 comparisons resolve through explicit historical registry keys. Never point those keys at current data.
 - Main whole-cell RNA, lipid, MOFA, structural and independent validation results retain their documented roots. Workflow11 is the independent Cyp2c38 in-vivo branch.
@@ -46,7 +46,7 @@ Common pitfalls: MOFA helpers can return data frames rather than lists; decouple
 - Zones are paired RNA profiles per mouse; lipid measurements are whole-liver.
 - The standard/Western-diet cohort is a standalone analysis; age differences prevent simple causal bridging to the original cohort.
 - Current diet association/network panels are exploratory. Do not convert threshold-defined gains/losses or intervals including zero into confirmed differential correlations.
-- Figure 4A, Figures S17B and S19A, and Table S22 require the per-nucleus scoring, counts and tests from James. Pseudobulk expression cannot reconstruct per-nucleus composition QC.
+- Figure S14G, Figures S13B and S14A, and Table S22 require the per-nucleus scoring, counts and tests from James. Pseudobulk expression cannot reconstruct per-nucleus composition QC.
 - Supplied marker candidates/scoring scripts do not establish the exact cohort-specific executed retained marker lists. Keep that Methods qualification until James confirms.
 - Never fabricate counts, citations, coefficients or mechanistic interpretations. Use exact saved tables and primary evidence.
 - Preserve gonad/zone palette conventions from the plotting config: ovaries red, testes blue; darker PC, lighter PP.
@@ -57,6 +57,35 @@ Common pitfalls: MOFA helpers can return data frames rather than lists; decouple
 
 Do not rewrite a frozen embedded provenance path/hash to hide a move. Resolve recorded paths with `analysis_resolve_recorded_path()` (R) or `resolve_recorded_path()` (Python). Add a relocation record for any subsequent move, and verify bytes.
 
+### Scratch space: never leave it in `/tmp`
+
+`/tmp` on these hosts is a shared 150 GB volume. On 23 December 2026 it reached 100% and
+blocked every other user of the host.
+
+Most of this repository does **not** redirect temporary files. Counted over `scripts/` and
+`tests/`: of 50 R `tempfile()`/`tempdir()` call sites, 13 pass `tmpdir=`; of 27 Python
+`tempfile` call sites, 8 pass `dir=`. So **56 of 77 default to `/tmp`**, and there is no
+global redirection anywhere — no `tempfile.tempdir` assignment and no `TMPDIR` export in
+code, docs or CI.
+
+The 21 safe ones are the ones that stage real output volume: they use the atomic-staging
+idiom `tempfile(..., tmpdir = dirname(output))`, which writes beside the output rather than
+in `/tmp`. The 56 unredirected ones are mostly incidental — a single PDF or CSV — with two
+that are not: `tests/test_approved_output_guard.R` builds a miniature repository and runs six
+workflow stages inside it, and `scripts/workflows/05_zonation_analysis.R` writes the scaled
+zonation inputs into `tempfile("fcg_zonation_")` under `--validate-only`. Both unlink on a
+normal exit; a kill, an OOM or a cancelled LSF job leaves the tree behind.
+
+Export a scratch directory on your own filesystem before running anything, and R and Python
+both follow it:
+
+```sh
+export TMPDIR=/omics/odcf/analysis/OE0538_projects/DO-0012/fcgl_paper/<your scratch>/tmp
+mkdir -p "$TMPDIR"
+```
+
+Do not write analysis output, clones, sandboxes or logs under `/tmp` by hand either.
+
 Before handing off changes, run `python3 scripts/maintenance/verify_repository_organization.py` and `python3 scripts/maintenance/audit_github_readiness.py --strict`, plus tests appropriate to code changes. No automatic staging, commit, push, publication or destructive cleanup is implied. Keep private manuscript source, local histories/settings, caches, oversized downloads and generated bundles out of ordinary commits.
 
 ## Manuscript index and contributions
@@ -65,5 +94,4 @@ Before handing off changes, run `python3 scripts/maintenance/verify_repository_o
 - Register new analysis helpers in the owning workflow's `evidence` and record new inputs, modes and outputs in `docs/workflow_dependencies.json` and the matching workflow plan. For incoming KO lipidomics, record the cohort, contrast, sample roster, exclusions and source provenance before fitting or assigning a panel.
 - Update `docs/manuscript_index.json` when panel labels, workflow links, assets or handoffs change. Use the `partial` or `external` state for work that still needs verified inputs or results. Promote canon artwork after reviewing the matched source data and exports.
 - Run `python3 scripts/maintenance/build_workflow_documentation.py` after source edits. It refreshes the generated code snapshot in the tracked JSON, the manuscript navigation and the reverse links in `docs/WORKFLOW_REFERENCE.md`. Run `python3 scripts/maintenance/build_workflow_documentation.py --check-shared` to reproduce the GitHub check locally.
-- When a change corrects code, saved results or panels that were wrong, add a dated note to `docs/corrections/` and a row to its index, in the same branch as the fix. Never edit a note to soften it; append a dated addendum.
 - In pull requests, name the affected manuscript references and workflow IDs, explain whether their mapping changed and record the validation. Keep unpublished inputs, run outputs and the JSON artifact catalog under their local paths. See the [GitHub commit guide](docs/GITHUB_COMMIT_GUIDE.md#manuscript-index-check).

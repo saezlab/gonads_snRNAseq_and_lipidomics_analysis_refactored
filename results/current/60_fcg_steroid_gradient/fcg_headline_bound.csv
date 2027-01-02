@@ -1,0 +1,3 @@
+"quantity","raw","circularity_inflation_ratio","corrected","n","observed_log2_range","basis"
+"pct_of_span_per_doubling",2.49688820957797,1.22252168645056,3.05249998485177,43,6.66189452184011,"raw = TableS3 weights on all 43; corrected = raw x the split-half inflation ratio"
+"pct_of_span_over_observed_range",16.6340058850346,1.22252168645056,20.335432927001,43,6.66189452184011,"raw = TableS3 weights on all 43; corrected = raw x the split-half inflation ratio"

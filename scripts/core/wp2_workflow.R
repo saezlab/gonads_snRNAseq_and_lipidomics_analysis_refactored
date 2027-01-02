@@ -20,6 +20,8 @@ wp2_pooled_run <- function(args = commandArgs(trailingOnly = TRUE)) {
   for (file in c("cyp2c38_reference.R", "wdsd_intake.R", "wdsd_pooled_reference.R",
                  "wdsd_lipid_overlap_audit.R", "wdsd_network_statistics.R",
                  "wdsd_pooled_statistics.R", "wdsd_pooled_setup.R")) source(file.path("scripts/core", file))
+  # Zonation stays on the frozen original zone definition; the whole-hepatocyte side is the
+  # repository default export (wdsd_hepatocytes_transport).
   data <- wp2_load_inputs(input_zonation=analysis_path("historical_wdsd_zonation_transport"))
   reference <- wp2_pooled_reference()
   audit <- wp2_load_lipid_overlap_audit(data = data)
@@ -114,7 +116,7 @@ wp2_pooled_run <- function(args = commandArgs(trailingOnly = TRUE)) {
     "scripts/support_functions.R", "scripts/core/cyp2c38_reference.R",
     paste0("scripts/core/", c("wdsd_intake.R", "wdsd_pooled_reference.R", "wdsd_lipid_overlap_audit.R",
       "wdsd_network_statistics.R", "wdsd_pooled_statistics.R", "wdsd_pooled_setup.R", "wdsd_pooled_presentation.R")),
-    "scripts/workflows/12_wdsd_network_comparison.R", "scripts/core/wp2_workflow.R"))
+    "miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R", "scripts/core/wp2_workflow.R"))
   hash <- function(path) {
     value <- system2("shasum", c("-a", "256", shQuote(path)), stdout = TRUE)
     if (length(value) != 1L || !grepl("^[a-f0-9]{64} ", value)) stop("SHA256 failed for ", path)
@@ -149,6 +151,8 @@ wp2_run <- function(args = commandArgs(trailingOnly = TRUE), allow_pooled = FALS
   source("scripts/core/wdsd_reference.R")
   source("scripts/core/wdsd_network_statistics.R")
   source("scripts/core/wdsd_comparison_setup.R")
+  # Zonation stays on the frozen original zone definition; the whole-hepatocyte side is the
+  # repository default export (wdsd_hepatocytes_transport).
   data <- wp2_load_inputs(input_zonation=analysis_path("historical_wdsd_zonation_transport"))
   reference <- wp2_load_reference()
   setup <- wp2_prepare_contexts(data, reference)
@@ -279,7 +283,7 @@ wp2_run <- function(args = commandArgs(trailingOnly = TRUE), allow_pooled = FALS
     "scripts/support_functions.R", "scripts/core/cyp2c38_reference.R",
     "scripts/core/wdsd_intake.R", "scripts/core/wdsd_reference.R",
     "scripts/core/wdsd_comparison_setup.R", "scripts/core/wdsd_network_statistics.R",
-    "scripts/core/wdsd_presentation.R", "scripts/workflows/12_wdsd_network_comparison.R", "scripts/core/wp2_workflow.R",
+    "scripts/core/wdsd_presentation.R", "miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R", "scripts/core/wp2_workflow.R",
     "scripts/reports/build_wdsd_wp2_pdf.py"))
   hash <- function(path) {
     value <- system2("shasum", c("-a", "256", shQuote(path)), stdout = TRUE)

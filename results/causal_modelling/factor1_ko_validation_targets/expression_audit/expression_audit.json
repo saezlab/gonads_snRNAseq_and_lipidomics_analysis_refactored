@@ -27,7 +27,7 @@
     },
     {
       "role": "entry_point",
-      "path": "/Users/dugourd/Library/CloudStorage/Dropbox/FCGL_FirstSubmission/gonads_snRNAseq_and_lipidomics_analysis_refactored/scripts/moon/ancillary/audit_factor1_ko_expression.R",
+      "path": "scripts/moon/ancillary/audit_factor1_ko_expression.R",
       "sha256": "84dd0518e5735ae51646860adde51b7fcfbf34874ee802d213e7598e02d606ee",
       "_row": "entry_point"
     },

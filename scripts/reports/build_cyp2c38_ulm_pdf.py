@@ -1,6 +1,7 @@
 from pathlib import Path
 import argparse, tempfile
 import re, html
+from urllib.parse import quote
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, KeepTogether, Preformatted
 from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle
@@ -9,13 +10,27 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
-parser=argparse.ArgumentParser(description="Render the completed 07c Markdown report and append its vector figure pages.")
-parser.add_argument('--input',type=Path,default=Path('results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/ulm_followup/README.md'))
+CURRENT=Path('results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo')
+REPORTS={
+ 'ulm':dict(input=CURRENT/'ulm_followup/README.md',output='Cyp2c38_ULM_networks_and_bootstrap.pdf',footer='Cyp2c38 ULM follow-up',
+  title='Cyp2c38 ULM networks and bootstrap tests',subject='ULM results, calibration and effect-injection audit with vector figures',
+  figures=['plots/ULM_concordance.pdf'],
+  appendix='The following three vector figure pages show the regenerated full-network comparisons, the historical feature-universe sensitivity, and the secondary sex-specific KO comparisons against the pooled FCG reference. Annotations report native ULM scores, nominal ULM p-values and whole-mouse bootstrap p-values.'),
+ 'validation':dict(input=CURRENT/'README.md',output='WP1_Cyp2c38_in_vivo_results.pdf',footer='Cyp2c38 in vivo validation',
+  title='Cyp2c38 in vivo lipidomic validation',subject='Report with concordance, differential and QC figure appendix',
+  figures=['plots/concordance.pdf','plots/differential.pdf','plots/QC_PCA.pdf'],
+  appendix='The following pages contain the predictive-validation comparisons, the differential analysis, and the biological, QC and model diagnostics. Figures use the complete prespecified feature sets.'),
+}
+parser=argparse.ArgumentParser(description="Render a completed Cyp2c38 in vivo Markdown report (Workflow 07c follow-up, or Workflow 07b validation) and append its vector figure pages.")
+parser.add_argument('--report',choices=sorted(REPORTS),default='ulm')
+parser.add_argument('--input',type=Path,default=None)
 parser.add_argument('--output',type=Path,default=None)
 parser.add_argument('--font-dir',type=Path,default=Path.home()/'.cache/codex-runtimes/codex-primary-runtime/dependencies/native/libreoffice-headless/libreoffice/LibreOfficeDev.app/Contents/Resources/fonts/truetype')
 args=parser.parse_args()
-src=args.input.resolve(strict=True)
-final=(args.output or src.parent/'Cyp2c38_ULM_networks_and_bootstrap.pdf').resolve()
+report=REPORTS[args.report]
+src=(args.input or report['input']).resolve(strict=True)
+run_date=re.search(r'Completed run: (\d{4}-\d{2}-\d{2})',src.read_text(encoding='utf-8')).group(1)
+final=(args.output or src.parent/report['output']).resolve()
 work=tempfile.TemporaryDirectory(prefix='cyp2c38_ulm_pdf_')
 out=Path(work.name)/'report_text.pdf'
 fontdir=args.font_dir
@@ -51,7 +66,7 @@ def inline(s,header=False):
    result.append('<b>'+inline(m.group(2),header)+'</b>')
   else:
    target=re.sub(r':\d+$','',m.group(4))
-   uri=target if target.startswith(('http://','https://')) else (src.parent / target).resolve().as_uri()
+   uri=target if target.startswith(('http://','https://')) else quote(target)
    result.append('<a href="'+html.escape(uri,quote=True)+'" color="'+('#FFFFFF' if header else '#17638B')+'">'+html.escape(m.group(3))+'</a>')
   last=m.end()
  result.append(html.escape(s[last:]))
@@ -71,7 +86,7 @@ class NumberedCanvas(canvas.Canvas):
   self.saveState(); self.setStrokeColor(colors.HexColor('#D8E2E8')); self.setLineWidth(.5)
   self.line(margin,35,W-margin,35)
   self.setFont('Body',7.3); self.setFillColor(grey)
-  self.drawString(margin,23,'Cyp2c38 ULM follow-up | 7 October 2026')
+  self.drawString(margin,23,f"{report['footer']} | run of {run_date}")
   self.drawRightString(W-margin,23,f'Report {self._pageNumber} / {total}')
   self.restoreState()
 
@@ -91,7 +106,7 @@ def colwidths(header):
  if n==2 and header[0]=='Recording interval': return [usable*.2,usable*.8]
  return [usable/n]*n
 
-story=[]; lines=src.read_text().splitlines(); i=0
+story=[]; lines=src.read_text(encoding='utf-8').splitlines(); i=0
 while i<len(lines):
  line=lines[i]
  if not line.strip(): i+=1; continue
@@ -142,18 +157,18 @@ while i<len(lines):
  story.append(Paragraph(inline(' '.join(para)),paragraph_style))
 
 doc=SimpleDocTemplate(str(out),pagesize=A4,rightMargin=margin,leftMargin=margin,topMargin=42,bottomMargin=47,
- title='Cyp2c38 ULM networks and bootstrap tests',author='FCGL analysis',subject='ULM scores, nominal and whole-mouse bootstrap p-values - 7 October 2026',allowSplitting=True)
+ title=report['title'],author='FCGL analysis',subject=report['subject'],allowSplitting=True)
 story.append(Paragraph('Figure appendix',styles['h2']))
-story.append(Paragraph('The following three vector figure pages show the regenerated full-network comparisons, the historical feature-universe sensitivity, and the secondary sex-specific KO comparisons against the pooled FCG reference. Annotations report native ULM scores, nominal ULM p-values and whole-mouse bootstrap p-values.',styles['body']))
+story.append(Paragraph(report['appendix'],styles['body']))
 doc.build(story,canvasmaker=NumberedCanvas)
 print(out)
 
 from pypdf import PdfReader, PdfWriter
 writer=PdfWriter()
-for file in [out,src.parent/'plots/ULM_concordance.pdf']:
+for file in [out]+[src.parent/figure for figure in report['figures']]:
  reader=PdfReader(file)
  for page in reader.pages: writer.add_page(page)
-writer.add_metadata({'/Title':'Cyp2c38 ULM networks and bootstrap tests','/Author':'FCGL analysis','/Subject':'ULM results, calibration and effect-injection audit with vector figures'})
+writer.add_metadata({'/Title':report['title'],'/Author':'FCGL analysis','/Subject':report['subject']})
 with final.open('wb') as f: writer.write(f)
 print(final)
 work.cleanup()

@@ -1,5 +1,8 @@
 # Workflow 12 — WDSD pooled and zonation network comparison (WP2)
 
+Archived on 31 December 2026. The [retirement archive](../../miscellaneous/older_code/retired_20261231/README.md) holds the entry
+scripts; the saved results stay in `miscellaneous/comparisons/wdsd_network_comparison/`.
+
 ## Current execution contract (18 November 2026)
 
 This is the frozen original-compartment comparison, not the current standalone
@@ -13,17 +16,17 @@ CSV manifests plus every payload enter new provenance. Original source-RDS
 identities are retained separately for frozen-cache checks; public defaults do
 not deserialize or require those RDS objects.
 
-**Entry point:** `scripts/workflows/12_wdsd_network_comparison.R`.
+**Archived entry:** [12_wdsd_network_comparison.R](../../miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R).
 **Orchestration:** `scripts/core/wp2_workflow.R`.
 **Report:** `scripts/core/wp2_report.R`.
-**Consolidated:** 9 October 2026. Active complete WP2 workflow; former 05c
+**Consolidated:** 9 October 2026. Complete WP2 workflow; former 05c
 (pooled/annotation) and 05b (zonation/diet) entries remain thin compatibility
 wrappers. Their plans retain detailed scientific specifications and original
 production results/QA. Read both, this plan and the meta overview before changes.
 
 Organization and data paths changed; statistical implementations and primary
-numerical outputs were preserved. CF459/WP3, nucleus-level processing and
-TF-gene replication remain outside WP2.
+numerical outputs were preserved. Nucleus-level processing and TF-gene
+replication remain outside WP2; WP3 (CF459) was dropped on 22 December 2026.
 
 ## Sections and execution order
 
@@ -48,10 +51,10 @@ on earlier WP2 outputs or the zonation phase.
 
 | Repository input | Role |
 |---|---|
-| `data/metabolomics/wdsd/lipidomics_cf453.csv` | CF453 lipidomics, controls and raw annotations |
+| `data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv` | CF453 lipidomics, controls and raw annotations |
 | `wdsd_hepatocytes_transport` = `data/RNA/pseudobulk_csv/wdsd_hepatocytes/manifest.json` | Whole-hepatocyte profiles and complete layers/metadata |
 | `historical_wdsd_zonation_transport` = `data/RNA/pseudobulk_csv/historical_wdsd_zonation/manifest.json` | Frozen two-marker CF453 zones; required by shared intake even in pooled-only phase |
-| `data/metabolomics/fcg/lipidomics_fcg.csv` | Original raw annotation audit |
+| `data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv` | Original raw annotation audit |
 | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | Original cleaned 1,254-feature matrix |
 | `data/RNA/scaled_RNA_{1,2,3}.csv`, `meta_data_df.csv` | Original whole-hepatocyte FCG profiles |
 | `historical_fcg_zonation_csv`, `historical_fcg_zonation_metadata` | Original FCG zonation matrices under `miscellaneous/older_inputs/two_marker_zonation/RNA/` |
@@ -99,9 +102,9 @@ lipid pairs as independent mice. See phase 05b for complete assumptions.
 ## CLI, defaults and guards
 
 ```bash
-Rscript scripts/workflows/12_wdsd_network_comparison.R --validate-only
-Rscript scripts/workflows/12_wdsd_network_comparison.R --output=results/wdsd_network_comparison_reproduction
-Rscript scripts/workflows/12_wdsd_network_comparison.R --report-only
+Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --validate-only
+Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --output=results/wdsd_network_comparison_reproduction
+Rscript miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R --report-only
 python3 scripts/reports/build_wp2_report_pdf.py --input miscellaneous/comparisons/wdsd_network_comparison/README.md
 ```
 
@@ -150,7 +153,7 @@ The pooled phase requires Workflow04's
 `hepatocyte_TF_gene_lipid_network_compressed_SIF.csv` and
 `gene_lipid_correlations_factor1.csv`, plus original split whole-cell RNA,
 metadata, cleaned lipids and the Workflow02 hepatocyte PCA/group CSV. Raw FCG
-annotation data `data/metabolomics/fcg/lipidomics_fcg.csv` are required by the
+annotation data `data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv` are required by the
 fresh overlap audit. These are replay inputs; no MOFA model is refitted.
 
 The complete and zonation-only phases additionally need the original FCG zone

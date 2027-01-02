@@ -24,11 +24,33 @@ from index_manuscript_replays import INDEX, ROOT, RUNS
 
 
 ROWS = {
-    "S8": ("A", "B", "CD"),
-    "S1": ("AB", "C", "DE", "FG", "H"),
-    "S9": ("A", "B"),
-    "S21": ("AB",),
-    "S24": ("A", "B"),
+    # Figure S9: the two in vitro checks of Cyp2c38, D and E, stand side by side under the older three.
+    "S9": ("A", "BC", "DE"),
+    "S17": ("AB", "CI", "DE", "FGH"),
+    # Seven panels that left the main figures came to S4, S7, S8, S14 and S15, with the next free letters.
+    # Each stands in the row where the page grows least; tests/test_supplementary_figure_pages.py checks the heights.
+    "S4": ("AF", "B", "C", "DE"),
+    "S7": ("AC", "BD", "EFG"),
+    "S8": ("AD", "B", "C"),
+    "S14": ("A", "B", "CG", "DEF"),
+    # The panels that left Figure 6, in the order they had there.
+    "S20": ("AB", "C", "DE", "FG"),
+    # A and B, and C and D, are pairs of one width that stand one above the other.
+    "S5": ("AC", "BD", "EF", "GHI"),
+    # Left to itself Figure S15 packs into five rows and runs over the 946.45 pt that fits one page of
+    # the manuscript Doc. E, F and G are the three narrow panels, drawn for one row at a scale of 0.854,
+    # which keeps their 7 pt type at 5.98 pt. A and D sit at 100%, B, C and H at 92%. See tests/test_supplementary_figure_pages.py.
+    "S15": ("A", "BCH", "D", "EFG"),
+    # Figure S6 took the gene-agreement cloud from Figure 2, as its new F. On
+    # its own row the figure would have reached 1074.80 pt against the 946.45 pt that fits one page
+    # of the manuscript Doc, so it shares E's row: E was redrawn three millimetres narrower (439 ->
+    # 431 pt) and 431 + 17.01 + 126 = 574.01 pt fits the 577.98 pt text block with every panel at
+    # 100%. The packer would reach these four rows on its own; they are written down so that a
+    # later width change fails visibly instead of quietly moving F onto a fifth row.
+    "S6": ("AB", "CD", "EF", "GH"),
+    # Figure S13: E stands in row 2 beside C and D, which leaves F, G and the RNA FISH panel H for row 3. F + G + H take
+    # 550 pt of the 577.98 pt block with their gaps; tests/test_supplementary_figure_pages.py checks the page height.
+    "S13": ("AB", "CDE", "FGH"),
 }
 MARGIN = 14 * mm
 LETTER_GUTTER = 5.5 * mm
@@ -115,8 +137,8 @@ def place_panels(panels, rows):
 
 def assemble_figure(figure, letters, panels, output):
     rows = ROWS.get(figure, tuple(letters[i:i + 2] for i in range(0, len(letters), 2)))
-    if "".join(rows) != letters:
-        raise ValueError(f"Figure {figure} layout does not follow manuscript order {letters}")
+    if sorted("".join(rows)) != sorted(letters):
+        raise ValueError(f"Figure {figure} layout does not hold the letters {letters}")
     labels_pdf = io.BytesIO()
     labels = canvas.Canvas(labels_pdf, pagesize=A4, invariant=1, initialFontName=LABEL_FONT,
                            initialFontSize=LABEL_SIZE)

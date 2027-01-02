@@ -30,9 +30,9 @@ ctc_write <- function(counts, profiles, output, recorded_source, source_sha256) 
 
 ctc_manifest <- function(role) jsonlite::read_json(file.path(CTC_ROOT, role, "manifest.json"), simplifyVector = TRUE)
 
-ctc_read <- function(role) {
-  m <- ctc_manifest(role)
-  dir <- file.path(CTC_ROOT, role)
+ctc_read <- function(role, root = CTC_ROOT) {
+  dir <- file.path(root, role)
+  m <- jsonlite::read_json(file.path(dir, "manifest.json"), simplifyVector = TRUE)
   for (i in seq_len(nrow(m$files))) {
     p <- file.path(dir, m$files$file[[i]])
     if (!identical(digest::digest(p, file = TRUE, algo = "sha256"), m$files$sha256[[i]])) stop("Hash mismatch: ", p)
@@ -45,4 +45,21 @@ ctc_read <- function(role) {
   stopifnot(identical(names(profiles), m$profile_columns), identical(profiles$profile_id, colnames(counts)),
     identical(ctc_matrix_digest(counts), m$counts_digest))
   list(counts = counts, profiles = profiles, manifest = m)
+}
+
+# Counts and profile metadata of one transport, named by its counts.csv, or of the Seurat object
+# (.rds) that the preprocessing workflows write.
+ctc_counts_and_metadata <- function(path) {
+  if (basename(path) == "counts.csv") {
+    folder <- dirname(normalizePath(path, mustWork = TRUE))
+    x <- ctc_read(basename(folder), root = dirname(folder))
+    metadata <- x$profiles
+    rownames(metadata) <- metadata$profile_id
+    return(list(counts = x$counts, metadata = metadata))
+  }
+  object <- readRDS(path)
+  counts <- as.matrix(SeuratObject::LayerData(object, assay = "RNA", layer = "counts"))
+  metadata <- object[[]]
+  stopifnot(identical(rownames(metadata), colnames(counts)))
+  list(counts = counts, metadata = metadata)
 }

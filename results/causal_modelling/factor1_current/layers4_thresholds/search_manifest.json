@@ -1,0 +1,13 @@
+{
+  "fit_reference": "results/causal_modelling/factor1_current/layers4",
+  "no_rescoring": true,
+  "primary": [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.85, 2.15, 2.5, 3, 4, 5, 6, 8, 10],
+  "secondary": [0, 0.05, 0.1, 0.25, 0.4, 0.55, 0.75, 1, 1.075, 1.25, 1.5, 2, 2.5, 3],
+  "selection_policy": "Within-grid representative: 0<edges<500, >=2TFs and >=2observations; descending secondary then primary then observation/TF coverage then fewer edges. Not a calibrated optimum.",
+  "source_fit_mode": "expanded",
+  "command_args": ["--fit=results/causal_modelling/factor1_current/layers4", "--layer-consistent", "--output=results/causal_modelling/factor1_current/layers4_thresholds"],
+  "layer_consistent_extraction": true,
+  "extraction_edges": 12142,
+  "scoring_graph_unchanged": true,
+  "started_utc": "2026-12-22 10:44:04 UTC"
+}

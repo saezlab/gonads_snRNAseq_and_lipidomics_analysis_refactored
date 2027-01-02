@@ -22,7 +22,7 @@
 # into the public replay pipeline. Public reruns continue to start from the shipped
 # CSV/RDS inputs. It is published here for transparency of method, not as a
 # turnkey entry point, and its body is unmodified from the version that produced
-# the manuscript results.
+# the manuscript results, apart from the path of the marker list (see below).
 #
 # Original filename: preprocessing_02_gdx_snrnaseq.R
 ################################################################################
@@ -43,13 +43,16 @@
 # The original two-gene Cyp2e1/Cyp2f2 zonation assignment, and the comparison
 # of it with the score-based assignment, have been removed.
 #
-# Also reads the marker list james_misc/gene_lists/Zonation_Genes.csv.
+# Also reads the marker list data/RNA/zonation/current/Zonation_Genes.csv, the
+# copy tracked in this repository, so run this script from the repository root.
+# Previously it read an off-repository copy of the same list under
+# DO_ROOT; the two files are byte-identical.
 #
 # From the score-based section on, the script is standalone (loads its own
 # packages).
 #
 # Part 1 (end of file) re-processes the full eight-group csb177 cohort with the
-# hormone-replacement arms into gdx_sci/hormone_arms/ (Figure S8C, Table S10).
+# hormone-replacement arms into gdx_sci/hormone_arms/ (Figure S5C, Table S10).
 
 ## Part 0: upstream processing ##
 #
@@ -63,7 +66,7 @@
 ## Both roots are overridable, so this script runs outside DKFZ unchanged:
 ##   DO_ROOT=/your/path FCGL_ROOT=/your/path Rscript <this script>
 DO_ROOT   <- Sys.getenv("DO_ROOT",   "/omics/odcf/analysis/OE0538_projects/DO-0012")
-FCGL_ROOT <- Sys.getenv("FCGL_ROOT", file.path(DO_ROOT, "fcgl_paper"))
+FCGL_ROOT <- Sys.getenv("FCGL_ROOT", file.path(DO_ROOT, "fcgl_paper/misc/data"))
 ## ---------------------------------------------------------------------------
 
 library(scir)
@@ -88,7 +91,7 @@ metadata <- readxl::read_xlsx(
 gdx <- import_samples_seurat_raw(
   folder = file.path(DO_ROOT, "processed_sci-seq_data/20261103_41064_gdxhr/41064/alignment"),
   samples = unique(metadata$sample_name),
-  gtf = "/omics/groups/OE0538/internal/users/j083d/sci-fcg/data/annotations/gencode.vM34.basic.annotation.gtf",
+  gtf = Sys.getenv("FCGL_GTF_VM34", "annotations/gencode.vM34.basic.annotation.gtf"),
   metadata = metadata %>% dplyr::distinct(sample_name, group)
 )
 
@@ -274,7 +277,7 @@ if (!"data" %in% Layers(heps_score, assay = "RNA")) {
 
 ## Marker sets ##
 
-zonation_gene_file <- file.path(DO_ROOT, "james_misc/gene_lists/Zonation_Genes.csv")
+zonation_gene_file <- "data/RNA/zonation/current/Zonation_Genes.csv"
 stopifnot(file.exists(zonation_gene_file))
 zonation_genes <- read.csv(zonation_gene_file, stringsAsFactors = FALSE)
 names(zonation_genes)[1:2] <- c("gene", "zone")
@@ -403,18 +406,18 @@ rm(heps_score, heps_score_zoned, counts_mat); gc()
 
 ## Part 1: eight-group cohort with hormone replacement ##
 #
-# Added 2026-12-01 (was tmp_gdx_hormone_arms.R, sections 1-2, until 2026-12-01;
+# (was tmp_gdx_hormone_arms.R, sections 1-2;
 # archived in archive/pre_cleanup_20261201/). Standalone: loads its own packages.
 # The cohort (csb177) has eight groups: f/m x sham + vehicle (s_v), gonadectomy +
 # vehicle (g_v), gonadectomy + estradiol (g_e) and gonadectomy + testosterone
 # (g_t), hormone or vehicle delivered by pump. Parts 0 and the score-based
 # section above process the 22 vehicle mice from the original alignment; every
-# GDX number in the paper outside Figure S8C-D / Table S10 comes from those and
+# GDX number in the paper outside Figure S5C-D / Table S10 comes from those and
 # is unchanged. This part re-processes all groups from the re-aligned 20261103
 # run (the original alignment path no longer exists) and writes ONLY to
 # gdx_sci/hormone_arms/ (annotated_8group.rds, gdx_pseudobulks_8group.rds,
 # pcppheps_score_8group.rds, gdx_zonation_pseudobulks_score_8group.rds and QC
-# tables/plots). Used by figure_s8.R (S8C).
+# tables/plots). Used by figure_s8.R (S5C).
 # Mice: the 6 with pump_status == "no" in sci_metadata.xlsx (failed pumps) are
 # dropped -> 38 mice (f_g_e 6, f_g_t 6, f_g_v 5, f_s_v 6, m_g_e 3, m_g_t 4,
 # m_g_v 4, m_s_v 4).
@@ -446,7 +449,7 @@ resume_from_annotated <- TRUE   # reuse out_dir/annotated_8group.rds when presen
 base_dir  <- file.path(FCGL_ROOT, "gdx_sci")
 out_dir   <- file.path(base_dir, "hormone_arms")
 align_dir <- file.path(DO_ROOT, "processed_sci-seq_data/20261103_41064_gdxhr/41064/alignment")
-gtf       <- "/omics/groups/OE0538/internal/users/j083d/sci-fcg/data/annotations/gencode.vM34.basic.annotation.gtf"
+gtf       <- Sys.getenv("FCGL_GTF_VM34", "annotations/gencode.vM34.basic.annotation.gtf")
 dir.create(out_dir, showWarnings = FALSE)
 stopifnot(dir.exists(align_dir))
 
@@ -554,7 +557,7 @@ if (sum(grepl("^counts", Layers(heps_score, assay = "RNA"))) > 1)
   heps_score <- JoinLayers(heps_score, assay = "RNA")
 if (!"data" %in% Layers(heps_score, assay = "RNA")) heps_score <- NormalizeData(heps_score)
 
-zonation_genes <- read.csv(file.path(DO_ROOT, "james_misc/gene_lists/Zonation_Genes.csv"),
+zonation_genes <- read.csv("data/RNA/zonation/current/Zonation_Genes.csv",
                            stringsAsFactors = FALSE)
 names(zonation_genes)[1:2] <- c("gene", "zone")
 pc_markers <- intersect(zonation_genes$gene[zonation_genes$zone == "Pericentral"], rownames(heps_score))

@@ -13,7 +13,7 @@
 # supp_figures/FigureS10.pdf by the call at the end.
 #
 # NOTE: object names inside each section keep the suffix they had before the
-# scripts were split one-per-figure on 2026-11-28 (e.g. _s7e in what is now
+# scripts were split one-per-figure (e.g. _s7e in what is now
 # S15C). Only the published panel ids were rewritten; the suffixes are local
 # to their section and renaming them would have touched far more code.
 
@@ -21,7 +21,7 @@
 ### Fig. S10 - Chain-length enzyme gonadal sex bias (S10A) ###
 #
 # Hepatocyte gonadal sex bias (Testes - Ovaries t; positive = male-biased) of
-# the a priori panel of chain-length / saturation enzymes (Table S15; 97 genes,
+# the 97-enzyme panel of chain-length / saturation enzymes (Table S15; 97 genes,
 # figure_source_data/enzyme_panel_97_list.csv). One point per expressed enzyme
 # (89 = genes passing filterByExpr in hepatocytes), grouped by enzyme group;
 # red / blue = female- / male-biased (BH FDR < 0.05), grey = not biased.
@@ -43,7 +43,7 @@
 # -9.46 (-9.39), Acot3 -12.93 (-12.85), Acot4 -11.40.
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces the dead absolute path /home/j083d/scripts/fcgl_paper (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -52,7 +52,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(Seurat)
@@ -68,7 +68,7 @@ voom_s5a <- function(counts, group, design) {
   y <- DGEList(counts)
   keep <- filterByExpr(y, group = group)
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
-  lmFit(voom(y, design), design)
+  lmFit(voom(y, design, adaptive.span = FALSE), design)
 }
 
 pb_s5a <- readRDS(fcgl_path("fcgl_paper/fcg_sci/fcg_pseudobulks.rds"))
@@ -326,7 +326,7 @@ voom_s5b <- function(counts, group, design) {
   y <- DGEList(counts)
   keep <- filterByExpr(y, group = group)
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
-  lmFit(voom(y, design), design)
+  lmFit(voom(y, design, adaptive.span = FALSE), design)
 }
 
 ## ---- FCG: Testes vs Ovaries, hepatocytes ----
@@ -582,7 +582,7 @@ voom_s5c <- function(counts, group, design) {
   y <- DGEList(counts)
   keep <- filterByExpr(y, group = group)
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
-  lmFit(voom(y, design), design)
+  lmFit(voom(y, design, adaptive.span = FALSE), design)
 }
 
 ## ---- cell-type expression ----

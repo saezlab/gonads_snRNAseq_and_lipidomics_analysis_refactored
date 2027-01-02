@@ -2,33 +2,41 @@
 source("scripts/reports/cohort_panels_assay_reference.R", local = TRUE)
 source("scripts/reports/cohort_panels_assay_transcripts.R", local = TRUE)
 source("scripts/reports/cohort_panels_assay_responses.R", local = TRUE)
+source("scripts/core/lipid_intake_wf49.R", local = TRUE)
+source("scripts/reports/cohort_panels_lipid_loading.R", local = TRUE)
+source("scripts/reports/cohort_panels_flat_box.R", local = TRUE)
 
 assays_cohort_panels <- function(input, panels, overrides = character()) {
   bulk <- file.path(input, "bulk_rnaseq")
-  proteome <- file.path(input, "cyp2c38ko_proteomics/JamesCleland_P4562_QuantUMS_PGlevel1_V1/data_analysis_results_V1")
   paths <- c(
     april = file.path(bulk, "merged_counts_matrix_250508_VH00211_433_AACVFM3HV_with_gene_symbols_and_groups.csv"),
     csb334 = file.path(bulk, "salmon.merged.gene_counts_length_scaled_csb334.tsv"),
     csb335 = file.path(bulk, "salmon.merged.gene_counts_length_scaled_csb335.tsv"),
     csb336 = file.path(bulk, "salmon.merged.gene_counts_length_scaled_csb336.tsv"),
-    "ko-intensities" = file.path(proteome, "Full_dataset_V1.csv"),
-    "ko-limma" = file.path(proteome, "Limma_results_V1.csv"),
+    "ko-proteome" = "data/proteomics/cyp2c38ko_liver_proteomics.csv",
     "sorted-lipids" = SORTED_DELIVERIES[["lipids"]],
     "fcg-lipids" = analysis_current("01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData"),
-    fcg = "data/RNA/fcg_pseudobulks.rds", gdx = "data/RNA/gdx_pseudobulks.rds",
-    markers = "data/RNA/zonation/current/Zonation_Genes.csv")
+    fcg = "data/RNA/cell_type_counts/fcg_cell_types/counts.csv",
+    gdx = "data/RNA/cell_type_counts/gdx_cell_types/counts.csv",
+    markers = "data/RNA/zonation/current/Zonation_Genes.csv",
+    # Figure 3I reads tracked files only. The sample sheet stands for them in the input ledger:
+    # it is what says which well had which treatment, and the panel is wrong if it changes. The
+    # saved uptake table and the saved FCG chain axis the panel also reads are named in its
+    # manuscript-index entry.
+    "lipid-treatment-samples" = "data/metabolomics/lipid_treatment_csb335_exp3_20261113/raw/samples.csv")
   paths[names(overrides)] <- unname(overrides)
-  required <- list("3E" = "april", "3I" = c("ko-intensities", "ko-limma"), "5E" = "april",
-    S3B = c("sorted-lipids", "fcg-lipids"), S6C = "fcg", S7F = c("fcg", "gdx"),
-    S14A = "april", S14B = "csb336", S15B = "csb336", S15D = c("april", "csb336"),
-    S16A = "csb335", S23C = c("april", "markers"))
-  for (panel in c("S14B", "S15B", "S15D", "S16A")) {
-    optional <- paste0(intersect(required[[panel]], c("csb335", "csb336")), "-metadata")
+  required <- list("S9D" = "april", "3I" = "lipid-treatment-samples",
+    "cyp2d9_knockdown_efficiency" = "april", "3E" = "ko-proteome", "5E" = "april",
+    S1H = c("sorted-lipids", "fcg-lipids"), S4C = "fcg", S4D = c("fcg", "gdx"),
+    S9B = "april", prespecified_knockdown_efficiency = "csb336", S10C = "csb336", S10A = c("april", "csb336"),
+    S11B = "csb335", S11C = "csb335", S17D = c("april", "markers"))
+  for (panel in c("prespecified_knockdown_efficiency", "S10C", "S10A", "S11B", "S11C")) {
+    optional <- paste0(intersect(required[[panel]], c("csb334", "csb335", "csb336")), "-metadata")
     required[[panel]] <- c(required[[panel]], intersect(optional, names(paths)))
   }
-  required[["S15D"]] <- c(required[["S15D"]], intersect("april-sdrf", names(paths)))
+  required[["S10A"]] <- c(required[["S10A"]], intersect("april-sdrf", names(paths)))
   required <- required[panels]
-  csb334_table <- "S15D" %in% panels && (file.exists(paths[["csb334"]]) || "csb334" %in% names(overrides))
+  csb334_table <- "S10A" %in% panels && (file.exists(paths[["csb334"]]) || "csb334" %in% names(overrides))
   table_inputs <- if (csb334_table) intersect(c("csb334", "csb334-metadata"), names(paths))
   used <- unique(c(unlist(required, use.names = FALSE), table_inputs))
   paths <- cohort_paths(".", character(), paths[used])
@@ -49,68 +57,118 @@ assays_cohort_panels <- function(input, panels, overrides = character()) {
     stopifnot(length(section) == 1L)
     section[[1L]]$folder
   }
-  panel_sections <- stats::setNames(vapply(paste0("Fig", panels), section_for, character(1L)), panels)
+  # The two knockdown-efficiency panels are in no figure; they belong to the section of Figure S9B.
+  panel_ref <- function(panel) paste0("Fig", if (endsWith(panel, "_knockdown_efficiency")) "S9B" else panel)
+  panel_sections <- stats::setNames(vapply(vapply(panels, panel_ref, character(1L)), section_for, character(1L)), panels)
   result <- list(panels = list(), tables = list(), provenance = provenance, panel_inputs = panel_inputs,
     panel_sections = panel_sections, table_sections = c(
+      TableS3c_sorted_hepatocyte_lipid_sex_bias = section_for("TableS3"),
       TableS8_hormone_receptor_expression_by_celltype = section_for("TableS8"),
       TableS20a_csb334_knockdowns_limma_vs_Neg2 = section_for("TableS20"),
       TableS20b_csb336_knockdowns_limma_vs_Neg2 = section_for("TableS20"),
+      TableS20c_april_round_knockdowns_limma_vs_Neg2 = section_for("TableS20"),
       TableS21_csb335_lipid_treatments_limma = section_for("TableS21")), title = "Manuscript panels from local assays")
   if ("april" %in% names(paths)) {
     counts <- assay_april_counts(paths[["april"]])
-    if ("3E" %in% panels) result$panels[["3E"]] <- assay_april_efficiency(counts, c("Cyp2d9", "Cyp2c38"))
-    if ("5E" %in% panels) result$panels[["5E"]] <- assay_april_efficiency(counts, "Mtmr11")
-    if ("S14A" %in% panels) result$panels[["S14A"]] <- assay_april_markers(counts)
-    if ("S23C" %in% panels) result$panels[["S23C"]] <- assay_april_markers(counts, cohort_csv(paths[["markers"]]))
-    if ("S15D" %in% panels) april_response <- counts
+    # Figure S9D is the Cyp2c38 knockdown alone. The Cyp2d9 knockdown is in Figure S10B and Table S19,
+    # and is drawn by itself as cyp2d9_knockdown_efficiency.
+    if ("S9D" %in% panels) result$panels[["S9D"]] <- assay_knockdown_flat(assay_april_efficiency(counts, "Cyp2c38"))
+    if ("cyp2d9_knockdown_efficiency" %in% panels) result$panels[["cyp2d9_knockdown_efficiency"]] <- assay_april_efficiency(counts, "Cyp2d9")
+    if ("5E" %in% panels) result$panels[["5E"]] <- assay_mtmr11_efficiency(counts)
+    if ("S9B" %in% panels) result$panels[["S9B"]] <- assay_april_markers(counts)
+    if ("S17D" %in% panels) result$panels[["S17D"]] <- assay_april_markers(counts, cohort_csv(paths[["markers"]]))
+    if ("S10A" %in% panels) april_response <- counts
     rm(counts)
   }
-  if ("3I" %in% panels) result$panels[["3I"]] <- assay_ko_proteomics_panel(paths[["ko-intensities"]], paths[["ko-limma"]])
-  if ("S3B" %in% panels) result$panels[["S3B"]] <- assay_sorted_lipid_panel(paths[["sorted-lipids"]], paths[["fcg-lipids"]])
-  if ("S6C" %in% panels) {
+  # The loading of the applied ceramides reads tracked files only -- the Workflow 49 intake, the
+  # sample sheet, the saved uptake table and the saved FCG chain axis -- so it needs no delivery
+  # path and sits outside the April block.
+  if ("3I" %in% panels) result$panels[["3I"]] <- assay_applied_loading_panel()
+  if ("3E" %in% panels) result$panels[["3E"]] <- assay_protein_upright(assay_ko_proteomics_panel(paths[["ko-proteome"]]))
+  if ("S1H" %in% panels) {
+    result$panels[["S1H"]] <- assay_sorted_lipid_panel(paths[["sorted-lipids"]], paths[["fcg-lipids"]])
+    # Table S3c is the full sorted-hepatocyte fit behind this panel, matched feature by feature to
+    # the FCG lipidome. It used to be written by the S2C block of scripts/figures/figure_s3.R, which
+    # matches by a name rewrite the Workflow 50 crosswalk replaced and ran on the superseded
+    # 1,254-feature FCG matrix; the tracked copy was its 491-row / 388-matched output. The table is
+    # the panel's own data, so the table and the published rho cannot drift
+    # apart again. It keeps the old column names and row order and adds two identifier columns;
+    # what a hand-exported copy really has to catch up with is the rows.
+    result$tables$TableS3c_sorted_hepatocyte_lipid_sex_bias <-
+      sorted_lipid_sex_bias_table(result$panels[["S1H"]]$data$sorted_lipid_effects)
+  }
+  if ("S4C" %in% panels) {
     receptors <- assay_receptor_panel(paths[["fcg"]])
-    result$panels[["S6C"]] <- receptors$panel
+    result$panels[["S4C"]] <- receptors$panel
     result$tables$TableS8_hormone_receptor_expression_by_celltype <- receptors$table
   }
-  if ("S7F" %in% panels) result$panels[["S7F"]] <- assay_growth_hormone_panel(paths[["fcg"]], paths[["gdx"]])
+  if ("S4D" %in% panels) result$panels[["S4D"]] <- assay_growth_hormone_panel(paths[["fcg"]], paths[["gdx"]])
   if ("csb336" %in% names(paths)) {
     rna <- assay_csb_counts(paths[["csb336"]], "CSB336", c("Neg2", "Pld1", "Pld1 + Pld2", "Rxra", "Cebpb", "Pla2g4a"),
       paths[["csb336-metadata"]])
     fit <- assay_csb_fit(rna, "Neg2", c("Pld1", "Pld2", "Rxra", "Cebpb", "Pla2g4a", "Ptgs2"))
-    if ("S14B" %in% panels) {
-      result$panels[["S14B"]] <- assay_csb_knockdown_panel(fit, efficiency = TRUE)
-      result$panels[["S14B"]]$data$limma <- fit$table
-      result$panels[["S14B"]]$data$roster <- fit$metadata
+    if ("prespecified_knockdown_efficiency" %in% panels) {
+      result$panels[["prespecified_knockdown_efficiency"]] <- assay_csb_knockdown_panel(fit, efficiency = TRUE)
+      result$panels[["prespecified_knockdown_efficiency"]]$data$limma <- fit$table
+      result$panels[["prespecified_knockdown_efficiency"]]$data$roster <- fit$metadata
     }
-    if ("S15B" %in% panels) {
-      result$panels[["S15B"]] <- assay_csb_knockdown_panel(fit, efficiency = FALSE)
-      result$panels[["S15B"]]$data$roster <- fit$metadata
+    if ("S10C" %in% panels) {
+      result$panels[["S10C"]] <- assay_csb_knockdown_panel(fit, efficiency = FALSE)
+      result$panels[["S10C"]]$data$roster <- fit$metadata
     }
-    if ("S15D" %in% panels) {
-      result$panels[["S15D"]] <- assay_shared_response(april_response, rna, paths[["april-sdrf"]])
+    if ("S10A" %in% panels) {
+      result$panels[["S10A"]] <- assay_shared_response(april_response, rna, paths[["april-sdrf"]])
       result$tables$TableS20b_csb336_knockdowns_limma_vs_Neg2 <- fit$table
+      # Table S20c: the April 2025 round (Cyp2b9, Cyp2c38, Cyp2d9, Sult3a1, Mtmr11), the five
+      # knockdowns Reviewer 2 point 5 is about. The fit is the one Figure S10A classifies; without this
+      # file it would reach the repository only inside that panel's source data, and the
+      # documents' promise of "all 16,351 genes in Table S20" had no Table S20 file behind it.
+      april_classified <- result$panels[["S10A"]]$data$classifications
+      result$tables$TableS20c_april_round_knockdowns_limma_vs_Neg2 <-
+        april_classified[april_classified$assay == "2025-04-23",
+          c("contrast", "control", "gene_id", "gene_name", "logFC", "AveExpr", "t",
+            "P.Value", "adj.P.Val", "significant", "shared", "category")]
       rm(april_response)
     }
     rm(rna, fit)
   }
   if (csb334_table) {
-    targets <- c("Cers6", "Elovl3", "Elovl6", "Scd1", "Sgms1")
-    rna <- assay_csb_counts(paths[["csb334"]], "CSB334", c("Neg2", targets), paths[["csb334-metadata"]])
-    fit <- assay_csb_fit(rna, "Neg2", targets)
-    result$tables$TableS20a_csb334_knockdowns_limma_vs_Neg2 <- fit$table
-    rm(rna, fit)
+    targets <- c("Cers6", "Elovl1", "Elovl6", "Scd1", "Sgms1")
+    rna <- assay_csb_counts(paths[["csb334"]], "CSB334", c("Neg2", targets),
+      if ("csb334-metadata" %in% names(paths)) paths[["csb334-metadata"]])
+    if (csb334_table) {
+      # Elovl3 is held in the fit so that the kept gene set, and with it the TMM factors, stays as published.
+      fit <- assay_csb_fit(rna, "Neg2", c(targets, "Elovl3"))
+      result$tables$TableS20a_csb334_knockdowns_limma_vs_Neg2 <- fit$table
+      rm(fit)
+    }
+    rm(rna)
   }
-  if ("S16A" %in% panels) {
+  if (any(c("S11B", "S11C") %in% panels)) {
     rna <- assay_csb_counts(paths[["csb335"]], "CSB335", c("VO", "C16-Cer", "C18-Cer", "C22-Cer", "C24-Cer", "SM", "LPS"),
       paths[["csb335-metadata"]])
-    lipid_treatment <- assay_lipid_treatment_panel(assay_csb_fit(rna, "VO"))
-    result$panels[["S16A"]] <- lipid_treatment$panel
-    result$tables$TableS21_csb335_lipid_treatments_limma <- lipid_treatment$table
+    # Cyp2c38 is held in the fit whether or not filterByExpr would keep it, as every other
+    # assay_csb_fit() call holds the genes its arm is about (see cohort_panels_sirna.R). The
+    # lipid arms were chosen FROM the Cyp2c38 network, so whether the applied ceramides move
+    # Cyp2c38 is the question the experiment exists to answer, and it cannot be answered by a
+    # gene that was filtered out. Held in the fit it is measured in all 28 wells and does not move
+    # on the C22:0 contrast: logFC +0.003, p 0.997, BH q 0.999. That is the answer, and it is
+    # reported as the null it is - no low-expression flag anywhere. The counts stay in the source data.
+    csb335_fit <- assay_csb_fit(rna, "VO", "Cyp2c38")
+    if ("S11B" %in% panels) {
+      lipid_treatment <- assay_lipid_treatment_panel(csb335_fit)
+      result$panels[["S11B"]] <- lipid_treatment$panel
+      result$tables$TableS21_csb335_lipid_treatments_limma <- lipid_treatment$table
+    }
+    # Figure S11C: the Cyp2c family's own answer to the question the paragraph's
+    # opening sentence raises, drawn from the same fit (cohort_panels_assay_transcripts.R).
+    if ("S11C" %in% panels) result$panels[["S11C"]] <- assay_cyp2c_family_panel(csb335_fit)
+    rm(csb335_fit, rna)
   }
   result$panels <- result$panels[panels]
   result$description <- c(
     "The panel input ledger identifies the exact files opened for each exported panel.",
     "CSB count headers supply sample IDs and condition blocks. Each roster records whether the separate sequencing sheet was checked.",
-    "The S3B fit supplies the sorted-lipid component of Table S3. The S14B fit supplies the CSB336 component of Table S20.")
+    "The S1H fit supplies the sorted-lipid component of Table S3. The prespecified_knockdown_efficiency fit supplies the CSB336 component of Table S20.")
   result
 }

@@ -13,7 +13,7 @@
 # supp_figures/FigureS12.pdf by the call at the end.
 #
 # NOTE: object names inside each section keep the suffix they had before the
-# scripts were split one-per-figure on 2026-11-28 (e.g. _s7e in what is now
+# scripts were split one-per-figure (e.g. _s7e in what is now
 # S15C). Only the published panel ids were rewritten; the suffixes are local
 # to their section and renaming them would have touched far more code.
 
@@ -23,7 +23,7 @@
 # Subnetwork of the signed, directed COSMOS+/MOON Factor 1 TF-to-lipid network
 # (expanded-species PKN, currency policy v2, cutoffs 0.75/0.75; four scoring
 # layers: 138 edges / 94 nodes; six-layer sensitivity: 177 edges / 117 nodes)
-# containing the routes behind the five prespecified knockdown designs
+# containing the routes behind the five stated knockdown designs
 # (docs/cosmos_factor1_ko_validation_targets.md):
 #   best-supported route  (Nr2f1 | Nr4a2) -> Rxra -> Pld1 -> PA(16:0_18:2),
 #                         PA(16:1_18:2), PA(18:1_18:2)   (MOON layers 4-3-2-0)
@@ -34,21 +34,21 @@
 #   Mapk1 -> Pla2g4a -> LPC(18:0), LPC(18:0/0:0)  (the Gata6 -> Mapk1 prefix is
 #                         excluded by the source audit and not drawn)
 # The catalyst-specific reaction instances (MOON layer 1) are collapsed into the
-# enzyme -> lipid edges. Columns = MOON scoring layer. Node shapes as Fig. 3B
+# enzyme -> lipid edges. Columns = MOON scoring layer. Node shapes as Fig. 2G
 # (TF: ellipse with grey outline; gene: ellipse; lipid: rectangle). Colour: genes
 # and TFs = sign of the inferred MOON score (Factor 1 is oriented testes-positive,
 # so positive = testes-associated, blue); lipids = sign of the FCG gonadal t
 # (Testes vs Ovaries, Table S1; agrees with the Factor 1 weight sign); Cebpb is
 # grey (not scored). Knockdown designs (orange ring = knocked-down gene; orange
 # edge = segment tested): Pld1, Pld1 + Pld2, Rxra, Cebpb, Pla2g4a. The Rxra and
-# Cebpb designs failed their prespecified check (Pld1 log2FC +0.10 and +0.42 in
+# Cebpb designs failed their stated check (Pld1 log2FC +0.10 and +0.42 in
 # the knockdown; values as reported in the manuscript Results, no source data
 # file in the analysis repository), so Rxra -> Pld1 and Cebpb -> Pld1 are drawn
 # as tested, not supported (grey dashed, cross). The lipid outcomes of the
 # enzyme knockdowns are not available, so those edges are marked only as tested.
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces the dead absolute path /home/j083d/scripts/fcgl_paper (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -57,7 +57,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(dplyr)

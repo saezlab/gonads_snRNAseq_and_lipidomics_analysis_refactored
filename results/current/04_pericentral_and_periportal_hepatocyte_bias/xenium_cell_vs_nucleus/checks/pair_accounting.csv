@@ -1,0 +1,17 @@
+statistic,value
+annotated_cells,237377
+artefact_nuclei,2
+candidate_paired_nuclei,76006
+candidate_pairs_straddling_cores,58
+cells_in_bundle,253169
+cells_with_marker_counts,252071
+components_of_two,38160
+female_cells,129741
+hepatocyte_cells,138665
+male_cells,107636
+merged_pairs,14694
+nuclei,253169
+pairs_with_both_nuclei_kept,38003
+published_merged_nuclei,29388
+touching_links,83575
+unmerged_pairs_different_types,23309

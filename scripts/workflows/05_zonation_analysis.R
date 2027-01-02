@@ -42,7 +42,8 @@ fcg_zonation_run <- function(args = commandArgs(TRUE)) {
     }
     engine_inputs <- zu_write_scaled_inputs(pseudobulk, input_dir, "fcg")
     if (!validate_only) {
-      utils::write.csv(analysis_provenance(c(pseudobulk$source_paths, engine_inputs)),
+      utils::write.csv(analysis_portable_manifest(
+        analysis_provenance(c(pseudobulk$source_paths, engine_inputs))),
         file.path(input_dir, "input_provenance.csv"), row.names = FALSE)
     }
     rm(pseudobulk)

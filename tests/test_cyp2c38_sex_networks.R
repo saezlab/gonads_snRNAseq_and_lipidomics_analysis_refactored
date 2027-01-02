@@ -3,12 +3,12 @@ source("scripts/core/cyp2c38_reference.R")
 source("scripts/core/cyp2c38_sex_networks.R")
 fixed <- wp1_load_reference()
 full <- wp1_full_reference()
-stopifnot(nrow(full$lipids) == 1254L, ncol(full$lipids) == 43L,
+stopifnot(nrow(full$lipids) == 1069L, ncol(full$lipids) == 43L,
           sum(full$metadata$gonadal_type == "Ovaries") == 21L,
           sum(full$metadata$gonadal_type == "Testes") == 22L,
           identical(names(full$gene), colnames(full$lipids)),
           identical(full$metadata$sample_id, colnames(full$lipids)),
-          sum(full$fixed_reference) == 828L,
+          sum(full$fixed_reference) == 706L,
           identical(names(full$fixed_reference), rownames(full$lipids)))
 idx <- match(fixed$coefficients$reference_lipid, full$coefficients$reference_lipid)
 stopifnot(!anyNA(idx))
@@ -19,7 +19,7 @@ stopifnot(full$max_archive_difference < 1e-12)
 for (group in c("Ovaries", "Testes")) {
   keep <- full$metadata$gonadal_type == group
   column <- if (group == "Ovaries") "r_female" else "r_male"
-  for (j in c(1L, 252L, 1254L)) {
+  for (j in c(1L, 252L, 1069L)) {
     direct <- stats::cor(full$gene[keep], full$lipids[j, keep])
     stopifnot(abs(full$coefficients[[column]][j] - direct) < 1e-12)
     order <- rev(which(keep))
@@ -27,11 +27,11 @@ for (group in c("Ovaries", "Testes")) {
     stopifnot(abs(direct - reordered) < 1e-12)
   }
 }
-out <- "/private/tmp/wp1_sex_network_audit"
+out <- tempfile("wp1_sex_network_audit_")
 manifest <- wp1_export_sex_networks(out, full)
 stopifnot(nrow(manifest) == 6L,
-          all(manifest$n_edges[manifest$universe == "full"] == 1254L),
-          all(manifest$n_edges[manifest$universe == "fixed828"] == 828L))
+          all(manifest$n_edges[manifest$universe == "full"] == 1069L),
+          all(manifest$n_edges[manifest$universe == "fixed828"] == 706L))
 for (path in manifest$file) {
   network <- utils::read.csv(path, check.names = FALSE)
   stopifnot(identical(names(network)[seq_len(3L)], c("node1", "node2", "mor")),

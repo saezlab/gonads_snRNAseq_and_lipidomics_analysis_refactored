@@ -1,0 +1,26 @@
+Arm versus own control, 33 arms:
+APOPTOSIS: 11 of 33 arms BH < 0.05 (4 up, 7 down); NES -1.67 to 1.78
+P53_PATHWAY: 7 of 33 arms BH < 0.05 (2 up, 5 down); NES -1.94 to 1.69
+REGULATED_NECROSIS: 1 of 33 arms BH < 0.05 (0 up, 1 down); NES -1.76 to 1.40
+UNFOLDED_PROTEIN_RESPONSE: 8 of 33 arms BH < 0.05 (3 up, 5 down); NES -1.91 to 2.46
+REACTIVE_OXYGEN_SPECIES_PATHWAY: 6 of 33 arms BH < 0.05 (5 up, 1 down); NES -1.86 to 2.08
+
+Control wells versus freshly isolated hepatocytes (TFN29), 3 experiments:
+  HALLMARK_APOPTOSIS                         CSB334     NES   1.32  BH 0.055
+  HALLMARK_APOPTOSIS                         CSB335     NES   1.34  BH 0.053
+  HALLMARK_APOPTOSIS                         CSB336     NES   1.29  BH 0.12
+  HALLMARK_P53_PATHWAY                       CSB334     NES   1.68  BH 2e-04
+  HALLMARK_P53_PATHWAY                       CSB335     NES    1.7  BH 0.00023
+  HALLMARK_P53_PATHWAY                       CSB336     NES   1.69  BH 0.00026
+  HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY   CSB334     NES  -0.97  BH 0.54
+  HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY   CSB335     NES   -1.5  BH 0.052
+  HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY   CSB336     NES   0.96  BH 0.54
+  HALLMARK_UNFOLDED_PROTEIN_RESPONSE         CSB334     NES   2.12  BH 8e-07
+  HALLMARK_UNFOLDED_PROTEIN_RESPONSE         CSB335     NES   1.72  BH 0.00083
+  HALLMARK_UNFOLDED_PROTEIN_RESPONSE         CSB336     NES   1.83  BH 0.00018
+  REACTOME_REGULATED_NECROSIS                CSB334     NES   1.58  BH 0.015
+  REACTOME_REGULATED_NECROSIS                CSB335     NES   1.66  BH 0.019
+  REACTOME_REGULATED_NECROSIS                CSB336     NES   1.69  BH 0.0064
+
+C22:0 ceramide, the arm the manuscript names: apoptosis NES -1.19, BH 0.21
+msigdbr 26.1.1, fgsea 1.32.4

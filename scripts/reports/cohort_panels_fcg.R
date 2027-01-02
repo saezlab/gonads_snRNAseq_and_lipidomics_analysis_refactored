@@ -1,4 +1,4 @@
-# FCG hepatocyte nucleus assignments and composition (4A, S17B, S18A, S19A; Table S22).
+# FCG hepatocyte nucleus assignments and composition (S14G, S13B, S13A, S14A; Table S22).
 fcg_zone_labels <- c("Pericentral", "Periportal")
 fcg_gonad_labels <- c(Ovaries = "Gonadal female", Testes = "Gonadal male")
 
@@ -51,15 +51,38 @@ fcg_zone_counts <- function(d, call) {
     .groups = "drop")
 }
 
+# EFFECT SIZE AND INTERVAL. Many of the comparisons of Figure 5A-B are null or subtle, so an effect
+# size and its interval say more than a p value alone. The test therefore returns the shift as well
+# as the p: the Hodges-Lehmann
+# estimate of the male-minus-female difference and its 95 % interval, which are the estimate and the
+# interval that BELONG to the Wilcoxon p already printed - a Welch mean difference beside a rank p
+# would be two different analyses on one bracket. They are in percentage points, because every
+# quantity here is a share of nuclei. An interval that crosses zero in a 21-versus-22 mouse comparison
+# says how big the difference could be; "p = 0.62" says only that it was not significant.
 fcg_fraction_test <- function(x, gonad) {
   f <- x[gonad == "Ovaries"]
   m <- x[gonad == "Testes"]
   stopifnot(length(f) >= 2L, length(m) >= 2L, all(is.finite(x)))
+  # The Hodges-Lehmann shift and its interval are found by root-finding, which has nothing to work on
+  # when a handful of tied values are all there is - as in the four-mouse fixture of
+  # tests/test_manuscript_cohort_panels.R. The three columns go NA there rather than stopping the panel;
+  # on the real cohort of 21 and 22 mice they are always found, and the assertions below say so.
+  test <- tryCatch(suppressWarnings(stats::wilcox.test(m, f, conf.int = TRUE)),
+    error = function(e) list(estimate = NA_real_, conf.int = c(NA_real_, NA_real_)))
   data.frame(n_female = length(f), n_male = length(m), median_female = stats::median(f),
     median_male = stats::median(m), diff_female_minus_male = stats::median(f) - stats::median(m),
+    shift_male_minus_female_pp = 100 * unname(test$estimate),
+    shift_low_pp = 100 * test$conf.int[1L], shift_high_pp = 100 * test$conf.int[2L],
     p_wilcox = stats::wilcox.test(f, m)$p.value)
 }
 
+# First-submission 3A layout: horizontal boxes in the order of the zone wedges on the left (female PP, female PC,
+# male PC, male PP from the top), proportions on a top axis, and each zone's female-versus-male Wilcoxon p rotated
+# beside a bracket on the right (inner bracket PC, outer bracket PP).
+#
+# Each bracket prints its Wilcoxon p and nothing else, in 10^X notation.
+# The Hodges-Lehmann shifts, their intervals and the test on assigned
+# nuclei are in the source tables and the legend.
 fcg_composition_panel <- function(d) {
   counts <- fcg_zone_counts(d, d$zonation_type_score)
   counts$n_unassigned <- with(counts, n_nuclei - n_pc - n_pp)
@@ -70,17 +93,93 @@ fcg_composition_panel <- function(d) {
   points$gonad <- unname(fcg_gonad_labels[points$gonadal_type])
   tests <- dplyr::group_modify(dplyr::group_by(points, zone),
     function(g, key) fcg_fraction_test(g$proportion, g$gonadal_type))
-  plot <- ggplot2::ggplot(points, ggplot2::aes(gonad, proportion, fill = gonad_zone)) +
-    ggplot2::geom_boxplot(outlier.shape = NA, linewidth = .3, width = .57) +
-    ggplot2::geom_point(size = .86, position = ggplot2::position_jitter(width = .11, height = 0, seed = 1)) +
-    ggplot2::geom_text(data = tests, ggplot2::aes(x = 1.5, y = Inf,
-      label = sprintf("Wilcoxon p = %.2g", p_wilcox)), inherit.aes = FALSE,
-      family = manuscript_panel_font, size = 6.8 / ggplot2::.pt, vjust = 1.3) +
-    ggplot2::facet_wrap(~zone) +
-    ggplot2::scale_fill_manual(values = get_color_palette("zonation_gonad", alternative = TRUE), guide = "none") +
-    ggplot2::scale_y_continuous(labels = scales::label_percent(), expand = ggplot2::expansion(mult = c(.06, .22))) +
-    ggplot2::labs(x = NULL, y = "Proportion of all hepatocyte nuclei per mouse") + msp_theme()
-  msp_panel(plot, list(points = points, per_mouse = counts, wilcoxon = tests), 105, 61)
+  rows <- c("Testes_Periportal", "Testes_Pericentral", "Ovaries_Pericentral", "Ovaries_Periportal")
+  # The row labels ("\u2642 PP", "\u2642 PC", "\u2640 PC", "\u2640 PP") were dropped.
+  # The rows keep their order and their gonad-by-zone fill; the lobule wedges at the end of
+  # this function name them.
+  colours <- get_color_palette("zonation_gonad", alternative = TRUE)[rows]
+  points$row <- factor(points$gonad_zone, levels = rows)
+  stopifnot(!anyNA(points$row), identical(as.character(tests$zone), fcg_zone_labels))
+  # THE OTHER TWO FRACTIONS, measured and NOT drawn. PC, PP and unassigned share a
+  # denominator and sum to one, so a strong pericentral shift with a flat periportal one means the
+  # unassigned nuclei are absorbing it - and they are: unassigned is 6.6 pp HIGHER in males at
+  # p = 7.95e-07, as strong as the pericentral result. The panel's four boxes are the four zone-by-sex
+  # groups the lobule key beside them names, so a fifth and sixth box would have nothing to point at;
+  # the two confound tests are therefore computed here, carried in the source data and asserted, and
+  # the legend states them. The pericentral effect on the FISH-comparable denominator - PC as a share
+  # of ASSIGNED nuclei - is the one that survives the confound; the legend gives it.
+  counts$assigned <- counts$n_pc + counts$n_pp
+  confounds <- dplyr::bind_rows(lapply(list(
+    unassigned_of_all = counts$n_unassigned / counts$n_nuclei,
+    pericentral_of_assigned = counts$n_pc / counts$assigned,
+    periportal_of_assigned = counts$n_pp / counts$assigned),
+    fcg_fraction_test, gonad = counts$gonadal_type), .id = "fraction")
+  # The two result assertions are about the FCG cohort, 21 females and 22 males, and are skipped only
+  # for a fixture too small to have any power - the unit test's four mice. They are never skipped on
+  # real data, where every group is far over the bar.
+  cohort <- min(confounds$n_female, confounds$n_male) >= 10L
+  stopifnot(
+    "Figure S14G's three fractions no longer sum to one" =
+      max(abs(counts$n_pc + counts$n_pp + counts$n_unassigned - counts$n_nuclei)) == 0L,
+    "The unassigned fraction of Figure S14G no longer differs between the gonadal types" = !cohort ||
+      confounds$p_wilcox[confounds$fraction == "unassigned_of_all"] < .001,
+    "The pericentral shift of Figure S14G no longer survives the assigned-nuclei denominator" = !cohort ||
+      (confounds$p_wilcox[confounds$fraction == "pericentral_of_assigned"] < .01 &&
+      confounds$shift_male_minus_female_pp[confounds$fraction == "pericentral_of_assigned"] < 0))
+  edge <- max(points$proportion)
+  brackets <- data.frame(zone = fcg_zone_labels, y = c(2, 1), yend = c(3, 4), x = edge + c(.022, .088))
+  brackets$p <- tests$p_wilcox[match(brackets$zone, tests$zone)]
+  brackets$label <- msp_p_markdown(brackets$p)
+  tick <- .006
+  line <- msp_linewidth(.2)   # every rule of the panel, as in the scatters beside it
+  plot <- ggplot2::ggplot(points, ggplot2::aes(proportion, row)) +
+    ggplot2::geom_boxplot(ggplot2::aes(fill = gonad_zone), outlier.shape = NA, median.linewidth = line, linewidth = line, width = .62,
+      orientation = "y") +
+    ggplot2::geom_point(size = .77, colour = "black",
+      position = ggplot2::position_jitter(width = 0, height = .13, seed = 1)) +
+    ggplot2::geom_segment(data = brackets, ggplot2::aes(x = x, xend = x, y = y, yend = yend),
+      inherit.aes = FALSE, linewidth = line) +
+    ggplot2::geom_segment(data = rbind(transform(brackets, yy = y), transform(brackets, yy = yend)),
+      ggplot2::aes(x = x - tick, xend = x, y = yy, yend = yy), inherit.aes = FALSE, linewidth = line) +
+    ggtext::geom_richtext(data = brackets, ggplot2::aes(x = x + .006, y = (y + yend) / 2, label = label),
+      inherit.aes = FALSE, angle = -90, vjust = 0, hjust = .5, fill = NA, label.colour = NA,
+      label.padding = grid::unit(rep(0, 4L), "pt"), label.margin = grid::unit(rep(0, 4L), "pt"),
+      family = manuscript_panel_font, size = 6.2 / ggplot2::.pt) +
+    ggplot2::scale_fill_manual(values = colours, guide = "none") +
+    ggplot2::scale_y_discrete(labels = NULL, expand = ggplot2::expansion(add = c(.804, .5))) +
+    ggplot2::scale_x_continuous(breaks = seq(.3, .5, .05), labels = msp_sparse_labels(c(.3, .4, .5)),
+      expand = ggplot2::expansion(mult = c(.04, .02))) +
+    ggplot2::coord_cartesian(xlim = c(min(points$proportion), edge + .117), clip = "off") +
+    ggplot2::labs(y = NULL, x = "Proportion of all hepatocyte\nnuclei per mouse") + msp_theme(8.8) +
+    ggplot2::theme(axis.text.y = ggplot2::element_blank(),
+      axis.text.x = ggplot2::element_text(size = 7.7),
+      axis.ticks.y = ggplot2::element_blank(),
+      axis.ticks.length = grid::unit(.88, "mm"),
+      plot.margin = ggplot2::margin(2.2, 2.2, 2.2, 2.2, "mm"),
+      axis.title.x = ggplot2::element_text(size = 7.7, lineheight = .95, margin = ggplot2::margin(t = 1, unit = "mm")),
+      axis.line = ggplot2::element_line(linewidth = line),
+      axis.ticks.x = ggplot2::element_line(linewidth = line))
+  # To the left of the plot, the female slice of the lobule above the male one, meeting at the central vein, with a tick
+  # from each zone to its row. row holds the heights of the four rows of boxes on the page; the gap between the slices is
+  # at 112.27 pt, and main_figure_layout.csv sets it level with zero on the y axes of Figures 4B and 4C.
+  row <- c(69.95, 98.25, 126.55, 154.85)
+  zone_names <- data.frame(label = c("Periportal", "Pericentral", "Pericentral", "Periportal"),
+    colour = unname(rev(colours)), y = row + 2.8)
+  # The arc of the central vein, wide enough for its two letters at 7 pt.
+  vein <- 1.4 * c(7.61, 11.2)
+  furniture <- list(
+    msp_lobule_wedge(63.64, 110, 59, 20, msp_wedge_colours("Ovaries"), labels = NA_character_,
+      vein = vein, vein_label = c("C", "V")),
+    msp_lobule_wedge(63.64, 114.53, 59, 20, msp_wedge_colours("Testes"), towards = "down", boundary = c(.53, .349),
+      labels = NA_character_, vein = vein, vein_label = c("C", "V")),
+    msp_page_sex("female", 53.64, 68.1, "white"), msp_page_sex("female", 53.64, 89.35, "white"),
+    msp_page_sex("male", 53.12, 137.13, "white"), msp_page_sex("male", 53.12, 156.6, "white"))
+  furniture <- c(furniture, lapply(seq_along(row), function(i) grid::grobTree(
+    msp_page_text(zone_names$label[i], 40.55, zone_names$y[i], colour = zone_names$colour[i], hjust = 1),
+    msp_page_line(c(63.5, 70.3), rep(row[i], 2L), .2, zone_names$colour[i]))))
+  msp_panel(msp_page(168, 231, furniture, plot, c(64, 49.5, 103, 164.5)),
+    list(points = points, per_mouse = counts, wilcoxon = tests, confound_tests = confounds),
+    msp_page_mm(168), msp_page_mm(231), "transparent")
 }
 
 fcg_score_panel <- function(d) {
@@ -107,47 +206,32 @@ fcg_score_panel <- function(d) {
   msp_panel(plot, list(bins = bins, counts = counts), 85, 82)
 }
 
-fcg_reduced_marker_scores <- function(d, markers, counts, batch_size = 4000L) {
-  columns <- match(d$cell, colnames(counts))
+fcg_reduced_marker_scores <- function(d, markers, nuclei) {
+  counts <- nuclei$counts
   candidate_genes <- names(markers$detection)
-  stopifnot(!anyNA(columns), all(candidate_genes %in% rownames(counts)))
+  stopifnot(identical(colnames(counts), d$cell), all(candidate_genes %in% rownames(counts)))
   reduced <- Map(setdiff, markers$retained, as.list(markers$top))
   signatures <- stats::setNames(reduced, c("PC", "PP"))
-  batches <- split(seq_along(columns), (seq_along(columns) - 1L) %/% batch_size)
-  layer_features <- numeric(nrow(d))
-  for (rows in batches) {
-    layer_features[rows] <- Matrix::colSums(counts[, columns[rows], drop = FALSE] > 0)
-  }
-  layer_median <- stats::median(layer_features)
+  layer_median <- stats::median(nuclei$genes_detected)
   max_rank <- max(1000L, round(layer_median))
-  message("FCG UCell maxRank from the provided count layer: ", max_rank, ".")
-  detection_totals <- numeric(length(candidate_genes))
-  scores <- matrix(NA_real_, nrow(d), 2L, dimnames = list(NULL, c("PC_UCell", "PP_UCell")))
-  scorable <- logical(nrow(d))
-  for (rows in batches) {
-    batch <- counts[, columns[rows], drop = FALSE]
-    detected <- batch[candidate_genes, , drop = FALSE] > 0
-    detection_totals <- detection_totals + as.numeric(Matrix::rowSums(detected))
-    stopifnot(all(d$n_pc_detected[rows] == Matrix::colSums(detected[markers$retained$Pericentral, , drop = FALSE])),
-      all(d$n_pp_detected[rows] == Matrix::colSums(detected[markers$retained$Periportal, , drop = FALSE])))
-    score <- UCell::ScoreSignatures_UCell(batch, features = signatures, maxRank = max_rank,
-      name = "_UCell", BPPARAM = BiocParallel::SerialParam())
-    stopifnot(setequal(rownames(score), d$cell[rows]))
-    scores[rows, ] <- as.matrix(score[d$cell[rows], colnames(scores), drop = FALSE])
-    scorable[rows] <- Matrix::colSums(detected[reduced$Pericentral, , drop = FALSE]) > 0 &
-      Matrix::colSums(detected[reduced$Periportal, , drop = FALSE]) > 0
-  }
-  stopifnot(isTRUE(all.equal(detection_totals / nrow(d), unname(markers$detection), tolerance = 1e-10)))
+  message("FCG UCell maxRank from the count layer: ", max_rank, ".")
+  detected <- counts[candidate_genes, , drop = FALSE] > 0
+  n_detected <- function(genes) Matrix::colSums(detected[genes, , drop = FALSE])
+  stopifnot(all(d$n_pc_detected == n_detected(markers$retained$Pericentral)),
+    all(d$n_pp_detected == n_detected(markers$retained$Periportal)),
+    isTRUE(all.equal(unname(Matrix::rowMeans(detected)), unname(markers$detection), tolerance = 1e-10)))
+  scores <- fmn_score(nuclei$ranks, signatures)
+  scorable <- n_detected(reduced$Pericentral) > 0 & n_detected(reduced$Periportal) > 0
   # Rank each nucleus independently, then standardise over the complete cohort.
   result <- as.numeric(scale(scores[, "PC_UCell"]) - scale(scores[, "PP_UCell"]))
   result[!scorable] <- NA_real_
-  list(score = result, audit = data.frame(n_nuclei = nrow(d), genes_in_count_layer = nrow(counts),
+  list(score = result, audit = data.frame(n_nuclei = nrow(d), genes_in_count_layer = FMN_GENES_IN_LAYER,
     median_detected_genes_count_layer = layer_median, median_nFeature_RNA_metadata = stats::median(d$nFeature_RNA),
     ucell_max_rank = max_rank))
 }
 
-fcg_variant_counts <- function(d, markers, counts) {
-  reduced <- fcg_reduced_marker_scores(d, markers, counts)
+fcg_variant_counts <- function(d, markers, nuclei) {
+  reduced <- fcg_reduced_marker_scores(d, markers, nuclei)
   cut <- function(score, value = 0) ifelse(score > value, "Pericentral", "Periportal")
   band <- function(score, value) cut(ifelse(abs(score) > value, score, NA))
   deep_mouse <- as.logical(stats::ave(d$nCount_RNA, d$sample_name, FUN = function(x) x >= stats::quantile(x, .75)))
@@ -182,6 +266,10 @@ fcg_variants_panel <- function(per_mouse) {
     ggplot2::geom_text(data = author_note, ggplot2::aes(variant, Inf, label = annotation), inherit.aes = FALSE,
       vjust = 1.12, family = manuscript_panel_font, size = 6.2 / ggplot2::.pt, lineheight = .88) +
     ggplot2::scale_fill_manual(values = get_color_palette("gonadal"), labels = fcg_gonad_labels, name = NULL) +
+    # Axis wrap only, so the exported variant names stay as they are. "Top UMI quartile" is 51.7 pt
+    # wide in a 48.5 pt slot, so the last two x labels overlapped by 3.2 pt;
+    # breaking after "UMI" keeps the 6 pt tick size and the page size.
+    ggplot2::scale_x_discrete(labels = function(x) sub("Top UMI quartile", "Top UMI\nquartile", x, fixed = TRUE)) +
     ggplot2::scale_y_continuous(sec.axis = ggplot2::sec_axis(~1 - ., name = "Periportal proportion"),
       expand = ggplot2::expansion(mult = c(.05, .32))) +
     ggplot2::labs(x = NULL, y = "Pericentral proportion of assigned nuclei",
@@ -231,11 +319,13 @@ fcg_marker_panel <- function(d, candidates, expression) {
 
 fcg_cohort_panels <- function(input, panels, overrides = character()) {
   needed <- c(scores = "zonation_score_per_nucleus.csv.gz", markers = "zonation_score_marker_detection.csv")
-  if (any(panels %in% c("S18A", "S19A"))) needed <- c(needed, object = "pcppheps_score.rds")
+  if (any(panels %in% c("S13A", "S14A"))) {
+    needed <- c(needed, marker_counts = basename(FMN_COUNTS), marker_ranks = basename(FMN_RANKS))
+  }
   path <- cohort_paths(input, needed, overrides)
   reference <- file.path(dirname(analysis_path("current_fcg_zonation_transport", mustWork = TRUE)), "metadata_part001.csv")
   candidates <- "data/RNA/zonation/current/Zonation_Genes.csv"
-  provenance <- analysis_provenance(c(path, reference, if ("S18A" %in% panels) candidates))
+  provenance <- analysis_provenance(c(path, reference, if ("S13A" %in% panels) candidates))
   nuclei <- fcg_scored_nuclei(path[["scores"]], cohort_csv(reference))
   marker_table <- cohort_csv(path[["markers"]])
   markers <- fcg_executed_markers(marker_table)
@@ -248,33 +338,23 @@ fcg_cohort_panels <- function(input, panels, overrides = character()) {
   out <- list(panels = list(), tables = list(fcg_executed_marker_detection = marker_table,
     fcg_zonation_assignment_coverage = coverage),
     title = "FCG nucleus zonation and composition", section = "04_pericentral_and_periportal_hepatocyte_bias",
-    description = c("4A uses all hepatocyte nuclei per mouse. S19A uses the nuclei assigned under each rule.",
+    description = c("S14G uses all hepatocyte nuclei per mouse. S14A uses the nuclei assigned under each rule.",
       "Workflow 05 analyses the adjacent frozen paired zonal pseudobulks."), provenance = provenance)
-  if ("4A" %in% panels) out$panels[["4A"]] <- fcg_composition_panel(nuclei)
-  if ("S17B" %in% panels) out$panels[["S17B"]] <- fcg_score_panel(nuclei)
-  if ("object" %in% names(path)) {
-    message("Loading the scored FCG hepatocyte object.")
-    object <- readRDS(path[["object"]])
-    md <- object[[]][nuclei$cell, , drop = FALSE]
-    stopifnot(all(nuclei$cell %in% colnames(object)),
-      identical(as.character(md$zonation_type_score), nuclei$zonation_type_score),
-      all(md$nCount_RNA == nuclei$nCount_RNA), all(md$nFeature_RNA == nuclei$nFeature_RNA))
-    if ("S18A" %in% panels) {
+  if ("S14G" %in% panels) out$panels[["S14G"]] <- fcg_composition_panel(nuclei)
+  if ("S13B" %in% panels) out$panels[["S13B"]] <- fcg_score_panel(nuclei)
+  if ("marker_counts" %in% names(path)) {
+    marker_nuclei <- fmn_read(input, cells = nuclei$cell)
+    if ("S13A" %in% panels) {
       genes <- cohort_csv(candidates)
-      layers <- object[["RNA"]]
-      expression <- SeuratObject::LayerData(layers, layer = "data",
-        features = intersect(genes[["Gene name"]], rownames(layers)))
-      out$panels[["S18A"]] <- fcg_marker_panel(nuclei, genes, expression)
-      rm(layers, expression)
+      expression <- marker_nuclei$counts
+      expression@x <- log1p(expression@x / rep(marker_nuclei$umis, diff(expression@p)) * 1e4)
+      out$panels[["S13A"]] <- fcg_marker_panel(nuclei, genes, expression)
     }
-    if ("S19A" %in% panels) {
-      raw <- SeuratObject::LayerData(object[["RNA"]], layer = "counts")
-      rm(object)
-      invisible(gc())
+    if ("S14A" %in% panels) {
       message("Re-scoring FCG nuclei without the top marker from each pole.")
-      variants <- fcg_variant_counts(nuclei, markers, raw)
+      variants <- fcg_variant_counts(nuclei, markers, marker_nuclei)
       panel <- fcg_variants_panel(variants$per_mouse)
-      out$panels[["S19A"]] <- panel$panel
+      out$panels[["S14A"]] <- panel$panel
       out$tables[["TableS22_zonation_assignment_robustness_per_mouse"]] <- variants$per_mouse
       out$tables[["TableS22_zonation_assignment_robustness_summary"]] <- panel$summary
       out$tables[["TableS22_removed_markers"]] <- data.frame(zone = names(markers$top), gene = unname(markers$top))

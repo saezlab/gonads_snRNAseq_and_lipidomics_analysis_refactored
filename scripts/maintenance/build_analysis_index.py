@@ -7,12 +7,32 @@ from pathlib import Path
 import re
 from urllib.parse import quote
 
-from repository_paths import ROOT
+from repository_paths import ROOT, panel_formats
 
 
 SPEC = ROOT / "docs/manuscript_index.json"
 NAVIGATION = ROOT / "results/current_panels.md"
 CANON = "results/figure_panels"
+# Current renders of the panels that were assembled in Illustrator (moved here).
+SUPERSEDED = "_illustrator_superseded/"
+# Panels offered for a figure the manuscript does not yet carry; not canonical until taken up.
+CANDIDATES = "_candidates/"
+# Panels that left the main figures. They keep the label they had, as old_Fig2C in the file
+# old_Figure2C.pdf, and are indexed under orphaned_panels in the spec. To move one here: git mv its
+# files, move its entry there, drop its letter from "figures" and its rows from the manifest and the
+# main-figure layout, and add its row to the README of the folder.
+ORPHANED = "orphaned_panels/"
+# Lines, frames and headings between the linked panels, one artboard-sized page per main figure
+# (scripts/reports/figure_connectors.R). They are not panels, so they have their own ledger.
+CONNECTORS = "connector_manifest.csv"
+# Where each panel and connector page sits on the artboard of FCGL_Fig1.ai ... FCGL_Fig6.ai, measured
+# from those files and read by scripts/reports/assemble_main_figures.py. Layout,
+# not a panel, so it is not in the panel manifest.
+MAIN_LAYOUT = "main_figure_layout.csv"
+# The same for supplementary figures that are not packed into rows, read by assemble_supplementary_figures.py.
+SUPP_LAYOUT = "supp_figure_layout.csv"
+ARTBOARD = (612.0, 792.0)
+PAGE_HEIGHTS = {"6": 661.0}  # as in assemble_main_figures.py
 STATES = {
     "output": "Workflow output",
     "saved": "Saved result",
@@ -27,7 +47,13 @@ def anchor(reference):
 
 
 def label(reference):
+    if reference.startswith("old_Fig"):
+        return "Old Figure " + reference.removeprefix("old_Fig").replace("_", " ")
     if reference.startswith("Fig"):
+        # A continuation page is not a panel letter, and must not read as one in a reference list.
+        panel, _, suffix = reference.removeprefix("Fig").partition("_")
+        if suffix and suffix != "connectors":
+            return f"Figure {panel} (continued)"
         return "Figure " + reference.removeprefix("Fig")
     return "Table " + reference.removeprefix("Table")
 
@@ -36,12 +62,115 @@ def workflow_anchor(workflow):
     return f"workflow-{workflow.lower()}"
 
 
+def check_connector_pages(inventory):
+    """Return the recorded connector files after checking their names and checksums."""
+    ledger = f"{CANON}/{CONNECTORS}"
+    if ledger not in inventory:
+        return set()
+    recorded = {ledger}
+    with (ROOT / ledger).open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            path = f"{CANON}/{row['file']}"
+            assert re.fullmatch(r"Figure([1-6])/Figure\1_connectors[.]pdf", row["file"]), (
+                "Unexpected name of a connector page", row["file"]
+            )
+            assert path in inventory and path not in recorded and (ROOT / path).is_file(), (
+                "Missing or duplicate connector page", path
+            )
+            assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == row["sha256"], (
+                "Connector page checksum changed; rerun figure_connectors.R", path
+            )
+            recorded.add(path)
+    return recorded
+
+
+def check_panel_shelf(recorded):
+    """The shelf README lists the same panel files as the manifest.
+
+    scripts/reports/refresh_manuscript_catalog.py writes that README, and nothing here
+    re-renders it, so a panel dropped from the manifest could leave its row behind, as the row for
+    Figure 4H did when ce013250 removed the panel.
+    """
+    linked = set()
+    for line in (ROOT / f"{CANON}/README.md").read_text(encoding="utf-8").splitlines():
+        if line.startswith("| ["):
+            linked.update(f"{CANON}/{file}" for file in re.findall(r"\]\(([^)]+[.](?:pdf|svg))\)", line))
+    assert linked == recorded, (
+        "The panel shelf README disagrees with panel_manifest.csv; rerun refresh_manuscript_catalog.py",
+        sorted(linked ^ recorded))
+
+
+def continuation_panels(spec, panels):
+    """The second page of a panel that does not fit on one.
+
+    Declared in the index spec rather than inferred, so that a stray file cannot invent one. The
+    name is the panel's own reference and a suffix, which keeps the pair together wherever
+    references are sorted, and ties the page to a letter that must itself exist.
+    """
+    declared = set(spec.get("continuation_panels", []))
+    for reference in sorted(declared):
+        parent, _, suffix = reference.partition("_")
+        assert suffix and parent in panels, (
+            "A continuation page must be named after a panel that exists", reference)
+    return declared
+
+
+def check_main_figure_layout(spec, inventory):
+    """Check the measured main-figure layout: every panel once, on the artboard, at 100%."""
+    ledger = f"{CANON}/{MAIN_LAYOUT}"
+    if ledger not in inventory:
+        return
+    expected = {f"Fig{figure}{letter}" for figure, letters in spec["figures"].items()
+                if not figure.startswith("S") for letter in letters}
+    expected |= {f"Fig{figure}_connectors" for figure in "134"}
+    # A panel too tall for one page is laid out as two: the letter goes on the first, and the
+    # second is a continuation page, which carries no letter of its own and names no new panel.
+    expected |= continuation_panels(spec, expected)
+    seen = set()
+    with (ROOT / ledger).open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            reference, path = row["reference"], f"{CANON}/{row['file']}"
+            assert reference in expected and reference not in seen, (
+                "Unknown or repeated reference in the main-figure layout", reference)
+            assert path in inventory and (ROOT / path).is_file(), (
+                "The main-figure layout names a file that is not here", path)
+            assert float(row["scale"]) == 1, (
+                "Every main-figure panel goes in at 100%; artwork_scale "
+                "records what the .ai does", reference)
+            left, top = float(row["left_pt"]), float(row["top_pt"])
+            right, bottom = left + float(row["width_pt"]), top + float(row["height_pt"])
+            assert 0 <= left and 0 <= top and right <= ARTBOARD[0] + 0.02 and bottom <= PAGE_HEIGHTS.get(row["figure"], ARTBOARD[1]) + 0.02, (
+                "The main-figure layout puts something off the artboard", reference)
+            seen.add(reference)
+    assert seen == expected, ("The main-figure layout does not cover every panel",
+                              sorted(expected - seen), sorted(seen - expected))
+
+
+def check_orphaned_panels(spec, inventory):
+    """Every panel in the folder is indexed and listed in its README, and nothing else is there."""
+    folder = f"{CANON}/{ORPHANED}"
+    expected = {f"{ref.replace('old_Fig', 'old_Figure', 1)}.pdf"
+                for entry in spec.get("orphaned_panels", []) for ref in entry["refs"]}
+    held = {path.removeprefix(folder) for path in inventory if path.startswith(folder)} - {"README.md"}
+    # Connector pages have no index entry in the figures either.
+    assert {name for name in held if not name.endswith("_connectors.pdf")} == expected, (
+        "The index and the orphaned panels disagree", sorted(held ^ expected))
+    if held:
+        text = (ROOT / folder / "README.md").read_text(encoding="utf-8")
+        listed = set(re.findall(r"^\| \[[^]]+\]\(([^)]+[.]pdf)\)", text, flags=re.MULTILINE))
+        assert listed == held, ("The README of the orphaned panels disagrees with the folder", sorted(listed ^ held))
+
+
 def check_canonical_panels(spec, inventory):
     """Validate the published panel shelf using only its files and the index."""
     entries = {ref: entry for entry in spec["entries"] for ref in entry["refs"]}
     stems = {f"Fig{figure}{letter}": f"Figure{figure}/Figure{figure}{letter}"
              for figure, letters in spec["figures"].items() for letter in letters}
-    formats = {"pdf", "png", "svg"}
+    # A continuation page sits on the shelf beside the panel it continues, under the same name and
+    # the suffix that distinguishes it, so the two cannot be separated by a rename of either.
+    for reference in continuation_panels(spec, set(stems)):
+        parent, _, suffix = reference.partition("_")
+        stems[reference] = f"{stems[parent]}_{suffix}"
     ledger = f"{CANON}/panel_manifest.csv"
     recorded = set()
     panels = {}
@@ -51,7 +180,7 @@ def check_canonical_panels(spec, inventory):
             assert ref in stems and entries[ref].get("producer"), (
                 "Canonical panel requires an indexed workflow producer", ref
             )
-            assert fmt in formats and row["file"] == f"{stems[ref]}.{fmt}", (
+            assert fmt in panel_formats(ref) and row["file"].removeprefix(SUPERSEDED) == f"{stems[ref]}.{fmt}", (
                 "Canonical panel path or format disagrees with the manuscript label", row
             )
             path = f"{CANON}/{row['file']}"
@@ -66,11 +195,35 @@ def check_canonical_panels(spec, inventory):
             recorded.add(path)
             panels.setdefault(ref, set()).add(fmt)
     assert panels, "Canonical panel manifest is empty"
-    assert all(available == formats for available in panels.values()), "Canonical panels require PDF, PNG and SVG"
-    actual = {path for path in inventory if path.startswith(CANON + "/")}
-    extra = actual - recorded - {ledger, f"{CANON}/README.md"}
+    # The loop above only checks the rows the manifest still has. Without this, a panel whose PDF and
+    # manifest row are deleted together leaves the shelf silently: the check passed while
+    # canonical_result_panels fell below manuscript_panel_labels.
+    assert set(panels) == set(stems), (
+        "An indexed panel has no canonical panel file", sorted(set(stems) - set(panels)))
+    assert all(available == panel_formats(ref) for ref, available in panels.items()), (
+        "Canonical panels require a PDF, and an SVG for the panels in SVG_PANELS")
+    check_panel_shelf(recorded)
+    # Assembled supplementary proofs (scripts/reports/assemble_supplementary_figures.py) and assembled
+    # main figures (scripts/reports/assemble_main_figures.py) are not panels, and neither are candidates:
+    # panels offered for a figure the manuscript does not yet carry, which have no manuscript reference
+    # to be indexed against until one is taken up.
+    actual = {path for path in inventory if path.startswith(CANON + "/")
+              and not path.startswith(CANON + "/full_supp_figures/")
+              and not path.startswith(CANON + "/full_main_figures/")
+              and not path.startswith(CANON + "/" + CANDIDATES)
+              and not path.startswith(CANON + "/" + ORPHANED)}
+    extra = actual - recorded - check_connector_pages(inventory) - {ledger, f"{CANON}/README.md", f"{CANON}/{SUPERSEDED}README.md",
+                                 f"{CANON}/{CANDIDATES}README.md", f"{CANON}/{MAIN_LAYOUT}", f"{CANON}/{SUPP_LAYOUT}"}
     assert not extra, ("Canonical panel files missing from the manifest", sorted(extra))
+    check_main_figure_layout(spec, inventory)
+    check_orphaned_panels(spec, inventory)
     return {"canonical_result_panels": len(panels), "canonical_panel_files": len(recorded)}
+
+
+CODE_ASSET_SUFFIXES = {".r", ".py", ".sh", ".rmd", ".qmd", ".ipynb"}
+# Figure S4D reads data/RNA/fcg_pseudobulks.rds and data/RNA/gdx_pseudobulks.rds, which the RNA
+# transport policy in .gitignore keeps out of the published tree, and writes no table of its own.
+PANELS_WITHOUT_A_DATA_FILE = frozenset({"FigS4D"})
 
 
 def build_manuscript_index(workflows, current_root, inventory=None):
@@ -89,6 +242,7 @@ def build_manuscript_index(workflows, current_root, inventory=None):
     )
 
     expected = {f"Fig{num}{letter}" for num, letters in spec["figures"].items() for letter in letters}
+    expected |= continuation_panels(spec, expected)
     expected.update(f"TableS{num}" for num in range(1, spec["table_count"] + 1))
     components = set()
     for entry in spec["entries"]:
@@ -148,12 +302,32 @@ def build_manuscript_index(workflows, current_root, inventory=None):
             assert not path.is_absolute() and ".." not in path.parts and repository_asset(path), (
                 "Unavailable repository artifact", refs, asset
             )
+        # A figure panel whose only assets are scripts leaves results/current_panels.md with a
+        # row of code and no numbers behind it, and nothing would notice:
+        # nineteen panels were once in that state. A panel that genuinely has no repository data file
+        # is named here, with the reason in its own note.
+        if entry["state"] == "output" and any(ref.startswith("Fig") for ref in refs):
+            assert (any(Path(asset).suffix.lower() not in CODE_ASSET_SUFFIXES for asset in assets)
+                    or set(refs) <= PANELS_WITHOUT_A_DATA_FILE), (
+                "Figure panel names no data file", refs
+            )
         if producer:
             backlinks[producer].append(entry)
         for workflow in related:
             backlinks[workflow].append(entry)
     assert seen == expected, ("Missing manuscript references", sorted(expected - seen))
 
+    orphaned = set()
+    for entry in spec.get("orphaned_panels", []):
+        refs = entry["refs"]
+        assert refs and all(re.fullmatch(r"old_Fig[1-9][A-Z](_[a-z]+)?", ref) for ref in refs), (
+            "A panel that left the figures is named old_Fig and the label it had", refs)
+        assert not orphaned.intersection(refs), ("Repeated orphaned panel", refs)
+        orphaned.update(refs)
+        assert set(entry["sections"]) <= sections.keys() and entry["producer"] in workflows \
+            and set(entry["workflows"]) <= workflows.keys(), ("Unknown section or workflow", refs)
+        assert entry["assets"] and all(repository_asset(Path(asset)) for asset in entry["assets"]), (
+            "Unavailable repository artifact", refs)
     for item in spec["support"]:
         assert set(item["workflows"]) <= workflows.keys(), ("Unknown supporting workflow", item)
         assert set(item["sections"]) <= sections.keys(), ("Unknown supporting Results section", item)
@@ -231,6 +405,18 @@ def build_manuscript_index(workflows, current_root, inventory=None):
                 lines.append(f"| {', '.join(ref_links)} | {cell(entry['title'])} | {STATES[entry['state']]} | "
                              f"{', '.join(workflows_for_row) or '—'} | {'<br>'.join(details) or '—'} |")
             lines.append("")
+    if spec.get("orphaned_panels"):
+        lines.extend(["## Panels that left the main figures", "",
+                      "Kept in [orphaned_panels](figure_panels/orphaned_panels/README.md) under the labels they had.", "",
+                      "| Reference | Analysis | Workflow | Saved files |", "| --- | --- | --- | --- |"])
+        for entry in spec["orphaned_panels"]:
+            ref_links = ", ".join(f'<a name="{anchor(ref)}"></a>{label(ref)}' for ref in entry["refs"])
+            links = [f"**{workflow_links([entry['producer']])}**"]
+            if entry["workflows"]:
+                links.append(workflow_links(entry["workflows"]))
+            lines.append(f"| {ref_links} | {cell(entry['title'])} | {', '.join(links)} | "
+                         f"{'<br>'.join(artifact_link(asset) for asset in entry['assets'])} |")
+        lines.append("")
     lines.extend(["## Supporting workflows", "",
                   "| Workflow | Related Results section | Role |", "| --- | --- | --- |"])
     for item in spec["support"]:

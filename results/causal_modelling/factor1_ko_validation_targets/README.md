@@ -7,7 +7,7 @@ same lipid output; no current triplet has sufficient backup rationale.
 Six singles/four pairs use nine genes. Add Pld2, Plcb1 and Plcg1 singles for
 13 distinct target-containing conditions before controls and replication.
 
-**Current exports: `alternating_prioritization/`.** Ranked sets, prespecified
+**Current exports: `alternating_prioritization/`.** Ranked sets, stated
 lipid directions, exact paths, source-corrected hypothesis edges, exclusions,
 review snapshot, validation summary and source hashes are included.
 `expression_audit/` is reused: true counts from 43 FCG hepatocyte pseudobulks

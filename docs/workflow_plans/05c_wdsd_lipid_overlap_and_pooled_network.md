@@ -1,5 +1,8 @@
 # Workflow 05c - Lipid overlap audit and pooled Figure 3 conservation
 
+Archived on 31 December 2026. The [retirement archive](../../miscellaneous/older_code/retired_20261231/README.md) holds the entry
+scripts; the saved results stay in `miscellaneous/comparisons/wdsd_network_comparison/`.
+
 ## Current compatibility entry (18 November 2026)
 
 This thin wrapper calls only the pooled/annotation `wp2_pooled_run()` phase in
@@ -17,7 +20,7 @@ Validation performs observed-data/reference checks without resampling or writes.
 The historical scientific specification and execution results below remain
 conditional on the original compartment definition.
 
-**Entry point:** `scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R`.
+**Archived entry:** [05c_wdsd_lipid_overlap_and_pooled_network.R](../../miscellaneous/older_code/retired_20261231/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R).
 **Scope:** The 7 October 2026 user follow-up to WP2: explain the 752/1,254
 strict molecular overlap and compare the non-zonated, sex-pooled Figure 3
 gene-lipid network between the original FCG cohort and WDSD standard diet.
@@ -43,7 +46,7 @@ visual QA. Do not silently replace the prior WP2 report or its strict matches.
   recorded females and seven males. No zonation profiles enter the pooled coefficient calculation, but the shared
   intake still validates the historical CF453 zone transport.
 - Raw original annotation metadata in
-  `data/metabolomics/fcg/lipidomics_fcg.csv` (required by the current audit), for
+  `data/metabolomics/fcg_liver_csb126/lipidomics_fcg.csv` (required by the current audit), for
   annotation aliases, adduct/mass/retention and structural-identifier audits.
 
 Reconstruct and independently replay all original pooled correlations before

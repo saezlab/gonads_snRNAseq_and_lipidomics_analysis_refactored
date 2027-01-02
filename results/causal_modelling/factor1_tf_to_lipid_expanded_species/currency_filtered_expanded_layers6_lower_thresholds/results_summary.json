@@ -1,5 +1,5 @@
 {
-  "fit_reference": "/Users/dugourd/Library/CloudStorage/Dropbox/FCGL_FirstSubmission/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/causal_modelling/factor1_tf_to_lipid_expanded_species/currency_filtered_expanded_layers6",
+  "fit_reference": "results/causal_modelling/factor1_tf_to_lipid_expanded_species/currency_filtered_expanded_layers6",
   "no_rescoring": true,
   "source_fit_mode": "expanded",
   "layer_consistent_extraction": true,

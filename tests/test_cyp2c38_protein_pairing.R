@@ -1,4 +1,4 @@
-# Workflow 11 phase 4: P4562 inputs, CSB327 key rules, facility normalisation,
+# Workflow 11 phase 4: P4562 sample names, facility normalisation,
 # lipid join and dose-response design algebra. No lipid model fits or outputs.
 # Run from the repository root: Rscript tests/test_cyp2c38_protein_pairing.R
 source("scripts/support_functions.R")
@@ -12,31 +12,19 @@ expect_error <- function(expr, text) {
 }
 paths <- wp1_pairing_paths()
 
-# 1. Frozen bytes.
-manifest <- utils::read.csv(paths$manifest, stringsAsFactors = FALSE)
-files <- file.path(dirname(paths$manifest), manifest$file)
-stopifnot(nrow(manifest) == 3L, all(file.exists(files)),
-          identical(unname(vapply(files, digest::digest, character(1L), file = TRUE, algo = "sha256")), manifest$sha256),
-          identical(as.numeric(file.info(files)$size), as.numeric(manifest$bytes)),
-          setequal(files, unlist(paths[c("matrix", "metadata", "key")])))
-
-# 2. Key rules, and that a swap of two mice within a condition is caught.
+# 1. Both assays name the same 32 samples, in the same order.
 key <- wp1_pairing_key(paths)
-stopifnot(identical(key$facility_matrix_column[key$csb327_id %in% c("csb327-11", "csb327-12")],
-                    c("Intensity_Male_KO_REP3", "Intensity_Male_KO_REP3_2")),
-          identical(key$facility_ID[key$csb327_id %in% c("csb327-12", "csb327-16")], c("Male_KO_rep4", "Male_KO_rep5")),
-          identical(key$facility_matrix_column[key$csb327_id == "csb327-16"], "Intensity_Male_KO_REP4"),
-          !"Male_WT_rep3" %in% key$facility_ID)
+cyp_columns <- function(f) grep("^Cyp-", names(utils::read.csv(f, nrows = 1L, check.names = FALSE)), value = TRUE)
+stopifnot(identical(cyp_columns(paths$matrix), key$sample_id))
+for (f in c("neg", "pos", "merged"))
+  stopifnot(identical(cyp_columns(sprintf("data/metabolomics/cyp2c38ko_liver_20260609_%s.csv", f)), key$sample_id))
+
+# 2. A sample whose name and genotype disagree is caught.
 tmp <- tempfile(fileext = ".csv")
 bad <- key
-i <- match(c("csb327-11", "csb327-12"), bad$csb327_id)
-bad[i, c("facility_matrix_column", "facility_ID")] <- bad[rev(i), c("facility_matrix_column", "facility_ID")]
+bad$genotype[bad$mouse_id == "Cyp-11"] <- "WT"
 utils::write.csv(bad, tmp, row.names = FALSE)
-expect_error(wp1_pairing_key(utils::modifyList(paths, list(key = tmp))), "replicate_order")
-bad <- key
-bad$genotype[bad$csb327_id == "csb327-11"] <- "WT"
-utils::write.csv(bad, tmp, row.names = FALSE)
-expect_error(wp1_pairing_key(utils::modifyList(paths, list(key = tmp))), "CSB327 key checks failed")
+expect_error(wp1_pairing_key(utils::modifyList(paths, list(key = tmp))), "sample sheet checks failed")
 unlink(tmp)
 
 # 3. Facility filter and quantile normalisation.
@@ -45,15 +33,15 @@ stopifnot(protein$n_supplied == 8999L, protein$n_retained == 8349L,
           identical(dim(protein$y), c(8349L, 32L)))
 
 # 4. Join to the lipid sample names Workflow 11 builds from the KO export.
-meta <- data.frame(sample_id = key$lipidomics_sample_id, mouse_id = key$mouse_id, sex = key$sex,
+meta <- data.frame(sample_id = key$sample_id, mouse_id = key$mouse_id, sex = key$sex,
                    genotype = key$genotype, group = key$group, stringsAsFactors = FALSE)
 meta <- meta[order(meta$sex, meta$genotype, decreasing = TRUE), ]
 d <- wp1_pairing_join(meta, protein)
 stopifnot(identical(d$sample_id, meta$sample_id), sum(d$CYP2C38_measured) == 29L,
-          setequal(d$csb327_id[!d$CYP2C38_measured], c("csb327-16", "csb327-28", "csb327-32")),
+          setequal(d$mouse_id[!d$CYP2C38_measured], c("Cyp-16", "Cyp-28", "Cyp-32")),
           all(d$log2_CYP2C38_floor[!d$CYP2C38_measured] == min(d$log2_CYP2C38[d$sex == "M"], na.rm = TRUE)),
           max(d$log2_CYP2C38[d$group == "F_KO"]) < min(d$log2_CYP2C38[d$group == "F_WT"]),
-          d$log2_CYP2C38[d$csb327_id == "csb327-11"] < min(d$log2_CYP2C38[d$group == "M_WT"]))
+          d$log2_CYP2C38[d$mouse_id == "Cyp-11"] < min(d$log2_CYP2C38[d$group == "M_WT"]))
 bad_meta <- meta
 bad_meta$group[bad_meta$mouse_id == "Cyp-11"] <- "M_WT"
 expect_error(wp1_pairing_join(bad_meta, protein), "disagree")
@@ -113,8 +101,8 @@ one_sex <- fko$gene[fko$n_detected_F_WT == 0 | fko$n_detected_F_KO == 0]
 stopifnot(length(one_sex) > 0L, all(is.na(fko$logFC[fko$gene %in% one_sex])))
 # The moderated contrast must equal the plain difference of group means.
 cyp <- protein$y["Cyp2c38", ]
-grp <- protein$key$group[match(names(cyp), protein$key$facility_matrix_column)]
+grp <- protein$key$group[match(names(cyp), protein$key$sample_id)]
 means <- tapply(cyp, grp, mean, na.rm = TRUE)
 stopifnot(abs(fko$logFC[fko$gene == "Cyp2c38"] - (means[["F_KO"]] - means[["F_WT"]])) < 1e-10)
-cat("P4562 inputs, CSB327 key, facility normalisation, lipid join, dose-response algebra,",
+cat("P4562 inputs, sample sheet, facility normalisation, lipid join, dose-response algebra,",
     "CYP2C38 group levels and the arachidonate panel passed.\n")

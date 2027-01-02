@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "release_id": "expanded_markers_20261116",
-  "description": "Current manuscript zonation and standalone diet analysis; expanded-marker pseudobulks prepared by James on 2026-11-04, approved 2026-11-16.",
+  "description": "Current manuscript zonation and standalone diet analysis; expanded-marker pseudobulks prepared 2026-11-04, approved 2026-11-16.",
   "paths": {
     "current_root": "results/current",
     "current_input_root": "data/RNA/zonation/current",
@@ -22,7 +22,6 @@
     "historical_cf453_direct": "miscellaneous/older_results/cf453_diet_impact_figure6",
     "historical_cf453_rewiring": "miscellaneous/older_results/cf453_diet_rewiring_figure6",
     "historical_wf12": "miscellaneous/comparisons/wdsd_network_comparison",
-    "historical_wf13": "miscellaneous/comparisons/wd_crosscohort_robustness",
     "engine_fcg05": "scripts/core/engines/05_zonation_analysis_legacy.R",
     "engine_validation07": "scripts/core/engines/07_validation_experiments_legacy.R",
     "pseudobulk_csv_root": "data/RNA/pseudobulk_csv",
@@ -31,8 +30,6 @@
     "current_wdsd_zonation_transport": "data/RNA/pseudobulk_csv/current_wdsd_zonation/manifest.json",
     "wdsd_hepatocytes_transport": "data/RNA/pseudobulk_csv/wdsd_hepatocytes/manifest.json",
     "historical_wdsd_zonation_transport": "data/RNA/pseudobulk_csv/historical_wdsd_zonation/manifest.json",
-    "wd_cell_types_transport": "data/RNA/pseudobulk_csv/wd_cell_types/manifest.json",
-    "wd_zonation_transport": "data/RNA/pseudobulk_csv/wd_zonation/manifest.json",
     "legacy_results_root": "results/legacy",
     "archived_zonation_bundle": "results/legacy/pre_reorganization_baseline/zonation_marker_update_20261116"
   },
@@ -58,10 +55,6 @@
       "to": "miscellaneous/comparisons/wdsd_network_comparison"
     },
     {
-      "from": "results/wd_crosscohort_robustness",
-      "to": "miscellaneous/comparisons/wd_crosscohort_robustness"
-    },
-    {
       "from": "data/RNA/fcg_zonation_pseudobulks.rds",
       "to": "miscellaneous/older_inputs/two_marker_zonation/RNA/fcg_zonation_pseudobulks.rds"
     },
@@ -80,6 +73,10 @@
     {
       "from": "data/RNA/meta_data_df_zonation.csv",
       "to": "miscellaneous/older_inputs/two_marker_zonation/RNA/meta_data_df_zonation.csv"
+    },
+    {
+      "from": "data/metabolomics/cf453_liver_diet_20260617/cf453_liver_diet_20260617_lipids.csv",
+      "to": "data/metabolomics/cf453_liver_diet_20260617_merged.csv"
     },
     {
       "from": "data/RNA/legacy",
@@ -387,6 +384,26 @@
     {
       "from": "scripts/workflows/09_human_analysis.py",
       "to": "miscellaneous/older_code/retired_20261203/workflows/09_human_analysis.py"
+    },
+    {
+      "from": "scripts/workflows/12_wdsd_network_comparison.R",
+      "to": "miscellaneous/older_code/retired_20261231/workflows/12_wdsd_network_comparison.R"
+    },
+    {
+      "from": "scripts/workflows/05b_wdsd_network_comparison.R",
+      "to": "miscellaneous/older_code/retired_20261231/workflows/05b_wdsd_network_comparison.R"
+    },
+    {
+      "from": "scripts/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R",
+      "to": "miscellaneous/older_code/retired_20261231/workflows/05c_wdsd_lipid_overlap_and_pooled_network.R"
+    },
+    {
+      "from": "tests/test_wdsd_comparison_setup.R",
+      "to": "miscellaneous/older_code/retired_20261231/tests/test_wdsd_comparison_setup.R"
+    },
+    {
+      "from": "tests/test_wdsd_reference.R",
+      "to": "miscellaneous/older_code/retired_20261231/tests/test_wdsd_reference.R"
     },
     {
       "from": "scripts/quick_lookup.R",

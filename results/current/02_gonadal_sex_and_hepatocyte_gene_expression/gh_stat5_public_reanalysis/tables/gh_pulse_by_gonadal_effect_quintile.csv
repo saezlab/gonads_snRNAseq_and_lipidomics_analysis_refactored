@@ -1,4 +1,4 @@
-"gonadal_effect_quintile","n","abs_log2fc_range","pct_gh_responsive","pct_expected_expression_matched"
+"gonadal_effect_quintile","n","abs_fcg_effect_sd_range","pct_gh_responsive","pct_expected_expression_matched"
 1,749,"0.011-0.223",6.27503337783712,7.24442542697038
 2,748,"0.223-0.364",8.68983957219251,10.1787260966458
 3,749,"0.364-0.519",11.8825100133511,11.1149848465612

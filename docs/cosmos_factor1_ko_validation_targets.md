@@ -1,5 +1,17 @@
 # Ranked knockout and knockdown targets for TF to lipid validation
 
+> **Superseded fit, 22 December 2026.** Every edge, node and TF count on this page
+> describes Aurelien's frozen expanded fit on the 1,254-lipid MOFA model
+> (`results/causal_modelling/factor1_tf_to_lipid_expanded_species/`): 138 edges and
+> 94 nodes at four layers, 177 and 117 at six, with a signed route to all three PA
+> species. The manuscript no longer shows that fit. Since the Workflow 49
+> deduplication, Figure S12A, Figure S12C and Table S17 show the refit on the
+> 1,069-lipid panel, `results/causal_modelling/factor1_current/`: **16 edges and 16
+> nodes at both depths, and two PA species, PA(16:1_18:2) and PA(18:1_18:2)**.
+> PA(16:0_18:2) scores 0.491 against the 0.75 primary cutoff and returns at
+> primary 0.50. See that folder's README and
+> [moon_factor1_manuscript_panels.md](workflow_plans/moon_factor1_manuscript_panels.md).
+
 The revised panel **alternates five enzyme-only sets with five TF-containing
 sets**. Every pair tests a plausible alternative route that could preserve
 the same lipid output after a single perturbation. It contains six singles and
@@ -56,7 +68,7 @@ layer**; no Cebpa/Ppara score is transferred to a corrected paralog. This
 revision neither refits the PKN nor establishes that these extended paths
 explain the observed Factor 1 pattern.
 
-## Prespecified lipid readouts
+## Stated lipid readouts
 
 | Panel | Exact measured features | Interpretation |
 |---|---|---|
@@ -295,7 +307,7 @@ Current exports are in
 `results/causal_modelling/factor1_ko_validation_targets/alternating_prioritization/`:
 
 - `ranked_target_sets.csv`: ranks, categories, compensation rationales and gates.
-- `expected_lipid_directions.csv`: prespecified set/readout expectations.
+- `expected_lipid_directions.csv`: stated set/readout expectations.
 - `audited_paths.csv` and `path_audit.json`: signed paths, separating frozen
   support from source-corrected unscored prefixes.
 - `source_corrected_hypothesis_edges.csv`: literature-derived candidate edges.

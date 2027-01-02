@@ -1,0 +1,23 @@
+{
+  "format": "cell_type_counts_csv",
+  "format_version": 1,
+  "layer": "counts",
+  "recorded_source": "$FCGL_ROOT/ploidy_sci/ploidy_zonation_pseudobulks_score.rds",
+  "source_sha256": "831d2126ba960602cd3c72923c8555aa6148066dbb913142b74308895af42653",
+  "n_genes": 20123,
+  "n_profiles": 32,
+  "counts_digest": "a213be5a6a6a8f54d726d2bd479dd5a3ffa9bbd9aa4401adda85d063d93ee3e7",
+  "profile_columns": ["profile_id", "orig.ident", "sample_name", "zonation_type", "sex"],
+  "files": [
+    {
+      "file": "counts.csv",
+      "bytes": 2149941,
+      "sha256": "0d593497306c5ae809c8cfac6da0ccb4a6d456d5916609dad4d13d33c5e32758"
+    },
+    {
+      "file": "profiles.csv",
+      "bytes": 3070,
+      "sha256": "4e61da36047ab1d7730929b2bd87949ff2be9a7d422b7727c26667cbcada4894"
+    }
+  ]
+}

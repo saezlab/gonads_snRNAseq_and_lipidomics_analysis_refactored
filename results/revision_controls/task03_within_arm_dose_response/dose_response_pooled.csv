@@ -1,0 +1,5 @@
+"method","scope","n_arms","n_wells","slope","se","ci_low","ci_high","p_value","p_source"
+"lme4 random intercept per arm, ALL wells (pooled primary, not within-arm)","knockdown and Neg2 wells",4,32,0.389962544277276,0.0635332670316852,0.265437340895173,0.514487747659379,6.04140951012243e-07,"likelihood-ratio test vs intercept-only; SINGULAR random-effect fit"
+"lm, arm as fixed effect, ALL wells (pooled primary, not within-arm)","knockdown and Neg2 wells",4,32,0.389962544277276,0.0680047131355458,0.250428398601275,0.529496689953276,4.27235769481489e-06,"t test, 27 residual df"
+"lm, arm as fixed effect, TREATED wells only (pooled strictly within-arm)","knockdown wells only",4,16,-0.0785881123354225,0.172017190173367,-0.457195395187665,0.30001917051682,0.656660093180365,"t test, 11 residual df"
+"random-effects meta-analysis of the four within-arm slopes (DerSimonian-Laird)","knockdown wells only",4,16,-0.085579102428238,0.0731752785853797,-0.229002648455582,0.0578444435991062,0.242198861919069,"Wald; Q = 0.48, tau^2 = 0.0000; each arm has only 2 residual df"

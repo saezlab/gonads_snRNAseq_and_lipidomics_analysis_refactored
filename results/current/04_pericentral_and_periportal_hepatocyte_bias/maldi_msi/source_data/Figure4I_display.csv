@@ -1,0 +1,7 @@
+panel,core,sex,row,display_low,display_high,display_gamma,channel_brightness,mz,square_origin_row,square_origin_column,square_maldi_pixels,crop_origin_row,crop_origin_column,crop_maldi_rows,crop_maldi_columns,image_rows,image_columns,um_per_image_pixel,tile_width_pt,tile_height_pt,um_per_pt
+Figure4I,05,Female,FISH,Cyp2e1 1861.45; Cyp2f2 120.992,Cyp2e1 14878.3; Cyp2f2 330.261,0.45,Cyp2e1 0.65; Cyp2f2 1,,-29,426,400,106,111,193,181,772,724,3.75,70.224,74.88,38.66185897435898
+Figure4I,02,Male,FISH,Cyp2e1 1861.45; Cyp2f2 120.992,Cyp2e1 14878.3; Cyp2f2 330.261,0.45,Cyp2e1 0.65; Cyp2f2 1,,377,374,400,106,110,193,181,772,724,3.75,70.224,74.88,38.66185897435898
+Figure4I,05,Female,SM 40:1;O2,0,890.696,1,1,771.64,-29,426,400,106,111,193,181,193,181,15.0,70.224,74.88,38.66185897435898
+Figure4I,02,Male,SM 40:1;O2,0,890.696,1,1,771.64,377,374,400,106,110,193,181,193,181,15.0,70.224,74.88,38.66185897435898
+Figure4I,05,Female,PI 36:2,0,1429.28,1,1,861.55,-29,426,400,106,111,193,181,193,181,15.0,70.224,74.88,38.66185897435898
+Figure4I,02,Male,PI 36:2,0,1429.28,1,1,861.55,377,374,400,106,110,193,181,193,181,15.0,70.224,74.88,38.66185897435898

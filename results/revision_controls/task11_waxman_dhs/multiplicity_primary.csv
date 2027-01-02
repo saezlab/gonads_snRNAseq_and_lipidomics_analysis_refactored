@@ -1,0 +1,8 @@
+"test_id","part","quantity","estimate","ci_low","ci_high","p","bh"
+"P1","P1 sex-bias alignment","male-biased genes carry a male-biased DHS | odds ratio",2.6832162181788,2.34530322937031,3.06511149746378,3.76353017824732e-43,1.31723556238656e-42
+"P2","P2 sex-bias alignment","female-biased genes carry a female-biased DHS | odds ratio",5.97161452748471,5.04323685955254,7.05456807617492,3.93453081866015e-79,2.7541715730621e-78
+"P3a","P3 GH-responsiveness","male-biased DHS: GH-pulse DYNAMIC vs static, landing at a male-biased gene | odds ratio",0.621521426033943,0.504849575602246,0.76250213509909,2.23146565853233e-06,3.12405192194526e-06
+"P3b","P3 GH-responsiveness","male-biased DHS: STAT5-BOUND vs not, landing at a male-biased gene | odds ratio",0.574727673560131,0.478529089350892,0.689345531370511,1.00273050301032e-09,1.75477838026806e-09
+"P3c","P3 GH-responsiveness","male-biased DHS: HYPOPHYSECTOMY-responsive vs not, landing at a male-biased gene | odds ratio",0.686371127756696,0.568794524967299,0.826809861294911,5.31977194729556e-05,5.31977194729556e-05
+"Z1","Z1 zonation","the 173 sex-polarised zonation genes carry a sex-biased DHS | odds ratio",4.55606239628534,3.24195248464743,6.34191376256489,9.4988259134887e-17,2.21639271314736e-16
+"Z2","Z2 zonation, adjusted","sex-polarised zonation gene -> sex-biased DHS, adjusted for |gonadal-sex t| and log10 locus width | odds ratio",2.39980991224396,1.65440516688442,3.48106239643212,3.97228067761565e-06,4.63432745721825e-06

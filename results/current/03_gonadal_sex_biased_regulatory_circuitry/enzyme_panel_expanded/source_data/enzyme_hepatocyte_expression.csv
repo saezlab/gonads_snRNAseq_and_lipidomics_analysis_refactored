@@ -1,0 +1,1621 @@
+"gene","group","cell_type","value"
+"Abhd1","De novo synthesis","Hepatocytes",2.4653331690593
+"Abhd1","De novo synthesis","Endothelial cells",1.56990532021996
+"Abhd1","De novo synthesis","Stellate cells",1.50368274343918
+"Abhd1","De novo synthesis","Immune cells",1.8634878265615
+"Abhd1","De novo synthesis","Cholangiocytes",0.904182116701913
+"Abhd3","De novo synthesis","Hepatocytes",5.76539326350304
+"Abhd3","De novo synthesis","Endothelial cells",3.37021241798773
+"Abhd3","De novo synthesis","Stellate cells",3.25543568129717
+"Abhd3","De novo synthesis","Immune cells",3.72139605131401
+"Abhd3","De novo synthesis","Cholangiocytes",3.73033952207
+"Acaca","De novo synthesis","Hepatocytes",10.0714884531966
+"Acaca","De novo synthesis","Endothelial cells",7.61174743872016
+"Acaca","De novo synthesis","Stellate cells",8.2731573930294
+"Acaca","De novo synthesis","Immune cells",8.24127729294494
+"Acaca","De novo synthesis","Cholangiocytes",8.54921599721317
+"Acacb","De novo synthesis","Hepatocytes",7.47562191923181
+"Acacb","De novo synthesis","Endothelial cells",5.64599200838987
+"Acacb","De novo synthesis","Stellate cells",5.48877423048805
+"Acacb","De novo synthesis","Immune cells",5.27099675822439
+"Acacb","De novo synthesis","Cholangiocytes",5.72611379924798
+"Cbr4","De novo synthesis","Hepatocytes",3.75656038284177
+"Cbr4","De novo synthesis","Endothelial cells",3.30248585209784
+"Cbr4","De novo synthesis","Stellate cells",3.25206419766668
+"Cbr4","De novo synthesis","Immune cells",3.38577922474004
+"Cbr4","De novo synthesis","Cholangiocytes",3.48110339107892
+"Fads6","De novo synthesis","Hepatocytes",6.79251290951769
+"Fads6","De novo synthesis","Endothelial cells",4.32914624933152
+"Fads6","De novo synthesis","Stellate cells",4.28872485688287
+"Fads6","De novo synthesis","Immune cells",4.71892176468208
+"Fads6","De novo synthesis","Cholangiocytes",5.92371374942381
+"Fasn","De novo synthesis","Hepatocytes",7.50857895693785
+"Fasn","De novo synthesis","Endothelial cells",5.95093736352222
+"Fasn","De novo synthesis","Stellate cells",6.00642560480578
+"Fasn","De novo synthesis","Immune cells",6.02950118724252
+"Fasn","De novo synthesis","Cholangiocytes",6.54636502071795
+"Mcat","De novo synthesis","Hepatocytes",2.47616521671488
+"Mcat","De novo synthesis","Endothelial cells",2.24593201426863
+"Mcat","De novo synthesis","Stellate cells",2.42974805436087
+"Mcat","De novo synthesis","Immune cells",2.22231883926639
+"Mcat","De novo synthesis","Cholangiocytes",2.24594948401465
+"Olah","De novo synthesis","Hepatocytes",0.65009907226635
+"Olah","De novo synthesis","Endothelial cells",0.634897241204944
+"Olah","De novo synthesis","Stellate cells",0.408331945973586
+"Olah","De novo synthesis","Immune cells",0.577179333850957
+"Olah","De novo synthesis","Cholangiocytes",0.323716887806634
+"Oxsm","De novo synthesis","Hepatocytes",3.34891736258265
+"Oxsm","De novo synthesis","Endothelial cells",2.35409124899268
+"Oxsm","De novo synthesis","Stellate cells",2.33559027113491
+"Oxsm","De novo synthesis","Immune cells",2.72046503971074
+"Oxsm","De novo synthesis","Cholangiocytes",1.85550918172412
+"Abcd1","Elongation cycle","Hepatocytes",4.01931744590138
+"Abcd1","Elongation cycle","Endothelial cells",4.10347139231114
+"Abcd1","Elongation cycle","Stellate cells",4.32742285147365
+"Abcd1","Elongation cycle","Immune cells",5.7408200058398
+"Abcd1","Elongation cycle","Cholangiocytes",3.30190691394406
+"Abcd2","Elongation cycle","Hepatocytes",5.70880556877638
+"Abcd2","Elongation cycle","Endothelial cells",3.51939675606797
+"Abcd2","Elongation cycle","Stellate cells",4.17559636129037
+"Abcd2","Elongation cycle","Immune cells",5.93026093979642
+"Abcd2","Elongation cycle","Cholangiocytes",3.39640971016524
+"Abcd4","Elongation cycle","Hepatocytes",4.6009074820154
+"Abcd4","Elongation cycle","Endothelial cells",4.7366675934934
+"Abcd4","Elongation cycle","Stellate cells",4.47020791138462
+"Abcd4","Elongation cycle","Immune cells",5.19575700595577
+"Abcd4","Elongation cycle","Cholangiocytes",3.86837800501636
+"Acaa1a","Elongation cycle","Hepatocytes",5.65456058256831
+"Acaa1a","Elongation cycle","Endothelial cells",4.60007004862879
+"Acaa1a","Elongation cycle","Stellate cells",4.57791700128451
+"Acaa1a","Elongation cycle","Immune cells",4.86338201344433
+"Acaa1a","Elongation cycle","Cholangiocytes",4.6344782932096
+"Acaa1b","Elongation cycle","Hepatocytes",9.25302104779185
+"Acaa1b","Elongation cycle","Endothelial cells",7.15587053580737
+"Acaa1b","Elongation cycle","Stellate cells",7.01841550556365
+"Acaa1b","Elongation cycle","Immune cells",7.28811496167244
+"Acaa1b","Elongation cycle","Cholangiocytes",7.24436374717848
+"Acox1","Elongation cycle","Hepatocytes",10.2065840143779
+"Acox1","Elongation cycle","Endothelial cells",8.2140859770608
+"Acox1","Elongation cycle","Stellate cells",8.04101693287721
+"Acox1","Elongation cycle","Immune cells",8.27809202158813
+"Acox1","Elongation cycle","Cholangiocytes",8.54632030547321
+"Acox2","Elongation cycle","Hepatocytes",7.90165837785177
+"Acox2","Elongation cycle","Endothelial cells",4.98849276689457
+"Acox2","Elongation cycle","Stellate cells",4.87576033854782
+"Acox2","Elongation cycle","Immune cells",5.56124221600722
+"Acox2","Elongation cycle","Cholangiocytes",5.92602102037642
+"Elovl1","Elongation cycle","Hepatocytes",3.41333866171107
+"Elovl1","Elongation cycle","Endothelial cells",3.41425242144292
+"Elovl1","Elongation cycle","Stellate cells",3.17629227691104
+"Elovl1","Elongation cycle","Immune cells",4.35570634237629
+"Elovl1","Elongation cycle","Cholangiocytes",2.70320327519934
+"Elovl2","Elongation cycle","Hepatocytes",8.59496713803847
+"Elovl2","Elongation cycle","Endothelial cells",6.08345657670123
+"Elovl2","Elongation cycle","Stellate cells",5.95290873966459
+"Elovl2","Elongation cycle","Immune cells",6.37051195292311
+"Elovl2","Elongation cycle","Cholangiocytes",6.7434090453345
+"Elovl3","Elongation cycle","Hepatocytes",3.84419103745981
+"Elovl3","Elongation cycle","Endothelial cells",2.89194071418413
+"Elovl3","Elongation cycle","Stellate cells",2.65054987791688
+"Elovl3","Elongation cycle","Immune cells",2.67204770062751
+"Elovl3","Elongation cycle","Cholangiocytes",2.17066340292769
+"Elovl4","Elongation cycle","Hepatocytes",0.989758345833564
+"Elovl4","Elongation cycle","Endothelial cells",1.08732230944188
+"Elovl4","Elongation cycle","Stellate cells",1.18135005999883
+"Elovl4","Elongation cycle","Immune cells",0.930712183932243
+"Elovl4","Elongation cycle","Cholangiocytes",0.284017411402647
+"Elovl5","Elongation cycle","Hepatocytes",8.8967854515019
+"Elovl5","Elongation cycle","Endothelial cells",7.13492369501847
+"Elovl5","Elongation cycle","Stellate cells",6.60667380542138
+"Elovl5","Elongation cycle","Immune cells",7.36251666507753
+"Elovl5","Elongation cycle","Cholangiocytes",7.11519194561357
+"Elovl6","Elongation cycle","Hepatocytes",9.03017330393961
+"Elovl6","Elongation cycle","Endothelial cells",6.56666484346816
+"Elovl6","Elongation cycle","Stellate cells",6.4415646429242
+"Elovl6","Elongation cycle","Immune cells",7.00490679333196
+"Elovl6","Elongation cycle","Cholangiocytes",8.16995462839042
+"Elovl7","Elongation cycle","Hepatocytes",1.52210925590452
+"Elovl7","Elongation cycle","Endothelial cells",2.15156549236452
+"Elovl7","Elongation cycle","Stellate cells",1.68360757081444
+"Elovl7","Elongation cycle","Immune cells",2.05185404271474
+"Elovl7","Elongation cycle","Cholangiocytes",7.09327360555373
+"Hacd1","Elongation cycle","Hepatocytes",4.02844595638283
+"Hacd1","Elongation cycle","Endothelial cells",4.02370073527025
+"Hacd1","Elongation cycle","Stellate cells",4.19129951656423
+"Hacd1","Elongation cycle","Immune cells",2.84200726553019
+"Hacd1","Elongation cycle","Cholangiocytes",4.80839023083411
+"Hacd2","Elongation cycle","Hepatocytes",8.32165169792025
+"Hacd2","Elongation cycle","Endothelial cells",5.98558086319025
+"Hacd2","Elongation cycle","Stellate cells",5.73566270167846
+"Hacd2","Elongation cycle","Immune cells",6.69820216561632
+"Hacd2","Elongation cycle","Cholangiocytes",6.68603871786206
+"Hacd3","Elongation cycle","Hepatocytes",7.71484668321955
+"Hacd3","Elongation cycle","Endothelial cells",6.18016847246709
+"Hacd3","Elongation cycle","Stellate cells",5.93946657434768
+"Hacd3","Elongation cycle","Immune cells",6.20855226948993
+"Hacd3","Elongation cycle","Cholangiocytes",6.7857607364217
+"Hacd4","Elongation cycle","Hepatocytes",0.536874045135606
+"Hacd4","Elongation cycle","Endothelial cells",3.05194514874492
+"Hacd4","Elongation cycle","Stellate cells",3.20546849105276
+"Hacd4","Elongation cycle","Immune cells",6.18720522080234
+"Hacd4","Elongation cycle","Cholangiocytes",3.0775618426197
+"Hsd17b12","Elongation cycle","Hepatocytes",7.8641987409859
+"Hsd17b12","Elongation cycle","Endothelial cells",6.50640978248138
+"Hsd17b12","Elongation cycle","Stellate cells",6.126633063284
+"Hsd17b12","Elongation cycle","Immune cells",7.04845520092135
+"Hsd17b12","Elongation cycle","Cholangiocytes",6.70475568315428
+"Hsd17b4","Elongation cycle","Hepatocytes",8.13067574715789
+"Hsd17b4","Elongation cycle","Endothelial cells",6.24306713636222
+"Hsd17b4","Elongation cycle","Stellate cells",6.15082307614357
+"Hsd17b4","Elongation cycle","Immune cells",7.29349384187899
+"Hsd17b4","Elongation cycle","Cholangiocytes",6.62189526419789
+"Pecr","Elongation cycle","Hepatocytes",7.17574537543004
+"Pecr","Elongation cycle","Endothelial cells",4.62067443147671
+"Pecr","Elongation cycle","Stellate cells",4.85006719822743
+"Pecr","Elongation cycle","Immune cells",5.12608362972721
+"Pecr","Elongation cycle","Cholangiocytes",5.36345830284014
+"Tecr","Elongation cycle","Hepatocytes",6.13442165495397
+"Tecr","Elongation cycle","Endothelial cells",5.19839038924838
+"Tecr","Elongation cycle","Stellate cells",5.24447389201293
+"Tecr","Elongation cycle","Immune cells",5.58857972401223
+"Tecr","Elongation cycle","Cholangiocytes",6.53693582740056
+"Tecrl","Elongation cycle","Hepatocytes",1.62338669264086
+"Tecrl","Elongation cycle","Endothelial cells",1.65822621200719
+"Tecrl","Elongation cycle","Stellate cells",1.4462841433087
+"Tecrl","Elongation cycle","Immune cells",1.47939770941041
+"Tecrl","Elongation cycle","Cholangiocytes",0.666419325253363
+"Cyb5a","Desaturation","Hepatocytes",8.58246151895352
+"Cyb5a","Desaturation","Endothelial cells",7.42081699961924
+"Cyb5a","Desaturation","Stellate cells",6.601891805885
+"Cyb5a","Desaturation","Immune cells",6.85850004229209
+"Cyb5a","Desaturation","Cholangiocytes",7.0033874990938
+"Decr2","Desaturation","Hepatocytes",6.33520067784386
+"Decr2","Desaturation","Endothelial cells",4.76427267922885
+"Decr2","Desaturation","Stellate cells",5.22753463784254
+"Decr2","Desaturation","Immune cells",4.7808020555465
+"Decr2","Desaturation","Cholangiocytes",4.94633538467603
+"Degs1","Desaturation","Hepatocytes",4.0461430496966
+"Degs1","Desaturation","Endothelial cells",6.14968587978242
+"Degs1","Desaturation","Stellate cells",4.06087628882425
+"Degs1","Desaturation","Immune cells",4.14083324596161
+"Degs1","Desaturation","Cholangiocytes",4.19483059725117
+"Fads1","Desaturation","Hepatocytes",6.27605333747403
+"Fads1","Desaturation","Endothelial cells",5.23234125075521
+"Fads1","Desaturation","Stellate cells",5.16552217090865
+"Fads1","Desaturation","Immune cells",5.0815968880804
+"Fads1","Desaturation","Cholangiocytes",5.68137373671907
+"Fads2","Desaturation","Hepatocytes",8.7484054017269
+"Fads2","Desaturation","Endothelial cells",6.44719328915708
+"Fads2","Desaturation","Stellate cells",6.94560326675993
+"Fads2","Desaturation","Immune cells",6.5687592086049
+"Fads2","Desaturation","Cholangiocytes",7.94212640861859
+"Fads3","Desaturation","Hepatocytes",2.21235432665424
+"Fads3","Desaturation","Endothelial cells",3.92348882469701
+"Fads3","Desaturation","Stellate cells",4.74897601828579
+"Fads3","Desaturation","Immune cells",3.74917897496431
+"Fads3","Desaturation","Cholangiocytes",5.40613512274536
+"Peds1","Desaturation","Hepatocytes",2.42139570659579
+"Peds1","Desaturation","Endothelial cells",3.05233495933941
+"Peds1","Desaturation","Stellate cells",3.10679497340149
+"Peds1","Desaturation","Immune cells",3.79002540343777
+"Peds1","Desaturation","Cholangiocytes",1.37409678257751
+"Ptges2","Desaturation","Hepatocytes",2.26322676354052
+"Ptges2","Desaturation","Endothelial cells",1.67309800226527
+"Ptges2","Desaturation","Stellate cells",1.78171072615123
+"Ptges2","Desaturation","Immune cells",2.00475288870163
+"Ptges2","Desaturation","Cholangiocytes",1.44535617500607
+"Scd1","Desaturation","Hepatocytes",8.29867540345286
+"Scd1","Desaturation","Endothelial cells",8.4096454359519
+"Scd1","Desaturation","Stellate cells",8.4245570520874
+"Scd1","Desaturation","Immune cells",8.05236727034573
+"Scd1","Desaturation","Cholangiocytes",8.35490963934342
+"Scd2","Desaturation","Hepatocytes",0.489650592270947
+"Scd2","Desaturation","Endothelial cells",2.49561591539585
+"Scd2","Desaturation","Stellate cells",3.951102881546
+"Scd2","Desaturation","Immune cells",3.66800912249052
+"Scd2","Desaturation","Cholangiocytes",5.61513339010494
+"Scd3","Desaturation","Hepatocytes",1.19777114596792
+"Scd3","Desaturation","Endothelial cells",1.0806453091357
+"Scd3","Desaturation","Stellate cells",1.10900738390175
+"Scd3","Desaturation","Immune cells",1.18111750373538
+"Scd3","Desaturation","Cholangiocytes",0.781289791489862
+"Tbxas1","Desaturation","Hepatocytes",3.08276597706758
+"Tbxas1","Desaturation","Endothelial cells",5.58841673669905
+"Tbxas1","Desaturation","Stellate cells",4.44702103253473
+"Tbxas1","Desaturation","Immune cells",8.86227096200646
+"Tbxas1","Desaturation","Cholangiocytes",6.68195561787865
+"A3galt2","Sphingoid base and N-acyl length","Hepatocytes",0.571806937447895
+"A3galt2","Sphingoid base and N-acyl length","Endothelial cells",1.9824521865854
+"A3galt2","Sphingoid base and N-acyl length","Stellate cells",1.71508911838031
+"A3galt2","Sphingoid base and N-acyl length","Immune cells",1.83557678580141
+"A3galt2","Sphingoid base and N-acyl length","Cholangiocytes",0.407499977424042
+"A4galt","Sphingoid base and N-acyl length","Hepatocytes",0.619209621059714
+"A4galt","Sphingoid base and N-acyl length","Endothelial cells",3.23542205139079
+"A4galt","Sphingoid base and N-acyl length","Stellate cells",5.32941013512507
+"A4galt","Sphingoid base and N-acyl length","Immune cells",1.1411017764005
+"A4galt","Sphingoid base and N-acyl length","Cholangiocytes",1.25185742675071
+"Abca2","Sphingoid base and N-acyl length","Hepatocytes",3.99705133505084
+"Abca2","Sphingoid base and N-acyl length","Endothelial cells",2.53266181423306
+"Abca2","Sphingoid base and N-acyl length","Stellate cells",2.88075478703927
+"Abca2","Sphingoid base and N-acyl length","Immune cells",4.07106021311969
+"Abca2","Sphingoid base and N-acyl length","Cholangiocytes",3.81473981898172
+"Acer1","Sphingoid base and N-acyl length","Hepatocytes",4.29978176149598
+"Acer1","Sphingoid base and N-acyl length","Endothelial cells",4.17308568301283
+"Acer1","Sphingoid base and N-acyl length","Stellate cells",4.05839734089061
+"Acer1","Sphingoid base and N-acyl length","Immune cells",4.16779699585717
+"Acer1","Sphingoid base and N-acyl length","Cholangiocytes",3.58755630877991
+"Acer2","Sphingoid base and N-acyl length","Hepatocytes",2.37196985515727
+"Acer2","Sphingoid base and N-acyl length","Endothelial cells",7.97024132794252
+"Acer2","Sphingoid base and N-acyl length","Stellate cells",6.15665250372308
+"Acer2","Sphingoid base and N-acyl length","Immune cells",4.14149895981429
+"Acer2","Sphingoid base and N-acyl length","Cholangiocytes",3.3352615032377
+"Acer3","Sphingoid base and N-acyl length","Hepatocytes",7.08706200489754
+"Acer3","Sphingoid base and N-acyl length","Endothelial cells",9.19086984862606
+"Acer3","Sphingoid base and N-acyl length","Stellate cells",7.36390140503617
+"Acer3","Sphingoid base and N-acyl length","Immune cells",9.24594226354335
+"Acer3","Sphingoid base and N-acyl length","Cholangiocytes",8.34003649861878
+"Agk","Sphingoid base and N-acyl length","Hepatocytes",4.44352570776433
+"Agk","Sphingoid base and N-acyl length","Endothelial cells",5.97381402824239
+"Agk","Sphingoid base and N-acyl length","Stellate cells",5.86359661267806
+"Agk","Sphingoid base and N-acyl length","Immune cells",5.47892559848331
+"Agk","Sphingoid base and N-acyl length","Cholangiocytes",5.47377326770608
+"Asah1","Sphingoid base and N-acyl length","Hepatocytes",4.7847121030699
+"Asah1","Sphingoid base and N-acyl length","Endothelial cells",5.70391627093286
+"Asah1","Sphingoid base and N-acyl length","Stellate cells",5.36632436524731
+"Asah1","Sphingoid base and N-acyl length","Immune cells",7.52358269706653
+"Asah1","Sphingoid base and N-acyl length","Cholangiocytes",5.76188739562747
+"Asah2","Sphingoid base and N-acyl length","Hepatocytes",5.19201627491755
+"Asah2","Sphingoid base and N-acyl length","Endothelial cells",7.45741187026515
+"Asah2","Sphingoid base and N-acyl length","Stellate cells",6.29909550568486
+"Asah2","Sphingoid base and N-acyl length","Immune cells",5.82804973883104
+"Asah2","Sphingoid base and N-acyl length","Cholangiocytes",6.13957069291183
+"B3galt1","Sphingoid base and N-acyl length","Hepatocytes",5.05775503253426
+"B3galt1","Sphingoid base and N-acyl length","Endothelial cells",4.35815374061251
+"B3galt1","Sphingoid base and N-acyl length","Stellate cells",3.9782887953518
+"B3galt1","Sphingoid base and N-acyl length","Immune cells",3.11069302952505
+"B3galt1","Sphingoid base and N-acyl length","Cholangiocytes",2.78139296975209
+"B3galt2","Sphingoid base and N-acyl length","Hepatocytes",1.65776085534565
+"B3galt2","Sphingoid base and N-acyl length","Endothelial cells",1.6212400284611
+"B3galt2","Sphingoid base and N-acyl length","Stellate cells",1.69818073120489
+"B3galt2","Sphingoid base and N-acyl length","Immune cells",1.81329755654481
+"B3galt2","Sphingoid base and N-acyl length","Cholangiocytes",1.21136628455193
+"B4galt3","Sphingoid base and N-acyl length","Hepatocytes",3.16754347600515
+"B4galt3","Sphingoid base and N-acyl length","Endothelial cells",3.65344221555629
+"B4galt3","Sphingoid base and N-acyl length","Stellate cells",3.36093386084005
+"B4galt3","Sphingoid base and N-acyl length","Immune cells",3.8432202366602
+"B4galt3","Sphingoid base and N-acyl length","Cholangiocytes",3.07687539093601
+"B4galt4","Sphingoid base and N-acyl length","Hepatocytes",1.09623180689135
+"B4galt4","Sphingoid base and N-acyl length","Endothelial cells",4.97180147001483
+"B4galt4","Sphingoid base and N-acyl length","Stellate cells",3.17774769443233
+"B4galt4","Sphingoid base and N-acyl length","Immune cells",3.92423780495278
+"B4galt4","Sphingoid base and N-acyl length","Cholangiocytes",2.49279533743858
+"B4galt5","Sphingoid base and N-acyl length","Hepatocytes",6.83543173493578
+"B4galt5","Sphingoid base and N-acyl length","Endothelial cells",6.3743100572027
+"B4galt5","Sphingoid base and N-acyl length","Stellate cells",6.34108053489001
+"B4galt5","Sphingoid base and N-acyl length","Immune cells",7.29095456179787
+"B4galt5","Sphingoid base and N-acyl length","Cholangiocytes",6.35890526437145
+"B4galt6","Sphingoid base and N-acyl length","Hepatocytes",1.289606002077
+"B4galt6","Sphingoid base and N-acyl length","Endothelial cells",4.2327214706961
+"B4galt6","Sphingoid base and N-acyl length","Stellate cells",3.2265352788027
+"B4galt6","Sphingoid base and N-acyl length","Immune cells",6.82668539959395
+"B4galt6","Sphingoid base and N-acyl length","Cholangiocytes",7.42384999652227
+"Cerkl","Sphingoid base and N-acyl length","Hepatocytes",5.01691512152619
+"Cerkl","Sphingoid base and N-acyl length","Endothelial cells",3.34763340346885
+"Cerkl","Sphingoid base and N-acyl length","Stellate cells",3.24469850499026
+"Cerkl","Sphingoid base and N-acyl length","Immune cells",4.14322395669086
+"Cerkl","Sphingoid base and N-acyl length","Cholangiocytes",2.91573420842126
+"Cers2","Sphingoid base and N-acyl length","Hepatocytes",4.28621141161926
+"Cers2","Sphingoid base and N-acyl length","Endothelial cells",3.3807275998668
+"Cers2","Sphingoid base and N-acyl length","Stellate cells",3.66738279266822
+"Cers2","Sphingoid base and N-acyl length","Immune cells",3.6491494289288
+"Cers2","Sphingoid base and N-acyl length","Cholangiocytes",3.63014869541211
+"Cers3","Sphingoid base and N-acyl length","Hepatocytes",1.73895186413143
+"Cers3","Sphingoid base and N-acyl length","Endothelial cells",1.83260935594721
+"Cers3","Sphingoid base and N-acyl length","Stellate cells",1.74403897766398
+"Cers3","Sphingoid base and N-acyl length","Immune cells",1.82196137258251
+"Cers3","Sphingoid base and N-acyl length","Cholangiocytes",1.31849010888394
+"Cers4","Sphingoid base and N-acyl length","Hepatocytes",0.752846292677395
+"Cers4","Sphingoid base and N-acyl length","Endothelial cells",7.22933255191975
+"Cers4","Sphingoid base and N-acyl length","Stellate cells",7.05846012248935
+"Cers4","Sphingoid base and N-acyl length","Immune cells",5.98262281650654
+"Cers4","Sphingoid base and N-acyl length","Cholangiocytes",6.22104232092846
+"Cers5","Sphingoid base and N-acyl length","Hepatocytes",2.25709897677718
+"Cers5","Sphingoid base and N-acyl length","Endothelial cells",5.79537789839869
+"Cers5","Sphingoid base and N-acyl length","Stellate cells",6.0497373031968
+"Cers5","Sphingoid base and N-acyl length","Immune cells",6.1629220657155
+"Cers5","Sphingoid base and N-acyl length","Cholangiocytes",5.60478795902374
+"Cers6","Sphingoid base and N-acyl length","Hepatocytes",8.30670775944341
+"Cers6","Sphingoid base and N-acyl length","Endothelial cells",5.78898872851041
+"Cers6","Sphingoid base and N-acyl length","Stellate cells",6.31299826555453
+"Cers6","Sphingoid base and N-acyl length","Immune cells",9.71681407588661
+"Cers6","Sphingoid base and N-acyl length","Cholangiocytes",8.25728444138641
+"Fa2h","Sphingoid base and N-acyl length","Hepatocytes",1.99359994121932
+"Fa2h","Sphingoid base and N-acyl length","Endothelial cells",2.17205944679124
+"Fa2h","Sphingoid base and N-acyl length","Stellate cells",2.49195580471289
+"Fa2h","Sphingoid base and N-acyl length","Immune cells",1.9299634171716
+"Fa2h","Sphingoid base and N-acyl length","Cholangiocytes",2.4072161238064
+"Gal3st1","Sphingoid base and N-acyl length","Hepatocytes",3.34951615464005
+"Gal3st1","Sphingoid base and N-acyl length","Endothelial cells",2.72223722304269
+"Gal3st1","Sphingoid base and N-acyl length","Stellate cells",2.75016026848242
+"Gal3st1","Sphingoid base and N-acyl length","Immune cells",2.72114427942235
+"Gal3st1","Sphingoid base and N-acyl length","Cholangiocytes",4.38555408707205
+"Galc","Sphingoid base and N-acyl length","Hepatocytes",4.92048978081316
+"Galc","Sphingoid base and N-acyl length","Endothelial cells",5.33064337584554
+"Galc","Sphingoid base and N-acyl length","Stellate cells",4.96818490362593
+"Galc","Sphingoid base and N-acyl length","Immune cells",6.14748862425932
+"Galc","Sphingoid base and N-acyl length","Cholangiocytes",4.45084784564772
+"Gba2","Sphingoid base and N-acyl length","Hepatocytes",3.02990614617692
+"Gba2","Sphingoid base and N-acyl length","Endothelial cells",4.53341408507977
+"Gba2","Sphingoid base and N-acyl length","Stellate cells",3.36863119666848
+"Gba2","Sphingoid base and N-acyl length","Immune cells",3.79343300855744
+"Gba2","Sphingoid base and N-acyl length","Cholangiocytes",3.00166305918881
+"Gla","Sphingoid base and N-acyl length","Hepatocytes",1.20318499359616
+"Gla","Sphingoid base and N-acyl length","Endothelial cells",1.76410764934705
+"Gla","Sphingoid base and N-acyl length","Stellate cells",1.434194496328
+"Gla","Sphingoid base and N-acyl length","Immune cells",1.79749261372581
+"Gla","Sphingoid base and N-acyl length","Cholangiocytes",0.944306788083001
+"Glb1","Sphingoid base and N-acyl length","Hepatocytes",4.94874264046657
+"Glb1","Sphingoid base and N-acyl length","Endothelial cells",5.90540389454742
+"Glb1","Sphingoid base and N-acyl length","Stellate cells",5.42624725138896
+"Glb1","Sphingoid base and N-acyl length","Immune cells",6.06537381371739
+"Glb1","Sphingoid base and N-acyl length","Cholangiocytes",5.84549318433056
+"Gm2a","Sphingoid base and N-acyl length","Hepatocytes",4.00421621880377
+"Gm2a","Sphingoid base and N-acyl length","Endothelial cells",3.6306560999797
+"Gm2a","Sphingoid base and N-acyl length","Stellate cells",3.74411007054975
+"Gm2a","Sphingoid base and N-acyl length","Immune cells",5.21255671318767
+"Gm2a","Sphingoid base and N-acyl length","Cholangiocytes",3.55731329631299
+"Hexa","Sphingoid base and N-acyl length","Hepatocytes",4.24944112853174
+"Hexa","Sphingoid base and N-acyl length","Endothelial cells",5.71598831606231
+"Hexa","Sphingoid base and N-acyl length","Stellate cells",4.70789038234112
+"Hexa","Sphingoid base and N-acyl length","Immune cells",6.99978363702076
+"Hexa","Sphingoid base and N-acyl length","Cholangiocytes",3.99929452019299
+"Hexb","Sphingoid base and N-acyl length","Hepatocytes",6.35487773052984
+"Hexb","Sphingoid base and N-acyl length","Endothelial cells",6.67874533662747
+"Hexb","Sphingoid base and N-acyl length","Stellate cells",6.8071242881107
+"Hexb","Sphingoid base and N-acyl length","Immune cells",7.04054967468195
+"Hexb","Sphingoid base and N-acyl length","Cholangiocytes",6.51583357854922
+"Lct","Sphingoid base and N-acyl length","Hepatocytes",1.01537667933251
+"Lct","Sphingoid base and N-acyl length","Endothelial cells",1.75726633226785
+"Lct","Sphingoid base and N-acyl length","Stellate cells",0.942098829186427
+"Lct","Sphingoid base and N-acyl length","Immune cells",1.67510865890719
+"Lct","Sphingoid base and N-acyl length","Cholangiocytes",1.23807622168843
+"Mecr","Sphingoid base and N-acyl length","Hepatocytes",6.04704085268404
+"Mecr","Sphingoid base and N-acyl length","Endothelial cells",5.2310532115689
+"Mecr","Sphingoid base and N-acyl length","Stellate cells",5.1263912946098
+"Mecr","Sphingoid base and N-acyl length","Immune cells",5.48894571235635
+"Mecr","Sphingoid base and N-acyl length","Cholangiocytes",5.59101932677329
+"Neu1","Sphingoid base and N-acyl length","Hepatocytes",3.95954301475794
+"Neu1","Sphingoid base and N-acyl length","Endothelial cells",4.01605397693331
+"Neu1","Sphingoid base and N-acyl length","Stellate cells",3.15661766171967
+"Neu1","Sphingoid base and N-acyl length","Immune cells",4.91419865779295
+"Neu1","Sphingoid base and N-acyl length","Cholangiocytes",3.26485927942905
+"Neu2","Sphingoid base and N-acyl length","Hepatocytes",2.29130273829337
+"Neu2","Sphingoid base and N-acyl length","Endothelial cells",0.796086429839136
+"Neu2","Sphingoid base and N-acyl length","Stellate cells",0.780670833544889
+"Neu2","Sphingoid base and N-acyl length","Immune cells",0.895568817935625
+"Neu2","Sphingoid base and N-acyl length","Cholangiocytes",3.37918482147368
+"Neu3","Sphingoid base and N-acyl length","Hepatocytes",1.78483094866776
+"Neu3","Sphingoid base and N-acyl length","Endothelial cells",3.70472236658695
+"Neu3","Sphingoid base and N-acyl length","Stellate cells",4.32194110740968
+"Neu3","Sphingoid base and N-acyl length","Immune cells",2.72307730929859
+"Neu3","Sphingoid base and N-acyl length","Cholangiocytes",2.17014579297768
+"Plekha8","Sphingoid base and N-acyl length","Hepatocytes",6.13458045861501
+"Plekha8","Sphingoid base and N-acyl length","Endothelial cells",5.50394628821432
+"Plekha8","Sphingoid base and N-acyl length","Stellate cells",5.2773807347298
+"Plekha8","Sphingoid base and N-acyl length","Immune cells",4.86027759356326
+"Plekha8","Sphingoid base and N-acyl length","Cholangiocytes",5.4007475893183
+"Prkcd","Sphingoid base and N-acyl length","Hepatocytes",3.83947279437766
+"Prkcd","Sphingoid base and N-acyl length","Endothelial cells",2.92821668939436
+"Prkcd","Sphingoid base and N-acyl length","Stellate cells",5.10488680071787
+"Prkcd","Sphingoid base and N-acyl length","Immune cells",7.62213122067448
+"Prkcd","Sphingoid base and N-acyl length","Cholangiocytes",5.08859865473759
+"Psap","Sphingoid base and N-acyl length","Hepatocytes",5.51827951724471
+"Psap","Sphingoid base and N-acyl length","Endothelial cells",5.93217160684264
+"Psap","Sphingoid base and N-acyl length","Stellate cells",6.07729640208
+"Psap","Sphingoid base and N-acyl length","Immune cells",7.71775780242257
+"Psap","Sphingoid base and N-acyl length","Cholangiocytes",5.94565321137897
+"Sphk2","Sphingoid base and N-acyl length","Hepatocytes",3.77968407072896
+"Sphk2","Sphingoid base and N-acyl length","Endothelial cells",2.6996815073392
+"Sphk2","Sphingoid base and N-acyl length","Stellate cells",2.65215372373115
+"Sphk2","Sphingoid base and N-acyl length","Immune cells",3.47228971449261
+"Sphk2","Sphingoid base and N-acyl length","Cholangiocytes",2.32407586319035
+"Sptlc1","Sphingoid base and N-acyl length","Hepatocytes",4.88138414148911
+"Sptlc1","Sphingoid base and N-acyl length","Endothelial cells",5.57654408610527
+"Sptlc1","Sphingoid base and N-acyl length","Stellate cells",5.03201104762296
+"Sptlc1","Sphingoid base and N-acyl length","Immune cells",5.28961809278659
+"Sptlc1","Sphingoid base and N-acyl length","Cholangiocytes",5.22638364937208
+"Sptlc2","Sphingoid base and N-acyl length","Hepatocytes",6.25960577044735
+"Sptlc2","Sphingoid base and N-acyl length","Endothelial cells",8.53086470681104
+"Sptlc2","Sphingoid base and N-acyl length","Stellate cells",7.00187527599738
+"Sptlc2","Sphingoid base and N-acyl length","Immune cells",7.81393847393734
+"Sptlc2","Sphingoid base and N-acyl length","Cholangiocytes",7.65322927360166
+"Sptlc3","Sphingoid base and N-acyl length","Hepatocytes",2.64647933661544
+"Sptlc3","Sphingoid base and N-acyl length","Endothelial cells",2.04551486995706
+"Sptlc3","Sphingoid base and N-acyl length","Stellate cells",2.17924127622529
+"Sptlc3","Sphingoid base and N-acyl length","Immune cells",1.99595299050117
+"Sptlc3","Sphingoid base and N-acyl length","Cholangiocytes",1.23591659130823
+"Sptssa","Sphingoid base and N-acyl length","Hepatocytes",4.711337690135
+"Sptssa","Sphingoid base and N-acyl length","Endothelial cells",4.80815813291166
+"Sptssa","Sphingoid base and N-acyl length","Stellate cells",4.08719197735271
+"Sptssa","Sphingoid base and N-acyl length","Immune cells",4.38186239351338
+"Sptssa","Sphingoid base and N-acyl length","Cholangiocytes",5.17423696258873
+"Sptssb","Sphingoid base and N-acyl length","Hepatocytes",0.853644424351925
+"Sptssb","Sphingoid base and N-acyl length","Endothelial cells",0.804439860864159
+"Sptssb","Sphingoid base and N-acyl length","Stellate cells",2.53593090800011
+"Sptssb","Sphingoid base and N-acyl length","Immune cells",0.802996954715233
+"Sptssb","Sphingoid base and N-acyl length","Cholangiocytes",1.59227879525233
+"Tlcd3b","Sphingoid base and N-acyl length","Hepatocytes",1.09155326766833
+"Tlcd3b","Sphingoid base and N-acyl length","Endothelial cells",2.54794391301933
+"Tlcd3b","Sphingoid base and N-acyl length","Stellate cells",1.93903230514548
+"Tlcd3b","Sphingoid base and N-acyl length","Immune cells",1.2513016884927
+"Tlcd3b","Sphingoid base and N-acyl length","Cholangiocytes",0.343857094344986
+"Ugcg","Sphingoid base and N-acyl length","Hepatocytes",5.68393315838024
+"Ugcg","Sphingoid base and N-acyl length","Endothelial cells",5.95151065072973
+"Ugcg","Sphingoid base and N-acyl length","Stellate cells",5.05415771303615
+"Ugcg","Sphingoid base and N-acyl length","Immune cells",6.33731122296641
+"Ugcg","Sphingoid base and N-acyl length","Cholangiocytes",5.26220784952754
+"Ugt8a","Sphingoid base and N-acyl length","Hepatocytes",2.22991852627263
+"Ugt8a","Sphingoid base and N-acyl length","Endothelial cells",1.99922199893647
+"Ugt8a","Sphingoid base and N-acyl length","Stellate cells",2.06358134765363
+"Ugt8a","Sphingoid base and N-acyl length","Immune cells",2.26651092914852
+"Ugt8a","Sphingoid base and N-acyl length","Cholangiocytes",6.62897540394442
+"Aacs","Acyl-CoA pool","Hepatocytes",6.18044890477793
+"Aacs","Acyl-CoA pool","Endothelial cells",4.13512186071763
+"Aacs","Acyl-CoA pool","Stellate cells",4.18273833699305
+"Aacs","Acyl-CoA pool","Immune cells",4.49099335519229
+"Aacs","Acyl-CoA pool","Cholangiocytes",4.38749068013627
+"Abcd3","Acyl-CoA pool","Hepatocytes",9.34655741922673
+"Abcd3","Acyl-CoA pool","Endothelial cells",7.26875628394185
+"Abcd3","Acyl-CoA pool","Stellate cells",7.31799669295594
+"Abcd3","Acyl-CoA pool","Immune cells",7.49077707802583
+"Abcd3","Acyl-CoA pool","Cholangiocytes",8.13447520357494
+"Acaa2","Acyl-CoA pool","Hepatocytes",8.07298560396669
+"Acaa2","Acyl-CoA pool","Endothelial cells",6.46916200240918
+"Acaa2","Acyl-CoA pool","Stellate cells",7.1754813986702
+"Acaa2","Acyl-CoA pool","Immune cells",6.43146071060925
+"Acaa2","Acyl-CoA pool","Cholangiocytes",6.7925295881268
+"Acat1","Acyl-CoA pool","Hepatocytes",7.87474800137286
+"Acat1","Acyl-CoA pool","Endothelial cells",6.37673843755902
+"Acat1","Acyl-CoA pool","Stellate cells",6.24474900312218
+"Acat1","Acyl-CoA pool","Immune cells",6.34099019652485
+"Acat1","Acyl-CoA pool","Cholangiocytes",6.57513449449477
+"Acat2","Acyl-CoA pool","Hepatocytes",5.39269053270612
+"Acat2","Acyl-CoA pool","Endothelial cells",3.63152627757307
+"Acat2","Acyl-CoA pool","Stellate cells",3.62138173571242
+"Acat2","Acyl-CoA pool","Immune cells",4.14899564231948
+"Acat2","Acyl-CoA pool","Cholangiocytes",5.18700505998585
+"Acly","Acyl-CoA pool","Hepatocytes",8.01453805916024
+"Acly","Acyl-CoA pool","Endothelial cells",6.09522139873579
+"Acly","Acyl-CoA pool","Stellate cells",5.92567767690897
+"Acly","Acyl-CoA pool","Immune cells",6.77802270549467
+"Acly","Acyl-CoA pool","Cholangiocytes",7.21130153189828
+"Acnat1","Acyl-CoA pool","Hepatocytes",5.26220905038592
+"Acnat1","Acyl-CoA pool","Endothelial cells",2.76828658485561
+"Acnat1","Acyl-CoA pool","Stellate cells",2.58918338900656
+"Acnat1","Acyl-CoA pool","Immune cells",3.16880222208894
+"Acnat1","Acyl-CoA pool","Cholangiocytes",4.03051919601646
+"Acnat2","Acyl-CoA pool","Hepatocytes",5.57401372977921
+"Acnat2","Acyl-CoA pool","Endothelial cells",2.95128746114128
+"Acnat2","Acyl-CoA pool","Stellate cells",2.88470207481482
+"Acnat2","Acyl-CoA pool","Immune cells",3.32987341911855
+"Acnat2","Acyl-CoA pool","Cholangiocytes",3.62584687135748
+"Acot1","Acyl-CoA pool","Hepatocytes",3.53564698131043
+"Acot1","Acyl-CoA pool","Endothelial cells",2.04727007835885
+"Acot1","Acyl-CoA pool","Stellate cells",2.14545382041542
+"Acot1","Acyl-CoA pool","Immune cells",2.96338631665443
+"Acot1","Acyl-CoA pool","Cholangiocytes",2.53018492903155
+"Acot11","Acyl-CoA pool","Hepatocytes",3.75172321560882
+"Acot11","Acyl-CoA pool","Endothelial cells",4.38081489514527
+"Acot11","Acyl-CoA pool","Stellate cells",4.49225346744236
+"Acot11","Acyl-CoA pool","Immune cells",4.12179556548731
+"Acot11","Acyl-CoA pool","Cholangiocytes",2.97613226029198
+"Acot12","Acyl-CoA pool","Hepatocytes",8.57412368720767
+"Acot12","Acyl-CoA pool","Endothelial cells",5.55007858047762
+"Acot12","Acyl-CoA pool","Stellate cells",5.67030618520223
+"Acot12","Acyl-CoA pool","Immune cells",6.15511890087435
+"Acot12","Acyl-CoA pool","Cholangiocytes",6.12750456852483
+"Acot13","Acyl-CoA pool","Hepatocytes",4.792637909116
+"Acot13","Acyl-CoA pool","Endothelial cells",4.11436280470171
+"Acot13","Acyl-CoA pool","Stellate cells",3.56511391907117
+"Acot13","Acyl-CoA pool","Immune cells",4.1735900247688
+"Acot13","Acyl-CoA pool","Cholangiocytes",4.10220542829978
+"Acot2","Acyl-CoA pool","Hepatocytes",2.6021181480006
+"Acot2","Acyl-CoA pool","Endothelial cells",2.70743524713538
+"Acot2","Acyl-CoA pool","Stellate cells",2.78784517156916
+"Acot2","Acyl-CoA pool","Immune cells",3.09916940917275
+"Acot2","Acyl-CoA pool","Cholangiocytes",2.38398553911227
+"Acot3","Acyl-CoA pool","Hepatocytes",3.04465001596387
+"Acot3","Acyl-CoA pool","Endothelial cells",2.24161216573216
+"Acot3","Acyl-CoA pool","Stellate cells",2.02023741507828
+"Acot3","Acyl-CoA pool","Immune cells",2.08340172277539
+"Acot3","Acyl-CoA pool","Cholangiocytes",1.55933715194878
+"Acot4","Acyl-CoA pool","Hepatocytes",5.77129229834434
+"Acot4","Acyl-CoA pool","Endothelial cells",3.67684869235883
+"Acot4","Acyl-CoA pool","Stellate cells",3.5323269859733
+"Acot4","Acyl-CoA pool","Immune cells",3.94694772692732
+"Acot4","Acyl-CoA pool","Cholangiocytes",3.92934718985038
+"Acot6","Acyl-CoA pool","Hepatocytes",1.34926895832302
+"Acot6","Acyl-CoA pool","Endothelial cells",1.06647385852278
+"Acot6","Acyl-CoA pool","Stellate cells",1.56860213074195
+"Acot6","Acyl-CoA pool","Immune cells",0.871251599191527
+"Acot6","Acyl-CoA pool","Cholangiocytes",1.43014959099717
+"Acot7","Acyl-CoA pool","Hepatocytes",4.94815943500724
+"Acot7","Acyl-CoA pool","Endothelial cells",3.38688075074071
+"Acot7","Acyl-CoA pool","Stellate cells",4.1474720168529
+"Acot7","Acyl-CoA pool","Immune cells",4.41837239197012
+"Acot7","Acyl-CoA pool","Cholangiocytes",3.45633599241169
+"Acot8","Acyl-CoA pool","Hepatocytes",3.78730517439129
+"Acot8","Acyl-CoA pool","Endothelial cells",3.47274801504985
+"Acot8","Acyl-CoA pool","Stellate cells",3.08144145026525
+"Acot8","Acyl-CoA pool","Immune cells",4.02075210743925
+"Acot8","Acyl-CoA pool","Cholangiocytes",2.74401749426523
+"Acot9","Acyl-CoA pool","Hepatocytes",2.38041972214784
+"Acot9","Acyl-CoA pool","Endothelial cells",5.91035800743976
+"Acot9","Acyl-CoA pool","Stellate cells",5.63989856717985
+"Acot9","Acyl-CoA pool","Immune cells",6.0401041970975
+"Acot9","Acyl-CoA pool","Cholangiocytes",4.01120427085349
+"Acsbg1","Acyl-CoA pool","Hepatocytes",1.65750752823447
+"Acsbg1","Acyl-CoA pool","Endothelial cells",1.59105700279174
+"Acsbg1","Acyl-CoA pool","Stellate cells",1.80892413068995
+"Acsbg1","Acyl-CoA pool","Immune cells",2.61446464825081
+"Acsbg1","Acyl-CoA pool","Cholangiocytes",0.831739091293923
+"Acsbg2","Acyl-CoA pool","Hepatocytes",1.48235862254907
+"Acsbg2","Acyl-CoA pool","Endothelial cells",1.49928404604031
+"Acsbg2","Acyl-CoA pool","Stellate cells",1.21258672428642
+"Acsbg2","Acyl-CoA pool","Immune cells",1.53189629181785
+"Acsbg2","Acyl-CoA pool","Cholangiocytes",0.311734337257299
+"Acsbg3","Acyl-CoA pool","Hepatocytes",2.4441346336453
+"Acsbg3","Acyl-CoA pool","Endothelial cells",2.41178072482663
+"Acsbg3","Acyl-CoA pool","Stellate cells",2.72187216385548
+"Acsbg3","Acyl-CoA pool","Immune cells",2.36598816824075
+"Acsbg3","Acyl-CoA pool","Cholangiocytes",1.57747404612337
+"Acsf2","Acyl-CoA pool","Hepatocytes",7.10113552070558
+"Acsf2","Acyl-CoA pool","Endothelial cells",6.18301273612646
+"Acsf2","Acyl-CoA pool","Stellate cells",5.9914479072654
+"Acsf2","Acyl-CoA pool","Immune cells",6.17427613283353
+"Acsf2","Acyl-CoA pool","Cholangiocytes",6.04648581147945
+"Acsf3","Acyl-CoA pool","Hepatocytes",3.45893048555976
+"Acsf3","Acyl-CoA pool","Endothelial cells",3.0521965369961
+"Acsf3","Acyl-CoA pool","Stellate cells",2.60405956937743
+"Acsf3","Acyl-CoA pool","Immune cells",3.2099868345965
+"Acsf3","Acyl-CoA pool","Cholangiocytes",3.1249257310283
+"Acsl1","Acyl-CoA pool","Hepatocytes",10.2704655293593
+"Acsl1","Acyl-CoA pool","Endothelial cells",7.82543142431926
+"Acsl1","Acyl-CoA pool","Stellate cells",7.7521329017176
+"Acsl1","Acyl-CoA pool","Immune cells",8.25268468037059
+"Acsl1","Acyl-CoA pool","Cholangiocytes",8.42267605119935
+"Acsl3","Acyl-CoA pool","Hepatocytes",6.77881170585141
+"Acsl3","Acyl-CoA pool","Endothelial cells",4.82742640498792
+"Acsl3","Acyl-CoA pool","Stellate cells",4.97300140900561
+"Acsl3","Acyl-CoA pool","Immune cells",5.26440240415683
+"Acsl3","Acyl-CoA pool","Cholangiocytes",5.96281630644835
+"Acsl4","Acyl-CoA pool","Hepatocytes",7.20482147176766
+"Acsl4","Acyl-CoA pool","Endothelial cells",6.13603004143357
+"Acsl4","Acyl-CoA pool","Stellate cells",7.35137564016926
+"Acsl4","Acyl-CoA pool","Immune cells",7.4477454565116
+"Acsl4","Acyl-CoA pool","Cholangiocytes",6.83102475862416
+"Acsl5","Acyl-CoA pool","Hepatocytes",7.43749681839334
+"Acsl5","Acyl-CoA pool","Endothelial cells",6.45944507940136
+"Acsl5","Acyl-CoA pool","Stellate cells",6.61262291953618
+"Acsl5","Acyl-CoA pool","Immune cells",6.81638600193663
+"Acsl5","Acyl-CoA pool","Cholangiocytes",6.83835750179927
+"Acsm1","Acyl-CoA pool","Hepatocytes",8.50941605330041
+"Acsm1","Acyl-CoA pool","Endothelial cells",5.74918599272405
+"Acsm1","Acyl-CoA pool","Stellate cells",5.59094063628163
+"Acsm1","Acyl-CoA pool","Immune cells",6.12372718569855
+"Acsm1","Acyl-CoA pool","Cholangiocytes",6.0619386842978
+"Acsm2","Acyl-CoA pool","Hepatocytes",1.01322449543472
+"Acsm2","Acyl-CoA pool","Endothelial cells",0.40279650022687
+"Acsm2","Acyl-CoA pool","Stellate cells",0.446445292299403
+"Acsm2","Acyl-CoA pool","Immune cells",0.571031868044961
+"Acsm2","Acyl-CoA pool","Cholangiocytes",0.133894595033589
+"Acsm3","Acyl-CoA pool","Hepatocytes",6.02112865924775
+"Acsm3","Acyl-CoA pool","Endothelial cells",3.24232201629045
+"Acsm3","Acyl-CoA pool","Stellate cells",3.19663579746492
+"Acsm3","Acyl-CoA pool","Immune cells",3.69546231625244
+"Acsm3","Acyl-CoA pool","Cholangiocytes",5.94916017599676
+"Acsm5","Acyl-CoA pool","Hepatocytes",7.62595815728054
+"Acsm5","Acyl-CoA pool","Endothelial cells",4.84154904834656
+"Acsm5","Acyl-CoA pool","Stellate cells",4.68720084524777
+"Acsm5","Acyl-CoA pool","Immune cells",5.22390592219182
+"Acsm5","Acyl-CoA pool","Cholangiocytes",5.11193375667119
+"Acss1","Acyl-CoA pool","Hepatocytes",0.549764296992793
+"Acss1","Acyl-CoA pool","Endothelial cells",1.82602871291331
+"Acss1","Acyl-CoA pool","Stellate cells",2.6123310022231
+"Acss1","Acyl-CoA pool","Immune cells",5.45023933910862
+"Acss1","Acyl-CoA pool","Cholangiocytes",3.56080640263969
+"Acss2","Acyl-CoA pool","Hepatocytes",8.66107484232835
+"Acss2","Acyl-CoA pool","Endothelial cells",6.18287206852057
+"Acss2","Acyl-CoA pool","Stellate cells",6.2446673874843
+"Acss2","Acyl-CoA pool","Immune cells",6.76459162402385
+"Acss2","Acyl-CoA pool","Cholangiocytes",7.58147870548657
+"Acss3","Acyl-CoA pool","Hepatocytes",8.24366369167335
+"Acss3","Acyl-CoA pool","Endothelial cells",5.40249424695123
+"Acss3","Acyl-CoA pool","Stellate cells",5.49272268681974
+"Acss3","Acyl-CoA pool","Immune cells",5.93778783258687
+"Acss3","Acyl-CoA pool","Cholangiocytes",7.78435444834065
+"Baat","Acyl-CoA pool","Hepatocytes",7.71742198999722
+"Baat","Acyl-CoA pool","Endothelial cells",5.00310134426123
+"Baat","Acyl-CoA pool","Stellate cells",4.81081995879482
+"Baat","Acyl-CoA pool","Immune cells",5.39309790608007
+"Baat","Acyl-CoA pool","Cholangiocytes",5.3242243442092
+"Cln5","Acyl-CoA pool","Hepatocytes",3.04168726392777
+"Cln5","Acyl-CoA pool","Endothelial cells",3.15233984896875
+"Cln5","Acyl-CoA pool","Stellate cells",3.02309907191381
+"Cln5","Acyl-CoA pool","Immune cells",3.47686015594977
+"Cln5","Acyl-CoA pool","Cholangiocytes",2.03703129651813
+"Cs","Acyl-CoA pool","Hepatocytes",6.87423718060195
+"Cs","Acyl-CoA pool","Endothelial cells",5.9182784638621
+"Cs","Acyl-CoA pool","Stellate cells",5.838983395495
+"Cs","Acyl-CoA pool","Immune cells",6.20381809820394
+"Cs","Acyl-CoA pool","Cholangiocytes",5.79365806296202
+"Desi1","Acyl-CoA pool","Hepatocytes",5.73028446476954
+"Desi1","Acyl-CoA pool","Endothelial cells",5.20519966619693
+"Desi1","Acyl-CoA pool","Stellate cells",4.95651037741057
+"Desi1","Acyl-CoA pool","Immune cells",4.96539033830303
+"Desi1","Acyl-CoA pool","Cholangiocytes",4.85691685608445
+"Desi2","Acyl-CoA pool","Hepatocytes",7.99339292135895
+"Desi2","Acyl-CoA pool","Endothelial cells",7.66235375613991
+"Desi2","Acyl-CoA pool","Stellate cells",7.33078130705841
+"Desi2","Acyl-CoA pool","Immune cells",7.27329198067706
+"Desi2","Acyl-CoA pool","Cholangiocytes",7.88107979108897
+"Dlat","Acyl-CoA pool","Hepatocytes",6.64786422404074
+"Dlat","Acyl-CoA pool","Endothelial cells",5.69509952078013
+"Dlat","Acyl-CoA pool","Stellate cells",5.66802257604307
+"Dlat","Acyl-CoA pool","Immune cells",5.77991473191787
+"Dlat","Acyl-CoA pool","Cholangiocytes",5.62926577812885
+"Dlst","Acyl-CoA pool","Hepatocytes",6.41764015324964
+"Dlst","Acyl-CoA pool","Endothelial cells",6.15884554257677
+"Dlst","Acyl-CoA pool","Stellate cells",6.12748545619638
+"Dlst","Acyl-CoA pool","Immune cells",6.50197781480606
+"Dlst","Acyl-CoA pool","Cholangiocytes",5.99598372782723
+"Ehhadh","Acyl-CoA pool","Hepatocytes",6.87197900091551
+"Ehhadh","Acyl-CoA pool","Endothelial cells",5.35491622352838
+"Ehhadh","Acyl-CoA pool","Stellate cells",5.21311764372355
+"Ehhadh","Acyl-CoA pool","Immune cells",5.27015688473669
+"Ehhadh","Acyl-CoA pool","Cholangiocytes",5.60509471516471
+"Hadha","Acyl-CoA pool","Hepatocytes",7.42762572126525
+"Hadha","Acyl-CoA pool","Endothelial cells",6.66056664958188
+"Hadha","Acyl-CoA pool","Stellate cells",6.46740460282069
+"Hadha","Acyl-CoA pool","Immune cells",6.60550671402297
+"Hadha","Acyl-CoA pool","Cholangiocytes",6.98184903471262
+"Hibch","Acyl-CoA pool","Hepatocytes",7.03620252472881
+"Hibch","Acyl-CoA pool","Endothelial cells",5.54263663073594
+"Hibch","Acyl-CoA pool","Stellate cells",5.51311446652862
+"Hibch","Acyl-CoA pool","Immune cells",5.70625638407875
+"Hibch","Acyl-CoA pool","Cholangiocytes",5.83168909613312
+"Hmgcs1","Acyl-CoA pool","Hepatocytes",7.46979296630593
+"Hmgcs1","Acyl-CoA pool","Endothelial cells",6.21340412310891
+"Hmgcs1","Acyl-CoA pool","Stellate cells",6.1733552672965
+"Hmgcs1","Acyl-CoA pool","Immune cells",6.23495699812231
+"Hmgcs1","Acyl-CoA pool","Cholangiocytes",7.51390115654009
+"Hmgcs2","Acyl-CoA pool","Hepatocytes",10.9150878986979
+"Hmgcs2","Acyl-CoA pool","Endothelial cells",8.18324047201512
+"Hmgcs2","Acyl-CoA pool","Stellate cells",8.13010324982317
+"Hmgcs2","Acyl-CoA pool","Immune cells",8.58088530521112
+"Hmgcs2","Acyl-CoA pool","Cholangiocytes",9.36882490548114
+"Hnf4a","Acyl-CoA pool","Hepatocytes",8.30640789246167
+"Hnf4a","Acyl-CoA pool","Endothelial cells",5.98944876382105
+"Hnf4a","Acyl-CoA pool","Stellate cells",5.8980052083693
+"Hnf4a","Acyl-CoA pool","Immune cells",6.1838832799333
+"Hnf4a","Acyl-CoA pool","Cholangiocytes",6.64420436201844
+"Mblac2","Acyl-CoA pool","Hepatocytes",5.60174829969679
+"Mblac2","Acyl-CoA pool","Endothelial cells",4.28717775118648
+"Mblac2","Acyl-CoA pool","Stellate cells",4.27112219760359
+"Mblac2","Acyl-CoA pool","Immune cells",4.91527167184046
+"Mblac2","Acyl-CoA pool","Cholangiocytes",5.75495958725404
+"Pcca","Acyl-CoA pool","Hepatocytes",8.85247208412377
+"Pcca","Acyl-CoA pool","Endothelial cells",7.64722724404414
+"Pcca","Acyl-CoA pool","Stellate cells",7.69406959826135
+"Pcca","Acyl-CoA pool","Immune cells",7.88439160644251
+"Pcca","Acyl-CoA pool","Cholangiocytes",8.00021815432627
+"Pdhx","Acyl-CoA pool","Hepatocytes",5.61954595965911
+"Pdhx","Acyl-CoA pool","Endothelial cells",5.17307804631306
+"Pdhx","Acyl-CoA pool","Stellate cells",5.06761486963977
+"Pdhx","Acyl-CoA pool","Immune cells",5.22309721077382
+"Pdhx","Acyl-CoA pool","Cholangiocytes",4.85707626236181
+"Pla2g6","Acyl-CoA pool","Hepatocytes",4.79828243689458
+"Pla2g6","Acyl-CoA pool","Endothelial cells",3.87054004458388
+"Pla2g6","Acyl-CoA pool","Stellate cells",3.60117034644576
+"Pla2g6","Acyl-CoA pool","Immune cells",3.97036286718033
+"Pla2g6","Acyl-CoA pool","Cholangiocytes",4.02075734004292
+"Ppt1","Acyl-CoA pool","Hepatocytes",3.51489219805096
+"Ppt1","Acyl-CoA pool","Endothelial cells",5.08368470245966
+"Ppt1","Acyl-CoA pool","Stellate cells",4.67884835229178
+"Ppt1","Acyl-CoA pool","Immune cells",5.75561235324574
+"Ppt1","Acyl-CoA pool","Cholangiocytes",4.27126054938696
+"Ppt2","Acyl-CoA pool","Hepatocytes",2.07103653725376
+"Ppt2","Acyl-CoA pool","Endothelial cells",1.91416627312751
+"Ppt2","Acyl-CoA pool","Stellate cells",2.23304433912519
+"Ppt2","Acyl-CoA pool","Immune cells",3.64252470294701
+"Ppt2","Acyl-CoA pool","Cholangiocytes",1.39219316617218
+"Slc27a1","Acyl-CoA pool","Hepatocytes",2.3244065160354
+"Slc27a1","Acyl-CoA pool","Endothelial cells",1.05971899094957
+"Slc27a1","Acyl-CoA pool","Stellate cells",2.03473692975072
+"Slc27a1","Acyl-CoA pool","Immune cells",3.48394590546818
+"Slc27a1","Acyl-CoA pool","Cholangiocytes",5.81716411493806
+"Slc27a2","Acyl-CoA pool","Hepatocytes",9.92266683827737
+"Slc27a2","Acyl-CoA pool","Endothelial cells",7.13488743051849
+"Slc27a2","Acyl-CoA pool","Stellate cells",7.02501995228175
+"Slc27a2","Acyl-CoA pool","Immune cells",7.55836451367806
+"Slc27a2","Acyl-CoA pool","Cholangiocytes",7.58049412166596
+"Slc27a3","Acyl-CoA pool","Hepatocytes",0.850781736511611
+"Slc27a3","Acyl-CoA pool","Endothelial cells",2.19974573353057
+"Slc27a3","Acyl-CoA pool","Stellate cells",0.984170893296613
+"Slc27a3","Acyl-CoA pool","Immune cells",2.1035685694537
+"Slc27a3","Acyl-CoA pool","Cholangiocytes",0.850898939381574
+"Slc27a4","Acyl-CoA pool","Hepatocytes",2.99292735292658
+"Slc27a4","Acyl-CoA pool","Endothelial cells",2.70918371228024
+"Slc27a4","Acyl-CoA pool","Stellate cells",2.91096019617087
+"Slc27a4","Acyl-CoA pool","Immune cells",2.96946911730263
+"Slc27a4","Acyl-CoA pool","Cholangiocytes",2.4345090256363
+"Slc27a5","Acyl-CoA pool","Hepatocytes",6.58165807853725
+"Slc27a5","Acyl-CoA pool","Endothelial cells",4.92878037305369
+"Slc27a5","Acyl-CoA pool","Stellate cells",4.7809732090812
+"Slc27a5","Acyl-CoA pool","Immune cells",4.93952266034134
+"Slc27a5","Acyl-CoA pool","Cholangiocytes",4.93485238247995
+"Slc27a6","Acyl-CoA pool","Hepatocytes",3.44337585863212
+"Slc27a6","Acyl-CoA pool","Endothelial cells",3.42901933653079
+"Slc27a6","Acyl-CoA pool","Stellate cells",3.7667036010766
+"Slc27a6","Acyl-CoA pool","Immune cells",4.54381190402343
+"Slc27a6","Acyl-CoA pool","Cholangiocytes",2.93112218369564
+"Them4","Acyl-CoA pool","Hepatocytes",6.78023981915362
+"Them4","Acyl-CoA pool","Endothelial cells",4.79572580161402
+"Them4","Acyl-CoA pool","Stellate cells",4.80397121966463
+"Them4","Acyl-CoA pool","Immune cells",4.88397087031772
+"Them4","Acyl-CoA pool","Cholangiocytes",5.47293624593481
+"Them7","Acyl-CoA pool","Hepatocytes",7.10916396858852
+"Them7","Acyl-CoA pool","Endothelial cells",4.15131814730478
+"Them7","Acyl-CoA pool","Stellate cells",4.7567855355922
+"Them7","Acyl-CoA pool","Immune cells",4.66457482058042
+"Them7","Acyl-CoA pool","Cholangiocytes",4.95192899835352
+"Abca3","Head group and backbone","Hepatocytes",6.10848379189977
+"Abca3","Head group and backbone","Endothelial cells",6.30064513938684
+"Abca3","Head group and backbone","Stellate cells",5.28593565254238
+"Abca3","Head group and backbone","Immune cells",6.19793312935041
+"Abca3","Head group and backbone","Cholangiocytes",6.41553977034552
+"Abca8a","Head group and backbone","Hepatocytes",8.24766459486595
+"Abca8a","Head group and backbone","Endothelial cells",5.29658092422215
+"Abca8a","Head group and backbone","Stellate cells",6.53261313396084
+"Abca8a","Head group and backbone","Immune cells",5.82612247776723
+"Abca8a","Head group and backbone","Cholangiocytes",5.8381228689595
+"Abca8b","Head group and backbone","Hepatocytes",8.84887379675321
+"Abca8b","Head group and backbone","Endothelial cells",5.76517896351605
+"Abca8b","Head group and backbone","Stellate cells",6.77516243657107
+"Abca8b","Head group and backbone","Immune cells",6.36601033041449
+"Abca8b","Head group and backbone","Cholangiocytes",6.60218018607211
+"Abhd4","Head group and backbone","Hepatocytes",4.11097736725085
+"Abhd4","Head group and backbone","Endothelial cells",3.96415578552544
+"Abhd4","Head group and backbone","Stellate cells",3.52635778786985
+"Abhd4","Head group and backbone","Immune cells",3.92724712511907
+"Abhd4","Head group and backbone","Cholangiocytes",4.25218978347151
+"Abhd5","Head group and backbone","Hepatocytes",4.89395205479837
+"Abhd5","Head group and backbone","Endothelial cells",5.00804962396584
+"Abhd5","Head group and backbone","Stellate cells",4.25548295417631
+"Abhd5","Head group and backbone","Immune cells",4.45392143522583
+"Abhd5","Head group and backbone","Cholangiocytes",4.28580087296985
+"Abhd8","Head group and backbone","Hepatocytes",0.917254226418012
+"Abhd8","Head group and backbone","Endothelial cells",1.87194152837599
+"Abhd8","Head group and backbone","Stellate cells",2.49086277720432
+"Abhd8","Head group and backbone","Immune cells",1.89748541739538
+"Abhd8","Head group and backbone","Cholangiocytes",1.04654727140395
+"Agmo","Head group and backbone","Hepatocytes",10.1812018160871
+"Agmo","Head group and backbone","Endothelial cells",8.25045221329133
+"Agmo","Head group and backbone","Stellate cells",7.32120677762654
+"Agmo","Head group and backbone","Immune cells",9.44883623682628
+"Agmo","Head group and backbone","Cholangiocytes",9.64576909724459
+"Agpat1","Head group and backbone","Hepatocytes",3.01918343589073
+"Agpat1","Head group and backbone","Endothelial cells",3.09738801700248
+"Agpat1","Head group and backbone","Stellate cells",3.12007547023281
+"Agpat1","Head group and backbone","Immune cells",3.38991316307322
+"Agpat1","Head group and backbone","Cholangiocytes",2.43218550622626
+"Agpat2","Head group and backbone","Hepatocytes",5.16888688463438
+"Agpat2","Head group and backbone","Endothelial cells",4.31400970527578
+"Agpat2","Head group and backbone","Stellate cells",4.15605114262902
+"Agpat2","Head group and backbone","Immune cells",3.86839577869456
+"Agpat2","Head group and backbone","Cholangiocytes",4.45488743781872
+"Agpat3","Head group and backbone","Hepatocytes",6.88053254543011
+"Agpat3","Head group and backbone","Endothelial cells",6.23961294685106
+"Agpat3","Head group and backbone","Stellate cells",6.67633233076693
+"Agpat3","Head group and backbone","Immune cells",6.56747930636048
+"Agpat3","Head group and backbone","Cholangiocytes",6.4678977048883
+"Agpat4","Head group and backbone","Hepatocytes",2.18475970152718
+"Agpat4","Head group and backbone","Endothelial cells",6.26378039312095
+"Agpat4","Head group and backbone","Stellate cells",5.54693198676988
+"Agpat4","Head group and backbone","Immune cells",5.18729980248849
+"Agpat4","Head group and backbone","Cholangiocytes",4.10858961842641
+"Agpat5","Head group and backbone","Hepatocytes",3.01221435695803
+"Agpat5","Head group and backbone","Endothelial cells",7.23592235490864
+"Agpat5","Head group and backbone","Stellate cells",4.97982947627034
+"Agpat5","Head group and backbone","Immune cells",5.50917713352328
+"Agpat5","Head group and backbone","Cholangiocytes",4.32757004512125
+"Agps","Head group and backbone","Hepatocytes",5.86970688998854
+"Agps","Head group and backbone","Endothelial cells",6.73520543356863
+"Agps","Head group and backbone","Stellate cells",6.61336754455337
+"Agps","Head group and backbone","Immune cells",7.63939712314952
+"Agps","Head group and backbone","Cholangiocytes",6.96062760809263
+"Apoa1","Head group and backbone","Hepatocytes",9.3458088963134
+"Apoa1","Head group and backbone","Endothelial cells",8.38849324031194
+"Apoa1","Head group and backbone","Stellate cells",8.34383200087377
+"Apoa1","Head group and backbone","Immune cells",8.16584635301967
+"Apoa1","Head group and backbone","Cholangiocytes",8.52221481538815
+"Apoa2","Head group and backbone","Hepatocytes",8.30128856382388
+"Apoa2","Head group and backbone","Endothelial cells",7.93613615607602
+"Apoa2","Head group and backbone","Stellate cells",7.82780666781682
+"Apoa2","Head group and backbone","Immune cells",7.64453657456517
+"Apoa2","Head group and backbone","Cholangiocytes",7.7814230629785
+"Atm","Head group and backbone","Hepatocytes",5.70422151687669
+"Atm","Head group and backbone","Endothelial cells",5.93628988086274
+"Atm","Head group and backbone","Stellate cells",5.5460526445013
+"Atm","Head group and backbone","Immune cells",6.47098388363321
+"Atm","Head group and backbone","Cholangiocytes",5.85213788460129
+"Capn2","Head group and backbone","Hepatocytes",4.80124005090492
+"Capn2","Head group and backbone","Endothelial cells",7.02757537611786
+"Capn2","Head group and backbone","Stellate cells",6.52468086912577
+"Capn2","Head group and backbone","Immune cells",5.42290948453268
+"Capn2","Head group and backbone","Cholangiocytes",6.00672909827157
+"Cdipt","Head group and backbone","Hepatocytes",1.73706551340942
+"Cdipt","Head group and backbone","Endothelial cells",2.34409414087322
+"Cdipt","Head group and backbone","Stellate cells",2.15418335217661
+"Cdipt","Head group and backbone","Immune cells",2.9667916210881
+"Cdipt","Head group and backbone","Cholangiocytes",1.20270969679395
+"Cept1","Head group and backbone","Hepatocytes",7.95356586880236
+"Cept1","Head group and backbone","Endothelial cells",7.40407701877683
+"Cept1","Head group and backbone","Stellate cells",7.25307196373155
+"Cept1","Head group and backbone","Immune cells",9.06631210455743
+"Cept1","Head group and backbone","Cholangiocytes",7.45776611842693
+"Cert1","Head group and backbone","Hepatocytes",7.67272199962547
+"Cert1","Head group and backbone","Endothelial cells",7.86624619780605
+"Cert1","Head group and backbone","Stellate cells",7.08680938551228
+"Cert1","Head group and backbone","Immune cells",7.47354083370946
+"Cert1","Head group and backbone","Cholangiocytes",7.79205017611644
+"Chka","Head group and backbone","Hepatocytes",9.02312046124845
+"Chka","Head group and backbone","Endothelial cells",6.58736897853649
+"Chka","Head group and backbone","Stellate cells",6.51154314491172
+"Chka","Head group and backbone","Immune cells",7.38494065571231
+"Chka","Head group and backbone","Cholangiocytes",9.28655394432779
+"Chkb","Head group and backbone","Hepatocytes",4.33987204469829
+"Chkb","Head group and backbone","Endothelial cells",3.87991179914015
+"Chkb","Head group and backbone","Stellate cells",3.41378298399606
+"Chkb","Head group and backbone","Immune cells",4.11114036913935
+"Chkb","Head group and backbone","Cholangiocytes",3.23636693361127
+"Chpt1","Head group and backbone","Hepatocytes",6.83318801971932
+"Chpt1","Head group and backbone","Endothelial cells",5.62392650246012
+"Chpt1","Head group and backbone","Stellate cells",5.85793426224641
+"Chpt1","Head group and backbone","Immune cells",5.44098839688984
+"Chpt1","Head group and backbone","Cholangiocytes",5.94059572257295
+"Crls1","Head group and backbone","Hepatocytes",5.41800887376574
+"Crls1","Head group and backbone","Endothelial cells",4.46388171437764
+"Crls1","Head group and backbone","Stellate cells",4.35096074670146
+"Crls1","Head group and backbone","Immune cells",4.63423133088745
+"Crls1","Head group and backbone","Cholangiocytes",4.51321727135421
+"Dgka","Head group and backbone","Hepatocytes",3.95749888712233
+"Dgka","Head group and backbone","Endothelial cells",5.77248796503716
+"Dgka","Head group and backbone","Stellate cells",4.80190136763692
+"Dgka","Head group and backbone","Immune cells",6.42415700747529
+"Dgka","Head group and backbone","Cholangiocytes",4.71455426550886
+"Dgkb","Head group and backbone","Hepatocytes",4.12932266740921
+"Dgkb","Head group and backbone","Endothelial cells",4.14203570493742
+"Dgkb","Head group and backbone","Stellate cells",5.45745948443729
+"Dgkb","Head group and backbone","Immune cells",4.16615674477954
+"Dgkb","Head group and backbone","Cholangiocytes",3.75105634356925
+"Dgkd","Head group and backbone","Hepatocytes",6.16731843439326
+"Dgkd","Head group and backbone","Endothelial cells",5.90079710817019
+"Dgkd","Head group and backbone","Stellate cells",6.40582133183972
+"Dgkd","Head group and backbone","Immune cells",7.51493240785039
+"Dgkd","Head group and backbone","Cholangiocytes",6.85252722779753
+"Dgke","Head group and backbone","Hepatocytes",3.50882849986731
+"Dgke","Head group and backbone","Endothelial cells",5.75495743154211
+"Dgke","Head group and backbone","Stellate cells",4.63937495294179
+"Dgke","Head group and backbone","Immune cells",4.83440043432614
+"Dgke","Head group and backbone","Cholangiocytes",3.88697697812629
+"Dgkg","Head group and backbone","Hepatocytes",2.60170457697303
+"Dgkg","Head group and backbone","Endothelial cells",2.79229203070059
+"Dgkg","Head group and backbone","Stellate cells",2.93964662105843
+"Dgkg","Head group and backbone","Immune cells",6.09663412360299
+"Dgkg","Head group and backbone","Cholangiocytes",4.9668102750316
+"Dgkh","Head group and backbone","Hepatocytes",5.25112241441309
+"Dgkh","Head group and backbone","Endothelial cells",8.62764492095376
+"Dgkh","Head group and backbone","Stellate cells",8.07865703170951
+"Dgkh","Head group and backbone","Immune cells",6.03527140394521
+"Dgkh","Head group and backbone","Cholangiocytes",6.2205976463878
+"Dgki","Head group and backbone","Hepatocytes",3.50707896408737
+"Dgki","Head group and backbone","Endothelial cells",3.45973529824416
+"Dgki","Head group and backbone","Stellate cells",3.62291447115354
+"Dgki","Head group and backbone","Immune cells",4.71934447090455
+"Dgki","Head group and backbone","Cholangiocytes",2.81802957825132
+"Dgkk","Head group and backbone","Hepatocytes",1.83193796273997
+"Dgkk","Head group and backbone","Endothelial cells",1.91962244107519
+"Dgkk","Head group and backbone","Stellate cells",1.80217955783255
+"Dgkk","Head group and backbone","Immune cells",1.78094117848836
+"Dgkk","Head group and backbone","Cholangiocytes",0.685510090906078
+"Dgkq","Head group and backbone","Hepatocytes",5.68922640021893
+"Dgkq","Head group and backbone","Endothelial cells",4.78830979848989
+"Dgkq","Head group and backbone","Stellate cells",4.45791211166903
+"Dgkq","Head group and backbone","Immune cells",4.69057861181419
+"Dgkq","Head group and backbone","Cholangiocytes",4.24105036736256
+"Dgkz","Head group and backbone","Hepatocytes",4.84495004214163
+"Dgkz","Head group and backbone","Endothelial cells",7.24753843115688
+"Dgkz","Head group and backbone","Stellate cells",5.80733013274841
+"Dgkz","Head group and backbone","Immune cells",7.37805881651345
+"Dgkz","Head group and backbone","Cholangiocytes",5.34816822553709
+"Dhrs7b","Head group and backbone","Hepatocytes",4.38449189762791
+"Dhrs7b","Head group and backbone","Endothelial cells",4.46552590739681
+"Dhrs7b","Head group and backbone","Stellate cells",4.35557137659174
+"Dhrs7b","Head group and backbone","Immune cells",4.93488342689458
+"Dhrs7b","Head group and backbone","Cholangiocytes",4.50144564442518
+"Etnk1","Head group and backbone","Hepatocytes",6.71873010920118
+"Etnk1","Head group and backbone","Endothelial cells",7.23424885265045
+"Etnk1","Head group and backbone","Stellate cells",7.82793357948814
+"Etnk1","Head group and backbone","Immune cells",7.40356537280837
+"Etnk1","Head group and backbone","Cholangiocytes",7.18566873943122
+"Etnk2","Head group and backbone","Hepatocytes",7.60571934709502
+"Etnk2","Head group and backbone","Endothelial cells",5.11395729749841
+"Etnk2","Head group and backbone","Stellate cells",4.91865335024476
+"Etnk2","Head group and backbone","Immune cells",5.40454430858967
+"Etnk2","Head group and backbone","Cholangiocytes",5.28172259545555
+"Fabp5","Head group and backbone","Hepatocytes",2.04420133218357
+"Fabp5","Head group and backbone","Endothelial cells",3.10621942286268
+"Fabp5","Head group and backbone","Stellate cells",1.85294517142428
+"Fabp5","Head group and backbone","Immune cells",1.88990684310727
+"Fabp5","Head group and backbone","Cholangiocytes",1.98721217981431
+"Far1","Head group and backbone","Hepatocytes",0.691400120090034
+"Far1","Head group and backbone","Endothelial cells",6.5476240653204
+"Far1","Head group and backbone","Stellate cells",7.23035352052038
+"Far1","Head group and backbone","Immune cells",7.17412087073888
+"Far1","Head group and backbone","Cholangiocytes",5.65427558448817
+"Fig4","Head group and backbone","Hepatocytes",5.08053219270242
+"Fig4","Head group and backbone","Endothelial cells",5.58167452857728
+"Fig4","Head group and backbone","Stellate cells",5.23060143457338
+"Fig4","Head group and backbone","Immune cells",6.04446958473098
+"Fig4","Head group and backbone","Cholangiocytes",5.28481381957439
+"Gnpat","Head group and backbone","Hepatocytes",5.16565148324216
+"Gnpat","Head group and backbone","Endothelial cells",4.95630744894287
+"Gnpat","Head group and backbone","Stellate cells",5.13968381159741
+"Gnpat","Head group and backbone","Immune cells",5.45899604010372
+"Gnpat","Head group and backbone","Cholangiocytes",5.28219436493215
+"Gpam","Head group and backbone","Hepatocytes",9.00304872072761
+"Gpam","Head group and backbone","Endothelial cells",6.28337051659987
+"Gpam","Head group and backbone","Stellate cells",6.63968502000362
+"Gpam","Head group and backbone","Immune cells",6.66317555818049
+"Gpam","Head group and backbone","Cholangiocytes",8.09089625833931
+"Gpat4","Head group and backbone","Hepatocytes",6.35654406394052
+"Gpat4","Head group and backbone","Endothelial cells",5.9179285175613
+"Gpat4","Head group and backbone","Stellate cells",5.40123693882355
+"Gpat4","Head group and backbone","Immune cells",5.52778512674527
+"Gpat4","Head group and backbone","Cholangiocytes",6.14788221476363
+"Inpp4a","Head group and backbone","Hepatocytes",6.7574482437987
+"Inpp4a","Head group and backbone","Endothelial cells",5.93987560798481
+"Inpp4a","Head group and backbone","Stellate cells",6.19164669092114
+"Inpp4a","Head group and backbone","Immune cells",6.93168233642548
+"Inpp4a","Head group and backbone","Cholangiocytes",6.57748263138283
+"Inpp4b","Head group and backbone","Hepatocytes",3.22238807577667
+"Inpp4b","Head group and backbone","Endothelial cells",8.01926129968261
+"Inpp4b","Head group and backbone","Stellate cells",6.09212202543626
+"Inpp4b","Head group and backbone","Immune cells",9.37408111594642
+"Inpp4b","Head group and backbone","Cholangiocytes",5.20753307276651
+"Inpp5e","Head group and backbone","Hepatocytes",2.74228682634015
+"Inpp5e","Head group and backbone","Endothelial cells",2.50091138619604
+"Inpp5e","Head group and backbone","Stellate cells",2.50331759079966
+"Inpp5e","Head group and backbone","Immune cells",2.63148536147313
+"Inpp5e","Head group and backbone","Cholangiocytes",2.64498703808281
+"Inppl1","Head group and backbone","Hepatocytes",3.85247199427698
+"Inppl1","Head group and backbone","Endothelial cells",5.03710599088824
+"Inppl1","Head group and backbone","Stellate cells",4.02245922430232
+"Inppl1","Head group and backbone","Immune cells",5.00121428310473
+"Inppl1","Head group and backbone","Cholangiocytes",3.74940182421597
+"Kat5","Head group and backbone","Hepatocytes",3.14960245578863
+"Kat5","Head group and backbone","Endothelial cells",3.19662744110924
+"Kat5","Head group and backbone","Stellate cells",3.45612299446065
+"Kat5","Head group and backbone","Immune cells",3.86828057199177
+"Kat5","Head group and backbone","Cholangiocytes",3.31680255667387
+"Lcat","Head group and backbone","Hepatocytes",5.62319274207642
+"Lcat","Head group and backbone","Endothelial cells",4.05335099146551
+"Lcat","Head group and backbone","Stellate cells",4.30254196951838
+"Lcat","Head group and backbone","Immune cells",3.99548524213688
+"Lcat","Head group and backbone","Cholangiocytes",3.83831113626147
+"Lipc","Head group and backbone","Hepatocytes",9.8942951962761
+"Lipc","Head group and backbone","Endothelial cells",6.74607769282849
+"Lipc","Head group and backbone","Stellate cells",6.63470207711152
+"Lipc","Head group and backbone","Immune cells",7.44196782767857
+"Lipc","Head group and backbone","Cholangiocytes",7.37525798158844
+"Lipe","Head group and backbone","Hepatocytes",4.56618358504522
+"Lipe","Head group and backbone","Endothelial cells",4.45503787163133
+"Lipe","Head group and backbone","Stellate cells",3.85341155929055
+"Lipe","Head group and backbone","Immune cells",4.97208054607825
+"Lipe","Head group and backbone","Cholangiocytes",4.05576687347522
+"Lpin1","Head group and backbone","Hepatocytes",8.08504431328706
+"Lpin1","Head group and backbone","Endothelial cells",6.07502594345145
+"Lpin1","Head group and backbone","Stellate cells",5.54205979610073
+"Lpin1","Head group and backbone","Immune cells",6.20831150414794
+"Lpin1","Head group and backbone","Cholangiocytes",6.4987044580064
+"Mtmr3","Head group and backbone","Hepatocytes",7.88701959450837
+"Mtmr3","Head group and backbone","Endothelial cells",8.44799758641236
+"Mtmr3","Head group and backbone","Stellate cells",8.14484810672634
+"Mtmr3","Head group and backbone","Immune cells",8.4915340440262
+"Mtmr3","Head group and backbone","Cholangiocytes",8.17336849891309
+"Mtmr4","Head group and backbone","Hepatocytes",5.46260239536102
+"Mtmr4","Head group and backbone","Endothelial cells",4.90959439967182
+"Mtmr4","Head group and backbone","Stellate cells",5.44454185746122
+"Mtmr4","Head group and backbone","Immune cells",5.01944533569841
+"Mtmr4","Head group and backbone","Cholangiocytes",4.25380564658112
+"Nceh1","Head group and backbone","Hepatocytes",5.93002253959583
+"Nceh1","Head group and backbone","Endothelial cells",5.24938306171143
+"Nceh1","Head group and backbone","Stellate cells",4.32535848151215
+"Nceh1","Head group and backbone","Immune cells",6.62996621226994
+"Nceh1","Head group and backbone","Cholangiocytes",5.97412360278448
+"Osbp","Head group and backbone","Hepatocytes",5.92725089890074
+"Osbp","Head group and backbone","Endothelial cells",5.80743850136307
+"Osbp","Head group and backbone","Stellate cells",5.49021822560217
+"Osbp","Head group and backbone","Immune cells",5.74519499588947
+"Osbp","Head group and backbone","Cholangiocytes",5.44051262166968
+"Pcyt1a","Head group and backbone","Hepatocytes",6.38497199132826
+"Pcyt1a","Head group and backbone","Endothelial cells",5.86596092529426
+"Pcyt1a","Head group and backbone","Stellate cells",5.50627265290583
+"Pcyt1a","Head group and backbone","Immune cells",5.91517207098464
+"Pcyt1a","Head group and backbone","Cholangiocytes",5.70460395491833
+"Pcyt1b","Head group and backbone","Hepatocytes",1.8948636773183
+"Pcyt1b","Head group and backbone","Endothelial cells",1.54104228653814
+"Pcyt1b","Head group and backbone","Stellate cells",1.32711533700296
+"Pcyt1b","Head group and backbone","Immune cells",2.19544537223351
+"Pcyt1b","Head group and backbone","Cholangiocytes",5.5196794366857
+"Pcyt2","Head group and backbone","Hepatocytes",9.2896647203965
+"Pcyt2","Head group and backbone","Endothelial cells",6.72142973617163
+"Pcyt2","Head group and backbone","Stellate cells",6.5791794152123
+"Pcyt2","Head group and backbone","Immune cells",7.20238311427453
+"Pcyt2","Head group and backbone","Cholangiocytes",7.5539792783211
+"Pemt","Head group and backbone","Hepatocytes",7.91522629367652
+"Pemt","Head group and backbone","Endothelial cells",5.30994368924507
+"Pemt","Head group and backbone","Stellate cells",5.1636830257803
+"Pemt","Head group and backbone","Immune cells",5.74103541645585
+"Pemt","Head group and backbone","Cholangiocytes",5.6722715751567
+"Pex7","Head group and backbone","Hepatocytes",7.17906687670248
+"Pex7","Head group and backbone","Endothelial cells",5.45996088912481
+"Pex7","Head group and backbone","Stellate cells",5.49447413511861
+"Pex7","Head group and backbone","Immune cells",6.13209126967419
+"Pex7","Head group and backbone","Cholangiocytes",6.55228892388671
+"Pgs1","Head group and backbone","Hepatocytes",4.08636099837982
+"Pgs1","Head group and backbone","Endothelial cells",4.50832071944691
+"Pgs1","Head group and backbone","Stellate cells",4.18710203588453
+"Pgs1","Head group and backbone","Immune cells",4.96111567435104
+"Pgs1","Head group and backbone","Cholangiocytes",3.24145808533327
+"Pi4k2a","Head group and backbone","Hepatocytes",6.18046393675513
+"Pi4k2a","Head group and backbone","Endothelial cells",5.17745414482934
+"Pi4k2a","Head group and backbone","Stellate cells",5.18369055276743
+"Pi4k2a","Head group and backbone","Immune cells",5.83496807687116
+"Pi4k2a","Head group and backbone","Cholangiocytes",5.1371566664591
+"Pi4k2b","Head group and backbone","Hepatocytes",5.85556740162749
+"Pi4k2b","Head group and backbone","Endothelial cells",4.77495440473178
+"Pi4k2b","Head group and backbone","Stellate cells",4.7881797561321
+"Pi4k2b","Head group and backbone","Immune cells",5.11042966066829
+"Pi4k2b","Head group and backbone","Cholangiocytes",5.61505172126979
+"Pi4ka","Head group and backbone","Hepatocytes",7.13222170435239
+"Pi4ka","Head group and backbone","Endothelial cells",7.79847611555165
+"Pi4ka","Head group and backbone","Stellate cells",7.37596165154755
+"Pi4ka","Head group and backbone","Immune cells",7.37317575775859
+"Pi4ka","Head group and backbone","Cholangiocytes",7.24649349062939
+"Pi4kb","Head group and backbone","Hepatocytes",6.30344584726385
+"Pi4kb","Head group and backbone","Endothelial cells",6.11564909131362
+"Pi4kb","Head group and backbone","Stellate cells",5.97868683990874
+"Pi4kb","Head group and backbone","Immune cells",6.41564071379784
+"Pi4kb","Head group and backbone","Cholangiocytes",6.08788340493736
+"Pigw","Head group and backbone","Hepatocytes",2.3578049876702
+"Pigw","Head group and backbone","Endothelial cells",1.33191621504411
+"Pigw","Head group and backbone","Stellate cells",1.14656765759436
+"Pigw","Head group and backbone","Immune cells",2.01804967813735
+"Pigw","Head group and backbone","Cholangiocytes",0.781656152192242
+"Pik3c2a","Head group and backbone","Hepatocytes",7.65993173978339
+"Pik3c2a","Head group and backbone","Endothelial cells",7.71487296895662
+"Pik3c2a","Head group and backbone","Stellate cells",7.36599293566428
+"Pik3c2a","Head group and backbone","Immune cells",7.83284989612497
+"Pik3c2a","Head group and backbone","Cholangiocytes",8.0607412281401
+"Pik3c2b","Head group and backbone","Hepatocytes",3.01072718828326
+"Pik3c2b","Head group and backbone","Endothelial cells",7.6991437699505
+"Pik3c2b","Head group and backbone","Stellate cells",4.24663427912284
+"Pik3c2b","Head group and backbone","Immune cells",5.15452083538147
+"Pik3c2b","Head group and backbone","Cholangiocytes",5.19106528186242
+"Pik3c2g","Head group and backbone","Hepatocytes",8.76067431319364
+"Pik3c2g","Head group and backbone","Endothelial cells",5.61371917459706
+"Pik3c2g","Head group and backbone","Stellate cells",5.57339111007218
+"Pik3c2g","Head group and backbone","Immune cells",6.34045614279217
+"Pik3c2g","Head group and backbone","Cholangiocytes",9.38884184542754
+"Pik3c3","Head group and backbone","Hepatocytes",5.5331609874079
+"Pik3c3","Head group and backbone","Endothelial cells",6.07229614875061
+"Pik3c3","Head group and backbone","Stellate cells",5.65931922094477
+"Pik3c3","Head group and backbone","Immune cells",6.13740961793924
+"Pik3c3","Head group and backbone","Cholangiocytes",5.8392719371317
+"Pik3ca","Head group and backbone","Hepatocytes",7.32397856138326
+"Pik3ca","Head group and backbone","Endothelial cells",7.57205767160112
+"Pik3ca","Head group and backbone","Stellate cells",8.09231626091366
+"Pik3ca","Head group and backbone","Immune cells",7.74956478636068
+"Pik3ca","Head group and backbone","Cholangiocytes",7.48026689045441
+"Pik3cb","Head group and backbone","Hepatocytes",6.07867971330973
+"Pik3cb","Head group and backbone","Endothelial cells",4.95841798363442
+"Pik3cb","Head group and backbone","Stellate cells",4.52539489840991
+"Pik3cb","Head group and backbone","Immune cells",6.69922040143372
+"Pik3cb","Head group and backbone","Cholangiocytes",6.22887012889628
+"Pik3cd","Head group and backbone","Hepatocytes",1.30095321791081
+"Pik3cd","Head group and backbone","Endothelial cells",3.45449275651183
+"Pik3cd","Head group and backbone","Stellate cells",4.00332168367509
+"Pik3cd","Head group and backbone","Immune cells",8.09505655126014
+"Pik3cd","Head group and backbone","Cholangiocytes",2.54161601445236
+"Pik3r1","Head group and backbone","Hepatocytes",8.22725361624796
+"Pik3r1","Head group and backbone","Endothelial cells",8.00316801222331
+"Pik3r1","Head group and backbone","Stellate cells",8.88639256544448
+"Pik3r1","Head group and backbone","Immune cells",8.92493442550211
+"Pik3r1","Head group and backbone","Cholangiocytes",8.00963315390772
+"Pip4k2a","Head group and backbone","Hepatocytes",2.05981416409635
+"Pip4k2a","Head group and backbone","Endothelial cells",8.66893055430028
+"Pip4k2a","Head group and backbone","Stellate cells",9.36020866116132
+"Pip4k2a","Head group and backbone","Immune cells",9.62976801024986
+"Pip4k2a","Head group and backbone","Cholangiocytes",6.60750688455753
+"Pip4k2b","Head group and backbone","Hepatocytes",5.13965017790321
+"Pip4k2b","Head group and backbone","Endothelial cells",5.03836378598671
+"Pip4k2b","Head group and backbone","Stellate cells",5.17244666807035
+"Pip4k2b","Head group and backbone","Immune cells",5.42705963314415
+"Pip4k2b","Head group and backbone","Cholangiocytes",4.70293167974691
+"Pip4k2c","Head group and backbone","Hepatocytes",3.06153452076732
+"Pip4k2c","Head group and backbone","Endothelial cells",2.21095755966309
+"Pip4k2c","Head group and backbone","Stellate cells",3.38481230164505
+"Pip4k2c","Head group and backbone","Immune cells",3.48064681255341
+"Pip4k2c","Head group and backbone","Cholangiocytes",3.17195572666383
+"Pip5k1a","Head group and backbone","Hepatocytes",6.14098981085332
+"Pip5k1a","Head group and backbone","Endothelial cells",6.40607729105592
+"Pip5k1a","Head group and backbone","Stellate cells",6.10373014536691
+"Pip5k1a","Head group and backbone","Immune cells",6.12512425257904
+"Pip5k1a","Head group and backbone","Cholangiocytes",6.11507706575448
+"Pip5k1b","Head group and backbone","Hepatocytes",3.94394931215977
+"Pip5k1b","Head group and backbone","Endothelial cells",4.22962812822861
+"Pip5k1b","Head group and backbone","Stellate cells",4.8292302917543
+"Pip5k1b","Head group and backbone","Immune cells",6.27777759015834
+"Pip5k1b","Head group and backbone","Cholangiocytes",4.28758719568025
+"Pip5k1c","Head group and backbone","Hepatocytes",3.72548617800398
+"Pip5k1c","Head group and backbone","Endothelial cells",5.77103018208419
+"Pip5k1c","Head group and backbone","Stellate cells",4.38157074167681
+"Pip5k1c","Head group and backbone","Immune cells",5.04636255596937
+"Pip5k1c","Head group and backbone","Cholangiocytes",3.92034337810577
+"Pisd","Head group and backbone","Hepatocytes",3.81319536715684
+"Pisd","Head group and backbone","Endothelial cells",3.90758201438639
+"Pisd","Head group and backbone","Stellate cells",3.05077383901494
+"Pisd","Head group and backbone","Immune cells",4.48759135003694
+"Pisd","Head group and backbone","Cholangiocytes",3.87382195455667
+"Plaat3","Head group and backbone","Hepatocytes",2.35057048796596
+"Plaat3","Head group and backbone","Endothelial cells",3.6669292878395
+"Plaat3","Head group and backbone","Stellate cells",2.5742745636085
+"Plaat3","Head group and backbone","Immune cells",5.00988777060472
+"Plaat3","Head group and backbone","Cholangiocytes",4.74149467680354
+"Plscr1","Head group and backbone","Hepatocytes",4.35160846618956
+"Plscr1","Head group and backbone","Endothelial cells",3.05283757264987
+"Plscr1","Head group and backbone","Stellate cells",6.08655272880445
+"Plscr1","Head group and backbone","Immune cells",3.33610999036832
+"Plscr1","Head group and backbone","Cholangiocytes",6.25413405536112
+"Pnpla3","Head group and backbone","Hepatocytes",4.59208487342328
+"Pnpla3","Head group and backbone","Endothelial cells",3.14595488332185
+"Pnpla3","Head group and backbone","Stellate cells",3.15009857446968
+"Pnpla3","Head group and backbone","Immune cells",3.25085229966494
+"Pnpla3","Head group and backbone","Cholangiocytes",2.42422564512518
+"Prkaa1","Head group and backbone","Hepatocytes",4.96601086432419
+"Prkaa1","Head group and backbone","Endothelial cells",6.00314336617796
+"Prkaa1","Head group and backbone","Stellate cells",5.4937526105133
+"Prkaa1","Head group and backbone","Immune cells",5.69219667419647
+"Prkaa1","Head group and backbone","Cholangiocytes",5.56585936394704
+"Prkaa2","Head group and backbone","Hepatocytes",7.78270823846676
+"Prkaa2","Head group and backbone","Endothelial cells",5.20535965965148
+"Prkaa2","Head group and backbone","Stellate cells",5.49869302336389
+"Prkaa2","Head group and backbone","Immune cells",5.551803711583
+"Prkaa2","Head group and backbone","Cholangiocytes",7.36710948796635
+"Ptdss1","Head group and backbone","Hepatocytes",5.30663916806441
+"Ptdss1","Head group and backbone","Endothelial cells",5.51668932929997
+"Ptdss1","Head group and backbone","Stellate cells",5.05573917783796
+"Ptdss1","Head group and backbone","Immune cells",5.42423558481729
+"Ptdss1","Head group and backbone","Cholangiocytes",5.12004869296825
+"Ptdss2","Head group and backbone","Hepatocytes",3.96587845386729
+"Ptdss2","Head group and backbone","Endothelial cells",3.81296552099009
+"Ptdss2","Head group and backbone","Stellate cells",3.74522626141551
+"Ptdss2","Head group and backbone","Immune cells",3.6711786397223
+"Ptdss2","Head group and backbone","Cholangiocytes",3.88910001405771
+"Ptpmt1","Head group and backbone","Hepatocytes",5.21037120683446
+"Ptpmt1","Head group and backbone","Endothelial cells",3.91395070677147
+"Ptpmt1","Head group and backbone","Stellate cells",3.6796209401425
+"Ptpmt1","Head group and backbone","Immune cells",3.96432954882177
+"Ptpmt1","Head group and backbone","Cholangiocytes",3.74634010856663
+"Ptprq","Head group and backbone","Hepatocytes",1.07290871417663
+"Ptprq","Head group and backbone","Endothelial cells",1.11748743381481
+"Ptprq","Head group and backbone","Stellate cells",4.0845000589663
+"Ptprq","Head group and backbone","Immune cells",1.05979005134956
+"Ptprq","Head group and backbone","Cholangiocytes",0.504200314366356
+"Pxmp4","Head group and backbone","Hepatocytes",8.21074991727298
+"Pxmp4","Head group and backbone","Endothelial cells",5.9772604195119
+"Pxmp4","Head group and backbone","Stellate cells",5.78385271078852
+"Pxmp4","Head group and backbone","Immune cells",6.19585222378744
+"Pxmp4","Head group and backbone","Cholangiocytes",6.32476331445318
+"Rab38","Head group and backbone","Hepatocytes",2.12516240899145
+"Rab38","Head group and backbone","Endothelial cells",1.28852750495787
+"Rab38","Head group and backbone","Stellate cells",2.10068075762445
+"Rab38","Head group and backbone","Immune cells",1.73483640399535
+"Rab38","Head group and backbone","Cholangiocytes",0.682906743228023
+"Samd8","Head group and backbone","Hepatocytes",5.96747303056081
+"Samd8","Head group and backbone","Endothelial cells",5.38277641737519
+"Samd8","Head group and backbone","Stellate cells",5.53503903811558
+"Samd8","Head group and backbone","Immune cells",6.26160701899804
+"Samd8","Head group and backbone","Cholangiocytes",5.51831924798751
+"Selenoi","Head group and backbone","Hepatocytes",7.02762300437421
+"Selenoi","Head group and backbone","Endothelial cells",5.88831279310765
+"Selenoi","Head group and backbone","Stellate cells",5.54157978717193
+"Selenoi","Head group and backbone","Immune cells",5.64003672778782
+"Selenoi","Head group and backbone","Cholangiocytes",6.07217980880704
+"Serinc1","Head group and backbone","Hepatocytes",5.60476429693739
+"Serinc1","Head group and backbone","Endothelial cells",5.55705195593512
+"Serinc1","Head group and backbone","Stellate cells",5.70947258095927
+"Serinc1","Head group and backbone","Immune cells",5.71880521674328
+"Serinc1","Head group and backbone","Cholangiocytes",5.82364059416101
+"Serinc2","Head group and backbone","Hepatocytes",2.59907464041718
+"Serinc2","Head group and backbone","Endothelial cells",1.29152579538254
+"Serinc2","Head group and backbone","Stellate cells",1.19580648895905
+"Serinc2","Head group and backbone","Immune cells",1.28516710916191
+"Serinc2","Head group and backbone","Cholangiocytes",5.10741132946139
+"Serinc5","Head group and backbone","Hepatocytes",5.86127444245261
+"Serinc5","Head group and backbone","Endothelial cells",5.73706892931827
+"Serinc5","Head group and backbone","Stellate cells",6.82451159818509
+"Serinc5","Head group and backbone","Immune cells",5.60793349202291
+"Serinc5","Head group and backbone","Cholangiocytes",5.91853673895767
+"Sgms1","Head group and backbone","Hepatocytes",7.98240463654704
+"Sgms1","Head group and backbone","Endothelial cells",9.52308333594214
+"Sgms1","Head group and backbone","Stellate cells",9.23785047709094
+"Sgms1","Head group and backbone","Immune cells",8.36791751701032
+"Sgms1","Head group and backbone","Cholangiocytes",7.84641818213707
+"Sgms2","Head group and backbone","Hepatocytes",5.40840504901277
+"Sgms2","Head group and backbone","Endothelial cells",3.36899695297349
+"Sgms2","Head group and backbone","Stellate cells",3.57542287053214
+"Sgms2","Head group and backbone","Immune cells",3.81421963484651
+"Sgms2","Head group and backbone","Cholangiocytes",5.73550728558897
+"Sh3glb1","Head group and backbone","Hepatocytes",6.39369994987821
+"Sh3glb1","Head group and backbone","Endothelial cells",7.60660865354198
+"Sh3glb1","Head group and backbone","Stellate cells",7.50255576473428
+"Sh3glb1","Head group and backbone","Immune cells",8.05900706830735
+"Sh3glb1","Head group and backbone","Cholangiocytes",6.7835338477973
+"Smg1","Head group and backbone","Hepatocytes",8.26538934194003
+"Smg1","Head group and backbone","Endothelial cells",8.55094788836211
+"Smg1","Head group and backbone","Stellate cells",8.38540453280053
+"Smg1","Head group and backbone","Immune cells",8.98110762652812
+"Smg1","Head group and backbone","Cholangiocytes",8.40761215868695
+"Smpd1","Head group and backbone","Hepatocytes",2.46287088174522
+"Smpd1","Head group and backbone","Endothelial cells",1.9527178992929
+"Smpd1","Head group and backbone","Stellate cells",1.93414730658536
+"Smpd1","Head group and backbone","Immune cells",2.07501009621533
+"Smpd1","Head group and backbone","Cholangiocytes",1.40172469124128
+"Smpd2","Head group and backbone","Hepatocytes",3.74709195699027
+"Smpd2","Head group and backbone","Endothelial cells",3.52489373708156
+"Smpd2","Head group and backbone","Stellate cells",3.12504100026584
+"Smpd2","Head group and backbone","Immune cells",3.18113237138686
+"Smpd2","Head group and backbone","Cholangiocytes",3.10319190193729
+"Smpd3","Head group and backbone","Hepatocytes",2.26463455401852
+"Smpd3","Head group and backbone","Endothelial cells",2.171896022246
+"Smpd3","Head group and backbone","Stellate cells",4.11156174243242
+"Smpd3","Head group and backbone","Immune cells",2.84765671366759
+"Smpd3","Head group and backbone","Cholangiocytes",5.29836708147874
+"Smpd4","Head group and backbone","Hepatocytes",4.51865156443473
+"Smpd4","Head group and backbone","Endothelial cells",4.68644810330817
+"Smpd4","Head group and backbone","Stellate cells",4.68566433653507
+"Smpd4","Head group and backbone","Immune cells",4.61536837940907
+"Smpd4","Head group and backbone","Cholangiocytes",4.14962125982672
+"Smpd5","Head group and backbone","Hepatocytes",0.963003575600428
+"Smpd5","Head group and backbone","Endothelial cells",0.652810715071509
+"Smpd5","Head group and backbone","Stellate cells",0.650708247722393
+"Smpd5","Head group and backbone","Immune cells",1.43593210821924
+"Smpd5","Head group and backbone","Cholangiocytes",0.726351053224307
+"Smpdl3a","Head group and backbone","Hepatocytes",2.57280364463949
+"Smpdl3a","Head group and backbone","Endothelial cells",2.68890034655108
+"Smpdl3a","Head group and backbone","Stellate cells",2.50664426316922
+"Smpdl3a","Head group and backbone","Immune cells",5.74443780281379
+"Smpdl3a","Head group and backbone","Cholangiocytes",2.77605711049416
+"Smpdl3b","Head group and backbone","Hepatocytes",1.27838747350744
+"Smpdl3b","Head group and backbone","Endothelial cells",1.67102959987883
+"Smpdl3b","Head group and backbone","Stellate cells",1.23478977045411
+"Smpdl3b","Head group and backbone","Immune cells",3.10656219715312
+"Smpdl3b","Head group and backbone","Cholangiocytes",0.742930700538188
+"Tamm41","Head group and backbone","Hepatocytes",2.97158763968447
+"Tamm41","Head group and backbone","Endothelial cells",3.8470659931028
+"Tamm41","Head group and backbone","Stellate cells",3.48549773435374
+"Tamm41","Head group and backbone","Immune cells",3.79078958684928
+"Tamm41","Head group and backbone","Cholangiocytes",3.68123421514116
+"Tmem86b","Head group and backbone","Hepatocytes",3.75408295503914
+"Tmem86b","Head group and backbone","Endothelial cells",2.91837081462055
+"Tmem86b","Head group and backbone","Stellate cells",2.52817932258204
+"Tmem86b","Head group and backbone","Immune cells",3.19645875497399
+"Tmem86b","Head group and backbone","Cholangiocytes",2.66529074111979
+"Vapa","Head group and backbone","Hepatocytes",6.9173523365875
+"Vapa","Head group and backbone","Endothelial cells",7.01734112379598
+"Vapa","Head group and backbone","Stellate cells",6.985613147209
+"Vapa","Head group and backbone","Immune cells",7.27262007526407
+"Vapa","Head group and backbone","Cholangiocytes",7.1576038386705
+"Aadac","Storage and mobilisation","Hepatocytes",7.18659312194639
+"Aadac","Storage and mobilisation","Endothelial cells",4.6464042212472
+"Aadac","Storage and mobilisation","Stellate cells",4.38339596644206
+"Aadac","Storage and mobilisation","Immune cells",5.00265882382956
+"Aadac","Storage and mobilisation","Cholangiocytes",6.07997391631278
+"Abhd12","Storage and mobilisation","Hepatocytes",5.36232565862857
+"Abhd12","Storage and mobilisation","Endothelial cells",5.49311728127535
+"Abhd12","Storage and mobilisation","Stellate cells",5.56720481149271
+"Abhd12","Storage and mobilisation","Immune cells",7.76694255799804
+"Abhd12","Storage and mobilisation","Cholangiocytes",5.22910139840586
+"Abhd16a","Storage and mobilisation","Hepatocytes",3.96385561717347
+"Abhd16a","Storage and mobilisation","Endothelial cells",4.59481970407844
+"Abhd16a","Storage and mobilisation","Stellate cells",4.15217984139286
+"Abhd16a","Storage and mobilisation","Immune cells",4.32919653571991
+"Abhd16a","Storage and mobilisation","Cholangiocytes",3.50767553359064
+"Abhd2","Storage and mobilisation","Hepatocytes",5.86319328445486
+"Abhd2","Storage and mobilisation","Endothelial cells",5.18803216639655
+"Abhd2","Storage and mobilisation","Stellate cells",6.60950292737232
+"Abhd2","Storage and mobilisation","Immune cells",5.6685562380692
+"Abhd2","Storage and mobilisation","Cholangiocytes",7.37777757430514
+"Abhd6","Storage and mobilisation","Hepatocytes",6.690937369455
+"Abhd6","Storage and mobilisation","Endothelial cells",6.22694628529572
+"Abhd6","Storage and mobilisation","Stellate cells",4.98223493452542
+"Abhd6","Storage and mobilisation","Immune cells",5.40448946373008
+"Abhd6","Storage and mobilisation","Cholangiocytes",5.7505221649023
+"Awat2","Storage and mobilisation","Hepatocytes",3.42472121734751
+"Awat2","Storage and mobilisation","Endothelial cells",1.79976295808963
+"Awat2","Storage and mobilisation","Stellate cells",1.95804736890078
+"Awat2","Storage and mobilisation","Immune cells",2.21005373282114
+"Awat2","Storage and mobilisation","Cholangiocytes",2.68123313830782
+"Ces1d","Storage and mobilisation","Hepatocytes",8.19983924114987
+"Ces1d","Storage and mobilisation","Endothelial cells",5.89743415312551
+"Ces1d","Storage and mobilisation","Stellate cells",5.80549208055436
+"Ces1d","Storage and mobilisation","Immune cells",6.0918990943181
+"Ces1d","Storage and mobilisation","Cholangiocytes",7.67430901398016
+"Daglb","Storage and mobilisation","Hepatocytes",4.13692605594276
+"Daglb","Storage and mobilisation","Endothelial cells",3.72551095106369
+"Daglb","Storage and mobilisation","Stellate cells",4.30362740041795
+"Daglb","Storage and mobilisation","Immune cells",5.57543360000845
+"Daglb","Storage and mobilisation","Cholangiocytes",3.15556741956559
+"Ddhd2","Storage and mobilisation","Hepatocytes",6.43374745645729
+"Ddhd2","Storage and mobilisation","Endothelial cells",5.62130519704483
+"Ddhd2","Storage and mobilisation","Stellate cells",5.683655541614
+"Ddhd2","Storage and mobilisation","Immune cells",5.6210140324619
+"Ddhd2","Storage and mobilisation","Cholangiocytes",5.65791474389834
+"Dgat1","Storage and mobilisation","Hepatocytes",4.56834822986982
+"Dgat1","Storage and mobilisation","Endothelial cells",4.0378131398365
+"Dgat1","Storage and mobilisation","Stellate cells",4.05801650582842
+"Dgat1","Storage and mobilisation","Immune cells",4.42666286234417
+"Dgat1","Storage and mobilisation","Cholangiocytes",3.93201131216378
+"Dgat2","Storage and mobilisation","Hepatocytes",8.03759964099771
+"Dgat2","Storage and mobilisation","Endothelial cells",5.89463763516674
+"Dgat2","Storage and mobilisation","Stellate cells",5.86516578075926
+"Dgat2","Storage and mobilisation","Immune cells",6.08775915083726
+"Dgat2","Storage and mobilisation","Cholangiocytes",6.37585330809259
+"Faah","Storage and mobilisation","Hepatocytes",6.85375980121743
+"Faah","Storage and mobilisation","Endothelial cells",4.24563037550792
+"Faah","Storage and mobilisation","Stellate cells",4.18678799748948
+"Faah","Storage and mobilisation","Immune cells",5.02802774671607
+"Faah","Storage and mobilisation","Cholangiocytes",5.80224613041409
+"Fabp1","Storage and mobilisation","Hepatocytes",8.74298085413283
+"Fabp1","Storage and mobilisation","Endothelial cells",7.18823471269866
+"Fabp1","Storage and mobilisation","Stellate cells",7.05188593000661
+"Fabp1","Storage and mobilisation","Immune cells",7.17906157802806
+"Fabp1","Storage and mobilisation","Cholangiocytes",7.33155872164428
+"Fabp2","Storage and mobilisation","Hepatocytes",2.56212789664125
+"Fabp2","Storage and mobilisation","Endothelial cells",1.62707918995357
+"Fabp2","Storage and mobilisation","Stellate cells",1.33338305989311
+"Fabp2","Storage and mobilisation","Immune cells",1.7351423843996
+"Fabp2","Storage and mobilisation","Cholangiocytes",0.9996640029251
+"Gpat3","Storage and mobilisation","Hepatocytes",4.3633415334302
+"Gpat3","Storage and mobilisation","Endothelial cells",4.06815227719254
+"Gpat3","Storage and mobilisation","Stellate cells",3.1967843426544
+"Gpat3","Storage and mobilisation","Immune cells",3.55043751297827
+"Gpat3","Storage and mobilisation","Cholangiocytes",3.52780325782823
+"Lipg","Storage and mobilisation","Hepatocytes",5.12920986188602
+"Lipg","Storage and mobilisation","Endothelial cells",2.45739895957083
+"Lipg","Storage and mobilisation","Stellate cells",3.19659226262965
+"Lipg","Storage and mobilisation","Immune cells",3.01445184598192
+"Lipg","Storage and mobilisation","Cholangiocytes",2.1473060387631
+"Lpin2","Storage and mobilisation","Hepatocytes",9.80264258589226
+"Lpin2","Storage and mobilisation","Endothelial cells",7.64162937141913
+"Lpin2","Storage and mobilisation","Stellate cells",7.76660731343104
+"Lpin2","Storage and mobilisation","Immune cells",8.54957016931851
+"Lpin2","Storage and mobilisation","Cholangiocytes",8.178716953692
+"Lpin3","Storage and mobilisation","Hepatocytes",2.23379216557005
+"Lpin3","Storage and mobilisation","Endothelial cells",5.22097042372859
+"Lpin3","Storage and mobilisation","Stellate cells",3.17941603783895
+"Lpin3","Storage and mobilisation","Immune cells",1.81009013113781
+"Lpin3","Storage and mobilisation","Cholangiocytes",2.06371688978849
+"Lpl","Storage and mobilisation","Hepatocytes",3.43064224111791
+"Lpl","Storage and mobilisation","Endothelial cells",3.07170806143917
+"Lpl","Storage and mobilisation","Stellate cells",5.43496597413493
+"Lpl","Storage and mobilisation","Immune cells",6.85522795535328
+"Lpl","Storage and mobilisation","Cholangiocytes",3.50121478116847
+"Lypla2","Storage and mobilisation","Hepatocytes",4.31678600001631
+"Lypla2","Storage and mobilisation","Endothelial cells",3.52302793102275
+"Lypla2","Storage and mobilisation","Stellate cells",3.47487432404065
+"Lypla2","Storage and mobilisation","Immune cells",4.15577547428095
+"Lypla2","Storage and mobilisation","Cholangiocytes",3.45206327522122
+"Mfsd2a","Storage and mobilisation","Hepatocytes",6.25408702311166
+"Mfsd2a","Storage and mobilisation","Endothelial cells",3.47689533117208
+"Mfsd2a","Storage and mobilisation","Stellate cells",3.16253364662629
+"Mfsd2a","Storage and mobilisation","Immune cells",3.87808586041586
+"Mfsd2a","Storage and mobilisation","Cholangiocytes",3.72221551396378
+"Mgll","Storage and mobilisation","Hepatocytes",8.34557086476454
+"Mgll","Storage and mobilisation","Endothelial cells",8.51978438767504
+"Mgll","Storage and mobilisation","Stellate cells",7.68640776097942
+"Mgll","Storage and mobilisation","Immune cells",6.66621699785035
+"Mgll","Storage and mobilisation","Cholangiocytes",6.84877649233473
+"Mogat1","Storage and mobilisation","Hepatocytes",0.621979464932228
+"Mogat1","Storage and mobilisation","Endothelial cells",0.283367414942716
+"Mogat1","Storage and mobilisation","Stellate cells",0.216452829311509
+"Mogat1","Storage and mobilisation","Immune cells",0.391750186887715
+"Mogat1","Storage and mobilisation","Cholangiocytes",0
+"Pla2g4a","Storage and mobilisation","Hepatocytes",1.91174304349432
+"Pla2g4a","Storage and mobilisation","Endothelial cells",2.10689491630228
+"Pla2g4a","Storage and mobilisation","Stellate cells",4.91156579389219
+"Pla2g4a","Storage and mobilisation","Immune cells",8.40823521535403
+"Pla2g4a","Storage and mobilisation","Cholangiocytes",3.50616985671323
+"Plpp1","Storage and mobilisation","Hepatocytes",4.46397685566106
+"Plpp1","Storage and mobilisation","Endothelial cells",11.1753204439316
+"Plpp1","Storage and mobilisation","Stellate cells",8.11380529386208
+"Plpp1","Storage and mobilisation","Immune cells",7.4513957011549
+"Plpp1","Storage and mobilisation","Cholangiocytes",6.22044515069995
+"Pnliprp1","Storage and mobilisation","Hepatocytes",2.12524586732574
+"Pnliprp1","Storage and mobilisation","Endothelial cells",2.03311384199612
+"Pnliprp1","Storage and mobilisation","Stellate cells",2.05793424422174
+"Pnliprp1","Storage and mobilisation","Immune cells",1.92193438561569
+"Pnliprp1","Storage and mobilisation","Cholangiocytes",1.54958857953639
+"Pnpla1","Storage and mobilisation","Hepatocytes",0.711605049526794
+"Pnpla1","Storage and mobilisation","Endothelial cells",0.576026158222902
+"Pnpla1","Storage and mobilisation","Stellate cells",0.642685673113397
+"Pnpla1","Storage and mobilisation","Immune cells",0.859120760350644
+"Pnpla1","Storage and mobilisation","Cholangiocytes",0.367836140091586
+"Pnpla2","Storage and mobilisation","Hepatocytes",3.09278322062128
+"Pnpla2","Storage and mobilisation","Endothelial cells",2.78528289947635
+"Pnpla2","Storage and mobilisation","Stellate cells",2.48930183639352
+"Pnpla2","Storage and mobilisation","Immune cells",3.52651821210156
+"Pnpla2","Storage and mobilisation","Cholangiocytes",2.13024548881816
+"Scp2","Storage and mobilisation","Hepatocytes",9.1460038281637
+"Scp2","Storage and mobilisation","Endothelial cells",6.96191004016361
+"Scp2","Storage and mobilisation","Stellate cells",6.90291534765807
+"Scp2","Storage and mobilisation","Immune cells",7.23295853115079
+"Scp2","Storage and mobilisation","Cholangiocytes",7.42812512767316
+"Tmem68","Storage and mobilisation","Hepatocytes",4.66372466252972
+"Tmem68","Storage and mobilisation","Endothelial cells",4.97517932715639
+"Tmem68","Storage and mobilisation","Stellate cells",4.77753975432553
+"Tmem68","Storage and mobilisation","Immune cells",5.23263193717773
+"Tmem68","Storage and mobilisation","Cholangiocytes",4.60083161510374
+"Apoc1","Phospholipid remodelling","Hepatocytes",8.10484618631204
+"Apoc1","Phospholipid remodelling","Endothelial cells",7.82748984460578
+"Apoc1","Phospholipid remodelling","Stellate cells",7.71083216604013
+"Apoc1","Phospholipid remodelling","Immune cells",7.82897321297791
+"Apoc1","Phospholipid remodelling","Cholangiocytes",7.87973958047926
+"Dbi","Phospholipid remodelling","Hepatocytes",6.45897538822589
+"Dbi","Phospholipid remodelling","Endothelial cells",5.51184129425031
+"Dbi","Phospholipid remodelling","Stellate cells",5.35997085892243
+"Dbi","Phospholipid remodelling","Immune cells",5.41730620874111
+"Dbi","Phospholipid remodelling","Cholangiocytes",6.33008815753512
+"Enpp2","Phospholipid remodelling","Hepatocytes",6.50636366684852
+"Enpp2","Phospholipid remodelling","Endothelial cells",3.66096167517413
+"Enpp2","Phospholipid remodelling","Stellate cells",4.07386248358571
+"Enpp2","Phospholipid remodelling","Immune cells",4.44480626031754
+"Enpp2","Phospholipid remodelling","Cholangiocytes",3.8843374547633
+"Gdpd3","Phospholipid remodelling","Hepatocytes",2.46257308959161
+"Gdpd3","Phospholipid remodelling","Endothelial cells",4.05861336976078
+"Gdpd3","Phospholipid remodelling","Stellate cells",4.14950825163464
+"Gdpd3","Phospholipid remodelling","Immune cells",3.48049184401053
+"Gdpd3","Phospholipid remodelling","Cholangiocytes",3.20144668144132
+"Gpcpd1","Phospholipid remodelling","Hepatocytes",7.9662793722372
+"Gpcpd1","Phospholipid remodelling","Endothelial cells",7.19222607323156
+"Gpcpd1","Phospholipid remodelling","Stellate cells",7.27711489670435
+"Gpcpd1","Phospholipid remodelling","Immune cells",8.30983036651454
+"Gpcpd1","Phospholipid remodelling","Cholangiocytes",6.94636951426512
+"Inpp5f","Phospholipid remodelling","Hepatocytes",6.93729774740024
+"Inpp5f","Phospholipid remodelling","Endothelial cells",6.15944273132954
+"Inpp5f","Phospholipid remodelling","Stellate cells",5.82057582418689
+"Inpp5f","Phospholipid remodelling","Immune cells",6.40586636567507
+"Inpp5f","Phospholipid remodelling","Cholangiocytes",6.58185424664504
+"Lclat1","Phospholipid remodelling","Hepatocytes",6.76228326369232
+"Lclat1","Phospholipid remodelling","Endothelial cells",6.39044764201577
+"Lclat1","Phospholipid remodelling","Stellate cells",6.44931057807595
+"Lclat1","Phospholipid remodelling","Immune cells",6.69565359405234
+"Lclat1","Phospholipid remodelling","Cholangiocytes",5.85635364245979
+"Ldlr","Phospholipid remodelling","Hepatocytes",8.21397764588754
+"Ldlr","Phospholipid remodelling","Endothelial cells",5.72849886388325
+"Ldlr","Phospholipid remodelling","Stellate cells",5.65815369473323
+"Ldlr","Phospholipid remodelling","Immune cells",6.56593287244498
+"Ldlr","Phospholipid remodelling","Cholangiocytes",7.26748087034453
+"Lpcat1","Phospholipid remodelling","Hepatocytes",0.9165993248498
+"Lpcat1","Phospholipid remodelling","Endothelial cells",5.59847613191545
+"Lpcat1","Phospholipid remodelling","Stellate cells",4.77942995737684
+"Lpcat1","Phospholipid remodelling","Immune cells",4.83495935298319
+"Lpcat1","Phospholipid remodelling","Cholangiocytes",3.67362387406196
+"Lpcat2","Phospholipid remodelling","Hepatocytes",0.707569431645827
+"Lpcat2","Phospholipid remodelling","Endothelial cells",1.30974012912808
+"Lpcat2","Phospholipid remodelling","Stellate cells",4.03339112376014
+"Lpcat2","Phospholipid remodelling","Immune cells",7.87093428361697
+"Lpcat2","Phospholipid remodelling","Cholangiocytes",3.97269638773534
+"Lpcat3","Phospholipid remodelling","Hepatocytes",8.46481982004837
+"Lpcat3","Phospholipid remodelling","Endothelial cells",6.50680405887753
+"Lpcat3","Phospholipid remodelling","Stellate cells",6.32137714337844
+"Lpcat3","Phospholipid remodelling","Immune cells",6.90903973517001
+"Lpcat3","Phospholipid remodelling","Cholangiocytes",7.25729828525405
+"Lpgat1","Phospholipid remodelling","Hepatocytes",8.11678571754422
+"Lpgat1","Phospholipid remodelling","Endothelial cells",7.20381594662183
+"Lpgat1","Phospholipid remodelling","Stellate cells",6.68331895589597
+"Lpgat1","Phospholipid remodelling","Immune cells",7.46582138033866
+"Lpgat1","Phospholipid remodelling","Cholangiocytes",7.81191580035016
+"Mboat1","Phospholipid remodelling","Hepatocytes",0.972799128615791
+"Mboat1","Phospholipid remodelling","Endothelial cells",1.12254467120584
+"Mboat1","Phospholipid remodelling","Stellate cells",2.07682387709281
+"Mboat1","Phospholipid remodelling","Immune cells",3.24073567949522
+"Mboat1","Phospholipid remodelling","Cholangiocytes",6.77661866924968
+"Mboat2","Phospholipid remodelling","Hepatocytes",1.43142044265826
+"Mboat2","Phospholipid remodelling","Endothelial cells",1.12468523119754
+"Mboat2","Phospholipid remodelling","Stellate cells",3.95579464283726
+"Mboat2","Phospholipid remodelling","Immune cells",1.35684961263105
+"Mboat2","Phospholipid remodelling","Cholangiocytes",3.64609954796083
+"Mboat7","Phospholipid remodelling","Hepatocytes",4.20182347964432
+"Mboat7","Phospholipid remodelling","Endothelial cells",3.20464531001482
+"Mboat7","Phospholipid remodelling","Stellate cells",3.95882654269735
+"Mboat7","Phospholipid remodelling","Immune cells",4.28688049227644
+"Mboat7","Phospholipid remodelling","Cholangiocytes",3.65498719185235
+"Nr1h2","Phospholipid remodelling","Hepatocytes",3.51657851420271
+"Nr1h2","Phospholipid remodelling","Endothelial cells",3.59382002561092
+"Nr1h2","Phospholipid remodelling","Stellate cells",3.52488501878234
+"Nr1h2","Phospholipid remodelling","Immune cells",4.26770683106866
+"Nr1h2","Phospholipid remodelling","Cholangiocytes",2.66701461055638
+"Nr1h3","Phospholipid remodelling","Hepatocytes",5.47130246348802
+"Nr1h3","Phospholipid remodelling","Endothelial cells",3.36246359645028
+"Nr1h3","Phospholipid remodelling","Stellate cells",4.0185879558699
+"Nr1h3","Phospholipid remodelling","Immune cells",7.36451961634618
+"Nr1h3","Phospholipid remodelling","Cholangiocytes",3.82783952799565
+"Pla2g10","Phospholipid remodelling","Hepatocytes",1.20590154419801
+"Pla2g10","Phospholipid remodelling","Endothelial cells",0.994139821103214
+"Pla2g10","Phospholipid remodelling","Stellate cells",0.952711465659706
+"Pla2g10","Phospholipid remodelling","Immune cells",1.20880766005478
+"Pla2g10","Phospholipid remodelling","Cholangiocytes",0.867025115438504
+"Pla2g15","Phospholipid remodelling","Hepatocytes",1.99098622797075
+"Pla2g15","Phospholipid remodelling","Endothelial cells",1.44349589348688
+"Pla2g15","Phospholipid remodelling","Stellate cells",2.43633916578158
+"Pla2g15","Phospholipid remodelling","Immune cells",5.09397578372922
+"Pla2g15","Phospholipid remodelling","Cholangiocytes",2.05401912681715
+"Plb1","Phospholipid remodelling","Hepatocytes",1.50822869083413
+"Plb1","Phospholipid remodelling","Endothelial cells",1.47691123171802
+"Plb1","Phospholipid remodelling","Stellate cells",1.41851185408889
+"Plb1","Phospholipid remodelling","Immune cells",1.43091961911898
+"Plb1","Phospholipid remodelling","Cholangiocytes",0.638456780661214
+"Plcb1","Phospholipid remodelling","Hepatocytes",10.565703736776
+"Plcb1","Phospholipid remodelling","Endothelial cells",9.46629620748738
+"Plcb1","Phospholipid remodelling","Stellate cells",9.40293777513229
+"Plcb1","Phospholipid remodelling","Immune cells",8.57976331155856
+"Plcb1","Phospholipid remodelling","Cholangiocytes",9.84785654326892
+"Plcb3","Phospholipid remodelling","Hepatocytes",3.74217683865604
+"Plcb3","Phospholipid remodelling","Endothelial cells",4.90131302722961
+"Plcb3","Phospholipid remodelling","Stellate cells",4.34172921243341
+"Plcb3","Phospholipid remodelling","Immune cells",4.60491646598815
+"Plcb3","Phospholipid remodelling","Cholangiocytes",3.89258532245692
+"Plcg1","Phospholipid remodelling","Hepatocytes",5.72105050463839
+"Plcg1","Phospholipid remodelling","Endothelial cells",7.2447948096144
+"Plcg1","Phospholipid remodelling","Stellate cells",6.0480957644052
+"Plcg1","Phospholipid remodelling","Immune cells",5.33410333142103
+"Plcg1","Phospholipid remodelling","Cholangiocytes",5.80731986249797
+"Pnpla7","Phospholipid remodelling","Hepatocytes",6.56651497309473
+"Pnpla7","Phospholipid remodelling","Endothelial cells",5.82362868407502
+"Pnpla7","Phospholipid remodelling","Stellate cells",5.36550177127071
+"Pnpla7","Phospholipid remodelling","Immune cells",7.42414653283083
+"Pnpla7","Phospholipid remodelling","Cholangiocytes",5.63733689937115
+"Pnpla8","Phospholipid remodelling","Hepatocytes",7.5808863976264
+"Pnpla8","Phospholipid remodelling","Endothelial cells",6.73004091901835
+"Pnpla8","Phospholipid remodelling","Stellate cells",6.74772255879949
+"Pnpla8","Phospholipid remodelling","Immune cells",6.84836629635646
+"Pnpla8","Phospholipid remodelling","Cholangiocytes",7.03225157520709
+"Prdx6","Phospholipid remodelling","Hepatocytes",7.22636586398851
+"Prdx6","Phospholipid remodelling","Endothelial cells",5.50480631491813
+"Prdx6","Phospholipid remodelling","Stellate cells",5.49788006682923
+"Prdx6","Phospholipid remodelling","Immune cells",5.59193093744407
+"Prdx6","Phospholipid remodelling","Cholangiocytes",5.92186658025863
+"Scarb1","Phospholipid remodelling","Hepatocytes",7.29336316289198
+"Scarb1","Phospholipid remodelling","Endothelial cells",6.58228539203221
+"Scarb1","Phospholipid remodelling","Stellate cells",6.59229054339076
+"Scarb1","Phospholipid remodelling","Immune cells",7.05345206518843
+"Scarb1","Phospholipid remodelling","Cholangiocytes",5.93255575643819
+"Tafazzin","Phospholipid remodelling","Hepatocytes",5.62194025101432
+"Tafazzin","Phospholipid remodelling","Endothelial cells",5.28931230471666
+"Tafazzin","Phospholipid remodelling","Stellate cells",5.20078589263507
+"Tafazzin","Phospholipid remodelling","Immune cells",5.71282276547255
+"Tafazzin","Phospholipid remodelling","Cholangiocytes",5.52564877313198

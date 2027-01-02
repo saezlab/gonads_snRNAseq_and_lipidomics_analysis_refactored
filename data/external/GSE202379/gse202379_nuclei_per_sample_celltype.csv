@@ -1,0 +1,525 @@
+"sample","cell_type","n_nuclei"
+"SLX-19591-SIGAA4","B-cell 1",7
+"SLX-19750-SITTC3","B-cell 1",11
+"SLX-19750-SITTD3","B-cell 1",4
+"SLX-19940-SITTA2","B-cell 1",6
+"SLX-19940-SITTC2","B-cell 1",7
+"SLX-20150-SITTA5","B-cell 1",2
+"SLX-20150-SITTB5","B-cell 1",3
+"SLX-20150-SITTH12","B-cell 1",2
+"SLX-20266-SITTC1","B-cell 1",5
+"SLX-20266-SITTD1","B-cell 1",10
+"SLX-20266-SITTE1","B-cell 1",9
+"SLX-20270-SITTA3","B-cell 1",4
+"SLX-20270-SITTB8","B-cell 1",1
+"SLX-20289-SITTD9","B-cell 1",8
+"SLX-20289-SITTE9","B-cell 1",1
+"SLX-20289-SITTF9","B-cell 1",4
+"SLX-20290-SITTA6","B-cell 1",3
+"SLX-20290-SITTA7","B-cell 1",5
+"SLX-20290-SITTA9","B-cell 1",6
+"SLX-20290-SITTB9","B-cell 1",4
+"SLX-20290-SITTC9","B-cell 1",19
+"SLX-20290-SITTE5","B-cell 1",4
+"SLX-20290-SITTF5","B-cell 1",11
+"SLX-20290-SITTG5","B-cell 1",1
+"SLX-20793-SITTB5","B-cell 1",3
+"SLX-20793-SITTB6","B-cell 1",1
+"SLX-20793-SITTC5","B-cell 1",6
+"SLX-20793-SITTC6","B-cell 1",6
+"SLX-20793-SITTD5","B-cell 1",1
+"SLX-20793-SITTD6","B-cell 1",5
+"SLX-20793-SITTD9","B-cell 1",2
+"SLX-20793-SITTE9","B-cell 1",3
+"SLX-20793-SITTF5","B-cell 1",2
+"SLX-20793-SITTF9","B-cell 1",6
+"SLX-20793-SITTG5","B-cell 1",6
+"SLX-20985-SITTD3","B-cell 1",5
+"SLX-21151-SITTF7","B-cell 1",4
+"SLX-21153-SITTB12","B-cell 1",12
+"SLX-21153-SITTD12","B-cell 1",3
+"SLX-21155-SITTD1","B-cell 1",13
+"SLX-21155-SITTE1","B-cell 1",1
+"SLX-19591-SIGAA4","B-cell 2",3
+"SLX-19750-SITTC3","B-cell 2",6
+"SLX-19750-SITTD3","B-cell 2",21
+"SLX-19940-SITTA2","B-cell 2",4
+"SLX-19940-SITTC2","B-cell 2",5
+"SLX-19940-SITTE11","B-cell 2",1
+"SLX-20150-SITTA5","B-cell 2",2
+"SLX-20150-SITTB5","B-cell 2",4
+"SLX-20150-SITTH12","B-cell 2",5
+"SLX-20266-SITTC1","B-cell 2",2
+"SLX-20266-SITTD1","B-cell 2",3
+"SLX-20266-SITTE1","B-cell 2",10
+"SLX-20266-SITTG12","B-cell 2",3
+"SLX-20270-SITTA3","B-cell 2",3
+"SLX-20270-SITTB8","B-cell 2",2
+"SLX-20270-SITTF12","B-cell 2",1
+"SLX-20270-SITTF3","B-cell 2",1
+"SLX-20289-SITTD9","B-cell 2",4
+"SLX-20289-SITTF9","B-cell 2",5
+"SLX-20290-SITTA6","B-cell 2",5
+"SLX-20290-SITTA7","B-cell 2",4
+"SLX-20290-SITTA9","B-cell 2",4
+"SLX-20290-SITTC9","B-cell 2",9
+"SLX-20290-SITTD5","B-cell 2",3
+"SLX-20290-SITTE5","B-cell 2",7
+"SLX-20290-SITTF5","B-cell 2",16
+"SLX-20793-SITTB5","B-cell 2",1
+"SLX-20793-SITTB6","B-cell 2",1
+"SLX-20793-SITTC5","B-cell 2",3
+"SLX-20793-SITTC6","B-cell 2",1
+"SLX-20793-SITTD5","B-cell 2",3
+"SLX-20793-SITTD6","B-cell 2",4
+"SLX-20793-SITTD9","B-cell 2",12
+"SLX-20793-SITTE9","B-cell 2",11
+"SLX-20793-SITTF5","B-cell 2",1
+"SLX-20793-SITTF9","B-cell 2",5
+"SLX-20793-SITTG5","B-cell 2",2
+"SLX-20985-SITTD3","B-cell 2",10
+"SLX-21151-SITTF7","B-cell 2",4
+"SLX-21153-SITTB12","B-cell 2",17
+"SLX-21153-SITTC12","B-cell 2",3
+"SLX-21153-SITTD12","B-cell 2",8
+"SLX-21155-SITTD1","B-cell 2",15
+"SLX-21155-SITTE1","B-cell 2",2
+"SLX-21155-SITTF1","B-cell 2",7
+"SLX-19591-SIGAA4","Cholangiocytes",52
+"SLX-19693-SIGAH3","Cholangiocytes",14
+"SLX-19750-SITTC3","Cholangiocytes",640
+"SLX-19750-SITTD3","Cholangiocytes",330
+"SLX-19940-SITTA2","Cholangiocytes",138
+"SLX-19940-SITTC2","Cholangiocytes",87
+"SLX-19940-SITTE11","Cholangiocytes",180
+"SLX-19940-SITTF11","Cholangiocytes",104
+"SLX-19940-SITTG11","Cholangiocytes",166
+"SLX-20150-SITTA5","Cholangiocytes",72
+"SLX-20150-SITTB5","Cholangiocytes",59
+"SLX-20150-SITTH12","Cholangiocytes",404
+"SLX-20266-SITTC1","Cholangiocytes",18
+"SLX-20266-SITTD1","Cholangiocytes",75
+"SLX-20266-SITTE1","Cholangiocytes",120
+"SLX-20266-SITTG12","Cholangiocytes",51
+"SLX-20270-SITTA3","Cholangiocytes",109
+"SLX-20270-SITTA8","Cholangiocytes",13
+"SLX-20270-SITTB8","Cholangiocytes",39
+"SLX-20270-SITTC8","Cholangiocytes",11
+"SLX-20270-SITTD3","Cholangiocytes",9
+"SLX-20270-SITTD8","Cholangiocytes",2
+"SLX-20270-SITTE8","Cholangiocytes",41
+"SLX-20270-SITTF12","Cholangiocytes",3
+"SLX-20270-SITTF3","Cholangiocytes",37
+"SLX-20289-SITTD9","Cholangiocytes",64
+"SLX-20289-SITTE9","Cholangiocytes",35
+"SLX-20289-SITTF9","Cholangiocytes",79
+"SLX-20289-SITTG1","Cholangiocytes",11
+"SLX-20290-SITTA6","Cholangiocytes",18
+"SLX-20290-SITTA7","Cholangiocytes",6
+"SLX-20290-SITTA9","Cholangiocytes",81
+"SLX-20290-SITTB9","Cholangiocytes",134
+"SLX-20290-SITTC9","Cholangiocytes",111
+"SLX-20290-SITTD5","Cholangiocytes",219
+"SLX-20290-SITTE5","Cholangiocytes",179
+"SLX-20290-SITTF5","Cholangiocytes",79
+"SLX-20290-SITTG5","Cholangiocytes",20
+"SLX-20793-SITTB5","Cholangiocytes",14
+"SLX-20793-SITTB6","Cholangiocytes",8
+"SLX-20793-SITTC5","Cholangiocytes",2
+"SLX-20793-SITTC6","Cholangiocytes",15
+"SLX-20793-SITTD5","Cholangiocytes",33
+"SLX-20793-SITTD6","Cholangiocytes",104
+"SLX-20793-SITTD9","Cholangiocytes",10
+"SLX-20793-SITTE9","Cholangiocytes",347
+"SLX-20793-SITTF5","Cholangiocytes",8
+"SLX-20793-SITTF9","Cholangiocytes",202
+"SLX-20793-SITTG5","Cholangiocytes",35
+"SLX-20985-SITTD3","Cholangiocytes",99
+"SLX-21151-SITTF7","Cholangiocytes",22
+"SLX-21153-SITTB12","Cholangiocytes",249
+"SLX-21153-SITTC12","Cholangiocytes",68
+"SLX-21153-SITTD12","Cholangiocytes",291
+"SLX-21155-SITTD1","Cholangiocytes",69
+"SLX-21155-SITTE1","Cholangiocytes",10
+"SLX-21155-SITTF1","Cholangiocytes",16
+"SLX-19591-SIGAA4","Endothelial",254
+"SLX-19693-SIGAH11","Endothelial",41
+"SLX-19693-SIGAH3","Endothelial",28
+"SLX-19750-SITTC3","Endothelial",553
+"SLX-19750-SITTD3","Endothelial",603
+"SLX-19940-SITTA2","Endothelial",236
+"SLX-19940-SITTC2","Endothelial",290
+"SLX-19940-SITTE11","Endothelial",74
+"SLX-19940-SITTF11","Endothelial",56
+"SLX-19940-SITTG11","Endothelial",115
+"SLX-20150-SITTA5","Endothelial",222
+"SLX-20150-SITTB5","Endothelial",348
+"SLX-20150-SITTH12","Endothelial",194
+"SLX-20266-SITTC1","Endothelial",91
+"SLX-20266-SITTD1","Endothelial",218
+"SLX-20266-SITTE1","Endothelial",618
+"SLX-20266-SITTG12","Endothelial",131
+"SLX-20270-SITTA3","Endothelial",120
+"SLX-20270-SITTA8","Endothelial",33
+"SLX-20270-SITTB8","Endothelial",110
+"SLX-20270-SITTC8","Endothelial",45
+"SLX-20270-SITTD3","Endothelial",7
+"SLX-20270-SITTD8","Endothelial",39
+"SLX-20270-SITTE8","Endothelial",141
+"SLX-20270-SITTF12","Endothelial",118
+"SLX-20270-SITTF3","Endothelial",40
+"SLX-20289-SITTD9","Endothelial",133
+"SLX-20289-SITTE9","Endothelial",144
+"SLX-20289-SITTF9","Endothelial",155
+"SLX-20289-SITTG1","Endothelial",14
+"SLX-20290-SITTA6","Endothelial",99
+"SLX-20290-SITTA7","Endothelial",394
+"SLX-20290-SITTA9","Endothelial",139
+"SLX-20290-SITTB9","Endothelial",281
+"SLX-20290-SITTC9","Endothelial",345
+"SLX-20290-SITTD5","Endothelial",289
+"SLX-20290-SITTE5","Endothelial",301
+"SLX-20290-SITTF5","Endothelial",359
+"SLX-20290-SITTG5","Endothelial",132
+"SLX-20793-SITTB5","Endothelial",95
+"SLX-20793-SITTB6","Endothelial",66
+"SLX-20793-SITTC5","Endothelial",357
+"SLX-20793-SITTC6","Endothelial",460
+"SLX-20793-SITTD5","Endothelial",345
+"SLX-20793-SITTD6","Endothelial",526
+"SLX-20793-SITTD9","Endothelial",285
+"SLX-20793-SITTE9","Endothelial",354
+"SLX-20793-SITTF5","Endothelial",33
+"SLX-20793-SITTF9","Endothelial",150
+"SLX-20793-SITTG5","Endothelial",107
+"SLX-20985-SITTD3","Endothelial",403
+"SLX-21151-SITTB7","Endothelial",74
+"SLX-21151-SITTF7","Endothelial",293
+"SLX-21153-SITTB12","Endothelial",100
+"SLX-21153-SITTC12","Endothelial",13
+"SLX-21153-SITTD12","Endothelial",44
+"SLX-21155-SITTD1","Endothelial",270
+"SLX-21155-SITTE1","Endothelial",48
+"SLX-21155-SITTF1","Endothelial",25
+"SLX-19591-SIGAA4","Hepatocytes",470
+"SLX-19693-SIGAH11","Hepatocytes",989
+"SLX-19693-SIGAH3","Hepatocytes",1441
+"SLX-19750-SITTC3","Hepatocytes",676
+"SLX-19750-SITTD3","Hepatocytes",1071
+"SLX-19940-SITTA2","Hepatocytes",3433
+"SLX-19940-SITTC2","Hepatocytes",3034
+"SLX-19940-SITTE11","Hepatocytes",1837
+"SLX-19940-SITTF11","Hepatocytes",1305
+"SLX-19940-SITTG11","Hepatocytes",1163
+"SLX-20150-SITTA5","Hepatocytes",646
+"SLX-20150-SITTB5","Hepatocytes",505
+"SLX-20150-SITTH12","Hepatocytes",2183
+"SLX-20266-SITTC1","Hepatocytes",310
+"SLX-20266-SITTD1","Hepatocytes",741
+"SLX-20266-SITTE1","Hepatocytes",589
+"SLX-20266-SITTG12","Hepatocytes",301
+"SLX-20270-SITTA3","Hepatocytes",243
+"SLX-20270-SITTA8","Hepatocytes",803
+"SLX-20270-SITTB8","Hepatocytes",762
+"SLX-20270-SITTC8","Hepatocytes",1121
+"SLX-20270-SITTD3","Hepatocytes",408
+"SLX-20270-SITTD8","Hepatocytes",568
+"SLX-20270-SITTE8","Hepatocytes",2073
+"SLX-20270-SITTF12","Hepatocytes",225
+"SLX-20270-SITTF3","Hepatocytes",1496
+"SLX-20289-SITTD9","Hepatocytes",148
+"SLX-20289-SITTE9","Hepatocytes",105
+"SLX-20289-SITTF9","Hepatocytes",838
+"SLX-20289-SITTG1","Hepatocytes",137
+"SLX-20290-SITTA6","Hepatocytes",750
+"SLX-20290-SITTA7","Hepatocytes",2811
+"SLX-20290-SITTA9","Hepatocytes",1775
+"SLX-20290-SITTB9","Hepatocytes",789
+"SLX-20290-SITTC9","Hepatocytes",786
+"SLX-20290-SITTD5","Hepatocytes",518
+"SLX-20290-SITTE5","Hepatocytes",444
+"SLX-20290-SITTF5","Hepatocytes",718
+"SLX-20290-SITTG5","Hepatocytes",903
+"SLX-20793-SITTB5","Hepatocytes",2096
+"SLX-20793-SITTB6","Hepatocytes",1387
+"SLX-20793-SITTC5","Hepatocytes",2876
+"SLX-20793-SITTC6","Hepatocytes",2811
+"SLX-20793-SITTD5","Hepatocytes",2917
+"SLX-20793-SITTD6","Hepatocytes",2847
+"SLX-20793-SITTD9","Hepatocytes",849
+"SLX-20793-SITTE9","Hepatocytes",523
+"SLX-20793-SITTF5","Hepatocytes",976
+"SLX-20793-SITTF9","Hepatocytes",347
+"SLX-20793-SITTG5","Hepatocytes",2149
+"SLX-20985-SITTD3","Hepatocytes",1195
+"SLX-21151-SITTB7","Hepatocytes",964
+"SLX-21151-SITTF7","Hepatocytes",297
+"SLX-21153-SITTB12","Hepatocytes",2874
+"SLX-21153-SITTC12","Hepatocytes",1018
+"SLX-21153-SITTD12","Hepatocytes",2225
+"SLX-21155-SITTD1","Hepatocytes",434
+"SLX-21155-SITTE1","Hepatocytes",846
+"SLX-21155-SITTF1","Hepatocytes",680
+"SLX-19591-SIGAA4","Lymphocytes",383
+"SLX-19693-SIGAH11","Lymphocytes",9
+"SLX-19693-SIGAH3","Lymphocytes",10
+"SLX-19750-SITTC3","Lymphocytes",383
+"SLX-19750-SITTD3","Lymphocytes",173
+"SLX-19940-SITTA2","Lymphocytes",100
+"SLX-19940-SITTC2","Lymphocytes",68
+"SLX-19940-SITTE11","Lymphocytes",24
+"SLX-19940-SITTF11","Lymphocytes",5
+"SLX-19940-SITTG11","Lymphocytes",47
+"SLX-20150-SITTA5","Lymphocytes",97
+"SLX-20150-SITTB5","Lymphocytes",169
+"SLX-20150-SITTH12","Lymphocytes",36
+"SLX-20266-SITTC1","Lymphocytes",84
+"SLX-20266-SITTD1","Lymphocytes",123
+"SLX-20266-SITTE1","Lymphocytes",231
+"SLX-20266-SITTG12","Lymphocytes",13
+"SLX-20270-SITTA3","Lymphocytes",116
+"SLX-20270-SITTA8","Lymphocytes",56
+"SLX-20270-SITTB8","Lymphocytes",304
+"SLX-20270-SITTC8","Lymphocytes",27
+"SLX-20270-SITTD3","Lymphocytes",9
+"SLX-20270-SITTD8","Lymphocytes",3
+"SLX-20270-SITTE8","Lymphocytes",21
+"SLX-20270-SITTF12","Lymphocytes",56
+"SLX-20270-SITTF3","Lymphocytes",11
+"SLX-20289-SITTD9","Lymphocytes",102
+"SLX-20289-SITTE9","Lymphocytes",55
+"SLX-20289-SITTF9","Lymphocytes",234
+"SLX-20289-SITTG1","Lymphocytes",14
+"SLX-20290-SITTA6","Lymphocytes",112
+"SLX-20290-SITTA7","Lymphocytes",72
+"SLX-20290-SITTA9","Lymphocytes",148
+"SLX-20290-SITTB9","Lymphocytes",256
+"SLX-20290-SITTC9","Lymphocytes",319
+"SLX-20290-SITTD5","Lymphocytes",21
+"SLX-20290-SITTE5","Lymphocytes",128
+"SLX-20290-SITTF5","Lymphocytes",140
+"SLX-20290-SITTG5","Lymphocytes",33
+"SLX-20793-SITTB5","Lymphocytes",33
+"SLX-20793-SITTB6","Lymphocytes",10
+"SLX-20793-SITTC5","Lymphocytes",118
+"SLX-20793-SITTC6","Lymphocytes",52
+"SLX-20793-SITTD5","Lymphocytes",55
+"SLX-20793-SITTD6","Lymphocytes",69
+"SLX-20793-SITTD9","Lymphocytes",44
+"SLX-20793-SITTE9","Lymphocytes",220
+"SLX-20793-SITTF5","Lymphocytes",8
+"SLX-20793-SITTF9","Lymphocytes",81
+"SLX-20793-SITTG5","Lymphocytes",49
+"SLX-20985-SITTD3","Lymphocytes",199
+"SLX-21151-SITTB7","Lymphocytes",4
+"SLX-21151-SITTF7","Lymphocytes",128
+"SLX-21153-SITTB12","Lymphocytes",202
+"SLX-21153-SITTC12","Lymphocytes",6
+"SLX-21153-SITTD12","Lymphocytes",107
+"SLX-21155-SITTD1","Lymphocytes",135
+"SLX-21155-SITTE1","Lymphocytes",29
+"SLX-21155-SITTF1","Lymphocytes",14
+"SLX-19591-SIGAA4","Macrophages",60
+"SLX-19693-SIGAH11","Macrophages",6
+"SLX-19693-SIGAH3","Macrophages",18
+"SLX-19750-SITTC3","Macrophages",250
+"SLX-19750-SITTD3","Macrophages",135
+"SLX-19940-SITTA2","Macrophages",104
+"SLX-19940-SITTC2","Macrophages",72
+"SLX-19940-SITTE11","Macrophages",27
+"SLX-19940-SITTF11","Macrophages",18
+"SLX-19940-SITTG11","Macrophages",44
+"SLX-20150-SITTA5","Macrophages",22
+"SLX-20150-SITTB5","Macrophages",30
+"SLX-20150-SITTH12","Macrophages",65
+"SLX-20266-SITTC1","Macrophages",26
+"SLX-20266-SITTD1","Macrophages",52
+"SLX-20266-SITTE1","Macrophages",140
+"SLX-20266-SITTG12","Macrophages",8
+"SLX-20270-SITTA3","Macrophages",29
+"SLX-20270-SITTA8","Macrophages",7
+"SLX-20270-SITTB8","Macrophages",44
+"SLX-20270-SITTC8","Macrophages",5
+"SLX-20270-SITTD3","Macrophages",2
+"SLX-20270-SITTD8","Macrophages",15
+"SLX-20270-SITTE8","Macrophages",10
+"SLX-20270-SITTF12","Macrophages",5
+"SLX-20270-SITTF3","Macrophages",3
+"SLX-20289-SITTD9","Macrophages",24
+"SLX-20289-SITTE9","Macrophages",11
+"SLX-20289-SITTF9","Macrophages",20
+"SLX-20289-SITTG1","Macrophages",4
+"SLX-20290-SITTA6","Macrophages",11
+"SLX-20290-SITTA7","Macrophages",35
+"SLX-20290-SITTA9","Macrophages",31
+"SLX-20290-SITTB9","Macrophages",63
+"SLX-20290-SITTC9","Macrophages",52
+"SLX-20290-SITTD5","Macrophages",22
+"SLX-20290-SITTE5","Macrophages",39
+"SLX-20290-SITTF5","Macrophages",132
+"SLX-20290-SITTG5","Macrophages",1
+"SLX-20793-SITTB5","Macrophages",32
+"SLX-20793-SITTB6","Macrophages",27
+"SLX-20793-SITTC5","Macrophages",105
+"SLX-20793-SITTC6","Macrophages",109
+"SLX-20793-SITTD5","Macrophages",94
+"SLX-20793-SITTD6","Macrophages",124
+"SLX-20793-SITTD9","Macrophages",71
+"SLX-20793-SITTE9","Macrophages",149
+"SLX-20793-SITTF5","Macrophages",20
+"SLX-20793-SITTF9","Macrophages",46
+"SLX-20793-SITTG5","Macrophages",39
+"SLX-20985-SITTD3","Macrophages",149
+"SLX-21151-SITTB7","Macrophages",8
+"SLX-21151-SITTF7","Macrophages",66
+"SLX-21153-SITTB12","Macrophages",112
+"SLX-21153-SITTC12","Macrophages",12
+"SLX-21153-SITTD12","Macrophages",68
+"SLX-21155-SITTD1","Macrophages",99
+"SLX-21155-SITTE1","Macrophages",18
+"SLX-21155-SITTF1","Macrophages",24
+"SLX-19591-SIGAA4","Neutrophils",26
+"SLX-19750-SITTC3","Neutrophils",14
+"SLX-19750-SITTD3","Neutrophils",11
+"SLX-19940-SITTA2","Neutrophils",13
+"SLX-19940-SITTC2","Neutrophils",11
+"SLX-19940-SITTE11","Neutrophils",4
+"SLX-19940-SITTF11","Neutrophils",3
+"SLX-19940-SITTG11","Neutrophils",5
+"SLX-20150-SITTB5","Neutrophils",4
+"SLX-20150-SITTH12","Neutrophils",3
+"SLX-20266-SITTC1","Neutrophils",14
+"SLX-20266-SITTD1","Neutrophils",31
+"SLX-20266-SITTE1","Neutrophils",62
+"SLX-20266-SITTG12","Neutrophils",2
+"SLX-20270-SITTA3","Neutrophils",5
+"SLX-20270-SITTA8","Neutrophils",1
+"SLX-20270-SITTB8","Neutrophils",27
+"SLX-20270-SITTC8","Neutrophils",2
+"SLX-20270-SITTD8","Neutrophils",1
+"SLX-20270-SITTF12","Neutrophils",1
+"SLX-20270-SITTF3","Neutrophils",1
+"SLX-20289-SITTD9","Neutrophils",4
+"SLX-20289-SITTE9","Neutrophils",4
+"SLX-20289-SITTF9","Neutrophils",3
+"SLX-20289-SITTG1","Neutrophils",1
+"SLX-20290-SITTA6","Neutrophils",2
+"SLX-20290-SITTA7","Neutrophils",5
+"SLX-20290-SITTA9","Neutrophils",1
+"SLX-20290-SITTB9","Neutrophils",6
+"SLX-20290-SITTC9","Neutrophils",10
+"SLX-20290-SITTD5","Neutrophils",1
+"SLX-20290-SITTE5","Neutrophils",3
+"SLX-20290-SITTF5","Neutrophils",12
+"SLX-20793-SITTB5","Neutrophils",1
+"SLX-20793-SITTB6","Neutrophils",3
+"SLX-20793-SITTC5","Neutrophils",5
+"SLX-20793-SITTC6","Neutrophils",10
+"SLX-20793-SITTD5","Neutrophils",7
+"SLX-20793-SITTD6","Neutrophils",8
+"SLX-20793-SITTE9","Neutrophils",16
+"SLX-20793-SITTF5","Neutrophils",5
+"SLX-20793-SITTF9","Neutrophils",10
+"SLX-20793-SITTG5","Neutrophils",2
+"SLX-20985-SITTD3","Neutrophils",21
+"SLX-21151-SITTB7","Neutrophils",2
+"SLX-21151-SITTF7","Neutrophils",11
+"SLX-21153-SITTB12","Neutrophils",30
+"SLX-21153-SITTC12","Neutrophils",3
+"SLX-21153-SITTD12","Neutrophils",20
+"SLX-21155-SITTD1","Neutrophils",19
+"SLX-21155-SITTE1","Neutrophils",1
+"SLX-21155-SITTF1","Neutrophils",3
+"SLX-19591-SIGAA4","Stellate",98
+"SLX-19693-SIGAH11","Stellate",13
+"SLX-19693-SIGAH3","Stellate",20
+"SLX-19750-SITTC3","Stellate",216
+"SLX-19750-SITTD3","Stellate",152
+"SLX-19940-SITTA2","Stellate",77
+"SLX-19940-SITTC2","Stellate",91
+"SLX-19940-SITTE11","Stellate",36
+"SLX-19940-SITTF11","Stellate",35
+"SLX-19940-SITTG11","Stellate",66
+"SLX-20150-SITTA5","Stellate",56
+"SLX-20150-SITTB5","Stellate",120
+"SLX-20150-SITTH12","Stellate",79
+"SLX-20266-SITTC1","Stellate",10
+"SLX-20266-SITTD1","Stellate",74
+"SLX-20266-SITTE1","Stellate",168
+"SLX-20266-SITTG12","Stellate",19
+"SLX-20270-SITTA3","Stellate",25
+"SLX-20270-SITTA8","Stellate",4
+"SLX-20270-SITTB8","Stellate",12
+"SLX-20270-SITTC8","Stellate",5
+"SLX-20270-SITTD3","Stellate",7
+"SLX-20270-SITTD8","Stellate",26
+"SLX-20270-SITTE8","Stellate",28
+"SLX-20270-SITTF12","Stellate",9
+"SLX-20270-SITTF3","Stellate",25
+"SLX-20289-SITTD9","Stellate",21
+"SLX-20289-SITTE9","Stellate",13
+"SLX-20289-SITTF9","Stellate",37
+"SLX-20289-SITTG1","Stellate",1
+"SLX-20290-SITTA6","Stellate",38
+"SLX-20290-SITTA7","Stellate",90
+"SLX-20290-SITTA9","Stellate",23
+"SLX-20290-SITTB9","Stellate",97
+"SLX-20290-SITTC9","Stellate",79
+"SLX-20290-SITTD5","Stellate",52
+"SLX-20290-SITTE5","Stellate",95
+"SLX-20290-SITTF5","Stellate",35
+"SLX-20290-SITTG5","Stellate",31
+"SLX-20793-SITTB5","Stellate",99
+"SLX-20793-SITTB6","Stellate",35
+"SLX-20793-SITTC5","Stellate",128
+"SLX-20793-SITTC6","Stellate",140
+"SLX-20793-SITTD5","Stellate",149
+"SLX-20793-SITTD6","Stellate",209
+"SLX-20793-SITTD9","Stellate",58
+"SLX-20793-SITTE9","Stellate",136
+"SLX-20793-SITTF5","Stellate",21
+"SLX-20793-SITTF9","Stellate",69
+"SLX-20793-SITTG5","Stellate",58
+"SLX-20985-SITTD3","Stellate",122
+"SLX-21151-SITTB7","Stellate",16
+"SLX-21151-SITTF7","Stellate",35
+"SLX-21153-SITTB12","Stellate",66
+"SLX-21153-SITTC12","Stellate",2
+"SLX-21153-SITTD12","Stellate",33
+"SLX-21155-SITTD1","Stellate",99
+"SLX-21155-SITTE1","Stellate",22
+"SLX-21155-SITTF1","Stellate",13
+"SLX-19591-SIGAA4","unknown",4
+"SLX-19750-SITTC3","unknown",12
+"SLX-19750-SITTD3","unknown",3
+"SLX-19940-SITTA2","unknown",3
+"SLX-19940-SITTC2","unknown",2
+"SLX-19940-SITTF11","unknown",1
+"SLX-19940-SITTG11","unknown",1
+"SLX-20266-SITTC1","unknown",1
+"SLX-20266-SITTD1","unknown",3
+"SLX-20266-SITTE1","unknown",6
+"SLX-20266-SITTG12","unknown",1
+"SLX-20270-SITTF12","unknown",1
+"SLX-20289-SITTE9","unknown",3
+"SLX-20290-SITTA7","unknown",5
+"SLX-20290-SITTA9","unknown",3
+"SLX-20290-SITTB9","unknown",2
+"SLX-20290-SITTC9","unknown",4
+"SLX-20290-SITTD5","unknown",2
+"SLX-20290-SITTE5","unknown",2
+"SLX-20793-SITTB5","unknown",3
+"SLX-20793-SITTC5","unknown",5
+"SLX-20793-SITTC6","unknown",2
+"SLX-20793-SITTD5","unknown",2
+"SLX-20793-SITTD6","unknown",2
+"SLX-20793-SITTD9","unknown",1
+"SLX-20793-SITTE9","unknown",11
+"SLX-20793-SITTF9","unknown",4
+"SLX-20793-SITTG5","unknown",3
+"SLX-20985-SITTD3","unknown",11
+"SLX-21153-SITTB12","unknown",2
+"SLX-21153-SITTD12","unknown",3
+"SLX-21155-SITTD1","unknown",7
+"SLX-21155-SITTE1","unknown",4
+"SLX-21155-SITTF1","unknown",3

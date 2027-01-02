@@ -10,6 +10,17 @@
 #'
 #' Expected runtime: ~30-60 minutes for all workflows
 
+#' WARNING: it source()s workflows 01-06, which overwrite results/current; see the guard below.
+
+if (!nzchar(Sys.getenv("FCGL_ALLOW_RESULTS_OVERWRITE"))) {
+  stop(
+    "tests/test_all_workflows.R re-runs workflows 01-06, which overwrite results/current.\n",
+    "  If that is what you want, re-run with FCGL_ALLOW_RESULTS_OVERWRITE=1, ideally on a clean\n",
+    "  worktree so the changes show up in `git status`.",
+    call. = FALSE
+  )
+}
+
 library(testthat)
 
 # ==============================================================================
@@ -47,8 +58,7 @@ test_file_exists <- function(filepath, description = NULL) {
 
   if (file.exists(filepath)) {
     test_that(paste("File not empty:", desc), {
-      expect_gt(file.size(filepath), 0,
-                info = paste("File is empty:", filepath))
+      expect_gt(file.size(filepath), 0, label = paste("File is empty:", filepath))
     })
   }
 }
@@ -71,14 +81,13 @@ test_rdata_contents <- function(filepath, expected_objects, description = NULL) 
 #' Check that a differential expression result has expected structure
 check_de_result_structure <- function(ttop_df, min_genes = 100) {
   # Check required columns
-  required_cols <- c("gene", "logFC", "AveExpr", "t", "P.Value", "adj.P.Val")
+  required_cols <- c("ID", "logFC", "AveExpr", "t", "P.Value", "adj.P.Val")
   expect_true(all(required_cols %in% names(ttop_df)),
               info = paste("Missing required columns:",
                           paste(setdiff(required_cols, names(ttop_df)), collapse = ", ")))
 
   # Check minimum number of genes
-  expect_gte(nrow(ttop_df), min_genes,
-             info = paste("Too few genes:", nrow(ttop_df)))
+  expect_gte(nrow(ttop_df), min_genes, label = paste("Too few genes:", nrow(ttop_df)))
 
   # Check no NAs in critical columns
   expect_false(any(is.na(ttop_df$logFC)),
@@ -119,12 +128,12 @@ cat("TEST 1: Data Preparation & QC Workflow\n")
 cat(paste(rep("=", 80), collapse = ""), "\n")
 
 test_that("Workflow 01: Data Preparation script exists", {
-  expect_true(file.exists("workflows/01_data_preparation_qc.R"))
+  expect_true(file.exists("scripts/workflows/01_data_preparation_qc.R"))
 })
 
 if (RUN_FULL_WORKFLOWS) {
   workflow_01_success <- run_workflow_safely(
-    "workflows/01_data_preparation_qc.R",
+    "scripts/workflows/01_data_preparation_qc.R",
     "01_data_preparation_qc"
   )
 } else {
@@ -161,7 +170,7 @@ if (RUN_FULL_WORKFLOWS) {
 
 # Check expected output files
 cat("\nChecking expected output files...\n")
-test_file_exists("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/data_summary.txt", "Data summary report")
+test_file_exists("results/current/02_gonadal_sex_and_hepatocyte_gene_expression/qc/data_quality_report.txt", "Data summary report")
 
 # ==============================================================================
 # Test 2: Pseudobulk RNA-seq Analysis
@@ -173,12 +182,12 @@ cat("TEST 2: FCG Pseudobulk RNA-seq Analysis\n")
 cat(paste(rep("=", 80), collapse = ""), "\n")
 
 test_that("Workflow 02: Pseudobulk analysis script exists", {
-  expect_true(file.exists("workflows/02_fcg_pseudobulk_analysis.R"))
+  expect_true(file.exists("scripts/workflows/02_fcg_pseudobulk_analysis.R"))
 })
 
 if (RUN_FULL_WORKFLOWS) {
   workflow_02_success <- run_workflow_safely(
-    "workflows/02_fcg_pseudobulk_analysis.R",
+    "scripts/workflows/02_fcg_pseudobulk_analysis.R",
     "02_fcg_pseudobulk_analysis"
   )
 
@@ -219,10 +228,8 @@ if (RUN_FULL_WORKFLOWS) {
 
       # Should have ~4,000 DEGs at FDR <= 0.05
       n_sig <- sum(hepa_gonad$adj.P.Val <= 0.05)
-      expect_gte(n_sig, 3000,
-                 info = paste("Expected ~4,000 gonad-dependent genes, found:", n_sig))
-      expect_lte(n_sig, 5000,
-                 info = paste("Too many DEGs (expected ~4,000), found:", n_sig))
+      expect_gte(n_sig, 3000, label = paste("Expected ~4,000 gonad-dependent genes, found:", n_sig))
+      expect_lte(n_sig, 5000, label = paste("Too many DEGs (expected ~4,000), found:", n_sig))
     })
 
     # Check PCA plots generated
@@ -261,8 +268,8 @@ if (RUN_FULL_WORKFLOWS) {
 
     result <- run_differential_analysis(
       data = hepa_data$data,
-      targets = hepa_data$targets,
-      group_variable = "gonadal_type",
+      targets = data.frame(sample = hepa_data$targets$sample,
+                           condition = hepa_data$targets$gonadal_type),
       comparisons = comparisons,
       verbose = FALSE
     )
@@ -273,8 +280,7 @@ if (RUN_FULL_WORKFLOWS) {
 
     # Check for expected number of DEGs
     n_sig <- sum(ttop$adj.P.Val <= 0.05)
-    expect_gte(n_sig, 3000,
-               info = paste("Expected ~4,000 gonad-dependent genes, found:", n_sig))
+    expect_gte(n_sig, 3000, label = paste("Expected ~4,000 gonad-dependent genes, found:", n_sig))
   })
 }
 
@@ -288,12 +294,12 @@ cat("TEST 3: FCG Lipidomic Analysis\n")
 cat(paste(rep("=", 80), collapse = ""), "\n")
 
 test_that("Workflow 03: Lipidomic analysis script exists", {
-  expect_true(file.exists("workflows/03_fcg_lipidomic_analysis.R"))
+  expect_true(file.exists("scripts/workflows/03_fcg_lipidomic_analysis.R"))
 })
 
 if (RUN_FULL_WORKFLOWS) {
   workflow_03_success <- run_workflow_safely(
-    "workflows/03_fcg_lipidomic_analysis.R",
+    "scripts/workflows/03_fcg_lipidomic_analysis.R",
     "03_fcg_lipidomic_analysis"
   )
 
@@ -315,16 +321,13 @@ if (RUN_FULL_WORKFLOWS) {
 
       # Should have 733 significant lipids at FDR <= 0.05 (53.9% of 1,386)
       n_sig <- sum(gonad_results$adj.P.Val <= 0.05)
-      expect_gte(n_sig, 650,
-                 info = paste("Expected ~733 gonad-dependent lipids, found:", n_sig))
-      expect_lte(n_sig, 850,
-                 info = paste("Too many significant lipids, found:", n_sig))
+      expect_gte(n_sig, 650, label = paste("Expected ~733 gonad-dependent lipids, found:", n_sig))
+      expect_lte(n_sig, 850, label = paste("Too many significant lipids, found:", n_sig))
 
       # Check allosome_type results (should be minimal)
       allosome_results <- ttop_full_list$allosome_type
       n_sig_chromo <- sum(allosome_results$adj.P.Val <= 0.05)
-      expect_lte(n_sig_chromo, 50,
-                 info = paste("Expected ~0 chromosome-dependent lipids, found:", n_sig_chromo))
+      expect_lte(n_sig_chromo, 50, label = paste("Expected ~0 chromosome-dependent lipids, found:", n_sig_chromo))
     })
   }
 } else {
@@ -341,12 +344,12 @@ cat("TEST 4: MOFA Multi-Omic Integration\n")
 cat(paste(rep("=", 80), collapse = ""), "\n")
 
 test_that("Workflow 04: MOFA integration script exists", {
-  expect_true(file.exists("workflows/04_mofa_integration.R"))
+  expect_true(file.exists("scripts/workflows/04_mofa_integration.R"))
 })
 
 if (RUN_FULL_WORKFLOWS) {
   workflow_04_success <- run_workflow_safely(
-    "workflows/04_mofa_integration.R",
+    "scripts/workflows/04_mofa_integration.R",
     "04_mofa_integration"
   )
 
@@ -371,12 +374,12 @@ cat("TEST 5: Zonation-Specific Analysis\n")
 cat(paste(rep("=", 80), collapse = ""), "\n")
 
 test_that("Workflow 05: Zonation analysis script exists", {
-  expect_true(file.exists("workflows/05_zonation_analysis.R"))
+  expect_true(file.exists("scripts/workflows/05_zonation_analysis.R"))
 })
 
 if (RUN_FULL_WORKFLOWS) {
   workflow_05_success <- run_workflow_safely(
-    "workflows/05_zonation_analysis.R",
+    "scripts/workflows/05_zonation_analysis.R",
     "05_zonation_analysis"
   )
 } else {
@@ -393,12 +396,12 @@ cat("TEST 6: Lipid Structural Analysis\n")
 cat(paste(rep("=", 80), collapse = ""), "\n")
 
 test_that("Workflow 06: Structural analysis script exists", {
-  expect_true(file.exists("workflows/06_structural_analysis.R"))
+  expect_true(file.exists("scripts/workflows/06_structural_analysis.R"))
 })
 
 if (RUN_FULL_WORKFLOWS) {
   workflow_06_success <- run_workflow_safely(
-    "workflows/06_structural_analysis.R",
+    "scripts/workflows/06_structural_analysis.R",
     "06_structural_analysis"
   )
 
@@ -406,7 +409,7 @@ if (RUN_FULL_WORKFLOWS) {
     # Check structural analysis outputs
     test_file_exists("results/multi-omic/structural_model/hepatocyte_cor_mat_RNA_lip.csv",
                     "Gene-lipid correlation matrix")
-    test_file_exists("results/multi-omic/structural_model/lipids_with_structure.csv",
+    test_file_exists("results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/structural_model/lipids_with_structure.csv",
                     "Lipid structural features")
   }
 } else {
@@ -422,18 +425,8 @@ cat(paste(rep("=", 80), collapse = ""), "\n")
 cat("TEST SUMMARY\n")
 cat(paste(rep("=", 80), collapse = ""), "\n\n")
 
-test_results <- test_results()
-cat("Total tests:", test_results$n_tests, "\n")
-cat("Passed:", test_results$n_pass, "\n")
-cat("Failed:", test_results$n_fail, "\n")
-cat("Warnings:", test_results$n_warn, "\n")
-cat("Skipped:", test_results$n_skip, "\n")
-
-if (test_results$n_fail > 0) {
-  cat("\n❌ TESTS FAILED - Please review errors above\n")
-} else {
-  cat("\n✓ ALL TESTS PASSED\n")
-}
+# Outside a test runner test_that() stops the script at the first failure, so this line is reached only on success.
+cat("\n✓ ALL TESTS PASSED\n")
 
 # Cleanup if requested
 if (CLEANUP_AFTER_TESTS && RUN_FULL_WORKFLOWS) {

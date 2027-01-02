@@ -1,15 +1,15 @@
-# Cyp2c38 organ weights of the 32 omics mice (Figure S16B).
-# The six-core RNA FISH area panel formerly rendered here as Figure 4B was retired on
-# 9 December 2026: Figure 4B is now the whole-section segmentation of Workflow 23.
+# Cyp2c38 organ weights of the 32 omics mice (Figure S11A).
+# The six-core RNA FISH area panel formerly rendered here as Figure S13H was retired:
+# Figure 3B is now the whole-section segmentation of Workflow 23.
 # The 53 organ-collection records hold two batches. Rows 1-32 (batch 1) are the 32
 # mice of the CSB327 omics sample key, which supplied tissue for the lipidomics and
-# proteomics of Figure 3H-K. Two batch-1 rows carry label 19 and none carries label 20;
-# both rows are male hetKO in both tables, so row 8 is taken as label 20 (the key's
-# Cyp-8; rows otherwise follow the key's Cyp numbers, except that Cyp-1 and Cyp-5
-# are swapped). Labels 23, 24 and 27 have opposite genotypes in the two tables. The
-# key is used: the proteomics agrees with it (every female hetKO in the key has less
+# proteomics of Figures 3E to 3G. Two batch-1 rows carry label 19 and none carries label 20;
+# both rows are male hetKO. Row 4 is label 20: the sample sheet of laboratory notebook
+# entry CSB327 gives label 20 the weights and time of death of row 4, and label 19 those
+# of row 8. Labels 23, 24 and 27 have opposite genotypes in the two tables. The key is
+# used: that sample sheet agrees with it, and so does the proteomics (every female hetKO in the key has less
 # CYP2C38 than every female WT, and Cyp-11, label 27, sits at the male hetKO level;
-# data/proteomics/cyp2c38ko/README.md).
+# data/phenotyping/cyp2c38ko/README.md).
 phenotype_omics_subset <- function(records, key) {
   msp_require(key, c("mouse_id", "mouse_label", "sex", "genotype"))
   batch1 <- seq_len(nrow(key))
@@ -17,7 +17,7 @@ phenotype_omics_subset <- function(records, key) {
     !any(records$Label[-batch1] %in% key$mouse_label),
     identical(which(records$Label[batch1] == 19), c(4L, 8L)), !any(records$Label[batch1] == 20))
   label <- records$Label[batch1]
-  label[8L] <- 20L
+  label[4L] <- 20L
   stopifnot(setequal(label, key$mouse_label))
   matched <- key[match(label, key$mouse_label), ]
   stopifnot(identical(toupper(records$Sex[batch1]), matched$sex))
@@ -72,28 +72,33 @@ phenotype_organ_weight_panel <- function(path, key_path = NULL) {
   sizes <- tests[tests$measure == measures[["body_g"]], ]
   strips <- stats::setNames(sprintf("%s\nn = %d +/+, %d +/\u2212", sizes$sex, sizes$n_wt, sizes$n_het), sizes$sex)
 
-  plot <- ggplot2::ggplot(points, ggplot2::aes(genotype, value)) +
-    ggplot2::geom_boxplot(ggplot2::aes(fill = sex), width = .62, alpha = .8, linewidth = .25, outlier.shape = NA) +
-    ggplot2::geom_point(size = .85, position = ggplot2::position_jitter(width = .11, height = 0, seed = 1)) +
-    ggplot2::geom_segment(data = annot, ggplot2::aes(x = 1, xend = 2, y = bracket_y, yend = bracket_y),
-      linewidth = .25, inherit.aes = FALSE) +
-    ggplot2::geom_text(data = annot, ggplot2::aes(x = 1.5, y = label_y, label = label),
-      size = 6.5 / ggplot2::.pt, family = manuscript_panel_font, vjust = 0, inherit.aes = FALSE) +
-    ggplot2::facet_grid(measure ~ sex, scales = "free_y", switch = "y", labeller = ggplot2::labeller(sex = strips)) +
-    ggplot2::scale_fill_manual(values = c(Female = "#D54D48", Male = "#526FB1"), guide = "none") +
-    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.05, .15)), n.breaks = 4) +
-    ggplot2::labs(x = expression(italic(Cyp2c38) ~ genotype), y = NULL) +
-    msp_theme(7.5) +
-    ggplot2::theme(strip.background = ggplot2::element_blank(), strip.placement = "outside",
-      panel.spacing = grid::unit(1.4, "mm"))
-  msp_panel(plot, list(points = points, wilcoxon = tests, collection_records = animals), 72, 81)
+  # One strip across the page, a block per measure with the two sexes side by side in it: Figure S11A
+  # has a row of the assembled page to itself.
+  block <- function(name) {
+    mine <- annot[annot$measure == name, ]
+    ggplot2::ggplot(points[points$measure == name, ], ggplot2::aes(genotype, value)) +
+      ggplot2::geom_boxplot(ggplot2::aes(fill = sex), width = .62, alpha = .8, linewidth = .25, outlier.shape = NA) +
+      ggplot2::geom_point(size = .85, position = ggplot2::position_jitter(width = .11, height = 0, seed = 1)) +
+      ggplot2::geom_segment(data = mine, ggplot2::aes(x = 1, xend = 2, y = bracket_y, yend = bracket_y),
+        linewidth = .25, inherit.aes = FALSE) +
+      ggplot2::geom_text(data = mine, ggplot2::aes(x = 1.5, y = label_y, label = label),
+        size = 6.5 / ggplot2::.pt, family = manuscript_panel_font, vjust = 0, inherit.aes = FALSE) +
+      ggplot2::facet_wrap(~sex, nrow = 1, labeller = ggplot2::labeller(sex = strips)) +
+      ggplot2::scale_fill_manual(values = c(Female = "#D54D48", Male = "#526FB1"), guide = "none") +
+      ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.05, .15)), n.breaks = 4) +
+      ggplot2::labs(x = expression(italic(Cyp2c38) ~ genotype), y = name) +
+      msp_theme(7.5) +
+      ggplot2::theme(strip.background = ggplot2::element_blank(), panel.spacing = grid::unit(1.4, "mm"))
+  }
+  plot <- patchwork::wrap_plots(lapply(unname(measures), block), nrow = 1)
+  msp_panel(plot, list(points = points, wilcoxon = tests, collection_records = animals), 170, 48)
 }
 
 phenotype_cohort_panels <- function(input, panels, overrides = character()) {
-  keys <- c(S16B = "organ-weights")
+  keys <- c(S11A = "organ-weights")
   defaults <- c("organ-weights" = "Organ-collection-database---both-batches.csv",
-    "omics-key" = "P4562_sample_key_csb327.csv")
-  # S16B shows the 32 omics mice; --omics-key=all restores the 53-record whole cohort.
+    "omics-key" = "cyp2c38ko_liver_samples.csv")
+  # S11A shows the 32 omics mice; --omics-key=all restores the 53-record whole cohort.
   whole_cohort <- identical(unname(overrides["omics-key"]), "all")
   selected <- c(unname(keys[panels]), if (!whole_cohort) "omics-key")
   overrides <- overrides[names(overrides) %in% selected]
@@ -103,13 +108,13 @@ phenotype_cohort_panels <- function(input, panels, overrides = character()) {
     sha256 = unname(vapply(paths, digest::digest, character(1L), file = TRUE, algo = "sha256")),
     sha256_scope = "file_bytes", verification = "direct_file_bytes")
   key_path <- if (whole_cohort) NULL else paths[["omics-key"]]
-  render <- list(S16B = function(path) phenotype_organ_weight_panel(path, key_path))
+  render <- list(S11A = function(path) phenotype_organ_weight_panel(path, key_path))
   output <- stats::setNames(lapply(panels, function(panel) render[[panel]](paths[[keys[[panel]]]])), panels)
   list(panels = output,
-    panel_sections = c(S16B = "03_gonadal_sex_biased_regulatory_circuitry"),
+    panel_sections = c(S11A = "03_gonadal_sex_biased_regulatory_circuitry"),
     provenance = provenance, panel_inputs = data.frame(panel = rep(panels, length(selected)), input = selected, path = unname(paths[selected])),
     title = "Cyp2c38 organ weights",
     description = c(
-      if (whole_cohort) "Figure S16B (whole cohort) uses the 53 organ collection records and the within-sex genotype contrasts. Both rows sharing a collection label are retained." else
-        "Figure S16B uses the 32 omics mice of the CSB327 sample key (batch-1 organ records; genotypes from the key) and the within-sex genotype contrasts."))
+      if (whole_cohort) "Figure S11A (whole cohort) uses the 53 organ collection records and the within-sex genotype contrasts. Both rows sharing a collection label are retained." else
+        "Figure S11A uses the 32 omics mice of the CSB327 sample key (batch-1 organ records; genotypes from the key) and the within-sex genotype contrasts."))
 }

@@ -7,7 +7,6 @@ Each subdirectory has `manifest.json`, a CSV file index, numeric layer parts and
 - `current_fcg_zonation/`, `current_gdx_zonation/`, `current_wdsd_zonation/`: current expanded-marker inputs.
 - `wdsd_hepatocytes/`: whole-hepatocyte diet-study profiles.
 - `historical_wdsd_zonation/`: original zone definition for frozen comparisons.
-- `wd_cell_types/`, `wd_zonation/`: cell-type and original zone profiles from the separate WD comparison cohort.
 
 Current and historical zone definitions are different datasets. Source-object SHA256 identities remain distinct from hashes of the CSV files.
 

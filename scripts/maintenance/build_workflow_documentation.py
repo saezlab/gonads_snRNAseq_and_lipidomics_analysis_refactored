@@ -1,10 +1,11 @@
 """Render and check the code-audited workflow contracts without running analyses."""
 import argparse
 import csv
+import functools
 import glob
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 
@@ -83,57 +84,95 @@ def declared_paths(item, registry):
     return list(dict.fromkeys(paths))
 
 
+@functools.lru_cache(maxsize=4)
+def path_index(tracked):
+    """Directories that hold tracked files, so a declared directory resolves without the disk."""
+    directories = set()
+    for path in tracked:
+        parent = PurePosixPath(path).parent
+        while parent.name and parent.as_posix() not in directories:
+            directories.add(parent.as_posix())
+            parent = parent.parent
+    return frozenset(directories)
+
+
+def tracked_under(name, tracked, directories):
+    """Tracked paths a declaration covers, read from Git's record and from nothing else.
+
+    A plain path resolves to itself or, when it names a directory, to everything
+    Git holds beneath it. A pattern resolves with the same glob semantics the
+    filesystem would apply, matched against the index instead of the checkout.
+    """
+    name = name.rstrip("/")
+    if not name:
+        return set()
+    if not re.search(r"[*?\[]", name):
+        if name in tracked:
+            return {name}
+        return {p for p in tracked if p.startswith(name + "/")} if name in directories else set()
+    matches = re.compile(glob.translate(name, recursive=True)).fullmatch
+    covered = {p for p in tracked if matches(p)}
+    for directory in directories:
+        if matches(directory):
+            covered.update(p for p in tracked if p.startswith(directory + "/"))
+    return covered
+
+
+def manifest_payloads(path):
+    """Payload files a tracked pseudobulk transport manifest stands for."""
+    try:
+        manifest = json.loads((ROOT / path).read_text())
+        if manifest.get("format") != "pseudobulk_csv":
+            return set()
+        parent = PurePosixPath(path).parent
+        return {(parent / entry["file"]).as_posix() for entry in manifest["files"]}
+    except (OSError, ValueError, KeyError, TypeError):
+        return set()
+
+
 def availability(item, registry, tracked):
+    """State what this repository ships for a declared input.
+
+    The label is a property of the commit, not of the working directory. A
+    declared path counts as shipped only when Git tracks it, so an ignored or
+    untracked payload reads as local-only in every checkout, whether or not the
+    one in hand happens to hold a copy. The only bytes read from disk belong to
+    tracked transport manifests, which every checkout of a commit shares.
+    """
     declarations = declared_paths(item, registry)
     if not declarations:
         return ("External package/resource" if item.get("resources") else "See contract"), []
-    files, virtual, missing = set(), False, False
+    tracked = frozenset(tracked)
+    directories = path_index(tracked)
+    shipped, virtual, declared, unshipped = set(), False, 0, False
     for declaration in declarations:
         if any(token in declaration for token in ("<", ">", "${", "file.path(")):
             virtual = True
             continue
         for name in expand_braces(declaration):
-            p = Path(name)
-            if p.is_absolute():
+            if PurePosixPath(name).is_absolute():
                 virtual = True
                 continue
-            matches = glob.glob(str(ROOT / name), recursive=True)
-            if not matches:
-                missing = True
-            for value in matches:
-                candidate = Path(value)
-                if candidate.is_dir():
-                    files.update(x for x in candidate.rglob("*")
-                                 if x.is_file() and x.name != ".DS_Store" and "__pycache__" not in x.parts)
-                elif candidate.is_file():
-                    files.add(candidate)
-                    # A pseudobulk manifest represents every declared payload,
-                    # rather than only the small JSON descriptor itself.
-                    if candidate.name == "manifest.json":
-                        try:
-                            manifest = json.loads(candidate.read_text())
-                            if manifest.get("format") == "pseudobulk_csv":
-                                files.update(candidate.parent / f["file"] for f in manifest["files"])
-                        except (ValueError, KeyError):
-                            pass
-    local = [p for p in files if p.is_file()]
-    missing = missing or len(local) != len(files)
-    shipped = [p for p in local if p.relative_to(ROOT).as_posix() in tracked]
-    if files and len(shipped) == len(files):
+            declared += 1
+            covered = tracked_under(name, tracked, directories)
+            # A pseudobulk manifest represents every declared payload, rather
+            # than only the small JSON descriptor itself.
+            payloads = set().union(*(manifest_payloads(p) for p in covered
+                                     if p.rpartition("/")[2] == "manifest.json"))
+            shipped |= covered | (payloads & tracked)
+            if not covered or payloads - tracked:
+                unshipped = True
+    if not declared:
+        state = "External / runtime-supplied"
+    elif not unshipped:
         state = "Shipped in Git"
     elif shipped:
         state = "Mixed: some files are local-only"
-    elif local:
-        state = "Local-only; restore or regenerate"
-    elif virtual:
-        state = "External / runtime-supplied"
     else:
-        state = "Absent locally; restore or generate"
-    if missing and (local or virtual):
-        state += "; incomplete: declared paths absent"
-    if virtual and local:
+        state = "Local-only; restore or regenerate"
+    if virtual and declared:
         state += "; also runtime/external paths"
-    return state, [p.relative_to(ROOT).as_posix() for p in sorted(local)]
+    return state, sorted(shipped)
 
 
 def cell(value):
@@ -175,8 +214,10 @@ def render(spec, registry, tracked, manuscript_links, recorded_availability=None
              "Use [PIPELINE.md](../PIPELINE.md) for the short execution map, the linked per-workflow plans for methods and "
              "the [manuscript index](../results/current_panels.md) for section, panel and table lookup. "
              "This reference distinguishes reading an existing result from producing it, and orchestration from data flow.", "",
-             "**Availability is a checked-out-file inventory, not a full execution guarantee.** "
-             "A shipped derived result can be consumed without rerunning its producer. Local model caches and "
+             "**Availability records what Git tracks at this commit, not what one working copy holds, "
+             "and it is not a full execution guarantee.** A path Git does not track reads as local-only "
+             "whether or not a given checkout happens to hold a copy, so these labels are the same in every "
+             "clone. A shipped derived result can be consumed without rerunning its producer. Local model caches and "
              "private/external inputs must be regenerated or restored as stated. Validation flags have the exact scope "
              "shown below; none is a substitute for a scientific reproduction run.", "",
              "**Numbering is not execution order.** Workflows 05 and 14 read the current zonal inputs directly. "
@@ -256,6 +297,8 @@ def check_spec(spec, registry, tracked, shared_inventory=None):
                 state, _ = availability(item, registry, tracked)
                 if state != "Shipped in Git":
                     assert item.get("availability_note"), (w["id"], "Missing restoration/generation note", item["name"], state)
+                    assert not item["availability_note"].startswith("Tracked"), (
+                        w["id"], "Input described as tracked is not in Git; correct its path", item["name"], state)
     paths = (shared_inventory if shared_inventory is not None else
              (p.relative_to(ROOT).as_posix() for p in (ROOT / "scripts/workflows").rglob("*") if p.is_file()))
     entries = {p for p in paths if p.startswith("scripts/workflows/") and Path(p).suffix.lower() in CODE_SUFFIXES}
@@ -280,7 +323,11 @@ def build(check=False, shared=False):
         workflows, registry["paths"]["current_root"], shared_inventory)
     manuscript_text = MANUSCRIPT_SPEC.read_text(encoding="utf-8")
     manuscript = json.loads(manuscript_text)
-    snapshot, source_count = code_snapshot(spec["workflows"], inventory)
+    # The snapshot is recorded in docs/manuscript_index.json, which is tracked, so it
+    # must be reproducible from tracked content alone. Untracked work in progress is
+    # deliberately excluded here: folding it in makes a local build disagree with CI,
+    # which only ever sees what was committed.
+    snapshot, source_count = code_snapshot(spec["workflows"], tracked - git_files("--deleted"))
     snapshot_changed = manuscript.get("code_snapshot") != snapshot
     if check:
         assert not snapshot_changed, (

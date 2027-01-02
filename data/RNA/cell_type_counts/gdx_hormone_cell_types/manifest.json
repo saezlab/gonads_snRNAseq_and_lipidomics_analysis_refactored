@@ -1,0 +1,23 @@
+{
+  "format": "cell_type_counts_csv",
+  "format_version": 1,
+  "layer": "counts",
+  "recorded_source": "$FCGL_ROOT/gdx_sci/hormone_arms/gdx_pseudobulks_8group.rds",
+  "source_sha256": "baa3036da36bd6b4f1b095221162071bea8fd51948627388b7249700ac6d4361",
+  "n_genes": 20123,
+  "n_profiles": 190,
+  "counts_digest": "333125181a6f163e9eeca09d263ec4753f86bbec12b9f379c90872001a794704",
+  "profile_columns": ["profile_id", "orig.ident", "sample_name", "cell_type", "group"],
+  "files": [
+    {
+      "file": "counts.csv",
+      "bytes": 9996549,
+      "sha256": "ebc6d8921f6fde1cbe2274ed222b249bea8d6c5e66b221f7f46c6281adcc1a27"
+    },
+    {
+      "file": "profiles.csv",
+      "bytes": 19267,
+      "sha256": "26aecfdee05029d2770f82a7f87a59500acabd991e28f9556b05bdf6b4914e48"
+    }
+  ]
+}

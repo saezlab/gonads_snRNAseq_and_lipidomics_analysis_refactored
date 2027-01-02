@@ -1,0 +1,81 @@
+"measure","kind","arm","block","sample","value","offset"
+"PA(16:0_18:2)","lipid","Pld1",1,"CSB336_02_Pld1_KD",-0.522748501199299,0.14
+"PA(16:0_18:2)","lipid","Pld1_Pld2",1,"CSB336_03_Pld1_Pld2_KD",-0.117643240936859,0.14
+"PA(16:0_18:2)","lipid","Rxra",1,"CSB336_04_Rxra_KD",-0.732491950964624,0.14
+"PA(16:0_18:2)","lipid","Cebpb",1,"CSB336_05_Cebpb_KD",-0.35609932095905,0.14
+"PA(16:0_18:2)","lipid","Pla2g4a",1,"CSB336_06_Pla2g4a_KD",-0.577339315081625,0.14
+"PA(16:0_18:2)","lipid","Pld1",2,"CSB336_08_Pld1_KD",-0.482451728642275,0.05
+"PA(16:0_18:2)","lipid","Pld1_Pld2",2,"CSB336_09_Pld1_Pld2_KD",-0.250574617043734,0.05
+"PA(16:0_18:2)","lipid","Rxra",2,"CSB336_10_Rxra_KD",-0.938538139867854,0.05
+"PA(16:0_18:2)","lipid","Cebpb",2,"CSB336_11_Cebpb_KD",-0.296144226309444,0.05
+"PA(16:0_18:2)","lipid","Pla2g4a",2,"CSB336_12_Pla2g4a_KD",-0.46657207976436,0.05
+"PA(16:0_18:2)","lipid","Pld1",3,"CSB336_14_Pld1_KD",-0.0346504686550251,-0.05
+"PA(16:0_18:2)","lipid","Pld1_Pld2",3,"CSB336_15_Pld1_Pld2_KD",-0.0450639191118345,-0.05
+"PA(16:0_18:2)","lipid","Rxra",3,"CSB336_16_Rxra_KD",-0.961252862402162,-0.05
+"PA(16:0_18:2)","lipid","Cebpb",3,"CSB336_17_Cebpb_KD",-0.201058714166816,-0.05
+"PA(16:0_18:2)","lipid","Pla2g4a",3,"CSB336_18_Pla2g4a_KD",-0.890763088056211,-0.05
+"PA(16:0_18:2)","lipid","Pld1",4,"CSB336_20_Pld1_KD",-0.194542841499931,-0.14
+"PA(16:0_18:2)","lipid","Pld1_Pld2",4,"CSB336_21_Pld1_Pld2_KD",-0.305072189020947,-0.14
+"PA(16:0_18:2)","lipid","Rxra",4,"CSB336_22_Rxra_KD",-0.977820534253274,-0.14
+"PA(16:0_18:2)","lipid","Cebpb",4,"CSB336_23_Cebpb_KD",-0.196131671367571,-0.14
+"PA(16:0_18:2)","lipid","Pla2g4a",4,"CSB336_24_Pla2g4a_KD",-0.75626504283758,-0.14
+"PA(18:1_18:2)","lipid","Pld1",1,"CSB336_02_Pld1_KD",-0.314479004637116,0.14
+"PA(18:1_18:2)","lipid","Pld1_Pld2",1,"CSB336_03_Pld1_Pld2_KD",-0.348844578658454,0.14
+"PA(18:1_18:2)","lipid","Rxra",1,"CSB336_04_Rxra_KD",-0.594203021439926,0.14
+"PA(18:1_18:2)","lipid","Cebpb",1,"CSB336_05_Cebpb_KD",-0.407436451679699,0.14
+"PA(18:1_18:2)","lipid","Pla2g4a",1,"CSB336_06_Pla2g4a_KD",-0.873961089852367,0.14
+"PA(18:1_18:2)","lipid","Pld1",2,"CSB336_08_Pld1_KD",-0.411482532348696,0.05
+"PA(18:1_18:2)","lipid","Pld1_Pld2",2,"CSB336_09_Pld1_Pld2_KD",-0.509470514898272,0.05
+"PA(18:1_18:2)","lipid","Rxra",2,"CSB336_10_Rxra_KD",-0.745444159473543,0.05
+"PA(18:1_18:2)","lipid","Cebpb",2,"CSB336_11_Cebpb_KD",-0.588319024463663,0.05
+"PA(18:1_18:2)","lipid","Pla2g4a",2,"CSB336_12_Pla2g4a_KD",-0.260389630711996,0.05
+"PA(18:1_18:2)","lipid","Pld1",3,"CSB336_14_Pld1_KD",0.00184954002159188,-0.05
+"PA(18:1_18:2)","lipid","Pld1_Pld2",3,"CSB336_15_Pld1_Pld2_KD",-0.421486017147496,-0.05
+"PA(18:1_18:2)","lipid","Rxra",3,"CSB336_16_Rxra_KD",-0.818025719040961,-0.05
+"PA(18:1_18:2)","lipid","Cebpb",3,"CSB336_17_Cebpb_KD",-0.160159852462584,-0.05
+"PA(18:1_18:2)","lipid","Pla2g4a",3,"CSB336_18_Pla2g4a_KD",-0.867996124455924,-0.05
+"PA(18:1_18:2)","lipid","Pld1",4,"CSB336_20_Pld1_KD",-0.188205151727351,-0.14
+"PA(18:1_18:2)","lipid","Pld1_Pld2",4,"CSB336_21_Pld1_Pld2_KD",-0.430904209124327,-0.14
+"PA(18:1_18:2)","lipid","Rxra",4,"CSB336_22_Rxra_KD",-0.884917997371723,-0.14
+"PA(18:1_18:2)","lipid","Cebpb",4,"CSB336_23_Cebpb_KD",-0.156627657459151,-0.14
+"PA(18:1_18:2)","lipid","Pla2g4a",4,"CSB336_24_Pla2g4a_KD",-0.747985675682372,-0.14
+"*Rxra* transcript","transcript","Pld1",1,"CSB336_02",-0.183780296997913,0.14
+"*Rxra* transcript","transcript","Pld1_Pld2",1,"CSB336_03",-0.0389303796643761,0.14
+"*Rxra* transcript","transcript","Rxra",1,"CSB336_04",-3.2837472937609,0.14
+"*Rxra* transcript","transcript","Cebpb",1,"CSB336_05",-0.222228324605477,0.14
+"*Rxra* transcript","transcript","Pla2g4a",1,"CSB336_06",-0.119981737638303,0.14
+"*Rxra* transcript","transcript","Pld1",2,"CSB336_08",-0.164244586254688,0.05
+"*Rxra* transcript","transcript","Pld1_Pld2",2,"CSB336_09",-0.0666616165005962,0.05
+"*Rxra* transcript","transcript","Rxra",2,"CSB336_10",-3.18715818640897,0.05
+"*Rxra* transcript","transcript","Cebpb",2,"CSB336_11",-0.224092027230988,0.05
+"*Rxra* transcript","transcript","Pla2g4a",2,"CSB336_12",-0.0726370472395699,0.05
+"*Rxra* transcript","transcript","Pld1",3,"CSB336_14",-0.126539789511154,-0.05
+"*Rxra* transcript","transcript","Pld1_Pld2",3,"CSB336_15",-0.103890951541554,-0.05
+"*Rxra* transcript","transcript","Rxra",3,"CSB336_16",-3.19030000726144,-0.05
+"*Rxra* transcript","transcript","Cebpb",3,"CSB336_17",-0.13369253112291,-0.05
+"*Rxra* transcript","transcript","Pla2g4a",3,"CSB336_18",-0.270997333284708,-0.05
+"*Rxra* transcript","transcript","Pld1",4,"CSB336_20",-0.216867535585654,-0.14
+"*Rxra* transcript","transcript","Pld1_Pld2",4,"CSB336_21",-0.0780740457859661,-0.14
+"*Rxra* transcript","transcript","Rxra",4,"CSB336_22",-3.42735792892282,-0.14
+"*Rxra* transcript","transcript","Cebpb",4,"CSB336_23",-0.143653478382188,-0.14
+"*Rxra* transcript","transcript","Pla2g4a",4,"CSB336_24",-0.019504260437798,-0.14
+"*Pld1* transcript","transcript","Pld1",1,"CSB336_02",-2.84240151548644,0.14
+"*Pld1* transcript","transcript","Pld1_Pld2",1,"CSB336_03",-2.23888016833992,0.14
+"*Pld1* transcript","transcript","Rxra",1,"CSB336_04",-0.0639595540173987,0.14
+"*Pld1* transcript","transcript","Cebpb",1,"CSB336_05",0.480989663812259,0.14
+"*Pld1* transcript","transcript","Pla2g4a",1,"CSB336_06",-0.277214664140227,0.14
+"*Pld1* transcript","transcript","Pld1",2,"CSB336_08",-2.57721881838,0.05
+"*Pld1* transcript","transcript","Pld1_Pld2",2,"CSB336_09",-2.85300632165148,0.05
+"*Pld1* transcript","transcript","Rxra",2,"CSB336_10",0.256501819752419,0.05
+"*Pld1* transcript","transcript","Cebpb",2,"CSB336_11",0.396182916288437,0.05
+"*Pld1* transcript","transcript","Pla2g4a",2,"CSB336_12",-0.175995123976003,0.05
+"*Pld1* transcript","transcript","Pld1",3,"CSB336_14",-2.85526412692358,-0.05
+"*Pld1* transcript","transcript","Pld1_Pld2",3,"CSB336_15",-2.40125558890421,-0.05
+"*Pld1* transcript","transcript","Rxra",3,"CSB336_16",0.222448574410079,-0.05
+"*Pld1* transcript","transcript","Cebpb",3,"CSB336_17",0.376504325468736,-0.05
+"*Pld1* transcript","transcript","Pla2g4a",3,"CSB336_18",-0.198056294812323,-0.05
+"*Pld1* transcript","transcript","Pld1",4,"CSB336_20",-3.02299910025593,-0.14
+"*Pld1* transcript","transcript","Pld1_Pld2",4,"CSB336_21",-2.24566554892046,-0.14
+"*Pld1* transcript","transcript","Rxra",4,"CSB336_22",0.0707523229789757,-0.14
+"*Pld1* transcript","transcript","Cebpb",4,"CSB336_23",0.384228137677831,-0.14
+"*Pld1* transcript","transcript","Pla2g4a",4,"CSB336_24",-0.198901233503697,-0.14

@@ -1,0 +1,5 @@
+"gene","letter_value","matched_ulm","whole_matrix_ulm","network","note"
+"Sult3a1",-3.45,-4.10425260418158,-4.02250738963331,"zonal, ova_central (Figure 5)",NA
+"Mtmr11",-2.93,-3.96637846445284,-3.72340115184509,"zonal, testes_portal (Figure 5)",NA
+"Cyp2c38",-2.89,-5.06769424845803,-4.95666744788436,"global (Figure 3)",NA
+"Abcb1a",4.42,NA,NA,NA,"the gene carries no lipid edges in the network its round was picked from"

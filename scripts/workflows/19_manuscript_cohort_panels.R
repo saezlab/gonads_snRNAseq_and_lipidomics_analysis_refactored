@@ -6,31 +6,41 @@ source("scripts/config/plotting_themes.R")
 source("scripts/reports/manuscript_panel_io.R")
 source("scripts/reports/cohort_panel_io.R")
 source("scripts/core/followup_pseudobulk.R")
+source("scripts/core/cell_type_counts.R")
+source("scripts/core/fcg_marker_nuclei.R")
 
 run_manuscript_cohort_panels <- function(args = commandArgs(TRUE)) {
-  panel_sets <- list(fcg = c("4A", "S17B", "S18A", "S19A"), atlas = c("S4A", "S4B", "S4C", "S4D", "S4E", "S5A", "S5C", "S6A"),
-    cf453 = "S24A",
-    gdx = c("S8C", "S8D"), p14 = c("S8A", "S8B"), human = c("2I", "2J", "2K", "S9A", "S9B", "S21A", "S21B"),
-    assays = c("3E", "3I", "5E", "S3B", "S6C", "S7F", "S14A", "S14B", "S15B", "S15D", "S16A", "S23C"),
-    plasma = c("1J", "1K", "1L", "S3A"), mouse = "S2C", xo = "S2B", binding = "S7E",
-    sorted = c("S22C", "S22D"), assignment = "S19B", phenotype = "S16B", sirna = "S15C")
-  files <- list(fcg = c("scores", "markers", "object"), atlas = c("nuclei", "genes", "markers", "expression"),
-    cf453 = c("cells", "scores", "qc", "phenotype"),
+  panel_sets <- list(fcg = c("S14G", "S13B", "S13A", "S14A"), atlas = c("S3A", "S3B", "S3C", "S3D", "S3E", "S3F", "S3G", "S3H"),
+    cf453 = c("S20A", "6B", "S18B", "S18A"),
+    gdx = c("S5C", "S5D"), p14 = c("S5A", "S5B"),
+    # The gene-agreement cloud left Figure 2: it was old 2J and is S6F now, the
+    # mouse-human scatter that was 2K is old 2J, and S6's old F and G moved down to G and H.
+    human = c("old_2J", "human_direction_agreement", "S6E", "S6F", "S6G", "S6H"),
+    assays = c("S9D", "cyp2d9_knockdown_efficiency", "3E", "3I", "5E", "S1H", "S4C", "S4D", "S9B", "prespecified_knockdown_efficiency", "S10C", "S10A", "S11B", "S11C", "S17D"),
+    plasma = c("1J", "S2D"), subclass = c("S2E", "S2B", "S2C"), mouse = "S2A", xo = "S1F", binding = "S4B",
+    sorted = c("S15A", "S15E", "S15F", "S15G", "S17H", "4G", "4J"), assignment = "S14B", phenotype = "S11A", sirna = "S10B")
+  files <- list(fcg = c("scores", "markers"), atlas = c("nuclei", "genes", "markers", "expression"),
+    cf453 = c("cells", "scores", "phenotype"),
     gdx = c("metadata", "rna", "lipids"), p14 = c("p14", "fcg", "gdx"),
     human = c("pseudobulk", "orthologs", "cells", "donors"),
-    assays = c("april", "april-sdrf", "csb334", "csb335", "csb336", "ko-intensities", "ko-limma", "sorted-lipids", "fcg-lipids",
-      "fcg", "gdx", "markers", "csb334-metadata", "csb335-metadata", "csb336-metadata"),
-    plasma = c("sex-effects", "figure-data"), mouse = c("soares-pdf", "surma-data"),
+    assays = c("april", "april-sdrf", "csb334", "csb335", "csb336", "ko-proteome", "sorted-lipids", "fcg-lipids",
+      "fcg", "gdx", "markers", "csb334-metadata", "csb335-metadata", "csb336-metadata", "lipid-treatment-samples"),
+    plasma = c("sex-effects", "figure-data", "lipids", "fcg-reference", "class-order"),
+    subclass = c("sex-effects", "figure-data", "lipids", "fcg-reference"), mouse = c("soares-pdf", "surma-data"),
     xo = c("xo-neg", "xo-pos"),
     binding = c("ar", "era", "gtf", "chain"),
-    sorted = c("sorted-metabolites", "sorted-lipids", "sorted-rna", "facs-cpm", "metabolite-reference"),
+    sorted = c("sorted-metabolites", "sorted-lipids", "sorted-rna", "facs-cpm", "metabolite-reference", "maldi-expt4", "maldi-expt2",
+      "s15f-ions", "sorted-sex-bias"),
     assignment = c("per-gene", "summary"), phenotype = c("organ-weights", "omics-key"),
     sirna = c("march19", "march19-metadata", "march25", "march25-metadata", "april", "april-metadata",
-      "april-sdrf", "csb334", "csb334-metadata", "csb336", "csb336-metadata", "ulm", "table-s19"))
+      "april-sdrf", "csb334", "csb334-metadata", "csb336", "csb336-metadata", "ulm", "knockdown",
+      "network", "fig3fg", "march19-lipids", "march25-lipids", "table-s13",
+      "network-ova_central", "network-Ovaries_portal", "network-testes_central",
+      "network-testes_portal", "task04", "table-s19"))
   usage <- paste(
-    "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg|atlas|cf453|gdx|p14|human|assays|plasma|mouse|xo|binding|sorted|assignment|phenotype|sirna",
+    "Rscript scripts/workflows/19_manuscript_cohort_panels.R --cohort=fcg|atlas|cf453|gdx|p14|human|assays|plasma|subclass|mouse|xo|binding|sorted|assignment|phenotype|sirna",
     "--input=INPUT_DIRECTORY [--panels=CSV] --output=FRESH_DIRECTORY | --validate-only",
-    "Optional file overrides use --KEY=PATH. Supply --sorted-rna=PATH to render S22C in sorted mode.")
+    "Optional file overrides use --KEY=PATH. Supply --sorted-rna=PATH to render S15A in sorted mode.")
   if (identical(args, "--help")) {
     cat(usage, "\n")
     for (cohort in names(panel_sets)) cat(cohort, paste(panel_sets[[cohort]], collapse = ", "), "\n")

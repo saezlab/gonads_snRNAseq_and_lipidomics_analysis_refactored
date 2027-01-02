@@ -1,6 +1,6 @@
 ### Figure S15 panels ###
 #
-# Knockdown transcriptional checks, all-round efficiency, shared vs specific response.
+# Knockdown gene expression checks, all-round efficiency, shared vs specific response.
 #
 # Sections in this file:
 #   S15B
@@ -15,12 +15,12 @@
 # supp_figures/FigureS15.pdf by the call at the end.
 #
 # NOTE: object names inside each section keep the suffix they had before the
-# scripts were split one-per-figure on 2026-11-28 (e.g. _s7e in what is now
+# scripts were split one-per-figure (e.g. _s7e in what is now
 # S15C). Only the published panel ids were rewritten; the suffixes are local
 # to their section and renaming them would have touched far more code.
 
 
-### Fig. S15 - Transcriptional checks after knockdown (S15B) ###
+### Fig. S15 - Gene expression checks after knockdown (S15B) ###
 #
 # CSB336 (same limma-voom model as S7B: ~ 0 + condition + replicate block,
 # filterByExpr + TMM + voom, vs Neg2, BH FDR). Checks: Pld2 after Pld1
@@ -30,7 +30,7 @@
 # limma log2FC and FDR.
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces the dead absolute path /home/j083d/scripts/fcgl_paper (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -39,7 +39,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(edgeR)
@@ -61,7 +61,7 @@ s7_fit_limma <- function(counts, gene_name, condition, block, control, keep_gene
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
   design <- model.matrix(~ 0 + cond + block)
   colnames(design) <- sub("^cond", "", colnames(design))
-  fit <- lmFit(voom(y, design), design)
+  fit <- lmFit(voom(y, design, adaptive.span = FALSE), design)
   kd <- setdiff(make.names(lev), make.names(control))
   cm <- makeContrasts(contrasts = paste0(kd, " - ", make.names(control)), levels = design)
   fit2 <- eBayes(contrasts.fit(fit, cm))
@@ -174,10 +174,10 @@ ggsave(
 #   2025-03-19 (Neg2, luc, Cyp2b9, Cyp2b13, Cyp2c38, Cyp2d9; n = 2)
 #   2025-03-25 (Neg2, Sult3a1, Abcb1a, Cyp2a4, Mtmr11, Mindy3, Esco2, Kitl; n = 2)
 #   2025-04-23 (Neg2, Cyp2b9, Cyp2c38, Cyp2d9, Sult3a1, Mtmr11; n = 4)
-#   CSB334, 2026-10 (Neg2, Cers6, Elovl3, Elovl6, Scd1, Sgms1; n = 4)
+#   CSB334, 2026-10 (Neg2, Cers6, Elovl1, Elovl6, Scd1, Sgms1; n = 4)
 #   CSB336, 2026-11 (Neg2, Pld1, Pld1 + Pld2, Rxra, Cebpb, Pla2g4a; n = 4)
 # 2025 rounds: featureCounts integer counts (gene symbols); the 2025-04-23
-# matrix is parsed as in figure_3.R (Fig. 3E). CSB rounds: length-scaled salmon
+# matrix is parsed as in figure_3.R (Fig. 2H). CSB rounds: length-scaled salmon
 # counts, rounded. Each round: limma-voom, ~ 0 + condition + replicate block
 # (replicates are consecutive blocks of one well per condition), filterByExpr
 # + TMM + voom (target genes always kept), each siRNA vs Neg2 (luc in the
@@ -221,7 +221,7 @@ s7_fit_limma <- function(counts, gene_name, condition, block, control, keep_gene
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
   design <- model.matrix(~ 0 + cond + block)
   colnames(design) <- sub("^cond", "", colnames(design))
-  fit <- lmFit(voom(y, design), design)
+  fit <- lmFit(voom(y, design, adaptive.span = FALSE), design)
   kd <- setdiff(make.names(lev), make.names(control))
   cm <- makeContrasts(contrasts = paste0(kd, " - ", make.names(control)), levels = design)
   fit2 <- eBayes(contrasts.fit(fit, cm))
@@ -311,7 +311,7 @@ for (rnd in names(s7e_rounds)) {
   fit <- s7_fit_limma(r$counts, r$gene_name, r$condition, r$block, control = r$control, keep_genes = tg)
   if (rnd == "CSB334 (2026-10)") {
     write.csv(fit$tab,
-              fcgl_path("fcgl_paper/figure_source_data/TableS20a_csb334_Cers6_Elovl3_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv"),
+              fcgl_path("fcgl_paper/figure_source_data/TableS20a_csb334_Cers6_Elovl1_Elovl6_Scd1_Sgms1_knockdowns_limma_vs_Neg2.csv"),
               row.names = FALSE)
   }
   ctl <- fit$condition == r$control
@@ -329,17 +329,20 @@ for (rnd in names(s7e_rounds)) {
 }
 s7e_eff <- bind_rows(s7e_eff); s7e_pts <- bind_rows(s7e_pts)
 
-# lipid outcome: on-target ULM score, 2025-04-23 round (Table S9)
-s7e_ulm <- read.csv(file.path(FCGL_REPO, "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS9_global_knockdown_ULM.csv")) %>%
-  filter(tolower(source) == condition) %>%
-  transmute(round = "2025-04-23", gene = source, ulm_score = score, ulm_p = p_value)
+# lipid outcome: on-target matched-lipid ULM score, 2025-04-23 round. Taken from
+# Table S19 so that the panel, the table and the matched-lipid scatters report
+# the same statistic as Figures 3F and S9C (the fit restricted to the lipids
+# the in vivo network assigns to the gene, not the whole-matrix fit in Table S9).
+s7e_ulm <- read.csv(file.path(FCGL_REPO, "results/current/03_gonadal_sex_biased_regulatory_circuitry/supplementary_tables/TableS19_knockdown_efficiency_all_rounds.csv")) %>%
+  filter(!is.na(ulm_score)) %>%
+  transmute(round, gene, ulm_score, ulm_p)
 print(s7e_ulm)
 
 s7e_eff <- s7e_eff %>%
   left_join(s7e_ulm, by = c("round", "gene")) %>%
   mutate(
     status = case_when(
-      control_cpm < 0.1 ~ "Not expressed (Neg2 CPM < 0.1)",
+      control_cpm < 0.1 ~ "Not detectably expressed (Neg2 CPM < 0.1)",
       adj.P.Val < 0.05 & frac_remaining <= 0.5 ~ "Efficient",
       TRUE ~ "Inefficient (negative)"),
     low_expression = control_cpm < 1,
@@ -368,10 +371,10 @@ s7e_lab <- setNames(s7e_eff$label, as.character(s7e_eff$row_id))
 s7e_pts <- s7e_pts %>% mutate(row_id = factor(paste(round, sirna, gene), levels = levels(s7e_eff$row_id)),
                               round = factor(round, levels = s7e_round_lev)) %>%
   filter(is.finite(frac))
-s7e_bar <- s7e_eff %>% filter(is.finite(frac_remaining), !grepl("^Not expressed", status))
+s7e_bar <- s7e_eff %>% filter(is.finite(frac_remaining), !grepl("^Not detectably expressed", status))
 
 s7e_cols <- c("Efficient" = "#0072B2", "Inefficient (negative)" = "#D55E00",
-              "Not expressed (Neg2 CPM < 0.1)" = "grey65")
+              "Not detectably expressed (Neg2 CPM < 0.1)" = "grey65")
 
 s7e_theme <- fcgl_theme_supp() +
   theme(axis.text = element_text(colour = "black"),
@@ -387,9 +390,9 @@ p_s7e_bar <- ggplot(s7e_eff, aes(y = row_id)) +
   geom_vline(xintercept = 0.5, linetype = "dotted", linewidth = 0.25, colour = "grey40") +
   geom_col(data = s7e_bar, aes(x = frac_remaining, fill = status), width = 0.7, colour = "black", linewidth = 0.2) +
   geom_point(data = s7e_pts, aes(x = frac), size = 0.5, shape = 16) +
-  geom_point(data = filter(s7e_eff, grepl("^Not expressed", status)), aes(x = 0.06, colour = status),
+  geom_point(data = filter(s7e_eff, grepl("^Not detectably expressed", status)), aes(x = 0.06, colour = status),
              shape = 4, size = 1.2, stroke = 0.5) +
-  geom_point(data = filter(s7e_eff, low_expression, !grepl("^Not expressed", status)),
+  geom_point(data = filter(s7e_eff, low_expression, !grepl("^Not detectably expressed", status)),
              aes(x = -0.12), shape = 1, size = 1.2, stroke = 0.4) +
   facet_grid(round ~ ., scales = "free_y", space = "free_y", switch = "y") +
   scale_y_discrete(labels = function(x) unname(s7e_lab[x])) +
@@ -475,7 +478,7 @@ s7_fit_limma <- function(counts, gene_name, condition, block, control, keep_gene
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
   design <- model.matrix(~ 0 + cond + block)
   colnames(design) <- sub("^cond", "", colnames(design))
-  fit <- lmFit(voom(y, design), design)
+  fit <- lmFit(voom(y, design, adaptive.span = FALSE), design)
   kd <- setdiff(make.names(lev), make.names(control))
   cm <- makeContrasts(contrasts = paste0(kd, " - ", make.names(control)), levels = design)
   fit2 <- eBayes(contrasts.fit(fit, cm))

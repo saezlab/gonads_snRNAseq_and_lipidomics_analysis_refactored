@@ -1,0 +1,25 @@
+"cohort","form","sex","mean_log2_centred"
+"FCG","diacyl","female",0.228711092572645
+"FCG","diacyl","male",0.530564481707083
+"FCG","ether","female",-0.935806038141763
+"FCG","ether","male",-0.990510251382888
+"B6 38 wk","diacyl","female",-0.249410326603636
+"B6 38 wk","diacyl","male",0.76624573645018
+"B6 38 wk","ether","female",-0.770476761786433
+"B6 38 wk","ether","male",-0.634375852250995
+"CF453 SD","diacyl","female",0.306639456337797
+"CF453 SD","diacyl","male",0.588451945968322
+"CF453 SD","ether","female",-1.07942600447183
+"CF453 SD","ether","male",-1.35937375833324
+"CF453 WD","diacyl","female",0.0624363979993738
+"CF453 WD","diacyl","male",0.756163077726823
+"CF453 WD","ether","female",-0.892525907501577
+"CF453 WD","ether","male",-1.33786106983936
+"Cyp2c38 controls","diacyl","female",0.0160957272296773
+"Cyp2c38 controls","diacyl","male",0.558328549827809
+"Cyp2c38 controls","ether","female",-0.862084539060916
+"Cyp2c38 controls","ether","male",-0.851403588310259
+"CSB177 sham","diacyl","female",0.311341611641168
+"CSB177 sham","diacyl","male",0.732075575147112
+"CSB177 sham","ether","female",-1.57515577554521
+"CSB177 sham","ether","male",-1.15488097344878

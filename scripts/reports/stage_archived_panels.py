@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from index_manuscript_replays import ROOT, RUNS, input_ledger
+from index_manuscript_replays import ROOT, RUNS, input_ledger, panel_formats
 
 
 def stage(destination):
@@ -19,8 +19,8 @@ def stage(destination):
     current = ROOT / "results/current"
     releases = [
         ("atlas", current / "02_gonadal_sex_and_hepatocyte_gene_expression/fcg_atlas",
-         "S4A S4B S4C S4D S4E S5A S5C S6A"),
-        ("fish", current / "04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish", "4B"),
+         "S3A S3B S3C S3D S3E S3F S3G S3H"),
+        ("fish", current / "04_pericentral_and_periportal_hepatocyte_bias/gdx_rna_fish", "S13H"),
     ]
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
@@ -34,7 +34,7 @@ def stage(destination):
             for label in labels.split():
                 files = [r for r in rows if r["reference"] == "Fig" + label]
                 data = list(sources.glob(f"Figure{label}_*.csv"))
-                if not data or sorted(r["format"] for r in files) != ["pdf", "png", "svg"]:
+                if not data or sorted(r["format"] for r in files) != sorted(panel_formats("Fig" + label)):
                     raise ValueError(f"Incomplete release for {label}")
                 for path in data:
                     shutil.copy(path, run / "source_data")

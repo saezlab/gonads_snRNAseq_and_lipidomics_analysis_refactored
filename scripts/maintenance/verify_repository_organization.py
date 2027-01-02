@@ -51,6 +51,7 @@ def main():
     verify("Repository moved/snapshot bytes", read(ROOT / "docs/provenance/repository_migration_20261116.csv"), "new_path")
     verify("Causal moved bytes", read(ROOT / "docs/provenance/causal_cleanup_20261116.csv"), "new_path")
     retired_scripts = read(ROOT / "docs/provenance/script_relocations_20261203.csv")
+    retired_scripts += read(ROOT / "docs/provenance/script_relocations_20261231.csv")
     verify("Retired script bytes via original paths", retired_scripts, "old_path", required=True, resolve=True)
     approved = read(ROOT / "docs/provenance/current_release_artifacts.csv")
     local_metadata = [r for r in approved if r.get("role") == "local_metadata"]
@@ -66,7 +67,7 @@ def main():
         verify("Original 104 historical references via relocation resolver", read(historical), "path", resolve=True)
     registry = json.loads((ROOT / "scripts/config/analysis_release.json").read_text())
     for key in ("current_root", "current_fcg_zonation_transport", "current_gdx_zonation_transport", "current_wdsd_zonation_transport",
-                "wdsd_hepatocytes_transport", "historical_wdsd_zonation_transport", "wd_cell_types_transport", "wd_zonation_transport",
+                "wdsd_hepatocytes_transport", "historical_wdsd_zonation_transport",
                 "engine_fcg05", "engine_validation07"):
         raw = registry["paths"][key]
         ok = not Path(raw).is_absolute() and (ROOT / raw).exists()

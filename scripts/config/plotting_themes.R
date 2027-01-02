@@ -33,6 +33,29 @@ GONADAL_COLORS <- c(
   "Testes" = "#4173d8"
 )
 
+# Gonadal Type Display Labels
+# ---------------------------
+# No figure may print "Testes" or "Ovaries": a reader sees
+# "Gonadal \u2640" / "Gonadal \u2642", or the bare symbol where the panel has already
+# said "gonadal". This is a DISPLAY layer only - the internal factor levels,
+# column names, contrast names ("Testes vs Ovaries") and file names all stay as they
+# are, so no result, test or saved object changes. Pass gonad_labels to a scale's
+# `labels` argument; it leaves any other level ("Other", "Remodelled", ...) untouched.
+#
+# The sexes are written with the male and female symbols instead of the words, here as Unicode
+# symbols. The word "Gonadal" stays, because it is the paper's distinction from
+# chromosomal sex and no glyph carries it. Arial has both symbols, so this needs no
+# plotmath - which would open in Illustrator as loose pieces.
+GONADAL_LABELS <- c(
+  "Ovaries" = "Gonadal \u2640",
+  "Testes" = "Gonadal \u2642"
+)
+
+gonad_labels <- function(x) {
+  x <- as.character(x)
+  ifelse(x %in% names(GONADAL_LABELS), unname(GONADAL_LABELS[x]), x)
+}
+
 # Allosome Type Colors
 ALLOSOME_COLORS <- c(
   "XX" = "#e54141",

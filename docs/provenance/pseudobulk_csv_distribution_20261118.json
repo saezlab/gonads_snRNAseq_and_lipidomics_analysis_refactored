@@ -58,7 +58,7 @@
       "rna_csv_at_or_above_50MB": [],
       "other_data_objects_for_review": [
         {
-          "path": "data/metabolomics/lipidomic.RData",
+          "path": "../misc/data/metabolomics/lipidomic.RData",
           "bytes": 307456,
           "git_state": "tracked"
         }

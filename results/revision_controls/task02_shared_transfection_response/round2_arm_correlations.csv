@@ -1,0 +1,11 @@
+"matrix","arm_1","arm_2","pearson_r"
+"round2","Cyp2d9","Mtmr11",0.867612207684839
+"round2","Cyp2b9","Mtmr11",0.68619848183613
+"round2","Cyp2b9","Cyp2d9",0.649345677721303
+"round2","Cyp2b9","Cyp2c38",0.640157028212813
+"round2","Cyp2c38","Mtmr11",0.558488829220329
+"round2","Cyp2c38","Sult3a1",0.546737561310634
+"round2","Cyp2c38","Cyp2d9",0.378925028178515
+"round2","Cyp2b9","Sult3a1",0.179129975397251
+"round2","Mtmr11","Sult3a1",0.145906385542933
+"round2","Cyp2d9","Sult3a1",-0.112640253921798

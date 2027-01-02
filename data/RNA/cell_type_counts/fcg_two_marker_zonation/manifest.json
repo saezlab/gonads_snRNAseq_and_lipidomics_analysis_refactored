@@ -1,0 +1,23 @@
+{
+  "format": "cell_type_counts_csv",
+  "format_version": 1,
+  "layer": "counts",
+  "recorded_source": "$FCGL_ROOT/fcg_sci/fcg_zonation_pseudobulks.rds",
+  "source_sha256": "50f990500d1e3df3337fb6796a3d81257f6a97a0fe61fb8fd5ab58055422cab5",
+  "n_genes": 20123,
+  "n_profiles": 86,
+  "counts_digest": "ed85c5eb31b81ebb795b541401a3e34dd4be5f4b23110d44d607f7975673ba97",
+  "profile_columns": ["profile_id", "orig.ident", "sample_name", "zonation_type", "gonadal_type"],
+  "files": [
+    {
+      "file": "counts.csv",
+      "bytes": 5459144,
+      "sha256": "c792fa1e941eb83cf23cdefbfc0822e880f0349c8512c8b15653d14ac12f09b1"
+    },
+    {
+      "file": "profiles.csv",
+      "bytes": 7852,
+      "sha256": "42b1ece844684067aa94a57f1a7ea2aade5a33f409a765c20bace180068f97e0"
+    }
+  ]
+}

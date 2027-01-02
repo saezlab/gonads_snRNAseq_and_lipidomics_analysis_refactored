@@ -1,0 +1,7 @@
+"cohort","measure","set","n_matched","n_set","n_same","pct_same","chance_pct","chance_low_pct","chance_high_pct","p_permutation","relabellings","r_all","r_set","spearman_all","p_spearman_permutation"
+"Sorted hepatocytes vs MALDI-MSI","zonation in females","all matched ions",126,126,76,60.3175,50,35.3571,64.6429,0.125,32,0.191448,0.191448,0.251294,0.09375
+"Sorted hepatocytes vs MALDI-MSI","zonation in females","imaging FDR < 0.05",126,9,5,55.5556,50,22.2222,77.7778,0.5,32,0.191448,-0.177634,0.251294,0.09375
+"Sorted hepatocytes vs MALDI-MSI","zonation in males","all matched ions",126,126,84,66.6667,50,32.9762,67.0238,0.0625,32,0.30595,0.30595,0.323849,0.0625
+"Sorted hepatocytes vs MALDI-MSI","zonation in males","imaging FDR < 0.05",126,54,38,70.3704,50,29.6296,70.3704,0.0625,32,0.30595,0.378698,0.323849,0.0625
+"Sorted hepatocytes vs MALDI-MSI","sex x zone interaction","all matched ions",126,126,65,51.5873,50,39.6825,60.3175,0.428571,252,0.224346,0.224346,0.236767,0.0396825
+"Sorted hepatocytes vs MALDI-MSI","sex x zone interaction","imaging FDR < 0.05",126,47,33,70.2128,50,28.2447,71.7553,0.047619,252,0.224346,0.331339,0.236767,0.0396825

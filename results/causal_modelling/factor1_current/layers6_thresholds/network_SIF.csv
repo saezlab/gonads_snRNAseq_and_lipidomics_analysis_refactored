@@ -1,0 +1,17 @@
+"source","target","interaction","consistency"
+"Enzyme__7fcb15cb93c6e256","Metab__MeasuredLipid:PA(16:1_18:2)_unknown",1,TRUE
+"Enzyme__aecccacdc6888f8e","Metab__MeasuredLipid:PA(18:1_18:2)_unknown",1,TRUE
+"Enzyme__d94256490020a701","Metab__MeasuredLipid:PA(16:1_18:2)_unknown",1,TRUE
+"Enzyme__faf4ef24daa34a22","Metab__MeasuredLipid:PA(18:1_18:2)_unknown",1,TRUE
+"Gene__Cebpa","Gene__Pld1",1,TRUE
+"Gene__Enpp2","Enzyme__d94256490020a701",1,TRUE
+"Gene__Enpp2","Enzyme__faf4ef24daa34a22",1,TRUE
+"Gene__Klf10","Gene__Mycn",-1,TRUE
+"Gene__Mycn","Gene__Enpp2",1,TRUE
+"Gene__Nr2f1","Gene__Rxra",1,TRUE
+"Gene__Nr4a2","Gene__Rxra",1,TRUE
+"Gene__Pld1","Enzyme__7fcb15cb93c6e256",1,TRUE
+"Gene__Pld1","Enzyme__aecccacdc6888f8e",1,TRUE
+"Gene__Rora","Gene__Cebpa",-1,TRUE
+"Gene__Rxra","Gene__Pld1",1,TRUE
+"Gene__Tbx2","Gene__Mycn",-1,TRUE

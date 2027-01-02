@@ -13,10 +13,10 @@ p14_adult_reference <- function(fcg, gdx) {
   adult$top_quartile <- top & adult$gonad_dependent
   check <- data.frame(selection = c("Matched FCG sex-biased", "Top adult |t| quartile"),
     n_tested = c(sum(eligible), sum(top)), n_gdx_reversed = c(sum(adult$gonad_dependent), sum(adult$top_quartile)),
-    james_n_tested = c(3932L, 983L), james_n_gdx_reversed = c(3279L, 921L))
-  check$matches_james <- check$n_tested == check$james_n_tested & check$n_gdx_reversed == check$james_n_gdx_reversed
+    recorded_n_tested = c(3932L, 983L), recorded_n_gdx_reversed = c(3279L, 921L))
+  check$matches_recorded <- check$n_tested == check$recorded_n_tested & check$n_gdx_reversed == check$recorded_n_gdx_reversed
   print(check, row.names = FALSE)
-  if (!all(check$matches_james)) warning("Adult reversal counts differ from James's recorded check; both are stored in the run.", call. = FALSE)
+  if (!all(check$matches_recorded)) warning("Adult reversal counts differ from the recorded check; both are stored in the run.", call. = FALSE)
   list(features = adult, check = check)
 }
 
@@ -98,8 +98,8 @@ p14_adult_panel <- function(comparison) {
     msp_labels(controls, ggplot2::aes(label = gene), italic = TRUE) +
     ggplot2::scale_colour_manual(values = get_color_palette("gonadal"), name = "Adult bias") +
     ggplot2::coord_fixed(xlim = c(-lim, lim), ylim = c(-lim, lim)) +
-    ggplot2::labs(x = expression("Adult gonadal log"[2] * " fold change (testes − ovaries)"),
-      y = expression("P14 log"[2] * " fold change (male − female)")) +
+    ggplot2::labs(x = "Adult gonadal log2 fold change (testes \u2212 ovaries)",
+      y = "P14 log2 fold change (\u2642 \u2212 \u2640)") +
     msp_theme() + ggplot2::theme(legend.position = "top")
   msp_panel(plot, list(gonad_dependent = big, sex_chromosome_controls = controls), 113, 96)
 }
@@ -121,8 +121,9 @@ p14_interval_panel <- function(summary) {
 }
 
 p14_cohort_panels <- function(input, panels, overrides = character()) {
-  paths <- c(p14 = file.path(input, "p14_pseudobulks.rds"),
-    fcg = "data/RNA/fcg_pseudobulks.rds", gdx = "data/RNA/gdx_pseudobulks.rds")
+  paths <- c(p14 = "data/RNA/cell_type_counts/p14_cell_types/counts.csv",
+    fcg = "data/RNA/cell_type_counts/fcg_cell_types/counts.csv",
+    gdx = "data/RNA/cell_type_counts/gdx_cell_types/counts.csv")
   paths[names(overrides)] <- overrides
   paths <- cohort_paths(".", character(), paths)
   provenance <- analysis_provenance(paths)
@@ -132,14 +133,14 @@ p14_cohort_panels <- function(input, panels, overrides = character()) {
   comparison <- p14_comparison(adult$features, fit)
   interval <- p14_interval_summary(comparison$features)
   plots <- list()
-  if ("S8A" %in% panels) plots$S8A <- p14_adult_panel(comparison)
-  if ("S8B" %in% panels) plots$S8B <- p14_interval_panel(interval)
+  if ("S5A" %in% panels) plots$S5A <- p14_adult_panel(comparison)
+  if ("S5B" %in% panels) plots$S5B <- p14_interval_panel(interval)
   list(panels = plots, provenance = provenance,
     tables = list(TableS9_p14_gonad_dependent_sex_bias = comparison$features,
       TableS9_interval_exclusion_by_adult_effect = interval,
       TableS9_direction_agreement = comparison$summary, TableS9_positive_control = comparison$controls,
       TableS9_adult_reversal_check = adult$check, TableS9_all_P14_genes = fit),
     title = "P14 hepatocyte gene expression", section = "02_gonadal_sex_and_hepatocyte_gene_expression",
-    description = c("S8A compares adult and P14 effects and labels five sex-chromosome markers.",
-      "S8B uses the four adult effect-size rank bands in Table S9 and reports interval exclusion among genes meeting the nominal P14 threshold."))
+    description = c("S5A compares adult and P14 effects and labels five sex-chromosome markers.",
+      "S5B uses the four adult effect-size rank bands in Table S9 and reports interval exclusion among genes meeting the nominal P14 threshold."))
 }

@@ -23,17 +23,19 @@ public data. It
      sets them right here, and the script stops unless every female core expresses more
      Xist than every male core;
   6. runs the Wilcoxon contrasts (Scanpy defaults) behind Table S13, Table S25 and
-     Figures 2F and 4D, plus portal-versus-central contrasts within each sex;
+     Figures 2D and 4A, plus portal-versus-central contrasts within each sex;
   7. writes them as the collaborator's four workbooks, same sheets, columns and signs, in a
      manuscript-shaped tree under --output, and stops unless every sheet matches the
      retained workbook within the tolerances of compare_workbooks();
   8. writes Table S13: female versus male in all hepatocytes and in each cell type, with
      the panel reason of every gene, so the count of significant gonad-biased genes in
-     the Results can be read from the table.
+     the Results can be read from the table;
+  9. repeats the female-versus-male comparison in all hepatocytes with the tissue core as the
+     replicate (five against five; one core per mouse), as a control on the cell-level tests.
 
-Figures 2F and 4D are then drawn from the rerun by the saved-panel renderer, which reads the
+Figures 2D and 4A are then drawn from the rerun by the saved-panel renderer, which reads the
 same workbooks:
-  Rscript scripts/reports/render_saved_manuscript_panels.R --input-root=OUTPUT --panels=2F,4D --output=FRESH_DIR
+  Rscript scripts/reports/render_saved_manuscript_panels.R --input-root=OUTPUT --panels=2D,xenium_sex_against_zonation --output=FRESH_DIR
 
 In the long table every contrast is named for its direction: female_vs_male has positive log
 fold changes for female-biased genes. The workbooks keep the collaborator's signs.
@@ -87,7 +89,7 @@ NUCLEUS_BUFFER_UM = 1.0
 MAX_NUCLEUS_ASPECT = 10.0
 MIN_MARKER_COUNTS = 10
 MIN_MARKER_CELLS = 5
-DISPLAY_LOGFC = 0.5     # Figures 2F and 4D
+DISPLAY_LOGFC = 0.5     # Figures 2D and 4A
 ALPHA = 0.05
 
 
@@ -284,6 +286,7 @@ def build_cells(adata, kept: pd.Index, plan: pd.DataFrame, annotation: pd.Series
     if cells.n_obs != len(annotation) or not cells.obs_names.is_unique:
         fail("the merged object does not hold one row per annotated cell")
     cells.obs["merged_counts"] = cells.X.sum(axis=1)
+    cells.layers["counts"] = cells.X.copy()
     assign_cores(cells.obs)
     sc.pp.normalize_total(cells)
     sc.pp.log1p(cells)
@@ -505,19 +508,50 @@ def manuscript_statistics(cells, de: pd.DataFrame, panel: pd.DataFrame, pairs_st
             ("cells", "male cells", int((obs["sex"] == "male").sum()), ""),
             ("cells", "hepatocytes", int(obs["cell_type"].isin(HEPATOCYTES).sum()), "")]
     rows += [("nuclei", k, v, "") for k, v in {**pairs_stats, **merge_stats}.items()]
-    rows += [("Figure 2F", "gonad-biased panel genes", len(gdg), ""),
-             ("Figure 2F", "sex-biased in hepatocytes, adjusted p < 0.05", int(sig.sum()),
+    rows += [("Figure 2D", "gonad-biased panel genes", len(gdg), ""),
+             ("Figure 2D", "sex-biased in hepatocytes, adjusted p < 0.05", int(sig.sum()),
               "not significant: " + ", ".join(sorted(sex.index[~sig]))),
-             ("Figure 2F", "also |logFC| > 0.5 (highlighted)", int(shown.sum()), ""),
-             ("Figure 2F", "female-biased among highlighted", int((shown & (sex["logfc"] > 0)).sum()), ""),
-             ("Figure 2F", "male-biased among highlighted", int((shown & (sex["logfc"] < 0)).sum()), ""),
-             ("Figure 4D", "|logFC| > 0.5 for both sex and portal vs central", int(both.sum()), "")]
+             ("Figure 2D", "also |logFC| > 0.5 (highlighted)", int(shown.sum()), ""),
+             ("Figure 2D", "female-biased among highlighted", int((shown & (sex["logfc"] > 0)).sum()), ""),
+             ("Figure 2D", "male-biased among highlighted", int((shown & (sex["logfc"] < 0)).sum()), ""),
+             ("Figure 4A", "|logFC| > 0.5 for both sex and portal vs central", int(both.sum()), "")]
     for gene in ["Aox3", "Cyp2c38", "C9"]:
         for subset in ["female", "male"]:
             r = de.query("analysis == 'zonation_within_sex' and subset == @subset and gene == @gene").iloc[0]
-            rows.append(("Figure S23B" if gene == "Aox3" else "Figure 4E-F", f"{gene} portal vs central, {subset}",
+            rows.append(("Figure 4E" if gene == "Aox3" else "Figure S13F" if gene == "Cyp2c38" else "Figure S13E", f"{gene} portal vs central, {subset}",
                          round(float(r["logfc"]), 3), f"adjusted p = {r['p_adj']:.3g}"))
     return pd.DataFrame(rows, columns=["item", "statistic", "value", "note"])
+
+
+def core_level_control(cells, de: pd.DataFrame, panel: pd.DataFrame) -> pd.DataFrame:
+    """Female versus male hepatocytes with the core as the replicate.
+
+    Counts are summed over the hepatocytes of each core and expressed as log2(per 10,000 panel counts + 0.1).
+    Two-sided Welch t-test, five female against five male cores; Benjamini-Hochberg over all panel genes.
+    """
+    from scipy.stats import ttest_ind
+    from statsmodels.stats.multitest import multipletests
+    hep = cells.obs["cell_type"].isin(HEPATOCYTES).to_numpy()
+    counts = pd.DataFrame(np.asarray(cells.layers["counts"][hep], dtype=np.float64), columns=cells.var_names)
+    core = cells.obs["core"].to_numpy()[hep]
+    sums = counts.groupby(core).sum()
+    sex = cells.obs.groupby("core", observed=True)["sex"].first().loc[sums.index]
+    level = np.log2(sums.div(sums.sum(axis=1), axis=0) * 1e4 + 0.1)
+    female, male = level[sex == "female"], level[sex == "male"]
+    if len(female) != 5 or len(male) != 5:
+        fail(f"the core-level control needs five cores per sex, not {len(female)} and {len(male)}")
+    cell_level = de.query("analysis == 'sex' and subset == 'all_hepatocytes'").set_index("gene").loc[level.columns]
+    p = ttest_ind(female, male, equal_var=False).pvalue
+    table = pd.DataFrame({
+        "gene": level.columns, "panel_reason": panel.set_index("Gene")["Reason"].reindex(level.columns).to_numpy(),
+        "female_cores": len(female), "male_cores": len(male),
+        "mean_log2_female": female.mean().to_numpy(), "mean_log2_male": male.mean().to_numpy(),
+        "log2FC_female_vs_male_cores": (female.mean() - male.mean()).to_numpy(), "p_cores": p,
+        "adjusted_p_cores": multipletests(p, method="fdr_bh")[1],
+        "no_overlap_between_sexes": ((female.min() > male.max()) | (female.max() < male.min())).to_numpy(),
+        "log2FC_female_vs_male_cells": cell_level["logfc"].to_numpy(), "adjusted_p_cells": cell_level["p_adj"].to_numpy()})
+    table["same_direction"] = np.sign(table["log2FC_female_vs_male_cores"]) == np.sign(table["log2FC_female_vs_male_cells"])
+    return table.sort_values("gene", kind="stable")
 
 
 # ---------------------------------------------------------------- main
@@ -580,6 +614,12 @@ def main() -> None:
     expected = stats.set_index("statistic")["value"]
     if (n_gdg, n_sig) != (expected["gonad-biased panel genes"], expected["sex-biased in hepatocytes, adjusted p < 0.05"]):
         fail(f"{table_s13}: {n_sig} of {n_gdg} gdg genes significant, which disagrees with the statistics")
+    control = core_level_control(cells, de, panel)
+    control.to_csv(out / "checks" / "sex_by_core_level_control.csv", index=False)
+    gdg = control[control["panel_reason"] == "gdg"]
+    by_cell = gdg["adjusted_p_cells"] < ALPHA
+    print(f"core-level control: {(gdg['adjusted_p_cores'] < ALPHA).sum()} of {len(gdg)} gdg genes have adjusted p < {ALPHA} with the "
+          f"core as the replicate; {gdg.loc[by_cell, 'same_direction'].sum()} of the {by_cell.sum()} cell-level genes keep their direction")
 
     import resource
     import scanpy, anndata, shapely, scipy, statsmodels
@@ -595,8 +635,8 @@ def main() -> None:
     if (check["status"] != "reproduced").any():
         fail("some retained sheets differ from the rerun; see checks/retained_workbooks_vs_rerun.csv")
     print(f"Workflow 10: done, {out}")
-    print(f"Figures 2F and 4D: Rscript scripts/reports/render_saved_manuscript_panels.R --input-root={out} "
-          f"--panels=2F,4D --output=FRESH_DIR")
+    print(f"Figures 2D and 4A: Rscript scripts/reports/render_saved_manuscript_panels.R --input-root={out} "
+          f"--panels=2D,xenium_sex_against_zonation --output=FRESH_DIR")
 
 
 if __name__ == "__main__":

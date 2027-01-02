@@ -1,6 +1,6 @@
 ### Figure S16 panels ###
 #
-# Lipid-treatment transcriptional response and Cyp2c38 hetKO weights.
+# Lipid-treatment gene expression response and Cyp2c38 hetKO weights.
 #
 # Sections in this file:
 #   S16A
@@ -12,15 +12,15 @@
 # supp_figures/FigureS16.pdf by the call at the end.
 #
 # NOTE: object names inside each section keep the suffix they had before the
-# scripts were split one-per-figure on 2026-11-28 (e.g. _s7e in what is now
+# scripts were split one-per-figure (e.g. _s7e in what is now
 # S15C). Only the published panel ids were rewritten; the suffixes are local
 # to their section and renaming them would have touched far more code.
 
 
-### Fig. S16 - Transcriptional response to lipid treatment (S16A) ###
+### Fig. S16 - Gene expression response to lipid treatment (S16A) ###
 #
 # Primary hepatocyte lipid treatments, CSB335 (bulk RNA-seq, Oct 2026): vehicle
-# (VO), C16:0, C18:0, C22:0 and C24:0 ceramide, sphingomyelin (SM) and LPS,
+# (VO), C16:0, C18:0, C22:0 and C24:1 ceramide, sphingomyelin (SM) and LPS,
 # 4 replicates each (consecutive blocks of one well per condition). Same
 # limma-voom model as the knockdown panels: ~ 0 + condition + replicate block,
 # filterByExpr + TMM + voom, each treatment vs VO, BH FDR. Writes source data
@@ -28,13 +28,13 @@
 # Left: DE genes per treatment (FDR < 0.05). Middle: volcano for C22:0
 # ceramide. Right: log2FC of the 30 strongest C22:0 ceramide responders
 # (lowest p) in every treatment (dot = FDR < 0.05).
-# Only C22:0 ceramide changes transcription broadly (~1,700 genes); its
-# response is consistent across all four replicate blocks. C16:0, C18:0, C24:0
+# Only C22:0 ceramide changes gene expression broadly (~1,700 genes); its
+# response is consistent across all four replicate blocks. C16:0, C18:0, C24:1
 # ceramide, SM and LPS give at most 2 DE genes; LPS induces no acute-phase or
 # chemokine genes (Saa3, Lcn2, Cxcl1, Socs3 all FDR > 0.9).
 
 ## ---- locate this script's own directory ------------------------------------
-## Replaces the dead absolute path /home/j083d/scripts/fcgl_paper (2026-12-08).
+## Replaces a dead absolute path outside the repository.
 ## Works under `Rscript file.R` and under run_on_cluster.sh; override with
 ## FCGL_FIGDIR=/path when sourcing interactively.
 FCGL_FIGDIR <- Sys.getenv("FCGL_FIGDIR", "")
@@ -43,7 +43,7 @@ if (!nzchar(FCGL_FIGDIR)) {
   .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
   FCGL_FIGDIR <- if (length(.f)) dirname(normalizePath(.f[1])) else getwd()
 }
-source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths (2026-12-12)
+source(file.path(FCGL_FIGDIR, "fcgl_paths.R"))  # repository paths
 ## ---------------------------------------------------------------------------
 
 library(edgeR)
@@ -66,7 +66,7 @@ s7_fit_limma <- function(counts, gene_name, condition, block, control, keep_gene
   y <- calcNormFactors(y[keep, , keep.lib.sizes = FALSE])
   design <- model.matrix(~ 0 + cond + block)
   colnames(design) <- sub("^cond", "", colnames(design))
-  fit <- lmFit(voom(y, design), design)
+  fit <- lmFit(voom(y, design, adaptive.span = FALSE), design)
   kd <- setdiff(make.names(lev), make.names(control))
   cm <- makeContrasts(contrasts = paste0(kd, " - ", make.names(control)), levels = design)
   fit2 <- eBayes(contrasts.fit(fit, cm))
@@ -99,13 +99,16 @@ s7_read_csb <- function(id) {
 s7g_raw <- s7_read_csb("csb335")
 s7g_meta <- read.csv(fcgl_path("oskar/For_James/20261024_RNASEQ_JC/data/coldata_JC_20261024.csv"))
 stopifnot(all(colnames(s7g_raw$counts) %in% s7g_meta$sample))
-s7g_fit <- s7_fit_limma(s7g_raw$counts, s7g_raw$gene_name, s7g_raw$condition, s7g_raw$block, control = "VO")
+# Cyp2c38 is force-kept here for the same reason as in cohort_panels_assays.R: the arms were
+# chosen from its network, so it must be in the fit even though filterByExpr would drop it.
+s7g_fit <- s7_fit_limma(s7g_raw$counts, s7g_raw$gene_name, s7g_raw$condition, s7g_raw$block,
+  control = "VO", keep_genes = "Cyp2c38")
 write.csv(s7g_fit$tab,
           fcgl_path("fcgl_paper/figure_source_data/TableS21_csb335_ceramide_SM_LPS_treatments_limma_vs_VO.csv"),
           row.names = FALSE)
 
 s7g_lab <- c("C16-Cer" = "C16:0 Cer", "C18-Cer" = "C18:0 Cer", "C22-Cer" = "C22:0 Cer",
-             "C24-Cer" = "C24:0 Cer", "SM" = "SM", "LPS" = "LPS")
+             "C24-Cer" = "C24:1 Cer", "SM" = "SM", "LPS" = "LPS")
 s7g_tab <- s7g_fit$tab %>% mutate(treatment = factor(s7g_lab[contrast], levels = s7g_lab))
 
 s7g_n <- s7g_tab %>% group_by(treatment) %>%
@@ -193,9 +196,9 @@ ggsave(
 
 ### Fig. S16 - Cyp2c38 hetKO liver and body weight (S16B) ###
 #
-# HISTORICAL (superseded 13 December 2026). This section renders the first
+# HISTORICAL. This section renders the first
 # 53-record whole-cohort version and is not the canonical Figure S16B. The
-# canonical S16B shows the 32 omics mice of Figure 3H-K (8/8 females, 7/9
+# canonical S16B shows the 32 omics mice of old Figure 3H-K (8/8 females, 7/9
 # males): Workflow 19 --cohort=phenotype with the CSB327 key
 # (scripts/reports/cohort_panels_phenotype.R; selection rationale in
 # results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_organ_weights/README.md).

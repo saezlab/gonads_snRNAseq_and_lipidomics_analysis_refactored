@@ -234,7 +234,13 @@ qa_cf453_diet_impact <- function(analysis_file,
                                     stringsAsFactors = FALSE)
   raw_paths <- unname(parent$input_paths)
   hashes <- vapply(raw_paths, digest::digest, character(1L), file = TRUE, algo = "sha256")
-  expected_hashes <- prior_manifest$sha256[match(raw_paths, prior_manifest$path)]
+  # Manifests record repo-relative paths since 9c51bc7; the model keeps absolute ones. Compare on
+  # the repo-relative form of both, so either style resolves. The hashes are still compared exactly.
+  repo_relative <- function(p) {
+    p <- normalizePath(p, mustWork = FALSE); root <- paste0(normalizePath("."), "/")
+    ifelse(startsWith(p, root), substring(p, nchar(root) + 1L), p)
+  }
+  expected_hashes <- prior_manifest$sha256[match(repo_relative(raw_paths), repo_relative(prior_manifest$path))]
   stopifnot(!anyNA(expected_hashes), identical(unname(hashes), unname(expected_hashes)),
             all(raw_paths %in% source_paths))
   record("All three original CF453 input SHA256 values match validated parent provenance")
@@ -328,6 +334,7 @@ if (sys.nframe() == 0L) {
   args <- commandArgs(trailingOnly = TRUE)
   if (!length(args) || identical(args, "--help")) {
     cat("Usage: Rscript tests/qa_cf453_diet_impact.R ANALYSIS_RDS [QA_DIR]\n")
+    if (!length(args)) quit(save = "no", status = 2L)  # nothing was checked, so this is not a pass
   } else {
     qa_cf453_diet_impact(args[1L], if (length(args) >= 2L) args[2L] else
       "tests/outputs/cf453_diet_impact")

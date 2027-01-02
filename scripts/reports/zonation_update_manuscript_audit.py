@@ -112,7 +112,7 @@ def extract_docx(path: Path, report: Path) -> tuple[list[dict], dict[int, str], 
                         break
                 record = {"location": f"body.p{i:04d}", "relationship": rid,
                           "figure": label, "source_part": "word/" + target}
-                if label in {"Figure4", "Figure5", "FigureS4", "FigureS5"}:
+                if label in {"Figure3", "Figure4", "FigureS4", "FigureS5"}:
                     destination = report / "qa" / "manuscript_source_media" / f"{label}_{Path(target).name}"
                     destination.parent.mkdir(parents=True, exist_ok=True)
                     destination.write_bytes(archive.read("word/" + target))
@@ -147,7 +147,7 @@ def inventory(body: dict[int, str], document: Path) -> list[dict]:
     fcg = "FCG: new paired zonation model and outcome-agnostic threshold/selection summaries"
     network = "FCG: new four-context gene-lipid matrices and class membership ledgers"
     validation = "FCG: new male-periportal predictions joined to unchanged Mtmr11 KD lipid statistics"
-    missing = "Deferred—James"
+    missing = "Deferred—manual review"
     preserve = "PRESERVE_INDEPENDENT_MEASUREMENT"
     for claim, old in [("fcg_nuclei_pericentral", "102,337"), ("fcg_nuclei_periportal", "86,439"),
                        ("composition_p_pericentral_text", "3.7e-12"), ("composition_p_periportal_text", "7.9e-7")]:
@@ -167,7 +167,7 @@ def inventory(body: dict[int, str], document: Path) -> list[dict]:
                        ("genes_male_PC", "30"), ("genes_male_PP", "25"),
                        ("genes_female_PC", "11"), ("genes_female_PP", "12")]:
         add(101, claim, old, fcg, panel="Figure5A-B / S5A / TableS13")
-    add(101, "opposite_sex_gate", "|t|<1", "Retain prespecified descriptive selection gate", "PRESERVE_ANALYSIS_PARAMETER",
+    add(101, "opposite_sex_gate", "|t|<1", "Retain stated descriptive selection gate", "PRESERVE_ANALYSIS_PARAMETER",
         "A weak opposite-sex statistic is not proof of absence/equivalence. Do not describe selected genes as proven biologically exclusive.")
     add(101, "male_gene_count_interpretation", "many more male-polarized genes;testosterone amplification", fcg, "REASSESS_AFTER_NEW_COUNTS",
         "Retain only if new category counts and interpretation support it; the mechanism remains a hypothesis.")
@@ -219,7 +219,7 @@ def inventory(body: dict[int, str], document: Path) -> list[dict]:
     add(281, "caption_4B_axes_and_signs", "male vs female contrast but positive values labelled female", fcg,
         "VERIFY_AXIS_SIGN_CONVENTION", "Ensure the actual contrast orientation and prose agree; do not infer signs from label wording.", "Figure4B")
     add(291, "caption_5A_gene_total", "78", fcg, panel="Figure5A")
-    add(292, "caption_5B_correlation_cutoff", "|r|>=0.65", "Retain prespecified display/association rule", "PRESERVE_ANALYSIS_PARAMETER", panel="Figure5B")
+    add(292, "caption_5B_correlation_cutoff", "|r|>=0.65", "Retain stated display/association rule", "PRESERVE_ANALYSIS_PARAMETER", panel="Figure5B")
     add(292, "caption_5B_strongest_category_definition", "assign lipids to strongest category", network,
         "RESOLVE_CATEGORY_DEFINITION", "Caption strongest-category wording conflicts with explicit shared/multiple category assignments in body paragraph103. Also, the faithful5C butterfly groups lipids by abundance gonad_bias (lipid logFC sign), not by sex of correlated genes.", "Figure5B-C")
     add(294, "caption_5D_partner_count", "four subnetworks;six lipids each;24 edges", network,
@@ -311,11 +311,11 @@ def populate_saved_results(report: Path, rows: list[dict], edge_rows: list[dict]
                  "UCell maxRank is max(1000, round(median detected genes per nucleus)). PC and PP scores are standardized across all hepatocyte nuclei within each cohort; "
                  "their difference (PC z score minus PP z score) defines zonation. Nuclei with at least one detected retained marker at each pole are assigned PC when this difference is >0 and PP otherwise; other nuclei remain unassigned.")
         qualification = ("Draft supported by the staged preprocessing scripts and Zonation_Genes.csv, whose hashes are recorded in provenance_manifest.csv. "
-                         "James must confirm the exact executed HPC inputs, final retained marker lists and runtime settings; these cannot be recovered from the supplied pseudobulk matrices. "
+                         "The exact executed HPC inputs, final retained marker lists and runtime settings must still be confirmed; these cannot be recovered from the supplied pseudobulk matrices. "
                          "Replace the old two-marker gates. This methods confirmation does not block the completed pseudobulk numerical update.")
         for key in ["assignment_description_results", "methods_old_two_marker_rule", "methods_zonation_input_definition"]:
             put(key, "Expanded-marker UCell assignment; final retained-marker/runtime confirmation pending", preprocessing,
-                status="Methods draft; James confirmation required", note=qualification, prose=draft)
+                status="Methods draft; confirmation required", note=qualification, prose=draft)
 
     put("caption_4B_axes_and_signs", "Current regenerated panel: x positive=PP; y positive=Testes (male), negative=Ovaries (female)",
         ROOT / "scripts/workflows/05_zonation_analysis.R", status="Correct caption to actual contrast signs",
@@ -432,7 +432,7 @@ def populate_saved_results(report: Path, rows: list[dict], edge_rows: list[dict]
         put("Mtmr11_six_display_partners", ";".join(r["lipid"] for r in top6 if r["gene"] == "Mtmr11"), examples_source,
             status="Update partners if retaining top-six rank rule")
         put("network_representatives", "Historical Fmo3/Sult3a1/Mtmr11/Kitl contexts all retained" if all(r["selected_new"] == "TRUE" for r in examples) else "See historical-example eligibility audit",
-            base / "comparisons/fcg_historical_four_examples_audit.csv", status="Retain prespecified examples; refresh edges",
+            base / "comparisons/fcg_historical_four_examples_audit.csv", status="Retain stated examples; refresh edges",
             note="Do not claim these are now the highest-degree genes without comparing new degree ranks.")
         put("caption_5D_partner_count", "Four examples;six top partners each;24 displayed edges", examples_source,
             status="Retain display size; refresh selected partners")
@@ -562,7 +562,7 @@ def main() -> None:
                 "document_unchanged": True, "rendering": "No PDF rendered; source XML and embedded PNGs inspected only"}
     (args.output / "manuscript_audit_manifest.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     print(f"Manuscript inventory: {len(rows)} claims; {len(body)} body paragraphs; source SHA256 unchanged.")
-    print(f"Deferred—James composition/nucleus-QC rows: {sum(r['status'] == 'Deferred—James' for r in rows)}")
+    print(f"Deferred composition/nucleus-QC rows: {sum(r['status'] == 'Deferred—manual review' for r in rows)}")
 
 
 if __name__ == "__main__":

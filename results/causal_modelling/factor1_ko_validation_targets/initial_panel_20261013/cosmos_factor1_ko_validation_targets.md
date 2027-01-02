@@ -49,7 +49,7 @@ explicit candidate branches, rather than on those scores.
 
 ## Primary lipid panels
 
-Use these exact measured features as prespecified endpoints:
+Use these exact measured features as stated endpoints:
 
 | Panel | Features | Interpretation |
 |---|---|---|

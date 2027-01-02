@@ -2,8 +2,8 @@
 
 ## Release routing - 16 November 2026
 
-The December Figure 3J–K layout reads the saved full-universe, sex-matched
-ULM exports and retains the animal-level bootstrap results in its source table.
+Figures 3F (females) and 3G (males) read the saved full-universe, sex-matched
+ULM exports and retain the animal-level bootstrap results in their source tables.
 See the [saved-panel replay](saved_manuscript_panels.md).
 
 This independent whole-hepatocyte/KO workflow retains its inputs and statistical
@@ -24,7 +24,7 @@ changes. Consolidation changes paths and execution organization; statistical
 helper implementations and primary numerical results are preserved. Workflow
 07's primary-hepatocyte siRNA experiments remain separate.
 
-The companion [Figure 3I assay replay](19_manuscript_cohort_panels.md#local-assay-replay)
+The companion [Figure 3E assay replay](19_manuscript_cohort_panels.md#local-assay-replay)
 uses P4562 protein intensities and the saved within-sex weighted limma
 contrasts. The observed protein values are scaled to their common maximum.
 
@@ -53,16 +53,18 @@ limma, statmod, digest, jsonlite, decoupleR and the existing plot dependencies.
 
 | Repository input | Role |
 |---|---|
-| `data/metabolomics/cyp2c38ko/lipidomics_cyp2c38ko.csv` | Integrated KO export, including nine analytical QC injections |
+| `data/metabolomics/cyp2c38ko_liver_20260609/lipidomics_cyp2c38ko.csv` | Integrated KO export, including nine analytical QC injections |
 | `data/RNA/scaled_RNA_{1,2,3}.csv`, `data/RNA/meta_data_df.csv` | Original whole-hepatocyte FCG profiles/metadata |
-| `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | Original 1,254-feature lipid matrix |
+| `data/metabolomics/fcg_liver_csb126/fcg_liver_csb126_matrix.csv` | FCG lipid matrix, 1,069 features since the 22 December 2026 deduplication (Workflow 49); 1,254 before it |
 | `results/current/02_gonadal_sex_and_hepatocyte_gene_expression/pseudobulk/PCA_sample_coord_RNA_HEPA.csv`, `data/Suppl_Table_1_OverviewData.xlsx` | Independently checked original FCG groups |
-| `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | Historical 828-edge Cyp2c38 universe |
-| `data/proteomics/cyp2c38ko/` (P4562 gene-level maxLFQ matrix, facility metadata, CSB327 sample key, byte manifest) | Phase 4 protein-lipid pairing; see its `README.md` |
+| `results/current/03_gonadal_sex_biased_regulatory_circuitry/mofa/networks/hepatocyte_gene_lipid_network_full_SIF.csv` | Cyp2c38's slice of the within-sex network: 706 edges since the 22 December 2026 deduplication, 828 before it |
+| `data/proteomics/cyp2c38ko_liver_proteomics.csv` (P4562 gene-level maxLFQ, one column per mouse; 0 = not detected) and `data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv` | Phase 4 protein-lipid pairing |
 
-Required KO intake: 1,237 primary endogenous features, 1,215 QC-CV<=30%
-features, 32 mice in F_WT/F_KO/M_WT/M_KO counts 8/8/7/9, and 552 strict
-historical matches. Regenerated full-network matching has 856 features.
+Required KO intake: 1,055 primary endogenous features, 1,034 QC-CV<=30%
+features, 32 mice in F_WT/F_KO/M_WT/M_KO counts 8/8/7/9, and 487 strict
+matches to Cyp2c38's network slice. Regenerated full-network matching has 755
+features. Before the 22 December 2026 lipid deduplication (Workflow 49) the
+same four invariants read 1,237, 1,215, 552 and 856.
 FCG reference retains 43 paired mice; XXO/XYO/XXT/XYT counts 10/11/11/11,
 ovarian/testicular counts 21/22. Preserve unique keys, finite positive supplied
 values, strict one-to-one molecular matching, contrast signs and reference replay.
@@ -97,8 +99,8 @@ absence of Cyp2c38 regulation or negate independent experimental evidence.
 
 ## Phase 4: P4562 protein-lipid pairing
 
-**Question.** Figure 3I shows lower CYP2C38 protein in hetKO livers, and
-Figures 3J–K test whether the KO lipid response aligns with the FCG Cyp2c38
+**Question.** Figure 3E shows lower CYP2C38 protein in hetKO livers, and
+Figures 3F and 3G test whether the KO lipid response aligns with the FCG Cyp2c38
 network. Phase 4 asks the same question per mouse. Does a mouse's own CYP2C38
 protein level predict its lipid profile, and is that dose-response aligned with
 the network? It also tests the premise the Results paragraph rests on: that a
@@ -106,26 +108,21 @@ female liver which has lost one allele still carries more CYP2C38 than a normal
 male liver, so only males fall below a functionally limiting level. It is a
 supporting analysis with no panel.
 
-**Join.** The 32 KO mice (lipid `mouse_id` `Cyp-N`) are the CSB327 tubes
-`csb327-N`. `data/proteomics/cyp2c38ko/P4562_sample_key_csb327.csv` maps each
-tube to both facility names. Join through the key, never by replicate number.
-The `.tsv` columns (`Male_KO_REP3_2`, `REP4`…`REP8`) and the facility `ID` /
-`Full_dataset_V1.csv` names (`Male_KO_rep4`…`rep9`) disagree for male hetKO.
-`wp1_pairing_key()` checks the key against the facility metadata. It also checks
-that replicate numbers rise with tube order within each condition.
+**Join.** The proteomics and the lipidomics name each sample by its mouse
+(`Cyp-11_M-KO`), in the same order. `wp1_pairing_key()` checks the sample sheet
+`data/phenotyping/cyp2c38ko/cyp2c38ko_liver_samples.csv`.
 
 **Protein.** The facility filter (at least 2 razor peptides; quantified in at least
 75% of one condition's replicates) keeps 8,349 of 8,999 proteins.
 `limma::normalizeQuantiles` on log2 intensities, zeros as missing, reproduces
-the facility's normalised values exactly. So the covariate is the Figure 3I
-value. CYP2C38 is undetected in csb327-16, -28 and -32, all male hetKO.
+the facility's normalised values exactly. So the covariate is the Figure 3E
+value. CYP2C38 is undetected in Cyp-16, -28 and -32, all male hetKO.
 
 **Protein level across groups** (`wp1_pairing_levels()`). Four group summaries
 and four comparisons on CYP2C38 alone, by Welch t-test and Wilcoxon rank-sum
 test, with the counts of female hetKO mice at or above the wild-type male mean
 and maximum. Undetected values are left out, so the male hetKO mean is an upper
-bound. These are exploratory: four comparisons on one protein, none
-pre-registered.
+bound. These are exploratory: four comparisons on one protein.
 
 **Compensation** (`wp1_pairing_compensation()`, panel in `wp1_pairing_panel()`).
 CYP2C38 epoxygenates arachidonic acid, mainly to 11,12-EET (Luo et al. 1998,
@@ -140,7 +137,7 @@ contrast. A protein detected in only one sex, such as the male-specific Cyp4a12
 proteins, returns NA rather than an imputed contrast; `limma` reports this as
 "Partial NA coefficients for 27 probes", which is expected.
 
-**Models** (`wp1_pairing_fit()`), on all 1,237 primary KO lipids:
+**Models** (`wp1_pairing_fit()`), on all 1,055 primary KO lipids:
 
 - Primary: sex intercepts plus sex-specific slopes on log2 CYP2C38, centred
   within sex. Uses the 29 mice with measured protein, sex precision weights
@@ -157,7 +154,7 @@ proteins, returns NA rather than an imputed contrast; `limma` reports this as
 - Unweighted: the primary model without precision weights.
 
 **Network alignment.** Slope t-values are scored by ULM against the same
-856/552-lipid maps and sex-matched references as the ULM phase. **A positive
+755/487-lipid maps and sex-matched references as the ULM phase. **A positive
 score means alignment.** This is the opposite sign to the KO-minus-WT scores,
 because hetKO lowers CYP2C38. The animal-level null shuffles CYP2C38 among
 mice of the same sex (primary model) or the same sex and genotype
@@ -184,7 +181,7 @@ Results paragraph holds, and nothing compensates.
   level" from the independent DIA matrix: 1/2.50 = 40.0%.
 - Losing one allele costs females 0.86 log2 against the −1 expected if the
   remaining allele is not up-regulated, so there is no compensation at the
-  locus. This equals the Figure 3I female effect (log2FC −0.86).
+  locus. This equals the Figure 3E female effect (log2FC −0.86).
 - **Female hetKO still sit above wild-type male:** +0.46 log2 (1.38×), Welch
   p = 0.0073, Wilcoxon p = 0.0093. All 8 are at or above the wild-type male
   mean and 5 of 8 above the highest wild-type male value.
@@ -195,7 +192,7 @@ Results paragraph holds, and nothing compensates.
   FDR 0.039). Nothing else is near: the next smallest female FDR is 0.84
   (Cyp4f17). So neither a Cyp2c paralogue nor an alternative arachidonate route
   rises to cover the loss. This extends the Methods' CYP2C29/CYP2C37 check.
-- Four comparisons on one protein, n = 6–8 per group, no pre-registration.
+- Four comparisons on one protein, n = 6–8 per group, reported as a set.
   They test the premise, not the lipid consequence.
 
 **Result of the 9 December 2026 run: dose-response.** The direction is aligned,
@@ -219,8 +216,9 @@ and nothing passes the animal-level null.
   these lipids.
 
 **Vulnerabilities.**
-- The order within a condition rests on the facility's statement that samples
-  were measured and numbered in sheet order. The data cannot check it.
+- The order within a condition follows the facility's numbering. PLIN2 against the
+  triglyceride fraction fits better with Cyp-11 and Cyp-12 exchanged; the conclusion
+  is the same either way.
 - The male CYP2C38 range is narrow (about 1.5 log2) and three male values are
   censored.
 - Heterozygous knockout.
@@ -302,15 +300,14 @@ wrapper calls only `wp1_ulm_run()` with `previous` fixed to
 `results/current/03_gonadal_sex_biased_regulatory_circuitry/cyp2c38_in_vivo/`; `--output` changes its destination, not its
 base parent. Its standalone validation needs base `log2_analysis_matrix.csv`,
 `sample_manifest.csv`, `feature_annotation_and_QC_ledger.csv` and
-`limma_fits.rds`; a full follow-up additionally reads
-`combined_bootstrap_draws.csv` and `permutation_draws.csv`. The base fit RDS is an
-ignored generated cache and must be regenerated/restored in a public clone.
+`t_statistic_matrix.csv`; a full follow-up additionally reads
+`combined_bootstrap_draws.csv` and `permutation_draws.csv`, all committed.
 There is no `--report-only` mode in Workflow11 or either phase wrapper. Python
 PDF builders are optional separate commands with their own dependencies.
 
 ## Historical consolidation verification and continuing limitations
 
-[Figure S16B](../../results/current_panels.md#figs16b) uses the complete
+[Figure S11A](../../results/current_panels.md#figs11a) uses the complete
 53-record organ collection database through the [Workflow 19 phenotype replay](19_manuscript_cohort_panels.md#cyp2c38-organ-weights).
 The omics subset and its input weights remain specified above.
 
@@ -337,3 +334,14 @@ upstream normalization provenance, fixed reference selection, correlated lipids,
 and conditional bootstrap/simulation assumptions. Local import resolves external
 paths and fresh validation resolves saved-output dependence; neither resolves
 those scientific limitations.
+
+## Lipid class harmonisation (18 December 2026)
+
+One function, `harmonised_lipid_class()` in `scripts/core/lipid_classes.R`, now assigns the lipid class in every lipidomics
+intake (FCG, WD, CF453, Cyp2c38 KO, enzyme knockdown and lipid treatment). The FCG lipidome of Figures 1-5 is the reference
+vocabulary. Later facility exports annotate FAHFA, TG estolides and SM_3O, which the FCG export does not. No species is dropped:
+FAHFA species are counted as FA, TG estolides as TG and SM_3O as SM, and CoQ8, CoQ9 and CoQ10 form one class, CoQ. Class-level
+displays show a class only when it has at least five species in the cohort (`lipid_class_min_species`, the Workflow 03
+enrichment threshold). This replaces the earlier display rule that put FAHFA in the place of LPG.
+
+`wp1_workflow.R` uses it: the 12 FAHFA species become FA and CoQ8/CoQ9 become CoQ. Statistics do not use the class. The saved class columns and `lipid_class_descriptive_summary.csv` keep the old labels until the next run; the manuscript uses only `ulm_followup/`, which has no class.

@@ -108,8 +108,8 @@
   "formula_incompatible_candidate_rows_excluded": 3,
   "cellphonedb": "Not assessed: no CellPhoneDB records were available in the frozen source collections.",
   "detailed_audits": {
-    "frozen_crosswalk": "/Users/dugourd/Library/CloudStorage/Dropbox/FCGL_FirstSubmission/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/causal_modelling/lipid_regulatory_mapping_audit",
-    "specificity_candidates": "/Users/dugourd/Library/CloudStorage/Dropbox/FCGL_FirstSubmission/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/causal_modelling/lipid_regulatory_resolution_audit"
+    "frozen_crosswalk": "results/causal_modelling/lipid_regulatory_mapping_audit",
+    "specificity_candidates": "results/causal_modelling/lipid_regulatory_resolution_audit"
   },
   "interpretation": [
     "Exact denotes the frozen mapper's reported-resolution classification, with original identity and acid/base labels retained. FA16 is a nested generic/specific identity ambiguity and was not admitted to the frozen155 inputs.",

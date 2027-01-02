@@ -3,7 +3,22 @@ if(dir.exists(".local/R-library")) .libPaths(c(normalizePath(".local/R-library")
 source("scripts/workflows/07_validation_experiments.R")
 zonation_validation_run(c("--global-only","--validate-only"))
 stopifnot(isTRUE(zonation_validation_run(c("--fig3fg-only","--validate-only"))))
-stopifnot(!any(grepl('"results/zonation/',validation_global_runtime("/private/tmp/validation_global_test"),fixed=TRUE)))
+stopifnot(!any(grepl('"results/zonation/',validation_global_runtime(tempfile("validation_global_test_")),fixed=TRUE)))
+# The matched-lipid ULM recomputed from the saved t table and network must equal the saved scores of Figures S9C and S9E.
+local({
+  source("scripts/core/validation_fig3fg.R",local=TRUE)
+  dir<-"results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation"
+  t_table<-utils::read.csv(file.path(dir,"knockdown_t_table.csv"),check.names=FALSE)
+  network<-utils::read.csv(validation_global_network_path)
+  names(network)[match(c("node1","node2"),names(network))]<-c("source","target")
+  saved<-utils::read.csv(file.path(dir,"fig3fg_matched","Fig3FG_matched_ULM.csv"))
+  stopifnot(setequal(saved$gene,c("Cyp2d9","Cyp2c38")))
+  for(i in seq_len(nrow(saved))){
+    fit<-fig3fg_matched_ulm(t_table,network,saved$gene[i])
+    stopifnot(fit$n_matched_lipids==saved$n_matched_lipids[i],abs(fit$score-saved$ULM_score[i])<1e-10,
+              abs(fit$p_value-saved$nominal_ULM_p[i])<1e-12)
+  }
+})
 args<-commandArgs(TRUE)
 if(length(args)>1L)stop("Usage: Rscript tests/test_validation_global_entry.R [FRESH_GLOBAL_OUTPUT]")
 if(length(args)){
@@ -37,7 +52,7 @@ if(length(args)){
     fit<-summary(stats::lm(knockdown_t~pearson_r,data=z))$coefficients[2L,]
     stopifnot(abs(fit[["t value"]]-s$ULM_score)<1e-10)
   }
-  stopifnot(all(file.info(file.path(output,c("Fig3F-G_matched.pdf","cyp2d9_validation_scatter.pdf",
+  stopifnot(all(file.info(file.path(output,c("Fig4F-G_matched.pdf","cyp2d9_validation_scatter.pdf",
                                              "cyp2c38_validation_scatter.pdf","cyp2b9_validation_scatter.pdf")))$size>0))
   f<-"structural_consistency/consistency_structural_regression_summary.csv"
   x<-read("results/current/03_gonadal_sex_biased_regulatory_circuitry/in_vitro_validation",f);y<-read(output,f);x<-x[x$gene%in%y$gene,]
@@ -45,6 +60,6 @@ if(length(args)){
     isTRUE(all.equal(x,y[match(paste(x$gene,x$lipid_class),paste(y$gene,y$lipid_class)),],check.attributes=FALSE,tolerance=1e-12)))
   err<-tryCatch(zonation_validation_run(c("--global-only",paste0("--output=",output))),error=identity)
   stopifnot(inherits(err,"error"),grepl("fresh --output",conditionMessage(err),fixed=TRUE))
-  cat("Verified the original KD/global outputs and the matched-only Figure 3F–G fits and exports.\n")
+  cat("Verified the original KD/global outputs and the matched-only fits of Figures S9C and S9E and exports.\n")
 }
 cat("WF07 independent entry checks passed.\n")

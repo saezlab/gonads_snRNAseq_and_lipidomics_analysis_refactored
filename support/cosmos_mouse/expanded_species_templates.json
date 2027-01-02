@@ -1,6 +1,6 @@
 {
   "source": "Frozen project Rhea1422026-09-02 mouse-supported reaction export",
-  "source_path": "/Users/dugourd/Library/CloudStorage/Dropbox/FCGL_FirstSubmission/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/causal_modelling/cosmos_mouse_pkn/rhea_reactions.jsonl",
+  "source_path": "results/causal_modelling/cosmos_mouse_pkn/rhea_reactions.jsonl",
   "templates": [
     {
       "reaction_id": "RHEA:12938",

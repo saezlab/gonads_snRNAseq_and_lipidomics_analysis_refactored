@@ -1,9 +1,9 @@
 null device 
           1 
-Wrote figures: /Users/dugourd/Library/CloudStorage/Dropbox/FCGL_FirstSubmission/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/causal_modelling/factor1_tf_to_lipid/figures/candidate_paths_network_network.pdf 
+Wrote figures: results/causal_modelling/factor1_tf_to_lipid/figures/candidate_paths_network_network.pdf
 null device 
           1 
-Wrote figures: /Users/dugourd/Library/CloudStorage/Dropbox/FCGL_FirstSubmission/gonads_snRNAseq_and_lipidomics_analysis_refactored/results/causal_modelling/factor1_tf_to_lipid/figures/candidate_paths_network_catalyst_only_bounded6_network.pdf 
+Wrote figures: results/causal_modelling/factor1_tf_to_lipid/figures/candidate_paths_network_catalyst_only_bounded6_network.pdf
 {
   "solution_stem": "network",
   "nodes": 153,

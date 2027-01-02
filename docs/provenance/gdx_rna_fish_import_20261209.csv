@@ -54,7 +54,7 @@ results/figure_panels/Figure4/Figure4B.png,Canonical Figure 4B panel,Workflow 23
 results/figure_panels/Figure4/Figure4B.svg,Canonical Figure 4B panel,Workflow 23 rerun,fcgl_paper/gdx_fish/results/Figure4B_gdx.svg,520989,12a1d39c2745ebdcd7d37bff1b6fed465715b00983cd889f108fe9ae43c85f40,identical apart from embedded creation date and matplotlib element IDs
 scripts/core/gdx_rna_fish/environment.yml,Workflow 23 code,copied,,423,b57c2c371797a6f81cb69416556d45dd7c839385d81452059bb2d4f5719eb8ac,new
 scripts/core/gdx_rna_fish/export_level.sh,Workflow 23 code,copied,fcgl_paper/gdx_fish/scripts/export_level.sh,1826,1a7c9d6ddbacc2bed8c6795bd5a1bfeedb82ba64c4320d51587df2a35d319294,identical
-scripts/core/gdx_rna_fish/figure_4b_gdx.py,Workflow 23 code,copied,fcgl_paper/gdx_fish/scripts/figure_4b_gdx.py,9939,3e249600825bfae91ed47c3d5d346eaebd15d658e12b8df2d8d2cff484fb5203,identical
+scripts/core/gdx_rna_fish/gdx_zone_shares.py,Workflow 23 code,copied,fcgl_paper/gdx_fish/scripts/gdx_zone_shares.py,9939,3e249600825bfae91ed47c3d5d346eaebd15d658e12b8df2d8d2cff484fb5203,identical
 scripts/core/gdx_rna_fish/fish_overview_figure.py,Workflow 23 code,copied,fcgl_paper/gdx_fish/scripts/fish_overview_figure.py,4936,ee2a4af0ee1bfd273dda7796d9133108ceef8134b2b9e74b8b010f869510048d,identical
 scripts/core/gdx_rna_fish/fish_zone_segment.py,Workflow 23 code,copied,fcgl_paper/gdx_fish/scripts/fish_zone_segment.py,13280,095158c7994e13e69a6a34072057073d01c59df7f952f79f83f133443708cb98,identical
 scripts/core/gdx_rna_fish/fish_zone_segment_summary.py,Workflow 23 code,copied,fcgl_paper/gdx_fish/scripts/fish_zone_segment_summary.py,6735,98c2272b24a2c86ed6fa25476d9ebe4cae7dd6e24111bfa1ca91b8cd3596504d,identical

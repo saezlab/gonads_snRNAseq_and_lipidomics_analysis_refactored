@@ -31,7 +31,7 @@ local R-library preference, not part of the distributed environment.
 | Input/artifact | Producer and role | Public-clone status |
 |---|---|---|
 | `current_fcg_zonation_transport`, `current_gdx_zonation_transport`, `current_wdsd_zonation_transport` | Supplied expanded-marker counts/data/scale CSV transports | Shipped manifests and all payloads under `data/RNA/pseudobulk_csv/`; original RDS identities retained only as provenance |
-| `wdsd_hepatocytes_transport` and `data/metabolomics/wdsd/lipidomics_cf453.csv` | Mandatory additional Workflow14 intake, even in models-only mode | Shipped; not replaced by `--source-root` or the staged WDSD zones |
+| `wdsd_hepatocytes_transport` and `data/metabolomics/cf453_liver_diet_20260617/lipidomics_cf453.csv` | Mandatory additional Workflow14 intake, even in models-only mode | Shipped; not replaced by `--source-root` or the staged WDSD zones |
 | `data/metabolomics/Lipid_data_file_JPC_cleaned.csv` | Original FCG whole-liver lipids used by the current FCG gene-lipid calculations | Shipped; loaded directly, with the established log2 transform |
 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/ttop_full_list.RData` | Workflow03 gonadal lipid effects used by class/sex displays | Required full-run upstream output; shipped current artifact |
 | `results/current/01_gonadal_sex_and_hepatic_lipid_homeostasis/lipidomic/enrichment/lipid_class_enrichment_scores.RData` | Workflow03 lipid-class enrichment display source | Required full-run upstream output; shipped current artifact |
@@ -55,7 +55,7 @@ simultaneous validation/report-only are rejected.
 
 - **Default science:** stage three current zone inputs; run 05 for FCG,
   zonal 07 and `05 --cohort=gdx`; run14 `--models-only`,15
-  `--models-only`,16 full, the two anchor layouts and the November A4 alternatives for 6B and 6E. Run
+  `--models-only`,16 full, the two anchor layouts and the November A4 alternatives for 5B and 5E. Run
   current scientific QA.
   If Python is available, copy the formal source tables with `--tables-only`.
   It does not run the old/new comparisons, private manuscript inventory or
@@ -117,8 +117,8 @@ must be regenerated into a fresh run or restored before saved-result modes.
 The original report and numerical replacement ledger are kept in the local archive. `--report-only` requires `--output` pointing to a complete writable saved run outside the published tree and legacy archive.
 Current source tables exist independently of the optional formal-copy step.
 
-Figure 4A, Figures S17B and S19A, and Table S22 require per-nucleus QC and
-confirmation of the executed retained markers from James. Current diet association panels remain exploratory, with paired RNA
+Figure S14G, Figures S13B and S14A, and Table S22 require per-nucleus QC and
+confirmation of the executed retained markers. Current diet association panels remain exploratory, with paired RNA
 zones and whole-liver lipid measurements.
 
 ## Historical authorization and approved production procedure (16 November 2026)
@@ -158,7 +158,7 @@ replacement notebooks that do not match the supplied cohort.
    class associations. Preserve old-threshold/old-candidate comparisons.
 3. Validate refreshed zonation networks against unchanged knockdown results
    (WF07 sections8/9 and relevant structural consistency). Explicitly preserve
-   prespecified male-PP Mtmr11 alongside any adaptive context sensitivity.
+   stated male-PP Mtmr11 alongside any adaptive context sensitivity.
 4. CF453: WF14 models-only on updated zones; WF15 models-only from that cache;
    full WF16 from the new models/evidence; both revised6A layout candidates.
    Route provenance with each parent and derive counts from data, not old
@@ -176,23 +176,24 @@ replacement notebooks that do not match the supplied cohort.
 
 ### Panel and manuscript tracing
 
-- Figure4A and S4B/C are explicitly deferred to James by the user during this
-  run. Do not generate these panels or infer nuclei/denominators from expression.
-  The report must assign James the nucleus counts/proportions/composition tests
-  and their linked manuscript replacements; this does not block the pseudobulk work.
+- Figure4A and S3B/C are outside this run. Do not generate these panels or infer
+  nuclei/denominators from expression. The report must list the nucleus
+  counts/proportions/composition tests and their linked manuscript replacements as
+  outstanding; this does not block the pseudobulk work.
 - Figure4B: both axes are zonation-model contrasts; verify signs against legend.
 - Figure5A/B: refit/selection/threshold/counts and schematic labels.
 - Figure5C/D: class association rates and representative network coefficients.
 - Figure5F: refreshed male-PP correlation versus unchanged KD lipid effects;
   verify actual sex-specific n and ULM/Pearson statistics. Figure5E unchanged.
-- S5A and TablesS10/S13/S14/S15 are recomputed where their source is available.
+- S3H and TablesS10/S13/S14/S15 are recomputed where their source is available.
 - Figure6A/B/C and both6A alternatives are regenerated from the revised
   CF453 cache. Panel letters remain current export labels before manual assembly.
 - Independent spatial experiments, whole-hepatocyte DE, MOFA, lipid-only
   results and WF11 KO remain unchanged. WF12 zonal rebase is conditional on
   inclusion of those comparisons, and must update reference and RNA together;
-  pooled WF12 remains unchanged. WF13 expanded-marker rebase is on hold
-  without equivalent CF459 zone inputs. Figure3 editorial revisions are separate.
+  pooled WF12 remains unchanged. WF13, which was on hold without equivalent
+  CF459 zone inputs, was dropped with that cohort on 22 December 2026.
+  Figure3 editorial revisions are separate.
 
 ### Audit rules
 
@@ -229,9 +230,13 @@ Figure4B's actual FDR definition reproduces the archived4276/2783 baseline;
 the revised values are4449 sex-FDR genes with2901 also zone-FDR (1539PC,
 1362PP). Do not substitute the unrelated whole-hepatocyte WF02 denominator.
 
-Prespecified male-PP Mtmr11 validation replays the archived nativeULM exactly
+Stated male-PP Mtmr11 validation replays the archived nativeULM exactly
 on all661 KD lipid targets (zero prediction weights for unmatched targets),
--7.211103/1.5276e-12 -> -6.791136/2.4875e-11. The plotted scatter has345
+-7.211103/1.5276e-12 -> -6.791136/2.4875e-11. (Those are the archived values,
+replayed on the pre-deduplication 661-target matrix; the current matrix has 554
+targets and these numbers no longer reproduce. The archived figures are kept,
+not rewritten.)
+The plotted scatter has345
 matched lipid species and22 reference animals; these are three distinct units.
 Experimental KD t-values remain unchanged. Gene-programme class fractions
 and the historical butterfly's lipid-abundance-sex fractions are both exported
@@ -254,8 +259,8 @@ Main report outputs are report/zonation_update_report.pdf and.html, the
 additional24 historical pictured-edge coefficients. Panel/source navigation
 uses report/panel_trace.csv and fcg_panel_manifest.csv. Source tablesS10,
 S13,S14,S15 are copied under tables/ with hashes; S11/S12 remain unchanged.
-The November draft deferred Figure 4A and Figures S4B–C composition statements
-to James, along with the executed retained-marker lists for Methods.
+Figure S14G, the Figures S3B–C composition statements and the executed
+retained-marker lists for Methods are not covered by this run.
 
 The original production entry validated setup without writing. That approved
 full run staged inputs and executed the FCG/GDX/CF453 stages before its audit
@@ -265,7 +270,7 @@ bundle creation rechecks them. The original manuscript is never edited.
 
 Before inventory/report generation, `scripts/reports/prepare_zonation_update_report_sources.py`
 stages the 13 Table S10/S13/S14/S15 CSV copies and writes `tables/table_manifest.csv`.
-It also copies and SHA256-verifies the three supplied James preprocessing
+It also copies and SHA256-verifies the three supplied preprocessing
 scripts, candidate marker list and source manuscript under
 `inputs/preprocessing_reference/`, using the recorded provenance origins and
 frozen hashes. Derived table copies may refresh; differing frozen reference

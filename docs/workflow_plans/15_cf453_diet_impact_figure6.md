@@ -77,7 +77,7 @@ The new primary family differs from Workflow 14's SD/WD sex-zone family;
 do not transfer its FDR detection counts, including the old 194 count.
 Raw three-way estimates/p values must replay the prior model.
 
-Lipid inference retains the direct sex x diet contrast on 1,129 primary
+Lipid inference retains the direct sex x diet contrast on 966 primary
 features (one measurement per mouse, no lipid zone replicates), BH across
 that interaction's species. Plot female and male WD-minus-SD effects; the
 direct interaction tests their difference. Do not compare separate-diet
@@ -101,12 +101,12 @@ Lines connect SD/WD group means; they never imply the same animals changed diet.
 D. One whole-liver lipid plot: female WD-SD versus male WD-SD, identity line
 and direct diet x sex FDR highlighting. Labels rank by interaction q/p/ID.
 
-Revised manuscript Figure 6B takes the `sex_diet` effect and BH q directly
+Revised manuscript Figure 6E takes the `sex_diet` effect and BH q directly
 from `tables/lipid_results.csv` and displays them as a volcano plot. The
-[Figure 6B–E render contract](16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-6)
+[Figure 6E and S20C render contract](16_cf453_diet_rewiring_figure6.md#revised-manuscript-figure-6)
 defines the saved-table handoff.
 
-Figure S24B uses the two within-sex WD-versus-SD estimates and the FCG lipid
+Figure S19C uses the two within-sex WD-versus-SD estimates and the FCG lipid
 reference for the descriptive matched-lipid comparison. See the [saved-panel replay](saved_manuscript_panels.md).
 
 Four panel files in PDF, plus alternative SVG/PNG formats (12 graphic exports),
@@ -148,8 +148,8 @@ Limch1 (diet x zone, +0.8022413), Meg3 (three-way, +0.8781388) and Cyp3a11
 mouse values per example and all 16 fitted group means/nominal intervals
 are retained. No original network ranking determines these examples.
 
-Direct lipid sex x diet interaction: 267/1,129 primary species (228 positive,
-39 negative). This is a test of differential mean diet response, distinct from
+Direct lipid sex x diet interaction: 249/966 primary species (221 positive,
+28 negative). This is a test of differential mean diet response, distinct from
 the exploratory gene-lipid correlation tests in Workflow 14.
 
 Independent actual-data verification passes 170 check groups, maximum absolute
@@ -192,3 +192,187 @@ fit; this does not assert equality with the historical two-marker-input fit.
 Independent actual-data verification passes 170 groups. Cohort-reference
 guards distinguish the actual historical `results/zonation/` directory from
 the unrelated version-root name `results/current/`.
+
+## Lipid response and pathology within Western diet animals (15 December 2026)
+
+`scripts/reports/cf453_lipid_response_pathology.R` tests whether animals with a larger lipid response to Western diet have
+a higher composite pathology score (14 animals, 7 per sex). It finds no clear relation: the rank correlation within sex is
+0.27 (females 0.60, males -0.05; permutation p = 0.37). The lipid response varies little between animals (93% to 105% of the
+average for their sex), and the test has little power. Supporting check only: it is not used in a figure or in the text.
+
+## Reprocessed hepatocytes (16 December 2026)
+
+Workflows 14 to 16 were rerun on the hepatocytes of `scripts/reports/cf453_reprocessing.R` (workflow 00d plan). The direct
+tests now give 148 diet-by-sex, 332 diet-by-zone and 133 three-way discoveries (163, 333 and 140 with the original labels).
+The lipid results are unchanged: 267 interactions, with a largest difference of 1e-13 in any estimate. The independent QA
+passes 170 check groups.
+
+## Figures 5G, S19D and S19E (16 December 2026)
+
+`scripts/reports/cf453_sex_bias_by_diet.R` asks whether sex differences grow or shrink on Western diet, and in which lipid
+classes.
+
+**5G.** The gonadal sex-biased features of the FCG cohort (q ≤ 0.05) are measured in CF453: 4,097 hepatocyte genes
+(TMM log2 CPM of whole-hepatocyte pseudobulks) and 427 lipids, matched by name. The panel shows the mean male-minus-female
+log2 difference of the FCG male-biased and of the FCG female-biased features on each diet. The tested quantity is half the gap
+between them, so a shift of all features towards one sex cancels out. Selecting in another cohort avoids regression to the mean.
+
+| | SD | WD | Change | p |
+| --- | --- | --- | --- | ---: |
+| Genes | 0.45 (0.36-0.54) | 0.30 (0.23-0.38) | -32% | 0.030 |
+| Lipids | 0.48 (0.34-0.60) | 0.74 (0.67-0.82) | +56% | 0.0045 |
+
+The result holds for genes with FCG |t| > 4 (p = 0.004), for log-normalised expression (p = 0.020) and without
+triglycerides (p = 0.004).
+
+**Text only (drawn as the right half of 5G until 24 December 2026).** Lipids with a sex difference at q ≤ 0.05 (contrasts `sex_SD` and `sex_WD`): 372 on SD (179 higher in males) and
+554 on WD (361 higher in males), 258 on both.
+
+**S19E** (5H until 16 December). Mean male-minus-female difference of all lipids in each class, for the 20 classes of old Figure 6L. The change is
+significant in eight classes (BH q ≤ 0.05: TG, PI, PE, LPE, DG, LPC, PS, Cer), always towards higher levels in males. CE moves
+the other way (q = 0.052).
+
+**Test.** The diet x sex term of a linear model on one mean per mouse, as in 5B, 5C and 5E. Intervals are bootstrapped over mice
+within sex and diet. Freedman-Lane permutation p values are saved beside the model p values and agree with them. The first
+version of 5G shuffled the diet labels within each sex. That also shuffles the diet effect that both sexes share, which makes
+the test too conservative, so it was replaced.
+
+**S19D.** The Workflow 14 lipid model with body weight added. All 249 interaction effects keep their direction and the median
+effect keeps 88% of its size, but only 70 of the 249 stay at q ≤ 0.05. Body weight differs by sex and diet and is partly a
+result of the diet, so the adjusted test has less power and is a sensitivity check.
+
+**Limits.**
+
+- The wider lipid difference comes from the male-biased lipids (0.42 to 1.01). The female-biased lipids do not change
+  (0.53 on SD, 0.48 on WD; p = 0.67).
+- Genes and lipids within a set are correlated. The tests use one value per mouse, so this is accounted for, but each
+  p value rests on seven mice per group.
+- The expression data are from hepatocytes and the lipid data from whole liver.
+- The analysis was chosen after seeing the main results and is exploratory.
+
+## Lipid class harmonisation (18 December 2026)
+
+See the Workflow 14 plan. Workflow 15 estimates are unchanged; only the class column of `tables/lipid_results.csv` changed.
+**S19E** now shows the 18 Figure 1 classes with at least five species in CF453 (LPI, 3 species, and LPG, 1, are no longer shown)
+and FA includes the 15 FAHFA species (70 lipids). BH runs over the 18 classes shown. The p values of the classes that stay are
+unchanged. Nine classes now reach q ≤ 0.05: the same eight towards higher levels in males (TG, PI, PE, LPE, DG, LPC, PS, Cer) and
+CE towards higher levels in females (q = 0.046, before 0.052; p = 0.023 in both). FA: p = 0.26 (FA without FAHFA 0.43).
+
+## Re-run on the deduplicated lipidome (22 December 2026)
+
+`cf453_sex_bias_by_diet.R` reads `cf453_direct_diet/tables/lipid_results.csv` through
+`analysis_current()`, so it follows Workflow 15, but it was left out of
+`scripts/runners/lipid_dedup_rerun_20261221.sh` and never re-run after Workflow 15 was. The
+promoted tables still held 1,129 pre-deduplication rows keyed `WDSD_...`. Found by the lipid
+intake audit (gap D), re-run and promoted; the runner now has a `fig6sbd` step.
+
+Everything above is the re-run. The gene rows of `tables/main.csv` and `tables/sensitivity.csv`
+are byte-identical, as they must be. What changed:
+
+| Quantity | Before | After |
+| --- | --- | ---: |
+| FCG sex-biased lipids measured in CF453 | 454 (276 male-biased, 178 female-biased) | 427 (259, 168) |
+| 5G lipids, half the gap, SD → WD | 0.484 → 0.736, +52%, p = 0.0066 | 0.477 → 0.743, +56%, p = 0.0045 |
+| 5G female-biased lipids, change | +0.007, p = 0.95 | +0.050, p = 0.67 |
+| 5G right, sex-different lipids | 438 SD / 657 WD / 308 both | 372 SD / 554 WD / 258 both |
+| S19E classes at q ≤ 0.05 | 9 of 18 | 9 of 18, the same nine, same directions |
+| S19D interaction lipids | 267, 75 surviving adjustment | 249, 70 surviving |
+| `tables/body_weight.csv` rows | 1,129 | 966 |
+
+Every conclusion the panels carry is unchanged, and the 5G lipid result is slightly stronger. Also
+fixed here: `input_sha256.csv` recorded the two `analysis_current()` / `analysis_path()` roles as
+absolute paths, so the promoted manifest carried the checkout's location; it now goes through
+`analysis_portable_manifest()`.
+
+## Figures S20D to S20G
+
+Written by `scripts/reports/cf453_sex_bias_by_diet.R` together with the panels above; tables in
+`results/current/06_western_diet_and_gene_lipid_circuitry/cf453_sex_bias_by_diet/tables/`.
+
+**S20D.** The N-acyl chain axis of Figures 3J and S7D on each diet. Chain-resolved sphingolipids are
+those of `scripts/core/n_acyl_chain.R`, the rule of Figure S7D; the eight chain lengths carried by at
+least three species hold 91 species. The curve is the median limma t of the species of a chain length
+in the Workflow 15 contrasts `sex_SD` and `sex_WD` (male minus female). The standard-diet curve has to
+equal the one saved for Figure S7D, which is checked on every run. Both curves follow the FCG curve
+(Spearman rho 0.88 on SD and 0.95 on WD over the eight chain lengths).
+
+The test is that of S19E with the species of a chain length in place of the lipids of a class: the
+mean male-minus-female log2 difference on each diet, bootstrap intervals over mice, and the diet x sex
+term of a linear model on one mean per mouse (seven mice per sex and diet). BH runs over the eight
+chain lengths. Freedman-Lane permutation p values are saved beside the model p values.
+
+| Chain length | Species | SD | WD | Change | p | q |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| C16 | 12 | −0.60 (−0.76 to −0.43) | −0.23 (−0.31 to −0.14) | +0.37 | 0.0014 | 0.011 |
+| C18 | 6 | −1.90 | −1.56 | +0.34 | 0.22 | 0.29 |
+| C20 | 8 | +0.32 | +0.11 | −0.21 | 0.32 | 0.36 |
+| C22 | 18 | +1.01 (0.80 to 1.22) | +1.28 (1.07 to 1.49) | +0.27 | 0.11 | 0.17 |
+| C23 | 7 | −0.04 | −0.02 | +0.02 | 0.94 | 0.94 |
+| C24 | 27 | −0.52 | −0.15 | +0.37 | 0.043 | 0.087 |
+| C25 | 7 | −1.36 | −0.77 | +0.59 | 0.014 | 0.0497 |
+| C26 | 6 | −0.89 | −0.30 | +0.59 | 0.019 | 0.0497 |
+
+C16, C25 and C26 carry a star in the panel (q ≤ 0.05). The C16 ceramides (7 species; −0.54 on SD,
++0.01 on WD, p = 3.4 × 10−4) and the C16 sphingomyelins (4 species; −0.57, −0.36, p = 0.030) are also
+tested on their own and are not part of the BH family.
+
+**S20E and S20F.** *Cers6* and *Scd1* in the Workflow 14 gene model (`scripts/core/cf453_standalone.R::cf6_models`):
+natural-log normalised expression of the pericentral and the periportal profile of each mouse, one
+mean for each sex x diet x zone cell, mouse as a block, empirical Bayes with trend and robust. The
+contrasts are averaged over the two zones, so that the difference between the two sex contrasts is
+the diet x sex contrast of Table S33; the script checks that it reproduces the estimate, t and p saved
+there. Each point is one mouse, the mean of its two zone profiles, and the group means of the points
+reproduce the contrasts. The p value above each pair of boxes is the diet contrast in that sex.
+
+| Contrast | Effect (natural log) | 95% interval | p | q |
+| --- | ---: | ---: | ---: | ---: |
+| Sex on SD (male minus female) | −0.67 | −0.83 to −0.50 | 1.3 × 10−10 | 2.1 × 10−8 |
+| Sex on WD | −0.27 | −0.43 to −0.10 | 0.0020 | 0.035 |
+| Diet in females (WD minus SD) | −0.11 | −0.28 to +0.06 | 0.19 | 0.69 |
+| Diet in males | +0.29 | +0.12 to +0.45 | 0.0010 | 0.028 |
+| Diet x sex | +0.40 | +0.16 to +0.63 | 0.0013 | 0.086 |
+
+q of the four simple effects: BH over the 18,680 modelled genes, each contrast on its own. q of the
+diet x sex contrast: that of Table S33, whose family is the three primary Workflow 15 contrasts of
+every gene. `tables/enzymes.csv` also holds the same contrasts inside each zone, with the Workflow 14
+families, and for *Sgms1*, *Scd1*, *Elovl6* and *Elovl1*. *Scd1* does not differ between the sexes
+on SD (+0.02, p = 0.82) and is higher in males on WD (+0.80, q = 2.5 × 10−8). It rises on WD in both sexes (p = 4.1 × 10−8 in
+females, 2.4 × 10−19 in males). `tables/enzyme_cpm.csv` gives the same genes in counts per million of the whole-hepatocyte
+pseudobulk: *Scd1* 30 on SD and 154 on WD in females, 31 and 472 in males.
+
+**S20G.** The *Scd1* lipid set of Figure S8D in this cohort: chain-resolved TG and DG carrying a 16:1 or 18:1 chain (183 species), beside
+the other chain-resolved TG and DG (96). The chain rule is `ekd_chains()` of `scripts/core/validation_enzyme_kd.R`, the one of the
+knockdown test. Each lipid is measured from its mean over all the standard-diet animals and the species of a set are averaged in each
+mouse. Intervals and test are those of S19E.
+
+| Set | Male minus female, SD | WD | Change | p |
+| --- | ---: | ---: | ---: | ---: |
+| With 16:1 or 18:1 | +0.10 (−0.18 to 0.38) | +0.64 (0.46 to 0.83) | +0.54 | 0.0069 |
+| Without | −0.23 (−0.59 to 0.17) | +0.60 (0.45 to 0.74) | +0.83 | 0.0011 |
+| Difference between the sets | +0.33 | +0.04 | −0.29 | 0.034 |
+
+The last row is the three-way set x diet x sex contrast, taken from the with-minus-without difference in each mouse.
+
+The Western-diet shift of each set within one sex, in log2, is in the same table as `diet_female` and `diet_male`; `change` is
+`diet_male` minus `diet_female` by construction and the run asserts it.
+
+| Set | Female, WD minus SD | Male, WD minus SD |
+| --- | ---: | ---: |
+| With 16:1 or 18:1 | +1.69 | +2.23 |
+| Without | −0.50 | +0.33 |
+
+The rise on WD in both sexes is confined to the species that carry 16:1 or 18:1. The change of the sex difference is not: it is at least as
+large in the other species.
+
+`scd1_lipid_set_tests.csv` is the published source of every number Figure S20G prints and the Results quote. The report reads it back
+through `sbd_paths()[["scd1_tests"]]`, checks each column of this run against it to 1e-8 and then draws the committed values, in the
+way the *Cers6* and *Scd1* gene contrasts are read back from Table S33. A data or code change that moved a number stops the run
+instead of leaving the panel and the text disagreeing.
+
+**Limits.**
+
+- The diet x sex contrast of *Cers6* does not pass its family (q = 0.086). The sex difference on each
+  diet and the rise in males do pass theirs.
+- The lipids are whole liver and the expression is from hepatocytes. Both changes are measured in the
+  same mice, and no test links one to the other.
+- Both analyses were chosen after the main results were known and are exploratory.

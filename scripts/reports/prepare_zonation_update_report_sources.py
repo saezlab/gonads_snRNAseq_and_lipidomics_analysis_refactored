@@ -18,6 +18,9 @@ from repository_paths import analysis_path, resolve_recorded_path
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 DEFAULT_SOURCE_ROOT = analysis_path("current_input_root")
+# Sub-folder of the input root holding the delivered preprocessing scripts. Override with
+# ZONATION_PREPROCESSING_SUBDIR if the delivery is unpacked under a different name.
+PREPROCESSING_SUBDIR = os.environ.get("ZONATION_PREPROCESSING_SUBDIR", "james_scripts_20261104")
 TABLE_NOTE = (
     "Updated source table; preserve independent S11/S12. Submission formatting may differ."
 )
@@ -106,7 +109,7 @@ def reference_rows(output: Path, source_root: Path | None) -> list[dict]:
             name = Path(row["snapshot"]).name
             row["snapshot"] = str(directory / name)
             if source_root is not None and name.startswith("preprocessing_"):
-                row["source"] = str(source_root / "james_scripts_20261104" / name)
+                row["source"] = str(source_root / PREPROCESSING_SUBDIR / name)
             elif not Path(row["source"]).exists():
                 row["source"] = str(resolve_recorded_path(row["source"]))
         return rows
@@ -114,7 +117,7 @@ def reference_rows(output: Path, source_root: Path | None) -> list[dict]:
     rows = []
     for name, digest, role in REFERENCES:
         if name.startswith("preprocessing_"):
-            source = origin / "james_scripts_20261104" / name
+            source = origin / PREPROCESSING_SUBDIR / name
         elif name == "Zonation_Genes.csv":
             source = origin / name
         else:
@@ -158,7 +161,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--source-root", type=Path, default=None,
-                        help="Optional snRNAseq_seurat_objects folder containing james_scripts_20261104.")
+                        help="Optional snRNAseq_seurat_objects folder containing the delivered preprocessing scripts.")
     parser.add_argument("--tables-only", action="store_true",
                         help="Stage public scientific tables without accessing the private manuscript or its provenance.")
     args = parser.parse_args()

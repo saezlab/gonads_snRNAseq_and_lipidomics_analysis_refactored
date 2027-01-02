@@ -1,0 +1,4 @@
+"role","path","sha256"
+"expression","data/RNA/zonation/current/fcg/scaled_RNA_zonation.csv","2c9b21606d4e0fb1cf486e0a4aae2ba95f465a7cf71facaac94eaa41ad242b3a"
+"metadata","data/RNA/zonation/current/fcg/meta_data_df_zonation.csv","51b3098022faa93f2b8f234dc0e287620544932920d3cf4bbdd785c8c8fb023b"
+"contrasts","results/current/04_pericentral_and_periportal_hepatocyte_bias/supplementary_tables/TableS10_zonation_differential_results.csv","7cb691667e933c969e84c3f6ac472d8753e76ba0eb57d70b606e6811cadd59e1"

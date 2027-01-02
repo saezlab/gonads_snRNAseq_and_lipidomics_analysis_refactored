@@ -6,10 +6,10 @@ if (is.na(script)) stop("Run with Rscript")
 setwd(normalizePath(file.path(dirname(script), "../../..")))
 args <- commandArgs(trailingOnly = TRUE)
 if ("--help" %in% args) {
-  cat("Usage: Rscript scripts/moon/ancillary/run_expanded_factor1_tf_to_lipid.R --mode=expanded|frozen_control --output=NEW_DIR [--mapping=CSV] [--currency-policy=full|no_generic_substrate] [--currency-edges=CSV] [--layer-consistent] [--pruning-steps=6] [--layers=4] [--validate-only]\n")
+  cat("Usage: Rscript scripts/moon/ancillary/run_expanded_factor1_tf_to_lipid.R --mode=expanded|frozen_control --output=NEW_DIR [--config=JSON] [--mapping=CSV] [--currency-policy=full|no_generic_substrate] [--currency-edges=CSV] [--layer-consistent] [--pruning-steps=6] [--layers=4] [--validate-only]\n")
   quit(save = "no")
 }
-if (any(!grepl("^--(mode|output|mapping|pruning-steps|layers|currency-policy|currency-edges)=.+$|^--(validate-only|layer-consistent)$", args))) stop("Unknown option")
+if (any(!grepl("^--(config|mode|output|mapping|pruning-steps|layers|currency-policy|currency-edges)=.+$|^--(validate-only|layer-consistent)$", args))) stop("Unknown option")
 option <- function(key, default) {
   hit <- args[startsWith(args, paste0(key, "="))]
   if (length(hit) > 1L) stop("Repeated option: ", key)
@@ -17,7 +17,7 @@ option <- function(key, default) {
 }
 source("scripts/moon/moon_safe_helpers.R")
 source("scripts/moon/lib/workflow.R")
-cfg_path <- "scripts/moon/config/factor1_tf_to_lipid_expanded_species.json"
+cfg_path <- option("--config", "scripts/moon/config/factor1_tf_to_lipid_expanded_species.json")
 cfg <- jsonlite::read_json(cfg_path, simplifyVector = TRUE)
 # Check frozen measurements/software using the baseline checker; load the graph separately.
 baseline_cfg <- moon_read_config(cfg$baseline_config)
@@ -82,14 +82,15 @@ write_json(list(config = cfg, mode = mode, pruning_steps = steps, n_layers = lay
   orientation = data$orientation, command_args = args, currency_policy = currency_policy,
   currency_edges_path = if (currency_policy != "full") policy_path else NULL,
   currency_policy_removed_edges = nrow(policy_edges_removed), layer_consistent_extraction = "--layer-consistent" %in% args,
-  input_policy = if (mode == "expanded") "Preserve frozen155 identities and values; add268 one-to-one chain-compatible measured product features; exclude glycan alternatives" else "Frozen155 observations verbatim; new graph only",
+  input_policy = if (mode == "expanded" && cfg_path != "scripts/moon/config/factor1_tf_to_lipid_expanded_species.json") cfg$input_policy else if (mode == "expanded") "Preserve frozen155 identities and values; add268 one-to-one chain-compatible measured product features; exclude glycan alternatives" else "Frozen155 observations verbatim; new graph only",
   compression = "Identical signed children; protect all input and TF-regulon IDs",
   terminal_observation_policy = "Remove all outgoing edges from observed lipids before preparation/scoring",
   RNA_policy = "Same frozen RNA TF-target sign coherence; no new expression filter",
   started_utc = format(Sys.time(), tz = "UTC", usetz = TRUE)), "run_manifest.json")
 saveRDS(data, file.path(out, "analysis_inputs.rds"))
 capture.output(sessionInfo(), file = file.path(out, "sessionInfo.txt"))
-fit <- moon_fit(data, steps, layers, cfg$max_iterations)
+fit <- moon_fit(data, steps, layers, cfg$max_iterations,
+  tie_tolerance = if (is.null(baseline_cfg$tie_tolerance)) 0 else baseline_cfg$tie_tolerance)
 moon_save_fit(fit, out)
 moon_write_csv(fit$pkn_final, file.path(out, "pkn_final_uncompressed.csv"))
 moon_write_csv(data.frame(source = names(fit$prepared$upstream), score = unname(fit$prepared$upstream)),

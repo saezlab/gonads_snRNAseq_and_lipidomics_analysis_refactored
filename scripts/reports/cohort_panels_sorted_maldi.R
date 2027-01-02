@@ -1,0 +1,389 @@
+# Figure S15F: lipid by lipid, does the sex x zone interaction measured in
+# magnetically sorted hepatocytes agree with the one measured by MALDI-MSI?
+#
+# Sorted fractions: every species of both ion modes, TIC-normalised areas, one
+# feature per name (higher pooled-QC mean), per-mouse log2 PC / PP and the
+# female minus male difference, tested as in S15E (pooled t-test, 5 v 5, and the
+# exact test over the 252 relabellings of sex).
+# MALDI-MSI: the Workflow 24 ion tables (Table S26), FISH zones. Experiment 4
+# (three female and three male cores) carries the interaction test; Experiment 2
+# (one section per sex) is a sign check only. Flagged Experiment 4 ions are left out.
+# Matching is by m/z. A sorted species detected in negative mode as [M-H]- is
+# placed at its own reference m/z (primary). A species without a negative-mode
+# [M-H]- ion (PC, SM, Cer ... seen as acetate adducts or only in positive mode)
+# is placed at [M+Cl]-, and PC/SM also at [M-CH3]- (tentative). An ion matches
+# when the target lies inside its m/z bin widened by 5 ppm. Each MALDI ion keeps
+# one sorted species: primary before tentative, then the lower QC CV.
+
+SORTED_MALDI_MASSES <- c(proton = 1.007276, chloride = 34.969402, methyl = 15.023475)
+SORTED_MALDI_ADDUCTS <- c("[M-H]-" = -1.007276, "[M+CH3COO]-" = 59.013851, "[M+Hac-H]-" = 59.013851,
+  "[M+H]+" = 1.007276, "[M+Na]+" = 22.989218, "[M+NH4]+" = 18.033823, "[M+H-H2O]+" = 1.007276 - 18.010565)
+SORTED_MALDI_PPM <- 5
+SORTED_MALDI_ALPHA <- 0.1
+SORTED_MALDI_TABLES <- c(
+  expt4 = "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt4_ion_statistics.csv",
+  expt2 = "results/current/04_pericentral_and_periportal_hepatocyte_bias/maldi_msi/tables/TableS26_expt2_ion_statistics.csv")
+
+sorted_maldi_species <- function(path) {
+  dplyr::bind_rows(lapply(c("neg", "pos"), function(mode) {
+    export <- "Normalized_TIC/Normalized-TIC_curated_TIC.txt"
+    profiles <- sorted_fraction_profiles(path, mode, export, experiment = SORTED_LIPID_EXPERIMENT)
+    lines <- assay_sorted_fraction_lines(path, mode, export)
+    meta <- utils::read.delim(text = sub("\r$", "", lines[-seq_len(4L)]), check.names = FALSE, quote = "",
+      colClasses = c(`Alignment ID` = "character"))
+    # Realigned on Alignment ID (gap B): the profile rows are now the
+    # Workflow 49 kept features under their Workflow 50 crosswalk names, so matching on the
+    # delivery's own metabolite name no longer identifies them.
+    meta <- meta[match(profiles$features$alignment_id, meta[["Alignment ID"]]), ]
+    stopifnot(identical(meta[["Alignment ID"]], profiles$features$alignment_id))
+    reference <- suppressWarnings(as.numeric(meta[["Reference m/z"]]))
+    reference[is.na(reference)] <- as.numeric(meta[["Average Mz"]][is.na(reference)])
+    shift <- unname(SORTED_MALDI_ADDUCTS[meta[["Adduct type"]]])
+    delta <- sorted_pc_minus_pp(profiles)
+    sex <- profiles$samples$sex[match(1:10, profiles$samples$mouse)]
+    female <- sex == "Female"
+    stopifnot(sum(female) == 5L, sum(!female) == 5L)
+    f <- delta[, female, drop = FALSE]
+    m <- delta[, !female, drop = FALSE]
+    pooled <- sqrt(((rowSums((f - rowMeans(f))^2)) + rowSums((m - rowMeans(m))^2)) / 8)
+    t_value <- (rowMeans(f) - rowMeans(m)) / (pooled * sqrt(2 / 5))
+    one_sample <- function(x) 2 * stats::pt(-abs(rowMeans(x) / (apply(x, 1L, stats::sd) / sqrt(5))), 4)
+    relabellings <- utils::combn(10L, 5L)
+    null <- apply(relabellings, 2L, function(i) rowMeans(delta[, i, drop = FALSE]) - rowMeans(delta[, -i, drop = FALSE]))
+    observed <- rowMeans(f) - rowMeans(m)
+    data.frame(sorted_feature = rownames(delta), species = trimws(sub("\\|.*$", "", rownames(delta))),
+      class = profiles$features$class, ion_mode = mode, adduct = meta[["Adduct type"]],
+      neutral_mass = reference - shift, qc_cv = profiles$features$qc_cv,
+      sorted_female_log2_PC_PP = rowMeans(f), sorted_female_p = one_sample(f),
+      sorted_male_log2_PC_PP = rowMeans(m), sorted_male_p = one_sample(m),
+      sorted_interaction = observed, sorted_interaction_t = t_value,
+      sorted_interaction_p = 2 * stats::pt(-abs(t_value), 8),
+      sorted_interaction_exact_p = rowMeans(abs(null) >= abs(observed) - 1e-12), row.names = NULL)
+  }))
+}
+
+sorted_maldi_targets <- function(species) {
+  primary <- species$ion_mode == "neg" & species$adduct == "[M-H]-"
+  deprotonated <- unique(species$species[primary])
+  tentative <- !primary & !species$species %in% deprotonated & !is.na(species$neutral_mass)
+  methyl <- tentative & species$class %in% c("PC", "EtherPC", "LPC", "EtherLPC", "SM")
+  pick <- function(rows, tier, adduct, offset) {
+    x <- species[rows, , drop = FALSE]
+    x$tier <- tier
+    x$maldi_adduct <- adduct
+    x$target_mz <- x$neutral_mass + offset
+    x
+  }
+  dplyr::bind_rows(pick(primary, "primary", "[M-H]-", -SORTED_MALDI_MASSES[["proton"]]),
+    pick(tentative, "tentative", "[M+Cl]-", SORTED_MALDI_MASSES[["chloride"]]),
+    pick(methyl, "tentative", "[M-CH3]-", -SORTED_MALDI_MASSES[["methyl"]]))
+}
+
+sorted_maldi_match <- function(targets, ions) {
+  hits <- lapply(seq_len(nrow(targets)), function(i) {
+    tolerance <- targets$target_mz[i] * SORTED_MALDI_PPM * 1e-6
+    which(ions$mz_low - tolerance <= targets$target_mz[i] & ions$mz_high + tolerance >= targets$target_mz[i])
+  })
+  n <- lengths(hits)
+  out <- targets[rep(seq_len(nrow(targets)), n), , drop = FALSE]
+  matched <- ions[unlist(hits), , drop = FALSE]
+  names(matched) <- paste0("maldi_", names(matched))
+  out <- cbind(out, matched, row.names = NULL)
+  out$delta_ppm <- (out$maldi_mz - out$target_mz) / out$target_mz * 1e6
+  out$n_sorted_species_on_ion <- stats::ave(out$species, out$maldi_id, out$tier, FUN = function(x) length(unique(x)))
+  # one sorted species per MALDI ion: primary before tentative, then the lower QC CV
+  out <- out[order(out$maldi_id, out$tier != "primary", out$qc_cv), ]
+  out[!duplicated(out$maldi_id), , drop = FALSE]
+}
+
+sorted_maldi_summary <- function(matched, experiment, p_column = NULL) {
+  dplyr::bind_rows(lapply(c("primary", "all"), function(tier) {
+    x <- if (tier == "all") matched else matched[matched$tier == tier, ]
+    same <- sign(x$sorted_interaction) == sign(x$maldi_interaction)
+    rho <- suppressWarnings(stats::cor.test(x$sorted_interaction, x$maldi_interaction, method = "spearman", exact = FALSE))
+    base <- data.frame(experiment = experiment, tier = tier, n_ions = nrow(x), n_species = length(unique(x$species)),
+      spearman_rho = unname(rho$estimate), spearman_p = rho$p.value, n_same_sign = sum(same),
+      sign_binomial_p = stats::binom.test(sum(same), nrow(x))$p.value)
+    if (is.null(p_column)) return(transform(base, alpha = NA_real_))
+    dplyr::bind_rows(lapply(c(0.05, 0.1), function(alpha) {
+      s <- x$sorted_interaction_p < alpha
+      g <- x[[p_column]] < alpha
+      table <- matrix(c(sum(!s & !g), sum(s & !g), sum(!s & g), sum(s & g)), 2L)
+      transform(base, alpha = alpha, n_sorted_significant = sum(s), n_maldi_significant = sum(g),
+        n_both_same_sign = sum(s & g & same), n_both_opposite_sign = sum(s & g & !same),
+        pct_sorted_significant_replicated = 100 * sum(s & g & same) / max(1L, sum(s)),
+        jaccard_pct = 100 * sum(s & g & same) / max(1L, sum(s | g)),
+        fisher_greater_p = stats::fisher.test(table, alternative = "greater")$p.value,
+        n_same_sign_maldi_significant = sum(same & g))
+    }))
+  }))
+}
+
+sorted_maldi_concordance <- function(path, tables = SORTED_MALDI_TABLES) {
+  species <- sorted_maldi_species(path)
+  targets <- sorted_maldi_targets(species)
+  expt4 <- utils::read.csv(tables[["expt4"]], check.names = FALSE)
+  expt2 <- utils::read.csv(tables[["expt2"]], check.names = FALSE)
+  stopifnot(nrow(expt4) == 564L, nrow(expt2) == 373L)
+  expt4 <- expt4[!expt4$flagged, c("id", "mz", "mz_low", "mz_high", "log2fc_pericentral_vs_periportal_female",
+    "log2fc_pericentral_vs_periportal_male", "interaction_female_minus_male", "pval_interaction", "padj_interaction",
+    "category", "figure4_lipid", "expt2_matched_id")]
+  names(expt4) <- sub("^log2fc_pericentral_vs_periportal_", "log2_PC_PP_", sub("^interaction_female_minus_male$", "interaction", names(expt4)))
+  expt2$interaction <- expt2$log2fc_pericentral_vs_periportal_female - expt2$log2fc_pericentral_vs_periportal_male
+  expt2 <- expt2[, c("id", "mz", "mz_low", "mz_high", "log2fc_pericentral_vs_periportal_female",
+    "log2fc_pericentral_vs_periportal_male", "interaction", "category")]
+  names(expt2) <- sub("^log2fc_pericentral_vs_periportal_", "log2_PC_PP_", names(expt2))
+  m4 <- sorted_maldi_match(targets, expt4)
+  m2 <- sorted_maldi_match(targets, expt2)
+  summary <- dplyr::bind_rows(sorted_maldi_summary(m4, "expt4", "maldi_pval_interaction"), sorted_maldi_summary(m2, "expt2"))
+  zonation <- dplyr::bind_rows(lapply(list(expt4 = m4, expt2 = m2), function(x) {
+    dplyr::bind_rows(lapply(c("female", "male"), function(sex) {
+      a <- x[[paste0("sorted_", sex, "_log2_PC_PP")]]
+      b <- x[[paste0("maldi_log2_PC_PP_", sex)]]
+      rho <- suppressWarnings(stats::cor.test(a, b, method = "spearman", exact = FALSE))
+      data.frame(sex = sex, n_ions = nrow(x), spearman_rho = unname(rho$estimate), spearman_p = rho$p.value,
+        n_same_sign = sum(sign(a) == sign(b)))
+    }))
+  }), .id = "experiment")
+  e2 <- m2[, c("maldi_id", "maldi_interaction", "species")]
+  names(e2) <- c("expt2_id", "expt2_interaction", "expt2_species")
+  ions <- merge(m4, e2, by.x = "maldi_expt2_matched_id", by.y = "expt2_id", all.x = TRUE, sort = FALSE)
+  ions$expt2_interaction[!is.na(ions$expt2_species) & ions$expt2_species != ions$species] <- NA
+  ions$same_sign <- sign(ions$sorted_interaction) == sign(ions$maldi_interaction)
+  ions$expt2_same_sign <- ifelse(is.na(ions$expt2_interaction), NA, sign(ions$expt2_interaction) == sign(ions$sorted_interaction))
+  ions$concordant <- ions$sorted_interaction_p < SORTED_MALDI_ALPHA & ions$maldi_pval_interaction < SORTED_MALDI_ALPHA & ions$same_sign
+  ions$discordant <- ions$sorted_interaction_p < SORTED_MALDI_ALPHA & ions$maldi_pval_interaction < SORTED_MALDI_ALPHA & !ions$same_sign
+  ions <- ions[order(ions$maldi_pval_interaction), c("species", "sorted_feature", "class", "ion_mode", "adduct", "tier",
+    "maldi_adduct", "target_mz", "maldi_id", "maldi_mz", "delta_ppm", "n_sorted_species_on_ion", "qc_cv",
+    "sorted_female_log2_PC_PP", "sorted_female_p", "sorted_male_log2_PC_PP", "sorted_male_p", "sorted_interaction",
+    "sorted_interaction_t", "sorted_interaction_p", "sorted_interaction_exact_p", "maldi_log2_PC_PP_female",
+    "maldi_log2_PC_PP_male", "maldi_interaction", "maldi_pval_interaction", "maldi_padj_interaction", "maldi_category",
+    "maldi_figure4_lipid", "same_sign", "concordant", "discordant", "maldi_expt2_matched_id", "expt2_interaction",
+    "expt2_same_sign")]
+  names(ions) <- sub("^maldi_expt2_matched_id$", "expt2_id", names(ions))
+  rownames(ions) <- NULL
+  list(species = species, ions = ions, expt2_ions = m2, summary = summary, zonation = zonation)
+}
+
+# S15F names, placed by hand for the male-minus-female layout: ten names of up to half the panel's width sit
+# around the seven ions in the upper right and the three in the lower left,
+# and at 7 pt ggrepel leaves two pairs overprinted at any padding. All stand left of the vertical zero line, the seven in the
+# order that keeps their leaders from crossing. x, y: end (hjust 1) or start (0) and middle of the name;
+# from_x, from_y: where its leader starts. The points themselves are never moved; the panel stops if the set changes.
+SORTED_MALDI_LABELS <- utils::read.csv(text = "label,x,y,from_x,from_y,hjust
+PE(20:0_22:6),-.10,.90,-.085,.90,1
+SM(18:1;O2/22:0),-.10,.787,-.085,.787,1
+PE(20:1_22:6),-.10,.674,-.085,.674,1
+CL(18:1_18:2_18:2_20:3),-.10,.561,-.085,.561,1
+PE(18:0_22:6),-.10,.448,-.085,.448,1
+PE(16:1_22:6),-.10,.335,-.085,.335,1
+PE(17:0_22:6),-.10,.222,-.085,.222,1
+PI(16:0_18:2),-.92,-.29,-.405,-.32,0
+SM(18:1;O2/16:0),-1.00,-.50,-.33,-.465,0
+PI(18:0_18:2),-.92,-.69,-.405,-.66,0")
+SORTED_MALDI_Y <- c(-.78, .97)   # headroom for the seven names, 8 pt apart, between the top edge and the zero line
+
+sorted_maldi_panel <- function(path, tables = SORTED_MALDI_TABLES) {
+  result <- sorted_maldi_concordance(path, tables)
+  ions <- result$ions
+  all <- result$summary[result$summary$experiment == "expt4" & result$summary$tier == "all" &
+    result$summary$alpha %in% SORTED_MALDI_ALPHA, ]
+  stopifnot(nrow(all) == 1L)
+  ions$group <- factor(ifelse(ions$concordant, "concordant", ifelse(ions$discordant, "discordant", "other")),
+    levels = c("other", "discordant", "concordant"))
+  ions <- ions[order(ions$group), ]
+  # Both axes are drawn male minus female, the convention of Figure S17H and Figure S20D, so that the
+  # sorted-fraction result reads the same way in the main figures and in this supplement. The saved
+  # contrast is female minus male, so both axes are negated here. Negating BOTH leaves the Spearman
+  # correlation and the sign-agreement counts unchanged, which is why the printed statistics are not
+  # recomputed; negating one alone would silently invert the rho this panel prints.
+  ions$sorted_interaction <- -ions$sorted_interaction
+  ions$maldi_interaction <- -ions$maldi_interaction
+  labelled <- ions[ions$concordant, ]
+  labelled$label <- sub(";O2$", "", labelled$species)
+  if (!setequal(labelled$label, SORTED_MALDI_LABELS$label))
+    stop("The named ions of S15F changed; place their labels again in SORTED_MALDI_LABELS", call. = FALSE)
+  labelled <- merge(labelled, SORTED_MALDI_LABELS, by = "label")
+  stopifnot("An ion of S15F lies outside its y axis" =
+    all(ions$maldi_interaction > SORTED_MALDI_Y[1L] & ions$maldi_interaction < SORTED_MALDI_Y[2L]))
+  note <- sprintf("\u03c1 = %.2f\np = %s\n%d of %d sorted\np < %.1f replicate", all$spearman_rho,
+    formatC(all$spearman_p, digits = 1, format = "g"), all$n_both_same_sign, all$n_sorted_significant, SORTED_MALDI_ALPHA)
+  plot <- ggplot2::ggplot(ions, ggplot2::aes(sorted_interaction, maldi_interaction)) +
+    ggplot2::geom_hline(yintercept = 0, colour = "grey62", linewidth = .25, linetype = "dashed") +
+    ggplot2::geom_vline(xintercept = 0, colour = "grey62", linewidth = .25, linetype = "dashed") +
+    ggplot2::geom_point(ggplot2::aes(colour = group, size = group, shape = group), stroke = .35) +
+    ggplot2::geom_segment(data = labelled[!is.na(labelled$from_x), ], ggplot2::aes(x = from_x, y = from_y,
+      xend = sorted_interaction, yend = maldi_interaction), linewidth = .2) +
+    ggplot2::geom_text(data = labelled, ggplot2::aes(x = x, y = y, label = label, hjust = hjust), size = 7 / ggplot2::.pt,
+      family = manuscript_panel_font) +
+    ggplot2::annotate("text", x = Inf, y = -Inf, label = note, hjust = 1.02, vjust = -.3, size = 6 / ggplot2::.pt,
+      family = manuscript_panel_font, lineheight = .95) +
+    ggplot2::scale_colour_manual(values = c(other = "grey72", discordant = "grey45", concordant = "black"), guide = "none") +
+    ggplot2::scale_size_manual(values = c(other = .9, discordant = 1.1, concordant = 1.3), guide = "none") +
+    ggplot2::scale_shape_manual(values = c(other = 16, discordant = 1, concordant = 16), guide = "none") +
+    ggplot2::scale_y_continuous(limits = SORTED_MALDI_Y, breaks = c(-.6, -.3, 0, .3, .6, .9), expand = ggplot2::expansion(0)) +
+    ggplot2::labs(x = msp_axis_title("Sorted hepatocytes", "male \u2212 female, log2 PC / PP", second_line = TRUE),
+      y = msp_axis_title("MALDI-MSI", "male \u2212 female, log2 PC / PP", second_line = TRUE)) +
+    msp_theme(7) + msp_markdown_titles()
+  message(sprintf("S15F: %d matched ions (%d primary); rho %.2f (p %.2g); %d of %d sorted p < %.1f replicate in Experiment 4",
+    all$n_ions, sum(ions$tier == "primary"), all$spearman_rho, all$spearman_p, all$n_both_same_sign,
+    all$n_sorted_significant, SORTED_MALDI_ALPHA))
+  msp_panel(plot, list(sorted_maldi_ions = result$ions, sorted_maldi_summary = result$summary,
+    sorted_maldi_zonation = result$zonation, sorted_maldi_species = result$species,
+    sorted_maldi_expt2_ions = result$expt2_ions), 68, 56)  # 95 + 68 mm, with S15G: the three share a row of Figure S15
+}
+
+# ---------------------------------------------------------------------------------
+# Figure 4G: do the two SPATIAL assays agree about zonation itself?
+#
+# It is drawn in the format of the MALDI zonation x sex scatter below it, Figure 4H: a page of the same size,
+# symmetric axes, one-line axis titles with a bold keyword, and the Figure 4 ions named on their points in 7 pt
+# bold with a leader. The sex-agnostic panel comes before the sex-biased one.
+#
+# ONLY THREE OF THE FOUR ION NAMES CAN BE DRAWN, and that is a fact about the sorted lipidome, not a
+# choice. CerP 40:1;O2 (m/z 700.56) has no sorted measurement at all - the sorted
+# lipidome contains no ceramide-phosphate species - so it is not among the 126 matched ions and has no
+# point here to label. The legend says
+# so. The other three - SM 40:1;O2, PI 36:2 and PI 40:6 - are named, and the set is asserted below.
+#
+# S15F above asks the hard question - whether the sex x zone INTERACTION replicates
+# between magnetically sorted hepatocytes and MALDI-MS imaging. This panel asks the
+# prior one: ion by ion, over the same 126 matches, does a lipid that the sorted
+# fractions place pericentrally also read pericentral in the image? It is the
+# cross-assay control the figure needs before any interaction is believed, and it
+# belongs in the main figure because both assays are main-figure assays.
+#
+# One point per matched ion, not two: the plotted value is the mean of the female and
+# the male log2 PC / PP in each assay, so the panel is about zonation and not about
+# sex. The two sexes' correlations are printed as well, because a mean can agree while
+# neither sex does. All three are asserted below.
+#
+# The matches, the m/z matching rules and the flagging are S15F's: this reads the
+# committed source table that S15F writes (FigureS15F_sorted_maldi_ions.csv), so the
+# two panels cannot drift apart. Nothing here is recomputed from the deliveries.
+#
+# Axes are log2 PC / PP, pericentral over periportal, in both assays and in the saved
+# table - NOT negated as Figure 4H negates its zonation axis and not male minus female
+# as S15F draws its interaction, because both axes here are the same quantity in two
+# assays and the panel is read as a 45 degree agreement plot.
+SORTED_MALDI_ZONATION_RHO <- c(mean = .299, female = .251, male = .324)
+# MALDI_ZONE_THRESHOLD of scripts/core/maldi_msi/maldi_msi_analysis.R, the |zonation| cutoff of Figure 4H.
+FIG5G_THRESHOLD <- .05
+# The axes are symmetric about zero, as Figure 4H's are, and hold the envelope below.
+FIG5G_LIMITS <- list(x = c(-.76, .76), y = c(-.45, .45))
+SORTED_MALDI_ZONATION_N <- 126L
+# The ions named: in each of the two quadrants where the assays agree, the three with the largest smaller of the two
+# |log2 PC / PP|. The names are sum compositions. text_x, text_y is the end of the name the leader does NOT leave from,
+# in data units; hjust says which end that is.
+SORTED_MALDI_ZONATION_SPOTS <- utils::read.csv(text = "species,label,text_x,text_y,hjust
+PI(40:4),PI 40:4,.29,.460,0
+PE(20:0_20:3),PE 40:3,.49,.405,0
+FA(20:3),FA 20:3,.575,.300,1
+CL(18:1_18:2_18:2_20:3),CL 74:8,-.42,-.200,1
+FA(16:1),FA 16:1,-.42,-.300,1
+PE(16:1_22:6),PE 38:7,-.30,-.390,1")
+sorted_maldi_agreed_ions <- function(ions, n = 3L) {
+  agreed <- pmin(abs(ions$sorted_zonation), abs(ions$maldi_zonation)) * ions$same_sign_zonation
+  ions[unlist(lapply(c(1, -1), function(side)
+    utils::head(order(ifelse(sign(ions$sorted_zonation) == side, agreed, -1), decreasing = TRUE), n))), , drop = FALSE]
+}
+# The envelope the panel was laid out for, a hundredth of a unit outside the data as it stands
+# (sorted -.533 to .750, MALDI -.300 to .431). The axes are left to ggplot's expansion rather than
+# fixed to these numbers, so this is an assertion and not a clipping rule: a point that leaves the
+# envelope means the matching or the source table has changed and the panel has to be looked at.
+SORTED_MALDI_ZONATION_LIMITS <- list(sorted = c(-.54, .76), maldi = c(-.31, .44))
+
+sorted_maldi_zonation <- function(path) {
+  ions <- utils::read.csv(path, check.names = FALSE)
+  ions$sorted_zonation <- (ions$sorted_female_log2_PC_PP + ions$sorted_male_log2_PC_PP) / 2
+  ions$maldi_zonation <- (ions$maldi_log2_PC_PP_female + ions$maldi_log2_PC_PP_male) / 2
+  ions$same_sign_zonation <- sign(ions$sorted_zonation) == sign(ions$maldi_zonation)
+  ions
+}
+
+sorted_maldi_zonation_rho <- function(ions) {
+  one <- function(label, a, b) {
+    test <- suppressWarnings(stats::cor.test(a, b, method = "spearman", exact = FALSE))
+    data.frame(contrast = label, n_ions = length(a), spearman_rho = unname(test$estimate),
+      spearman_p = test$p.value, n_same_sign = sum(sign(a) == sign(b)))
+  }
+  dplyr::bind_rows(
+    one("mean of sexes", ions$sorted_zonation, ions$maldi_zonation),
+    one("female", ions$sorted_female_log2_PC_PP, ions$maldi_log2_PC_PP_female),
+    one("male", ions$sorted_male_log2_PC_PP, ions$maldi_log2_PC_PP_male))
+}
+
+sorted_maldi_zonation_panel <- function(path) {
+  ions <- sorted_maldi_zonation(path)
+  rho <- sorted_maldi_zonation_rho(ions)
+  drawn <- stats::setNames(rho$spearman_rho, c("mean", "female", "male"))
+  # The three correlations and the match count are the panel's whole claim, so a change in the
+  # matching, the flagging or the source table fails here instead of printing a new number quietly.
+  stopifnot(
+    "Figure 4G no longer has the 126 sorted-to-MALDI matches of Figure S15F" =
+      nrow(ions) == SORTED_MALDI_ZONATION_N,
+    "A Figure 4G Spearman correlation moved by more than 0.005" =
+      all(abs(drawn - SORTED_MALDI_ZONATION_RHO) < .005),
+    "A Figure 4G point lies outside the axis range it was laid out for" =
+      all(ions$sorted_zonation >= SORTED_MALDI_ZONATION_LIMITS$sorted[1L] - 1e-6 &
+        ions$sorted_zonation <= SORTED_MALDI_ZONATION_LIMITS$sorted[2L] + 1e-6 &
+        ions$maldi_zonation >= SORTED_MALDI_ZONATION_LIMITS$maldi[1L] - 1e-6 &
+        ions$maldi_zonation <= SORTED_MALDI_ZONATION_LIMITS$maldi[2L] + 1e-6))
+  mean_row <- rho[rho$contrast == "mean of sexes", ]
+  # One point is one ion averaged over both sexes, so it is not itself male or female and takes no sex colour: every
+  # point is grey, and the named ones are black. The group Figure 4H puts the ion in stays in the source table and
+  # serves the naming rule.
+  maldi <- new.env()
+  sys.source("scripts/core/maldi_msi/maldi_msi_analysis.R", envir = maldi)
+  stopifnot("A Figure 4G ion has no Figure 4H group" = all(ions$maldi_category %in% names(maldi$MALDI_ZONE_SEX_COLOURS)))
+  # Figure 4H names three of its ions by a rule over this panel's ions.
+  rule <- maldi$maldi_rule_ions(ions)
+  stopifnot("The naming rule of Figure 4H no longer gives the three ions it names" =
+    setequal(paste(rule$maldi_id, rule$species), paste(maldi$MALDI_RULE_IONS$expt4_id, maldi$MALDI_RULE_IONS$species)))
+  named <- sorted_maldi_agreed_ions(ions)
+  stopifnot("The ions Figure 4G names are not the ones with a place for their name" =
+    setequal(named$species, SORTED_MALDI_ZONATION_SPOTS$species) && nrow(named) == nrow(SORTED_MALDI_ZONATION_SPOTS))
+  named <- merge(named, SORTED_MALDI_ZONATION_SPOTS, by = "species")
+  named$segment_x <- named$text_x + ifelse(named$hjust == 1, .01, -.01)
+  # A name must not be set on top of a marker. The box each name covers is measured in data units from
+  # the real Arial metrics and the axis spans the panel was laid out for, and no point may fall in it.
+  x_range <- FIG5G_LIMITS$x * 1.1   # ggplot's 5% of the span at either end
+  y_range <- FIG5G_LIMITS$y * 1.1
+  span <- c(diff(x_range), diff(y_range))
+  per_pt <- span / c(140, 140)   # the plotting area of a 175 x 175 pt page, less axes and titles
+  named$width <- vapply(named$label, msp_width_pt, numeric(1L), size = 7, face = "plain") * per_pt[1L]
+  named$left <- named$text_x - named$hjust * named$width
+  named$half <- .716 * 7 * per_pt[2L] / 2
+  covered <- vapply(seq_len(nrow(named)), function(i) any(
+    ions$sorted_zonation > named$left[i] - .004 & ions$sorted_zonation < named$left[i] + named$width[i] + .004 &
+      abs(ions$maldi_zonation - named$text_y[i]) < named$half[i] + .004), logical(1L))
+  stopifnot("A Figure 4G ion name is set on top of a marker" = !any(covered),
+    "A Figure 4G ion name is not inside the plotting area" =
+      all(named$left > x_range[1L] + 2 * per_pt[1L] & named$left + named$width < x_range[2L] &
+        abs(named$text_y) + named$half < y_range[2L] - 2 * per_pt[2L]))
+  plot <- ggplot2::ggplot(ions, ggplot2::aes(sorted_zonation, maldi_zonation)) +
+    ggplot2::geom_point(colour = "grey68", size = 1.05) +
+    # Figure 4H's zonation cutoff, on both axes because both are zonation, in 4H's own line style, and no trend line.
+    ggplot2::geom_vline(xintercept = c(-1, 1) * FIG5G_THRESHOLD, linetype = "dashed", colour = "grey32", linewidth = .24) +
+    ggplot2::geom_hline(yintercept = c(-1, 1) * FIG5G_THRESHOLD, linetype = "dashed", colour = "grey32", linewidth = .24) +
+    ggplot2::geom_segment(data = named, ggplot2::aes(x = segment_x, y = text_y, xend = sorted_zonation,
+      yend = maldi_zonation), linewidth = .25, inherit.aes = FALSE) +
+    ggplot2::geom_point(data = named, size = 1.05) +
+    ggplot2::geom_text(data = named, ggplot2::aes(x = text_x, y = text_y, label = label, hjust = hjust),
+      size = 7, size.unit = "pt", family = manuscript_panel_font, inherit.aes = FALSE) +
+    ggplot2::scale_x_continuous(breaks = seq(-.5, .5, .25), labels = msp_sparse_labels(c(-.5, 0, .5))) +
+    ggplot2::scale_y_continuous(breaks = c(-.4, -.2, 0, .2, .4), labels = msp_sparse_labels(c(-.4, 0, .4))) +
+    ggplot2::coord_cartesian(xlim = FIG5G_LIMITS$x, ylim = FIG5G_LIMITS$y, clip = "off") +
+    # One line each, with the defining word in bold, as Figure 4H sets its two.
+    # The quantity is the same; it is said in fewer words.
+    ggplot2::labs(x = msp_axis_title("Sorted hepatocytes", "(log2 PC / PP)"),
+      y = msp_axis_title("MALDI-MSI", "(log2 PC / PP)")) +
+    msp_theme()
+  message(sprintf("Figure 4G: %d matched ions; zonation rho %.3f (p %.2g), female %.3f, male %.3f; %d agree in sign; named %s",
+    nrow(ions), drawn[["mean"]], mean_row$spearman_p, drawn[["female"]], drawn[["male"]], mean_row$n_same_sign,
+    paste(sort(named$label), collapse = ", ")))
+  msp_panel(plot, list(sorted_maldi_zonation_ions = ions[, c("species", "class", "tier", "maldi_id", "maldi_mz",
+    "sorted_female_log2_PC_PP", "sorted_male_log2_PC_PP", "sorted_zonation", "maldi_log2_PC_PP_female",
+    "maldi_log2_PC_PP_male", "maldi_zonation", "same_sign_zonation", "maldi_category", "maldi_figure4_lipid")],
+    sorted_maldi_zonation_rho = rho), 61.8, 61.8)
+}
